@@ -268,15 +268,12 @@ class AccountEmailConfirmationTest < ActiveSupport::TestCase
     crypted_password = account.crypted_password
     visit "/?link_token=#{account.link_token_for_email}"
 
-    visit '/accounts/edit'
-    fill_in 'Email', with: 'changed-here@example.com'
-    click_button 'Save profile'
-    assert page.has_content?('to change your email, enter the code below, then make the change again')
-    assert_equal account.email, account.reload.email
+    visit '/accounts/email'
+    assert page.has_content?('To change your email, enter the code below')
     enter_sign_in_code(account)
-    assert page.has_current_path?('/accounts/edit')
-    fill_in 'Email', with: 'changed-here@example.com'
-    click_button 'Save profile'
+    assert page.has_current_path?('/accounts/email')
+    fill_in 'New email', with: 'changed-here@example.com'
+    click_button 'Change email'
     assert page.has_content?('Please click the link in the email we sent to confirm your new email address')
     assert_equal 'changed-here@example.com', account.reload.email
 
@@ -287,8 +284,8 @@ class AccountEmailConfirmationTest < ActiveSupport::TestCase
     assert_equal crypted_password, account.crypted_password
     refute account.provider_links.find_by(provider: 'Google').before_email_confirmed
     # Still signed in, with the session token confirming gave it
-    visit '/accounts/edit'
-    assert page.has_field?('Email', with: 'changed-here@example.com')
+    visit '/accounts/email'
+    assert page.has_content?('Your email is changed-here@example.com')
   end
 
   test 'confirming the email elsewhere removes providers connected before it was tracked' do
@@ -320,9 +317,9 @@ class AccountEmailConfirmationTest < ActiveSupport::TestCase
     account = FactoryBot.create(:account)
     sign_in(account)
     account.provider_links.create!(provider: 'Google', provider_uid: 'google-uid-before-change', omniauth_hash: { 'uid' => 'google-uid-before-change' }, before_email_confirmed: false)
-    visit '/accounts/edit'
-    fill_in 'Email', with: 'someone-elses@example.com'
-    click_button 'Save profile'
+    visit '/accounts/email'
+    fill_in 'New email', with: 'someone-elses@example.com'
+    click_button 'Change email'
     assert page.has_content?('Please click the link in the email we sent to confirm your new email address')
     assert_equal 'someone-elses@example.com', account.reload.email
     refute account.email_confirmed

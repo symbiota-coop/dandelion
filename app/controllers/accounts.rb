@@ -265,6 +265,38 @@ Dandelion::App.controller do
     redirect '/accounts/api_key'
   end
 
+  # Changing the email asks for a sign in code, sent to the current address, so a session from a link in a forwarded email
+  # can't take the account over. It has its own tab, as the password does, so the code isn't asked for in the middle of
+  # editing the rest of the profile
+  get '/accounts/email' do
+    sign_in_required!
+    verification_required!(return_to: '/accounts/email', notice: 'To change your email, enter the code below.')
+    @account = current_account
+    erb :'accounts/email'
+  end
+
+  post '/accounts/email' do
+    sign_in_required!
+    verification_required!(return_to: '/accounts/email', notice: "Your email wasn't changed: enter the code below, then change it again.")
+    @account = current_account
+    email = params[:email].to_s.downcase.strip
+    if email == @account.email
+      flash[:notice] = "That's already your email."
+      redirect '/accounts/email'
+    elsif @account.update_attributes(email: email)
+      @account.revoke_sessions!
+      start_session!(@account)
+      @account.send_confirmation_email # after revoke_sessions!, which ends the link token the email carries
+      flash[:notice] = 'Your email was changed. Please click the link in the email we sent to confirm your new email address.'
+      redirect '/accounts/email'
+    else
+      flash.now[:error] = "Your email wasn't changed: #{@account.errors.full_messages.to_sentence.downcase}."
+      @new_email = email
+      @account.reset_email!
+      erb :'accounts/email'
+    end
+  end
+
   # Deleting the account can't be undone, so like changing its email or password it needs a sign in code: a session from a
   # link in a forwarded email mustn't be able to delete it (the page shows the email it asks for)
   get '/accounts/delete' do
@@ -278,7 +310,7 @@ Dandelion::App.controller do
   post '/accounts/subscriptions' do
     sign_in_required!
     @account = current_account
-    # Only the notification settings: changing the email goes through /accounts/edit, which checks it's you
+    # Only the notification settings: changing the email goes through /accounts/email, which checks it's you
     if @account.update_attributes(mass_assigning((params[:account] || {}).slice(*Account.subscription_attributes), Account))
       flash[:notice] = 'Your preferences were saved.'
       redirect back
@@ -295,19 +327,12 @@ Dandelion::App.controller do
 
     account_params = params[:account]
     if account_params.is_a?(Hash)
-      account_params.delete('password') # changed at /accounts/password
-      changing_email = account_params['email'] && account_params['email'].downcase.strip != @account.email
-      verification_required!(return_to: '/accounts/edit', notice: "Your changes weren't saved: to change your email, enter the code below, then make the change again.") if changing_email
+      # Changed on their own tabs, which ask for a sign in code: /accounts/password and /accounts/email
+      account_params.delete('password')
+      account_params.delete('email')
     end
     if account_params.is_a?(Hash) && @account.update_attributes(mass_assigning(account_params, Account))
-      notice = '<strong>Awesome!</strong> Your account was updated successfully.'
-      if changing_email
-        @account.revoke_sessions!
-        start_session!(@account)
-        @account.send_confirmation_email # after revoke_sessions!, which ends the link token the email carries
-        notice += ' Please click the link in the email we sent to confirm your new email address.'
-      end
-      flash[:notice] = notice
+      flash[:notice] = '<strong>Awesome!</strong> Your account was updated successfully.'
       @account.notifications_as_notifiable.and(type: 'updated_profile').destroy_all
       @account.notifications_as_notifiable.create! circle: @account, type: 'updated_profile'
       redirect(if params[:slug]

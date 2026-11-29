@@ -206,13 +206,16 @@ class AccountSignInsTest < ActiveSupport::TestCase
 
   test 'a session from an email link cannot change the email or password without a code' do
     covers_route 'GET /accounts/password'
+    covers_route 'GET /accounts/email'
     account = FactoryBot.create(:account)
     crypted_password = account.crypted_password
     account.generate_link_token!
     clear_cookies
     get '/', link_token: account.link_token
 
-    post '/accounts/edit', account: { name: account.name, email: 'taken-over@example.com' }
+    get '/accounts/email'
+    assert_equal '/accounts/sign_in_code', URI(last_response.location).path
+    post '/accounts/email', email: 'taken-over@example.com'
     assert_equal '/accounts/sign_in_code', URI(last_response.location).path
     get '/accounts/password'
     assert_equal '/accounts/sign_in_code', URI(last_response.location).path
@@ -223,15 +226,41 @@ class AccountSignInsTest < ActiveSupport::TestCase
     assert_equal crypted_password, account.crypted_password
   end
 
-  test 'the profile form no longer changes the password' do
+  # Even with a code: they're changed on their own tabs
+  test 'the profile form no longer changes the email or password' do
     covers_route 'POST /accounts/edit'
     account = FactoryBot.create(:account)
+    email = account.email
     crypted_password = account.crypted_password
     sign_in_with_rack(account)
-    post '/accounts/edit', account: { name: 'A New Name', email: account.email, password: 'a-new-password' }
+    post '/accounts/edit', account: { name: 'A New Name', email: 'not-changed-here@example.com', password: 'a-new-password' }
     account.reload
     assert_equal 'A New Name', account.name
+    assert_equal email, account.email
     assert_equal crypted_password, account.crypted_password
+  end
+
+  test 'the profile page shows the email but links to its own tab to change it' do
+    account = FactoryBot.create(:account)
+    sign_in(account)
+    visit '/accounts/edit'
+    assert page.has_field?('Email', with: account.email, disabled: true)
+    click_link 'Change email', match: :first
+    assert page.has_content?("Your email is #{account.email}")
+    assert page.has_field?('New email')
+  end
+
+  test 'changing the email to an invalid one says why and keeps the old one' do
+    account = FactoryBot.create(:account)
+    email = account.email
+    other = FactoryBot.create(:account)
+    sign_in(account)
+    visit '/accounts/email'
+    fill_in 'New email', with: other.email
+    click_button 'Change email'
+    assert page.has_content?("Your email wasn't changed")
+    assert page.has_content?("Your email is #{email}")
+    assert_equal email, account.reload.email
   end
 
   test 'changing the password needs the two passwords to match' do
@@ -258,13 +287,14 @@ class AccountSignInsTest < ActiveSupport::TestCase
   end
 
   test 'changing the email sends a confirmation email whose link still works' do
+    covers_route 'POST /accounts/email'
     account = FactoryBot.create(:account)
     sign_in(account)
 
-    visit '/accounts/edit'
-    fill_in 'Email', with: 'new-address@example.com'
+    visit '/accounts/email'
+    fill_in 'New email', with: 'new-address@example.com'
     email = recorded_email do
-      click_button 'Save profile'
+      click_button 'Change email'
       assert page.has_content?('Please click the link in the email we sent to confirm your new email address')
     end
     assert_equal 'new-address@example.com', account.reload.email

@@ -49,10 +49,14 @@
     <%= hidden_field_tag :'account[updated_profile]', value: true %>
     <%= f.text_block :name, autocomplete: 'name' %>
     <%= f.text_block :username %>
-    <%= f.email_block :email, autocomplete: 'email' %>
-    <% if !@account.email_confirmed? %>
-      <p class="field-note"><a data-method="post" href="/confirm_email">Resend confirmation email</a></p>
-    <% end %>
+    <%# Not sent with the form: the email is changed on its own tab, which asks for a sign in code %>
+    <%= f.email_block :email, disabled: true %>
+    <p class="field-note">
+      <a href="/accounts/email">Change email</a>
+      <% if !@account.email_confirmed? %>
+        <span aria-hidden="true">&middot;</span> <a data-method="post" href="/confirm_email">Resend confirmation email</a>
+      <% end %>
+    </p>
     <div class="my-3">
       <%= f.check_box_block :hidden %>
     </div>
