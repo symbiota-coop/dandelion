@@ -235,6 +235,19 @@ class MessagesCommentsTest < ActiveSupport::TestCase
 
   # Polls
 
+  test "the poll options someone added go when their account is deleted, while the gathering options they made stay" do
+    team_thread
+    voter = create_gathering_member
+    voption = @comment.voptions.create!(account: voter, text: 'Tuesday')
+    option = @gathering.options.create!(account: voter, name: 'Camping')
+    assert_equal [voption], voter.voptions.to_a
+
+    voter.destroy
+
+    assert_nil Voption.find(voption.id)
+    assert_nil option.reload.account_id
+  end
+
   test 'members vote once per option of a poll, and can take their vote back' do
     covers_route 'GET /comments/:id/voptions'
     team_thread

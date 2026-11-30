@@ -68,7 +68,7 @@ module AccountAssociations
     has_many :teams, dependent: :nullify
     has_many :teamships, dependent: :destroy
     has_many :read_receipts, dependent: :destroy
-    has_many :options, dependent: :destroy
+    has_many :voptions, dependent: :destroy
     has_many :votes, dependent: :destroy
     # Rotas
     has_many :rotas, dependent: :nullify
