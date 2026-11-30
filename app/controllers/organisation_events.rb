@@ -31,7 +31,6 @@ Dandelion::App.controller do
     @events = apply_geo_filter(@events)
     @events = @events.and(local_group_id: params[:local_group_id]) if params[:local_group_id]
     @events = @events.and(activity_id: params[:activity_id]) if params[:activity_id]
-    carousel = nil
     if params[:carousel_ids]
       ids = params[:carousel_ids]
       ids = case ids
@@ -61,7 +60,7 @@ Dandelion::App.controller do
     case content_type
     when :html
       @events = @events.without_heavy_fields
-      if params[:past] || params[:recordings] || (carousel && carousel.name.downcase.include?('past events'))
+      if params[:past] || params[:recordings]
         @past = true
         @events = @events.past
       else
@@ -96,7 +95,7 @@ Dandelion::App.controller do
         @events = @events.without(:extra_info_for_ticket_email, :voyage_embedding)
         @events = @events.live
 
-        if params[:past] || params[:recordings] || (carousel && carousel.name.downcase.include?('past events'))
+        if params[:past] || params[:recordings]
           @past = true
           @events = @events.past
         else
