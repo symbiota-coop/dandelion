@@ -3,16 +3,7 @@ Dandelion::App.controller do
     @organisation = organisation_from_params
     halt 200 if @organisation.stripe_connect_json
 
-    payload = request.body.read
-    sig_header = request.env['HTTP_STRIPE_SIGNATURE']
-    begin
-      event = Stripe::Webhook.construct_event(
-        payload, sig_header, @organisation.stripe_endpoint_secret
-      )
-    rescue Stripe::SignatureVerificationError, JSON::ParserError => e
-      ErrorReporting.capture_exception(e)
-      halt 200
-    end
+    event = stripe_webhook_event(@organisation.stripe_endpoint_secret)
 
     if (session = StripeCheckout.paid_session(event))
       @order = @organisation.orders.find_by(session_id: session.id, payment_completed: false)

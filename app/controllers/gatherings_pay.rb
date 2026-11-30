@@ -1,16 +1,7 @@
 Dandelion::App.controller do
   post '/g/:slug/stripe_webhook' do # rubocop:disable Dandelion/GatheringPermission -- Stripe calls it, and it checks the event's signature
     @gathering = gathering_from_params
-    payload = request.body.read
-    sig_header = request.env['HTTP_STRIPE_SIGNATURE']
-    begin
-      event = Stripe::Webhook.construct_event(
-        payload, sig_header, @gathering.stripe_endpoint_secret
-      )
-    rescue Stripe::SignatureVerificationError, JSON::ParserError => e
-      ErrorReporting.capture_exception(e)
-      halt 200
-    end
+    event = stripe_webhook_event(@gathering.stripe_endpoint_secret)
 
     if (session = StripeCheckout.paid_session(event))
       if (payment = @gathering.payments.find_by(session_id: session.id, payment_completed: false))

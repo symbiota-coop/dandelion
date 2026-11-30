@@ -71,17 +71,7 @@ Dandelion::App.controller do
   end
 
   post '/event_boosts/stripe_webhook' do
-    endpoint_secret = ENV['STRIPE_ENDPOINT_SECRET_EVENT_BOOSTS']
-    halt 200 unless endpoint_secret.present?
-
-    payload = request.body.read
-    sig_header = request.env['HTTP_STRIPE_SIGNATURE']
-    begin
-      stripe_event = Stripe::Webhook.construct_event(payload, sig_header, endpoint_secret)
-    rescue Stripe::SignatureVerificationError, JSON::ParserError => e
-      ErrorReporting.capture_exception(e)
-      halt 200
-    end
+    stripe_event = stripe_webhook_event(ENV['STRIPE_ENDPOINT_SECRET_EVENT_BOOSTS'])
 
     if (session = StripeCheckout.paid_session(stripe_event))
       if (event_boost = EventBoost.find_by(session_id: session.id, payment_completed: false))
