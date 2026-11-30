@@ -133,6 +133,16 @@ class DadminTest < ActiveSupport::TestCase
     assert_empty unkeyed
   end
 
+  test 'every inverse_of names an association the other model has' do
+    unknown = AppModels.all.flat_map do |model|
+      model.relations.values.filter_map do |assoc|
+        inverse = assoc.options[:inverse_of]
+        "#{model}.#{assoc.name} -> #{assoc.klass}.#{inverse}" if inverse && !assoc.klass.relations.key?(inverse.to_s)
+      end
+    end
+    assert_empty unknown
+  end
+
   test 'a record whose stored image is missing can still be edited in development' do
     sign_in_as_admin
     create_organisation
