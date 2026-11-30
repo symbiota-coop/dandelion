@@ -35,6 +35,7 @@ class AccountsTest < ActiveSupport::TestCase
     assert page.has_css?('#account_email[autocomplete="email"]')
     fill_signup_form(account)
     assert page.has_content?('Welcome to Dandelion!')
+    assert_equal account.name, Account.find_by(email: account.email.downcase)&.name
   end
 
   test 'signing in' do

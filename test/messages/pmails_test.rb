@@ -16,6 +16,8 @@ class PmailsTest < ActiveSupport::TestCase
       execute_script %{$('#pmail_to_option').val('everyone')}
       click_button 'Save'
       assert page.has_content? 'The mail was saved'
+      created = @organisation.pmails.find_by(subject: pmail.subject)
+      assert_equal [@account, 'everyone'], [created.account, created.recipient_kind]
     end
   end
 

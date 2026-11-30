@@ -15,6 +15,10 @@ class LocalGroupsTest < ActiveSupport::TestCase
     fill_in 'Geometry', with: local_group.geometry
     click_button 'Create local group'
     assert page.has_content? 'The local group was created'
+    created = @organisation.local_groups.find_by(name: local_group.name)
+    assert created
+    assert_equal @account, created.account
+    assert created.geometry.present?
   end
 
   test 'editing a local group' do

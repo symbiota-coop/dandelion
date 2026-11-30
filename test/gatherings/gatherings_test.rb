@@ -29,6 +29,9 @@ class GatheringsTest < ActiveSupport::TestCase
     click_link 'Next'
     click_button 'Create gathering'
     assert page.has_content? 'created the gathering'
+    created = Gathering.find_by(slug: gathering.slug)
+    assert_equal [gathering.name, account], [created.name, created.account]
+    assert_equal true, created.memberships.find_by(account: account).admin
   end
 
   test 'editing a gathering' do

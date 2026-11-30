@@ -16,6 +16,9 @@ class OrganisationsTest < ActiveSupport::TestCase
     fill_in 'URL', with: organisation.slug
     click_button 'Save and continue'
     assert page.has_content? 'To accept payments, add details for Stripe or another payment processor.'
+    created = Organisation.find_by(slug: organisation.slug)
+    assert_equal [organisation.name, account], [created.name, created.account]
+    assert_equal true, created.organisationships.find_by(account: account).admin
   end
 
   test 'mailgun_domain is reduced to a hostname and must not be the API address' do
@@ -60,9 +63,10 @@ class OrganisationsTest < ActiveSupport::TestCase
     create_organisation
     sign_in(@account)
     visit "/o/#{@organisation.slug}/edit"
-    fill_in 'Organisation name', with: FactoryBot.build_stubbed(:organisation).name
+    fill_in 'Organisation name', with: (name = FactoryBot.build_stubbed(:organisation).name)
     click_button 'Update organisation'
     assert page.has_content? "Now let's create an event under your new organisation"
+    assert_equal name, @organisation.reload.name
   end
 
   test 'creating an organisation via referral link sets referrer' do

@@ -28,6 +28,9 @@ class EventsTest < ActiveSupport::TestCase
     fill_event_create_form(event, ticket_type)
     click_button 'Create event'
     assert page.has_content? 'Add to calendar'
+    created = @organisation.events.find_by(name: event.name)
+    assert_equal @account, created.account
+    assert_equal [[ticket_type.name, ticket_type.quantity]], created.ticket_types.pluck(:name, :quantity)
   end
 
   test 'adding a facilitator updates the facilitators box in place, without reloading the page' do

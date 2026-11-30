@@ -28,6 +28,9 @@ class ActivitiesTest < ActiveSupport::TestCase
     fill_in 'Name', with: activity.name
     click_button 'Create activity'
     assert page.has_content? 'The activity was created'
+    created = @organisation.activities.find_by(name: activity.name)
+    assert created
+    assert_equal @account, created.account
   end
 
   test 'editing an activity' do
