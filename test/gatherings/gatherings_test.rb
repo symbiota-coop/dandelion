@@ -43,6 +43,18 @@ class GatheringsTest < ActiveSupport::TestCase
     assert page.has_content? name
   end
 
+  test 'a gathering edit that fails validation says it was not saved' do
+    create_gathering
+    sign_in(@account)
+    visit "/g/#{@gathering.slug}/edit"
+    # Past the browser's own check of the required field
+    page.execute_script("document.querySelectorAll('[required]').forEach((field) => field.removeAttribute('required'))")
+    fill_in 'Name', with: ''
+    click_button 'Update gathering'
+    assert page.has_content? 'Some errors prevented the gathering from being saved'
+    assert_equal false, @gathering.reload.name.blank?
+  end
+
   test 'copying a gathering without another admin destination redirects safely' do
     covers_route 'GET /g/:slug/copy'
     create_gathering

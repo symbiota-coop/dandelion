@@ -100,7 +100,7 @@ Dandelion::App.controller do
       redirect "/g/#{@gathering.slug}"
     else
       @edit_slug = params[:slug] # Use original slug for form action, not the (possibly invalid) in-memory value
-      flash.now[:error] = 'Some errors prevented the gathering from being created'
+      flash.now[:error] = 'Some errors prevented the gathering from being saved'
       erb :'gatherings/build'
     end
   end
