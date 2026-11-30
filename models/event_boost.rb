@@ -102,31 +102,56 @@ class EventBoost
   end
 
   def self.pool_hour_stats(event, slot_start:)
-    time = slot_start + 30.minutes
-    slot_end = slot_start + 1.hour
-    impression_count = event.event_boost_impressions.and(
-      :created_at.gte => slot_start,
-      :created_at.lt => slot_end
-    ).count
+    pool_hour_stats_for(event, [slot_start]).first
+  end
 
+  # The stats for each hour, in a fixed number of queries however many hours there are
+  def self.pool_hour_stats_for(event, slot_starts)
+    return [] if slot_starts.empty?
+
+    first_start = slot_starts.min
+    last_end = slot_starts.max + 1.hour
     target_currency = event.currency_or_default
-    browse_event_ids = Event.live.publicly_visible.future(time.to_date).pluck(:id)
+    impression_counts = impression_counts_by_hour(event, from: first_start, to: last_end)
 
-    weights = active_hourly_weights_by_event_id(browse_event_ids, time: time)
-    boosts = active_at(time).and(:event_id.in => browse_event_ids).only(:hourly_amount, :currency, :event_id).to_a
-    my_boosts = boosts.select { |b| b.event_id == event.id }
-    event_w = weights[event.id].to_i
-    total_w = weights.values.sum
-    share = total_w.positive? ? event_w.to_f / total_w : 0.0
+    boosts = complete.and(:start_time.lt => last_end, :end_time.gt => first_start)
+                     .only(:event_id, :start_time, :end_time, :hourly_amount, :currency, :hourly_weight_gbp_pence).to_a
+    event_start_times = Event.live.publicly_visible.and(:id.in => boosts.map(&:event_id).uniq).pluck(:id, :start_time).to_h
 
-    {
-      event_weight: hourly_spend_sum_in_currency(my_boosts, target_currency),
-      pool_total: hourly_spend_sum_in_currency(boosts, target_currency),
-      share: share,
-      currency: target_currency,
-      slot_start: slot_start,
-      impression_count: impression_count
-    }
+    slot_starts.map do |slot_start|
+      time = slot_start + 30.minutes
+      # As Event.future(time.to_date) compares
+      from = time.to_date.mongoize
+      slot_boosts = boosts.select do |boost|
+        event_start_time = event_start_times[boost.event_id]
+        boost.start_time <= time && boost.end_time > time && event_start_time && event_start_time >= from
+      end
+      my_boosts = slot_boosts.select { |b| b.event_id == event.id }
+      event_w = positive_weight_sum(my_boosts)
+      total_w = positive_weight_sum(slot_boosts)
+
+      {
+        event_weight: hourly_spend_sum_in_currency(my_boosts, target_currency),
+        pool_total: hourly_spend_sum_in_currency(slot_boosts, target_currency),
+        share: total_w.positive? ? event_w.to_f / total_w : 0.0,
+        currency: target_currency,
+        slot_start: slot_start,
+        impression_count: impression_counts.fetch(((slot_start - first_start) / 1.hour).floor, 0)
+      }
+    end
+  end
+
+  # Counts by whole hours since from, so hours line up with slots in any time zone
+  def self.impression_counts_by_hour(event, from:, to:)
+    EventBoostImpression.collection.aggregate([
+                                                { '$match' => { event_id: event.id, created_at: { '$gte' => from, '$lt' => to } } },
+                                                { '$group' => { _id: { '$floor' => { '$divide' => [{ '$subtract' => ['$created_at', from] }, 1.hour.in_milliseconds] } },
+                                                                count: { '$sum' => 1 } } }
+                                              ]).to_h { |doc| [doc['_id'].to_i, doc['count']] }
+  end
+
+  def self.positive_weight_sum(boosts)
+    boosts.sum { |b| [b.hourly_weight_gbp_pence.to_i, 0].max }
   end
 
   def self.minimum_hourly_amount(currency)

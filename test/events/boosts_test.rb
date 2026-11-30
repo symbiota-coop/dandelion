@@ -186,6 +186,32 @@ class EventBoostsTest < ActiveSupport::TestCase
     assert_equal 3, @event1.event_boost_impressions.count
   end
 
+  test "each boosted hour's stats, for any number of hours, come from the same few queries" do
+    create_event(as: :event1, prices: [0])
+    create_event(as: :event2, prices: [0])
+    start_time = Time.zone.now.beginning_of_hour + 1.hour
+    FactoryBot.create(:event_boost, event: @event1, start_time: start_time, hours: 3, hourly_amount: 2)
+    FactoryBot.create(:event_boost, event: @event2, start_time: start_time + 1.hour, hours: 1, hourly_amount: 6)
+    @event1.event_boost_impressions.create!(created_at: start_time - 1.minute)
+    @event1.event_boost_impressions.create!(created_at: start_time + 10.minutes)
+    2.times { @event1.event_boost_impressions.create!(created_at: start_time + 119.minutes) }
+    @event2.event_boost_impressions.create!(created_at: start_time + 10.minutes)
+    slot_starts = (0...3).map { |i| start_time + i.hours }
+
+    stats = nil
+    commands = mongo_commands_during { stats = EventBoost.pool_hour_stats_for(@event1, slot_starts) }
+
+    assert_equal slot_starts, stats.pluck(:slot_start)
+    assert_equal [1, 2, 0], stats.pluck(:impression_count)
+    assert_equal [1.0, 0.25, 1.0], stats.pluck(:share)
+    assert_equal [stats[0][:event_weight]] * 3, stats.pluck(:event_weight)
+    assert_equal stats[0][:pool_total] * 4, stats[1][:pool_total]
+    assert_equal stats[0][:pool_total], stats[2][:pool_total]
+    assert_equal stats.first, EventBoost.pool_hour_stats(@event1, slot_start: start_time)
+    one_hour = mongo_commands_during { EventBoost.pool_hour_stats_for(@event1, slot_starts.take(1)) }
+    assert_equal one_hour.length, commands.length
+  end
+
   def boost_params(hourly_amount:)
     {
       start_time: (Time.zone.now.beginning_of_hour + 2.hours).strftime('%Y-%m-%d %H:%M'),

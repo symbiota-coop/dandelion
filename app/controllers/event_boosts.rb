@@ -3,7 +3,7 @@ Dandelion::App.controller do
     @event = event_from_params
     event_admins_only!
 
-    @event_boosts = @event.event_boosts.and(:payment_completed => true).order('created_at desc')
+    @event_boosts = @event.event_boosts.and(:payment_completed => true).order('created_at desc').includes(:account).to_a
     currency = @event.currency_or_default
     @min_hourly_boost = EventBoost.minimum_hourly_amount(currency)
 
@@ -16,16 +16,14 @@ Dandelion::App.controller do
     )
 
     slot_starts = []
-    @event.event_boosts.and(:payment_completed => true).each do |boost|
+    @event_boosts.each do |boost|
       t = boost.start_time.beginning_of_hour
       while t < boost.end_time
         slot_starts << t
         t += 1.hour
       end
     end
-    @paid_boost_hour_slots = slot_starts.uniq.sort.map do |slot_start|
-      EventBoost.pool_hour_stats(@event, slot_start: slot_start)
-    end
+    @paid_boost_hour_slots = EventBoost.pool_hour_stats_for(@event, slot_starts.uniq.sort)
 
     erb :'event_boosts/boosts'
   end
