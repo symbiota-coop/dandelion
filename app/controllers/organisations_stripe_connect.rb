@@ -75,8 +75,7 @@ Dandelion::App.controller do
     event = stripe_webhook_event(ENV['STRIPE_ENDPOINT_SECRET_CONNECT'])
 
     if (session = StripeCheckout.paid_session(event))
-      @order = Order.find_by(session_id: session.id, payment_completed: false)
-      @order ||= Order.deleted.find_by(session_id: session.id, payment_completed: false)
+      @order = Order.find_incomplete_including_deleted(session_id: session.id)
       @order&.complete_or_restore(error_context: { stripe_event_id: event.id })
     end
     200

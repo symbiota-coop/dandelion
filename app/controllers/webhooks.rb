@@ -6,8 +6,7 @@ Dandelion::App.controller do
     event = stripe_webhook_event(@organisation.stripe_endpoint_secret)
 
     if (session = StripeCheckout.paid_session(event))
-      @order = @organisation.orders.find_by(session_id: session.id, payment_completed: false)
-      @order ||= @organisation.orders.deleted.find_by(session_id: session.id, payment_completed: false)
+      @order = @organisation.orders.find_incomplete_including_deleted(session_id: session.id)
       @order&.complete_or_restore(error_context: { stripe_event_id: event.id })
     end
     200
@@ -29,8 +28,7 @@ Dandelion::App.controller do
         payment_request_id = event.to_h.dig('links', 'payment_request')
         next unless payment_request_id
 
-        @order = @organisation.orders.find_by(gocardless_payment_request_id: payment_request_id, payment_completed: false)
-        @order ||= @organisation.orders.deleted.find_by(gocardless_payment_request_id: payment_request_id, payment_completed: false)
+        @order = @organisation.orders.find_incomplete_including_deleted(gocardless_payment_request_id: payment_request_id)
         next unless @order
 
         @order.persist_gocardless_payment_id(event.links.payment)
@@ -39,8 +37,7 @@ Dandelion::App.controller do
         billing_request_id = event.links.billing_request
         next unless billing_request_id
 
-        @order = @organisation.orders.find_by(gocardless_billing_request_id: billing_request_id, payment_completed: false)
-        @order ||= @organisation.orders.deleted.find_by(gocardless_billing_request_id: billing_request_id, payment_completed: false)
+        @order = @organisation.orders.find_incomplete_including_deleted(gocardless_billing_request_id: billing_request_id)
         next unless @order
 
         next unless @order.create_gocardless_instalment_schedule
@@ -60,8 +57,7 @@ Dandelion::App.controller do
 
     # Mollie webhooks are unsigned, so look up the order first: this avoids an
     # authenticated Mollie API call (and a Sentry report) for every unknown id.
-    @order = @organisation.orders.find_by(mollie_payment_id: payment_id, payment_completed: false)
-    @order ||= @organisation.orders.deleted.find_by(mollie_payment_id: payment_id, payment_completed: false)
+    @order = @organisation.orders.find_incomplete_including_deleted(mollie_payment_id: payment_id)
     halt 200 unless @order
 
     payment = Mollie::Payment.get(payment_id, api_key: @organisation.mollie_api_key)
@@ -89,8 +85,7 @@ Dandelion::App.controller do
 
     # PayPal webhooks are verified by fetching the order: look up first so we
     # do not call PayPal (or report to Sentry) for every unknown id.
-    @order = @organisation.orders.find_by(paypal_order_id: paypal_order_id, payment_completed: false)
-    @order ||= @organisation.orders.deleted.find_by(paypal_order_id: paypal_order_id, payment_completed: false)
+    @order = @organisation.orders.find_incomplete_including_deleted(paypal_order_id: paypal_order_id)
     halt 200 unless @order
 
     EventPaymentMethod::Paypal.complete_if_paid(@order)

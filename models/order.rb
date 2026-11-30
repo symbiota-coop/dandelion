@@ -102,6 +102,12 @@ class Order
     self.and(payment_completed: true)
   end
 
+  # The unpaid order matching criteria, or else a deleted one: a payment can arrive after its unpaid order was removed,
+  # and completing it restores the order
+  def self.find_incomplete_including_deleted(criteria)
+    incomplete.find_by(criteria) || deleted.incomplete.find_by(criteria)
+  end
+
   # Unpaid orders past their hold, deleted by the hourly errands (tasks/tasks.rake) to free their places
   def self.destroy_expired_holds
     incomplete.and(:created_at.lt => UNPAID_HOLD.ago).destroy_all
