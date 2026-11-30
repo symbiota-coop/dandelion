@@ -45,6 +45,26 @@ class PmailsTest < ActiveSupport::TestCase
     assert page.has_title? subject
   end
 
+  test "a file's Copy URL copies its URL once, however often the files list has reloaded" do
+    create_organisation
+    pmail = FactoryBot.create(:pmail, organisation: @organisation, recipient_kind: 'everyone')
+    6.times { |i| @organisation.attachments.create!(file: uploaded_file('Hello', "flyer#{i}.txt")) }
+    sign_in(@account)
+    visit "/pmails/#{pmail.id}/edit?organisation_id=#{@organisation.id}"
+    click_button "#{@organisation.name}'s files"
+    execute_script "window.copied = []; navigator.clipboard.writeText = (text) => { window.copied.push(text); return Promise.resolve() }"
+
+    # Reloads the list twice, the first page of 5 files coming back on the second
+    within('#attachments') { click_link 'Next' }
+    assert page.has_link? 'flyer0.txt'
+    within('#attachments') { click_link 'Previous' }
+    assert page.has_link? 'flyer5.txt'
+
+    within('#attachments') { first('.copy-url-btn').click }
+    assert page.has_content? 'Copied!'
+    assert_equal [@organisation.attachments.order('created_at desc').first.file.url], evaluate_script('window.copied')
+  end
+
   test 'pmail preview blocks scripts' do
     covers_route 'GET /pmails/:pmail_id/preview'
     create_organisation

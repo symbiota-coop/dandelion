@@ -27,18 +27,3 @@
   <% } %>
 </table>
 <%= will_paginate attachments, page_links: false, renderer: WillPaginate::ViewHelpers::BootstrapRenderer %>
-
-<script>
-  $(document).on('click', '.copy-url-btn', function() {
-    const url = $(this).data('url');
-    navigator.clipboard.writeText(url).then(() => {
-      const originalText = $(this).html();
-      $(this).html('<i class="bi bi-clipboard-check"></i> Copied!');
-      setTimeout(() => {
-        $(this).html(originalText);
-      }, 2000);
-    }).catch(err => {
-      console.error('Failed to copy: ', err);
-    });
-  });
-</script>

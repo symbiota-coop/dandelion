@@ -44,6 +44,17 @@ $(function () {
     bootstrap.Tooltip.getInstance(this)?.setContent({ '.tooltip-inner': $(this).attr('data-bs-original-title') })
   })
 
+  // A file's Copy URL link copies its URL, then says so for 2 seconds (pmails/_attachments.erb). Bound here, once a page,
+  // as the files list is a pagelet: bound in it, each reload added another handler, so a click copied once for each
+  $(document).on('click', '.copy-url-btn', function () {
+    const $link = $(this)
+    navigator.clipboard.writeText($link.data('url')).then(() => {
+      const originalHtml = $link.html()
+      $link.html('<i class="bi bi-clipboard-check"></i> Copied!')
+      setTimeout(() => $link.html(originalHtml), 2000)
+    })
+  })
+
   // A tooltip on a dropdown (_organisationship.erb) hides when its menu opens, and stays hidden while it's open
   $(document).on('show.bs.dropdown', function (e) {
     const tooltipEl = $(e.target).closest('[data-bs-toggle="tooltip"]')[0]
