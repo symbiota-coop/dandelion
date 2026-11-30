@@ -189,7 +189,7 @@ class GatheringPaymentsTest < ActiveSupport::TestCase
     assert_equal 10, payment.membership.reload.paid
   end
 
-  test 'a bad signature, an unknown session or another gathering\'s session changes nothing' do
+  test 'a bad signature, an unknown session, another gathering\'s session or a body that is not JSON changes nothing' do
     create_paying_gathering
     payment = create_unpaid_payment(membership_of(create_gathering_member))
     other_gathering = FactoryBot.create(:gathering, account: FactoryBot.create(:account), stripe_endpoint_secret: 'whsec_other')
@@ -203,6 +203,8 @@ class GatheringPaymentsTest < ActiveSupport::TestCase
     assert_equal 200, last_response.status
     # Signed for this gathering, but the session is another gathering's
     deliver_gathering_webhook(checkout_completed_payload(other_payment.session_id))
+    assert_equal 200, last_response.status
+    deliver_gathering_webhook('not json')
     assert_equal 200, last_response.status
 
     assert_uncredited(payment)

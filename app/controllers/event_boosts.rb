@@ -78,7 +78,7 @@ Dandelion::App.controller do
     sig_header = request.env['HTTP_STRIPE_SIGNATURE']
     begin
       stripe_event = Stripe::Webhook.construct_event(payload, sig_header, endpoint_secret)
-    rescue Stripe::SignatureVerificationError => e
+    rescue Stripe::SignatureVerificationError, JSON::ParserError => e
       ErrorReporting.capture_exception(e)
       halt 200
     end

@@ -483,7 +483,7 @@ class EventAdminRoutesTest < ActiveSupport::TestCase
     assert_equal ["[Event boost] #{event_boost.account.name} boosted #{@event.name}"], emails.map(&:subject_line)
   end
 
-  test "the boosts webhook ignores a bad signature, an unpaid checkout and a session that's no boost's" do
+  test "the boosts webhook ignores a bad signature, an unpaid checkout, a session that's no boost's and a body that isn't JSON" do
     event_boost = create_pending_boost
 
     emails = recorded_emails do
@@ -500,6 +500,9 @@ class EventAdminRoutesTest < ActiveSupport::TestCase
       assert_equal 200, last_response.status
 
       deliver_boosts_webhook(checkout_completed_payload('cs_unknown'))
+      assert_equal 200, last_response.status
+
+      deliver_boosts_webhook('not json')
       assert_equal 200, last_response.status
     end
     refute event_boost.reload.payment_completed?

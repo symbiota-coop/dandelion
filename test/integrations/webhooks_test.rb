@@ -21,7 +21,7 @@ class WebhooksTest < ActiveSupport::TestCase
     assert order.reload.payment_completed?
   end
 
-  test 'a checkout webhook not signed with the organisation\'s endpoint secret completes nothing' do
+  test 'a checkout webhook not signed with the organisation\'s endpoint secret, or not JSON, completes nothing' do
     create_organisation(stripe_endpoint_secret: 'whsec_test')
     create_event(prices: [10])
     order = create_incomplete_order(@event, value: 10, session_id: "cs_#{SecureRandom.hex(4)}")
@@ -31,6 +31,8 @@ class WebhooksTest < ActiveSupport::TestCase
     assert_equal 200, last_response.status
     header 'Stripe-Signature', nil
     post "/o/#{@organisation.slug}/stripe_webhook", payload
+    assert_equal 200, last_response.status
+    deliver_stripe_event(@organisation, 'not json')
     assert_equal 200, last_response.status
     refute order.reload.payment_completed?
 
