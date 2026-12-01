@@ -18,12 +18,28 @@ module Asn
   AUTOBLOCK_BOT_PCT_HIGH = 75
   AUTOBLOCK_BOT_PCT_HIGH_COUNTRIES = %w[SE GB].freeze
 
+  # The big companies' crawlers (link previews, search, ads) are never autoblocked. They're matched by number, as
+  # analytics and Radar each name a network their own way, and names change: Meta's 32934 is Meta Platforms, Inc. in
+  # analytics and FACEBOOK in Radar, so it was autoblocked while this list only named Facebook, Inc.
+  AUTOBLOCK_SKIP_ASNS = {
+    'Amazon' => %w[16509 14618],
+    'Google' => %w[15169 396982 19527],
+    'Meta' => %w[32934 63293 54115],
+    'Microsoft' => %w[8075 8068]
+  }.values.flatten.freeze
+
+  # And by name, for their other networks
   AUTOBLOCK_SKIP_ASN_DESCRIPTIONS = [
     'Amazon.com, Inc.',
     'Facebook, Inc.',
+    'Meta Platforms, Inc.',
     'Microsoft Corporation',
     'Google LLC'
   ].freeze
+
+  def self.skip_autoblock?(asn, description)
+    AUTOBLOCK_SKIP_ASNS.include?(asn.to_s) || skip_autoblock_for_description?(description)
+  end
 
   def self.skip_autoblock_for_description?(description)
     return false if description.nil? || description.to_s.strip.empty?
@@ -170,7 +186,7 @@ module Asn
         r['asn'].to_s != BASELINE_ASN.to_s &&
           r['count'] > baseline_count * listed_from &&
           !legit_asns.include?(r['asn'].to_s) &&
-          !skip_autoblock_for_description?(r['description'])
+          !skip_autoblock?(r['asn'], r['description'])
       end
       filtered = filtered.map { |r| r.merge('ratio' => r['count'].to_f / (baseline_count * threshold)) }.sort_by { |r| -r['count'] }
 
@@ -294,7 +310,7 @@ module Asn
     end
     puts "[ASN autoblock] scored #{scored.map { |asn, v| "#{asn}:#{v[:bot]}% bar=#{v[:bar]}% ratio=#{v[:ratio]}" }.join(', ')}"
     to_block = scored.select do |asn, v|
-      next false if skip_autoblock_for_description?(asn_names[asn])
+      next false if skip_autoblock?(asn, asn_names[asn])
 
       v[:bot] > v[:bar]
     end

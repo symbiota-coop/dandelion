@@ -110,6 +110,13 @@ class IntegrationsAsnBlockingTest < ActiveSupport::TestCase
     refute Asn.skip_autoblock_for_description?(' ')
   end
 
+  test 'the big companies are never autoblocked by number, whatever their networks are called' do
+    assert_equal true, Asn.skip_autoblock?(32_934, 'FACEBOOK')
+    assert_equal true, Asn.skip_autoblock?('15169', nil)
+    assert_equal true, Asn.skip_autoblock?('64500', 'Meta Platforms, Inc.')
+    assert_equal false, Asn.skip_autoblock?('64500', 'AS64500 network')
+  end
+
   test 'a window lists the ASNs over listed_from times the baseline, but not the baseline, legit ASNs or the big clouds' do
     rows = [
       row(BASELINE, 1000), row('111', 1600), row('222', 1400),
@@ -177,12 +184,23 @@ class IntegrationsAsnBlockingTest < ActiveSupport::TestCase
   end
 
   test 'autoblock never blocks the big clouds, by their analytics description or their Radar name' do
-    rows = [row(BASELINE, 1000), row('16509', 50_000, description: 'Amazon.com, Inc.'), row('8075', 50_000, description: 'MICROSOFT-CORP')]
-    with_cloudflare(rows: rows, bot: { '16509' => 100, '8075' => 100 }, details: { '8075' => ['US', 'Microsoft Corporation', 10] }) do |calls|
+    # Neither number is in AUTOBLOCK_SKIP_ASNS, so only their names stop them
+    rows = [row(BASELINE, 1000), row('64500', 50_000, description: 'Amazon.com, Inc.'), row('3598', 50_000, description: 'MICROSOFT-CORP')]
+    with_cloudflare(rows: rows, bot: { '64500' => 100, '3598' => 100 }, details: { '3598' => ['US', 'Microsoft Corporation', 10] }) do |calls|
       autoblock
 
       assert_empty calls[:patches]
-      assert_equal ['8075'], calls[:radar]
+      assert_equal ['3598'], calls[:radar]
+    end
+  end
+
+  test 'autoblock never blocks Meta, named Meta Platforms, Inc. in analytics and FACEBOOK in Radar' do
+    rows = [row(BASELINE, 1000), row('32934', 50_000, description: 'Meta Platforms, Inc.'), row('64500', 50_000)]
+    with_cloudflare(rows: rows, bot: { '32934' => 100, '64500' => 100 }, details: { '32934' => ['US', 'FACEBOOK', 10] }) do |calls|
+      autoblock
+
+      assert_equal [{ 'expression' => '(ip.src.asnum eq 1) or (ip.src.asnum eq 64500)', 'action' => 'block', 'description' => 'Blocked ASNs' }], calls[:patches]
+      assert_equal ['64500'], calls[:radar]
     end
   end
 
