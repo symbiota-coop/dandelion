@@ -212,6 +212,23 @@ class EventBoostsTest < ActiveSupport::TestCase
     assert_equal one_hour.length, commands.length
   end
 
+  test "an hour's stats count an event starting after local midnight but before UTC midnight, as the listing does" do
+    Time.use_zone('Australia/Sydney') do
+      day = Time.zone.now.to_date + 5
+      create_event(prices: [0], start_time: day.in_time_zone + 9.hours, end_time: day.in_time_zone + 11.hours)
+      slot_start = day.in_time_zone + 7.hours
+      assert_operator @event.start_time.utc.to_date, :<, day
+      FactoryBot.create(:event_boost, event: @event, start_time: slot_start, hours: 1, hourly_amount: 10)
+
+      assert_equal [@event.id], EventBoost.active_at(slot_start + 30.minutes).pluck(:event_id)
+      assert_includes Event.live.publicly_visible.future(day).pluck(:id), @event.id
+      stats = EventBoost.pool_hour_stats(@event, slot_start: slot_start)
+      assert_equal Money.new(1000, 'GBP'), stats[:event_weight]
+      assert_equal Money.new(1000, 'GBP'), stats[:pool_total]
+      assert_in_delta 1.0, stats[:share]
+    end
+  end
+
   def boost_params(hourly_amount:)
     {
       start_time: (Time.zone.now.beginning_of_hour + 2.hours).strftime('%Y-%m-%d %H:%M'),
