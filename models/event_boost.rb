@@ -120,8 +120,9 @@ class EventBoost
 
     slot_starts.map do |slot_start|
       time = slot_start + 30.minutes
-      # As Event.future(time.to_date) compares
-      from = time.to_date.mongoize
+      # As Event.future(time.to_date) compares: Mongoid casts a Date queried against a Time field to midnight in Time.zone,
+      # not UTC midnight (Date#mongoize), so an event after local midnight but before UTC midnight still counts
+      from = time.to_date.in_time_zone
       slot_boosts = boosts.select do |boost|
         event_start_time = event_start_times[boost.event_id]
         boost.start_time <= time && boost.end_time > time && event_start_time && event_start_time >= from
