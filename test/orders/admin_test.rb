@@ -196,6 +196,32 @@ class OrdersAdminTest < ActiveSupport::TestCase
     assert page.has_no_select? 'order_event_id', with_options: [@event.summary]
   end
 
+  test 'the transfer page says so when there is no other event to transfer to, rather than offering an empty form' do
+    create_complete_order
+    sign_in(@account)
+
+    visit "/orders/#{@order.id}/transfer"
+    assert page.has_content? "There are no other upcoming events of #{@event.organisation.name} that you admin"
+    assert page.has_no_button? 'Update order'
+  end
+
+  test "an order can't be transferred without an event to transfer it to" do
+    create_complete_order_with_ticket
+    create_event(prices: [0], as: :new_event)
+    sign_in_with_rack(@account)
+
+    post "/orders/#{@order.id}/transfer"
+    assert_equal 404, last_response.status
+    assert_equal @event.id, Order.find(@order.id).event_id
+    assert_equal @event.id, Ticket.find(@ticket.id).event_id
+    refute Order.find(@order.id).transferred
+    assert_equal 0, queued_ticket_emails
+
+    post "/orders/#{@order.id}/transfer", order: { event_id: @new_event.id }
+    assert last_response.redirect?
+    assert_equal @new_event.id, Order.find(@order.id).event_id
+  end
+
   test "an order can't be transferred to an event its admin doesn't admin, or of another organisation" do
     covers_route 'POST /orders/:id/transfer'
     create_complete_order_with_ticket

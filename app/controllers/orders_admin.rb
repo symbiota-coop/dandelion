@@ -138,7 +138,9 @@ Dandelion::App.controller do
     @event = @order.event
     @organisation = @event.organisation
     event_admins_only!
-    new_event = @event.organisation.events.find(params[:order][:event_id]) || not_found
+    # The form sends no event when there's none to offer
+    not_found unless (new_event_id = params.dig(:order, :event_id)).present?
+    new_event = @event.organisation.events.find(new_event_id) || not_found
     halt 403 unless event_admin?(new_event)
     @order.set(transferred: true)
     @order.set(event_id: new_event.id)
