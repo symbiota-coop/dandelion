@@ -8,11 +8,11 @@ module EventScopes
           EventTag.and(:name.in => %w[course courses]).pluck(:id)).pluck(:event_id))
     end
 
-    def future(from = Date.today)
+    def future(from = Time.zone.today)
       self.and(:start_time.gte => from).order('start_time asc')
     end
 
-    def future_and_current(from = Date.today)
+    def future_and_current(from = Time.zone.today)
       self.and('$or' => [
                  { start_time: { '$gte' => from } },
                  { end_time: { '$gte' => from }, show_after_start_time: true }
@@ -20,7 +20,7 @@ module EventScopes
     end
 
     # Only use behind an organisation-, activity-, or local-group-scoped relation chain. Prefer future / future_and_current elsewhere
-    def future_current_evergreen(from = Date.today)
+    def future_current_evergreen(from = Time.zone.today)
       self.and('$or' => [
                  { start_time: { '$gte' => from } },
                  { end_time: { '$gte' => from }, show_after_start_time: true },
@@ -28,11 +28,11 @@ module EventScopes
                ]).order('start_time asc')
     end
 
-    def past(from = Date.today)
+    def past(from = Time.zone.today)
       self.and(:start_time.lt => from, :evergreen => false).order('start_time desc')
     end
 
-    def finished(from = Date.today)
+    def finished(from = Time.zone.today)
       self.and(:end_time.lt => from, :evergreen => false).order('start_time desc')
     end
 
@@ -64,23 +64,24 @@ module EventScopes
       self.and(:location.ne => 'Online')
     end
 
-    def trending(from = Date.today, limit: 100)
+    def trending(from = Time.zone.today, limit: 100)
       ids = trending_ids(from, limit: limit)
       without(:voyage_embedding, :extra_info_for_ticket_email).with_key_includes.in_id_order(ids)
     end
 
     # The ids of upcoming homepage events (within the current scope), most trending first
-    def trending_ids(from = Date.today, limit: 100)
+    def trending_ids(from = Time.zone.today, limit: 100)
       base_query = if self == Event
                      live.publicly_visible.browsable.future(from).and(has_image: true).and(hidden_from_homepage: false)
                    else
                      self
                    end
 
+      # The raw aggregate would send a Date as UTC midnight, so from is taken to midnight in Time.zone, as future(from) is.
       # Counts the week's paid orders by event, then ranks the few events that have any, rather than looking up the
       # orders of every upcoming event (about 5,000, for the homepage)
       recent_order_counts = Order.collection.aggregate([
-                                                         { '$match' => { 'deleted_at' => nil, 'payment_completed' => true, 'created_at' => { '$gt' => from - 1.week } } },
+                                                         { '$match' => { 'deleted_at' => nil, 'payment_completed' => true, 'created_at' => { '$gt' => from.in_time_zone - 1.week } } },
                                                          { '$group' => { '_id' => '$event_id', 'count' => { '$sum' => 1 } } }
                                                        ]).to_h { |row| [row['_id'], row['count']] }
 

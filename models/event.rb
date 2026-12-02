@@ -236,28 +236,30 @@ class Event
     (feedback_questions_a + questions_from_feedbacks).uniq
   end
 
-  def future?(from = Date.today)
+  # Ruby compares a Date with a time as UTC midnight, so each of these takes it to midnight in Time.zone, as Event.future
+  # and the other scopes do when Mongoid casts the Date for the query
+  def future?(from = Time.zone.today)
     return true if evergreen?
 
-    start_time >= from
+    start_time >= from.in_time_zone
   end
 
-  def past?(from = Date.today)
+  def past?(from = Time.zone.today)
     return false if evergreen?
 
-    start_time < from
+    start_time < from.in_time_zone
   end
 
-  def started?(from = Date.today)
+  def started?(from = Time.zone.today)
     return false if evergreen?
 
-    from >= start_time
+    from.in_time_zone >= start_time
   end
 
-  def finished?(from = Date.today)
+  def finished?(from = Time.zone.today)
     return false if evergreen?
 
-    end_time < from
+    end_time < from.in_time_zone
   end
 
   def online?

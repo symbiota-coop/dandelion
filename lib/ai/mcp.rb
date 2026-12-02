@@ -246,7 +246,7 @@ module Dandelion
 
       return ::MCP::Tool::Response.new([{ type: 'text', text: 'Organisation not found' }], error: true) unless organisation
 
-      from_date = from.present? ? parse_date(from) : Date.today
+      from_date = from.present? ? parse_date(from) : Time.zone.today
       to_date = to.present? ? parse_date(to) : nil
       return ::MCP::Tool::Response.new([{ type: 'text', text: 'Invalid from or to date format' }], error: true) if (from.present? && from_date.nil?) || (to.present? && to_date.nil?)
 

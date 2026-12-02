@@ -25,7 +25,7 @@ Dandelion::App.controller do
   get '/o/:slug/events', provides: %i[html ics json] do
     @organisation = organisation_from_params
     @events = @organisation.events_including_cohosted.hinted(Event::HOSTS_INDEX).publicly_visible
-    @from = params[:from] ? parse_date(params[:from]) : Date.today
+    @from = params[:from] ? parse_date(params[:from]) : Time.zone.today
     @to = params[:to] ? parse_date(params[:to]) : nil
     @events = apply_events_order(@events)
     @events = apply_geo_filter(@events)
@@ -118,7 +118,7 @@ Dandelion::App.controller do
   get '/o/:slug/events/stats', provides: %i[html csv] do
     @organisation = organisation_from_params
     organisation_admins_or_event_managers_only!
-    @from = params[:from] ? parse_date(params[:from]) : Date.today
+    @from = params[:from] ? parse_date(params[:from]) : Time.zone.today
     @to = params[:to] ? parse_date(params[:to]) : nil
     @start_or_end = (params[:start_or_end] == 'end' ? 'end' : 'start')
     @events = params[:deleted] || params[:exclude_co_hosted] ? @organisation.events : @organisation.events_including_cohosted

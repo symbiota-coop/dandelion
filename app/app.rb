@@ -153,7 +153,7 @@ module Dandelion
         # not signed in
         400
       else
-        @from = Date.today
+        @from = Time.zone.today
         @events_search_order = 'trending'
         @no_content_padding_bottom = true
         @accounts = []

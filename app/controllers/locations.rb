@@ -9,7 +9,7 @@ Dandelion::App.controller do
     @view_params = %w[near online]
 
     @events = Event.live.publicly_visible.browsable
-    @from = params[:from] ? parse_date(params[:from]) : Date.today
+    @from = params[:from] ? parse_date(params[:from]) : Time.zone.today
     @to = params[:to] ? parse_date(params[:to]) : nil
 
     @events = if @location.online?

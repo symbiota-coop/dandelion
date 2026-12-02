@@ -3,7 +3,7 @@
 Dandelion::App.helpers do
   # Its events stats page, filtered by the form above it
   def subgroup_event_stats_page(subgroup)
-    @from = params[:from] ? parse_date(params[:from]) : Date.today
+    @from = params[:from] ? parse_date(params[:from]) : Time.zone.today
     @to = params[:to] ? parse_date(params[:to]) : nil
     @start_or_end = (params[:start_or_end] == 'end' ? 'end' : 'start')
     @events = subgroup.events.without_heavy_fields

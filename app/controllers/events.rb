@@ -1,7 +1,7 @@
 Dandelion::App.controller do
   get '/events', provides: %i[html ics json] do
     @events = Event.live.publicly_visible
-    @from = params[:from] ? parse_date(params[:from]) : Date.today
+    @from = params[:from] ? parse_date(params[:from]) : Time.zone.today
     @to = params[:to] ? parse_date(params[:to]) : nil
 
     content_type = (parts = URI(request.url).path.split('.')

@@ -107,7 +107,7 @@ Dandelion::App.helpers do
       EventIds.new(sampled_ids)
     when 'trending'
       # from is nil when ?from= isn't a date, and trending counts the week's orders back from it
-      EventIds.new(events.trending_ids(from || Date.today))
+      EventIds.new(events.trending_ids(from || Time.zone.today))
     else
       events
     end

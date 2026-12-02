@@ -310,6 +310,66 @@ class EventListingsTest < ActiveSupport::TestCase
     @secret_event.set(secret: true)
   end
 
+  SYDNEY = 'Australia/Sydney'.freeze
+
+  # At 7 a.m. on 7 December in Sydney, still 6 December in UTC: an event that ended yesterday afternoon in Sydney, and
+  # one this morning
+  def travel_to_sydney_morning(&)
+    sydney = Time.find_zone!(SYDNEY)
+    travel_to(sydney.local(2026, 12, 7, 7)) do
+      assert_equal Date.new(2026, 12, 6), Time.now.utc.to_date
+      create_event(as: :yesterday_event, start_time: sydney.local(2026, 12, 6, 13), end_time: sydney.local(2026, 12, 6, 15))
+      create_event(as: :today_event, start_time: sydney.local(2026, 12, 7, 9), end_time: sydney.local(2026, 12, 7, 11))
+      [@yesterday_event, @today_event].each { |event| event.set(browsable: true) }
+      yield
+    end
+  end
+
+  test "upcoming events start from the viewer's today, at midnight where they are, not the server's" do
+    covers_route 'GET /events'
+    travel_to_sydney_morning do
+      @account.set(time_zone: SYDNEY)
+      sign_in_with_rack(@account)
+      assert_equal [@today_event.id.to_s], map_event_ids
+    end
+  end
+
+  test "an event is future, past, started and finished by midnight where the viewer is, as the listing's query counts it" do
+    travel_to_sydney_morning do
+      Time.use_zone(SYDNEY) do
+        today = Time.zone.today
+        assert_equal Date.new(2026, 12, 7), today
+        assert_equal [@today_event.id], Event.and(:id.in => [@yesterday_event.id, @today_event.id]).future.pluck(:id)
+        assert_equal [@today_event.id], Event.and(:id.in => [@yesterday_event.id, @today_event.id]).future(today).pluck(:id)
+
+        assert_equal true, @today_event.reload.future?
+        assert_equal true, @today_event.future?(today)
+        assert_equal false, @today_event.past?(today)
+        assert_equal false, @yesterday_event.reload.future?
+        assert_equal true, @yesterday_event.past?
+        assert_equal true, @yesterday_event.started?
+        assert_equal true, @yesterday_event.finished?
+        assert_equal false, @today_event.started?
+        assert_equal false, @today_event.finished?
+      end
+    end
+  end
+
+  test "trending counts a week's orders back from midnight where the viewer is" do
+    Time.use_zone(SYDNEY) do
+      day = Time.zone.today + 10
+      create_event(as: :ordered, start_time: day.in_time_zone + 1.week, end_time: day.in_time_zone + 1.week + 2.hours)
+      create_event(as: :sooner, start_time: day.in_time_zone + 1.day, end_time: day.in_time_zone + 1.day + 2.hours)
+      [@ordered, @sooner].each { |event| event.set(browsable: true, has_image: true, hidden_from_homepage: false) }
+      # Early on the morning a week before, in Sydney: still the day before in UTC
+      created_at = (day - 7).in_time_zone + 5.hours
+      assert_operator created_at.utc.to_date, :<, day - 7
+      Order.create!(event: @ordered, account: FactoryBot.create(:account), value: 10, payment_completed: true, currency: 'GBP').set(created_at: created_at)
+
+      assert_equal [@ordered.id, @sooner.id], Event.and(:id.in => [@ordered.id, @sooner.id]).trending_ids(day)
+    end
+  end
+
   def map_event_ids(params = {})
     get '/events.json', { west: 17, south: 59, east: 19, north: 60 }.merge(params)
     assert_equal 200, last_response.status
