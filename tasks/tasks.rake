@@ -62,8 +62,8 @@ namespace :late do
         Ticket.refresh_home_page_stats!
       end
       Errand.step('generate Dandelion Daily') do
-        Daily.publish(Date.today)
-        Daily.locations.each { |location| Daily.publish(Date.today, location: location) }
+        Daily.publish(Daily.today)
+        Daily.locations.each { |location| Daily.publish(Daily.today, location: location) }
       end
       Errand.step('create organisation edges') do
         OrganisationEdge.delete_all

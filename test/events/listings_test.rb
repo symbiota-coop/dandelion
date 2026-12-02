@@ -88,7 +88,7 @@ class EventListingsTest < ActiveSupport::TestCase
   test 'events stats CSV reads every event with the same queries, however many events there are' do
     create_stats_event(:event1)
     sign_in_with_rack(@account)
-    one_event_commands = mongo_commands_during { get "/o/#{@organisation.slug}/events/stats.csv", from: Date.today.to_s }.size
+    one_event_commands = mongo_commands_during { get "/o/#{@organisation.slug}/events/stats.csv", from: Time.zone.today.to_s }.size
     body = last_response.body
     row = CSV.parse(body, headers: true).first
     assert_equal 'Coco Ordinator', row['coordinator']
@@ -103,7 +103,7 @@ class EventListingsTest < ActiveSupport::TestCase
 
     create_stats_event(:event2)
     create_stats_event(:event3)
-    three_event_commands = mongo_commands_during { get "/o/#{@organisation.slug}/events/stats.csv", from: Date.today.to_s }.size
+    three_event_commands = mongo_commands_during { get "/o/#{@organisation.slug}/events/stats.csv", from: Time.zone.today.to_s }.size
     body = last_response.body
     assert_equal 3, CSV.parse(body, headers: true).size
     assert_equal one_event_commands, three_event_commands
@@ -118,7 +118,7 @@ class EventListingsTest < ActiveSupport::TestCase
     end
     share_revenue.call(create_stats_event(:event1))
     sign_in_with_rack(@account)
-    one_event_commands = mongo_commands_during { get "/o/#{@organisation.slug}/events/stats.csv", from: Date.today.to_s }.size
+    one_event_commands = mongo_commands_during { get "/o/#{@organisation.slug}/events/stats.csv", from: Time.zone.today.to_s }.size
     body = last_response.body
     # £5 of the £10 tickets, less the sharer's part of the £3 credit: £3 × (£10 / £15) × 0.5 = £1
     # Then what Stripe reports: nothing, as the charge has no application fee to split it by
@@ -126,7 +126,7 @@ class EventListingsTest < ActiveSupport::TestCase
 
     share_revenue.call(create_stats_event(:event2))
     share_revenue.call(create_stats_event(:event3))
-    three_event_commands = mongo_commands_during { get "/o/#{@organisation.slug}/events/stats.csv", from: Date.today.to_s }.size
+    three_event_commands = mongo_commands_during { get "/o/#{@organisation.slug}/events/stats.csv", from: Time.zone.today.to_s }.size
     body = last_response.body
     assert_equal 3, CSV.parse(body, headers: true).size
     assert_equal one_event_commands, three_event_commands
@@ -141,11 +141,11 @@ class EventListingsTest < ActiveSupport::TestCase
     coordinator.set(image_uid: Dragonfly.app.store(File.binread('app/assets/images/test-event.jpg')))
     DragonflyJob.create!(signature: coordinator.image.thumb('400x400#').signature, uid: Dragonfly.app.store(File.binread('app/assets/images/test-event.jpg')))
     sign_in_with_rack(@account)
-    one_event_page_commands = mongo_commands_during { get "/o/#{@organisation.slug}/events/stats", from: Date.today.to_s }.size
+    one_event_page_commands = mongo_commands_during { get "/o/#{@organisation.slug}/events/stats", from: Time.zone.today.to_s }.size
     page = last_response.body
-    assert_includes page, %(data-pagelet-url="/o/#{@organisation.slug}/events/stats?from=#{Rack::Utils.escape(Date.today.to_s)}&amp;table=1")
+    assert_includes page, %(data-pagelet-url="/o/#{@organisation.slug}/events/stats?from=#{Rack::Utils.escape(Time.zone.today.to_s)}&amp;table=1")
     refute_includes page, '1/1 tickets sold'
-    one_event_commands = mongo_commands_during { get "/o/#{@organisation.slug}/events/stats", from: Date.today.to_s, table: 1 }.size
+    one_event_commands = mongo_commands_during { get "/o/#{@organisation.slug}/events/stats", from: Time.zone.today.to_s, table: 1 }.size
     body = last_response.body
     assert_includes body, 'Coco Ordinator'
     assert_includes body, 'Fay Cilitator'
@@ -157,9 +157,9 @@ class EventListingsTest < ActiveSupport::TestCase
 
     create_stats_event(:event2)
     create_stats_event(:event3)
-    three_event_page_commands = mongo_commands_during { get "/o/#{@organisation.slug}/events/stats", from: Date.today.to_s }.size
+    three_event_page_commands = mongo_commands_during { get "/o/#{@organisation.slug}/events/stats", from: Time.zone.today.to_s }.size
     assert_equal one_event_page_commands, three_event_page_commands
-    three_event_commands = mongo_commands_during { get "/o/#{@organisation.slug}/events/stats", from: Date.today.to_s, table: 1 }.size
+    three_event_commands = mongo_commands_during { get "/o/#{@organisation.slug}/events/stats", from: Time.zone.today.to_s, table: 1 }.size
     body = last_response.body
     assert_equal 3, body.scan('1 response').size
     assert_equal one_event_commands, three_event_commands
@@ -186,11 +186,11 @@ class EventListingsTest < ActiveSupport::TestCase
     create_event(as: :event3, name: 'Locked stats event', prices: [0], locked: true)
     sign_in_with_rack(@account)
 
-    get "/o/#{@organisation.slug}/events/stats", from: Date.today.to_s, table: 1
+    get "/o/#{@organisation.slug}/events/stats", from: Time.zone.today.to_s, table: 1
     assert_equal 200, last_response.status
     ['Open stats event', 'Secret stats event', 'Locked stats event'].each { |name| assert_includes last_response.body, name }
 
-    get "/o/#{@organisation.slug}/events/stats.csv", from: Date.today.to_s
+    get "/o/#{@organisation.slug}/events/stats.csv", from: Time.zone.today.to_s
     assert_equal ['Locked stats event', 'Open stats event', 'Secret stats event'], CSV.parse(last_response.body, headers: true).map { |row| row['name'] }.sort
   end
 

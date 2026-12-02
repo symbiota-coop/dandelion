@@ -34,7 +34,7 @@ class StripeCharge
     Money.new(amount, currency).format(no_cents_if_whole: true)
   end
 
-  def self.transfer(organisation, from: 1.week.ago, to: Date.today - 1)
+  def self.transfer(organisation, from: 1.week.ago, to: Time.now.utc.to_date - 1)
     return if from >= to
 
     puts "transferring charges for #{organisation.slug} from #{from} to #{to}"

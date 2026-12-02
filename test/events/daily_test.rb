@@ -19,7 +19,7 @@ class EventsDailyTest < ActiveSupport::TestCase
 
   # Daily.publish with the model answering each story by linking every event it was given (as the instructions ask),
   # or with answer if given. Returns the prompts, keyed by the article's title
-  def publish(date = Date.today, location: nil, answer: :links)
+  def publish(date = Daily.today, location: nil, answer: :links)
     prompts = {}
     chat = lambda do |prompt, **|
       title = Daily::ARTICLES.detect { |article| prompt.start_with?(article[:prompt]) }[:title]
@@ -63,7 +63,7 @@ class EventsDailyTest < ActiveSupport::TestCase
   # Which events each story is told from
 
   test "today's story is told from the day's public events, never secret, locked or deleted ones" do
-    today = Date.today
+    today = Daily.today
     public_event('Sound Bath', noon(today))
     public_event('Secret Supper', noon(today), as: :secret, secret: true)
     public_event('Locked Circle', noon(today), as: :locked, locked: true)
@@ -82,7 +82,7 @@ class EventsDailyTest < ActiveSupport::TestCase
   end
 
   test "today is the day in the site's time zone, not UTC" do
-    today = Date.today
+    today = Daily.today
     midnight = Time.zone.local(today.year, today.month, today.day)
     public_event('Just After Midnight', midnight + 30.minutes) # the evening before, in UTC
     public_event('Just Before Midnight', midnight - 30.minutes, as: :before)
@@ -94,7 +94,7 @@ class EventsDailyTest < ActiveSupport::TestCase
   end
 
   test "an event without a description isn't in today's or the recently listed story" do
-    today = Date.today
+    today = Daily.today
     public_event('Described', noon(today))
     public_event('Undescribed', noon(today), as: :undescribed, description: nil)
     Event.unscoped.update_all(created_at: noon(today - 1))
@@ -108,7 +108,7 @@ class EventsDailyTest < ActiveSupport::TestCase
   end
 
   test 'the recently listed story is from the public events listed the day before' do
-    today = Date.today
+    today = Daily.today
     public_event('Listed Yesterday', noon(today + 10))
     public_event('Listed Today', noon(today + 11), as: :listed_today)
     public_event('Listed Earlier', noon(today + 12), as: :listed_earlier)
@@ -123,7 +123,7 @@ class EventsDailyTest < ActiveSupport::TestCase
   end
 
   test 'the feedback report is from the answers given on public events that ended two days before' do
-    today = Date.today
+    today = Daily.today
     attendee = FactoryBot.create(:account)
     public_event('Ended Two Days Ago', noon(today - 2) - 2.hours)
     public_event('Ended Yesterday', noon(today - 1) - 2.hours, as: :yesterday)
@@ -142,7 +142,7 @@ class EventsDailyTest < ActiveSupport::TestCase
   end
 
   test 'the trending story is from upcoming public events with an image, trending ones first' do
-    today = Date.today
+    today = Daily.today
     public_event('Soonest', noon(today + 1), has_image: true)
     public_event('Trending Later', noon(today + 20), as: :trending, has_image: true, trending: true)
     public_event('No Image', noon(today + 1), as: :no_image)
@@ -158,7 +158,7 @@ class EventsDailyTest < ActiveSupport::TestCase
   # Publishing
 
   test "the edition is kept once a day: running late:errands again doesn't write it again" do
-    today = Date.today
+    today = Daily.today
     public_event('Sound Bath', noon(today))
 
     assert_equal ["Today's events"], publish(today).keys
@@ -171,13 +171,13 @@ class EventsDailyTest < ActiveSupport::TestCase
   end
 
   test 'a day with no events still gets a main edition, with no stories' do
-    publish(Date.today)
+    publish(Daily.today)
 
-    assert_equal [], Daily.edition(Date.today)['articles']
+    assert_equal [], Daily.edition(Daily.today)['articles']
   end
 
   test "an edition the model didn't write a story for isn't kept, so the next run tries again" do
-    today = Date.today
+    today = Daily.today
     public_event('Sound Bath', noon(today))
 
     reported = []
@@ -194,7 +194,7 @@ class EventsDailyTest < ActiveSupport::TestCase
   # Location editions
 
   test "a location's edition is from the public events in its area, and only on a day with news" do
-    today = Date.today
+    today = Daily.today
     location = create_location
     Geocoder::Lookup::Test.add_stub('Berlin, Germany', [{ 'coordinates' => [52.52, 13.405] }])
     public_event('Stockholm Sauna', noon(today))
@@ -222,7 +222,7 @@ class EventsDailyTest < ActiveSupport::TestCase
   end
 
   test 'the online edition is from online events, and a location without a Signal group gets none' do
-    today = Date.today
+    today = Daily.today
     online = create_location(name: 'Online')
     public_event('Zoom Circle', noon(today), location: 'Online')
     public_event('Stockholm Sauna', noon(today), as: :in_person)
@@ -241,7 +241,7 @@ class EventsDailyTest < ActiveSupport::TestCase
   # Facilitator of the day
 
   test 'facilitator of the day has a photo, 20 feedbacks and facilitated in the last year, and for a location, there' do
-    public_event('Sound Bath', noon(Date.today + 1))
+    public_event('Sound Bath', noon(Daily.today + 1))
     facilitator = create_qualifying_facilitator(@event)
     create_qualifying_facilitator(@event, name: 'No Photo').set(has_image: false)
     create_qualifying_facilitator(@event, name: 'Few Feedbacks').set(event_feedbacks_as_facilitator_count: 19)
@@ -255,13 +255,13 @@ class EventsDailyTest < ActiveSupport::TestCase
 
   test "someone who hid their profile is never facilitator of the day, nor shown as one once they've hidden it" do
     covers_route 'GET /daily'
-    public_event('Sound Bath', noon(Date.today + 1))
+    public_event('Sound Bath', noon(Daily.today + 1))
     facilitator = create_qualifying_facilitator(@event, name: 'Fay Cilitator')
     create_qualifying_facilitator(@event, name: 'Hidden Facilitator', hidden: true)
 
     10.times { assert_equal facilitator.id.to_s, Daily.facilitator_id }
 
-    stash_edition(Date.today, facilitator_id: facilitator.id.to_s)
+    stash_edition(Daily.today, facilitator_id: facilitator.id.to_s)
     facilitator.set(hidden: true)
     get '/daily'
     assert_equal 200, last_response.status
@@ -273,7 +273,7 @@ class EventsDailyTest < ActiveSupport::TestCase
   # The page
 
   test 'the page shows the latest edition by default, its stories linking their events, with arrows between editions' do
-    today = Date.today
+    today = Daily.today
     public_event('Sound Bath', noon(today))
     public_event('Secret Supper', noon(today), as: :secret, secret: true)
     facilitator = create_qualifying_facilitator(@event, name: 'Fay Cilitator')
@@ -299,9 +299,9 @@ class EventsDailyTest < ActiveSupport::TestCase
   end
 
   test "today's page says it's still at the printers until it's out" do
-    stash_edition(Date.today - 1)
+    stash_edition(Daily.today - 1)
 
-    visit "/daily?date=#{Date.today.strftime('%Y-%m-%d')}"
+    visit "/daily?date=#{Daily.today.strftime('%Y-%m-%d')}"
 
     assert page.has_content?('Still at the printers')
     click_on 'Read the latest Daily'
@@ -309,7 +309,7 @@ class EventsDailyTest < ActiveSupport::TestCase
   end
 
   test "a location's page shows its edition, the other editions out that day and the main Daily's" do
-    today = Date.today
+    today = Daily.today
     stockholm = create_location
     malmo = create_location(name: 'Malmo')
     stash_edition(today, location: stockholm, articles: [{ 'title' => "Today's events", 'summary' => 'Saunas all round.' }])
@@ -330,13 +330,13 @@ class EventsDailyTest < ActiveSupport::TestCase
 
   test "a past date with no edition is a 404, a future one isn't indexed, and an unknown location's page is a 404" do
     covers_route 'GET /daily/:name'
-    stash_edition(Date.today - 1)
+    stash_edition(Daily.today - 1)
 
-    get "/daily?date=#{(Date.today - 2).strftime('%Y-%m-%d')}"
+    get "/daily?date=#{(Daily.today - 2).strftime('%Y-%m-%d')}"
     assert_equal 404, last_response.status
     assert_includes last_response.body, 'Not available'
 
-    get "/daily?date=#{(Date.today + 1).strftime('%Y-%m-%d')}"
+    get "/daily?date=#{(Daily.today + 1).strftime('%Y-%m-%d')}"
     assert_equal 200, last_response.status
     assert_equal 'noindex', last_response.headers['X-Robots-Tag']
 

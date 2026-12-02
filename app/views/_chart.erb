@@ -9,7 +9,7 @@
       # Start from months_ago instead of scanning entire collection
       earliest = months_ago.months.ago.to_date
       months = [Date.new(earliest.year, earliest.month, 1)]
-      months << (months.last + 1.month) while months.last < Date.new(Date.today.year, Date.today.month, 1)
+      months << (months.last + 1.month) while months.last < Date.new(Time.now.utc.to_date.year, Time.now.utc.to_date.month, 1)
 
       range_start = months.first
       range_end = (months.last + 1.month)
@@ -41,8 +41,8 @@
 
     if defined?(make_projection)
       current_month_value = data.values.last
-      days_in_month = Date.new(Date.today.year, Date.today.month, -1).day
-      days_passed = Date.today.day
+      days_in_month = Date.new(Time.now.utc.to_date.year, Time.now.utc.to_date.month, -1).day
+      days_passed = Time.now.utc.to_date.day
       projected_value = (current_month_value.to_f / days_passed * days_in_month).round
       projection = [projected_value - current_month_value, 0].max
     end

@@ -128,7 +128,7 @@ class AccountProfileValidationTest < ActiveSupport::TestCase
     account = FactoryBot.create(:account)
     edit_profile(account)
 
-    [Date.tomorrow, Date.today].each do |date|
+    [Date.tomorrow, Time.zone.today].each do |date|
       execute_script "document.getElementById('account_date_of_birth')._flatpickr.setDate(#{date.iso8601.to_json})"
       save_profile
       assert_profile_refused 'Date of birth is invalid'

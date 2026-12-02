@@ -1,6 +1,6 @@
 # The Dandelion Daily (/daily): each date's AI-written articles and facilitator of the day, worked out once and kept
 # in a Stash. Each Location with a Signal group has its own edition too (/daily/:name), from the events in
-# its area. Only late:errands makes them, with Daily.publish(Date.today) and Daily.publish(Date.today, location:);
+# its area. Only late:errands makes them, with Daily.publish(Daily.today) and Daily.publish(Daily.today, location:);
 # the pages just show what's been kept
 module Daily
   class GenerationFailed < StandardError; end
@@ -85,9 +85,15 @@ module Daily
     (date - FIRST_DATE).to_i + 1 if date >= FIRST_DATE
   end
 
+  # Today's edition's date. Editions are site-wide, so dated in UTC, the same for every reader (and as late:errands
+  # has always published them), not by Time.zone, which is the reader's
+  def self.today
+    Time.now.utc.to_date
+  end
+
   # The latest date with an edition, up to today
   def self.latest_date(location: nil)
-    date_of(Stash.and(:key.gt => prefix(location), :key.lte => key(Date.today, location: location)).order(key: -1), location)
+    date_of(Stash.and(:key.gt => prefix(location), :key.lte => key(today, location: location)).order(key: -1), location)
   end
 
   # The nearest dates either side of date with an edition, for the arrows. Forward goes to today if no later
@@ -97,9 +103,9 @@ module Daily
   end
 
   def self.next_date(date, location: nil)
-    return if date >= Date.today
+    return if date >= today
 
-    date_of(Stash.and(:key.gt => key(date, location: location), :key.lte => key(Date.today, location: location)).order(key: 1), location) || Date.today
+    date_of(Stash.and(:key.gt => key(date, location: location), :key.lte => key(today, location: location)).order(key: 1), location) || today
   end
 
   def self.date_of(stashes, location)

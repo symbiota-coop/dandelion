@@ -164,7 +164,7 @@ class StatsPagesTest < ActiveSupport::TestCase
     create_event(name: 'Recent Event')
     donate_at_checkout(@event, 5, at: 1.month.ago)
     sign_in_with_rack(FactoryBot.create(:account, admin: true))
-    defaults = [3.months.ago.to_date, Date.today].map { |date| %(value="#{date.iso8601}") }
+    defaults = [3.months.ago.utc.to_date, Time.now.utc.to_date].map { |date| %(value="#{date.iso8601}") }
 
     { '/stats/donations' => '1 event raised', '/stats/organisations' => '1 organisation sold' }.each do |path, summary|
       ['from=', 'to=', 'from=not-a-date', 'to=not-a-date', 'from[x]=1'].each do |query|

@@ -89,7 +89,7 @@ Dandelion::App.helpers do
     end
   end
 
-  def next_sabbat(date = Date.today)
+  def next_sabbat(date = Time.zone.today)
     today = date.is_a?(Date) ? date : date.to_date
     entry = festival_timeline((today.year - 1)..(today.year + 1)).find { |e| e[:date] >= today }
     [entry[:date], entry[:festival]]

@@ -28,7 +28,7 @@ class StripeTransaction
     Money.new(fee * 100, currency)
   end
 
-  def self.transfer(organisation, from: 1.week.ago, to: Date.today - 1)
+  def self.transfer(organisation, from: 1.week.ago, to: Time.now.utc.to_date - 1)
     return if from >= to
 
     puts "transferring transactions for #{organisation.slug} from #{from} to #{to}"

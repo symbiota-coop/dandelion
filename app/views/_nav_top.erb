@@ -22,7 +22,7 @@
 
 <%
   sabbat_date, sabbat = next_sabbat
-  sabbat_plain = sabbat_date == Date.today ? "Happy #{sabbat[:name]}!" : "#{distance_of_time_in_words(Date.today, sabbat_date)} until #{sabbat[:name]}"
+  sabbat_plain = sabbat_date == Time.zone.today ? "Happy #{sabbat[:name]}!" : "#{distance_of_time_in_words(Time.zone.today, sabbat_date)} until #{sabbat[:name]}"
   almanac_tooltip = "#{moon_name} · #{sabbat_plain}"
 %>
 <style>

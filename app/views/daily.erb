@@ -62,7 +62,7 @@
   <% if @edition %>
     <%= partial :daily %>
   <% else %>
-    <% out_soon = @date >= Date.today %>
+    <% out_soon = @date >= Daily.today %>
     <div class="empty-notice">
       <div class="empty-notice-icon">
         <i class="bi <%= out_soon ? 'bi-printer' : 'bi-newspaper' %>"></i>

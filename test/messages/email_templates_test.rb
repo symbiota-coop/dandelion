@@ -153,7 +153,7 @@ class MessagesEmailTemplatesTest < ActiveSupport::TestCase
   def organisationship_with_donation
     create_organisation
     @organisation.organisationships.create!(account: attendee, monthly_donation_method: 'Patreon', monthly_donation_amount: 5,
-                                            monthly_donation_currency: 'GBP', monthly_donation_start_date: Date.today)
+                                            monthly_donation_currency: 'GBP', monthly_donation_start_date: Time.zone.today)
   end
 
   # Accounts

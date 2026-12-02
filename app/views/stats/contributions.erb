@@ -23,11 +23,11 @@
 
 <% if data.any? %>
   <%
-    current_month_label = "#{Date::MONTHNAMES[Date.today.month]} #{Date.today.year}"
+    current_month_label = "#{Date::MONTHNAMES[Time.now.utc.to_date.month]} #{Time.now.utc.to_date.year}"
     current_month_in_data = data.key?(current_month_label)
     current_month_value = current_month_in_data ? data[current_month_label] : data.values.last
-    days_in_month = Date.new(Date.today.year, Date.today.month, -1).day
-    days_passed = Date.today.day
+    days_in_month = Date.new(Time.now.utc.to_date.year, Time.now.utc.to_date.month, -1).day
+    days_passed = Time.now.utc.to_date.day
     projected_value = current_month_in_data ? (current_month_value.to_f / days_passed * days_in_month).round : current_month_value
 
     complete_month_values = current_month_in_data ? data.values[0...-1] : data.values

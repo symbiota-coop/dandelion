@@ -95,7 +95,7 @@ class Account
   end
 
   def self.ids_by_next_birthday(viewer)
-    today = Date.today
+    today = Time.zone.today
     birthdays_shown_to(viewer).pluck(:id, :date_of_birth)
         .sort_by { |_, dob| (((dob.month * 100) + dob.day) - ((today.month * 100) + today.day)) % (12 * 100) }
         .map { |id, _| id }
@@ -377,7 +377,7 @@ class Account
   def next_birthday
     return unless date_of_birth
 
-    now = Date.today
+    now = Time.zone.today
     next_birthday = Date.new(now.year, date_of_birth.month, date_of_birth.day)
     next_birthday = Date.new(now.year + 1, date_of_birth.month, date_of_birth.day) if now > next_birthday
 
@@ -389,14 +389,14 @@ class Account
   def days_until_next_birthday
     return unless next_birthday
 
-    now = Date.today
+    now = Time.zone.today
     (next_birthday - now).to_i
   end
 
   def age
     return unless (dob = date_of_birth)
 
-    now = Time.now.utc.to_date
+    now = Time.zone.today
     now.year - dob.year - (now.month > dob.month || (now.month == dob.month && now.day >= dob.day) ? 0 : 1)
   end
 

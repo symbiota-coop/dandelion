@@ -624,11 +624,11 @@
           <div class="row g-3 mb-3">
             <div class="col-sm-6">
               <label for="dg-date">Date</label>
-              <input type="text" class="form-control datepicker" id="dg-date" autocomplete="off" value="<%= Date.today.iso8601 %>">
+              <input type="text" class="form-control datepicker" id="dg-date" autocomplete="off" value="<%= Time.zone.today.iso8601 %>">
             </div>
             <div class="col-sm-6">
               <label for="dg-datetime">Start time</label>
-              <input type="text" class="form-control datetimepicker" id="dg-datetime" autocomplete="off" value="<%= Date.today.iso8601 %> 19:30">
+              <input type="text" class="form-control datetimepicker" id="dg-datetime" autocomplete="off" value="<%= Time.zone.today.iso8601 %> 19:30">
             </div>
           </div>
           <div id="dg-flatpickr-inline" class="mb-3"></div>
@@ -657,11 +657,11 @@
         <form class="searchForm form-inline mb-3" onsubmit="return false">
           <div class="form-group">
             <label for="dg-filter-from">Search orders between</label>
-            <input type="text" class="form-control datepicker mx-1" id="dg-filter-from" autocomplete="off" value="<%= (Date.today - 30).iso8601 %>">
+            <input type="text" class="form-control datepicker mx-1" id="dg-filter-from" autocomplete="off" value="<%= (Time.zone.today - 30).iso8601 %>">
           </div>
           <div class="form-group">
             <label for="dg-filter-to">and</label>
-            <input type="text" class="form-control datepicker mx-1" id="dg-filter-to" autocomplete="off" value="<%= Date.today.iso8601 %>">
+            <input type="text" class="form-control datepicker mx-1" id="dg-filter-to" autocomplete="off" value="<%= Time.zone.today.iso8601 %>">
           </div>
           <div class="form-group">
             <label for="dg-filter-q">containing the word</label>
@@ -1116,7 +1116,7 @@
     </div>
 
     <% design_subsection 'Date and icon tiles', 'The event page\'s date, location and link, as tiles beside the details they stand for. On the site they\'re CSS (.event-detail in app.css, over event_details.css): white, a --hairline border, --bs-box-shadow-sm, .3em corners, 2.5em square; the month a bold, letter-spaced band of --theme-50 in --theme-800 over a semibold day; icons 1.5em in black at 50%. On hover the tile turns solid theme. Emails can\'t rely on that CSS, so they show the same tiles as PNGs from <code>rake icons:generate</code> (app/views/icons), at 2.75em with the tile inset to match: the month band green for the default theme, grey for events and organisations with their own colour (the location and camera tiles are the same in both).' do %>
-      <% today = Date.today; png_date = "#{today.strftime('%b').downcase}_#{today.strftime('%d')}" %>
+      <% today = Time.zone.today; png_date = "#{today.strftime('%b').downcase}_#{today.strftime('%d')}" %>
       <div class="row g-4">
         <div class="col-lg-6">
           <%# events/_details.erb, as on the event page, for the sample event (@event while it renders) %>
@@ -1168,7 +1168,7 @@
       <div class="snap-carousel">
         <div class="snap-carousel-track row">
           <%# The slides are events/_block_carousel.erb; the wrapper is _carousel.erb's, which caches each slide by event id %>
-          <% saturday = Date.today.next_occurring(:saturday) %>
+          <% saturday = Time.zone.today.next_occurring(:saturday) %>
           <% [design_sample_event,
               design_build_event('Sound bath', day: saturday + 1, sold_out_cache: true),
               design_build_event('Breathwork weekend retreat', day: saturday + 6, days: 2),
@@ -1329,7 +1329,7 @@
           <div class="card-body">
             <div class="mb-3">
               <% [['Maya Okoro', 'maya', 0], ['Jonas Berg', 'jonas', 1], ['Amara Nwosu', 'amara', 6]].each do |name, photo, days| %>
-                <%= partial :'accounts/birthday', locals: { account: design_sample_account(name, photo, date_of_birth: Date.today + days - 30.years, date_of_birth_privacy: 'Public') } %>
+                <%= partial :'accounts/birthday', locals: { account: design_sample_account(name, photo, date_of_birth: Time.zone.today + days - 30.years, date_of_birth_privacy: 'Public') } %>
               <% end %>
             </div>
             <a href="#components">All birthdays &rarr;</a>

@@ -14,7 +14,7 @@ namespace :bootstrap do
     Dir.mktmpdir do |dir|
       # --before keeps to package versions published at least 7 days ago, like the Gemfile's cooldown
       puts 'Installing Bootstrap 5.3.8 and Dart Sass...'
-      system('npm', 'install', '--prefix', dir, '--no-save', '--silent', "--before=#{(Date.today - 7).iso8601}", 'bootstrap@5.3.8', 'sass@1.106.1', exception: true)
+      system('npm', 'install', '--prefix', dir, '--no-save', '--silent', "--before=#{(Time.now.utc.to_date - 7).iso8601}", 'bootstrap@5.3.8', 'sass@1.106.1', exception: true)
 
       puts 'Compiling bootstrap5.scss...'
       css_file = File.join(dir, 'bootstrap5.css')
@@ -93,7 +93,7 @@ namespace :jquery_ui do
     Dir.mktmpdir do |dir|
       # --before keeps to package versions published at least 7 days ago, like the Gemfile's cooldown
       puts 'Installing jQuery UI 1.14.2 and Terser...'
-      system('npm', 'install', '--prefix', dir, '--no-save', '--silent', "--before=#{(Date.today - 7).iso8601}", 'jquery-ui@1.14.2', 'terser@5.51.2', exception: true)
+      system('npm', 'install', '--prefix', dir, '--no-save', '--silent', "--before=#{(Time.now.utc.to_date - 7).iso8601}", 'jquery-ui@1.14.2', 'terser@5.51.2', exception: true)
 
       builds.each do |file, modules|
         sources = modules.map { |m| File.join(dir, 'node_modules', 'jquery-ui', 'ui', "#{m}.js") }

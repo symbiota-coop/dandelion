@@ -6,14 +6,14 @@ Dandelion::App.helpers do
       Date.parse(params[:date]) if params[:date]
     rescue ArgumentError, TypeError
       nil
-    end || Daily.latest_date(location: @location) || Date.today
+    end || Daily.latest_date(location: @location) || Daily.today
     @edition = Daily.edition(@date, location: @location)
     unless @edition
       # Past dates with no edition don't exist, so crawlers drop them; future ones will, so just keep them out of search
-      if @date < Date.today
+      if @date < Daily.today
         status 404
         @own_not_found_page = true
-      elsif @date > Date.today
+      elsif @date > Daily.today
         response.headers['X-Robots-Tag'] = 'noindex'
       end
     end

@@ -23,7 +23,7 @@ Date::DATE_FORMATS.merge!(
   short_no_year: ->(date) { date.strftime("%a #{date.day.ordinalize} %b") },
   birthday: ->(date) { date.strftime("#{date.day.ordinalize} %b") },
   month_year: ->(date) { date.strftime('%b %Y') },
-  post: ->(date) { date.strftime("#{date.day} %b#{" #{date.year}" unless date.year == Date.today.year}") }
+  post: ->(date) { date.strftime("#{date.day} %b#{" #{date.year}" unless date.year == Time.zone.today.year}") }
 )
 
 # Ruby's and ActiveSupport's own to_s (Rails 7.1 removed its to_default_s alias), for formats DATE_FORMATS lacks.

@@ -83,6 +83,10 @@ class LintTest < Minitest::Test
       'Dandelion/MongoidOr' => { 'x.or(a: 1)' => 1, 'a or b' => 0 },
       'Dandelion/ErrorReporting' => { 'Sentry.capture_message("x")' => 1, '::Sentry.capture_exception(e)' => 1, 'ErrorReporting.capture_exception(e)' => 0 },
       'Dandelion/ValidateBlock' => { 'validate :name_is_short' => 0, 'validate { errors.add(:name, "x") }' => 1 },
+      'Dandelion/DateToday' => {
+        '::Date.today' => 1, 'Date.today - 7' => 1, 'Time.now.to_date' => 1, 'Time.zone.today' => 0, 'Time.now.utc.to_date' => 0, 'Date.current' => 0,
+        'Time.zone.now.to_date' => 0, 'event.start_time.to_date' => 0, 'Time.new(2026, 1, 1).to_date' => 0, 'x.today' => 0
+      },
       'Dandelion/CapybaraHasNoAfterClick' => {
         "click_link 'x'\nassert has_no_link?('x')" => 1, "find('.x').click\nassert_no_selector('.y')" => 1,
         "accept_confirm { click_button 'x' }\nassert page.has_no_css?('.y')" => 1, "click_button 'x'\nvisit '/'\nassert page.has_no_css?('.y')" => 0,

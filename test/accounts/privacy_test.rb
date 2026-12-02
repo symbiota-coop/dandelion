@@ -457,6 +457,24 @@ class AccountsPrivacyTest < ActiveSupport::TestCase
     end
   end
 
+  test "an account's age and next birthday turn over on the viewer's date, not the server's" do
+    account = FactoryBot.create(:account, date_of_birth: Date.new(1990, 6, 15))
+    auckland = Time.find_zone!('Pacific/Auckland')
+    # 8 a.m. on the birthday in Auckland, still 14 June in UTC
+    travel_to auckland.local(2026, 6, 15, 8) do
+      assert_equal Date.new(2026, 6, 14), Time.now.utc.to_date
+      Time.use_zone(auckland) do
+        assert_equal 36, account.age
+        assert_equal Date.new(2026, 6, 15), account.next_birthday
+        assert_equal 0, account.days_until_next_birthday
+      end
+      Time.use_zone('UTC') do
+        assert_equal 35, account.age
+        assert_equal 1, account.days_until_next_birthday
+      end
+    end
+  end
+
   test "the feedback on a facilitator who hid their profile, and its embeds, are refused to others but not to them" do
     facilitator = profiled_account(name: 'Hana Hidden', hidden: true, feedback_summary: 'Wonderfully clear facilitator')
     facilitated_event_with_feedback(facilitator)

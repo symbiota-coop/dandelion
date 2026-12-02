@@ -46,7 +46,7 @@ Dandelion::App.helpers do
 
   # An unsaved event of the sample organisation's, built from the factory, with the sample photo as a stand-in image.
   # It starts at 7pm on the given day and runs for three hours, or for the given days; evergreen events have no dates
-  def design_build_event(name, day: Date.today.next_occurring(:saturday), days: nil, **attributes)
+  def design_build_event(name, day: Time.zone.today.next_occurring(:saturday), days: nil, **attributes)
     start_time = day.in_time_zone.change(hour: 19)
     end_time = days ? start_time + days.days : start_time + 3.hours
     times = attributes[:evergreen] ? { start_time: nil, end_time: nil } : { start_time: start_time, end_time: end_time }
