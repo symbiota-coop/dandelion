@@ -300,7 +300,7 @@ class OrganisationsTest < ActiveSupport::TestCase
     account = FactoryBot.create(:account)
     sign_in(account)
     # Cloudflare's guess at the visitor's country
-    page.driver.headers = { 'CF-IPCountry' => 'SE' }
+    page.driver.browser.headers.set('CF-IPCountry' => 'SE')
 
     create_organisation_in_browser('Stockholm Circle', 'stockholm-circle')
     assert_equal 'SEK', Organisation.find_by(slug: 'stockholm-circle').currency
