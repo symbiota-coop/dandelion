@@ -152,8 +152,8 @@ Dandelion::App.controller do
   post '/o/:organisation_slug/a/:slug/activityship' do
     sign_in_required!
     @activity = activity_from_params
-    # Only open activities can be joined without an admin
-    set_own_subgroupship(@activity, params[:f]) if @activity.activityships.find_by(account: current_account) || @activity.privacy == 'open'
+    # Only open activities can be joined without an admin, and not while locked, as only admins see a locked activity
+    set_own_subgroupship(@activity, params[:f]) if @activity.activityships.find_by(account: current_account) || (@activity.privacy == 'open' && !@activity.locked?)
     request.xhr? ? 200 : redirect(@activity.path)
   end
 

@@ -400,6 +400,39 @@ class OrganisationsActivityApplicationsTest < ActiveSupport::TestCase
     assert_includes last_response.body, activity.name
   end
 
+  test "a locked activity can't be applied to or followed, as only its admins see it" do
+    create_organisation
+    activity = FactoryBot.create(:activity, organisation: @organisation, privacy: 'open', locked: true)
+    applicant = { name: 'Lock Picker', email: 'lockpicker@example.com' }
+
+    get "#{activity.path}/apply"
+    assert_redirected_to "/o/#{@organisation.slug}"
+    post "#{activity.path}/apply", account: applicant
+    assert_redirected_to "/o/#{@organisation.slug}"
+    assert_equal 0, activity.activity_applications.count
+    assert_nil Account.find_by(email: applicant[:email])
+
+    person = FactoryBot.create(:account)
+    sign_in_with_rack(person)
+    post "#{activity.path}/activityship", f: 'follow_and_subscribe'
+    assert_redirected_to activity.path
+    assert_nil activity.activityships.find_by(account: person)
+
+    # Its admins still preview the form, and once it's unlocked anyone applies and follows
+    sign_in_with_rack(@account)
+    get "#{activity.path}/apply"
+    assert last_response.ok?
+
+    activity.set(locked: false)
+    sign_in_with_rack(person)
+    post "#{activity.path}/activityship", f: 'follow_and_subscribe'
+    assert activity.activityships.find_by(account: person)
+    clear_cookies
+    post "#{activity.path}/apply", account: applicant
+    assert_redirected_to "#{activity.path}/apply"
+    assert_equal 1, activity.activity_applications.count
+  end
+
   test 'only admins preview application questions as they edit them' do
     covers_route 'GET /o/:organisation_slug/a/:slug/application_questions'
     create_closed_activity
