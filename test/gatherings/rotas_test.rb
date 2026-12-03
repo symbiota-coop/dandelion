@@ -26,6 +26,24 @@ class GatheringRotasTest < ActiveSupport::TestCase
     assert_equal 2.5, @rota.shifts.find_by(account: member).worth
   end
 
+  test 'only admins mark a rota slot as not needed: a member who asks to signs up instead' do
+    create_gathering(privacy: 'open')
+    create_rota
+    member = create_gathering_member
+    shift_params = { rota_id: @rota.id, rslot_id: @rslot.id, role_id: @role.id, na: 'true' }
+
+    sign_in_with_rack(member)
+    post gathering_path('/shifts/create'), shift_params
+    assert last_response.ok?
+    assert_equal [member.id], Shift.and(rota: @rota).pluck(:account_id)
+
+    Shift.and(rota: @rota).delete_all
+    sign_in_with_rack(@account)
+    post gathering_path('/shifts/create'), shift_params
+    assert last_response.ok?
+    assert_equal [nil], Shift.and(rota: @rota).pluck(:account_id)
+  end
+
   test "only the gathering's admins make and edit its rotas and their slots" do
     covers_route 'GET /g/:slug/rotas/new'
     covers_route 'POST /g/:slug/rotas/new'

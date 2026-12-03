@@ -222,7 +222,8 @@ Dandelion::App.controller do
     @rota = @gathering.rotas.find(params[:rota_id]) || not_found
     role = (@rota.roles.find(params[:role_id]) if params[:role_id]) || not_found
     rslot = (@rota.rslots.find(params[:rslot_id]) if params[:rslot_id]) || not_found
-    Shift.create(account: (params[:na] ? nil : current_account), rota: @rota, rslot: rslot, role: role)
+    # Only admins mark a slot as not needed (a shift with no one on it), as only they can clear it again
+    Shift.create(account: (params[:na] && gathering_admin? ? nil : current_account), rota: @rota, rslot: rslot, role: role)
     200
   end
 
