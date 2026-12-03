@@ -139,6 +139,10 @@ module Dandelion
       Account.find_by(api_key: match[1]) || :invalid
     end
 
+    def self.time_zone_for(account)
+      (account && Time.find_zone(account.time_zone)) || Time.find_zone!(ENV['DEFAULT_TIME_ZONE'])
+    end
+
     def self.unauthorized_response
       [
         401,
@@ -541,7 +545,10 @@ module Dandelion
       return unauthorized_response if account == :invalid
 
       server.server_context = { current_account: account }
-      http_transport.handle_request(rack_request)
+      # /mcp skips the app's before hook, so set_time_zone never runs for it. Time.zone is per thread: a fresh Puma
+      # thread has none (Time.zone.today raises) and a reused one keeps its last visitor's, so dispatch in the
+      # account's zone, or the app's default for anonymous calls
+      Time.use_zone(time_zone_for(account)) { http_transport.handle_request(rack_request) }
     ensure
       server.server_context = nil
     end

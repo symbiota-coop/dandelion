@@ -419,6 +419,57 @@ class McpTest < ActiveSupport::TestCase
     assert_equal [cohosted.id.to_s], events.pluck('id')
   end
 
+  # Time.zone is per thread, and /mcp skips set_time_zone: a fresh Puma thread has no zone, and a reused one keeps the
+  # one its last request set
+  def with_thread_time_zone(zone)
+    previous = Time.zone
+    Time.zone = zone
+    yield
+  ensure
+    Time.zone = previous
+  end
+
+  def listed_event_ids(headers: {})
+    [
+      mcp_tool_call('get_trending_events_tool', headers: headers),
+      mcp_tool_call('get_organisation_upcoming_events_tool', arguments: { slug: @organisation.slug }, headers: headers)
+    ].map do |rpc|
+      assert_nil rpc['error']
+      JSON.parse(tool_text(rpc)).pluck('id')
+    end
+  end
+
+  test 'event listing tools work on a thread with no time zone' do
+    create_event(start_time: 1.week.from_now, end_time: 1.week.from_now + 1.hour)
+    @event.set(has_image: true, browsable: true, trending: true)
+
+    with_thread_time_zone(nil) do
+      assert_nil Time.zone
+      assert_equal [[@event.id.to_s], [@event.id.to_s]], listed_event_ids
+    end
+  end
+
+  test 'event listing tools take today in the default time zone, or the account\'s, not the last request\'s' do
+    # 13:00 on 15 January in Stockholm (the default zone), and already 02:00 on 16 January in Kiritimati (UTC+14)
+    travel_to(Time.utc(2030, 1, 15, 12)) do
+      assert_equal 'Europe/Stockholm', ENV.fetch('DEFAULT_TIME_ZONE')
+      # This morning, so still today's in Stockholm, but yesterday's in Kiritimati
+      create_event(start_time: Time.utc(2030, 1, 15, 9), end_time: Time.utc(2030, 1, 15, 10))
+      @event.set(has_image: true, browsable: true, trending: true)
+      account = FactoryBot.create(:account)
+      account.set(time_zone: 'Pacific/Kiritimati')
+      headers = { 'Authorization' => "Bearer #{account.api_key}" }
+
+      with_thread_time_zone('Pacific/Kiritimati') do
+        assert_equal [[@event.id.to_s], [@event.id.to_s]], listed_event_ids
+        assert_equal 'Pacific/Kiritimati', Time.zone.name
+      end
+      with_thread_time_zone('Europe/Stockholm') do
+        assert_equal [[], []], listed_event_ids(headers: headers)
+      end
+    end
+  end
+
   test 'get_event_tickets_tool hides ordered_for_email from event admins who cannot view emails' do
     covers 'integrations/emails-only-when-allowed@a6c1bb', 'integrations/ticket-emails-may-be-empty@54ad94'
     facilitator = FactoryBot.create(:account)
