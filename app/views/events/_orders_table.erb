@@ -84,6 +84,9 @@
         <th>Updates from facilitator?</th>
       <% end %>
       <th data-col-name="created-at">Created at</th>
+      <% if params[:deleted] %>
+        <th>Deleted at</th>
+      <% end %>
       <% if @event %>
         <th>
           Feedback
@@ -231,6 +234,11 @@
     <td data-sort="<%= order.created_at.iso8601 %>">
       <%= order.created_at %>
     </td>
+    <% if params[:deleted] %>
+      <td data-sort="<%= order.deleted_at&.iso8601 %>">
+        <%= order.deleted_at %>
+      </td>
+    <% end %>
     <% if @event %>
       <td>
         <%= partial :'events/feedback_cell', locals: { account: order.account, event: order.event, event_feedbacks_by_account: event_feedbacks_by_account } %>

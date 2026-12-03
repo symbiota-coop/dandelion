@@ -54,6 +54,9 @@
       <th>Ticket ID</th>
       <th>Price</th>
       <th data-col-name="created-at">Created at</th>
+      <% if params[:deleted] %>
+        <th>Deleted at</th>
+      <% end %>
       <th>Checked in</th>
       <th>
         Feedback
@@ -83,6 +86,14 @@
     <td data-sort="<%= ticket.created_at.iso8601 %>">
       <%= ticket.created_at %>
     </td>
+    <% if params[:deleted] %>
+      <td data-sort="<%= ticket.deleted_at&.iso8601 %>">
+        <%= ticket.deleted_at %>
+        <% if ticket.incomplete? %>
+          <i data-bs-toggle="tooltip" title="Timed out" class="bi bi-exclamation-triangle-fill"></i>
+        <% end %>
+      </td>
+    <% end %>
     <td>
       <div data-pagelet-url="/e/<%= @event.slug %>/check_in_toggle/<%= ticket.public_id %>">
         <%= partial :'events/check_in_toggle', locals: { ticket: ticket } %>

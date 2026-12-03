@@ -73,6 +73,46 @@ class OrdersAdminTest < ActiveSupport::TestCase
     assert_equal 0, queued_jobs(:send_notification, on: 'Order').count
   end
 
+  test 'the deleted orders list shows when each order was deleted' do
+    create_complete_order_with_ticket
+    @order.prevent_refund = true
+    @order.destroy
+    Order.deleted.find(@order.id).set(deleted_at: Time.utc(2026, 1, 2, 12))
+    sign_in(@account)
+
+    visit "/e/#{@event.slug}/orders?deleted=1"
+    assert page.has_css? '#orders th', text: 'Deleted at'
+    # Shown in the admin's time zone, so at noon UTC the date is the same anywhere near it
+    assert page.has_css? '#orders td', text: 'Fri 2nd Jan 2026'
+
+    visit "/e/#{@event.slug}/orders"
+    assert page.has_css? '#orders th', text: 'Created at'
+    assert page.has_no_css? '#orders th', text: 'Deleted at'
+  end
+
+  test 'the deleted tickets list shows when each ticket was deleted, and which timed out' do
+    create_complete_order_with_ticket
+    @ticket.set(payment_completed: true)
+    @ticket.destroy
+    Ticket.deleted.find(@ticket.id).set(deleted_at: Time.utc(2026, 1, 2, 12))
+    timed_out = @order.tickets.create!(event: @event, account: @attendee, ticket_type: @event.ticket_types.first, price: 0)
+    timed_out.set(payment_completed: false)
+    timed_out.destroy
+    Ticket.deleted.find(timed_out.id).set(deleted_at: Time.utc(2026, 2, 3, 12))
+    sign_in(@account)
+
+    visit "/e/#{@event.slug}/tickets?deleted=1"
+    assert page.has_css? '#tickets th', text: 'Deleted at'
+    # Shown in the admin's time zone, so at noon UTC the date is the same anywhere near it
+    assert page.has_css? '#tickets td', text: 'Fri 2nd Jan 2026'
+    assert page.has_css? '#tickets td', text: 'Tue 3rd Feb 2026'
+    assert_equal 1, page.all('#tickets td i[title="Timed out"]').count
+
+    visit "/e/#{@event.slug}/tickets"
+    assert page.has_css? '#tickets th', text: 'Created at'
+    assert page.has_no_css? '#tickets th', text: 'Deleted at'
+  end
+
   test 'a restored ticket counts against the event capacity' do
     create_complete_order_with_ticket
     @ticket.set(payment_completed: true)
