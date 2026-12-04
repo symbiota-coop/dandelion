@@ -611,4 +611,26 @@ class GatheringMembersTest < ActiveSupport::TestCase
       assert Account.find(admins.first.account_id)
     end
   end
+
+  test "a gathering's admins can search its members by email, which its other members can't" do
+    covers_route 'GET /g/:slug/members'
+    create_gathering(privacy: 'open')
+    create_gathering_member(name: 'Robin Hidden', email: 'robin.hidden@gmail.com', email_privacy: 'Only me')
+    member = create_gathering_member(name: 'Viewer Person')
+    searches = ['robin.hidden@gmail.com', 'n.hidden@gm']
+
+    sign_in(@account)
+    searches.each do |query|
+      visit "/g/#{@gathering.slug}/members?q=#{CGI.escape(query)}"
+      assert page.has_field?('q', with: query)
+      assert page.has_content?('Robin Hidden'), "a gathering admin didn't find the member by #{query}"
+    end
+
+    sign_in(member)
+    searches.each do |query|
+      visit "/g/#{@gathering.slug}/members?q=#{CGI.escape(query)}"
+      assert page.has_field?('q', with: query)
+      assert page.has_no_content?('Robin Hidden'), "a member found the member by #{query}"
+    end
+  end
 end
