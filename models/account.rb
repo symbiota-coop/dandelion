@@ -310,6 +310,25 @@ class Account
     find_by(id: account_id)
   end
 
+  # The token in an email's link to unsubscribe this account from a gathering, team or post. It does nothing but that,
+  # and opening it signs no one in and uses nothing up, unlike link_token: mail scanners open the links in emails before
+  # their recipients do. It doesn't expire, as the emails are kept
+  def unsubscribe_token_for(record)
+    TokenVerifier.generate("#{record.class.name}:#{record.id}:#{id}", purpose: :unsubscribe)
+  end
+
+  def self.from_unsubscribe_token(record, token)
+    return unless record && token.present?
+
+    data = TokenVerifier.verify(token.to_s, purpose: :unsubscribe)
+    return unless data.is_a?(String)
+
+    type, record_id, account_id = data.split(':', 3)
+    return unless type == record.class.name && record_id == record.id.to_s
+
+    find_by(id: account_id)
+  end
+
   def merge(victim)
     return if id == victim.id
 

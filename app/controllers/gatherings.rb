@@ -127,14 +127,21 @@ Dandelion::App.controller do
     request.xhr? ? 200 : redirect('/accounts/subscriptions')
   end
 
-  # Gathering emails link here
+  # Gathering emails link here, with the recipient's unsubscribe token (Account#unsubscribe_token_for)
   %w[get post].each do |verb|
     send(verb, '/g/:slug/unsubscribe') do
       @gathering = gathering_from_params
-      membership_required!(site_admins: false)
-      confirm_by_post!("Stop emails from #{@gathering.name}?", button: 'Unsubscribe', cancel_path: "/g/#{@gathering.slug}", nav: @gathering)
+      account = Account.from_unsubscribe_token(@gathering, params[:token]) || current_account
+      membership_required!(@gathering, account, site_admins: false)
+      @membership ||= @gathering.memberships.find_by(account: account)
+      confirm_by_post!("Stop emails from #{@gathering.name} to #{account.email}?", button: 'Unsubscribe', cancel_path: "/g/#{@gathering.slug}",
+                                                                                   hidden: { token: params[:token] }.compact, nav: @gathering)
       @membership.set(unsubscribed: true)
-      request.xhr? ? 200 : redirect('/accounts/subscriptions')
+      halt 200 if request.xhr?
+
+      flash[:notice] = "#{account.email} won't receive emails from #{@gathering.name}"
+      # Someone here by the token alone isn't signed in, so has no subscriptions page
+      redirect current_account ? '/accounts/subscriptions' : '/'
     end
   end
 

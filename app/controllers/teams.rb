@@ -96,12 +96,18 @@ Dandelion::App.controller do
     end
   end
 
+  # Team emails link here, with the recipient's unsubscribe token (Account#unsubscribe_token_for), which goes on to their teamship
   get '/g/:slug/teams/:id/unsubscribe' do
     @gathering = gathering_from_params
-    membership_required!
-    @team = @gathering.teams.find(params[:id]) || not_found
-    @teamship = @team.teamships.find_by(account: current_account)
-    redirect(@teamship ? "/g/#{@gathering.slug}/teamships/#{@teamship.id}/unsubscribe" : "/g/#{@gathering.slug}/teams/#{@team.id}")
+    @team = @gathering.teams.find(params[:id])
+    account = Account.from_unsubscribe_token(@team, params[:token]) || current_account
+    # Before not_found, so only members learn whether the team is the gathering's
+    membership_required!(@gathering, account)
+    not_found unless @team
+    @teamship = @team.teamships.find_by(account: account)
+    redirect "/g/#{@gathering.slug}/teams/#{@team.id}" unless @teamship
+
+    redirect "/g/#{@gathering.slug}/teamships/#{@teamship.id}/unsubscribe#{"?token=#{CGI.escape(params[:token])}" if params[:token]}"
   end
 
   get '/g/:slug/teamships/:id/subscribe' do
@@ -134,15 +140,20 @@ Dandelion::App.controller do
       @gathering = gathering_from_params
       @teamship = @gathering.teamships.find(params[:id]) || not_found
       @team = @teamship.team
-      membership_required!
-      own_or_gathering_admins_only!(@teamship)
-      confirm_by_post!("Stop emails about #{@team.name}?", button: 'Unsubscribe', cancel_path: "/g/#{@gathering.slug}/teams/#{@team.id}", nav: @gathering)
+      # The link in the teamship's own account's email needs no one signed in
+      unless (link_account = Account.from_unsubscribe_token(@team, params[:token])) && link_account.id == @teamship.account_id
+        membership_required!
+        own_or_gathering_admins_only!(@teamship)
+      end
+      confirm_by_post!("Stop emails about #{@team.name} to #{@teamship.account.email}?", button: 'Unsubscribe', cancel_path: "/g/#{@gathering.slug}/teams/#{@team.id}",
+                                                                                         hidden: { token: params[:token] }.compact, nav: @gathering)
       @teamship.set(unsubscribed: true)
       @team.subscriptions.and(account: @teamship.account).destroy_all
       halt 200 if request.xhr?
 
       flash[:notice] = "OK! You won't receive emails about #{@team.name}"
-      redirect '/accounts/subscriptions'
+      # Someone here by the token alone isn't signed in, so has no subscriptions page
+      redirect current_account ? '/accounts/subscriptions' : '/'
     end
   end
 end
