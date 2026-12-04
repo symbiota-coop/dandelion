@@ -227,8 +227,16 @@ class Ticket
     order_id.nil? && account_id && !email && payment_completed && (discounted_price.nil? || discounted_price.zero?)
   end
 
-  def self.email_viewer?(ticket, account, order_email_viewer: nil)
-    account && (!ticket.order || order_email_viewer || (order_email_viewer.nil? && Order.email_viewer?(ticket.order, account)))
+  # A ticket with an order shows its emails to those its order does; one without (a complimentary ticket added from the
+  # Tickets page) to those who may see the event's attendees' emails
+  def self.email_viewer?(ticket, account, order_email_viewer: nil, event_email_viewer: nil)
+    account && (
+      if ticket.order
+        order_email_viewer || (order_email_viewer.nil? && Order.email_viewer?(ticket.order, account))
+      else
+        event_email_viewer || (event_email_viewer.nil? && Event.email_viewer?(ticket.event, account))
+      end
+    )
   end
 
   def api_hash(viewer)
