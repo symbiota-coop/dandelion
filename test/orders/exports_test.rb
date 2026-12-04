@@ -137,6 +137,27 @@ class OrdersExportsTest < ActiveSupport::TestCase
     assert_equal ['bea@example.com', 'bea.guest@example.com'], bea.values_at('email', 'ordered_for_email')
   end
 
+  test "a complimentary ticket's email shows only to those who can see the event's attendees' emails" do
+    covers 'organisations/attendee-emails-admins-and-managers-only@10b712', 'organisations/show-emails-lets-event-admins-see-emails@d27542'
+    covers_route 'GET /e/:slug/tickets'
+    create_orders
+    cara = FactoryBot.create(:account, name: 'Cara Comp', email: 'cara@example.com')
+    comp = cara.tickets.create!(event: @event, ticket_type: @event.ticket_types.first, price: 0, complimentary: true)
+    assert_nil comp.order
+
+    sign_in_with_rack(@facilitator)
+    assert_equal '', row_for(csv_rows("/e/#{@event.slug}/tickets.csv"), 'Cara Comp')['email']
+    assert_equal '', comp.api_hash(@facilitator)[:email]
+
+    @event.set(show_emails: true)
+    assert_equal 'cara@example.com', row_for(csv_rows("/e/#{@event.slug}/tickets.csv"), 'Cara Comp')['email']
+    assert_equal 'cara@example.com', comp.reload.api_hash(@facilitator)[:email]
+
+    @event.set(show_emails: false)
+    sign_in_with_rack(@account)
+    assert_equal 'cara@example.com', row_for(csv_rows("/e/#{@event.slug}/tickets.csv"), 'Cara Comp')['email']
+  end
+
   test 'the event tickets PDF shows emails to an organisation admin and only opted-in ones to a facilitator' do
     create_orders
     columns = %w[name email ordered_for_name ordered_for_email]

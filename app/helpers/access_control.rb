@@ -267,7 +267,14 @@ Dandelion::App.helpers do
   def ticket_email_viewer?(ticket = nil, account = current_account)
     ticket ||= @ticket
     cached_permission(:@ticket_email_viewer_cache, ticket, account) do
-      Ticket.email_viewer?(ticket, account, order_email_viewer: (order_email_viewer?(ticket.order, account) if ticket&.order))
+      # Use @event when it's the ticket's event, as order_email_viewer? does
+      event = ticket && !ticket.order && (@event && ticket.event_id == @event.id ? @event : ticket.event)
+      Ticket.email_viewer?(
+        ticket,
+        account,
+        order_email_viewer: (order_email_viewer?(ticket.order, account) if ticket&.order),
+        event_email_viewer: (event_email_viewer?(event, account) if event)
+      )
     end
   end
 
