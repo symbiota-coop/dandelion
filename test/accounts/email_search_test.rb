@@ -66,4 +66,52 @@ class AccountsEmailSearchTest < ActiveSupport::TestCase
       end
     end
   end
+
+  test 'with only the check-in link, the check-in list finds attendees by name but not by email' do
+    event_with_attendee
+    secret = OpenSSL::HMAC.hexdigest('SHA256', ENV['CHECK_IN_SECRET'], "check_in:#{@event.id}")[0, 32]
+    path = "/e/#{@event.slug}/check_in_list"
+    # The link's secret, kept in the session (the scanner page it opens wants a camera, which the test browser lacks)
+    visit "#{path}?secret=#{secret}"
+    assert page.has_field?('q')
+
+    search_results(path, 'Robin Att')
+    assert page.has_content?('Robin Attendee')
+    EMAIL_SEARCHES.each do |query|
+      search_results(path, query)
+      assert page.has_no_content?('Robin Attendee'), "the check-in link found the attendee by #{query}"
+    end
+  end
+
+  test "an open gathering's members can't search its members or applicants by email, and its admins can search applicants" do
+    create_gathering(privacy: 'open')
+    @gathering.memberships.create!(account: email_searched_attendee)
+    email_searched_attendee.set(email_privacy: 'Only me')
+    applicant = FactoryBot.create(:account, name: 'Sam Applicant', email: 'sam.applicant@gmail.com')
+    @gathering.mapplications.create!(account: applicant, status: 'pending')
+    member = create_gathering_member(name: 'Viewer Person')
+    members_path = "/g/#{@gathering.slug}/members"
+    applications_path = "/g/#{@gathering.slug}/applications"
+    applicant_searches = ['sam.applicant@gmail.com', '@gmail', 't@gm']
+
+    sign_in(member)
+    search_results(members_path, 'Robin Att')
+    assert page.has_content?('Robin Attendee')
+    search_results(applications_path, 'Sam App')
+    assert page.has_content?('Sam Applicant')
+    EMAIL_SEARCHES.each do |query|
+      search_results(members_path, query)
+      assert page.has_no_content?('Robin Attendee'), "a member found a member by #{query}"
+    end
+    applicant_searches.each do |query|
+      search_results(applications_path, query)
+      assert page.has_no_content?('Sam Applicant'), "a member found an applicant by #{query}"
+    end
+
+    sign_in(@account)
+    applicant_searches.each do |query|
+      search_results(applications_path, query)
+      assert page.has_content?('Sam Applicant'), "a gathering admin didn't find an applicant by #{query}"
+    end
+  end
 end
