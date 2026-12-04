@@ -101,18 +101,15 @@ Dandelion::App.controller do
     redirect "/o/#{@local_group.organisation.slug}/local_groups"
   end
 
-  get '/o/:organisation_slug/lg/:slug/unsubscribe' do
-    sign_in_required!
-    @local_group = local_group_from_params
-    confirm_by_post("Are you sure you want to unsubscribe #{current_account.email} from #{@local_group.organisation.name}'s local group #{@local_group.name}?",
-                    button: 'Yes, unsubscribe', cancel_path: @local_group.path, nav: @local_group)
-  end
-
   # Someone who doesn't follow the local group is made an unsubscribed follower
-  post '/o/:organisation_slug/lg/:slug/unsubscribe' do
-    sign_in_required!
-    @local_group = local_group_from_params
-    unsubscribe_from_subgroup(@local_group, @local_group.local_groupships.find_or_create_by(account: current_account))
+  %w[get post].each do |verb|
+    send(verb, '/o/:organisation_slug/lg/:slug/unsubscribe') do
+      sign_in_required!
+      @local_group = local_group_from_params
+      confirm_by_post!("Are you sure you want to unsubscribe #{current_account.email} from #{@local_group.organisation.name}'s local group #{@local_group.name}?",
+                       button: 'Yes, unsubscribe', cancel_path: @local_group.path, nav: @local_group)
+      unsubscribe_from_subgroup(@local_group, @local_group.local_groupships.find_or_create_by(account: current_account))
+    end
   end
 
   get '/o/:organisation_slug/lg/:slug/local_groupship' do
@@ -144,7 +141,7 @@ Dandelion::App.controller do
     redirect back
   end
 
-  get '/o/:organisation_slug/lg/:slug/followers', provides: %i[html csv] do
+  get '/o/:organisation_slug/lg/:slug/followers' do
     @local_group = local_group_from_params
     local_group_admins_only!
     subgroup_followers_page(@local_group, :'local_groups/followers')

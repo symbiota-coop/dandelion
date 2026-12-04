@@ -6,9 +6,7 @@ class Follow
   belongs_to_without_parent_validation :follower, class_name: 'Account', inverse_of: :follows_as_follower
   belongs_to_without_parent_validation :followee, class_name: 'Account', inverse_of: :follows_as_followee
 
-  %w[unsubscribed starred].each do |b|
-    field b.to_sym, type: Boolean
-  end
+  field :starred, type: Boolean
 
   validates_uniqueness_of :followee, scope: :follower
   before_validation do

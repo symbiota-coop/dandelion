@@ -129,28 +129,20 @@ Dandelion::App.controller do
   end
 
   # Where team emails' links end up (/g/:slug/teams/:id/unsubscribe)
-  get '/g/:slug/teamships/:id/unsubscribe' do
-    @gathering = gathering_from_params
-    @teamship = @gathering.teamships.find(params[:id]) || not_found
-    @team = @teamship.team
-    membership_required!
-    own_or_gathering_admins_only!(@teamship)
-    confirm_by_post("Stop emails about #{@team.name}?", button: 'Unsubscribe', cancel_path: "/g/#{@gathering.slug}/teams/#{@team.id}", nav: @gathering)
-  end
+  %w[get post].each do |verb|
+    send(verb, '/g/:slug/teamships/:id/unsubscribe') do
+      @gathering = gathering_from_params
+      @teamship = @gathering.teamships.find(params[:id]) || not_found
+      @team = @teamship.team
+      membership_required!
+      own_or_gathering_admins_only!(@teamship)
+      confirm_by_post!("Stop emails about #{@team.name}?", button: 'Unsubscribe', cancel_path: "/g/#{@gathering.slug}/teams/#{@team.id}", nav: @gathering)
+      @teamship.set(unsubscribed: true)
+      @team.subscriptions.and(account: @teamship.account).destroy_all
+      halt 200 if request.xhr?
 
-  post '/g/:slug/teamships/:id/unsubscribe' do
-    @gathering = gathering_from_params
-    @teamship = @gathering.teamships.find(params[:id]) || not_found
-    @team = @teamship.team
-    membership_required!
-    own_or_gathering_admins_only!(@teamship)
-    @teamship.set(unsubscribed: true)
-    @team.subscriptions.and(account: @teamship.account).destroy_all
-    if request.xhr?
-      200
-    else
-      (flash[:notice] = "OK! You won't receive emails about #{@team.name}"
-       redirect('/accounts/subscriptions'))
+      flash[:notice] = "OK! You won't receive emails about #{@team.name}"
+      redirect '/accounts/subscriptions'
     end
   end
 end

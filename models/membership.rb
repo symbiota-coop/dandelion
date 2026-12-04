@@ -54,8 +54,8 @@ class Membership
     gathering.memberships.each do |membership|
       next if membership.account_id == account_id
 
-      Follow.create follower: membership.account, followee: account, unsubscribed: true unless membership.added_without_applying
-      Follow.create follower: account, followee: membership.account, unsubscribed: true unless added_without_applying
+      Follow.create follower: membership.account, followee: account unless membership.added_without_applying
+      Follow.create follower: account, followee: membership.account unless added_without_applying
     end
     if (general = gathering.teams.find_by(name: 'General'))
       general.teamships.create! account: account, gathering: gathering, prevent_notifications: true

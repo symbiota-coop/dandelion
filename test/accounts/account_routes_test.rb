@@ -14,31 +14,14 @@ class AccountRoutesTest < ActiveSupport::TestCase
     FactoryBot.create(:account, has_signed_in: true, **attrs)
   end
 
-  test 'an old link to unsubscribe from all emails only opens the settings, where the form opts them out, and only them' do
-    covers_route 'GET /accounts/unsubscribe'
+  test 'opting out of all emails opts out only oneself' do
     account = FactoryBot.create(:account)
     other = FactoryBot.create(:account)
-    account.generate_link_token!
-
-    # As an <img> on any page or in a message could: it only shows the settings
-    get '/accounts/unsubscribe', link_token: account.link_token
-    assert_equal '/accounts/subscriptions', URI(last_response.location).path
-    refute account.reload.unsubscribed
+    sign_in_with_rack(account)
 
     post '/accounts/subscriptions', account: { unsubscribed: '1' }
-    assert account.reload.unsubscribed
-    refute other.reload.unsubscribed
-  end
-
-  test 'unsubscribing from all emails with a forged link changes nobody' do
-    account = FactoryBot.create(:account)
-    account.generate_link_token!
-
-    get '/accounts/unsubscribe', link_token: "#{account.link_token}x"
-    assert_equal '/accounts/sign_in', URI(last_response.location).path
-    get '/accounts/unsubscribe'
-    assert_equal '/accounts/new', URI(last_response.location).path
-    refute account.reload.unsubscribed
+    assert_equal true, account.reload.unsubscribed
+    assert_equal false, other.reload.unsubscribed
   end
 
   test 'someone asks for their confirmation email again' do
@@ -157,22 +140,22 @@ class AccountRoutesTest < ActiveSupport::TestCase
     assert_includes last_response.body, 'Shown Activity'
   end
 
-  test 'someone follows another person, with email updates or without, and unfollows them' do
+  test 'someone follows another person and unfollows them' do
     covers_route 'POST /follow/:username'
     follower = FactoryBot.create(:account)
     followee = public_account
     sign_in_with_rack(follower)
 
-    post "/follow/#{followee.username}", f: 'follow_and_subscribe'
+    post "/follow/#{followee.username}", f: 'follow'
     assert_equal "/u/#{followee.username}", URI(last_response.location).path
-    follow = Follow.find_by(follower: follower, followee: followee)
-    refute follow.unsubscribed
+    assert Follow.find_by(follower: follower, followee: followee)
 
-    post "/follow/#{followee.username}", { f: 'follow_without_subscribing' }, XHR
+    # Following again doesn't make a second follow
+    post "/follow/#{followee.username}", { f: 'follow' }, XHR
     assert last_response.ok?
-    assert follow.reload.unsubscribed
+    assert_equal 1, Follow.and(follower: follower, followee: followee).count
 
-    post "/follow/#{followee.username}", f: 'not_following'
+    post "/follow/#{followee.username}", f: 'unfollow'
     assert_nil Follow.find_by(follower: follower, followee: followee)
   end
 
@@ -181,12 +164,12 @@ class AccountRoutesTest < ActiveSupport::TestCase
     other = FactoryBot.create(:account)
     other_follow = Follow.create!(follower: other, followee: followee)
 
-    post "/follow/#{followee.username}", f: 'follow_and_subscribe'
+    post "/follow/#{followee.username}", f: 'follow'
     assert_equal '/accounts/new', URI(last_response.location).path
     assert_equal [other_follow.id], followee.follows_as_followee.pluck(:id)
 
     sign_in_with_rack(FactoryBot.create(:account))
-    post "/follow/#{followee.username}", f: 'not_following', follower_id: other.id
+    post "/follow/#{followee.username}", f: 'unfollow', follower_id: other.id
     assert Follow.find(other_follow.id)
   end
 
@@ -198,7 +181,7 @@ class AccountRoutesTest < ActiveSupport::TestCase
 
     get "/follow/#{followee.username}", {}, XHR
     assert last_response.ok?
-    assert_includes last_response.body, "/follow/#{followee.username}?f=follow_and_subscribe"
+    assert_includes last_response.body, "/follow/#{followee.username}?f=follow"
 
     get "/follow/#{followee.username}"
     assert_equal "/u/#{followee.username}", URI(last_response.location).path
@@ -210,7 +193,7 @@ class AccountRoutesTest < ActiveSupport::TestCase
     sign_in(account)
 
     visit "/u/#{other.username}"
-    assert page.has_link?('Follow', href: "/follow/#{other.username}?f=follow_and_subscribe")
+    assert page.has_link?('Follow', href: "/follow/#{other.username}?f=follow")
 
     visit "/u/#{account.username}"
     assert page.has_content?(account.name)
@@ -222,13 +205,11 @@ class AccountRoutesTest < ActiveSupport::TestCase
     followee = public_account
     sign_in_with_rack(account)
 
-    %w[follow_and_subscribe follow_without_subscribing].each do |f|
-      post "/follow/#{account.username}", f: f
-      assert_equal 0, Follow.count, f
-    end
+    post "/follow/#{account.username}", f: 'follow'
+    assert_equal 0, Follow.count
     refute Follow.new(follower: account, followee: account).valid?
 
-    post "/follow/#{followee.username}", f: 'follow_and_subscribe'
+    post "/follow/#{followee.username}", f: 'follow'
     assert_equal "/u/#{followee.username}", URI(last_response.location).path
     assert_equal [[account.id, followee.id]], Follow.pluck(:follower_id, :followee_id)
   end

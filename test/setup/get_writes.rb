@@ -28,6 +28,13 @@ module GetWrites
                       ended_sessions_for_email_sign_in email_confirmed confirm_email_prompt_owed crypted_password api_key ics_key].freeze
   SIGN_IN_CODE_FIELDS = %w[sign_in_code_digest sign_in_code_nonce sign_in_code_expires_at].freeze
 
+  # The entries for signing in where match (a route or params) says: the account's sign in fields, and its sign in and
+  # provider links
+  def self.signing_in(reason, **match)
+    [{ collection: 'accounts', fields: SIGN_IN_FIELDS, **match, reason: },
+     { collection: %w[sign_ins provider_links], **match, reason: }]
+  end
+
   ALLOWED = [
     { collection: 'page_views', command: 'insert', reason: 'Counting a page view is what viewing the page does' },
     { collection: 'accounts', fields: %w[last_active], reason: 'When the account was last seen, which a page load is' },
@@ -50,14 +57,11 @@ module GetWrites
     { collection: 'accounts', fields: %w[seen_intro_tour], route: 'GET /', reason: 'The intro tour shows once, so showing it is what marks it seen' },
     # Signing in by a link in an email (link_token, or sign_in_token in old emails) or by a sign in code is a GET by
     # design: the token or code is unguessable and is what authorises it, not the session (app/helpers/sign_in.rb)
-    { collection: 'accounts', fields: SIGN_IN_FIELDS, params: %w[link_token sign_in_token sign_in_code], reason: 'Signing in by a link token or sign in code' },
-    { collection: %w[sign_ins provider_links], params: %w[link_token sign_in_token sign_in_code], reason: 'Signing in by a link token or sign in code' },
+    *signing_in('Signing in by a link token or sign in code', params: %w[link_token sign_in_token sign_in_code]),
     # The email confirmation link, whose token is in its path: it signs in, and only its button confirms
-    { collection: 'accounts', fields: SIGN_IN_FIELDS, route: 'GET /confirm_email/:link_token', reason: 'Signing in by the link token in the path' },
-    { collection: %w[sign_ins provider_links], route: 'GET /confirm_email/:link_token', reason: 'Signing in by the link token in the path' },
+    *signing_in('Signing in by the link token in the path', route: 'GET /confirm_email/:link_token'),
     # OAuth providers send people back with a GET, and OmniAuth checks the state it sent
-    { collection: 'accounts', fields: SIGN_IN_FIELDS, route: 'GET /auth/:provider/callback', reason: 'Signing in with a provider' },
-    { collection: %w[sign_ins provider_links], route: 'GET /auth/:provider/callback', reason: 'Signing in with a provider' },
+    *signing_in('Signing in with a provider', route: 'GET /auth/:provider/callback'),
     # Emails a sign in code to the account's own address, rate limited (RecipientLimit), which does nothing until it's
     # entered: a page that needs one (verification_required!), or a signed out link naming the account (sign_in_code_required!)
     { collection: 'accounts', fields: SIGN_IN_CODE_FIELDS, route: ['GET /accounts/api_key', 'GET /accounts/delete', 'GET /accounts/password', 'GET /accounts/email', 'GET /accounts/edit',

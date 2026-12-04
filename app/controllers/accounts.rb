@@ -113,22 +113,13 @@ Dandelion::App.controller do
 
   # A POST: an <img src="/accounts/sign_out"> in an event's description or a bio would sign out everyone who saw it.
   # Links people kept to the GET get a page with the button
-  get '/accounts/sign_out' do
-    redirect '/' unless current_account
-    confirm_by_post('Sign out of Dandelion in this browser?', button: 'Sign out')
-  end
-
-  post '/accounts/sign_out' do
-    session.clear
-    redirect '/'
-  end
-
-  # Old emails' links to unsubscribe from everything. A GET can be triggered from any page or message (an <img>), so it
-  # changes nothing: opting out is the subscriptions form's, a POST
-  get '/accounts/unsubscribe' do
-    sign_in_required!
-    flash[:notice] = 'To stop all emails from Dandelion, tick Opt out of all emails from Dandelion and save.'
-    redirect '/accounts/subscriptions'
+  %w[get post].each do |verb|
+    send(verb, '/accounts/sign_out') do
+      redirect '/' unless current_account
+      confirm_by_post!('Sign out of Dandelion in this browser?', button: 'Sign out')
+      session.clear
+      redirect '/'
+    end
   end
 
   get '/accounts/new' do

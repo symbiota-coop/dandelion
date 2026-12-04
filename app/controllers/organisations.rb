@@ -179,21 +179,18 @@ Dandelion::App.controller do
     request.xhr? ? 200 : redirect("/o/#{@organisation.slug}")
   end
 
-  get '/o/:slug/unsubscribe' do
-    @organisation = organisation_from_params
-    @account = current_account || Account.from_organisation_unsubscribe_token(@organisation, params[:token]) || sign_in_required!
-    confirm_by_post("Are you sure you want to unsubscribe #{@account.email} from #{@organisation.name}?",
-                    button: 'Yes, unsubscribe', cancel_path: "/o/#{@organisation.slug}", hidden: { token: params[:token] }.compact, nav: @organisation)
-  end
-
-  post '/o/:slug/unsubscribe' do
-    @organisation = organisation_from_params
-    @account = current_account || Account.from_organisation_unsubscribe_token(@organisation, params[:token]) || sign_in_required!
-    @organisationship = @account.organisationships.find_by(organisation: @organisation) || @account.organisationships.create(organisation: @organisation)
-    @organisationship.set_unsubscribed!(true)
-    flash[:notice] = "#{@account.email} was unsubscribed from #{@organisation.name}."
-    # Someone here by the token alone isn't signed in, so has no subscriptions page
-    redirect current_account ? '/accounts/subscriptions' : "/o/#{@organisation.slug}"
+  %w[get post].each do |verb|
+    send(verb, '/o/:slug/unsubscribe') do
+      @organisation = organisation_from_params
+      @account = current_account || Account.from_organisation_unsubscribe_token(@organisation, params[:token]) || sign_in_required!
+      confirm_by_post!("Are you sure you want to unsubscribe #{@account.email} from #{@organisation.name}?",
+                       button: 'Yes, unsubscribe', cancel_path: "/o/#{@organisation.slug}", hidden: { token: params[:token] }.compact, nav: @organisation)
+      @organisationship = @account.organisationships.find_by(organisation: @organisation) || @account.organisationships.create(organisation: @organisation)
+      @organisationship.set_unsubscribed!(true)
+      flash[:notice] = "#{@account.email} was unsubscribed from #{@organisation.name}."
+      # Someone here by the token alone isn't signed in, so has no subscriptions page
+      redirect current_account ? '/accounts/subscriptions' : "/o/#{@organisation.slug}"
+    end
   end
 
   get '/o/:slug/subscribed_accounts_count' do

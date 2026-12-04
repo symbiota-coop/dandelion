@@ -62,6 +62,7 @@ class OrganisationsAdminTest < ActiveSupport::TestCase
   end
 
   test "an admin writes notes on a follower and turns their emails off and on from the followers page" do
+    covers_route 'GET /o/:slug/followers'
     covers 'organisations/table-manage-followers-credits-bans@7b2dbd'
     create_organisation
     follower = add_organisation_member(@organisation)
@@ -205,9 +206,6 @@ class OrganisationsAdminTest < ActiveSupport::TestCase
         get url
         assert_redirected_to path
       end
-      get "#{path}/followers.csv"
-      assert_redirected_to path
-
       [
         ["#{path}/organisation_tiers/new", { organisation_tier: { name: 'Forged', threshold: 1, discount: 99 } }],
         ["#{path}/organisation_tiers/#{organisation_tier.id}/edit", { organisation_tier: { name: 'Forged', discount: 99 } }],
@@ -396,7 +394,7 @@ class OrganisationsAdminTest < ActiveSupport::TestCase
   # ═══════════════════════════════════════════════════════════════════════════
 
   test "the followers CSV goes only to the admin who asked, with each follower's email and whether they unsubscribed, and not their notes" do
-    covers_route 'GET /o/:slug/followers', 'POST /o/:slug/followers/csv'
+    covers_route 'POST /o/:slug/followers/csv'
     create_organisation
     subscribed = add_organisation_member(@organisation)
     unsubscribed = add_organisation_member(@organisation)
@@ -406,11 +404,6 @@ class OrganisationsAdminTest < ActiveSupport::TestCase
     elsewhere = FactoryBot.create(:organisation).organisationships.create!(account: FactoryBot.create(:account)).account
 
     sign_in_with_rack(@account)
-    # The old link, a GET, which an <img> could send, only goes to the page
-    get "/o/#{@organisation.slug}/followers.csv"
-    assert_redirected_to "/o/#{@organisation.slug}/followers"
-    assert_empty queued_jobs(:send_followers_csv)
-
     post "/o/#{@organisation.slug}/followers/csv"
     assert last_response.redirect?
     sent = followers_csvs

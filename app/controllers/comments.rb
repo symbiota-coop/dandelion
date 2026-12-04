@@ -162,20 +162,16 @@ Dandelion::App.controller do
   end
 
   # Comment emails link here
-  get '/posts/:id/unsubscribe' do
-    sign_in_required!
-    @post = Post.find(params[:id]) || not_found
-    @commentable = @post.commentable
-    confirm_by_post('Stop emails about replies to this post?', button: 'Unsubscribe', cancel_path: @post.url)
-  end
-
-  post '/posts/:id/unsubscribe' do
-    sign_in_required!
-    @post = Post.find(params[:id]) || not_found
-    @commentable = @post.commentable
-    @post.subscriptions.find_by(account: current_account).try(:destroy)
-    flash[:notice] = 'You unsubscribed from the post'
-    redirect @post.url
+  %w[get post].each do |verb|
+    send(verb, '/posts/:id/unsubscribe') do
+      sign_in_required!
+      @post = Post.find(params[:id]) || not_found
+      @commentable = @post.commentable
+      confirm_by_post!('Stop emails about replies to this post?', button: 'Unsubscribe', cancel_path: @post.url)
+      @post.subscriptions.find_by(account: current_account).try(:destroy)
+      flash[:notice] = 'You unsubscribed from the post'
+      redirect @post.url
+    end
   end
 
   get '/posts/:id/post_replies' do

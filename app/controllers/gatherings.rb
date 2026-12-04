@@ -128,17 +128,14 @@ Dandelion::App.controller do
   end
 
   # Gathering emails link here
-  get '/g/:slug/unsubscribe' do
-    @gathering = gathering_from_params
-    membership_required!(site_admins: false)
-    confirm_by_post("Stop emails from #{@gathering.name}?", button: 'Unsubscribe', cancel_path: "/g/#{@gathering.slug}", nav: @gathering)
-  end
-
-  post '/g/:slug/unsubscribe' do
-    @gathering = gathering_from_params
-    membership_required!(site_admins: false)
-    @membership.set(unsubscribed: true)
-    request.xhr? ? 200 : redirect('/accounts/subscriptions')
+  %w[get post].each do |verb|
+    send(verb, '/g/:slug/unsubscribe') do
+      @gathering = gathering_from_params
+      membership_required!(site_admins: false)
+      confirm_by_post!("Stop emails from #{@gathering.name}?", button: 'Unsubscribe', cancel_path: "/g/#{@gathering.slug}", nav: @gathering)
+      @membership.set(unsubscribed: true)
+      request.xhr? ? 200 : redirect('/accounts/subscriptions')
+    end
   end
 
   post '/g/:slug/show_in_sidebar' do

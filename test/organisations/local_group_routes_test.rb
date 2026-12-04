@@ -64,15 +64,6 @@ class OrganisationsLocalGroupRoutesTest < ActiveSupport::TestCase
     assert_equal [[@account.email]], emails.map(&:recipients)
   end
 
-  # The link from before the export was a POST: a GET, which an <img> could send, only goes to the page
-  test 'a GET of the old followers CSV URL emails nothing' do
-    create_local_group
-    sign_in_with_rack(@account)
-    get "#{@local_group.path}/followers.csv"
-    assert_redirected_to "#{@local_group.path}/followers"
-    assert_empty queued_jobs(:send_followers_csv)
-  end
-
   test 'an admin uploads a CSV of followers, who are added in the background, new accounts made for new emails' do
     covers_route 'POST /o/:organisation_slug/lg/:slug/followers'
     create_local_group

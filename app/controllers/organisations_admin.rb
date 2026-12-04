@@ -191,7 +191,7 @@ Dandelion::App.controller do
     redirect "/o/#{@organisation.slug}/tiers"
   end
 
-  get '/o/:slug/followers', provides: %i[html csv] do
+  get '/o/:slug/followers' do
     @organisation = organisation_from_params
     organisation_admins_only!
     @organisationships = @organisation.organisationships.includes(:account).order('created_at desc')
@@ -205,12 +205,7 @@ Dandelion::App.controller do
     @organisationships = @organisationships.and(unsubscribed: false, :account_id.nin => @organisation.mailer_unsubscribed_member_ids) if params[:subscribed_to_mailer]
     @organisationships = @organisationships.and(event_manager: true) if params[:event_manager]
     @organisationships = @organisationships.and(admin: true) if params[:admin]
-    case content_type
-    when :html
-      erb :'organisations/followers'
-    when :csv # links from before the export was a POST
-      redirect "/o/#{@organisation.slug}/followers"
-    end
+    erb :'organisations/followers'
   end
 
   # A POST: it emails the CSV, so a GET could send it from an <img> on any page

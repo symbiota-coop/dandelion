@@ -40,7 +40,7 @@ Dandelion::App.controller do
     end
   end
 
-  get '/o/:organisation_slug/a/:slug/applications', provides: %i[html csv] do
+  get '/o/:organisation_slug/a/:slug/applications' do
     @activity = activity_from_params
     activity_admins_only!
     @from = parse_date(params[:from]) if params[:from]
@@ -70,12 +70,7 @@ Dandelion::App.controller do
     @order = params[:order] || 'created_at'
     @activity_applications = @activity_applications.order("#{@order} desc")
     @points = @activity_applications.and(:account_id.in => @activity.applicants.and(:coordinates.ne => nil).pluck(:id))
-    case content_type
-    when :html
-      erb :'activity_applications/activity_applications'
-    when :csv # links from before the export was a POST
-      redirect "#{@activity.path}/applications"
-    end
+    erb :'activity_applications/activity_applications'
   end
 
   # A POST: it emails the CSV, so a GET could send it from an <img> on any page

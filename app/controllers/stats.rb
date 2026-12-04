@@ -361,17 +361,13 @@ Dandelion::App.controller do
   end
 
   # AGENTS.md has admins open this after a deploy that changes what a cached partial needs: it asks, and the button POSTs
-  get '/fragments/delete/:q' do
-    count = Fragment.and(key: /#{Regexp.escape(params[:q])}/i).count
-    confirm_by_post("Delete #{pluralize(count, 'cached fragment')} whose keys contain “#{params[:q]}”?", button: 'Delete')
-  end
-
-  post '/fragments/delete/:q' do
-    if params[:q]
-      count = Fragment.and(key: /#{Regexp.escape(params[:q])}/i).delete_all
-      flash[:notice] = "Deleted #{pluralize(count, 'fragment')}"
+  %w[get post].each do |verb|
+    send(verb, '/fragments/delete/:q') do
+      fragments = Fragment.and(key: /#{Regexp.escape(params[:q])}/i)
+      confirm_by_post!("Delete #{pluralize(fragments.count, 'cached fragment')} whose keys contain “#{params[:q]}”?", button: 'Delete')
+      flash[:notice] = "Deleted #{pluralize(fragments.delete_all, 'fragment')}"
+      redirect '/'
     end
-    redirect '/'
   end
 
   get '/geolocate' do

@@ -105,13 +105,8 @@ Dandelion::App.helpers do
   end
 
   def subgroup_followers_page(subgroup, template)
-    case content_type
-    when :html
-      @subgroupships = subgroup_followers(subgroup).paginate(page: params[:page], per_page: 25)
-      erb template
-    when :csv # links from before the export was a POST (send_subgroup_followers_csv)
-      redirect "#{subgroup.path}/followers"
-    end
+    @subgroupships = subgroup_followers(subgroup).paginate(page: params[:page], per_page: 25)
+    erb template
   end
 
   # Its mailer, and the discount codes page: both list what's scoped to it, as activity_id=... or local_group_id=...

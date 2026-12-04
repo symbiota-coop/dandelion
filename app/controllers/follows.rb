@@ -9,14 +9,10 @@ Dandelion::App.controller do
     sign_in_required!
     @account = account_from_params
     case params[:f]
-    when 'not_following'
+    when 'unfollow'
       current_account.follows_as_follower.find_by(followee: @account).try(:destroy)
-    when 'follow_without_subscribing'
-      follow = current_account.follows_as_follower.find_by(followee: @account) || current_account.follows_as_follower.create(followee: @account)
-      follow.set(unsubscribed: true)
-    when 'follow_and_subscribe'
-      follow = current_account.follows_as_follower.find_by(followee: @account) || current_account.follows_as_follower.create(followee: @account)
-      follow.set(unsubscribed: false)
+    when 'follow'
+      current_account.follows_as_follower.find_or_create_by(followee: @account)
     end
     request.xhr? ? 200 : redirect("/u/#{@account.username}")
   end

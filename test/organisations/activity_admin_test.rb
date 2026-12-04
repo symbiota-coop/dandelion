@@ -120,17 +120,6 @@ class OrganisationsActivityAdminTest < ActiveSupport::TestCase
     emails.each { |email| assert_equal [@account.email], email.recipients }
   end
 
-  # The links from before the exports were POSTs: a GET, which an <img> could send, only goes to the page
-  test 'a GET of the old CSV URLs emails nothing' do
-    create_activity
-    sign_in_with_rack(@account)
-    get "#{@activity.path}/followers.csv"
-    assert_redirected_to "#{@activity.path}/followers"
-    get "#{@activity.path}/applications.csv"
-    assert_redirected_to "#{@activity.path}/applications"
-    assert_empty queued_jobs(/send_followers_csv|send_applications_csv/)
-  end
-
   test 'an admin uploads a CSV of followers, who are added in the background, new accounts made for new emails' do
     covers_route 'POST /o/:organisation_slug/a/:slug/followers'
     create_activity
