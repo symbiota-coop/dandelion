@@ -68,10 +68,11 @@ module GetWrites
                                                                    'GET /accounts/subscriptions', 'GET /accounts/sign_in_code'],
       reason: 'Sending a sign in code to the account, when a page needs one' },
     # Coming back from a payment provider, or the page's poll after it: the order or payment is completed only once the
-    # provider (PayPal, Open Collective, the chain) says it was paid, whoever asks, so the request can't steer it
-    { collection: %w[orders tickets donations delayed_backend_mongoid_jobs], route: 'GET /e/:slug/orders/:order_id/payment_completed',
+    # provider (PayPal, Open Collective, the chain) says it was paid, whoever asks, so the request can't steer it. Saving
+    # the event it sold tickets for clears the event's cached partials (Event#clear_cache)
+    { collection: %w[orders tickets donations fragments delayed_backend_mongoid_jobs], route: 'GET /e/:slug/orders/:order_id/payment_completed',
       reason: 'Recording a payment the provider says was made' },
-    { collection: %w[orders tickets donations delayed_backend_mongoid_jobs], route: 'GET /e/:slug', params: %w[success],
+    { collection: %w[orders tickets donations fragments delayed_backend_mongoid_jobs], route: 'GET /e/:slug', params: %w[success],
       reason: 'Recording a payment the provider says was made, on coming back from it' },
     { collection: %w[payments gatherings memberships notifications delayed_backend_mongoid_jobs], route: 'GET /g/:slug/payments/:payment_id',
       reason: 'Recording a payment the chain says was made' },
