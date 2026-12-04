@@ -49,12 +49,17 @@ class Notification
 
     Mailer.deliver(
       :notification,
-      to: circle.discussers,
+      to: circle.discussers.map { |account| account.mail_recipient(unsubscribe_tokens_for(account)) },
       subject: "[#{circle.name}] #{Nokogiri::HTML(sentence).text}",
       locals: { notification: self, circle: circle }
     )
   end
   handle_asynchronously :send_email
+
+  # A gathering's emails link to unsubscribe account from it (emails/notification)
+  def unsubscribe_tokens_for(account)
+    circle.is_a?(Gathering) ? { 'gathering_unsubscribe_token' => account.unsubscribe_token_for(circle) } : {}
+  end
 
   def sentence
     case type.to_sym

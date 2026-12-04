@@ -215,7 +215,7 @@ class Comment
     accounts = accounts.and(:id.in => post.subscriptions.pluck(:account_id))
     Mailer.deliver(
       :comment,
-      to: accounts,
+      to: accounts.map { |account| account.mail_recipient(unsubscribe_tokens_for(account)) },
       subject: email_subject,
       locals: { comment: self },
       stream: :posts,
@@ -224,6 +224,14 @@ class Comment
     set(sent_at: Time.now)
   end
   handle_asynchronously :send_comment
+
+  # The tokens of the email's links to unsubscribe account from the post, its team and its gathering (emails/comment)
+  def unsubscribe_tokens_for(account)
+    tokens = { 'post_unsubscribe_token' => account.unsubscribe_token_for(post) }
+    tokens['team_unsubscribe_token'] = account.unsubscribe_token_for(commentable) if commentable.is_a?(Team)
+    tokens['gathering_unsubscribe_token'] = account.unsubscribe_token_for(commentable.gathering) if commentable.respond_to?(:gathering) && commentable.gathering
+    tokens
+  end
 
   def self.human_attribute_name(attr, options = {})
     {
