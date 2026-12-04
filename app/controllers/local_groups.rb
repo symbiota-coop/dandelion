@@ -104,7 +104,8 @@ Dandelion::App.controller do
   get '/o/:organisation_slug/lg/:slug/unsubscribe' do
     sign_in_required!
     @local_group = local_group_from_params
-    erb :'local_groups/unsubscribe'
+    confirm_by_post("Are you sure you want to unsubscribe #{current_account.email} from #{@local_group.organisation.name}'s local group #{@local_group.name}?",
+                    button: 'Yes, unsubscribe', cancel_path: @local_group.path, nav: @local_group)
   end
 
   # Someone who doesn't follow the local group is made an unsubscribed follower
@@ -147,6 +148,12 @@ Dandelion::App.controller do
     @local_group = local_group_from_params
     local_group_admins_only!
     subgroup_followers_page(@local_group, :'local_groups/followers')
+  end
+
+  post '/o/:organisation_slug/lg/:slug/followers/csv' do
+    @local_group = local_group_from_params
+    local_group_admins_only!
+    send_subgroup_followers_csv(@local_group)
   end
 
   post '/o/:organisation_slug/lg/:slug/followers' do

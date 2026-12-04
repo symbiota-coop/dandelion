@@ -182,7 +182,8 @@ Dandelion::App.controller do
   get '/o/:slug/unsubscribe' do
     @organisation = organisation_from_params
     @account = current_account || Account.from_organisation_unsubscribe_token(@organisation, params[:token]) || sign_in_required!
-    erb :'organisations/unsubscribe'
+    confirm_by_post("Are you sure you want to unsubscribe #{@account.email} from #{@organisation.name}?",
+                    button: 'Yes, unsubscribe', cancel_path: "/o/#{@organisation.slug}", hidden: { token: params[:token] }.compact, nav: @organisation)
   end
 
   post '/o/:slug/unsubscribe' do
@@ -190,13 +191,9 @@ Dandelion::App.controller do
     @account = current_account || Account.from_organisation_unsubscribe_token(@organisation, params[:token]) || sign_in_required!
     @organisationship = @account.organisationships.find_by(organisation: @organisation) || @account.organisationships.create(organisation: @organisation)
     @organisationship.set_unsubscribed!(true)
-    if params[:token]
-      @unsubscribed = true
-      erb :'organisations/unsubscribe'
-    else
-      flash[:notice] = "You were unsubscribed from #{@organisation.name}."
-      redirect '/accounts/subscriptions'
-    end
+    flash[:notice] = "#{@account.email} was unsubscribed from #{@organisation.name}."
+    # Someone here by the token alone isn't signed in, so has no subscriptions page
+    redirect current_account ? '/accounts/subscriptions' : "/o/#{@organisation.slug}"
   end
 
   get '/o/:slug/subscribed_accounts_count' do

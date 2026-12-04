@@ -182,7 +182,8 @@ class OrganisationsTest < ActiveSupport::TestCase
     assert page.has_content?('unsub@example.com')
     click_button 'Yes, unsubscribe'
 
-    assert page.has_content?('was unsubscribed from')
+    assert page.has_content?("unsub@example.com was unsubscribed from #{@organisation.name}")
+    assert page.has_current_path?("/o/#{@organisation.slug}")
     organisationship.reload
     assert organisationship.unsubscribed
   end
@@ -193,6 +194,7 @@ class OrganisationsTest < ActiveSupport::TestCase
     sign_in(@account)
 
     visit "/o/#{@organisation.slug}/unsubscribe"
+    assert page.has_css?('.nav-crumbs', text: @organisation.name), "the organisation's nav, for its admin"
     click_button 'Yes, unsubscribe'
 
     assert page.has_current_path?('/accounts/subscriptions')

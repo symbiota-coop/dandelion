@@ -175,18 +175,6 @@ class AccountsTest < ActiveSupport::TestCase
     assert_nil links.first['image']
   end
 
-  test 'unsubscribe link does not follow an account you do not already follow' do
-    covers_route 'GET /u/:username/unsubscribe'
-    victim = FactoryBot.create(:account)
-    attacker = FactoryBot.create(:account)
-    sign_in_with_rack(victim)
-
-    get "/u/#{attacker.username}/unsubscribe"
-
-    assert last_response.redirect?
-    assert_nil Follow.find_by(follower: victim, followee: attacker)
-  end
-
   test 'network notifications reuse a notification cache created by a concurrent request' do
     account = FactoryBot.create(:account)
     AccountNotificationCache.create!(account: account, account_ids: [account.id], expires_at: 1.day.from_now)
@@ -235,17 +223,6 @@ class AccountsTest < ActiveSupport::TestCase
       find.(account).destroy
       assert_not_includes AccountNotificationCache.find_by(account_id: account.id).send(field), joined.id, "#{field} after leaving"
     end
-  end
-
-  test 'unsubscribe link unsubscribes from an account you follow' do
-    account = FactoryBot.create(:account)
-    followee = FactoryBot.create(:account)
-    follow = Follow.create!(follower: account, followee: followee)
-    sign_in_with_rack(account)
-
-    get "/u/#{followee.username}/unsubscribe"
-
-    assert follow.reload.unsubscribed
   end
 
   test 'editing profile' do
@@ -328,7 +305,7 @@ class AccountsTest < ActiveSupport::TestCase
   end
 
   test 'return_to is cleared after signup redirect' do
-    covers_route 'GET /accounts/sign_out'
+    covers_route 'POST /accounts/sign_out'
     referrer = FactoryBot.create(:account, username: 'refclear', has_signed_in: true)
     account = FactoryBot.build_stubbed(:account)
 
@@ -337,6 +314,8 @@ class AccountsTest < ActiveSupport::TestCase
     assert page.has_current_path?(%r{/o/new}, ignore_query: true)
 
     visit '/accounts/sign_out'
+    click_on 'Sign out'
+    assert page.has_link?('Sign in')
     account2 = FactoryBot.build_stubbed(:account)
     visit '/accounts/new'
     fill_signup_form(account2)

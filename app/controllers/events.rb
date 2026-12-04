@@ -300,12 +300,30 @@ Dandelion::App.controller do
   end
 
   # Discussion emails sent before 2026-10-15 link here to unsubscribe
+  # A locked event is only for its admins (GET /e/:slug), so anyone else unsubscribing isn't told about it: the page names
+  # no event and sets no @event, which the layout would describe (layouts/_event)
   get '/e/:slug/unsubscribe_discussion' do
     sign_in_required!
-    @event = event_from_params
-    @event.discussion_post&.subscriptions&.and(account: current_account)&.destroy_all
-    flash[:notice] = "You unsubscribed from the discussion of #{@event.name}"
-    redirect "/e/#{@event.slug}"
+    event = event_from_params
+    if event.locked? && !event_admin?(event)
+      confirm_by_post('Stop emails about this discussion?', button: 'Unsubscribe')
+    else
+      @event = event
+      confirm_by_post("Stop emails about the discussion of #{@event.name}?", button: 'Unsubscribe', cancel_path: "/e/#{@event.slug}", nav: @event)
+    end
+  end
+
+  post '/e/:slug/unsubscribe_discussion' do
+    sign_in_required!
+    event = event_from_params
+    event.discussion_post&.subscriptions&.and(account: current_account)&.destroy_all
+    if event.locked? && !event_admin?(event)
+      flash[:notice] = 'You unsubscribed from the discussion'
+      redirect '/'
+    else
+      flash[:notice] = "You unsubscribed from the discussion of #{event.name}"
+      redirect "/e/#{event.slug}"
+    end
   end
 
   get '/e/:slug/star' do
