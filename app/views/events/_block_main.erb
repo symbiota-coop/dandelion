@@ -28,7 +28,7 @@
   <% unless event.evergreen? %>
     <li>
       <i data-bs-toggle="tooltip" title="Dates/times" class="bi bi-calendar-event"></i>
-      <%= when_details(event).split(' (UTC')[0] %>
+      <%= local_time_tag(event, :when) %>
     </li>
   <% end %>
   <li>

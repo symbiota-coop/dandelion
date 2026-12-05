@@ -182,12 +182,12 @@ class LintTest < Minitest::Test
     assert_equal 1, cop_offenses(cop, 'Redcarpet::Markdown.new(x)', 'lib/x.rb').size
   end
 
-  # The offenses erb_lint (with .erb_lint.yml) finds in a template, as [linter, message]
-  def erb_offenses(source)
+  # The offenses erb_lint (with .erb_lint.yml) finds in a template, as [linter, message], as if it were at path
+  def erb_offenses(source, path = 'app/views/x.erb')
     loader = ERBLint::FileLoader.new(ROOT)
     ERBLint::LinterRegistry.load_custom_linters(File.join(ROOT, '.erb_linters'))
     runner = ERBLint::Runner.new(loader, ERBLint::RunnerConfig.new(loader.yaml(File.join(ROOT, '.erb_lint.yml')), loader))
-    runner.run(ERBLint::ProcessedSource.new(File.join(ROOT, 'app/views/x.erb'), source))
+    runner.run(ERBLint::ProcessedSource.new(File.join(ROOT, path), source))
     runner.offenses.map { |offense| [offense.linter.class.simple_name, offense.message] }
   end
 
@@ -233,6 +233,33 @@ class LintTest < Minitest::Test
     # ESLint checks the template's own scripts and event attributes
     [%(<script>fetch('/x')</script><a onclick="fetch(this.href)">), %(<%= ENV.fetch('X', nil) %>), %(<%= link_to 'x', '#', onclick: 'x.fetch(1)' %>)].each do |template|
       assert_empty erb_offenses(template), template
+    end
+  end
+
+  def test_cached_viewer_zone
+    # events/_block_main.erb is cached by cp, and events/_location.erb is a partial it renders
+    %w[app/views/events/_block_main.erb app/views/events/_location.erb].each do |path|
+      [
+        %q[<%= when_details(event).split(' (UTC')[0] %>],
+        %(<%= concise_when_details(event) %>),
+        %(<% if event.start_time.to_date != end_date %>Starts<% end %>),
+        %(<%= event.start_time.to_fs(:no_year) %>),
+        %(<%= Time.zone.today %>),
+        %(<span title="<%= current_account.time_zone %>">)
+      ].each do |template|
+        offenses = erb_offenses(template, path).select { |linter, _| linter == 'CachedViewerZone' }
+        assert_equal 1, offenses.size, "CachedViewerZone on #{template} in #{path}: #{offenses.inspect}"
+      end
+    end
+
+    [
+      %(<%= local_time_tag(event, :when) %>),
+      %(<%= event.when_details(zone) %><%= event.start_time.in_time_zone(zone).to_date %>),
+      %(<%# when_details(event) %><p>Time.zone</p>)
+    ].each { |template| assert_empty erb_offenses(template, 'app/views/events/_block_main.erb').select { |linter, _| linter == 'CachedViewerZone' }, template }
+    # Not cached: events/_details.erb, or one only cached with the zone in its key, events/_trending.erb
+    %w[app/views/events/_details.erb app/views/events/_trending.erb].each do |path|
+      assert_empty erb_offenses(%(<%= when_details(event) %>), path).select { |linter, _| linter == 'CachedViewerZone' }, path
     end
   end
 

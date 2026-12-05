@@ -25,11 +25,16 @@ module WhenDetails
     end
   end
 
+  # Whether its times are shown in the viewer's zone: an online event's, or one with no time zone of its own
+  def shown_in_viewers_zone?
+    !(time_zone && location != 'Online')
+  end
+
   private
 
   def zoned_times(zone)
     zone ||= time_zone_or_default
-    zone = time_zone if time_zone && location != 'Online'
+    zone = time_zone unless shown_in_viewers_zone?
     zone = zone.name unless zone.is_a?(String)
     start_time = self.start_time.in_time_zone(zone)
     end_time = self.end_time.in_time_zone(zone)

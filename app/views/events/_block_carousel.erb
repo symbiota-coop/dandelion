@@ -6,19 +6,22 @@
       <%= blurred_image_tag(image_source.image, width: image_source.image_width_unmagic, height: image_source.image_height_unmagic) %>
     </a>
   <% end %>
-  <span data-bs-toggle="tooltip" title="<%= when_details(event) || 'On-demand' %>" class="badge badge-overlay text-bg-primary position-absolute top-0 end-0">
+  <%# Its tooltip is the span after it (app.js), so that localTimes can rewrite it %>
+  <span data-bs-toggle="tooltip" class="badge badge-overlay text-bg-primary position-absolute top-0 end-0">
     <% if event.evergreen? %>
       On-demand
     <% elsif event.recording? %>
       Recording from
-      <%= event.start_time.to_date.to_fs(:month_year) %> 🍿
+      <%= local_time_tag(event, :start_month) %> 🍿
     <% else %>
-      <% if event.start_time.to_date != event.end_time.to_date %>
-        Starts
-      <% end %>
-      <%= event.start_time.to_date.to_fs(:no_year) %>
+      <%= local_time_tag(event, :start_date) %>
     <% end %>
   </span>
+  <% if event.start_time && event.end_time %>
+    <%= local_time_tag(event, :when_zone, class: 'd-none') %>
+  <% else %>
+    <span class="d-none">On-demand</span>
+  <% end %>
   <% if event.sold_out_cache %>
     <span class="badge badge-overlay text-bg-danger position-absolute bottom-0 end-0">
       <% if event.sold_out_due_to_sales_end_cache %>

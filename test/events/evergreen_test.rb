@@ -198,7 +198,8 @@ class EvergreenEventsTest < ActiveSupport::TestCase
 
     get "/o/#{@organisation.slug}/events", display: 'grid'
     grid = last_response.body.split('id="events-grid"', 2).last
-    badges = grid.scan(%r{<span[^>]*badge-overlay[^>]*>(.*?)</span>}m).map { |(badge)| badge.squish }
+    # The date is a span of its own in the badge (local_time_tag), at whose end the scan stops: its tags come out
+    badges = grid.scan(%r{<span[^>]*badge-overlay[^>]*>(.*?)</span>}m).map { |(badge)| badge.gsub(/<[^>]*>/, '').squish }
     assert_equal 2, badges.length
     assert_equal 'On-demand', badges.first
     assert_equal @event1.start_time.to_date.to_fs(:no_year), badges.last.sub('Starts ', '')
@@ -207,7 +208,7 @@ class EvergreenEventsTest < ActiveSupport::TestCase
     assert_operator last_response.body.index('On-demand listing event'), :<, last_response.body.index('Dated listing event')
 
     get "/o/#{@organisation.slug}/carousels/featured"
-    badges = last_response.body.scan(%r{<span[^>]*badge-overlay[^>]*>(.*?)</span>}m).map { |(badge)| badge.squish }
+    badges = last_response.body.scan(%r{<span[^>]*badge-overlay[^>]*>(.*?)</span>}m).map { |(badge)| badge.gsub(/<[^>]*>/, '').squish }
     assert_equal 2, badges.length
     assert_equal 'On-demand', badges.first
   end

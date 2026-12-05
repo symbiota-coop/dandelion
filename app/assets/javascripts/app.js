@@ -15,6 +15,69 @@ document.addEventListener('load', function (e) {
   if (e.target.matches && e.target.matches('img.avatar-initials')) e.target.classList.add('avatar-loaded')
 }, true)
 
+// Event times in cards that every viewer shares (local_time_tag, date_helpers.rb): the server writes them in the event's
+// zone, and those meant for the viewer's zone (online events and those with no zone) carry their times, to be written
+// here in the viewer's, as Ruby formats them (lib/patches/date_formats.rb): their account's (the time-zone meta tag,
+// layouts/_head.erb), or failing that the browser's. Content loaded later is rewritten as it arrives
+function localTimeFormat (options) {
+  const timeZone = document.querySelector('meta[name="time-zone"]')?.content
+  try {
+    return new Intl.DateTimeFormat('en-US', { ...options, timeZone })
+  } catch { // A zone the browser doesn't know
+    return new Intl.DateTimeFormat('en-US', options)
+  }
+}
+const localTimeParts = localTimeFormat({
+  weekday: 'short', day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true, timeZoneName: 'longOffset'
+})
+const localTimeZoneName = localTimeFormat({ timeZoneName: 'short' })
+
+function localTimeOf (iso) {
+  const date = new Date(iso)
+  const parts = Object.fromEntries(localTimeParts.formatToParts(date).map(part => [part.type, part.value]))
+  const day = Number(parts.day)
+  const suffix = [11, 12, 13].includes(day % 100) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[day % 10] || 'th')
+  const offset = parts.timeZoneName.replace('GMT', '') || '+00:00'
+  const name = localTimeZoneName.formatToParts(date).find(part => part.type === 'timeZoneName').value
+  return {
+    date: `${parts.weekday} ${day}${suffix} ${parts.month.slice(0, 3)} ${parts.year}`,
+    day: `${parts.weekday} ${day}${suffix} ${parts.month}`,
+    month: `${parts.month.slice(0, 3)} ${parts.year}`,
+    time: `${parts.hour}${parts.minute === '00' ? '' : ':' + parts.minute}${parts.dayPeriod.toLowerCase()}`,
+    // Ruby's %Z, where the browser has a name for the zone rather than an offset
+    zone: `${/^[A-Z]+$/.test(name) ? name + ' ' : ''}(UTC ${offset})`
+  }
+}
+
+function localTimeText (format, start, end) {
+  const sameDay = start.date === end.date
+  const when = sameDay ? `${start.date}, ${start.time} – ${end.time}` : `${start.date}, ${start.time} – ${end.date}, ${end.time}`
+  switch (format) {
+    case 'when': return when
+    case 'when_zone': return `${when} ${start.zone}`
+    case 'start_date': return `${sameDay ? '' : 'Starts '}${start.day}`
+    case 'start_month': return start.month
+  }
+}
+
+function localTimes (root) {
+  const elements = root.matches('[data-local-time]') ? [root] : root.querySelectorAll('[data-local-time]')
+  elements.forEach(function (el) {
+    const text = localTimeText(el.dataset.localTime, localTimeOf(el.dataset.start), localTimeOf(el.dataset.end))
+    if (text) el.textContent = text
+    el.removeAttribute('data-local-time')
+  })
+}
+
+$(function () {
+  localTimes(document.body)
+  new MutationObserver(function (mutations) {
+    mutations.forEach(function (mutation) {
+      mutation.addedNodes.forEach(function (node) { if (node.nodeType === Node.ELEMENT_NODE) localTimes(node) })
+    })
+  }).observe(document.body, { childList: true, subtree: true })
+})
+
 $(function () {
   // One tooltip handler for the whole page, so content loaded later needs no setup.
   // Sidebar links have their own, which only show when the sidebar is minified (see _nav.erb)

@@ -31,6 +31,9 @@ linters:
   # CDN files load with cdn_tag, with their hash (.erb_linters/cdn_tags.rb)
   CdnTags:
     enabled: true
+  # Partials cp caches for every viewer show no times in the viewer's zone (.erb_linters/cached_viewer_zone.rb)
+  CachedViewerZone:
+    enabled: true
   # Destroy links carry data-method="post" (.erb_linters/post_links.rb)
   PostLinks:
     enabled: true
