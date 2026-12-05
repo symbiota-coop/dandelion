@@ -38,6 +38,30 @@
       </td>
     </tr>
   <% end %>
+  <% if @membership %>
+    <tr>
+      <th>
+        What you share
+      </th>
+      <td>
+        <%# Asked until they choose: nothing is shared by being in a gathering, as anyone can be added to one by email %>
+        <% if @membership.sharing_chosen_at %>
+          <% shared = Membership::SHARED_DETAILS.select { |detail| @membership.send("#{detail}_shared_with") } %>
+          <a href="/g/<%= @gathering.slug %>/sharing">
+            <% if shared.empty? %>
+              Nothing beyond your profile
+            <% end %>
+            <% shared.each do |detail| %>
+              <% unless detail == shared.first %><br><% end %>
+              <%= Account.human_attribute_name(detail) %> (<%= @membership.send("#{detail}_shared_with") == 'admins' ? 'admins' : 'everyone' %>)
+            <% end %>
+          </a>
+        <% else %>
+          <a href="/g/<%= @gathering.slug %>/sharing">Choose what you share</a>
+        <% end %>
+      </td>
+    </tr>
+  <% end %>
   <% if @gathering.enable_rotas? && @gathering.rotas.exists? %>
     <tr>
       <th>

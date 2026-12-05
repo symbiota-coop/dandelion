@@ -25,7 +25,7 @@ class GatheringMemberPrivacyTest < ActiveSupport::TestCase
   end
 
   test 'a member is asked what they share with a gathering, and chooses' do
-    covers 'gatherings/members-choose-sharing@dc4711'
+    covers 'gatherings/members-choose-sharing@9b80b8'
     covers 'gatherings/sharing-asked@1fe5c1'
     covers_route 'GET /g/:slug/sharing'
     covers_route 'POST /g/:slug/sharing'
@@ -44,17 +44,21 @@ class GatheringMemberPrivacyTest < ActiveSupport::TestCase
     membership = membership_of(member)
     assert_equal ['members', 'admins', nil], (%w[phone dietary_requirements location].map { |detail| membership.send("#{detail}_shared_with") })
 
-    # And can take it back
-    click_link 'What I share'
+    # The sidebar says what they share, and they can take it back
+    link = find("a[href='#{gathering_path('/sharing')}']", text: 'Phone number (everyone)')
+    assert_equal "Phone number (everyone)\nDietary requirements (admins)", link.text
+    link.click
     assert page.has_select?('Phone number', selected: 'Everyone in the gathering')
     select 'Only who your profile shows it to (Only me)', from: 'Phone number'
+    select 'No one else', from: 'Dietary requirements'
     click_button 'Save'
     assert page.has_content?('Your choices were saved')
+    assert page.has_link?('Nothing beyond your profile')
     assert_nil membership.reload.phone_shared_with
   end
 
   test "only the member chooses what they share: not the gathering's admins, a site admin or anyone else" do
-    covers 'gatherings/members-choose-sharing@dc4711'
+    covers 'gatherings/members-choose-sharing@9b80b8'
     covers_route 'POST /g/:slug/sharing'
     create_gathering(privacy: 'closed')
     member = create_gathering_member
