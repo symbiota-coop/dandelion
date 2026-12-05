@@ -12,6 +12,7 @@ BLOCK_BOTS_USING_SEARCH = 'block bots using search'.freeze
 JS_CHALLENGE = 'js challenge'.freeze
 INVALID_XHR_HEADER = 'invalid xhr header'.freeze
 BLOCKED_IP_RANGE = 'blocked ip range'.freeze
+FILTERED_LISTING_BUDGET = 'filtered listing budget'.freeze
 
 bot_request = ->(request) { request.user_agent && BOT_USER_AGENT_PATTERNS.any? { |pattern| request.user_agent.downcase.include?(pattern) } }
 blocked_path = ->(request) { BLOCKED_PATH_PATTERNS.any? { |pattern| request.path.match?(pattern) } }
@@ -60,6 +61,40 @@ Rack::Attack.blocklisted_responder = lambda do |request|
     [403, { 'Content-Type' => 'text/html' }, ["<script>window.location = #{escaped_uri};</script>"]]
   when INVALID_XHR_HEADER
     [403, {}, ["Forbidden: Malicious request headers detected. Your IP has been temporarily blocked. Please email #{ENV['CONTACT_EMAIL']} if you believe you have received this message in error."]]
+  end
+end
+
+# Crawlers on residential proxies request an organisation's listing with a different combination of filters each time,
+# from a different IP and user agent each time, so no throttle by IP or user agent sees them: on 5 Dec 2026 one sent
+# /o/the-psychedelic-society/events ~8,700 times in half an hour (~290 a minute, at 0.6-1.5s each), and Atlas raised a
+# CPU alert. So signed-out filtered listings get a budget per organisation, whoever sends them, and are turned away at
+# once over it, before any database work. Signed-in visitors are never counted, and unfiltered listings never turned
+# away, so a visitor arriving on the plain page always gets it.
+#
+# The limit, from the traces of 4-5 Dec 2026 (all that was kept), with the scraper hours and any user agent making over
+# 20 a minute to one organisation left out: the busiest minute for any organisation was 25 (The Psychedelic Society,
+# from 7 user agents), and most never reach 10. One limit for all: the busiest organisations are the biggest, and a
+# crawler's per-organisation bursts (~90 a minute on each in turn) are well over it. /events isn't budgeted: under one
+# key, a crawler would turn away every signed-out search on the site, and its traces were nearly all crawlers too, so
+# give no real peak to set a limit from; ListingConcurrencyLimit still caps it
+FILTERED_LISTING_LIMIT = { limit: 60, period: 1.minute }.freeze
+Rack::Attack.throttle(FILTERED_LISTING_BUDGET, **FILTERED_LISTING_LIMIT) do |request|
+  next unless request.get? || request.head?
+  next unless (match = request.path.match(ListingConcurrencyLimit::ORGANISATION_PATH))
+  next unless filtered_listing.call(request) || request.params['event_tag_id']
+  next if ListingConcurrencyLimit.signed_in?(request.env)
+
+  "filtered-listing:#{match[:slug].downcase}"
+end
+
+Rack::Attack.throttled_responder = lambda do |request|
+  match_data = request.env['rack.attack.match_data']
+  retry_after = match_data[:period] - (match_data[:epoch_time] % match_data[:period])
+  case request.env['rack.attack.matched']
+  when FILTERED_LISTING_BUDGET
+    ListingConcurrencyLimit.busy(request.env, retry_after)
+  else
+    [429, { 'content-type' => 'text/plain', 'retry-after' => retry_after.to_s }, ["Retry later\n"]]
   end
 end
 

@@ -17,7 +17,8 @@ class ListingConcurrencyLimit
   LIMIT = [MAX_THREADS - RESERVED_THREADS, MIN_LIMIT].max
   RETRY_AFTER_SECONDS = 10
   # Padrino serves each with a trailing slash and as .html too, so those count
-  PATHS = [%r{\A/events(\.(html|ics|json))?/?\z}, %r{\A/o/[^/]+/events(\.(html|ics|json))?/?\z}].freeze
+  ORGANISATION_PATH = %r{\A/o/(?<slug>[^/]+)/events(?:\.(?:html|ics|json))?/?\z}
+  PATHS = [%r{\A/events(\.(html|ics|json))?/?\z}, ORGANISATION_PATH].freeze
   BUSY_MESSAGE = 'Event listings are busy right now. Please try again in a few seconds.'.freeze
   # Only pages: feeds, JSON and XHR get BUSY_MESSAGE as text
   PAGE_EXTENSIONS = [nil, 'html'].freeze
@@ -29,9 +30,50 @@ class ListingConcurrencyLimit
     @mutex = Mutex.new
   end
 
+  # The session cookie is encrypted, so only a sign in can put an account_id there
+  def self.signed_in?(env)
+    session = env['rack.session']
+    session.present? && session['account_id'].present?
+  end
+
+  # The 503 for a listing turned away: a page that reloads itself after retry_after seconds for a browser, text for the rest
+  def self.busy(env, retry_after = RETRY_AFTER_SECONDS)
+    headers = { 'retry-after' => retry_after.to_s }
+    if page?(env)
+      [503, headers.merge('content-type' => 'text/html; charset=utf-8'), [busy_page(retry_after)]]
+    else
+      [503, headers.merge('content-type' => 'text/plain'), [BUSY_MESSAGE]]
+    end
+  end
+
+  # A page the browser opened, rather than a request a script or calendar app made
+  def self.page?(env)
+    extension = env['PATH_INFO'].to_s.chomp('/')[/\.(\w+)\z/, 1]
+    PAGE_EXTENSIONS.include?(extension) && env['HTTP_X_REQUESTED_WITH'] != 'XMLHttpRequest' && env['HTTP_ACCEPT'].to_s.include?('text/html')
+  end
+
+  # Plain, so it costs nothing to serve: no layout, nothing loaded from the database
+  def self.busy_page(retry_after)
+    <<~HTML
+      <!doctype html>
+      <html lang="en">
+      <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="refresh" content="#{retry_after}">
+      <title>Busy</title>
+      </head>
+      <body style="font-family: system-ui, sans-serif; margin: 2rem">
+      <p>#{BUSY_MESSAGE} This page will reload by itself.</p>
+      </body>
+      </html>
+    HTML
+  end
+  private_class_method :page?, :busy_page
+
   def call(env)
     return @app.call(env) unless limited?(env)
-    return busy(env) unless acquire
+    return self.class.busy(env) unless acquire
 
     begin
       @app.call(env)
@@ -43,13 +85,7 @@ class ListingConcurrencyLimit
   private
 
   def limited?(env)
-    PATHS.any? { |pattern| env['PATH_INFO'].to_s.match?(pattern) } && !signed_in?(env)
-  end
-
-  # The session cookie is encrypted, so only a sign in can put an account_id there
-  def signed_in?(env)
-    session = env['rack.session']
-    session.present? && session['account_id'].present?
+    PATHS.any? { |pattern| env['PATH_INFO'].to_s.match?(pattern) } && !self.class.signed_in?(env)
   end
 
   def acquire
@@ -63,38 +99,5 @@ class ListingConcurrencyLimit
 
   def release
     @mutex.synchronize { @running -= 1 }
-  end
-
-  def busy(env)
-    headers = { 'retry-after' => RETRY_AFTER_SECONDS.to_s }
-    if page?(env)
-      [503, headers.merge('content-type' => 'text/html; charset=utf-8'), [busy_page]]
-    else
-      [503, headers.merge('content-type' => 'text/plain'), [BUSY_MESSAGE]]
-    end
-  end
-
-  # A page the browser opened, rather than a request a script or calendar app made
-  def page?(env)
-    extension = env['PATH_INFO'].to_s.chomp('/')[/\.(\w+)\z/, 1]
-    PAGE_EXTENSIONS.include?(extension) && env['HTTP_X_REQUESTED_WITH'] != 'XMLHttpRequest' && env['HTTP_ACCEPT'].to_s.include?('text/html')
-  end
-
-  # Plain, so it costs nothing to serve: no layout, nothing loaded from the database
-  def busy_page
-    <<~HTML
-      <!doctype html>
-      <html lang="en">
-      <head>
-      <meta charset="utf-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1">
-      <meta http-equiv="refresh" content="#{RETRY_AFTER_SECONDS}">
-      <title>Busy</title>
-      </head>
-      <body style="font-family: system-ui, sans-serif; margin: 2rem">
-      <p>#{BUSY_MESSAGE} This page will reload by itself.</p>
-      </body>
-      </html>
-    HTML
   end
 end
