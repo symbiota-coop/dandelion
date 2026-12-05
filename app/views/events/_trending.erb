@@ -1,4 +1,5 @@
-<% Event.trending(limit: 3).each { |event| %>
+<%# Upcoming from midnight UTC rather than the viewer's, so everyone shares one cached copy (_awesome.erb) %>
+<% Event.trending(Time.now.utc.beginning_of_day, limit: 3).each { |event| %>
 <div class="mb-1">
   <%= cp(:'events/block_carousel', locals: { event: event }, event: event, key: event_block_carousel_cache_key(event)) %>
 </div>

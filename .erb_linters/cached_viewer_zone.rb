@@ -6,7 +6,7 @@ module ERBLint
     # viewer's zone: the first viewer's would be shown to everyone. Event cards did, keying their fragments by zone
     # instead, and their badge's date (`event.start_time.to_date`, which Mongoid gives in `Time.zone`) came out in whichever
     # zone loaded it first. Show them with local_time_tag (date_helpers.rb), which the browser rewrites in the viewer's.
-    # A cp call whose line names the zone (its key has it, as events/trending's does) isn't checked
+    # Nor can its key have the zone in it, to keep a copy for each (Dandelion/CacheKeyZone)
     class CachedViewerZone < Linter
       include LinterRegistry
 
@@ -24,7 +24,7 @@ module ERBLint
         | \bsession\[:time_zone\]
         | \b(?:start|end)_time\.(?:to_date|to_fs|to_s|strftime|hour|day|wday|month|year)\b
       /x
-      CP_CALL = /\bcp[ (]\s*:['"]([^'"]+)['"](.*)/
+      CP_CALL = /\bcp[ (]\s*:['"]([^'"]+)['"]/
       PARTIAL_CALL = /\bpartial[ (]\s*:?['"]([^'"]+)['"]/
       CODE = /<%(?![#%])=?(.*?)-?%>/m
 
@@ -32,7 +32,7 @@ module ERBLint
       def self.cached_partials
         @cached_partials ||= begin
           queue = Dir[File.join(ROOT, 'app/{views,helpers,controllers}/**/*.{erb,rb}')].flat_map do |file|
-            File.read(file, encoding: Encoding::UTF_8).scan(CP_CALL).reject { |_, rest| rest.match?(/time_?zone/) }.map { |slug, _| partial_file(slug) }
+            File.read(file, encoding: Encoding::UTF_8).scan(CP_CALL).map { |(slug)| partial_file(slug) }
           end
           found = Set.new
           while (file = queue.shift)

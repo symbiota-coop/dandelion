@@ -50,11 +50,13 @@ class EventSession
     event_session = self
     cal = Icalendar::Calendar.new
     cal.append_custom_property('METHOD', 'REQUEST') if order
+    start_date, end_date = own_zone_dates
+    same_day = start_date == end_date
     cal.event do |e|
-      e.summary = (event_session.start_time.to_date == event_session.end_time.to_date ? event_session.name : "#{event_session.name} starts")
-      e.dtstart = (event_session.start_time.to_date == event_session.end_time.to_date ? event_session.start_time.utc.strftime('%Y%m%dT%H%M%SZ') : Icalendar::Values::Date.new(event_session.start_time.to_date))
-      e.dtend = (event_session.start_time.to_date == event_session.end_time.to_date ? event_session.end_time.utc.strftime('%Y%m%dT%H%M%SZ') : nil)
-      e.transp = (event_session.start_time.to_date == event_session.end_time.to_date ? 'OPAQUE' : 'TRANSPARENT')
+      e.summary = same_day ? event_session.name : "#{event_session.name} starts"
+      e.dtstart = same_day ? event_session.start_time.utc.strftime('%Y%m%dT%H%M%SZ') : Icalendar::Values::Date.new(start_date)
+      e.dtend = same_day ? event_session.end_time.utc.strftime('%Y%m%dT%H%M%SZ') : nil
+      e.transp = same_day ? 'OPAQUE' : 'TRANSPARENT'
       e.location = event.location
       e.description = order ? %(#{ENV['BASE_URI']}/orders/#{order.public_id}) : %(#{ENV['BASE_URI']}/e/#{event.slug})
       e.organizer = event.email

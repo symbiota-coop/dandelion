@@ -161,9 +161,10 @@ Dandelion::App.helpers do
           e.dtstart = event.start_time.utc.strftime('%Y%m%dT%H%M%SZ')
           e.dtend = event.end_time.utc.strftime('%Y%m%dT%H%M%SZ')
         else
-          same_day = event.start_time.to_date == event.end_time.to_date
+          start_date, end_date = event.own_zone_dates
+          same_day = start_date == end_date
           e.summary = same_day ? event.name : "#{event.name} starts"
-          e.dtstart = same_day ? event.start_time.utc.strftime('%Y%m%dT%H%M%SZ') : Icalendar::Values::Date.new(event.start_time.to_date)
+          e.dtstart = same_day ? event.start_time.utc.strftime('%Y%m%dT%H%M%SZ') : Icalendar::Values::Date.new(start_date)
           e.dtend = same_day ? event.end_time.utc.strftime('%Y%m%dT%H%M%SZ') : nil
         end
         e.location = event.location

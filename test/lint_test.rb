@@ -257,10 +257,8 @@ class LintTest < Minitest::Test
       %(<%= event.when_details(zone) %><%= event.start_time.in_time_zone(zone).to_date %>),
       %(<%# when_details(event) %><p>Time.zone</p>)
     ].each { |template| assert_empty erb_offenses(template, 'app/views/events/_block_main.erb').select { |linter, _| linter == 'CachedViewerZone' }, template }
-    # Not cached: events/_details.erb, or one only cached with the zone in its key, events/_trending.erb
-    %w[app/views/events/_details.erb app/views/events/_trending.erb].each do |path|
-      assert_empty erb_offenses(%(<%= when_details(event) %>), path).select { |linter, _| linter == 'CachedViewerZone' }, path
-    end
+    # Not cached
+    assert_empty(erb_offenses(%(<%= when_details(event) %>), 'app/views/events/_details.erb').select { |linter, _| linter == 'CachedViewerZone' })
   end
 
   def test_post_links

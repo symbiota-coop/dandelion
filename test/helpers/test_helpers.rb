@@ -88,6 +88,11 @@ module TestHelpers
     instance_variable_set(:"@#{as}", FactoryBot.create(:event, *traits, organisation: @organisation, **attrs))
   end
 
+  # A new account in zone, set after it's saved, as saving looks its zone up from its location
+  def account_in(zone)
+    FactoryBot.create(:account).tap { |account| account.set(time_zone: zone) }
+  end
+
   # A new account, with these attributes, who admins only event, as its facilitator
   def create_facilitator(event, **attrs)
     FactoryBot.create(:account, **attrs).tap { |account| event.event_facilitations.create!(account: account) }

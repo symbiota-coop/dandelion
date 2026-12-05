@@ -462,11 +462,13 @@ class Event
     event = self
     cal = Icalendar::Calendar.new
     cal.append_custom_property('METHOD', 'REQUEST') if order
+    start_date, end_date = own_zone_dates
+    same_day = start_date == end_date
     cal.event do |e|
-      e.summary = (event.start_time.to_date == event.end_time.to_date ? event.name : "#{event.name} starts")
-      e.dtstart = (event.start_time.to_date == event.end_time.to_date ? event.start_time.utc.strftime('%Y%m%dT%H%M%SZ') : Icalendar::Values::Date.new(event.start_time.to_date))
-      e.dtend = (event.start_time.to_date == event.end_time.to_date ? event.end_time.utc.strftime('%Y%m%dT%H%M%SZ') : nil)
-      e.transp = (event.start_time.to_date == event.end_time.to_date ? 'OPAQUE' : 'TRANSPARENT')
+      e.summary = same_day ? event.name : "#{event.name} starts"
+      e.dtstart = same_day ? event.start_time.utc.strftime('%Y%m%dT%H%M%SZ') : Icalendar::Values::Date.new(start_date)
+      e.dtend = same_day ? event.end_time.utc.strftime('%Y%m%dT%H%M%SZ') : nil
+      e.transp = same_day ? 'OPAQUE' : 'TRANSPARENT'
       e.location = event.location
       e.description = order ? %(#{ENV['BASE_URI']}/orders/#{order.public_id}) : %(#{ENV['BASE_URI']}/e/#{event.slug})
       e.organizer = event.email

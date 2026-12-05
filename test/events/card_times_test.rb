@@ -22,11 +22,6 @@ class EventCardTimesTest < ActiveSupport::TestCase
     @event
   end
 
-  # An account in zone, set after it's saved, as saving looks its zone up from its location
-  def account_in(zone)
-    FactoryBot.create(:account).tap { |account| account.set(time_zone: zone) }
-  end
-
   # As when_details shows them, in zone
   def when_text(event, zone)
     start_time = event.start_time.in_time_zone(zone)

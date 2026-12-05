@@ -379,6 +379,20 @@ class EventListingsTest < ActiveSupport::TestCase
     end
   end
 
+  test 'the home page caches one copy of trending events for viewers in every zone' do
+    covers_route 'GET /'
+    create_event(as: :trending_event, name: 'Trending everywhere', start_time: 3.days.from_now, end_time: 3.days.from_now + 2.hours)
+    @trending_event.set(browsable: true, has_image: true, hidden_from_homepage: false, image_uid: Dragonfly.app.store(File.binread('app/assets/images/test-event.jpg')))
+
+    %w[Asia/Tokyo America/New_York].each do |zone|
+      sign_in_with_rack(account_in(zone))
+      get '/'
+      assert_equal 200, last_response.status
+      assert_includes last_response.body, %(href="/e/#{@trending_event.slug}")
+    end
+    assert_equal ['/events/trending'], Fragment.and(key: /trending/).pluck(:key)
+  end
+
   test "trending counts a week's orders back from midnight where the viewer is" do
     Time.use_zone(SYDNEY) do
       day = Time.zone.today + 10

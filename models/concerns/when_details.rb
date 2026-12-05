@@ -25,6 +25,13 @@ module WhenDetails
     end
   end
 
+  # Its start and end dates in its own zone (time_zone_or_default), as iCal feeds and attachments give them, so that
+  # they don't depend on who fetches or is sent them
+  def own_zone_dates
+    zone = time_zone_or_default
+    [start_time.in_time_zone(zone).to_date, end_time.in_time_zone(zone).to_date]
+  end
+
   # Whether its times are shown in the viewer's zone: an online event's, or one with no time zone of its own
   def shown_in_viewers_zone?
     !(time_zone && location != 'Online')
