@@ -7,7 +7,11 @@
 # the site. Signed-in sessions are never turned away. A page view makes its listing requests one after another (the
 # page, then its results), so a visitor only meets the limit when listings are busier than any visitors make them.
 # One who does, on a page they opened (or in an embed's frame), gets a page that reloads itself after Retry-After rather
-# than an error
+# than an error.
+#
+# One organisation's listings can take at most ORGANISATION_LIMIT of those at once, so a crawl of one organisation's
+# filters (as on 5 Dec 2026, when a crawler replayed thousands of carousel URLs of one organisation's listing in bursts)
+# is turned away on that listing, leaving slots for every other organisation's visitors
 class ListingConcurrencyLimit
   # Puma's threads per process, as config/puma.rb sets them. RESERVED_THREADS of them are kept for the rest of the
   # site, but listings always get at least MIN_LIMIT, so one visitor's overlapping listing requests aren't turned away
@@ -15,28 +19,34 @@ class ListingConcurrencyLimit
   RESERVED_THREADS = 3
   MIN_LIMIT = 2
   LIMIT = [MAX_THREADS - RESERVED_THREADS, MIN_LIMIT].max
+  ORGANISATION_LIMIT = [LIMIT / 2, 1].max
   RETRY_AFTER_SECONDS = 10
+  ORGANISATION_PATH = %r{\A/o/([^/]+)/events}
   # Padrino serves each with a trailing slash and as .html too, so those count
   PATHS = [%r{\A/events(\.(html|ics|json))?/?\z}, %r{\A/o/[^/]+/events(\.(html|ics|json))?/?\z}].freeze
   BUSY_MESSAGE = 'Event listings are busy right now. Please try again in a few seconds.'.freeze
   # Only pages: feeds, JSON and XHR get BUSY_MESSAGE as text
   PAGE_EXTENSIONS = [nil, 'html'].freeze
 
-  def initialize(app, limit: LIMIT)
+  def initialize(app, limit: LIMIT, organisation_limit: ORGANISATION_LIMIT)
     @app = app
     @limit = limit
+    @organisation_limit = organisation_limit
     @running = 0
+    @running_by_organisation = Hash.new(0)
     @mutex = Mutex.new
   end
 
   def call(env)
     return @app.call(env) unless limited?(env)
-    return busy(env) unless acquire
+
+    organisation_slug = env['PATH_INFO'].to_s[ORGANISATION_PATH, 1]
+    return busy(env) unless acquire(organisation_slug)
 
     begin
       @app.call(env)
     ensure
-      release
+      release(organisation_slug)
     end
   end
 
@@ -52,17 +62,25 @@ class ListingConcurrencyLimit
     session.present? && session['account_id'].present?
   end
 
-  def acquire
+  def acquire(organisation_slug)
     @mutex.synchronize do
       next false if @running >= @limit
+      next false if organisation_slug && @running_by_organisation[organisation_slug] >= @organisation_limit
 
       @running += 1
+      @running_by_organisation[organisation_slug] += 1 if organisation_slug
       true
     end
   end
 
-  def release
-    @mutex.synchronize { @running -= 1 }
+  def release(organisation_slug)
+    @mutex.synchronize do
+      @running -= 1
+      next unless organisation_slug
+
+      @running_by_organisation[organisation_slug] -= 1
+      @running_by_organisation.delete(organisation_slug) if @running_by_organisation[organisation_slug].zero?
+    end
   end
 
   def busy(env)

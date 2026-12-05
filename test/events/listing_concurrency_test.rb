@@ -6,16 +6,16 @@ require_relative '../test_config'
 class EventListingConcurrencyTest < ActiveSupport::TestCase
   include Rack::Test::Methods
 
-  # Runs the block while LIMIT signed-out /events requests are held inside the route, then lets them finish, returning
-  # their responses
-  def while_listings_are_full
+  # Runs the block while count signed-out requests for path (LIMIT of /events by default) are held inside the route,
+  # then lets them finish, returning their responses
+  def while_listings_are_full(path: '/events', count: ListingConcurrencyLimit::LIMIT)
     gate = Queue.new
     arrived = Queue.new
     held = 0
     held_mutex = Mutex.new
     live = Event.method(:live)
     hold = lambda do |*args|
-      first = held_mutex.synchronize { (held += 1) <= ListingConcurrencyLimit::LIMIT }
+      first = held_mutex.synchronize { (held += 1) <= count }
       if first
         arrived << true
         gate.pop
@@ -25,14 +25,14 @@ class EventListingConcurrencyTest < ActiveSupport::TestCase
 
     responses = []
     Event.stub(:live, hold) do
-      threads = Array.new(ListingConcurrencyLimit::LIMIT) do
-        Thread.new { Rack::Test::Session.new(app).get('/events').tap { |response| responses << response } }
+      threads = Array.new(count) do
+        Thread.new { Rack::Test::Session.new(app).get(path).tap { |response| responses << response } }
       end
-      ListingConcurrencyLimit::LIMIT.times { Timeout.timeout(10) { arrived.pop } }
+      count.times { Timeout.timeout(10) { arrived.pop } }
       begin
         yield
       ensure
-        ListingConcurrencyLimit::LIMIT.times { gate << true }
+        count.times { gate << true }
         threads.each { |thread| thread.join(10) }
       end
     end
@@ -90,6 +90,30 @@ class EventListingConcurrencyTest < ActiveSupport::TestCase
         assert_equal ListingConcurrencyLimit::BUSY_MESSAGE, last_response.body, path
       end
     end
+  end
+
+  test "one organisation's listings take at most its share, leaving the rest for other organisations and /events" do
+    create_event
+    other_organisation = FactoryBot.create(:organisation)
+    path = "/o/#{@organisation.slug}/events"
+    assert_operator ListingConcurrencyLimit::ORGANISATION_LIMIT, :<, ListingConcurrencyLimit::LIMIT
+    from_the_page = { 'HTTP_REFERER' => 'http://example.org/' }
+
+    held_responses = while_listings_are_full(path:, count: ListingConcurrencyLimit::ORGANISATION_LIMIT) do
+      get path, { carousel_ids: [BSON::ObjectId.new.to_s] }, from_the_page
+      assert_equal 503, last_response.status
+      get "#{path}.ics"
+      assert_equal 503, last_response.status
+
+      get "/o/#{other_organisation.slug}/events", event_tag_id: BSON::ObjectId.new.to_s
+      assert_equal 200, last_response.status
+      get '/events'
+      assert_equal 200, last_response.status
+    end
+
+    assert_equal [200] * ListingConcurrencyLimit::ORGANISATION_LIMIT, held_responses.map(&:status)
+    get path, { carousel_ids: [BSON::ObjectId.new.to_s] }, from_the_page
+    assert_equal 200, last_response.status
   end
 
   test 'signed-in sessions are not turned away when listings are full' do
