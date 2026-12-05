@@ -418,8 +418,13 @@ Dandelion::App.controller do
     redirect back('#feedback')
   end
 
+  # Site admins need a session that wasn't started only from an emailed link (admins_only!), as the new password comes back
   post '/u/:username/reset_password', provides: :json do
-    halt unless current_account && (current_account.admin? || current_account.can_reset_passwords?)
+    if admin?
+      admins_only!
+    else
+      halt unless current_account&.can_reset_passwords?
+    end
     @account = account_from_params
     halt 403 if @account.admin? && !current_account.admin?
     @account.password = Account.generate_password
