@@ -1,10 +1,10 @@
 <%= partial :'gatherings/nav', locals: { gathering: @gathering, membership: @membership } %>
 
 <p class="lead">
-  What do you share with <%= @gathering.name %>?
+  What do you want to share with <%= @gathering.name %>?
 </p>
 <p>
-  Your profile's privacy settings always apply. Here you can share more with this gathering only, for example your phone number for its rotas.
+  Your profile's privacy settings always apply. Here you can share more with this gathering only.
   <% if @gathering.privacy == 'open' %>
     Anyone with the link can join this gathering, so everyone in it may include people you don't know.
   <% end %>

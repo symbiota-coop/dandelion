@@ -72,9 +72,16 @@ module AdminPagesHelpers
     end
   end
 
-  # The admin routes account may use: a site admin all of them, the records' own admin those with a record guard
+  # A membership guard that refuses site admins who aren't members, for pages that are a member's own choice
+  MEMBERS_ONLY_GUARD = /\bmembership_required!\(.*\bsite_admins: false/
+
+  # The admin routes account may use: a site admin all but those that refuse site admins who aren't members, the
+  # records' own admin those with a record guard
   def admin_routes_for(site_admin:)
-    AdminPagesHelpers.admin_routes.select { |_route, _file, code, before| site_admin || (before + code).match?(RECORD_GUARD) }
+    AdminPagesHelpers.admin_routes.select do |_route, _file, code, before|
+      guards = before + code
+      site_admin ? !guards.match?(MEMBERS_ONLY_GUARD) : guards.match?(RECORD_GUARD)
+    end
   end
 
   attr_reader :organisation
