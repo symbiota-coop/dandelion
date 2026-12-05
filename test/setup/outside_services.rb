@@ -13,6 +13,9 @@ Mailgun::Client.prepend(RefuseMailgunInTests)
 # without it the store counts nothing. reset! clears them between tests
 Rack::Attack.cache.store = ActiveSupport::Cache::MemoryStore.new
 
+# Nor do the listing filters Organisation keeps (OrganisationListingFilters), for the same reason. reset! clears them
+Organisation.listing_filters_cache = ActiveSupport::Cache::MemoryStore.new
+
 # Tests don't look email domains up in DNS: it's slow, and a domain that stops resolving fails tests that aren't about it
 EmailAddress::Config.configure(host_validation: :syntax)
 

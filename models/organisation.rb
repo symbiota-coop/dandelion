@@ -19,6 +19,7 @@ class Organisation
   include FeedbackSummaries
   include OrganisationAtproto
   include OrganisationCalendarImports
+  include OrganisationListingFilters
   include Geocoded
   include EvmTransactions
   include SpringCleaning
