@@ -133,10 +133,13 @@ Dandelion::App.controller do
       @gathering = gathering_from_params
       account = Account.from_unsubscribe_token(@gathering, params[:token]) || current_account
       membership_required!(@gathering, account, site_admins: false)
-      @membership ||= @gathering.memberships.find_by(account: account)
+      membership = @gathering.memberships.find_by(account: account)
+      # The gathering's nav shows the viewer's own contribution and its teams, timetables and rotas, so only to a member
+      # signed in, never to someone (or a mail scanner) here by the token alone
       confirm_by_post!("Stop emails from #{@gathering.name} to #{account.email}?", button: 'Unsubscribe', cancel_path: "/g/#{@gathering.slug}",
-                                                                                   hidden: { token: params[:token] }.compact, nav: @gathering)
-      @membership.set(unsubscribed: true)
+                                                                                   hidden: { token: params[:token] }.compact,
+                                                                                   nav: (@gathering if find_membership(@gathering, current_account)))
+      membership.set(unsubscribed: true)
       halt 200 if request.xhr?
 
       flash[:notice] = "#{account.email} won't receive emails from #{@gathering.name}"

@@ -146,7 +146,9 @@ Dandelion::App.controller do
         own_or_gathering_admins_only!(@teamship)
       end
       confirm_by_post!("Stop emails about #{@team.name} to #{@teamship.account.email}?", button: 'Unsubscribe', cancel_path: "/g/#{@gathering.slug}/teams/#{@team.id}",
-                                                                                         hidden: { token: params[:token] }.compact, nav: @gathering)
+                                                                                         hidden: { token: params[:token] }.compact,
+                                                                                         # The gathering's nav, only for a member signed in (see /g/:slug/unsubscribe)
+                                                                                         nav: (@gathering if find_membership(@gathering, current_account)))
       @teamship.set(unsubscribed: true)
       @team.subscriptions.and(account: @teamship.account).destroy_all
       halt 200 if request.xhr?
