@@ -38,11 +38,25 @@ class UnsubscribeLinksTest < ActiveSupport::TestCase
   # The path of @member's link in a comment email in @post (team_member), with their variables filled in
   def comment_email_link(text)
     @member.set(has_signed_in: true)
-    comment = @post.comments.create!(account: @account, body: 'Any news?')
-    email = recorded_email { comment.send_comment_without_delay }
+    email = @comment_email ||= recorded_email { @post.comments.create!(account: @account, body: 'Any news?').send_comment_without_delay }
     variables = email.variables.fetch(@member.email)
     href = Nokogiri::HTML(email.html).css('a').find { |a| a.text.squish == text }['href']
     href.gsub(/%recipient\.(\w+)%/) { variables.fetch(::Regexp.last_match(1)) }.delete_prefix(ENV.fetch('BASE_URI'))
+  end
+
+  # Makes @gathering secret, with @member's contribution and a timetable and rota, which only its members may see
+  def members_only_details
+    @gathering.set(privacy: 'secret', listed: false)
+    @gathering.memberships.find_by(account: @member).set(paid: 37, requested_contribution: 85)
+    @gathering.timetables.create!(name: 'Hidden Timetable', account: @account)
+    @gathering.rotas.create!(name: 'Hidden Rota', account: @account)
+  end
+
+  # A page for someone here by the link alone shows none of members_only_details, nor the gathering's nav
+  def assert_no_members_only_details
+    assert page.has_no_css?('#gathering-nav')
+    assert page.has_no_css?('.contribution-label')
+    ['£37', '£85', 'Hidden Timetable', 'Hidden Rota'].each { |text| refute_includes page.html, text }
   end
 
   # A mail scanner opens the link in a browser of its own before the recipient does, and leaves without pressing anything
@@ -50,11 +64,13 @@ class UnsubscribeLinksTest < ActiveSupport::TestCase
     Capybara.using_session(:mail_scanner) do
       visit path
       assert page.has_content?(question)
+      assert_no_members_only_details
     end
   end
 
   test "a gathering email's unsubscribe link still works for its recipient after a mail scanner opens it" do
     team_member
+    members_only_details
     membership = @gathering.memberships.find_by(account: @member)
     path = comment_email_link('Unsubscribe from this gathering')
     refute_includes path, 'link_token'
@@ -64,6 +80,7 @@ class UnsubscribeLinksTest < ActiveSupport::TestCase
 
     visit path
     assert page.has_content?("Stop emails from #{@gathering.name} to #{@member.email}?")
+    assert_no_members_only_details
     click_on 'Unsubscribe'
     assert page.has_content?("#{@member.email} won't receive emails from #{@gathering.name}")
     assert_equal true, membership.reload.unsubscribed
@@ -71,6 +88,7 @@ class UnsubscribeLinksTest < ActiveSupport::TestCase
 
   test "a team email's unsubscribe link still works for its recipient after a mail scanner opens it" do
     team_member
+    members_only_details
     path = comment_email_link('Unsubscribe from this team')
 
     opened_by_mail_scanner(path, "Stop emails about #{@team.name} to #{@member.email}?")
@@ -78,6 +96,7 @@ class UnsubscribeLinksTest < ActiveSupport::TestCase
 
     visit path
     assert page.has_content?("Stop emails about #{@team.name} to #{@member.email}?")
+    assert_no_members_only_details
     click_on 'Unsubscribe'
     assert page.has_content?("OK! You won't receive emails about #{@team.name}")
     assert_equal true, @teamship.reload.unsubscribed
@@ -100,6 +119,7 @@ class UnsubscribeLinksTest < ActiveSupport::TestCase
 
   test "a gathering notification's unsubscribe link still works for its recipient after a mail scanner opens it" do
     team_member
+    members_only_details
     membership = @gathering.memberships.find_by(account: @member)
     notification = @gathering.notifications_as_circle.create!(notifiable: @team, type: 'created_team')
     email = recorded_email { notification.send_email_without_delay }
@@ -156,14 +176,43 @@ class UnsubscribeLinksTest < ActiveSupport::TestCase
   test "a gathering's unsubscribe link asks, and its button unsubscribes" do
     covers_route 'GET /g/:slug/unsubscribe'
     team_member
+    members_only_details
     membership = @gathering.memberships.find_by(account: @member)
     visit link_with_token(gathering_path('/unsubscribe'), @member)
     assert page.has_content?("Stop emails from #{@gathering.name} to #{@member.email}?")
     assert page.has_css?('#gathering-nav'), "the gathering's nav"
+    assert page.has_css?('#gathering-nav .contribution-label', text: '£37/£85'), 'their own contribution'
     assert_equal false, membership.reload.unsubscribed
     click_on 'Unsubscribe'
     assert page.has_current_path?('/accounts/subscriptions')
     assert_equal true, membership.reload.unsubscribed
+  end
+
+  test "a member signed in who opens another member's gathering or team unsubscribe link sees their own nav, and unsubscribes the link's recipient" do
+    team_member
+    members_only_details
+    other = create_gathering_member(name: 'Other Member')
+    other_membership = @gathering.memberships.find_by(account: other)
+    other_membership.set(paid: 12, requested_contribution: 20)
+    membership = @gathering.memberships.find_by(account: @member)
+    path = comment_email_link('Unsubscribe from this gathering')
+    team_path = comment_email_link('Unsubscribe from this team')
+    sign_in(other)
+
+    visit path
+    assert page.has_content?("Stop emails from #{@gathering.name} to #{@member.email}?")
+    assert page.has_css?('#gathering-nav .contribution-label', text: '£12/£20'), 'their own contribution'
+    refute_includes page.html, '£37'
+    refute_includes page.html, '£85'
+    click_on 'Unsubscribe'
+    assert page.has_content?("#{@member.email} won't receive emails from #{@gathering.name}")
+    assert_equal true, membership.reload.unsubscribed
+    assert_equal false, other_membership.reload.unsubscribed
+
+    visit team_path
+    assert page.has_content?("Stop emails about #{@team.name} to #{@member.email}?")
+    assert page.has_css?('#gathering-nav .contribution-label', text: '£12/£20'), 'their own contribution'
+    refute_includes page.html, '£37'
   end
 
   test "a team's unsubscribe link asks, and its button unsubscribes" do
