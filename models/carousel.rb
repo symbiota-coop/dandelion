@@ -16,6 +16,21 @@ class Carousel
 
   validates_presence_of :name
 
+  # The most carousel buttons an events listing filters by at once. Each button toggles its carousel in the URL, so n
+  # buttons make 2^n listing URLs for crawlers to work through; with more in the query string, the rightmost count
+  MAX_SELECTED = 5
+
+  # carousel_ids from a query string, as strings, without blanks or repeats, keeping the rightmost MAX_SELECTED
+  def self.selected_ids(ids)
+    ids = case ids
+          when Array then ids
+          when Hash then ids.values
+          else [ids]
+          end
+    ids = ids.flat_map { |id| id.is_a?(Hash) ? id.values : [id] }.map(&:to_s).reject(&:blank?)
+    ids.reverse.uniq.reverse.last(MAX_SELECTED)
+  end
+
   def self.new_hints
     {
       weeks: 'Show events up to this many weeks from now'

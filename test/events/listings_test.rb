@@ -319,6 +319,53 @@ class EventListingsTest < ActiveSupport::TestCase
     assert page.has_no_select?('near', with_options: ['Portugal, UK'])
   end
 
+  # Six carousel buttons, Carousel 0 to Carousel 5, each with an event of its own (@carousel_event0 to @carousel_event5),
+  # in @carousels
+  def create_carousel_button_events
+    create_organisation
+    @carousels = (0..5).map do |i|
+      tag = FactoryBot.create(:event_tag, name: "carouseltag#{i}")
+      carousel = @organisation.carousels.create!(name: "Carousel #{i}", button: true, o: i)
+      carousel.carouselships.create!(event_tag: tag)
+      event = create_event(as: :"carousel_event#{i}", name: "Carousel event #{i}")
+      event.event_tagships.create!(event_tag: tag)
+      assert_equal [carousel.id], event.reload.carousel_ids
+      carousel
+    end
+  end
+
+  test 'a listing filtered by more than five carousels uses the last five' do
+    covers 'events/carousel-buttons-select-five@83a2a4'
+    covers_route 'GET /o/:slug/events'
+    create_carousel_button_events
+    # Rack::Attack challenges a filtered listing without a referer
+    listing = lambda do |ids|
+      xhr_get "/o/#{@organisation.slug}/events", { carousel_ids: ids.map { |i| @carousels[i].id.to_s } }, 'HTTP_REFERER' => 'https://example.com/'
+      assert_equal 200, last_response.status
+      (0..5).select { |i| last_response.body.include?("Carousel event #{i}") }
+    end
+    assert_equal [0], listing.call([0])
+    assert_equal [0, 1, 2, 3, 4], listing.call([0, 1, 2, 3, 4])
+    assert_equal [1, 2, 3, 4, 5], listing.call([0, 1, 2, 3, 4, 5])
+    # Repeats count once, so they don't push others out
+    assert_equal [0, 1], listing.call([0, 1, 1, 1, 1, 1, 1])
+  end
+
+  test 'selecting a sixth carousel button drops the first one selected' do
+    covers 'events/carousel-buttons-select-five@83a2a4'
+    create_carousel_button_events
+    visit "/o/#{@organisation.slug}/events?#{(0..4).map { |i| "carousel_ids[]=#{@carousels[i].id}" }.join('&')}"
+    assert page.has_content?('Carousel event 0')
+    assert page.has_content?('Carousel event 4')
+    assert page.has_no_content?('Carousel event 5')
+    click_on 'Carousel 5'
+    assert page.has_content?('Carousel event 5')
+    assert page.has_content?('Carousel event 1')
+    assert page.has_no_content?('Carousel event 0')
+    assert page.has_css?('button.btn-outline-primary', text: 'Carousel 0')
+    assert page.has_css?('button.btn-primary', text: 'Carousel 5')
+  end
+
   # Five events of one organisation near Gamla Stan: one that's listed, and one each locked, past, not browsable and secret
   def create_public_feed_events
     create_event(as: :listed_event, name: 'Listed meditation', start_time: 10.days.from_now, end_time: 10.days.from_now + 2.hours)
