@@ -31,7 +31,15 @@ Dandelion::App.controller do
     @events = apply_geo_filter(@events)
     @events = @events.and(local_group_id: params[:local_group_id]) if params[:local_group_id]
     @events = @events.and(activity_id: params[:activity_id]) if params[:activity_id]
-    params[:carousel_ids] = Carousel.selected_ids(params[:carousel_ids]) if params[:carousel_ids]
+    if params[:carousel_ids]
+      ids = params[:carousel_ids]
+      ids = case ids
+            when Array then ids
+            when Hash then ids.values
+            else [ids]
+            end
+      params[:carousel_ids] = ids.flat_map { |id| id.is_a?(Hash) ? id.values : [id] }.map(&:to_s).reject(&:blank?)
+    end
     if params[:carousel_ids] && params[:carousel_ids].any?
       @events = if params[:carousel_ids].include?('featured')
                   @events.and(featured: true)

@@ -32,8 +32,7 @@
       if current_carousel_ids.include?(carousel.id.to_s)
         new_carousel_ids = current_carousel_ids - [carousel.id.to_s]
       else
-        # Selecting one more than Carousel::MAX_SELECTED drops the first selected, as the listing would
-        new_carousel_ids = (current_carousel_ids + [carousel.id.to_s]).last(Carousel::MAX_SELECTED)
+        new_carousel_ids = current_carousel_ids + [carousel.id.to_s]
       end
 
       # Build query string preserving other params (not route params)

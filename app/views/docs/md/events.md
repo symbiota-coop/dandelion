@@ -438,8 +438,6 @@ You can also experiment with the parameters `hide_featured_title`, `no_search`, 
 
 To show past events with a [recording](#event-recordings), most recent first, add `recordings=1` (and `search=1` to leave out the carousels, `display=grid` for a grid) e.g. `?minimal=1&recordings=1&search=1&no_search=1&no_view_options=1&display=grid`. <!-- claim: embed-recordings-param --> `past=1` shows all past events. <!-- claim: embed-past-param -->
 
-Carousels shown as buttons filter the listing to their events. Up to five can be selected at once: selecting a sixth drops the first one selected, and a link with more than five selected uses the last five. <!-- claim: carousel-buttons-select-five -->
-
 Put this in your head to set the iframe to the correct height:
 
 ```html
