@@ -9,6 +9,33 @@ Dandelion::App.helpers do
     mass_assigning(tactivity_params, Tactivity)
   end
 
+  # Whether the viewer, in @gathering, sees a member's phone, dietary requirements or location (Membership::SHARED_DETAILS):
+  # when the account's privacy shows it to them anyway (viewable?; dietary requirements have no privacy setting, so are
+  # shown only to the account and site admins), or when the member chose to share it in this gathering with its admins
+  # or everyone in it (Membership#shares?). membership is nil for someone on a shift who's left the gathering
+  def gathering_member_detail_shown?(account, membership, detail)
+    return true if detail.to_s == 'dietary_requirements' ? own_account?(account) || admin? : viewable?(account, detail)
+
+    membership ? membership.shares?(detail, gathering_admin: gathering_admin?) : false
+  end
+
+  # The account ids of memberships whose member shares detail with the viewer in @gathering (Membership#shares?)
+  def gathering_account_ids_sharing(memberships, detail)
+    memberships.and(:"#{detail}_shared_with".in => Membership.shared_with_levels(gathering_admin?)).pluck(:account_id)
+  end
+
+  # The memberships whose dietary requirements the viewer sees (gathering_member_detail_shown?), chosen in the query
+  def gathering_dietary_requirements_memberships(memberships)
+    memberships = memberships.and(:account_id.in => Account.and(:id.in => memberships.pluck(:account_id), :dietary_requirements.ne => nil).pluck(:id))
+    admin? ? memberships : memberships.and(:account_id.in => gathering_account_ids_sharing(memberships, :dietary_requirements) + [current_account.id])
+  end
+
+  # The accounts of memberships the members map shows the viewer: those whose location is public, the viewer's own,
+  # and those who share theirs in the gathering with the viewer (Account.location_shown_to)
+  def gathering_map_accounts(memberships)
+    Account.and(:id.in => memberships.pluck(:account_id), :coordinates.ne => nil).location_shown_to(current_account, also: gathering_account_ids_sharing(memberships, :location))
+  end
+
   # The members table's columns (gatherings/members, details), in order: each row's cell partial (membership_row/), its
   # header and th attributes, and a footer: block for what the footer shows under it
   def membership_columns

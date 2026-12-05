@@ -159,6 +159,27 @@ Dandelion::App.controller do
     redirect "/g/#{@gathering.slug}"
   end
 
+  # What a member shares with the gathering beyond their profile's privacy (Membership::SHARED_DETAILS): theirs alone
+  # to choose, so not for a site admin browsing the gathering
+  get '/g/:slug/sharing' do
+    @gathering = gathering_from_params
+    membership_required!(site_admins: false)
+    erb :'gatherings/sharing'
+  end
+
+  post '/g/:slug/sharing' do
+    @gathering = gathering_from_params
+    membership_required!(site_admins: false)
+    choices = params[:membership].is_a?(Hash) ? params[:membership] : {}
+    Membership::SHARED_DETAILS.each do |detail|
+      @membership.send("#{detail}_shared_with=", choices["#{detail}_shared_with"])
+    end
+    @membership.sharing_chosen_at = Time.now
+    halt 400 unless @membership.save
+    flash[:notice] = 'Your choices were saved'
+    redirect "/g/#{@gathering.slug}"
+  end
+
   get '/g/:slug/copy' do
     @gathering = gathering_from_params
     membership_required!

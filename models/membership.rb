@@ -23,6 +23,27 @@ class Membership
     field b.to_sym, type: Boolean
   end
 
+  # Who in the gathering a member shares each of these with, beyond what their profile's privacy already shows: nil
+  # (no one more), 'admins' or 'members'. Only the member chooses (POST /g/:slug/sharing): anyone can be added to a
+  # gathering by email, so being in one never shares anything by itself
+  SHARED_DETAILS = %w[phone dietary_requirements location].freeze
+  SHARED_WITH = { 'admins' => "The gathering's admins", 'members' => 'Everyone in the gathering' }.freeze
+  SHARED_DETAILS.each do |detail|
+    field :"#{detail}_shared_with", type: String
+    validates :"#{detail}_shared_with", inclusion: { in: SHARED_WITH.keys, allow_nil: true }
+  end
+  # When the member last chose, so the gathering asks them until they have
+  field :sharing_chosen_at, type: Time
+
+  # The levels that share a detail with a member of the gathering who is (or isn't) its admin
+  def self.shared_with_levels(gathering_admin)
+    gathering_admin ? SHARED_WITH.keys : ['members']
+  end
+
+  def shares?(detail, gathering_admin:)
+    self.class.shared_with_levels(gathering_admin).include?(send("#{detail}_shared_with"))
+  end
+
   validates_uniqueness_of :account, scope: :gathering
   # Whole numbers of the gathering's currency, and of people; a blank invitations_granted falls back to the gathering's
   validates :paid, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
@@ -166,7 +187,8 @@ class Membership
     requested_contribution.to_i.positive? && paid.to_i < requested_contribution
   end
 
+  # The sharing fields are the member's own choice, made only through POST /g/:slug/sharing
   def self.protected_attributes
-    %w[admin]
+    %w[admin sharing_chosen_at] + SHARED_DETAILS.map { |detail| "#{detail}_shared_with" }
   end
 end

@@ -101,7 +101,7 @@
           var label = $('label[for=account_dietary_requirements]').css('display', 'block');
           $(label).wrapInner('<div class="row justify-content-between g-0"><div class="col ms-2"></div></div>')
           $('.row', label).append('<div class="col-auto"></div>')
-          $('.col-auto', label).append('<span class="fw-normal">Only visible to people in your gatherings</span>')
+          $('.col-auto', label).append('<span class="fw-normal">Shown in a gathering only if you choose to share it there</span>')
         })
       </script>
       <%= f.wysiwyg_block :dietary_requirements %>

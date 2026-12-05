@@ -5,7 +5,8 @@
     </td>
     <td>
       <h4 class="mt-0"><a target="_parent" href="/u/<%= account.username %>"><%= account.name %></a></h4>
-      <% if viewable?(account, :location) && !account.location.match(/[0-9]/) %>
+      <%# Only a location public in its own right: sharing it in a gathering shares the marker's area, not this text %>
+      <% if viewable?(account, :location) && profile_viewable?(account) && !account.location.match(/[0-9]/) %>
         <p class="mb-2"><%= account.location %></p>
       <% end %>
       <%= partial :'accounts/facilitator_info', locals: { account: account, skip_average_rating: true } %>

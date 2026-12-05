@@ -1,0 +1,33 @@
+<%= partial :'gatherings/nav', locals: { gathering: @gathering, membership: @membership } %>
+
+<p class="lead">
+  What do you share with <%= @gathering.name %>?
+</p>
+<p>
+  Your profile's privacy settings always apply. Here you can share more with this gathering only, for example your phone number for its rotas.
+  <% if @gathering.privacy == 'open' %>
+    Anyone with the link can join this gathering, so everyone in it may include people you don't know.
+  <% end %>
+</p>
+
+<% form_tag '' do %>
+  <% Membership::SHARED_DETAILS.each do |detail| %>
+    <% field = "#{detail}_shared_with" %>
+    <% value = current_account.send(detail) %>
+    <% profile_option = detail == 'dietary_requirements' ? 'No one else' : "Only who your profile shows it to (#{current_account.privacy_level(detail)})" %>
+    <div class="mb-3">
+      <label class="form-label fw-semibold" for="membership_<%= field %>"><%= Account.human_attribute_name(detail) %></label>
+      <%= select_tag "membership[#{field}]", id: "membership_#{field}", class: 'form-select w-auto', selected: @membership.send(field), options: [[profile_option, '']] + Membership::SHARED_WITH.map { |level, label| [label, level] } %>
+      <div class="form-text">
+        <% if value.blank? %>
+          You haven't added one: <a href="/accounts/edit">edit your profile</a>
+        <% elsif detail == 'location' %>
+          Shown as an area on the members map, not your address
+        <% elsif detail == 'phone' %>
+          <%= value %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+  <%= submit_tag 'Save', class: 'btn btn-primary' %>
+<% end %>

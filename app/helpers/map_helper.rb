@@ -8,6 +8,21 @@ Dandelion::App.helpers do
     @bounding_box = Location.bounds_for(params[:near])
   end
 
+  # Whether the viewer may open an account's point on a map, as Account.location_shown_to plots it: a site admin, their
+  # own, or one whose location is public and whose profile isn't private; and, in_gatherings, one who shares their
+  # location with the viewer in a gathering they're both in (Membership#shares?)
+  def location_point_viewable?(account, in_gatherings: false)
+    return true if admin? || own_account?(account)
+    return true if account.privacy_level(:location) == 'Public' && profile_viewable?(account)
+    return false unless in_gatherings && current_account
+
+    viewer_memberships = current_account.memberships
+    Membership.and(account_id: account.id).any_of(
+      { location_shared_with: 'members', :gathering_id.in => viewer_memberships.pluck(:gathering_id) },
+      { location_shared_with: 'admins', :gathering_id.in => viewer_memberships.and(admin: true).pluck(:gathering_id) }
+    ).exists?
+  end
+
   def encrypt_map_id(model_name, id)
     TokenEncryptor.encrypt("map:#{model_name}:#{id}")
   end

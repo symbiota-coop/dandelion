@@ -127,6 +127,16 @@ module AccountFields
       viewer&.admin? ? with_date_of_birth : with_date_of_birth.age_shown_to_others
     end
 
+    # Accounts whose location (their hexagon) a map shows viewer, chosen in the query: those whose location is public
+    # (no privacy set counts as public, Account#privacy_level) and whose profile isn't private (Account#private?),
+    # viewer's own, and also: the ids of those who share theirs with viewer in a gathering (Membership#shares?). A site
+    # admin sees every location (viewable?). /points/Account opens the same ones (location_point_viewable?)
+    def location_shown_to(viewer, also: [])
+      return all if viewer&.admin?
+
+      any_of({ :location_privacy.in => ['Public', nil], :has_signed_in => true, :hidden => false }, { :id.in => [viewer&.id, *also].compact })
+    end
+
     def genders
       [''] + %(Woman
   Man

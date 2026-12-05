@@ -102,7 +102,8 @@ class GatheringRotasTest < ActiveSupport::TestCase
     assert_equal ['Secret bar', 'Secret evening'], [other_rota.reload.name, other_rslot.reload.name]
   end
 
-  test "an open gathering's rota CSV gives a member only the phone numbers their owners' privacy shows them" do
+  # Admins see a phone their owner's privacy hides only once its owner shares it with them (member_privacy_test.rb)
+  test "an open gathering's rota CSV gives a member only the phone numbers their owners' privacy shows them or they share" do
     covers_route 'GET /g/:slug/rotas/:id'
     create_gathering(privacy: 'open')
     create_rota
@@ -115,6 +116,9 @@ class GatheringRotasTest < ActiveSupport::TestCase
     assert_equal ['Morning', 'Hidden Person'], CSV.parse(last_response.body).last
 
     sign_in_with_rack(@account)
+    get gathering_path("/rotas/#{@rota.id}.csv")
+    assert_equal ['Morning', 'Hidden Person'], CSV.parse(last_response.body).last
+    membership_of(hidden).set(phone_shared_with: 'admins')
     get gathering_path("/rotas/#{@rota.id}.csv")
     assert_equal ['Morning', 'Hidden Person +447700900123'], CSV.parse(last_response.body).last
   end

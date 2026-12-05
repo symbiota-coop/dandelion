@@ -1,0 +1,195 @@
+require_relative '../test_config'
+require_relative '../helpers/gatherings_helpers'
+
+# What a gathering shows of its members' phones, dietary requirements and locations. Anyone can be added to a gathering
+# by email without being asked, so being in one shares nothing beyond the account's own privacy: each member chooses
+# what they share with the gathering's admins or everyone in it (POST /g/:slug/sharing)
+class GatheringMemberPrivacyTest < ActiveSupport::TestCase
+  include Capybara::DSL
+  include Rack::Test::Methods
+  include GatheringsHelpers
+
+  STOCKHOLM = [18.07, 59.33].freeze
+
+  def rota_csv_rows
+    get gathering_path("/rotas/#{@rota.id}.csv")
+    assert_equal 200, last_response.status
+    CSV.parse(last_response.body).to_h { |row| [row[0], row[1]] }
+  end
+
+  # The accounts a members map plots, from the points the page gives it
+  def map_account_ids
+    assert page.has_css?('a.active[aria-label="Map view"]')
+    points = JSON.parse(page.html[/var points = (\[.*?\]);/, 1])
+    points.map { |point| TokenEncryptor.decrypt(point['id']).split(':').last }.sort
+  end
+
+  test 'a member is asked what they share with a gathering, and chooses' do
+    covers 'gatherings/members-choose-sharing@dc4711'
+    covers 'gatherings/sharing-asked@1fe5c1'
+    covers_route 'GET /g/:slug/sharing'
+    covers_route 'POST /g/:slug/sharing'
+    create_gathering(privacy: 'closed')
+    member = create_gathering_member(phone: '+447700900111', phone_privacy: 'Only me')
+
+    sign_in(member)
+    visit gathering_path
+    click_link 'Choose what you share'
+    assert page.has_content?('+447700900111')
+    select 'Everyone in the gathering', from: 'Phone number'
+    select "The gathering's admins", from: 'Dietary requirements'
+    click_button 'Save'
+    assert page.has_content?('Your choices were saved')
+    assert page.has_no_link?('Choose what you share')
+    membership = membership_of(member)
+    assert_equal ['members', 'admins', nil], (%w[phone dietary_requirements location].map { |detail| membership.send("#{detail}_shared_with") })
+
+    # And can take it back
+    click_link 'What I share'
+    assert page.has_select?('Phone number', selected: 'Everyone in the gathering')
+    select 'Only who your profile shows it to (Only me)', from: 'Phone number'
+    click_button 'Save'
+    assert page.has_content?('Your choices were saved')
+    assert_nil membership.reload.phone_shared_with
+  end
+
+  test "only the member chooses what they share: not the gathering's admins, a site admin or anyone else" do
+    covers 'gatherings/members-choose-sharing@dc4711'
+    covers_route 'POST /g/:slug/sharing'
+    create_gathering(privacy: 'closed')
+    member = create_gathering_member
+    site_admin = FactoryBot.create(:account, admin: true)
+    outsider = FactoryBot.create(:account)
+    choices = { membership: { phone_shared_with: 'members' } }
+
+    # An admin's choice is their own
+    sign_in_with_rack(@account)
+    post gathering_path('/sharing'), choices
+    assert last_response.redirect?
+    assert_equal 'members', membership_of(@account).phone_shared_with
+    assert_nil membership_of(member).phone_shared_with
+
+    [site_admin, outsider].each do |account|
+      sign_in_with_rack(account)
+      post gathering_path('/sharing'), choices
+      assert last_response.redirect?
+      assert_nil membership_of(account)
+    end
+    assert_nil membership_of(member).reload.phone_shared_with
+
+    # Nor through a form: the fields can't be mass-assigned
+    assert_raises(RuntimeError) { Dandelion::App.new!.mass_assigning({ 'phone_shared_with' => 'members' }, Membership) }
+
+    sign_in_with_rack(member)
+    post gathering_path('/sharing'), membership: { phone_shared_with: 'everyone' }
+    assert_equal 400, last_response.status
+    assert_nil membership_of(member).reload.phone_shared_with
+    post gathering_path('/sharing'), choices
+    assert_equal 'members', membership_of(member).reload.phone_shared_with
+  end
+
+  test "a rota's CSV shows a member's phone only to those they share it with or whom their profile shows it to" do
+    covers 'gatherings/nothing-shared-by-joining@d98971'
+    covers 'gatherings/sharing-applies@90fc29'
+    covers_route 'GET /g/:slug/rotas/:id'
+    create_gathering(privacy: 'closed')
+    create_rota
+    sharer = create_gathering_member(name: 'Sharing Person', phone: '+447700900111', phone_privacy: 'Only me')
+    viewer = create_gathering_member(name: 'Viewer Person')
+    Shift.create!(account: sharer, role: @role, rslot: @rslot, rota: @rota)
+    assert_equal false, membership_of(sharer).added_without_applying
+
+    # Joining shares nothing, with admins or anyone else
+    [@account, viewer].each do |account|
+      sign_in_with_rack(account)
+      assert_equal 'Sharing Person', rota_csv_rows['Morning']
+    end
+
+    membership_of(sharer).set(phone_shared_with: 'admins')
+    sign_in_with_rack(@account)
+    assert_equal 'Sharing Person +447700900111', rota_csv_rows['Morning']
+    sign_in_with_rack(viewer)
+    assert_equal 'Sharing Person', rota_csv_rows['Morning']
+
+    membership_of(sharer).set(phone_shared_with: 'members')
+    assert_equal 'Sharing Person +447700900111', rota_csv_rows['Morning']
+
+    # Their profile's privacy still shows it
+    membership_of(sharer).set(phone_shared_with: nil)
+    sharer.set(phone_privacy: 'Public')
+    assert_equal 'Sharing Person +447700900111', rota_csv_rows['Morning']
+  end
+
+  test "a gathering's dietary requirements show a member's only to themselves and those they share them with" do
+    covers 'gatherings/nothing-shared-by-joining@d98971'
+    covers 'gatherings/sharing-applies@90fc29'
+    covers_route 'GET /g/:slug/members'
+    create_gathering(privacy: 'closed')
+    create_gathering_member(name: 'Admins Person', dietary_requirements: 'Vegan').tap { |account| membership_of(account).set(dietary_requirements_shared_with: 'admins') }
+    create_gathering_member(name: 'Everyone Person', dietary_requirements: 'Halal').tap { |account| membership_of(account).set(dietary_requirements_shared_with: 'members') }
+    unshared = create_gathering_member(name: 'Unshared Person', dietary_requirements: 'No peanuts')
+
+    sign_in(@account)
+    visit gathering_path('/members?display=dietary_requirements')
+    assert page.has_css?('table', text: 'Vegan')
+    assert page.has_css?('table', text: 'Halal')
+    assert page.has_no_content?('No peanuts')
+
+    sign_in(unshared)
+    visit gathering_path('/members?display=dietary_requirements')
+    assert page.has_css?('table', text: 'Halal')
+    assert page.has_css?('table', text: 'No peanuts')
+    assert page.has_no_content?('Vegan')
+  end
+
+  test "a gathering's members map shows public locations, the viewer's own and those shared with them, and opens each" do
+    covers 'gatherings/nothing-shared-by-joining@d98971'
+    covers 'gatherings/sharing-applies@90fc29'
+    covers_route 'GET /g/:slug/members'
+    covers_route 'GET /points/:model/:id'
+    create_gathering(privacy: 'closed')
+    located = ->(name, privacy, shared = nil) { create_gathering_member(name: name, location_privacy: privacy, has_signed_in: true, coordinates: STOCKHOLM).tap { |account| membership_of(account).set(location_shared_with: shared) } }
+    public_member = located.('Public Person', 'Public')
+    follows_member = located.('Follows Person', 'People I follow')
+    private_member = located.('Private Person', 'Only me')
+    admins_member = located.('Admins Person', 'Only me', 'admins')
+    everyone_member = located.('Everyone Person', 'Only me', 'members')
+    @account.set(coordinates: nil)
+    assert_equal false, @account.admin?
+
+    sign_in(@account)
+    visit gathering_path('/members?display=map')
+    assert_equal [public_member, admins_member, everyone_member].map { |account| account.id.to_s }.sort, map_account_ids
+
+    sign_in(private_member)
+    visit gathering_path('/members?display=map')
+    assert_equal [public_member, private_member, everyone_member].map { |account| account.id.to_s }.sort, map_account_ids
+
+    # Each plotted point opens for them, and no other
+    sign_in_with_rack(private_member) # rubocop:disable Dandelion/TestOneParadigm -- the map's popups are requests the page's script makes
+    { public_member => 200, private_member => 200, everyone_member => 200, admins_member => 403, follows_member => 403 }.each do |account, status|
+      get "/points/Account/#{TokenEncryptor.encrypt("map:Account:#{account.id}")}"
+      assert_equal status, last_response.status, account.name
+    end
+  end
+
+  test "a member who shares their location in a gathering shares its area on the map, not the location their profile hides" do
+    covers 'gatherings/sharing-applies@90fc29'
+    covers_route 'GET /points/:model/:id'
+    create_gathering(privacy: 'closed')
+    hidden = create_gathering_member(name: 'Hidden Person', location: 'Sodermalm', location_privacy: 'Public', hidden: true, has_signed_in: true)
+    membership_of(hidden).set(location_shared_with: 'members')
+    shown = create_gathering_member(name: 'Shown Person', location: 'Vasastan', location_privacy: 'Public', has_signed_in: true)
+    viewer = create_gathering_member(name: 'Viewer Person')
+    assert_equal 'Sodermalm', hidden.reload.location
+
+    sign_in_with_rack(viewer)
+    get "/points/Account/#{TokenEncryptor.encrypt("map:Account:#{hidden.id}")}"
+    assert_equal 200, last_response.status
+    assert_includes last_response.body, 'Hidden Person'
+    refute_includes last_response.body, 'Sodermalm'
+
+    get "/points/Account/#{TokenEncryptor.encrypt("map:Account:#{shown.id}")}"
+    assert_includes last_response.body, 'Vasastan'
+  end
+end
