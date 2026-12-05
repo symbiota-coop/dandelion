@@ -634,14 +634,22 @@ class AccountsTest < ActiveSupport::TestCase
     assert_equal survivor_stripe, surviving_organisationship.stripe_connect_json
   end
 
-  test 'maps of many accounts show how many are in each hexagon, whoever is looking' do
+  test 'maps of many accounts show how many whose location is public are in each hexagon, whoever is looking' do
+    covers 'organisations/follower-maps-public-locations@86eb28'
     covers_route 'GET /map'
     organisation = FactoryBot.create(:organisation)
     hackney = [-0.0553, 51.545]
+    paris = [2.35, 48.85]
     centre_lng, centre_lat = MapHexagons.point(MapHexagons.hex(*hackney, MapHexagons::SIZE), MapHexagons::SIZE)
     far_lng, far_lat = MapHexagons.point(MapHexagons.hex(-3.12345, 50.98765, MapHexagons::SIZE), MapHexagons::SIZE)
-    [[hackney, 'Public'], [[centre_lng, centre_lat], 'Only me'], [[-3.12345, 50.98765], 'Only me']].each do |coordinates, privacy|
-      account = FactoryBot.create(:account, location_privacy: privacy)
+    # Counted only when their location is public and their profile isn't private, so not the one sharing Hackney's
+    # hexagon with them whose location is Only me, nor either in Paris
+    [
+      [hackney, { location_privacy: 'Public' }], [[centre_lng, centre_lat], { location_privacy: 'Public' }], [hackney, { location_privacy: 'Only me' }],
+      [[-3.12345, 50.98765], { location_privacy: 'Public' }],
+      [paris, { location_privacy: 'People I follow' }], [paris, { location_privacy: 'Public', hidden: true }]
+    ].each do |coordinates, attrs|
+      account = FactoryBot.create(:account, has_signed_in: true, **attrs)
       # Saved, so it stores its hexagon (map_hex), which the map counts by
       account.update_attribute(:coordinates, coordinates)
       account.set(organisation_ids_public_cache: [organisation.id])
@@ -667,6 +675,8 @@ class AccountsTest < ActiveSupport::TestCase
     assert_equal [[centre_lat, centre_lng, 2]], map_cells.call(centre_lng - 0.004, centre_lat - 0.0001, centre_lng + 0.0002, centre_lat + 0.003)
     # and a box clear of it finds nothing
     assert_equal [], map_cells.call(centre_lng + 0.05, centre_lat, centre_lng + 0.06, centre_lat + 0.01)
+    # nor one round Paris, whose accounts don't show their location
+    assert_equal [], map_cells.call(paris[0] - 0.05, paris[1] - 0.05, paris[0] + 0.05, paris[1] + 0.05)
 
     account = Account.find_by(location_privacy: 'Public')
     env 'rack.session', { 'account_id' => account.id.to_s, 'session_token' => account.session_token! }
@@ -710,7 +720,7 @@ class AccountsTest < ActiveSupport::TestCase
 
   test 'a zoomed out map starts with bigger hexagons, still counting everyone' do
     organisation = FactoryBot.create(:organisation)
-    already = Account.and(organisation_ids_public_cache: organisation.id, :coordinates.ne => nil).count
+    already = Account.and(organisation_ids_public_cache: organisation.id, :coordinates.ne => nil).location_shown_to(nil).count
     # Including some near the edges of the map, in hexagons whose centres are beyond them
     coordinates = [[-0.0553, 51.545], [-3.12345, 50.98765], [13.4, 52.52], [-74.0, 40.7], [175, 0], [0, 77]]
     insert_map_accounts(coordinates, organisation)
@@ -803,7 +813,7 @@ class AccountsTest < ActiveSupport::TestCase
   def insert_map_accounts(coordinates, organisation)
     Account.collection.insert_many(coordinates.map do |c|
       token = SecureRandom.hex(8)
-      { coordinates: c, organisation_ids_public_cache: [organisation.id], email: "map-#{token}@example.com", username: "map-#{token}" }
+      { coordinates: c, organisation_ids_public_cache: [organisation.id], email: "map-#{token}@example.com", username: "map-#{token}", location_privacy: 'Public', has_signed_in: true, hidden: false }
     end)
   end
 end

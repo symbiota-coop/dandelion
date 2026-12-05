@@ -349,12 +349,20 @@ class OrganisationsLocalGroupAdminTest < ActiveSupport::TestCase
     refute local_groupship.reload.unsubscribed?
   end
 
-  test "the group's map counts only the followers who show their membership" do
+  test "the group's map counts only the followers who show their membership and their location" do
+    covers 'organisations/follower-maps-public-locations@86eb28'
     create_local_group
     @account.set(coordinates: nil, map_hex: nil) # the group's creator, so only the followers below are on the map
-    shown = local_group_follower
-    local_group_follower(following: { hide_membership: true })
+    public_location = { location_privacy: 'Public', has_signed_in: true }
+    shown = local_group_follower(**public_location)
+    local_group_follower(following: { hide_membership: true }, **public_location)
+    # One an admin added by email, whose location isn't public: the group's map would otherwise show where they live
+    added = local_group_follower(location_privacy: 'Only me', has_signed_in: true)
+    assert added.reload.map_hex
     assert_equal 1, map_count(@local_group)
+    added.set(location_privacy: 'Public')
+    assert_equal 2, map_count(@local_group)
+    added.set(location_privacy: 'Only me')
 
     @local_group.local_groupships.find_by(account: shown).set(hide_membership: true)
     assert_equal 0, map_count(@local_group)

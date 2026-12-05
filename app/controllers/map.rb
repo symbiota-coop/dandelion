@@ -33,7 +33,10 @@ Dandelion::App.controller do
                else
                  not_found
                end
-    account_cells_map_json(accounts)
+    # Only those whose location is public and whose profile isn't private: anyone can ask, and an admin can add anyone
+    # by email as a follower, so a cell of one would be where that person lives. The same for every viewer, their own
+    # included, so the counts don't depend on who's looking
+    account_cells_map_json(accounts.location_shown_to(nil))
   end
 
   get '/map/trigger' do

@@ -122,4 +122,6 @@ To create a new local group, go to the organisation dropdown and click Local gro
 
 When people that have provided a location follow your organisation, they are added to all relevant local groups. <!-- claim: followers-join-local-groups -->
 
+The maps of an organisation's, activity's or local group's followers show how many are in each area, counting only those whose location is public. <!-- claim: follower-maps-public-locations -->
+
 The Geometry field of a local group accepts a GeoJSON polygon created via [https://geojson.io/](https://geojson.io/). (Copy and paste the contents of the box on the right.)
