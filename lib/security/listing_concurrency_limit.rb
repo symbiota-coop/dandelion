@@ -40,7 +40,10 @@ class ListingConcurrencyLimit
   def self.busy(env, retry_after = RETRY_AFTER_SECONDS)
     headers = { 'retry-after' => retry_after.to_s }
     if page?(env)
-      [503, headers.merge('content-type' => 'text/html; charset=utf-8'), [busy_page(retry_after)]]
+      headers['content-type'] = 'text/html; charset=utf-8'
+      # So the page's reload gets past the budget crawlers use up (ListingPass)
+      ListingPass.give(env, headers)
+      [503, headers, [busy_page(retry_after)]]
     else
       [503, headers.merge('content-type' => 'text/plain'), [BUSY_MESSAGE]]
     end
@@ -69,14 +72,16 @@ class ListingConcurrencyLimit
       </html>
     HTML
   end
-  private_class_method :page?, :busy_page
+  private_class_method :busy_page
 
   def call(env)
     return @app.call(env) unless limited?(env)
     return self.class.busy(env) unless acquire
 
     begin
-      @app.call(env)
+      status, headers, body = @app.call(env)
+      ListingPass.give(env, headers) if status == 200 && self.class.page?(env)
+      [status, headers, body]
     ensure
       release
     end
