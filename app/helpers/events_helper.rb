@@ -52,6 +52,15 @@ Dandelion::App.helpers do
     params[:online] = nil
   end
 
+  # The stats pages' and CSV's dates: from today by default, and at most a year, as the table works out a row for each
+  # event, and years of a large organisation's events held a web thread for minutes, slowing every request beside it
+  def event_stats_dates
+    from = parse_date(params[:from]) || Time.zone.today
+    latest_to = from + 1.year - 1.day
+    to = parse_date(params[:to])
+    [from, to && to < latest_to ? to : latest_to]
+  end
+
   def apply_event_stats_date_filter(events, from:, to:, start_or_end:, include_evergreen:)
     return events.and(evergreen: true) if include_evergreen
 

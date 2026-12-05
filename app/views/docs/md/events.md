@@ -198,6 +198,8 @@ Either way, if the event has orders, **Attempt to refund all orders** refunds th
 
 You can see all events under an organisation (including events marked secret or locked) by clicking the organisation dropdown and going to **Event stats**. <!-- claim: event-stats-all-events -->
 
+Event stats and their CSV show up to a year of events at a time: if the end date is more than a year after the start date, or left blank, the list ends a year after the start date. <!-- claim: event-stats-one-year -->
+
 Locked events are hidden from the public. Anyone who can view the event page (event admins) can still purchase tickets, so you can test checkout before unlocking. <!-- claim: locked-events-admins-can-buy -->
 
 If your payment provider returns an error that means no one can buy tickets (an unverified account, say), Dandelion locks the event and emails the organisation's admins. <!-- claim: payment-error-locks-event --> The error also shows on the event page until you fix it with your provider and unlock the event.

@@ -194,6 +194,30 @@ class EventListingsTest < ActiveSupport::TestCase
     assert_equal ['Locked stats event', 'Open stats event', 'Secret stats event'], CSV.parse(last_response.body, headers: true).map { |row| row['name'] }.sort
   end
 
+  test 'event stats and their CSV show at most a year of events from the start date' do
+    covers 'events/event-stats-one-year@0fbd1d'
+    from = Time.zone.today
+    starting = ->(date) { { start_time: date.in_time_zone + 10.hours, end_time: date.in_time_zone + 12.hours } }
+    create_event(as: :event1, name: 'Within the year', prices: [0], **starting.call(from + 11.months))
+    create_event(as: :event2, name: 'After the year', prices: [0], **starting.call(from + 13.months))
+    sign_in_with_rack(@account)
+    path = "/o/#{@organisation.slug}/events/stats"
+    csv_names = ->(params) { get "#{path}.csv", params; CSV.parse(last_response.body, headers: true).map { |row| row['name'] } }
+
+    [{}, { to: (from + 2.years).to_s }].each do |to|
+      get path, { from: from.to_s, table: 1 }.merge(to)
+      assert_equal 200, last_response.status
+      assert_includes last_response.body, 'Within the year'
+      refute_includes last_response.body, 'After the year'
+      assert_equal ['Within the year'], csv_names.call({ from: from.to_s }.merge(to))
+    end
+
+    get path, from: from.to_s, to: (from + 2.years).to_s
+    assert_includes last_response.body, %(value="#{(from + 1.year - 1.day).to_fs(:db_local)}")
+    assert_equal [], csv_names.call(from: from.to_s, to: (from + 1.month).to_s)
+    assert_equal ['After the year'], csv_names.call(from: (from + 12.months).to_s)
+  end
+
   test 'embed listing parameters hide the featured title, search, view options, listings and later carousels' do
     covers 'events/embed-listing-params@d85f53'
     create_event(name: 'Featured embed event', prices: [0])

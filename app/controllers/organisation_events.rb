@@ -118,8 +118,7 @@ Dandelion::App.controller do
   get '/o/:slug/events/stats', provides: %i[html csv] do
     @organisation = organisation_from_params
     organisation_admins_or_event_managers_only!
-    @from = params[:from] ? parse_date(params[:from]) : Time.zone.today
-    @to = params[:to] ? parse_date(params[:to]) : nil
+    @from, @to = event_stats_dates
     @start_or_end = (params[:start_or_end] == 'end' ? 'end' : 'start')
     @events = params[:deleted] || params[:exclude_co_hosted] ? @organisation.events : @organisation.events_including_cohosted
     @events = @events.without_heavy_fields

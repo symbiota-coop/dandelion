@@ -3,8 +3,7 @@
 Dandelion::App.helpers do
   # Its events stats page, filtered by the form above it
   def subgroup_event_stats_page(subgroup)
-    @from = params[:from] ? parse_date(params[:from]) : Time.zone.today
-    @to = params[:to] ? parse_date(params[:to]) : nil
+    @from, @to = event_stats_dates
     @start_or_end = (params[:start_or_end] == 'end' ? 'end' : 'start')
     @events = subgroup.events.without_heavy_fields
     @events = params[:order] == 'created_at' ? @events.order('created_at desc') : @events.order("#{@start_or_end}_time asc")
