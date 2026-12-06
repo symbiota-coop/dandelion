@@ -79,6 +79,25 @@ class AccountAdminSessionsTest < ActiveSupport::TestCase
     refute_equal session_token, account.reload.session_token
   end
 
+  test "a site admin signed in from an emailed link resets someone's password from their profile once they enter a sign in code" do
+    covers_route 'POST /u/:username/reset_password'
+    admin = create_site_admin
+    account = FactoryBot.create(:account, has_signed_in: true)
+    password = account.password
+    visit "/?link_token=#{admin.link_token}"
+    assert page.has_content?('Signed in via a link')
+
+    visit "/u/#{account.username}"
+    click_link 'Reset password'
+    assert page.has_content?("We've emailed you a sign in code to confirm it's you. Enter it to use the admin pages.")
+    assert Account.authenticate(account.email, password), 'The password is unchanged'
+
+    enter_sign_in_code(admin)
+    assert page.has_current_path?("/u/#{account.username}")
+    accept_alert('Password copied to clipboard') { click_link 'Reset password' }
+    assert_nil Account.authenticate(account.email, password), 'The password was replaced'
+  end
+
   test "someone who isn't a site admin is still refused the admin pages, however they signed in" do
     covers_route 'GET /stats/charts'
     account = FactoryBot.create(:account)
