@@ -2,9 +2,14 @@ require_relative '../test_config'
 
 # ListingConcurrencyLimit: each process runs at most LIMIT signed-out listing requests at once and turns the rest away
 # with a 503, so a crawl of the listings leaves threads for the rest of the site. Requests are held inside the route by
-# making Event.live wait, as a slow listing query would, from separate Rack sessions on their own threads
+# making Event.live wait, as a slow listing query would, from separate Rack sessions on their own threads.
+#
+# A signed-out visitor whose listing results are turned away (a 503 to the page's results request, when another request
+# for the organisation's listings holds its slots) gets them once the listings are free: the pagelet asks again after
+# Retry-After, and after a few refusals says they're busy, with a button to try again
 class EventListingConcurrencyTest < ActiveSupport::TestCase
   include Rack::Test::Methods
+  include Capybara::DSL
 
   # Runs the block while count signed-out requests for path (LIMIT of /events by default) are held inside the route,
   # then lets them finish, returning their responses
@@ -123,6 +128,74 @@ class EventListingConcurrencyTest < ActiveSupport::TestCase
       get "/o/#{@organisation.slug}/events.ics"
       assert_equal 200, last_response.status
       assert_includes last_response.body, @event.name
+    end
+  end
+
+  # Turns away the next `refusals` listing requests the page's scripts make with ListingConcurrencyLimit's own busy
+  # response, as when the listings are full, but with a Retry-After of a second, so the retries don't take 10s each
+  module RefuseListingXhrs
+    @mutex = Mutex.new
+    @refusals = 0
+
+    class << self
+      def refuse(count)
+        @mutex.synchronize { @refusals = count }
+      end
+
+      def refusals
+        @mutex.synchronize { @refusals }
+      end
+
+      def take
+        @mutex.synchronize do
+          next false unless @refusals.positive?
+
+          @refusals -= 1
+          true
+        end
+      end
+    end
+
+    def call(env)
+      if env['HTTP_X_REQUESTED_WITH'] == 'XMLHttpRequest' && limited?(env) && RefuseListingXhrs.take
+        status, headers, body = busy(env)
+        return [status, headers.merge('retry-after' => '1'), body]
+      end
+      super
+    end
+  end
+  ListingConcurrencyLimit.prepend(RefuseListingXhrs)
+
+  # Runs the block with the next count listing XHRs turned away, and none after it, so other files' tests are served
+  def refusing_listing_xhrs(count)
+    RefuseListingXhrs.refuse(count)
+    yield
+  ensure
+    RefuseListingXhrs.refuse(0)
+  end
+
+  test "an organisation's listing results turned away once load when asked again after Retry-After" do
+    create_event
+    refusing_listing_xhrs(1) do
+      visit "/o/#{@organisation.slug}/events"
+      assert page.has_content?(@event.name)
+      assert_equal 0, RefuseListingXhrs.refusals
+      assert page.has_no_content?(ListingConcurrencyLimit::BUSY_MESSAGE)
+    end
+  end
+
+  test "an organisation's listing results turned away on every retry say they're busy, and load when tried again" do
+    create_event
+    # The first request and its three retries
+    refusing_listing_xhrs(4) do
+      visit "/o/#{@organisation.slug}/events"
+      assert page.has_content?(ListingConcurrencyLimit::BUSY_MESSAGE)
+      assert_equal 0, RefuseListingXhrs.refusals
+      assert page.has_no_content?(@event.name)
+
+      click_on 'Try again'
+      assert page.has_content?(@event.name)
+      assert page.has_no_content?(ListingConcurrencyLimit::BUSY_MESSAGE)
     end
   end
 end

@@ -7,7 +7,8 @@
 # the site. Signed-in sessions are never turned away. A page view makes its listing requests one after another (the
 # page, then its results), so a visitor only meets the limit when listings are busier than any visitors make them.
 # One who does, on a page they opened (or in an embed's frame), gets a page that reloads itself after Retry-After rather
-# than an error.
+# than an error, and a page's results (a pagelet's XHR) are asked for again after Retry-After by pagelets.js, which says
+# they're busy, with a button to try again, if they're still turned away after a few tries.
 #
 # One organisation's listings can take at most ORGANISATION_LIMIT of those at once, so a crawl of one organisation's
 # filters (as on 5 Dec 2026, when a crawler replayed thousands of carousel URLs of one organisation's listing in bursts)

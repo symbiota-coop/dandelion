@@ -270,13 +270,63 @@ $(function () {
   const pageletQueue = []
   let pageletInFlight = 0
 
+  // A pagelet the server turned away as busy (a 503, as ListingConcurrencyLimit answers a signed-out listing's results
+  // when listings are full) is asked for again after its Retry-After, through the queue, up to PAGELET_BUSY_RETRIES
+  // times. jQuery's load leaves the placeholders on an error, so until then they stay; after, it says it's busy, with a
+  // button to try again
+  const PAGELET_BUSY_RETRIES = 3
+  const PAGELET_BUSY_DELAY_SECONDS = 10
+  const PAGELET_BUSY_MAX_DELAY_SECONDS = 60
+  const PAGELET_BUSY_MESSAGE = 'This is busy right now. Please try again in a few seconds.'
+
+  function retryAfterSeconds (xhr) {
+    const seconds = parseInt(xhr.getResponseHeader('Retry-After'), 10)
+    if (!(seconds > 0)) return PAGELET_BUSY_DELAY_SECONDS
+    return Math.min(seconds, PAGELET_BUSY_MAX_DELAY_SECONDS)
+  }
+
+  // The server's own message when it's plain text; anything else (a proxy's error page) gets ours
+  function busyMessage (xhr) {
+    const plain = (xhr.getResponseHeader('Content-Type') || '').indexOf('text/plain') === 0
+    return plain && xhr.responseText ? xhr.responseText : PAGELET_BUSY_MESSAGE
+  }
+
+  function queuePagelet (pagelet) {
+    pageletQueue.push(pagelet)
+    drainPageletQueue()
+  }
+
+  function pageletBusy (pagelet, xhr) {
+    const retries = pagelet.data('pageletBusyRetries') || 0
+    if (retries < PAGELET_BUSY_RETRIES) {
+      pagelet.data('pageletBusyRetries', retries + 1)
+      setTimeout(function () {
+        if ($.contains(document, pagelet[0])) queuePagelet(pagelet)
+      }, retryAfterSeconds(xhr) * 1000)
+      return
+    }
+
+    pagelet.removeData('pageletBusyRetries')
+    const $message = $('<div class="pagelet-busy"></div>').text(busyMessage(xhr) + ' ')
+    $('<button type="button" class="btn btn-outline-primary btn-sm">Try again</button>').on('click', function () {
+      $(this).prop('disabled', true)
+      queuePagelet(pagelet)
+    }).appendTo($message)
+    pagelet.empty().append(pagelet.is('tr') ? $('<td colspan="100"></td>').append($message) : $message)
+  }
+
   function drainPageletQueue () {
     while (pageletInFlight < PAGELET_MAX_CONCURRENT && pageletQueue.length > 0) {
       const pagelet = pageletQueue.shift()
       pageletInFlight++
       // eslint-disable-next-line no-loop-func -- the callback shares pageletInFlight on purpose: it counts requests across the whole queue
-      pagelet.load(pagelet.attr('data-pagelet-url'), function () {
+      pagelet.load(pagelet.attr('data-pagelet-url'), function (_response, status, xhr) {
         pageletInFlight--
+        if (status === 'error' && xhr.status === 503) {
+          pageletBusy(pagelet, xhr)
+        } else {
+          pagelet.removeData('pageletBusyRetries')
+        }
         drainPageletQueue()
       })
     }
