@@ -49,4 +49,44 @@ class EventCarouselButtonsTest < ActiveSupport::TestCase
     assert_query('search' => '1', 'q' => 'morning', 'order' => 'random', 'minimal' => '1', 'display' => 'map', 'carousel_ids' => [@breath.id.to_s])
     assert page.has_css?('button.btn-primary', text: 'Breath')
   end
+
+  test 'carousel buttons work from a link giving carousel_ids as a single value' do
+    setup_carousels
+    visit "/o/#{@organisation.slug}/events?carousel_ids=#{@breath.id}&q="
+    assert page.has_css?('button.btn-primary', text: 'Breath')
+    assert page.has_no_content?('Evening dance')
+
+    click_on 'Dance'
+    assert_query('carousel_ids' => [@breath.id.to_s, @dance.id.to_s])
+    assert page.has_css?('button.btn-primary', text: 'Dance')
+    assert page.has_content?('Morning breathwork')
+    assert page.has_content?('Evening dance')
+  end
+
+  test 'carousel buttons work from a link giving carousel_ids by index' do
+    setup_carousels
+    visit "/o/#{@organisation.slug}/events?#{CGI.escape('carousel_ids[0]')}=#{@breath.id}&order=random"
+    assert page.has_css?('button.btn-primary', text: 'Breath')
+    assert page.has_no_content?('Evening dance')
+
+    click_on 'Breath'
+    assert_query('order' => 'random')
+    assert page.has_css?('button.btn-outline-primary', text: 'Breath')
+    assert page.has_content?('Morning breathwork')
+    assert page.has_content?('Evening dance')
+  end
+
+  test 'the location filter keeps the carousels from a link giving carousel_ids as a single value' do
+    setup_carousels
+    @breath_event.set(local_group_id: FactoryBot.create(:local_group, organisation: @organisation, name: 'Stockholm').id)
+    visit "/o/#{@organisation.slug}/events?carousel_ids=#{@breath.id}&order=random"
+    assert page.has_css?('button.btn-primary', text: 'Breath')
+
+    select 'Online', from: 'near'
+    assert page.has_current_path?(%r{\A/o/#{@organisation.slug}/events}) { |uri|
+      Rack::Utils.parse_nested_query(uri.query).slice('near', 'order', 'carousel_ids') == { 'near' => 'online', 'order' => 'random', 'carousel_ids' => [@breath.id.to_s] }
+    }, 'Expected the listing near online, keeping the order and the carousel'
+    assert page.has_css?('button.btn-primary', text: 'Breath')
+  end
 end
+

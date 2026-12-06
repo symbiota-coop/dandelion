@@ -1,17 +1,23 @@
 <script>
   // The URL is worked out here, from the page's own, rather than written into each button: a page listing every next
-  // combination of carousels gave crawlers an endless supply of listing URLs to request. The other filters are kept
+  // combination of carousels gave crawlers an endless supply of listing URLs to request. The other filters are kept.
+  // The selection is the controller's, which reads carousel_ids however a link gives it (carousel_ids=, carousel_ids[0]=
+  // or carousel_ids[]=), and every form of it is dropped from the URL, as Rack refuses carousel_ids given two ways at once
+  function isCarouselIdsKey(key) {
+    return key === 'carousel_ids' || key.indexOf('carousel_ids[') === 0;
+  }
+
   function navigateCarousel(button) {
     var carouselId = button.getAttribute('data-carousel-id');
     var current = new URLSearchParams(window.location.search);
-    var carouselIds = current.getAll('carousel_ids[]');
+    var carouselIds = JSON.parse(button.parentNode.getAttribute('data-carousel-ids'));
     carouselIds = carouselIds.includes(carouselId)
       ? carouselIds.filter(function (id) { return id !== carouselId; })
       : carouselIds.concat([carouselId]);
 
     var params = new URLSearchParams();
     current.forEach(function (value, key) {
-      if (key !== 'carousel_ids[]' && value !== '') params.append(key, value);
+      if (!isCarouselIdsKey(key) && value !== '') params.append(key, value);
     });
     carouselIds.forEach(function (id) { params.append('carousel_ids[]', id); });
     window.location.href = '?' + params.toString();
@@ -26,7 +32,7 @@
       var urlParams = new URLSearchParams(window.location.search);
       urlParams.forEach(function(value, key) {
         // Skip parameters that are already handled by the form
-        if (key !== 'minimal' && key !== 'carousel_ids[]' && key !== 'near' && key !== 'display') {
+        if (key !== 'minimal' && !isCarouselIdsKey(key) && key !== 'near' && key !== 'display') {
           form.append($('<input type="hidden">').attr({ name: key, value: value }));
         }
       });
@@ -34,7 +40,7 @@
   });
 </script>
 
-<div class="mb-3 text-center <%= 'mt-3' if params[:minimal] %>">
+<div class="mb-3 text-center <%= 'mt-3' if params[:minimal] %>" data-carousel-ids="<%= (params[:carousel_ids] || []).to_json %>">
   <% @organisation.carousels.and(button: true).order('o asc').each do |carousel| %>
     <button type="button"
          data-carousel-id="<%= carousel.id %>"
