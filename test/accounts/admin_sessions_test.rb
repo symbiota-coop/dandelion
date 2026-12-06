@@ -48,56 +48,6 @@ class AccountAdminSessionsTest < ActiveSupport::TestCase
     assert_equal true, @event.reload.hidden_from_homepage
   end
 
-  test "a site admin signed in from an emailed link can't reset someone's password until they enter a sign in code" do
-    covers_route 'POST /u/:username/reset_password'
-    admin = create_site_admin
-    account = FactoryBot.create(:account, failed_sign_in_attempts: 5)
-    account.session_token!
-    session_token = account.reload.session_token
-    get '/', link_token: admin.link_token
-    get '/accounts/edit'
-    assert last_response.ok?, 'The link signs the admin in'
-
-    post "/u/#{account.username}/reset_password", {}, XHR
-    assert_equal 403, last_response.status
-    refute_includes last_response.body, 'password'
-    email = recorded_email do
-      post "/u/#{account.username}/reset_password", {}, 'HTTP_REFERER' => "http://example.org/u/#{account.username}"
-    end
-    assert_equal '/accounts/sign_in_code', URI(last_response.location).path
-    refute_includes last_response.body, 'password'
-    assert_equal session_token, account.reload.session_token
-    assert_equal 5, account.failed_sign_in_attempts
-    assert Account.authenticate(account.email, account.password), 'The password is unchanged'
-
-    get '/', sign_in_code: email.variables[admin.email]['token']
-    assert_equal "/u/#{account.username}", URI(last_response.location).path
-    post "/u/#{account.username}/reset_password", {}, XHR
-    password = JSON.parse(last_response.body)['password']
-    assert password.present?
-    assert_equal account.id, Account.authenticate(account.email, password).id
-    refute_equal session_token, account.reload.session_token
-  end
-
-  test "a site admin signed in from an emailed link resets someone's password from their profile once they enter a sign in code" do
-    covers_route 'POST /u/:username/reset_password'
-    admin = create_site_admin
-    account = FactoryBot.create(:account, has_signed_in: true)
-    password = account.password
-    visit "/?link_token=#{admin.link_token}"
-    assert page.has_content?('Signed in via a link')
-
-    visit "/u/#{account.username}"
-    click_link 'Reset password'
-    assert page.has_content?("We've emailed you a sign in code to confirm it's you. Enter it to use the admin pages.")
-    assert Account.authenticate(account.email, password), 'The password is unchanged'
-
-    enter_sign_in_code(admin)
-    assert page.has_current_path?("/u/#{account.username}")
-    accept_alert('Password copied to clipboard') { click_link 'Reset password' }
-    assert_nil Account.authenticate(account.email, password), 'The password was replaced'
-  end
-
   test "someone who isn't a site admin is still refused the admin pages, however they signed in" do
     covers_route 'GET /stats/charts'
     account = FactoryBot.create(:account)

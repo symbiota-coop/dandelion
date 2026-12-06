@@ -18,23 +18,6 @@
       </div>
     <% end %>
     <%= partial :'accounts/buttons', locals: { account: account, modal: (true if defined?(modal)) } %>
-    <% if !defined?(modal) || (defined?(modal) && !modal) %>
-      <% if current_account && current_account.admin? && !account_set_up_in_this_session?(current_account) %>
-        <%# A site admin signed in from an emailed link is sent a sign in code first (admins_only!), and comes back here to reset it %>
-        <a data-method="post" href="/u/<%= account.username %>/reset_password" class="d-block d-lg-inline-block mb-1 <%= btn_class if defined?(btn_class) %> btn btn-outline-primary">Reset password</a>
-      <% elsif current_account && (current_account.admin? || current_account.can_reset_passwords?) %>
-        <a onclick="
-  $.post(<%= "/u/#{account.username}/reset_password".to_json %>, function(data) {
-var temp = $('<input>');
-          $('body').append(temp);
-          temp.val(data.password).select();
-          document.execCommand('copy');
-          temp.remove();
-          alert('Password copied to clipboard');
-          }).fail(function() { alert('The password could not be reset') })
-          " href="javascript:;" class="d-block d-lg-inline-block mb-1 <%= btn_class if defined?(btn_class) %> btn btn-outline-primary">Reset password</a>
-      <% end %>
-    <% end %>
     <%= partial :'accounts/unhide', locals: { account: account } %>
     <div class="mt-2">
       <%= partial :'accounts/table', locals: { account: account, modal: defined?(modal) && modal } %>
