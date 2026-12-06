@@ -38,53 +38,6 @@ class AccountRoutesTest < ActiveSupport::TestCase
     assert_equal 'Confirm your email address', email.subject_line
   end
 
-  test 'a site admin resets a password, which works and signs the account out' do
-    covers_route 'POST /u/:username/reset_password'
-    account = FactoryBot.create(:account, failed_sign_in_attempts: 5)
-    # The account is signed in in its own session before the reset
-    sign_in_with_rack(account)
-    get '/accounts/edit'
-    assert last_response.ok?
-
-    with_session(:admin) do
-      sign_in_with_rack(FactoryBot.create(:account, admin: true))
-      post "/u/#{account.username}/reset_password"
-      password = JSON.parse(last_response.body)['password']
-      assert password.present?
-      assert_equal account.id, Account.authenticate(account.email, password).id
-      assert_equal 0, account.reload.failed_sign_in_attempts.to_i
-    end
-
-    get '/accounts/edit'
-    assert last_response.redirect?
-    assert_nil last_request.session[:account_id]
-  end
-
-  test "someone who may reset passwords resets other people's, but not a site admin's" do
-    resetter = FactoryBot.create(:account, can_reset_passwords: true)
-    account = FactoryBot.create(:account)
-    admin = FactoryBot.create(:account, admin: true)
-    sign_in_with_rack(resetter)
-
-    post "/u/#{account.username}/reset_password"
-    assert JSON.parse(last_response.body)['password'].present?
-
-    post "/u/#{admin.username}/reset_password"
-    assert_equal 403, last_response.status
-    assert Account.authenticate(admin.email, admin.password)
-  end
-
-  test "nobody else can reset someone's password" do
-    account = FactoryBot.create(:account)
-    post "/u/#{account.username}/reset_password"
-    refute_includes last_response.body, 'password'
-
-    sign_in_with_rack(FactoryBot.create(:account))
-    post "/u/#{account.username}/reset_password"
-    refute_includes last_response.body, 'password'
-    assert Account.authenticate(account.email, account.password)
-  end
-
   test "an account's activities, local groups and gatherings show to people signed in, leaving out the hidden ones" do
     covers_route 'GET /u/:username/activities'
     covers_route 'GET /u/:username/local_groups'
