@@ -286,12 +286,13 @@ class EventOrganisationListingsTest < ActiveSupport::TestCase
 
   test 'odd params give a listing, not an error, and never widen it to hidden events' do
     create_listing_events
+    FactoryBot.create(:carousel, organisation: @organisation, name: 'Breath', button: true) # so the HTML listing shows its carousel buttons
     [
       { from: 'not-a-date' }, { to: 'not-a-date' }, { from: '2026-13-45' }, { from: { 'x' => '2026-01-01' } }, { to: %w[2026-01-01] }, { from: 'not-a-date', order: 'random' }, { from: 'not-a-date', order: 'trending' },
       { page: '99999999999999999999' }, { page: '-1' }, { page: 'abc' }, { per_page: '0' }, { per_page: '-5' },
       { local_group_id: { '$ne' => 'x' } }, { activity_id: { '$exists' => true } }, { activity_id: %w[a b] }, { local_group_id: 'nonsense' },
       { event_tag_id: { '$ne' => '1' } }, { q: { '$ne' => '1' } }, { q: 'x' * 500 }, { order: { '$ne' => 1 } },
-      { carousel_ids: { '$ne' => 'x' } }, { near: 'nowhere-at-all' }, { secret: true }, { locked: true }
+      { carousel_ids: { '$ne' => 'x' } }, { carousel_ids: 'x' }, { carousel_ids: { '0' => 'x' } }, { carousel_ids: [{ 'a' => 'x' }] }, { near: 'nowhere-at-all' }, { secret: true }, { locked: true }
     ].each do |params|
       [listing_path, listing_path(:json)].each do |path|
         embedded_xhr_get path, params
