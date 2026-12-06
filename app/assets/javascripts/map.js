@@ -26,7 +26,21 @@ window.DandelionMap = {
     }
   },
 
-  // Model configurations for map markers: app.css draws a .map-marker pin in the colour, with the icon on it
+  // A person's area: the hexagon they're in (MapHexagons), which the server sends as a point's corners. They're shown at
+  // its centre, so the map draws the hexagon in their colour, under the quiet line of a local group's area
+  areaStyle: function (color) {
+    return {
+      strokeColor: color,
+      strokeOpacity: 0.8,
+      strokeWeight: 1,
+      fillColor: color,
+      fillOpacity: 0.2,
+      zIndex: 5
+    };
+  },
+
+  // Model configurations for map markers: app.css draws a .map-marker pin in the colour, with the icon on it, or for a
+  // point with an area (a person), a round .map-person badge, so nothing points at one spot where they might be
   models: [
     { name: 'Account', color: 'var(--color-green-500)', icon: 'bi bi-person-fill' },
     { name: 'ActivityApplication', color: 'var(--color-green-500)', icon: 'bi bi-person-fill' },
@@ -111,6 +125,7 @@ window.DandelionMap = {
 
     var infowindow = new google.maps.InfoWindow();
     window.mapInfoWindow = infowindow;
+    window.mapAreas = [];
 
     var markers = this.createMarkers(config.points, infowindow, bounds);
 
@@ -133,13 +148,15 @@ window.DandelionMap = {
 
   createMarkers: function (points, infowindow, bounds) {
     var markers = [];
+    // The people in each hexagon drawn, by its corners
+    var areas = {};
 
     for (var i = 0; i < points.length; i++) {
       const point = points[i];
       var modelConfig = this.models.find(model => model.name === point.model_name);
 
       var pin = document.createElement('div');
-      pin.className = 'map-marker';
+      pin.className = point.corners ? 'map-person' : 'map-marker';
       pin.style.setProperty('--map-marker-color', modelConfig.color);
       pin.innerHTML = '<i class="' + modelConfig.icon + '"></i>';
 
@@ -156,10 +173,35 @@ window.DandelionMap = {
 
       bounds.extend(marker.position);
 
+      if (point.corners) {
+        var key = JSON.stringify(point.corners);
+        areas[key] = areas[key] || this.createArea(point, modelConfig.color, infowindow, bounds);
+        areas[key].markers.push(marker);
+      }
+
       markers.push(marker);
     }
 
     return markers;
+  },
+
+  // A person's hexagon, which opens everyone in it when clicked, as a cluster of them does
+  createArea: function (point, color, infowindow, bounds) {
+    var self = this;
+    var path = point.corners.map(function (corner) { return { lat: corner[0], lng: corner[1] }; });
+    var polygon = new google.maps.Polygon(Object.assign({ map: window.map, paths: path }, this.areaStyle(cssColor(color))));
+    var area = { polygon: polygon, markers: [] };
+    polygon.addListener('click', function () {
+      self.openPoints(area.markers, { lat: point.lat, lng: point.lng }, infowindow, null);
+    });
+    path.forEach(function (corner) { bounds.extend(corner); });
+    window.mapAreas.push(polygon);
+    return area;
+  },
+
+  clearAreas: function () {
+    (window.mapAreas || []).forEach(function (polygon) { polygon.setMap(null); });
+    window.mapAreas = [];
   },
 
   addMarkerClickListener: function (marker, infowindow) {
@@ -246,20 +288,25 @@ window.DandelionMap = {
   },
 
   handleClusterClick: function (cluster, infowindow) {
-    var markers = cluster.markers.slice();
+    this.openPoints(cluster.markers, cluster.position, infowindow, cluster.marker);
+  },
+
+  // Open the details of markers together at position, fading fadedMarker (a cluster's, if any) while they load
+  openPoints: function (markers, position, infowindow, fadedMarker) {
+    markers = markers.slice();
     markers.sort(function (a, b) {
       return a.n - b.n;
     });
 
     infowindow.close();
-    infowindow.setPosition(cluster.position);
+    infowindow.setPosition(position);
 
     setTimeout(function () {
       clearTimeout(window.mapTimer);
     }, this.dynamicLoadingTimeout);
 
     // Fade the cluster while its details load
-    var clusterMarker = cluster.marker;
+    var clusterMarker = fadedMarker;
     if (clusterMarker) {
       clusterMarker.classList.add('map-loading');
     }
@@ -415,6 +462,7 @@ window.DandelionMap = {
   updateMapWithNewData: function (data, config, isFirstLoad) {
     var bounds = new google.maps.LatLngBounds();
     var markers = [];
+    this.clearAreas();
     if (data.points && data.points.length > 0) {
       markers = this.createMarkers(data.points, window.mapInfoWindow, bounds);
     }

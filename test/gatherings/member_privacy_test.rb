@@ -17,11 +17,15 @@ class GatheringMemberPrivacyTest < ActiveSupport::TestCase
     CSV.parse(last_response.body).to_h { |row| [row[0], row[1]] }
   end
 
-  # The accounts a members map plots, from the points the page gives it
-  def map_account_ids
+  # The points the page gives a members map
+  def map_points
     assert page.has_css?('a.active[aria-label="Map view"]')
-    points = JSON.parse(page.html[/var points = (\[.*?\]);/, 1])
-    points.map { |point| TokenEncryptor.decrypt(point['id']).split(':').last }.sort
+    JSON.parse(page.html[/var points = (\[.*?\]);/, 1])
+  end
+
+  # The accounts a members map plots
+  def map_account_ids
+    map_points.map { |point| TokenEncryptor.decrypt(point['id']).split(':').last }.sort
   end
 
   test 'a member is asked what they share with a gathering, and chooses' do
@@ -164,6 +168,13 @@ class GatheringMemberPrivacyTest < ActiveSupport::TestCase
     sign_in(@account)
     visit gathering_path('/members?display=map')
     assert_equal [public_member, admins_member, everyone_member].map { |account| account.id.to_s }.sort, map_account_ids
+    # Each at the centre of their hexagon, which the map draws as their area, not where they are
+    coordinates = public_member.reload.coordinates
+    assert_equal([coordinates] * 3, [public_member, admins_member, everyone_member].map { |account| account.reload.coordinates })
+    hex = MapHexagons.hex(*coordinates, MapHexagons::SIZE)
+    centre_lng, centre_lat = MapHexagons.point(hex, MapHexagons::SIZE)
+    assert_equal [[centre_lat, centre_lng, MapHexagons.corners(hex, MapHexagons::SIZE)]] * 3, (map_points.map { |point| [point['lat'], point['lng'], point['corners']] })
+    assert_operator (centre_lat - coordinates[1]).abs + (centre_lng - coordinates[0]).abs, :>, 0.001
 
     sign_in(private_member)
     visit gathering_path('/members?display=map')

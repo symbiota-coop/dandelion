@@ -1448,7 +1448,11 @@
 
       <% design_subsection 'Map markers', col: 'col-lg-6' do %>
         <div class="d-flex align-items-end flex-wrap gap-4">
-          <% [['var(--color-green-500)', 'bi-person-fill', 'People'], ['var(--color-green-500)', 'bi-people-fill', 'Gatherings'], ['var(--color-red-400)', 'bi-calendar-event', 'Events'], ['var(--color-red-400)', 'bi-flag-fill', 'Organisations']].each do |color, icon, label| %>
+          <div class="text-center">
+            <div class="map-person mx-auto" style="--map-marker-color: var(--color-green-500); transform: none"><i class="bi bi-person-fill"></i></div>
+            <div class="spec mt-1">People</div>
+          </div>
+          <% [['var(--color-green-500)', 'bi-people-fill', 'Gatherings'], ['var(--color-red-400)', 'bi-calendar-event', 'Events'], ['var(--color-red-400)', 'bi-flag-fill', 'Organisations']].each do |color, icon, label| %>
             <div class="text-center">
               <div class="map-marker d-inline-block" style="--map-marker-color: <%= color %>"><i class="bi <%= icon %>"></i></div>
               <div class="spec mt-1"><%= label %></div>
@@ -1461,7 +1465,7 @@
             </div>
           <% end %>
         </div>
-        <div class="spec mt-3">Google Maps (map.js): advanced markers drawn in HTML, so they take the tokens directly · .map-marker pins in --color-green-500 (the default green, whatever the theme) for people and gatherings, --color-red-400 for events and organisations, set through --map-marker-color, each with its white Bootstrap icon · .map-cluster-sm, -md and -lg clusters (under 10, under 100, then more) in --color-green-500, --color-orange-500, then --color-red-500, each with a 40% halo and a white Plus Jakarta Sans count · .map-loading fades either to half while its details load · areas drawn in --color-orange-400, filled at 35% · location fields (places.js placeAutocomplete) suggest places in the jQuery UI autocomplete menu, with Google Maps attribution under it</div>
+        <div class="spec mt-3">Google Maps (map.js): advanced markers drawn in HTML, so they take the tokens directly · .map-marker pins in --color-green-500 (the default green, whatever the theme) for gatherings, --color-red-400 for events and organisations, set through --map-marker-color, each with its white Bootstrap icon · people as a round .map-person badge, white-ringed, at the centre of the hexagon they're in, which is drawn in their colour, filled at 20%, so a map shows their area and never points at one spot · .map-cluster-sm, -md and -lg clusters (under 10, under 100, then more) in --color-green-500, --color-orange-500, then --color-red-500, each with a 40% halo and a white Plus Jakarta Sans count · .map-loading fades either to half while its details load · areas drawn in --color-orange-400, filled at 35% · location fields (places.js placeAutocomplete) suggest places in the jQuery UI autocomplete menu, with Google Maps attribution under it</div>
       <% end %>
     </div>
 

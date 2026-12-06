@@ -56,11 +56,27 @@ Dandelion::App.helpers do
   def map_point_lat_lng(point)
     return [point.lat, point.lng] unless point.coordinates
 
-    coordinates = point.is_a?(Account) || point.is_a?(ActivityApplication) ? account_map_coordinates(point.coordinates) : point.coordinates
+    coordinates = map_point_person?(point) ? account_map_coordinates(point.coordinates) : point.coordinates
     [coordinates[1], coordinates[0]]
   end
 
+  # Whether a map's point is a person, an account or an application's applicant, shown at their hexagon
+  def map_point_person?(point)
+    point.is_a?(Account) || point.is_a?(ActivityApplication)
+  end
+
+  # A point for map.js, the nth on its map. A person's has the corners of their hexagon, which map.js draws, so the map
+  # shows the area they're in, not a pin on one spot
+  def map_point(point, n)
+    model_name = point.class.to_s
+    lat, lng = map_point_lat_lng(point)
+    hash = { model_name: model_name, id: encrypt_map_id(model_name, point.id.to_s), lat: lat, lng: lng, n: n }
+    hash[:corners] = MapHexagons.corners(MapHexagons.hex(*point.coordinates, MapHexagons::SIZE), MapHexagons::SIZE) if map_point_person?(point) && point.coordinates
+    hash
+  end
+
   # A map's points in its box, as JSON, one each, with accounts at their hexagons' centres (account_map_coordinates)
+  # and with their corners, as map_point
   def map_json(points)
     west, south, east, north = %i[west south east north].map { |p| params[p].to_f }
     model_name = points.klass.to_s
@@ -78,7 +94,7 @@ Dandelion::App.helpers do
         [id, hex] if account_map_hex_in_box?(hex, MapHexagons::SIZE, west, south, east, north)
       end
       points_count = found.length
-      point_hashes = found.each_with_index.map { |(id, hex), n| point_hash.(id, MapHexagons.point(hex, MapHexagons::SIZE), n) }
+      point_hashes = found.each_with_index.map { |(id, hex), n| point_hash.(id, MapHexagons.point(hex, MapHexagons::SIZE), n).merge(corners: MapHexagons.corners(hex, MapHexagons::SIZE)) }
     else
       points = points.and(coordinates: { '$geoWithin' => { '$box' => [[west, south], [east, north]] } })
       points_count = points.count

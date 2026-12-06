@@ -700,6 +700,23 @@ class AccountsTest < ActiveSupport::TestCase
     assert_in_delta 2 * width, (cells.first['corners'][0][1] - cells.first['corners'][3][1]).abs, 0.000002
   end
 
+  test 'a map of people one by one shows each at the centre of their hexagon, with its corners to draw, not where they are' do
+    covers_route 'GET /facilitators'
+    hackney = [-0.0553, 51.545]
+    hex = MapHexagons.hex(*hackney, MapHexagons::SIZE)
+    centre_lng, centre_lat = MapHexagons.point(hex, MapHexagons::SIZE)
+    facilitator = FactoryBot.create(:account, has_signed_in: true, location_privacy: 'Public')
+    facilitator.set(coordinates: hackney, event_feedbacks_as_facilitator_count: 1)
+
+    get '/facilitators.json', west: -0.2, south: 51.45, east: 0.1, north: 51.65
+    points = JSON.parse(last_response.body)['points']
+    assert_equal 1, points.length
+    assert_equal [centre_lat, centre_lng], [points[0]['lat'], points[0]['lng']]
+    assert_equal MapHexagons.corners(hex, MapHexagons::SIZE), points[0]['corners']
+    assert((centre_lng - hackney[0]).abs > 0.001 || (centre_lat - hackney[1]).abs > 0.001)
+    refute_includes last_response.body, hackney[0].to_s
+  end
+
   test 'maps have hexagons about the same size on screen at every zoom' do
     organisation = FactoryBot.create(:organisation)
     insert_map_accounts([[-0.0553, 51.545]], organisation)

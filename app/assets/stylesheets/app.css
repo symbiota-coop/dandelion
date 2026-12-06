@@ -2898,6 +2898,23 @@ ul.map-event li {
   vertical-align: top;
 }
 
+/* A person, at the centre of the hexagon they're in (map.js draws it): a round badge centred on its point, not a pin,
+so it doesn't point at one spot */
+.map-person {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(50%);
+  border: 2px solid var(--bs-white);
+  border-radius: 50%;
+  color: var(--bs-white);
+  font-size: 16px;
+  line-height: 1;
+  background: var(--map-marker-color);
+}
+
 /* A cluster: a circle with a 40% halo, centred on its point, turning from green to orange to red as it grows */
 .map-cluster {
   --map-cluster-color: var(--color-green-500);
