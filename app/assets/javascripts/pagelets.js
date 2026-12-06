@@ -275,8 +275,16 @@ $(function () {
       const pagelet = pageletQueue.shift()
       pageletInFlight++
       // eslint-disable-next-line no-loop-func -- the callback shares pageletInFlight on purpose: it counts requests across the whole queue
-      pagelet.load(pagelet.attr('data-pagelet-url'), function () {
+      pagelet.load(pagelet.attr('data-pagelet-url'), function (_response, status, xhr) {
         pageletInFlight--
+        // Turned away as busy (ListingConcurrencyLimit): ask again after Retry-After, as its busy page reloads itself.
+        // jQuery's load leaves the placeholders on an error, so they stay until then
+        if (status === 'error' && xhr.status === 503) {
+          setTimeout(function () {
+            pageletQueue.push(pagelet)
+            drainPageletQueue()
+          }, (parseInt(xhr.getResponseHeader('Retry-After'), 10) || 10) * 1000)
+        }
         drainPageletQueue()
       })
     }
