@@ -61,7 +61,7 @@ GEM
     countries (8.1.0)
       unaccent (~> 0.3)
     crass (1.0.8)
-    crawler_detect (1.2.22)
+    crawler_detect (1.2.23)
       qonfig (>= 0.24)
     css_parser (3.4.0)
       addressable
