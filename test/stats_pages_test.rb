@@ -10,7 +10,7 @@ class StatsPagesTest < ActiveSupport::TestCase
   PAGES = %w[
     /stats/charts /stats/comments /stats/contributions /stats/delivery /stats/donations /stats/files /stats/icons /stats/images /stats/messages
     /stats/openrouter /stats/orders /stats/organisations /stats/packages /stats/packages?tab=frontend
-    /stats/packages?tab=actions /stats/referrals /stats/routes /stats/sentry_spans /stats/spring_clean /stats/transactions
+    /stats/packages?tab=npm /stats/packages?tab=actions /stats/referrals /stats/routes /stats/sentry_spans /stats/spring_clean /stats/transactions
     /stats/traces
   ].freeze
 
@@ -141,6 +141,13 @@ class StatsPagesTest < ActiveSupport::TestCase
         assert_equal 200, page.status_code, path
       end
     end
+    # The linters' and MCP servers' npm packages, each with the version and file that pins it
+    without_package_registries { visit '/stats/packages?tab=npm' }
+    eslint = page.find('#npm-packages-table a', exact_text: 'eslint').ancestor('tr')
+    assert eslint.has_content?(JSON.parse(File.read('package.json'))['devDependencies']['eslint'])
+    assert eslint.has_css?('code', exact_text: 'package.json')
+    assert page.has_css?('#npm-packages-table tr', text: /@mailgun\/mcp-server.*mcp\/package\.json/)
+    assert page.has_css?('#npm-packages-table tr', text: /basic-ftp.*Override.*mcp\/package\.json/)
     visit '/stats/messages'
     assert page.has_content?('A message for the stats')
     visit '/stats/contributions'

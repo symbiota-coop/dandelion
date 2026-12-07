@@ -5,14 +5,17 @@
 #
 #   ruby script/update_packages.rb > summary.md
 #
-# Or only some of them, by name (gems, frontend, actions), as the workflow runs gems and frontend in one job and actions
-# in another: updating gems runs their code (bundle install, then rake), so it gets no token that can write
+# Or only some of them, by name (gems, frontend, npm, actions), as the workflow runs gems, frontend and npm in one job and
+# actions in another: updating gems runs their code (bundle install, then rake), so it gets no token that can write
 #
-#   ruby script/update_packages.rb gems frontend > summary.md
+#   ruby script/update_packages.rb gems frontend npm > summary.md
 #
 # - Gems: bundle lock --update, which keeps to the Gemfile's constraints and its source's cooldown, then bundle install
 # - Frontend: each package in frontend/package.json, once each file the app loads from it is at the new version on
 #   jsDelivr (and is the package's own file, not jsDelivr's minified copy), then rake frontend:integrity hashes them
+# - npm: the linters' package.json and the local MCP servers' mcp/package.json, each exact pin (dependencies and overrides)
+#   to its newest release, then npm update --before a week ago refreshes the lockfile, so the packages' own dependencies
+#   move too, as bundle lock --update moves gems'. --ignore-scripts, so no package's install script runs
 # - GitHub Actions: each action pinned to a commit (uses: owner/repo@sha # v1.2.3), to the commit of its newest release
 #
 # Ruby itself isn't updated, as its version is set in several places (the Gemfile, the workflows, Render).
@@ -34,6 +37,8 @@ HOLD = {
   'iframe-resizer' => 4 # 5 and later are GPL-3.0, or a paid licence
 }.freeze
 PACKAGE_JSON = 'frontend/package.json'.freeze
+# The package.json files npm installs from: the linters' and the local MCP servers' (the npm tab of /stats/packages)
+NPM_PACKAGE_JSONS = %w[package.json mcp/package.json].freeze
 ACTION_FILES = Dir['.github/{workflows/*,actions/*/action}.{yml,yaml}'].freeze
 ACTION_PIN = %r{(uses:\s*)([\w.-]+/[\w.-]+)([^@\s]*)@([0-9a-f]{40})(\s*#\s*)(\S+)}
 
@@ -86,8 +91,8 @@ def lockfile_specs
   Bundler::LockfileParser.new(File.read('Gemfile.lock')).specs.to_h { |spec| [spec.name, spec.version.to_s] }
 end
 
-def run(*command)
-  output, status = Open3.capture2e(*command)
+def run(*command, chdir: '.')
+  output, status = Open3.capture2e(*command, chdir: chdir)
   $stderr.puts output
   raise "#{command.join(' ')} failed" unless status.success?
 end
@@ -134,6 +139,46 @@ def update_frontend
   [updated, skipped]
 end
 
+# Each package in a package-lock.json, by its path in node_modules (a package can be in it at more than one version)
+def npm_lockfile_versions(dir)
+  JSON.parse(File.read(File.join(dir, 'package-lock.json'), encoding: 'UTF-8'))['packages'].select { |path, _| path.include?('node_modules/') }.transform_values { |spec| spec['version'] }
+end
+
+# [name, from, to] of each pin bumped, and how many other packages in the lockfiles npm update moved
+def update_npm
+  log 'npm'
+  before_date = (Time.now - COOLDOWN).utc.iso8601
+  bumped = []
+  moved = 0
+  NPM_PACKAGE_JSONS.each do |file|
+    dir = File.dirname(file)
+    json = JSON.parse(File.read(file, encoding: 'UTF-8'))
+    %w[dependencies devDependencies overrides].each do |key|
+      (json[key] || {}).each do |name, current|
+        # Only exact pins: an override can also be a range, or an object for a package's own dependencies
+        next unless current.is_a?(String) && version(current)
+
+        registry = get_json("https://registry.npmjs.org/#{name.gsub('/', '%2F')}")
+        times = registry['time'].to_h { |v, time| [v, Time.parse(time)] }.slice(*registry['versions'].keys)
+        to = newest(name, current, times)
+        next unless to
+
+        log "  #{file}: #{name} #{current} -> #{to}"
+        json[key][name] = to
+        bumped << [name, current, to]
+      end
+    end
+    File.write(file, "#{JSON.pretty_generate(json)}\n")
+
+    before = npm_lockfile_versions(dir)
+    run('npm', 'update', "--before=#{before_date}", '--ignore-scripts', '--no-audit', '--no-fund', chdir: dir)
+    after = npm_lockfile_versions(dir)
+    moved += (before.keys | after.keys).count { |path| before[path] != after[path] }
+  end
+  # Less the pins themselves, each once in its lockfile
+  [bumped, moved - bumped.size]
+end
+
 # [action, from, to] of each action bumped
 def update_actions
   log 'GitHub Actions'
@@ -171,12 +216,13 @@ def table(title, rows)
   puts
 end
 
-SECTIONS = %w[gems frontend actions].freeze
+SECTIONS = %w[gems frontend npm actions].freeze
 sections = ARGV.empty? ? SECTIONS : ARGV
 abort "Unknown sections: #{(sections - SECTIONS).join(', ')} (choose from #{SECTIONS.join(', ')})" if (sections - SECTIONS).any?
 
 gems = sections.include?('gems') ? update_gems : []
 frontend, skipped = sections.include?('frontend') ? update_frontend : [[], []]
+npm, npm_moved = sections.include?('npm') ? update_npm : [[], 0]
 actions = sections.include?('actions') ? update_actions : []
 
 # The introduction, once, from the run that updates gems (the first, in the workflow)
@@ -186,6 +232,8 @@ if sections.include?('gems')
 end
 table('Gems', gems)
 table('Frontend', frontend)
+table('Linters and MCP servers (npm)', npm)
+puts "npm update also moved #{npm_moved} of their own dependencies in \`package-lock.json\` and \`mcp/package-lock.json\`.", '' if npm_moved.positive?
 table('GitHub Actions', actions)
 if skipped.any?
   puts '### Not updated', ''

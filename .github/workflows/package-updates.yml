@@ -9,9 +9,10 @@ name: Package Updates
 #
 # Two jobs, as updating gems runs their code (bundle install builds native extensions, then rake loads them): new code we
 # haven't reviewed. The update job runs it with a read-only token and no secrets, and hands on only a patch to
-# Gemfile.lock and frontend. The publish job, on a fresh runner that runs no gem code, checks the patch touches only those
-# files, applies it, updates the actions' pins itself, and only then has PACKAGE_UPDATES_TOKEN. In one job, a gem could
-# have left a git hook, a git config or a gh on the PATH for the token's step to run, and pushed a workflow of its own
+# Gemfile.lock, frontend and the npm package files (package.json, mcp/package.json and their lockfiles). The publish
+# job, on a fresh runner that runs no gem code, checks the patch touches only those files, applies it, updates the
+# actions' pins itself, and only then has PACKAGE_UPDATES_TOKEN. In one job, a gem could have left a git hook, a git
+# config or a gh on the PATH for the token's step to run, and pushed a workflow of its own
 #
 # Notifying: PACKAGE_UPDATES_TOKEN is a maintainer's, and GitHub doesn't notify anyone of their own activity, so the
 # pull request it opens would notify nobody. The workflow's own token (github-actions[bot]) comments on a new one
@@ -46,11 +47,17 @@ jobs:
         with:
           ruby-version: 4.0.10
 
-      - name: Update gems and frontend packages
+      # For npm update, at the Node CI uses. No npm cache, so nothing this job fetches is kept for another run
+      - name: Install Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Update gems, frontend and npm packages
         run: |
           mkdir "$RUNNER_TEMP/updates"
-          ruby script/update_packages.rb gems frontend > "$RUNNER_TEMP/updates/summary.md"
-          git diff -- Gemfile.lock frontend > "$RUNNER_TEMP/updates/packages.patch"
+          ruby script/update_packages.rb gems frontend npm > "$RUNNER_TEMP/updates/summary.md"
+          git diff -- Gemfile.lock frontend package.json package-lock.json mcp/package.json mcp/package-lock.json > "$RUNNER_TEMP/updates/packages.patch"
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
@@ -86,11 +93,11 @@ jobs:
 
       # The update job ran gem code, so its patch is untrusted: it may change only the files it updates, in place (no new,
       # deleted, renamed or symlinked files, nor mode changes, which --summary lists)
-      - name: Apply the gem and frontend updates
+      - name: Apply the gem, frontend and npm updates
         run: |
           patch="$RUNNER_TEMP/updates/packages.patch"
           if [ -s "$patch" ]; then
-            unexpected=$(git apply --numstat "$patch" | cut -f3 | grep -vxE 'Gemfile\.lock|frontend/package\.json|frontend/integrity\.json' || true)
+            unexpected=$(git apply --numstat "$patch" | cut -f3 | grep -vxE 'Gemfile\.lock|frontend/package\.json|frontend/integrity\.json|(mcp/)?package(-lock)?\.json' || true)
             if [ -n "$unexpected" ]; then
               echo "::error::The patch changes files it shouldn't: $unexpected"
               exit 1
@@ -129,7 +136,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898231+github-actions[bot]@users.noreply.github.com'
           git checkout -B package-updates
-          git add Gemfile.lock frontend .github
+          git add Gemfile.lock frontend package.json package-lock.json mcp/package.json mcp/package-lock.json .github
           git commit --quiet --file - <<'EOF'
           Update packages to the newest releases out of the 7-day cooldown, from script/update_packages.rb (the package updates workflow)
           EOF

@@ -291,6 +291,24 @@ Dandelion::App.helpers do
     end
   end
 
+  # The npm packages installed from a package.json rather than loaded from the CDN: the linters' (package.json) and the
+  # local MCP servers' (mcp/package.json), each a dependency or an override (a pin on a package's own dependency), with
+  # the file that pins it. script/update_packages.rb updates the same ones
+  def fetch_npm_packages
+    pins = ['package.json', 'mcp/package.json'].flat_map do |file|
+      json = JSON.parse(File.read(Padrino.root(file), encoding: 'UTF-8'))
+      %w[dependencies devDependencies overrides].flat_map do |key|
+        (json[key] || {}).filter_map do |name, version|
+          { name: name, version: version, file: file, override: key == 'overrides' } if version.is_a?(String)
+        end
+      end
+    end
+
+    fetch_packages(pins) do |pin|
+      fetch_npm_dependency("#{pin[:name]}@#{pin[:version]}").merge(file: pin[:file], override: pin[:override])
+    end
+  end
+
   # Each action the workflows and our own actions in .github use (uses: owner/repo[/path]@sha # v1.2.3), by repository,
   # with the releases their comments name (less the v, as the other tabs show versions) and the files that use it. Actions in this repository ($/...) aren't listed
   def fetch_github_actions
