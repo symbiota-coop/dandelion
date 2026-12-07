@@ -1,6 +1,12 @@
 <script>
   // The URL is worked out here, from the page's own, rather than written into each button: a page listing every next
-  // combination of carousels gave crawlers an endless supply of listing URLs to request. The other filters are kept
+  // combination of carousels gave crawlers an endless supply of listing URLs to request. The other filters are kept.
+  // Only carousel_ids[] selects carousels: the server ignores older shared links' carousel_ids= and carousel_ids[0]=,
+  // and Rack refuses a query that mixes them with carousel_ids[], so every key for carousel_ids is dropped
+  function isCarouselIdsKey(key) {
+    return key === 'carousel_ids' || key.indexOf('carousel_ids[') === 0;
+  }
+
   function navigateCarousel(button) {
     var carouselId = button.getAttribute('data-carousel-id');
     var current = new URLSearchParams(window.location.search);
@@ -11,7 +17,7 @@
 
     var params = new URLSearchParams();
     current.forEach(function (value, key) {
-      if (key !== 'carousel_ids[]' && value !== '') params.append(key, value);
+      if (!isCarouselIdsKey(key) && value !== '') params.append(key, value);
     });
     carouselIds.forEach(function (id) { params.append('carousel_ids[]', id); });
     window.location.href = '?' + params.toString();
@@ -26,7 +32,7 @@
       var urlParams = new URLSearchParams(window.location.search);
       urlParams.forEach(function(value, key) {
         // Skip parameters that are already handled by the form
-        if (key !== 'minimal' && key !== 'carousel_ids[]' && key !== 'near' && key !== 'display') {
+        if (key !== 'minimal' && !isCarouselIdsKey(key) && key !== 'near' && key !== 'display') {
           form.append($('<input type="hidden">').attr({ name: key, value: value }));
         }
       });

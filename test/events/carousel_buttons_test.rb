@@ -49,4 +49,17 @@ class EventCarouselButtonsTest < ActiveSupport::TestCase
     assert_query('search' => '1', 'q' => 'morning', 'order' => 'random', 'minimal' => '1', 'display' => 'map', 'carousel_ids' => [@breath.id.to_s])
     assert page.has_css?('button.btn-primary', text: 'Breath')
   end
+
+  test 'a carousel button works from a link with carousel_ids in an older shape' do
+    setup_carousels
+    ["carousel_ids=#{@dance.id}", "carousel_ids[0]=#{@dance.id}", "carousel_ids[0]=#{@dance.id}&carousel_ids[1]=#{@breath.id}"].each do |query|
+      visit "/o/#{@organisation.slug}/events?q=morning&#{query}"
+      assert page.has_button?('Breath')
+      click_on 'Breath'
+      assert_query('q' => 'morning', 'carousel_ids' => [@breath.id.to_s])
+      assert page.has_css?('button.btn-primary', text: 'Breath')
+      assert page.has_content?('Morning breathwork')
+      assert page.has_css?('button.btn-outline-primary', text: 'Dance')
+    end
+  end
 end
