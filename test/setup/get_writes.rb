@@ -63,13 +63,11 @@ module GetWrites
     # OAuth providers send people back with a GET, and OmniAuth checks the state it sent
     *signing_in('Signing in with a provider', route: 'GET /auth/:provider/callback'),
     # Emails a sign in code to the account's own address, rate limited (RecipientLimit), which does nothing until it's
-    # entered: a page that needs one (verification_required!), or a signed out link naming the account (sign_in_code_required!)
-    { collection: 'accounts', fields: SIGN_IN_CODE_FIELDS, route: ['GET /accounts/api_key', 'GET /accounts/delete', 'GET /accounts/password', 'GET /accounts/email', 'GET /accounts/edit',
-                                                                   'GET /accounts/subscriptions', 'GET /accounts/sign_in_code'],
-      reason: 'Sending a sign in code to the account, when a page needs one' },
-    # The site admin pages ask a session started from an emailed link for a sign in code (admins_only!)
-    { collection: 'accounts', fields: SIGN_IN_CODE_FIELDS, route: %r{\AGET /(?:stats|dadmin)(?:/|\z)},
-      reason: 'Sending a sign in code to a site admin, when an admin page needs one' },
+    # entered: a page that needs one (verification_required!), a signed out link naming the account
+    # (sign_in_code_required!), or, for a site admin whose session started from an emailed link, the site admin pages
+    # (admins_only!) and any page of others' organisations, events, gatherings and the like that only being a site admin
+    # would open (refuse_access!), which is any page with an admin or membership guard, so it isn't limited by route
+    { collection: 'accounts', fields: SIGN_IN_CODE_FIELDS, reason: 'Sending a sign in code to the account, when a page needs one' },
     # Coming back from a payment provider, or the page's poll after it: the order or payment is completed only once the
     # provider (PayPal, Open Collective, the chain) says it was paid, whoever asks, so the request can't steer it. Saving
     # the event it sold tickets for clears the event's cached partials (Event#clear_cache)

@@ -1,5 +1,6 @@
 Dandelion::App.helpers do
   def viewable?(account, privacyable, viewer: current_account, viewer_in_network: nil)
+    viewer = permissions_account(viewer)
     return false unless account.respond_to?(privacyable) && account.send(privacyable) && (viewer || !Account.sensitive?(privacyable))
     return true if viewer && viewer.admin?
 
@@ -35,30 +36,63 @@ Dandelion::App.helpers do
     end
   end
 
+  # A site admin, whether or not their powers are withheld in this session (site_admin_powers_withheld?)
   def admin?(account = current_account)
     account && account.admin?
   end
 
   # Site admins, in a session that was started by signing up, a password, a provider or a sign in code, not only by an
-  # emailed link, which anyone the email is forwarded to can open (account_set_up_in_this_session?). An admin whose
-  # session came from a link is emailed a sign in code, as verification_required! does, and comes back once they enter it
+  # emailed link, which anyone the email is forwarded to can open (site_admin_powers_withheld?). An admin whose session
+  # came from a link is emailed a sign in code, as verification_required! does, and comes back once they enter it
   def admins_only!
     kick! unless admin?
-    return if account_set_up_in_this_session?(current_account)
+    site_admin_session_required! if site_admin_powers_withheld?
+  end
 
+  # The signed in site admin's session came only from an emailed link (account_set_up_in_this_session?), so their site
+  # admin powers wait until they enter a sign in code: admins_only! asks for one, and every other permission here treats
+  # them as if they weren't a site admin (permissions_account), while what their own roles give them still holds. Not
+  # signing in with an API or calendar key, which are shown only to a session that entered a code
+  def site_admin_powers_withheld?
+    return false unless admin? && !@current_account_via_api_key && !@current_account_via_ics_key
+
+    key = [current_account.id.to_s, session[:account_id], session[:session_token], session[:set_up_account]]
+    @site_admin_powers_withheld = [key, !account_set_up_in_this_session?(current_account)] unless @site_admin_powers_withheld&.first == key
+    @site_admin_powers_withheld.last
+  end
+
+  # The account to check a permission for: the account itself, except the signed in site admin while their powers are
+  # withheld (site_admin_powers_withheld?), who's checked as a copy of their account that isn't a site admin
+  def permissions_account(account)
+    return account unless account&.admin? && account == current_account && site_admin_powers_withheld?
+
+    @account_without_site_admin = nil unless @account_without_site_admin&.id == account.id
+    @account_without_site_admin ||= Account.instantiate(account.attributes.merge('admin' => false))
+  end
+
+  # Emails the signed in site admin a sign in code, and comes back once they enter it (admins_only!)
+  def site_admin_session_required!
     halt 403 if request.xhr?
     verification_required!(return_to: (request.get? ? request.url : (request.referer || '/')), notice: 'Enter it to use the admin pages.')
   end
 
+  # Refuses access, as kick! does. A site admin whose powers are withheld (site_admin_powers_withheld?) may be refused
+  # only for that, so they're asked for a sign in code first, and come back to be let in or refused once they enter it
+  def refuse_access!(**options)
+    site_admin_session_required! if site_admin_powers_withheld?
+    kick!(**options)
+  end
+
   def cached_permission(cache_name, record, account)
     cache = instance_variable_get(cache_name) || instance_variable_set(cache_name, {})
-    key = [record&.class&.name, record&.id&.to_s, account&.id&.to_s]
+    key = [record&.class&.name, record&.id&.to_s, account&.id&.to_s, account&.admin?]
     cache.fetch(key) do
       cache[key] = yield
     end
   end
 
   def organisation_admin?(organisation = nil, account = current_account)
+    account = permissions_account(account)
     organisation ||= @organisation
     cached_permission(:@organisation_admin_cache, organisation, account) do
       Organisation.admin?(organisation, account)
@@ -66,10 +100,11 @@ Dandelion::App.helpers do
   end
 
   def organisation_admins_only!
-    kick!(redirect_url: "/o/#{@organisation.slug}") unless organisation_admin?
+    refuse_access!(redirect_url: "/o/#{@organisation.slug}") unless organisation_admin?
   end
 
   def organisation_admins_or_event_managers?(organisation = nil, account = current_account)
+    account = permissions_account(account)
     organisation ||= @organisation
     cached_permission(:@organisation_admins_or_event_managers_cache, organisation, account) do
       Organisation.admin_or_event_manager?(organisation, account)
@@ -77,11 +112,11 @@ Dandelion::App.helpers do
   end
 
   def organisation_admins_or_event_managers_only!
-    allowed = organisation_admins_or_event_managers?
-    kick!(redirect_url: "/o/#{@organisation.slug}") unless allowed
+    refuse_access!(redirect_url: "/o/#{@organisation.slug}") unless organisation_admins_or_event_managers?
   end
 
   def can_create_events_for_organisation?(organisation = nil, account = current_account)
+    account = permissions_account(account)
     organisation ||= @organisation
     cached_permission(:@can_create_events_for_organisation_cache, organisation, account) do
       Organisation.can_create_events_for_organisation?(organisation, account)
@@ -89,6 +124,7 @@ Dandelion::App.helpers do
   end
 
   def activity_admin?(activity = nil, account = current_account)
+    account = permissions_account(account)
     activity ||= @activity
     cached_permission(:@activity_admin_cache, activity, account) do
       Activity.admin?(activity, account, organisation_admin: (organisation_admin?(activity.organisation, account) if activity))
@@ -96,15 +132,16 @@ Dandelion::App.helpers do
   end
 
   def activity_admins_only!
-    kick!(redirect_url: @activity.path) unless activity_admin?
+    refuse_access!(redirect_url: @activity.path) unless activity_admin?
   end
 
   # A locked activity is visible to its admins only: its page, and the feedback on its events
   def locked_activity_admins_only!
-    kick!(redirect_url: "/o/#{@activity.organisation.slug}") if @activity.locked? && !activity_admin?
+    refuse_access!(redirect_url: "/o/#{@activity.organisation.slug}") if @activity.locked? && !activity_admin?
   end
 
   def local_group_admin?(local_group = nil, account = current_account)
+    account = permissions_account(account)
     local_group ||= @local_group
     cached_permission(:@local_group_admin_cache, local_group, account) do
       LocalGroup.admin?(local_group, account, organisation_admin: (organisation_admin?(local_group.organisation, account) if local_group))
@@ -112,10 +149,11 @@ Dandelion::App.helpers do
   end
 
   def local_group_admins_only!
-    kick!(redirect_url: @local_group.path) unless local_group_admin?
+    refuse_access!(redirect_url: @local_group.path) unless local_group_admin?
   end
 
   def event_admin?(event = nil, account = current_account)
+    account = permissions_account(account)
     event ||= @event
     cached_permission(:@event_admin_cache, event, account) do
       Event.admin?(
@@ -129,16 +167,17 @@ Dandelion::App.helpers do
   end
 
   def event_admins_only!
-    kick!(redirect_url: "/e/#{@event.slug}") unless event_admin?
+    refuse_access!(redirect_url: "/e/#{@event.slug}") unless event_admin?
   end
 
   # A locked event is visible to its admins only: its page (which checks this itself), its sessions' calendar files and
   # its waitlists
   def locked_event_admins_only!
-    kick!(redirect_url: ("/o/#{@event.organisation.slug}/events" if @event.organisation)) if @event.locked? && !event_admin?
+    refuse_access!(redirect_url: ("/o/#{@event.organisation.slug}/events" if @event.organisation)) if @event.locked? && !event_admin?
   end
 
   def can_delete_event?(event = nil, account = current_account)
+    account = permissions_account(account)
     event ||= @event
     return false unless event && account
 
@@ -155,17 +194,18 @@ Dandelion::App.helpers do
   end
 
   def can_delete_event_only!
-    kick!(redirect_url: "/e/#{@event.slug}") unless can_delete_event?
+    refuse_access!(redirect_url: "/e/#{@event.slug}") unless can_delete_event?
   end
 
   # Admins and event managers of an event's organisation are revenue admins of it, so that's checked first, once per
   # organisation: otherwise each of an organisation's events costs several queries (its activity, local group and
   # organisation, and the event manager check), which made /o/:slug/events/stats take seconds for event managers
   def event_organisation_admin_or_event_manager?(event, account = current_account)
+    account = permissions_account(account)
     return false unless event&.organisation_id && account
 
     cache = @event_organisation_admin_or_event_manager_cache ||= {}
-    key = [event.organisation_id.to_s, account.id.to_s]
+    key = [event.organisation_id.to_s, account.id.to_s, account.admin?]
     cache.fetch(key) do
       # organisation_admins_or_event_managers? falls back to @organisation when given nil
       cache[key] = (organisation = event.organisation) && organisation_admins_or_event_managers?(organisation, account) ? true : false
@@ -173,6 +213,7 @@ Dandelion::App.helpers do
   end
 
   def event_revenue_admin?(event = nil, account = current_account)
+    account = permissions_account(account)
     event ||= @event
     cached_permission(:@event_revenue_admin_cache, event, account) do
       next true if event_organisation_admin_or_event_manager?(event, account)
@@ -188,6 +229,7 @@ Dandelion::App.helpers do
   end
 
   def event_revenue_settings_admin?(event = nil, account = current_account)
+    account = permissions_account(account)
     event ||= @event
     cached_permission(:@event_revenue_settings_admin_cache, event, account) do
       Event.revenue_settings_admin?(
@@ -201,6 +243,7 @@ Dandelion::App.helpers do
   end
 
   def event_cohost_adder?(event = nil, account = current_account)
+    account = permissions_account(account)
     event ||= @event
     cached_permission(:@event_cohost_adder_cache, event, account) do
       Event.cohost_adder?(
@@ -212,6 +255,7 @@ Dandelion::App.helpers do
   end
 
   def event_cohost_remover?(event = nil, account = current_account)
+    account = permissions_account(account)
     event ||= @event
     cached_permission(:@event_cohost_remover_cache, event, account) do
       Event.cohost_remover?(
@@ -225,14 +269,15 @@ Dandelion::App.helpers do
   end
 
   def event_revenue_admins_only!
-    kick!(redirect_url: "/e/#{@event.slug}") unless event_revenue_admin?
+    refuse_access!(redirect_url: "/e/#{@event.slug}") unless event_revenue_admin?
   end
 
   def event_admins_or_revenue_admins_only!
-    kick!(redirect_url: "/e/#{@event.slug}") unless event_admin? || event_revenue_admin?
+    refuse_access!(redirect_url: "/e/#{@event.slug}") unless event_admin? || event_revenue_admin?
   end
 
   def event_email_viewer?(event = nil, account = current_account)
+    account = permissions_account(account)
     event ||= @event
     cached_permission(:@event_email_viewer_cache, event, account) do
       Event.email_viewer?(
@@ -245,6 +290,7 @@ Dandelion::App.helpers do
   end
 
   def event_lock_admin?(event = nil, account = current_account)
+    account = permissions_account(account)
     event ||= @event
     cached_permission(:@event_lock_admin_cache, event, account) do
       Event.lock_admin?(
@@ -257,6 +303,7 @@ Dandelion::App.helpers do
   end
 
   def event_participant?(event = nil, account = current_account)
+    account = permissions_account(account)
     event ||= @event
     cached_permission(:@event_participant_cache, event, account) do
       Event.participant?(event, account, event_admin: event_admin?(event, account))
@@ -264,6 +311,7 @@ Dandelion::App.helpers do
   end
 
   def order_email_viewer?(order = nil, account = current_account)
+    account = permissions_account(account)
     order ||= @order
     cached_permission(:@order_email_viewer_cache, order, account) do
       # Use @event when it's the order's event: an order loaded through a ticket (as on /e/:slug/tickets) would otherwise load it again
@@ -278,6 +326,7 @@ Dandelion::App.helpers do
   end
 
   def ticket_email_viewer?(ticket = nil, account = current_account)
+    account = permissions_account(account)
     ticket ||= @ticket
     cached_permission(:@ticket_email_viewer_cache, ticket, account) do
       # Use @event when it's the ticket's event, as order_email_viewer? does
@@ -292,6 +341,7 @@ Dandelion::App.helpers do
   end
 
   def donation_email_viewer?(donation = nil, account = current_account)
+    account = permissions_account(account)
     donation ||= @donation
     cached_permission(:@donation_email_viewer_cache, donation, account) do
       Donation.email_viewer?(donation, account, order_email_viewer: (order_email_viewer?(donation.order, account) if donation&.order))
@@ -299,6 +349,7 @@ Dandelion::App.helpers do
   end
 
   def gathering_admin?(gathering = nil, account = current_account)
+    account = permissions_account(account)
     gathering ||= @gathering
     cached_permission(:@gathering_admin_cache, gathering, account) do
       Gathering.admin?(gathering, account)
@@ -306,25 +357,29 @@ Dandelion::App.helpers do
   end
 
   def gathering_admins_only!
-    kick!(redirect_url: "/g/#{@gathering.slug}") unless gathering_admin?
+    refuse_access!(redirect_url: "/g/#{@gathering.slug}") unless gathering_admin?
   end
 
   # For a gathering record that's someone's own (a shift, teamship or optionship): refuses anyone but them and the
   # gathering's admins
   def own_or_gathering_admins_only!(record)
-    halt 403 unless (current_account && record.account_id == current_account.id) || gathering_admin?
+    return if (current_account && record.account_id == current_account.id) || gathering_admin?
+
+    site_admin_session_required! if site_admin_powers_withheld?
+    halt 403
   end
 
   # A private session can be changed by the account offering it, and by site admins
   def private_session_admin?(private_session = @private_session)
-    current_account && (private_session.account_id == current_account.id || admin?)
+    current_account && (private_session.account_id == current_account.id || admin?(permissions_account(current_account)))
   end
 
   def own_private_session_only!(private_session = @private_session)
-    kick!(redirect_url: private_session.path) unless private_session_admin?(private_session)
+    refuse_access!(redirect_url: private_session.path) unless private_session_admin?(private_session)
   end
 
   def comment_admin?(comment = nil, account = current_account)
+    account = permissions_account(account)
     comment ||= @comment
     cached_permission(:@comment_admin_cache, comment, account) do
       gathering = comment.commentable.gathering if comment && %w[Team Tactivity Mapplication].include?(comment.commentable_type)
@@ -333,6 +388,7 @@ Dandelion::App.helpers do
   end
 
   def commentable_viewer?(commentable = nil, account = current_account)
+    account = permissions_account(account)
     commentable ||= @commentable
     cached_permission(:@commentable_viewer_cache, commentable, account) do
       Post.viewer?(
@@ -345,10 +401,11 @@ Dandelion::App.helpers do
   end
 
   def commentable_viewers_only!
-    kick! unless commentable_viewer?
+    refuse_access! unless commentable_viewer?
   end
 
   def can_add_photo_to?(photoable, account = current_account)
+    account = permissions_account(account)
     return false unless account && photoable
 
     case photoable
@@ -382,7 +439,7 @@ Dandelion::App.helpers do
   # Site admins can browse (GET) a gathering's pages without being a member, but not act in it. Pass
   # site_admins: false for a GET that acts on the viewer's own membership
   def site_admin_browsing_gathering?(gathering, account, site_admins: true)
-    site_admins && gathering && request.get? && admin?(account)
+    site_admins && gathering && request.get? && admin?(permissions_account(account))
   end
 
   # The account's membership of the gathering, kept in @membership when it's the viewer's of @gathering, so a route that
@@ -398,6 +455,7 @@ Dandelion::App.helpers do
     return if find_membership(gathering, account)
     return if site_admin_browsing_gathering?(gathering, account, site_admins: site_admins)
 
+    site_admin_session_required! if site_admins && account == current_account && site_admin_powers_withheld?
     kick!(
       notice: 'You must be a member of that gathering to access that page',
       redirect_url: ("/g/#{gathering.slug}" if %w[open closed].include?(gathering.privacy))

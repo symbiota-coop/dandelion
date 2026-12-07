@@ -1,8 +1,8 @@
 require_relative '../test_config'
 require_relative '../helpers/sign_in_helpers'
 
-# Site admins' sessions: the admin pages need a session that wasn't started only from an emailed link, which anyone the
-# email is forwarded to can open
+# Site admins' sessions: the admin pages, and what being a site admin gives on others' organisations, events and
+# gatherings, need a session that wasn't started only from an emailed link, which anyone the email is forwarded to can open
 class AccountAdminSessionsTest < ActiveSupport::TestCase
   include Capybara::DSL
   include Rack::Test::Methods
@@ -85,5 +85,87 @@ class AccountAdminSessionsTest < ActiveSupport::TestCase
     assert page.has_current_path?('/stats/charts')
     visit '/stats/charts'
     assert page.has_current_path?('/stats/charts')
+  end
+
+  def sign_in_via_link(account)
+    get '/', link_token: account.link_token
+    get '/accounts/edit'
+    assert last_response.ok?, 'The link signs the account in'
+  end
+
+  test "a site admin signed in from an emailed link is sent a sign in code before using an organisation's admin pages and actions" do
+    covers_route 'GET /o/:slug/followers', 'POST /o/:slug/followers/csv'
+    create_organisation
+    follower = FactoryBot.create(:account, email: 'follower@example.com')
+    @organisation.organisationships.create!(account: follower)
+    admin = create_site_admin
+    sign_in_via_link(admin)
+    followers_url = "http://example.org/o/#{@organisation.slug}/followers"
+
+    email = recorded_email { get "/o/#{@organisation.slug}/followers" }
+    assert_redirected_to '/accounts/sign_in_code'
+    assert_equal [admin.email], email.recipients
+    assert_equal 'Sign in code for Dandelion', email.subject_line
+
+    post "/o/#{@organisation.slug}/followers/csv", {}, 'HTTP_REFERER' => followers_url
+    assert_redirected_to '/accounts/sign_in_code'
+    assert_equal 0, queued_jobs(:send_followers_csv).count
+    get "/o/#{@organisation.slug}/followers", {}, XHR
+    assert_equal 403, last_response.status
+
+    get '/', sign_in_code: Account.find(admin.id).issue_sign_in_code!
+    assert_equal followers_url, last_response.location
+    follow_redirect!
+    assert last_response.ok?
+    assert_includes last_response.body, 'follower@example.com'
+    post "/o/#{@organisation.slug}/followers/csv", {}, 'HTTP_REFERER' => followers_url
+    assert_redirected_to "/o/#{@organisation.slug}/followers"
+    emails = emails_sent_by_jobs(:send_followers_csv)
+    assert_equal [[admin.email]], emails.map(&:recipients)
+  end
+
+  test 'a site admin signed in from an emailed link keeps what their own roles give them' do
+    covers_route 'GET /o/:slug/followers'
+    admin = create_site_admin
+    own = FactoryBot.create(:organisation, account: admin)
+    others = FactoryBot.create(:organisation)
+    sign_in_via_link(admin)
+
+    get "/o/#{own.slug}/followers"
+    assert last_response.ok?, 'An admin of the organisation by their own role needs no code'
+    get "/o/#{others.slug}/followers"
+    assert_redirected_to '/accounts/sign_in_code'
+  end
+
+  test "a site admin signed in from an emailed link is sent a sign in code before using an event's or a gathering's admin pages" do
+    covers_route 'GET /e/:slug/edit', 'GET /g/:slug/edit', 'GET /g/:slug/members'
+    create_event
+    create_gathering
+    admin = create_site_admin
+    sign_in_via_link(admin)
+
+    ["/e/#{@event.slug}/edit", "/g/#{@gathering.slug}/edit", "/g/#{@gathering.slug}/members"].each do |path|
+      get path
+      assert_redirected_to '/accounts/sign_in_code'
+    end
+
+    get '/', sign_in_code: Account.find(admin.id).issue_sign_in_code!
+    ["/e/#{@event.slug}/edit", "/g/#{@gathering.slug}/edit", "/g/#{@gathering.slug}/members"].each do |path|
+      get path
+      assert last_response.ok?, path
+    end
+  end
+
+  test 'someone signed in from an emailed link who is not a site admin is refused an organisation they have no role in, not sent a code' do
+    covers_route 'GET /o/:slug/followers'
+    create_organisation
+    account = FactoryBot.create(:account)
+    account.set(email_confirmed: true)
+    account.generate_link_token!
+    sign_in_via_link(account)
+
+    emails = recorded_emails { get "/o/#{@organisation.slug}/followers" }
+    assert_empty emails
+    assert_redirected_to "/o/#{@organisation.slug}"
   end
 end
