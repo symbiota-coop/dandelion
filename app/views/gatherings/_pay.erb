@@ -3,7 +3,7 @@
     <div class="input-group">
       <span class="input-group-text"><%= money_symbol(@gathering.currency) %></span>
       <% if @gathering.enable_partial_payments %>
-        <%= number_field_tag :amount, value: (amount if defined?(amount)), style: 'width: 5em;', required: 'required', class: 'form-control', id: 'amount' %>
+        <%= number_field_tag :amount, value: (amount if defined?(amount)), style: 'width: 5em;', min: @gathering.minimum_payment, required: 'required', class: 'form-control', id: 'amount' %>
       <% else %>
         <%= number_field_tag :amount, value: (amount if defined?(amount)), style: 'width: 5em;', disabled: true, class: 'form-control' %>
         <%= hidden_field_tag :amount, value: (amount if defined?(amount)), id: 'amount' %>

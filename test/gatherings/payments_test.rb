@@ -129,6 +129,39 @@ class GatheringPaymentsTest < ActiveSupport::TestCase
     assert_equal 0, Payment.count
   end
 
+  test "a payment under the gathering's minimum, as for a donation to an event, is refused before Stripe is asked" do
+    create_paying_gathering
+    member = create_gathering_member
+    sign_in_with_rack(member)
+    assert_equal 1, @gathering.minimum_payment
+
+    refusing_stripe do
+      ['0', '-5', '0.5', '', 'ten'].each do |amount|
+        post_pay(payment_method: 'stripe', amount: amount)
+        assert_equal 400, last_response.status, amount
+      end
+    end
+    assert_equal 0, Payment.count
+
+    sent = start_card_payment('1')
+    assert_equal 200, last_response.status
+    assert_equal 100, sent[:hash][:line_items].first[:amount]
+    assert_equal [1], membership_of(member).payments.map(&:amount)
+
+    # £1 is 12.5 kronor at the tests' rates, and the minimum rounds down to a power of ten
+    @gathering.set(currency: 'SEK')
+    assert_equal 10, @gathering.minimum_payment
+    refusing_stripe { post_pay(payment_method: 'stripe', amount: '9') }
+    assert_equal 400, last_response.status
+    start_card_payment('10')
+    assert_equal 200, last_response.status
+    assert_equal [1, 10], membership_of(member).payments.order(created_at: :asc).map(&:amount)
+
+    # A stablecoin's is its peg's
+    @gathering.set(currency: 'USDC')
+    assert_equal 1, @gathering.minimum_payment
+  end
+
   test "when Stripe refuses a session, the page's script gets a JSON error, not a second error from rendering one" do
     create_paying_gathering
     sign_in_with_rack(create_gathering_member)

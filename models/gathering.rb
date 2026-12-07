@@ -204,6 +204,12 @@ class Gathering
     true
   end
 
+  # The least a member can pay, as for a donation to an event (FiatCurrency.minimum_unit_amount, £1 or so). A gathering's
+  # tokens (EVM_CURRENCIES) are stablecoins, so theirs is their peg's; 1 for anything else, as payments are whole units
+  def minimum_payment
+    FiatCurrency.minimum_unit_amount(STABLECOIN_PEGS.fetch(currency, currency)) || 1
+  end
+
   def token
     Token.all.find { |token| token.symbol == currency }
   end
