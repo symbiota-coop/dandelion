@@ -58,7 +58,7 @@ module Asn
   end
 
   def self.conn
-    Faraday.new(url: 'https://api.cloudflare.com') { |f| f.response :json }
+    Faraday.new(url: 'https://api.cloudflare.com', request: { open_timeout: 10, timeout: 30 }) { |f| f.response :json }
   end
 
   def self.fetch_rule
@@ -210,14 +210,19 @@ module Asn
         bot = summary['bot']&.to_f
         human = summary['human']&.to_f
         mutex.synchronize { bot_pct[asn] = { bot: bot&.round(1), human: human&.round(1) } } if bot && human
+      # One ASN Radar doesn't answer for is left unscored (so never autoblocked), rather than losing the others
+      rescue Faraday::Error => e
+        puts "[ASN] bot classification for #{asn} failed: #{e.class}: #{e.message}"
       end
     end.each(&:join)
     bot_pct
   end
 
+  # failed lists the ASNs Radar didn't answer for, whose names are unknown, so autoblock can't tell they're a big company's
   def self.fetch_asn_details(asns)
     countries = {}
     names = {}
+    failed = []
     mutex = Mutex.new
     c = conn
     asns.uniq.map do |asn|
@@ -234,9 +239,12 @@ module Asn
           countries[asn] = country if country
           names[asn] = details['name'] if details['name']
         end
+      rescue Faraday::Error => e
+        puts "[ASN] details for #{asn} failed: #{e.class}: #{e.message}"
+        mutex.synchronize { failed << asn }
       end
     end.each(&:join)
-    { countries: countries, names: names }
+    { countries: countries, names: names, failed: failed }
   end
 
   # An ASN is a number: anything else would add its own clause to the rule's expression (e.g. 1) or (true)
@@ -310,6 +318,7 @@ module Asn
     end
     puts "[ASN autoblock] scored #{scored.map { |asn, v| "#{asn}:#{v[:bot]}% bar=#{v[:bar]}% ratio=#{v[:ratio]}" }.join(', ')}"
     to_block = scored.select do |asn, v|
+      next false if asn_details[:failed].include?(asn)
       next false if skip_autoblock?(asn, asn_names[asn])
 
       v[:bot] > v[:bar]

@@ -38,8 +38,9 @@ class IntegrationsAsnBlockingTest < ActiveSupport::TestCase
 
   # Answers Cloudflare's API for the block: the ruleset holds rule_answer's rule (nil for none), analytics answers rows,
   # Radar answers bot % (bot) and country and name (details: { asn => [country, name, confidence] }). Yields what's
-  # recorded: the bodies of the rule PATCHes, and the ASNs Radar was asked about
-  def with_cloudflare(rule_answer: rule('1'), rows: [], bot: {}, details: {}, patch_answer: { 'success' => true }, ruleset_status: 200)
+  # recorded: the bodies of the rule PATCHes, and the ASNs Radar was asked about. Radar times out for the ASNs in
+  # bot_timeouts and details_timeouts
+  def with_cloudflare(rule_answer: rule('1'), rows: [], bot: {}, details: {}, patch_answer: { 'success' => true }, ruleset_status: 200, bot_timeouts: [], details_timeouts: [])
     calls = { patches: [], radar: [] }
     stubs = Faraday::Adapter::Test::Stubs.new do |stub|
       stub.get(RULESET_PATH) do
@@ -55,11 +56,16 @@ class IntegrationsAsnBlockingTest < ActiveSupport::TestCase
       stub.get(%r{\A/client/v4/radar/http/summary/bot_class}) do |env|
         asn = env.params['asn']
         calls[:radar] << asn
+        raise Faraday::ConnectionFailed, Net::OpenTimeout.new if bot_timeouts.include?(asn)
+
         summary = bot.key?(asn) ? { summary_0: { bot: bot[asn].to_s, human: (100 - bot[asn]).to_s } } : {}
         [200, JSON_HEADERS, { result: summary }.to_json]
       end
       stub.get(%r{\A/client/v4/radar/entities/asns/}) do |env|
-        country, name, confidence = details[env.url.path.split('/').last]
+        asn = env.url.path.split('/').last
+        raise Faraday::ConnectionFailed, Net::OpenTimeout.new if details_timeouts.include?(asn)
+
+        country, name, confidence = details[asn]
         [200, JSON_HEADERS, { result: { asn: { country: country, name: name, confidenceLevel: confidence || 10 } } }.to_json]
       end
     end
@@ -204,6 +210,23 @@ class IntegrationsAsnBlockingTest < ActiveSupport::TestCase
     end
   end
 
+  test "autoblock still blocks the other ASNs when Radar times out for one, but not the one it couldn't check" do
+    rows = [row(BASELINE, 1000), row('64500', 50_000), row('64501', 50_000)]
+    bot = { '64500' => 100, '64501' => 100 }
+    # Without its Radar name, 64501 could be a big company's network
+    [{ details_timeouts: ['64501'] }, { bot_timeouts: ['64501'] }].each do |timeouts|
+      reported = []
+      with_cloudflare(rows: rows, bot: bot, **timeouts) do |calls|
+        emails = nil
+        ErrorReporting.stub(:capture_exception, ->(e, **) { reported << e }) { emails = autoblock }
+
+        assert_equal ['(ip.src.asnum eq 1) or (ip.src.asnum eq 64500)'], calls[:patches].map { |p| p['expression'] }, timeouts
+        assert_equal ['[ASN blocked] 64500 (100.0% bot)'], emails.map(&:subject_line)
+        assert_empty reported
+      end
+    end
+  end
+
   test 'autoblock leaves the rule alone for an ASN already blocked, and when the baseline network is quiet' do
     with_cloudflare(rule_answer: rule('64500'), rows: [row(BASELINE, 1000), row('64500', 50_000)], bot: { '64500' => 100 }) do |calls|
       autoblock
@@ -344,6 +367,14 @@ class IntegrationsAsnBlockingTest < ActiveSupport::TestCase
       assert_includes last_response.body, '/stats/asns/block/64501'
       assert_includes last_response.body, '/stats/asns/unblock/64500'
       assert_includes last_response.body, '/stats/asns/legit/64999'
+    end
+
+    # Radar timing out leaves the ASNs it didn't answer for without a country, name or bot %, not the page broken
+    with_cloudflare(rule_answer: rule('64500'), rows: rows, bot: { '64501' => 40 }, bot_timeouts: %w[64500 64501], details_timeouts: ['64500']) do
+      get '/stats/asns'
+      assert last_response.ok?
+      assert_includes last_response.body, 'Surging Hosting'
+      assert_includes last_response.body, '/stats/asns/unblock/64500'
     end
   end
 end
