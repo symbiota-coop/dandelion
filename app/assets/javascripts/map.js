@@ -311,26 +311,36 @@ window.DandelionMap = {
       clusterMarker.classList.add('map-loading');
     }
 
-    var content = '';
-    var requests = markers.map(function (marker) {
-      return $.get('/points/' + marker.modelName + '/' + marker.pointId)
-        .done(function (data) {
-          content += '<div class="mb-3">' + data + '</div>';
-        })
-        .fail(function (xhr, status, error) {
-          console.error('Error loading marker data for ' + marker.modelName + '/' + marker.pointId + ':', error);
-        });
-    });
-
-    $.when.apply($, requests).done(function () {
+    // Show those that load, in order, once every request has settled: one that fails (a profile the viewer may not
+    // open) leaves the others to show, where $.when would give up on them all
+    var contents = [];
+    var pending = markers.length;
+    var finish = function () {
+      var content = contents.filter(Boolean).join('');
       infowindow.setContent('<div class="infowindow">' + (content.length > 0 ? content : '<em>Nothing to show</em>') + '</div>');
       infowindow.open({ map: window.map });
-    }).fail(function () {
-      console.error('Error loading cluster marker data');
-    }).always(function () {
       if (clusterMarker) {
         clusterMarker.classList.remove('map-loading');
       }
+    };
+    if (pending === 0) {
+      finish();
+      return;
+    }
+    markers.forEach(function (marker, i) {
+      $.get('/points/' + marker.modelName + '/' + marker.pointId)
+        .done(function (data) {
+          contents[i] = '<div class="mb-3">' + data + '</div>';
+        })
+        .fail(function (xhr, status, error) {
+          console.error('Error loading marker data for ' + marker.modelName + '/' + marker.pointId + ':', error);
+        })
+        .always(function () {
+          pending -= 1;
+          if (pending === 0) {
+            finish();
+          }
+        });
     });
   },
 

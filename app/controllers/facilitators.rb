@@ -14,7 +14,8 @@ Dandelion::App.controller do
       erb :'facilitators/facilitators'
     when :json
       @no_content_padding_bottom = true
-      @accounts = Account.and(:id.in => @accounts.and(location_privacy: 'Public').limit(MAP_POINTS_LIMIT).pluck(:id))
+      # Only those whose point the viewer may open (location_point_viewable?): a hidden profile's would open nothing
+      @accounts = Account.and(:id.in => @accounts.and(location_privacy: 'Public').location_shown_to(current_account).limit(MAP_POINTS_LIMIT).pluck(:id))
       map_json(@accounts)
     end
   end

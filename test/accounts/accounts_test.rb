@@ -717,6 +717,47 @@ class AccountsTest < ActiveSupport::TestCase
     refute_includes last_response.body, hackney[0].to_s
   end
 
+  test "the facilitators map plots only those whose point the viewer may open, leaving out hidden profiles" do
+    covers_route 'GET /facilitators'
+    hackney = [-0.0553, 51.545]
+    names = { 'Vic Visible' => { hidden: false }, 'Hal Hidden' => { hidden: true } }
+    accounts = names.to_h do |name, attributes|
+      account = FactoryBot.create(:account, name: name, has_signed_in: true, location_privacy: 'Public', **attributes)
+      account.set(coordinates: hackney, event_feedbacks_as_facilitator_count: 1)
+      [name, account]
+    end
+    plotted = lambda do
+      get '/facilitators.json', west: -0.2, south: 51.45, east: 0.1, north: 51.65
+      JSON.parse(last_response.body)['points'].map { |point| TokenEncryptor.decrypt(point['id']).split(':').last }
+    end
+
+    assert_equal [accounts['Vic Visible'].id.to_s], plotted.call
+
+    # A site admin may open every point, so sees them all
+    sign_in_with_rack(FactoryBot.create(:account, admin: true))
+    assert_equal accounts.values.map { |account| account.id.to_s }.sort, plotted.call.sort
+  end
+
+  test "a map area opens the people in it whose points load, even if another's is refused" do
+    hackney = [-0.0553, 51.545]
+    visible = FactoryBot.create(:account, name: 'Vic Visible', has_signed_in: true, location_privacy: 'Public')
+    hidden = FactoryBot.create(:account, name: 'Hal Hidden', has_signed_in: true, location_privacy: 'Public', hidden: true)
+    [visible, hidden].each { |account| account.set(coordinates: hackney) }
+    markers = [hidden, visible].each_with_index.map { |account, n| { modelName: 'Account', pointId: TokenEncryptor.encrypt("map:Account:#{account.id}"), n: n } }
+
+    visit '/'
+    # Stands in for Google Maps' InfoWindow, putting what it would show on the page
+    execute_script <<~JS
+      var infowindow = {
+        close: function () {}, setPosition: function () {}, open: function () {},
+        setContent: function (content) { document.body.insertAdjacentHTML('beforeend', '<div id="test-popup">' + content + '</div>') }
+      }
+      DandelionMap.openPoints(#{markers.to_json}, { lat: 51.545, lng: -0.0553 }, infowindow, null)
+    JS
+    assert page.has_css?('#test-popup', text: 'Vic Visible')
+    assert page.has_no_css?('#test-popup', text: 'Hal Hidden')
+  end
+
   test 'maps have hexagons about the same size on screen at every zoom' do
     organisation = FactoryBot.create(:organisation)
     insert_map_accounts([[-0.0553, 51.545]], organisation)
