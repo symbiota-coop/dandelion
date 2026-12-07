@@ -49,6 +49,20 @@ class SiteRoutesTest < ActiveSupport::TestCase
     assert_includes last_response.body, "Hmm, we couldn't find that page."
   end
 
+  test "a page's error is the error page, with a 500" do
+    # As in production, where the error handler renders the page rather than raising
+    Dandelion::App.set(:raise_errors, false)
+    begin
+      Gathering.stub(:find_by_slug_or_id, proc { raise 'boom' }) { get '/g/any-gathering' }
+    ensure
+      Dandelion::App.set(:raise_errors, true)
+    end
+
+    assert_equal 500, last_response.status
+    assert_equal 'text/html', last_response.media_type
+    assert_includes last_response.body, 'Uhoh! Something went wrong.'
+  end
+
   # MCP
 
   test 'MCP is stateless: GET opens no stream and DELETE ends no session, and both refuse a bad key' do

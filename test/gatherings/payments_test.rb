@@ -129,6 +129,25 @@ class GatheringPaymentsTest < ActiveSupport::TestCase
     assert_equal 0, Payment.count
   end
 
+  test "when Stripe refuses a session, the page's script gets a JSON error, not a second error from rendering one" do
+    create_paying_gathering
+    sign_in_with_rack(create_gathering_member)
+    refusal = Stripe::InvalidRequestError.new('The Checkout Session\'s total amount due cannot be zero', 'amount')
+
+    # As in production, where the error handler answers rather than the error being raised
+    Dandelion::App.set(:raise_errors, false)
+    begin
+      Stripe::Checkout::Session.stub(:create, proc { raise refusal }) { post_pay(payment_method: 'stripe', amount: '10') }
+    ensure
+      Dandelion::App.set(:raise_errors, true)
+    end
+
+    assert_equal 500, last_response.status
+    assert_equal 'application/json', last_response.media_type
+    assert_equal({ 'error' => 'Something went wrong' }, JSON.parse(last_response.body))
+    assert_equal 0, Payment.count
+  end
+
   # The webhook
 
   test 'a paid session completes its payment and credits the membership once, however often it is delivered' do

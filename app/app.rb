@@ -111,6 +111,11 @@ module Dandelion
     end
 
     error do
+      # A JSON route's error is JSON, like its refusals ({ error: }), for the script that asked: rendering the page in
+      # the route's JSON content type makes Padrino look for a JSON layout, and raise again
+      next { error: 'Something went wrong' }.to_json if content_type == :json
+
+      content_type 'text/html'
       erb :error, layout: :application
     end
 
