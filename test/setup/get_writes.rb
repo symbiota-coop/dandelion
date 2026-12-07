@@ -67,9 +67,6 @@ module GetWrites
     { collection: 'accounts', fields: SIGN_IN_CODE_FIELDS, route: ['GET /accounts/api_key', 'GET /accounts/delete', 'GET /accounts/password', 'GET /accounts/email', 'GET /accounts/edit',
                                                                    'GET /accounts/subscriptions', 'GET /accounts/sign_in_code'],
       reason: 'Sending a sign in code to the account, when a page needs one' },
-    # The site admin pages ask a session started from an emailed link for a sign in code (admins_only!)
-    { collection: 'accounts', fields: SIGN_IN_CODE_FIELDS, route: %r{\AGET /(?:stats|dadmin)(?:/|\z)},
-      reason: 'Sending a sign in code to a site admin, when an admin page needs one' },
     # Coming back from a payment provider, or the page's poll after it: the order or payment is completed only once the
     # provider (PayPal, Open Collective, the chain) says it was paid, whoever asks, so the request can't steer it. Saving
     # the event it sold tickets for clears the event's cached partials (Event#clear_cache)

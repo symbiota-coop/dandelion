@@ -5,10 +5,22 @@ Dandelion::App.helpers do
     account = Account.find_by(link_token: token)
 
     if account && !Account.link_token_expired?(token)
-      sign_in_from_email(account)
+      account.admin? ? refuse_link_sign_in_for_site_admin : sign_in_from_email(account)
     elsif !current_account
       kick! notice: "That sign in link isn't valid any longer. Please sign in again."
     end
+  end
+
+  # A link doesn't sign in a site admin: anyone the email is forwarded to could open it, and a site admin counts as an admin
+  # of every organisation and event as well as having the admin pages. They sign in with a password, a provider or a sign
+  # in code, and come back to the page. A browser already signed in, as them or anyone else, carries on as it is
+  def refuse_link_sign_in_for_site_admin
+    return if current_account
+
+    halt 403 if request.xhr?
+    flash[:notice] = 'Site admins sign in with a password or a sign in code rather than a link in an email. Sign in to continue.'
+    session[:return_to] = path_without_link_token
+    redirect '/accounts/sign_in'
   end
 
   # A sign in code the person asked for, which works once and lets the session change the account's

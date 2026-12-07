@@ -1,14 +1,12 @@
 require_relative '../test_config'
 require_relative '../helpers/sign_in_helpers'
 
-# Site admins' sessions: the admin pages need a session that wasn't started only from an emailed link, which anyone the
-# email is forwarded to can open
+# Site admins' sessions: a link in an email, which anyone the email is forwarded to can open, doesn't sign a site admin in,
+# as a site admin has the admin pages and counts as an admin of every organisation and event
 class AccountAdminSessionsTest < ActiveSupport::TestCase
   include Capybara::DSL
   include Rack::Test::Methods
   include SignInHelpers
-
-  XHR = { 'HTTP_X_REQUESTED_WITH' => 'XMLHttpRequest' }.freeze
 
   def create_site_admin
     FactoryBot.create(:account, admin: true).tap do |admin|
@@ -17,35 +15,54 @@ class AccountAdminSessionsTest < ActiveSupport::TestCase
     end
   end
 
-  test 'a site admin signed in from an emailed link is sent a sign in code, and has the admin pages once they enter it' do
-    covers_route 'GET /stats/charts', 'POST /e/:slug/do_hide_from_homepage'
+  test "a site admin's emailed link doesn't sign them in, and they have the admin pages once they sign in with a code" do
+    covers_route 'GET /stats/charts', 'GET /o/:slug/followers', 'POST /o/:slug/followers/csv', 'GET /e/:slug/edit'
     admin = create_site_admin
     create_event
-    get '/', link_token: admin.link_token
+    assert Organisation.admin?(@organisation, admin), 'Site admins count as admins of every organisation'
+
+    get "/e/#{@event.slug}/edit", link_token: admin.link_token
+    assert_redirected_to '/accounts/sign_in'
+    follow_redirect!
+    assert_includes last_response.body, 'Site admins sign in with a password or a sign in code rather than a link in an email'
     get '/accounts/edit'
-    assert last_response.ok?, 'The link signs the admin in'
+    assert_redirected_to '/accounts/new'
+    get '/stats/charts'
+    assert_redirected_to '/accounts/sign_in'
+    get "/o/#{@organisation.slug}/followers"
+    assert_redirected_to "/o/#{@organisation.slug}"
+    post "/o/#{@organisation.slug}/followers/csv"
+    assert_equal 0, queued_jobs(:send_followers_csv).count
 
-    post "/e/#{@event.slug}/do_hide_from_homepage", {}, 'HTTP_REFERER' => "http://example.org/e/#{@event.slug}"
-    assert_equal '/accounts/sign_in_code', URI(last_response.location).path
-    assert_equal false, @event.reload.hidden_from_homepage
-    get '/stats/charts', {}, XHR
-    assert_equal 403, last_response.status
-
-    email = recorded_email { get '/stats/charts' }
-    assert_equal '/accounts/sign_in_code', URI(last_response.location).path
-    assert_equal({ 'account_id' => admin.id.to_s }, Rack::Utils.parse_query(URI(last_response.location).query))
-    assert_equal [admin.email], email.recipients
-    assert_equal 'Sign in code for Dandelion', email.subject_line
-    follow_redirect!
-    assert_includes last_response.body, 'Enter it to use the admin pages.'
-
-    get '/', sign_in_code: email.variables[admin.email]['token']
-    assert_equal '/stats/charts', URI(last_response.location).path
-    follow_redirect!
+    sign_in_with_rack(admin)
+    get '/stats/charts'
     assert last_response.ok?
-    post "/e/#{@event.slug}/do_hide_from_homepage"
-    assert_equal 200, last_response.status
-    assert_equal true, @event.reload.hidden_from_homepage
+    get "/o/#{@organisation.slug}/followers"
+    assert last_response.ok?
+    get "/e/#{@event.slug}/edit"
+    assert last_response.ok?
+    post "/o/#{@organisation.slug}/followers/csv", {}, 'HTTP_REFERER' => "http://example.org/o/#{@organisation.slug}/followers"
+    assert_equal 1, queued_jobs(:send_followers_csv).count
+  end
+
+  test "an organisation's own admin is still signed in by an emailed link, and has its admin pages" do
+    covers_route 'GET /o/:slug/followers'
+    create_organisation
+    assert_equal false, @account.admin?
+    @account.set(email_confirmed: true)
+    @account.generate_link_token!
+    get "/o/#{@organisation.slug}/followers", link_token: @account.link_token
+    assert last_response.ok?
+    get '/accounts/edit'
+    assert last_response.ok?
+  end
+
+  test 'a site admin already signed in stays signed in when they open their emailed link' do
+    covers_route 'GET /stats/charts'
+    admin = create_site_admin
+    sign_in_with_rack(admin)
+    get '/stats/charts', link_token: admin.link_token
+    assert last_response.ok?
   end
 
   test "someone who isn't a site admin is still refused the admin pages, however they signed in" do
@@ -53,6 +70,8 @@ class AccountAdminSessionsTest < ActiveSupport::TestCase
     account = FactoryBot.create(:account)
     account.generate_link_token!
     get '/', link_token: account.link_token
+    get '/accounts/edit'
+    assert last_response.ok?, 'The link signs them in'
     get '/stats/charts'
     assert_redirected_to '/'
 
@@ -73,17 +92,18 @@ class AccountAdminSessionsTest < ActiveSupport::TestCase
     assert last_response.ok?
   end
 
-  test 'a site admin who opened an emailed link enters the sign in code they are sent, and is taken back to the admin page' do
-    covers_route 'GET /stats/charts'
+  test 'a site admin who opens an emailed link is asked to sign in, and is taken back to the page' do
+    covers_route 'GET /o/:slug'
     admin = create_site_admin
-    visit "/?link_token=#{admin.link_token}"
-    assert page.has_content?('Signed in via a link')
+    create_organisation
+    visit "/o/#{@organisation.slug}?link_token=#{admin.link_token}"
+    assert page.has_content?('Site admins sign in with a password or a sign in code rather than a link in an email')
+    assert page.has_no_content?('Signed in via a link')
 
-    visit '/stats/charts'
-    assert page.has_content?("We've emailed you a sign in code to confirm it's you. Enter it to use the admin pages.")
-    enter_sign_in_code(admin)
-    assert page.has_current_path?('/stats/charts')
-    visit '/stats/charts'
-    assert page.has_current_path?('/stats/charts')
+    fill_in 'Email', with: admin.email
+    fill_in 'Password', with: admin.password
+    click_button 'Sign in'
+    assert page.has_current_path?("/o/#{@organisation.slug}")
+    assert page.has_link?(href: "/o/#{@organisation.slug}/followers", visible: :all)
   end
 end
