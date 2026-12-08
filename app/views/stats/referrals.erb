@@ -17,11 +17,11 @@
       <tr>
         <td><a href="/o/<%= organisation.slug %>"><%= organisation.name %></a></td>
         <td><a href="/u/<%= organisation.referrer.username %>"><%= organisation.referrer.name %></a></td>
-        <td><%= m(revenue, 'EUR') %></td>
+        <td><%= m(revenue, revenue.currency.iso_code) %></td>
         <td>
           <% if organisation.reward_claimer_id.present? %>
             Claimed by <a href="/u/<%= organisation.reward_claimer.username %>"><%= organisation.reward_claimer.name %></a>
-          <% elsif revenue >= Organisation::REFERRAL_REWARD_THRESHOLD %>
+          <% elsif revenue >= organisation.referral_reward_threshold %>
             <span class="badge text-bg-secondary">Claimable</span>
           <% end %>
         </td>

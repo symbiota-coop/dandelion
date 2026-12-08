@@ -1,5 +1,7 @@
 class Organisation
-  REFERRAL_REWARD_THRESHOLD = Money.new(100_00, 'EUR').freeze
+  REFERRAL_REWARD_THRESHOLD = Money.new(100_00, 'GBP').freeze
+  # Referrals made before the reward became £100 (with no referred_at) keep the €100 they were offered
+  LEGACY_REFERRAL_REWARD_THRESHOLD = Money.new(100_00, 'EUR').freeze
   MAILGUN_WEBHOOK_MAX_TIMESTAMP_AGE = 15.minutes
 
   include Mongoid::Document
@@ -80,7 +82,7 @@ class Organisation
       paid_up paid_up_fraction unsanitized_ok experimental
       stripe_connect_json stripe_account_json stripe_customer_id card_last4
       contribution_not_required can_set_contribution fixed_contribution_gbp percent_requested
-      hide_from_homepage allow_iframes psychedelic allow_purchase_url no_referrer
+      hide_from_homepage allow_iframes psychedelic allow_purchase_url no_referrer referred_at
       contribution_requested_gbp_cache contribution_paid_gbp_cache
       followers_count subscribed_accounts_count monthly_donors_count monthly_donations_count
       feedback_summary feedback_summary_last_refreshed_at feedback_summary_requested_at feedback_summary_failed_at
@@ -305,8 +307,12 @@ class Organisation
     stripe_connect_json && !stripe_pk
   end
 
+  def referral_reward_threshold
+    referred_at ? REFERRAL_REWARD_THRESHOLD : LEGACY_REFERRAL_REWARD_THRESHOLD
+  end
+
   def referral_revenue
-    target_currency = REFERRAL_REWARD_THRESHOLD.currency
+    target_currency = referral_reward_threshold.currency
     to_target = lambda { |amount, currency|
       begin
         Money.new((amount || 0) * 100, currency).exchange_to(target_currency).cents

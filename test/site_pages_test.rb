@@ -221,6 +221,8 @@ class SitePagesTest < ActiveSupport::TestCase
     emails = recorded_emails do
       visit '/referrals'
       assert page.has_link?('Fledgling Collective')
+      assert page.has_content?('you can claim a £100 reward')
+      within(:xpath, "//div[contains(@class, 'card-body')][.//a[normalize-space()='Thriving Collective']]") { assert page.has_content?('£100 / £100') }
       within(:xpath, "//div[contains(@class, 'card-body')][.//a[normalize-space()='Thriving Collective']]") { click_link 'Claim reward' }
       assert page.has_content?("Your referral reward claim has been submitted, and we'll be in touch soon.")
     end

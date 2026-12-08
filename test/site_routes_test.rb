@@ -464,6 +464,25 @@ class SiteRoutesTest < ActiveSupport::TestCase
     assert_equal @account.id, @organisation.reload.reward_claimer_id
   end
 
+  test 'a new referral needs £100 given to Dandelion for its reward, while one made before then keeps €100' do
+    covers_route 'POST /referrals/:id/claim'
+    referrer = FactoryBot.create(:account)
+    create_organisation(referrer: referrer)
+    # €105 is over €100 but under £100 at the tests' fixed rates
+    @organisation.organisation_contributions.create!(amount: 105, currency: 'EUR', payment_completed: true)
+    assert @organisation.reload.referred_at
+
+    sign_in_with_rack(referrer)
+    post "/referrals/#{@organisation.id}/claim"
+    assert_equal 400, last_response.status
+    assert_nil @organisation.reload.reward_claimer_id
+
+    @organisation.set(referred_at: nil)
+    post "/referrals/#{@organisation.id}/claim"
+    assert_equal 302, last_response.status
+    assert_equal referrer.id, @organisation.reload.reward_claimer_id
+  end
+
   # Messages, notifications and the network
 
   test "the notifications menu is the signed-in account's own, cached for a minute" do

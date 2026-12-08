@@ -5,8 +5,9 @@
     We'll reward you for getting organisations to start using Dandelion!
   </p>
   <p>
-    Once an organisation has generated <%= m(Organisation::REFERRAL_REWARD_THRESHOLD, 'EUR') %> in donations to Dandelion, you can claim a <%= m(Organisation::REFERRAL_REWARD_THRESHOLD, 'EUR') %> reward.
-    You'll see organisations that have listed you as their referrer below, along with a progress bar towards the <%= m(Organisation::REFERRAL_REWARD_THRESHOLD, 'EUR') %> reward.
+    <% reward = m(Organisation::REFERRAL_REWARD_THRESHOLD, Organisation::REFERRAL_REWARD_THRESHOLD.currency.iso_code) %>
+    Once an organisation has generated <%= reward %> in donations to Dandelion, you can claim a <%= reward %> reward.
+    You'll see organisations that have listed you as their referrer below, along with a progress bar towards the reward.
   </p>
   <p>
     Share your referral link below and you'll be automatically credited as the referrer (the reason an organisation joined Dandelion).
@@ -58,7 +59,7 @@
 <% @organisations.each do |organisation| %>
   <%
     revenue = organisation.referral_revenue
-    percentage = [revenue.cents.to_f / Organisation::REFERRAL_REWARD_THRESHOLD.cents * 100, 100].min
+    percentage = [revenue.cents.to_f / organisation.referral_reward_threshold.cents * 100, 100].min
   %>
   <%= partial :'referrals/referral_card', locals: {
     example: false,

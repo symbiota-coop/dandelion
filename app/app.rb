@@ -276,7 +276,7 @@ module Dandelion
       @organisation = current_account.organisations_as_referrer.find(params[:id]) || not_found
       revenue = @organisation.referral_revenue
 
-      halt 400 if revenue < Organisation::REFERRAL_REWARD_THRESHOLD || @organisation.reward_claimer_id.present?
+      halt 400 if revenue < @organisation.referral_reward_threshold || @organisation.reward_claimer_id.present?
 
       Mailer.deliver(
         to: Account.and(admin: true),
@@ -285,7 +285,7 @@ module Dandelion
           "Reward claimer: #{ENV['BASE_URI']}/u/#{current_account.username}",
           "Referrer: #{@organisation.referrer ? "#{ENV['BASE_URI']}/u/#{@organisation.referrer.username}" : '—'}",
           "Organisation: #{ENV['BASE_URI']}/o/#{@organisation.slug}",
-          "Total revenue: #{m(revenue, 'EUR')}"
+          "Total revenue: #{m(revenue, revenue.currency.iso_code)}"
         ].join("\n")
       )
 

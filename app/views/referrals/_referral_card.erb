@@ -1,5 +1,6 @@
 <%
-  threshold = Organisation::REFERRAL_REWARD_THRESHOLD
+  threshold = example ? Organisation::REFERRAL_REWARD_THRESHOLD : organisation.referral_reward_threshold
+  currency = threshold.currency.iso_code
 %>
 <div class="card mb-3">
   <div class="card-body">
@@ -12,7 +13,7 @@
     </h5>
     <%= partial :progress_bar, locals: { percent: percentage, label: "#{percentage.round}%", bar_class: 'mb-2', bar_style: 'height: 1.25rem;' } %>
     <div class="d-flex justify-content-between align-items-center">
-      <span><%= m([revenue, threshold].min, 'EUR') %> / <%= m(threshold, 'EUR') %></span>
+      <span><%= m([revenue, threshold].min, currency) %> / <%= m(threshold, currency) %></span>
       <% if example %>
         <button class="btn btn-primary btn-sm" disabled type="button">Claim reward</button>
       <% elsif organisation.reward_claimer_id.present? %>

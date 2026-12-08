@@ -96,6 +96,7 @@ module OrganisationFields
     field :atproto_app_password, type: String
     field :atproto_did, type: String
     field :no_referrer, type: Mongoid::Boolean
+    field :referred_at, type: Time
     field :allow_event_submissions, type: Mongoid::Boolean
     field :disable_new_account_form, type: Mongoid::Boolean
   end
