@@ -106,4 +106,78 @@ class AccountAdminSessionsTest < ActiveSupport::TestCase
     assert page.has_current_path?("/o/#{@organisation.slug}")
     assert page.has_link?(href: "/o/#{@organisation.slug}/followers", visible: :all)
   end
+
+  # Changes the email at /accounts/email in the browser, and returns the path of the link in the confirmation email,
+  # as Mailgun fills it in for the recipient
+  def change_email_and_get_confirmation_path(new_email)
+    visit '/accounts/email'
+    fill_in 'New email', with: new_email
+    email = recorded_email do
+      click_button 'Change email'
+      assert page.has_content?('Please click the link in the email we sent to confirm your new email address')
+    end
+    variables = email.variables[new_email]
+    link = email.html[%r{href="([^"]*/confirm_email/[^"]*)"}, 1].gsub(/%recipient\.(\w+)%/) { variables[Regexp.last_match(1)] }
+    URI(link).request_uri
+  end
+
+  test 'a site admin confirms their new email with the link, in the browser they changed it in' do
+    covers_route 'GET /confirm_email/:link_token'
+    admin = create_site_admin
+    sign_in(admin)
+    confirmation_path = change_email_and_get_confirmation_path('new-admin-address@example.com')
+    refute admin.reload.email_confirmed?
+
+    visit confirmation_path
+    assert page.has_content?('Confirm that new-admin-address@example.com is your email address?')
+    click_button 'Confirm my email address'
+    assert page.has_content?('Your email address was confirmed.')
+    assert admin.reload.email_confirmed?
+  end
+
+  test 'a site admin who opens their confirmation link signed out signs in, then confirms their email' do
+    admin = create_site_admin
+    sign_in(admin)
+    confirmation_path = change_email_and_get_confirmation_path('new-admin-address@example.com')
+
+    Capybara.reset_sessions!
+    visit confirmation_path
+    # The link still doesn't sign a site admin in
+    assert page.has_content?('Site admins sign in with a password or a sign in code rather than a link in an email')
+    assert page.has_no_content?('Signed in via a link')
+    refute admin.reload.email_confirmed?
+
+    fill_in 'Email', with: 'new-admin-address@example.com'
+    fill_in 'Password', with: admin.password
+    click_button 'Sign in'
+    assert page.has_content?('Confirm that new-admin-address@example.com is your email address?')
+    click_button 'Confirm my email address'
+    assert page.has_content?('Your email address was confirmed.')
+    assert admin.reload.email_confirmed?
+  end
+
+  test "a site admin's confirmation link doesn't confirm the email of someone else signed in" do
+    admin = create_site_admin
+    admin.set(email_confirmed: false)
+    account = FactoryBot.create(:account)
+    sign_in_with_password_via_rack(account)
+    account.set(email_confirmed: false)
+
+    get "/confirm_email/#{admin.link_token}"
+    follow_redirect! while last_response.redirect?
+    assert_includes last_response.body, "That confirmation link isn't valid"
+    post '/accounts/confirm_email'
+    follow_redirect! while last_response.redirect?
+    refute admin.reload.email_confirmed?
+    refute account.reload.email_confirmed?
+
+    # Their own link, in the same browser, does
+    account.generate_link_token!
+    get "/confirm_email/#{account.link_token}"
+    assert_includes last_response.body, "Confirm that <strong>#{account.email}</strong> is your email address?"
+    post '/accounts/confirm_email'
+    follow_redirect! while last_response.redirect?
+    assert_includes last_response.body, 'Your email address was confirmed.'
+    assert account.reload.email_confirmed?
+  end
 end
