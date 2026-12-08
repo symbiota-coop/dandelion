@@ -124,11 +124,15 @@ Dandelion::App.helpers do
   end
 
   # The session's account, while the session carries the account's session_token (revoke_sessions! changes it).
-  # Sessions from before session tokens are given one, unless the account has since revoked its sessions
+  # Sessions from before session tokens are given one, unless the account has since revoked its sessions.
+  # A site admin's session must have been started by a password, a provider or a sign in code (account_set_up_in_this_session?),
+  # as a link doesn't sign a site admin in (refuse_link_sign_in_for_site_admin): sessions from links opened before that, or
+  # before the marker, and those of an account made a site admin while signed in by a link, are signed out to sign in again
   def session_account
     return unless session[:account_id]
 
     account = Account.find(session[:account_id])
+    account = nil if account&.admin? && session[:set_up_account] != true
     if account && session[:session_token]
       return account if account.session_token && ActiveSupport::SecurityUtils.secure_compare(session[:session_token].to_s, account.session_token)
     elsif account && !account.legacy_sessions_revoked?

@@ -92,6 +92,73 @@ class AccountAdminSessionsTest < ActiveSupport::TestCase
     assert last_response.ok?
   end
 
+  test "a site admin's session from a link opened before links stopped signing them in is signed out, and they sign in again" do
+    covers_route 'GET /stats/charts', 'GET /e/:slug/edit', 'POST /o/:slug/followers/csv'
+    admin = create_site_admin
+    create_event
+    # As a link signed a site admin in before: the session's account and token, but no set_up_account
+    clear_cookies
+    env 'rack.session', { 'account_id' => admin.id.to_s, 'session_token' => admin.session_token! }
+    get '/stats/charts'
+    assert_redirected_to '/accounts/sign_in'
+    assert_nil last_request.session[:account_id], 'The session was signed out'
+    get "/e/#{@event.slug}/edit"
+    assert last_response.redirect?, 'Not the edit page'
+    post "/o/#{@organisation.slug}/followers/csv"
+    assert_equal 0, queued_jobs(:send_followers_csv).count
+
+    # The same session, started by a password, a provider or a sign in code, carries on
+    clear_cookies
+    env 'rack.session', { 'account_id' => admin.id.to_s, 'session_token' => admin.session_token!, 'set_up_account' => true }
+    get '/stats/charts'
+    assert last_response.ok?
+    get "/e/#{@event.slug}/edit"
+    assert last_response.ok?
+
+    # Signing in with a password from the signed out session starts one that has the admin pages
+    clear_cookies
+    env 'rack.session', { 'account_id' => admin.id.to_s, 'session_token' => admin.session_token! }
+    post '/auth/account/callback', email: admin.email, password: admin.password
+    get '/stats/charts'
+    assert last_response.ok?
+  end
+
+  test "a site admin's session from before session tokens and the marker is signed out, while anyone else's is kept" do
+    covers_route 'GET /accounts/edit'
+    admin = create_site_admin
+    clear_cookies
+    env 'rack.session', { 'account_id' => admin.id.to_s }
+    get '/accounts/edit'
+    assert last_response.redirect?
+    assert_nil last_request.session[:account_id]
+
+    account = FactoryBot.create(:account)
+    clear_cookies
+    env 'rack.session', { 'account_id' => account.id.to_s }
+    get '/accounts/edit'
+    assert last_response.ok?
+  end
+
+  test 'an account made a site admin while signed in by an emailed link is signed out, and signs in again for the admin pages' do
+    covers_route 'GET /stats/charts'
+    account = FactoryBot.create(:account)
+    account.set(email_confirmed: true)
+    account.generate_link_token!
+    get '/', link_token: account.link_token
+    get '/accounts/edit'
+    assert last_response.ok?, 'The link signs them in'
+
+    account.set(admin: true)
+    get '/stats/charts'
+    assert_redirected_to '/accounts/sign_in'
+    get '/accounts/edit'
+    assert_redirected_to '/accounts/new'
+
+    sign_in_with_rack(account)
+    get '/stats/charts'
+    assert last_response.ok?
+  end
+
   test 'a site admin who opens an emailed link is asked to sign in, and is taken back to the page' do
     covers_route 'GET /o/:slug'
     admin = create_site_admin
