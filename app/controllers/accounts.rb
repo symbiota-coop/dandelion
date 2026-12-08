@@ -27,10 +27,14 @@ Dandelion::App.controller do
     redirect '/accounts/edit'
   end
 
-  # The link signs in (sign_in_via_link_token) but confirms only with the button, which a mail scanner opening the link won't press
+  # The link signs in (sign_in_via_link_token) but confirms only with the button, which a mail scanner opening the link won't press.
+  # A site admin's link doesn't sign them in (refuse_link_sign_in_for_site_admin), so a browser already signed in as the
+  # link's account, as theirs is once they've signed in, uses it as it is
   get '/confirm_email/:link_token' do
     sign_in_required!
-    if !@signed_in_via_email
+    link_token = params[:link_token].to_s
+    link_for_current_account = Account.find_by(link_token: link_token) == current_account && !Account.link_token_expired?(link_token)
+    if !@signed_in_via_email && !link_for_current_account
       flash[:error] = "That confirmation link isn't valid. Please request a new one."
       redirect '/accounts/edit'
     elsif current_account.email_confirmed?
