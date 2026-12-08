@@ -204,10 +204,12 @@ class Gathering
     true
   end
 
-  # The least a member can pay, as for a donation to an event (FiatCurrency.minimum_unit_amount, £1 or so). A gathering's
-  # tokens (EVM_CURRENCIES) are stablecoins, so theirs is their peg's; 1 for anything else, as payments are whole units
-  def minimum_payment
-    FiatCurrency.minimum_unit_amount(STABLECOIN_PEGS.fetch(currency, currency)) || 1
+  # The least a member can pay with payment_method (a GatheringPaymentMethod), or with the cheapest of those the gathering
+  # takes: the provider's smallest payment (GatheringPaymentMethod#minimum_amount), not a donation's minimum, so a member
+  # can always pay off a balance the provider can take
+  def minimum_payment(payment_method = nil)
+    payment_methods = payment_method ? [payment_method] : GatheringPaymentMethod.all.select { |pm| pm.available?(self) }
+    payment_methods.map { |pm| pm.minimum_amount(self) }.min || 1
   end
 
   def token

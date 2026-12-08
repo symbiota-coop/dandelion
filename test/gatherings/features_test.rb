@@ -502,6 +502,30 @@ class GatheringFeaturesTest < ActiveSupport::TestCase
     assert_equal ['Morning', 'Member Person +447700900123'], shifts.last
   end
 
+  test "a member pays off a balance by card that is under the minimum donation to an event but that Stripe takes" do
+    create_gathering(privacy: 'open', currency: 'SEK', enable_partial_payments: true,
+                     stripe_pk: 'pk_test_gathering', stripe_sk: 'sk_test_gathering', stripe_endpoint_secret: 'whsec_test')
+    @gathering.options.create!(name: 'Camping', type: 'Tier', cost: 9, account: @account)
+    # More than the balance, at the tests' rates
+    assert_equal 10, FiatCurrency.minimum_unit_amount('SEK')
+    member = create_gathering_member
+    sign_in(member)
+    visit gathering_path('/options')
+    click_link 'Join'
+    assert page.has_content? 'You owe'
+    # Stripe's smallest charge in kronor
+    assert_equal '3', find('#amount')['min']
+    assert_equal '9', find('#amount').value
+
+    record_stripe_redirect
+    Stripe::Checkout::Session.stub(:create, api_object(id: 'cs_gathering', payment_intent: 'pi_gathering')) do
+      click_button 'Pay with card'
+      assert has_checkout_session?('cs_gathering')
+    end
+    payment = @gathering.payments.find_by(session_id: 'cs_gathering')
+    assert_equal [9, 'SEK'], [payment.amount, payment.currency]
+  end
+
   test 'choosing an option with a cost, and paying for it by card' do
     create_gathering(privacy: 'open', stripe_pk: 'pk_test_gathering', stripe_sk: 'sk_test_gathering', stripe_endpoint_secret: 'whsec_test')
     @gathering.options.create!(name: 'Camping', type: 'Tier', cost: 20, account: @account)

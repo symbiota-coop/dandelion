@@ -23,8 +23,8 @@ Dandelion::App.controller do
     pm = GatheringPaymentMethod.object(params[:payment_method].to_s)
     halt 400 unless pm&.process
     halt 400 unless pm.available?(@gathering)
-    # Stripe refuses a Checkout Session for nothing, and a payment of nothing credits nothing
-    halt 400 unless params[:amount].to_i >= @gathering.minimum_payment
+    # Below the provider's smallest payment (Stripe refuses a Checkout Session for less), or nothing, which credits nothing
+    halt 400 unless params[:amount].to_i >= @gathering.minimum_payment(pm)
 
     pm.process_payment(gathering: @gathering, membership: @membership, account: current_account, params: params)
   end

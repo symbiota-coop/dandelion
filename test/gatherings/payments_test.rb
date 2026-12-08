@@ -129,11 +129,12 @@ class GatheringPaymentsTest < ActiveSupport::TestCase
     assert_equal 0, Payment.count
   end
 
-  test "a payment under the gathering's minimum, as for a donation to an event, is refused before Stripe is asked" do
+  test "a payment under the payment method's minimum is refused before Stripe is asked" do
+    covers 'gatherings/payment-minimum@92fe32'
     create_paying_gathering
     member = create_gathering_member
     sign_in_with_rack(member)
-    assert_equal 1, @gathering.minimum_payment
+    assert_equal 1, @gathering.minimum_payment(GatheringPaymentMethod.object('stripe'))
 
     refusing_stripe do
       ['0', '-5', '0.5', '', 'ten'].each do |amount|
@@ -148,18 +149,34 @@ class GatheringPaymentsTest < ActiveSupport::TestCase
     assert_equal 100, sent[:hash][:line_items].first[:amount]
     assert_equal [1], membership_of(member).payments.map(&:amount)
 
-    # £1 is 12.5 kronor at the tests' rates, and the minimum rounds down to a power of ten
+    # Stripe's smallest charge in kronor is 3
     @gathering.set(currency: 'SEK')
-    assert_equal 10, @gathering.minimum_payment
-    refusing_stripe { post_pay(payment_method: 'stripe', amount: '9') }
+    assert_equal 3, @gathering.minimum_payment(GatheringPaymentMethod.object('stripe'))
+    refusing_stripe { post_pay(payment_method: 'stripe', amount: '2') }
     assert_equal 400, last_response.status
-    start_card_payment('10')
+    start_card_payment('3')
     assert_equal 200, last_response.status
-    assert_equal [1, 10], membership_of(member).payments.order(created_at: :asc).map(&:amount)
+    assert_equal [1, 3], membership_of(member).payments.order(created_at: :asc).map(&:amount)
 
-    # A stablecoin's is its peg's
-    @gathering.set(currency: 'USDC')
+    # The pay form's own minimum is that of the ways the gathering takes: by card here, and an EVM token's any whole number
+    assert_equal 3, @gathering.minimum_payment
+    @gathering.set(currency: 'BREAD', evm_address: EVM_ADDRESS)
     assert_equal 1, @gathering.minimum_payment
+  end
+
+  test 'a balance under the minimum donation to an event, but that Stripe can take, can be paid off' do
+    covers 'gatherings/payment-minimum@92fe32'
+    create_paying_gathering(currency: 'SEK')
+    member = create_gathering_member
+    sign_in_with_rack(member)
+    # The least a donation to an SEK event can be, at the tests' rates: more than the balance
+    assert_equal 10, FiatCurrency.minimum_unit_amount('SEK')
+
+    sent = start_card_payment('9')
+
+    assert_equal 200, last_response.status, last_response.body
+    assert_equal [900, 'SEK'], sent[:hash][:line_items].first.values_at(:amount, :currency)
+    assert_equal [9], membership_of(member).payments.map(&:amount)
   end
 
   test "when Stripe refuses a session, the page's script gets a JSON error, not a second error from rendering one" do

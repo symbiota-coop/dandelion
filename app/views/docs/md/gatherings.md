@@ -99,6 +99,8 @@ There are 6 optional features of gatherings that can be enabled or disabled acco
 - **Inventory**: Allow people to list useful items and take responsibility for bringing them
 - **Budget**: Show a live and transparent budget of the gathering's finances
 
+With Choose & Pay, members pay what they owe by card (through Stripe) or with a token. A payment can be as small as the payment processor takes (SEK 3 by card, for example), so a member can pay off a balance smaller than an event's minimum donation. <!-- claim: payment-minimum -->
+
 ## Copying a gathering's structure
 
 If you're running a gathering similar to a previous one, you can copy the structure from the previous gathering into the new one, saving you from having to recreate everything from scratch.
