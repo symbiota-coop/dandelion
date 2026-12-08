@@ -218,7 +218,8 @@ module Asn
     bot_pct
   end
 
-  # failed lists the ASNs Radar didn't answer for, whose names are unknown, so autoblock can't tell they're a big company's
+  # failed lists the ASNs Radar didn't name (it timed out, answered an error such as a 429, 5xx or 404, or gave no
+  # name), so autoblock can't tell they're a big company's. A country counts only when Radar is confident of it
   def self.fetch_asn_details(asns)
     countries = {}
     names = {}
@@ -229,15 +230,20 @@ module Asn
       Thread.new do
         response = c.get("/client/v4/radar/entities/asns/#{asn}") do |req|
           req.headers['Authorization'] = "Bearer #{ENV['CLOUDFLARE_API_KEY']}"
-        end.body
-        details = response.dig('result', 'asn') || {}
-        country = details['country']
-        confidence = details['confidenceLevel'].to_i
-        next unless confidence >= 5
+        end
+        body = response.body
+        details = body.dig('result', 'asn') if response.success? && body.is_a?(Hash) && body['success'] != false
+        details = {} unless details.is_a?(Hash)
+        if details['name'].blank?
+          puts "[ASN] details for #{asn} failed: HTTP #{response.status} with no name"
+          mutex.synchronize { failed << asn }
+          next
+        end
 
+        country = details['country'] if details['confidenceLevel'].to_i >= 5
         mutex.synchronize do
           countries[asn] = country if country
-          names[asn] = details['name'] if details['name']
+          names[asn] = details['name']
         end
       rescue Faraday::Error => e
         puts "[ASN] details for #{asn} failed: #{e.class}: #{e.message}"
