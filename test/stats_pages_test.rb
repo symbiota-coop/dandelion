@@ -157,6 +157,18 @@ class StatsPagesTest < ActiveSupport::TestCase
     assert page.has_content?('find events')
   end
 
+  test 'Referrals shows when each organisation was referred, and a dash for those referred before that was recorded' do
+    referrer = FactoryBot.create(:account)
+    referred = FactoryBot.create(:organisation, name: 'Referred lately', referrer: referrer)
+    referred.set(referred_at: Time.utc(2026, 11, 3, 12))
+    FactoryBot.create(:organisation, name: 'Referred long ago', referrer: referrer).set(referred_at: nil)
+    sign_in(FactoryBot.create(:account, admin: true))
+
+    visit '/stats/referrals'
+    assert page.has_css?('tr', text: /Referred lately.*Tue 3rd Nov 2026/)
+    assert page.has_css?('tr', text: /Referred long ago.*—/)
+  end
+
   def donate_at_checkout(event, amount, to_dandelion: true, paid: true, at: Time.now)
     donor = FactoryBot.create(:account)
     order = event.orders.create!(account: donor, currency: 'GBP', value: amount, payment_completed: paid, application_fee_paid_to_dandelion: to_dandelion)
