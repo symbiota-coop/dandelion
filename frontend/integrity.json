@@ -16,7 +16,7 @@
   "https://cdn.jsdelivr.net/npm/datatables.net-bs5@3.1.6/css/dataTables.bootstrap5.min.css": "sha384-OZKa6QSlaaq/LGR1sBFkYhC0c/nacIFh1chsblhDUxggC9Zb0XLEEMs95i1Kydnt",
   "https://cdn.jsdelivr.net/npm/datatables.net-bs5@3.1.6/js/dataTables.bootstrap5.min.js": "sha384-2JCJ65zPWIsFF9Flk2ZSwukEbtRkZygX6+sTerFFqbL7dwPDVsMf2FR3r3XDAub0",
   "https://cdn.jsdelivr.net/npm/datatables.net@3.1.6/js/dataTables.min.js": "sha384-rVfYp8STHLI/DT3kKVVklJV5zZ6ftcylQbUjoULxlqrbHGJeZe9YcPLFMm10o2iM",
-  "https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js": "sha384-DOUwTXbuiiQxlONuue5N42674XXDfjIJ/LTPtJMZ2ZV1Ir4NRQ3OnM/yM505YQAc",
+  "https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js": "sha384-0wW2WsM7JTc/TTsxe+kNSzU+dvZH64ADzDeTAofsegjyZ0zHFqR13c2PNlRYidAV",
   "https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css": "sha384-RkASv+6KfBMW9eknReJIJ6b3UnjKOKC5bOUaNgIY778NFbQ8MtWq9Lr/khUgqtTt",
   "https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js": "sha384-5JqMv4L/Xa0hfvtF06qboNdhvuYXUku9ZrhZh3bSk8VXF0A/RuSLHpLsSV9Zqhl6",
   "https://cdn.jsdelivr.net/npm/fullcalendar@7.1.5/all/global.js": "sha384-IAEKjDeCK3/9HPhmjC1YvDDk9EbeC1lVeUjvYs7Md/CFdLy4LwZms9CdSW/O6Fnn",
