@@ -29,9 +29,10 @@ Dandelion::App.helpers do
   end
 
   # A date from params, or nil if it isn't one: ?from[x]=... gives a hash, which Date.parse raises a TypeError on,
-  # and Date.parse raises a plain ArgumentError (not a Date::Error) on a string over 128 characters
+  # and Date.parse raises a plain ArgumentError (not a Date::Error) on a string over 128 bytes (not characters:
+  # 65 é's are 130 bytes)
   def parse_date(date)
-    return unless date.is_a?(String) && date.length <= 128
+    return unless date.is_a?(String) && date.bytesize <= 128
 
     Date.parse(date)
   rescue Date::Error
