@@ -28,9 +28,10 @@ Dandelion::App.helpers do
     content_tag(:span, text, options)
   end
 
-  # A date from params, or nil if it isn't one: ?from[x]=... gives a hash, which Date.parse raises a TypeError on
+  # A date from params, or nil if it isn't one: ?from[x]=... gives a hash, which Date.parse raises a TypeError on,
+  # and Date.parse raises a plain ArgumentError (not a Date::Error) on a string over 128 characters
   def parse_date(date)
-    return unless date.is_a?(String)
+    return unless date.is_a?(String) && date.length <= 128
 
     Date.parse(date)
   rescue Date::Error

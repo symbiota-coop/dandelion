@@ -428,6 +428,22 @@ class EventListingsTest < ActiveSupport::TestCase
     assert_equal [], map_event_ids(west: 0, south: 0, east: 1, north: 1)
   end
 
+  test 'a from or to too long to be a date gives the events listing, not an error' do
+    covers_route 'GET /events'
+    create_public_feed_events
+    long_date = "2026-01-01#{' ' * 300}" # Date.parse refuses strings over 128 characters
+    %i[from to].each do |param|
+      get '/events', param => long_date
+      assert_equal 200, last_response.status, param.to_s
+      xhr_get '/events', param => long_date
+      assert_equal 200, last_response.status, param.to_s
+    end
+    # A to that isn't a date sets no end, so the listing and map still show events
+    xhr_get '/events', to: long_date
+    assert_includes last_response.body, @listed_event.name
+    assert_includes map_event_ids(to: long_date), @listed_event.id.to_s
+  end
+
   test 'the events ICS feed parses and lists only browsable, future, unlocked public events, by search' do
     create_public_feed_events
 
