@@ -143,15 +143,34 @@ module CdnCache
 
   # Each page the driver opens (windows and tabs too) sends its requests to outside hosts to CdnCache.handle. Only https
   # is paused: the app under test is served over http, so its own requests go straight through
+  def self.intercept(page)
+    page.network.intercept(pattern: 'https://*')
+    page.on(:request) { |request| CdnCache.handle(request) }
+  end
+
+  # Cuprite 0.22 prepares each page in its driver, through Ferrum's on_page
+  module Driver
+    private
+
+    def prepare_page(page)
+      super
+      CdnCache.intercept(page)
+    end
+  end
+
+  # Cuprite 0.21 and earlier prepared each page in a Ferrum::Page subclass of its own
   module Page
     private
 
     def prepare_page
       super
-      network.intercept(pattern: 'https://*')
-      on(:request) { |request| CdnCache.handle(request) }
+      CdnCache.intercept(self)
     end
   end
 end
 
-Capybara::Cuprite::Page.prepend(CdnCache::Page)
+if defined?(Capybara::Cuprite::Page)
+  Capybara::Cuprite::Page.prepend(CdnCache::Page)
+else
+  Capybara::Cuprite::Driver.prepend(CdnCache::Driver)
+end
