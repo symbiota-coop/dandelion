@@ -204,10 +204,11 @@ class Gathering
     true
   end
 
-  # The least a member can pay, as for a donation to an event (FiatCurrency.minimum_unit_amount, £1 or so). A gathering's
-  # tokens (EVM_CURRENCIES) are stablecoins, so theirs is their peg's; 1 for anything else, as payments are whole units
+  # The least a member can pay: the least Stripe charges in the gathering's currency (EventPaymentMethod::STRIPE_MINIMUM_CHARGES),
+  # rounded up to a whole unit as payments are, so a member can pay off any balance Stripe can take, even one under an event
+  # donation's minimum. 1 for tokens (EVM_CURRENCIES) and anything else, as a payment of nothing credits nothing
   def minimum_payment
-    FiatCurrency.minimum_unit_amount(STABLECOIN_PEGS.fetch(currency, currency)) || 1
+    [EventPaymentMethod::STRIPE_MINIMUM_CHARGES[currency].to_f.ceil, 1].max
   end
 
   def token

@@ -129,7 +129,7 @@ class GatheringPaymentsTest < ActiveSupport::TestCase
     assert_equal 0, Payment.count
   end
 
-  test "a payment under the gathering's minimum, as for a donation to an event, is refused before Stripe is asked" do
+  test "a payment under the least Stripe charges is refused before Stripe is asked, while a balance under an event donation's minimum can be paid" do
     create_paying_gathering
     member = create_gathering_member
     sign_in_with_rack(member)
@@ -148,16 +148,23 @@ class GatheringPaymentsTest < ActiveSupport::TestCase
     assert_equal 100, sent[:hash][:line_items].first[:amount]
     assert_equal [1], membership_of(member).payments.map(&:amount)
 
-    # £1 is 12.5 kronor at the tests' rates, and the minimum rounds down to a power of ten
+    # Stripe charges at least 3 kronor, while a donation to an SEK event is at least 10 at the tests' rates
     @gathering.set(currency: 'SEK')
-    assert_equal 10, @gathering.minimum_payment
-    refusing_stripe { post_pay(payment_method: 'stripe', amount: '9') }
+    assert_equal 10, FiatCurrency.minimum_unit_amount('SEK')
+    assert_equal 3, @gathering.minimum_payment
+    refusing_stripe { post_pay(payment_method: 'stripe', amount: '2') }
     assert_equal 400, last_response.status
-    start_card_payment('10')
+    # A balance of 9 kronor, as the pay form posts it with partial payments off
+    sent = start_card_payment('9')
     assert_equal 200, last_response.status
-    assert_equal [1, 10], membership_of(member).payments.order(created_at: :asc).map(&:amount)
+    assert_equal [900, 'SEK'], sent[:hash][:line_items].first.values_at(:amount, :currency)
+    start_card_payment('3')
+    assert_equal 200, last_response.status
+    assert_equal [1, 9, 3], membership_of(member).payments.order(created_at: :asc).map(&:amount)
 
-    # A stablecoin's is its peg's
+    # Stripe's least in pesos is a whole number already, and tokens take any whole number
+    @gathering.set(currency: 'MXN')
+    assert_equal 10, @gathering.minimum_payment
     @gathering.set(currency: 'USDC')
     assert_equal 1, @gathering.minimum_payment
   end
