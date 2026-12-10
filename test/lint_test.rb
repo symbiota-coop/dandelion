@@ -103,6 +103,13 @@ class LintTest < Minitest::Test
         "included do\n  include Searchable, Taggable\nend" => 2, "included do\n  include ::Searchable\nend" => 0, 'include Searchable' => 0,
         "included do\n  include Mongoid::Document\nend" => 0, "class_methods do\n  include Searchable\nend" => 0, "x.included do\n  include Searchable\nend" => 0
       },
+      'Dandelion/IpRateLimit' => {
+        "Rack::Attack.throttle('x', limit: 1, period: 1) { |request| real_ip.call(request) if request.post? }" => 1,
+        "::Rack::Attack.throttle('x', limit: 1, period: 1) { |r| r.env['HTTP_CF_CONNECTING_IP'] }" => 1,
+        "Rack::Attack.throttle('x', limit: 1, period: 1) { |r| \"\#{r.user_agent}:\#{r.path}\" }" => 0,
+        "Rack::Attack.throttle('x', limit: 1, period: 1) { |recipient| recipient.email }" => 0, 'x.throttle { |r| r.ip }' => 0,
+        "Rack::Attack.blocklist('x') { |r| r.ip.start_with?('10.') }" => 0
+      },
       'Dandelion/MongoidIndex' => { 'index slug: 1' => 1, 'index' => 0, 'events.index(1)' => 0 },
       'Dandelion/CallbackDefault' => {
         'self.x = 0 unless x' => 1, 'self.x = 0 if x.nil?' => 1, 'self.x = [] if x.blank?' => 1, 'self.x = 0 if !x' => 1, "if x.nil?\n  self.x = 0\nend" => 1,

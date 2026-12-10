@@ -326,6 +326,7 @@ module Dandelion
       sign_in_required!
       halt 400 unless params[:csv].is_a?(Tempfile)
       halt 413, 'That CSV is over 5 MB: split it into smaller files' if params[:csv].size > StripeRowSplitter::MAX_UPLOAD_SIZE
+      halt 429 unless AccountLimit.allow?(:stripe_row_splitter, current_account)
       StripeRowSplitter.split(File.read(params[:csv].path))
     end
 

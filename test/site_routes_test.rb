@@ -401,15 +401,21 @@ class SiteRoutesTest < ActiveSupport::TestCase
     assert_equal 200, last_response.status
   end
 
-  test 'the Stripe row splitter takes a few CSVs at a time from each IP' do
+  test 'the Stripe row splitter takes a few CSVs at a time from each account, wherever they come from' do
     covers_route 'POST /stripe_row_splitter'
+    limit = AccountLimit::LIMITS[:stripe_row_splitter][:limit]
     sign_in_with_rack(FactoryBot.create(:account))
-    STRIPE_ROW_SPLITTER_LIMIT[:limit].times do
-      post '/stripe_row_splitter', csv: uploaded_file(stripe_row_splitter_csv, 'payments.csv', 'text/csv')
+    limit.times do |i|
+      post '/stripe_row_splitter', { csv: uploaded_file(stripe_row_splitter_csv, 'payments.csv', 'text/csv') }, 'REMOTE_ADDR' => "10.0.0.#{i + 1}"
       assert_equal 200, last_response.status
     end
-    post '/stripe_row_splitter', csv: uploaded_file(stripe_row_splitter_csv, 'payments.csv', 'text/csv')
+    post '/stripe_row_splitter', { csv: uploaded_file(stripe_row_splitter_csv, 'payments.csv', 'text/csv') }, 'REMOTE_ADDR' => '10.0.1.1'
     assert_equal 429, last_response.status
+
+    # Another account isn't held back by the first's
+    sign_in_with_rack(FactoryBot.create(:account))
+    post '/stripe_row_splitter', csv: uploaded_file(stripe_row_splitter_csv, 'payments.csv', 'text/csv')
+    assert_equal 200, last_response.status
   end
 
   # Feedback, questions and referrals

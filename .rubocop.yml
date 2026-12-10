@@ -203,6 +203,11 @@ Dandelion/CapybaraHasNoAfterClick:
 Dandelion/RefuteNot:
   Include:
     - test/**/*.rb
+Dandelion/IpRateLimit:
+  Include:
+    - lib/**/*.rb
+    - app/**/*.rb
+    - config/**/*.rb
 Dandelion/MongoidIndex:
   Include:
     - models/**/*.rb
