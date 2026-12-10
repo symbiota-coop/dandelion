@@ -435,6 +435,85 @@ class SiteRoutesTest < ActiveSupport::TestCase
     assert_empty(emails.select { |email| email.recipients.include?('founder@example.com') })
   end
 
+  # OpenRouter's transcription, faked: answers with what answer returns (or raises it), and records what it was sent
+  def stub_transcription(answer = ->(_bytes) { 'I love the new checkout' }, &)
+    calls = []
+    transcribe = lambda do |audio, format:, **|
+      audio.rewind
+      bytes = audio.read
+      calls << { bytes: bytes, format: format }
+      answer.call(bytes)
+    end
+    OpenRouter.stub(:transcribe, transcribe, &)
+    calls
+  end
+
+  test 'a voice note is transcribed for someone signed in, in the format their browser recorded it' do
+    covers_route 'POST /feedback/transcription'
+    calls = stub_transcription do
+      post '/feedback/transcription', audio: uploaded_file('webm audio', 'voice-note.webm', 'audio/webm')
+      assert_equal 302, last_response.status
+
+      sign_in_with_rack(FactoryBot.create(:account))
+      post '/feedback/transcription', audio: uploaded_file('webm audio', 'voice-note.webm', 'audio/webm')
+      assert_equal 200, last_response.status
+      assert_equal({ 'text' => 'I love the new checkout' }, JSON.parse(last_response.body))
+
+      post '/feedback/transcription', audio: uploaded_file('mp4 audio', 'voice-note.m4a', 'audio/mp4')
+      assert_equal 200, last_response.status
+    end
+    assert_equal [{ bytes: 'webm audio', format: 'webm' }, { bytes: 'mp4 audio', format: 'm4a' }], calls
+  end
+
+  test "a voice note isn't transcribed without audio, in a format we can't send, or too long" do
+    covers_route 'POST /feedback/transcription'
+    sign_in_with_rack(FactoryBot.create(:account))
+    calls = stub_transcription do
+      post '/feedback/transcription'
+      assert_equal 400, last_response.status
+      post '/feedback/transcription', audio: 'not a file'
+      assert_equal 400, last_response.status
+      post '/feedback/transcription', audio: uploaded_file('<svg/>', 'voice-note.svg', 'image/svg+xml')
+      assert_equal 415, last_response.status
+      post '/feedback/transcription', audio: uploaded_file('a' * (25.megabytes + 1), 'voice-note.webm', 'audio/webm')
+      assert_equal 413, last_response.status
+    end
+    assert_empty calls
+  end
+
+  test "a voice note that's silent or can't be transcribed says so" do
+    covers_route 'POST /feedback/transcription'
+    sign_in_with_rack(FactoryBot.create(:account))
+    stub_transcription(->(_bytes) { ' ' }) do
+      post '/feedback/transcription', audio: uploaded_file('silence', 'voice-note.webm', 'audio/webm')
+    end
+    assert_equal 422, last_response.status
+    stub_transcription(->(_bytes) { raise Faraday::TimeoutError }) do
+      post '/feedback/transcription', audio: uploaded_file('audio', 'voice-note.webm', 'audio/webm')
+    end
+    assert_equal 502, last_response.status
+  end
+
+  test 'each account has a few voice notes transcribed an hour, wherever they come from' do
+    covers_route 'POST /feedback/transcription'
+    limit = AccountLimit::LIMITS[:voice_note][:limit]
+    sign_in_with_rack(FactoryBot.create(:account))
+    calls = stub_transcription do
+      limit.times do |i|
+        post '/feedback/transcription', { audio: uploaded_file('audio', 'voice-note.webm', 'audio/webm') }, 'REMOTE_ADDR' => "10.0.0.#{i + 1}"
+        assert_equal 200, last_response.status
+      end
+      post '/feedback/transcription', { audio: uploaded_file('audio', 'voice-note.webm', 'audio/webm') }, 'REMOTE_ADDR' => '10.0.1.1'
+      assert_equal 429, last_response.status
+
+      # Another account isn't held back by the first's
+      sign_in_with_rack(FactoryBot.create(:account))
+      post '/feedback/transcription', audio: uploaded_file('audio', 'voice-note.webm', 'audio/webm')
+      assert_equal 200, last_response.status
+    end
+    assert_equal limit + 1, calls.length
+  end
+
   test "a referral reward can't be claimed by someone else, for too little, or twice" do
     covers_route 'POST /referrals/:id/claim'
     admin = FactoryBot.create(:account, admin: true)

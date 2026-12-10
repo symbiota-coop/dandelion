@@ -216,6 +216,28 @@ module Dandelion
       200
     end
 
+    # A voice note recorded in the feedback box (voice_note.js), transcribed for the person to check and send as their
+    # feedback
+    post '/feedback/transcription', provides: :json do
+      sign_in_required!
+      audio = params[:audio]
+      halt 400 unless audio.is_a?(Tempfile)
+      halt 413 if audio.size > OpenRouter::TRANSCRIPTION_MAX_BYTES
+      format = File.extname(audio.original_filename.to_s).delete_prefix('.').downcase
+      halt 415 unless OpenRouter::TRANSCRIPTION_FORMATS.include?(format)
+      # Each costs an OpenRouter request
+      halt 429 unless AccountLimit.allow?(:voice_note, current_account)
+
+      text = begin
+        OpenRouter.transcribe(audio, format: format, timeout: 60)
+      rescue Faraday::Error
+        halt 502
+      end
+      halt 422 if text.blank?
+
+      { text: text.strip }.to_json
+    end
+
     get '/network', provides: :json do
       sign_in_required!
       if (@q = params[:q])

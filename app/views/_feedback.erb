@@ -9,11 +9,16 @@
           <label class="visually-hidden" for="feedback-textarea">Give us feedback on Dandelion</label>
           <%= text_area_tag :feedback, id: 'feedback-textarea', class: 'form-control autosize', rows: 1, placeholder: 'Send your thoughts, praise, suggestions or report an issue', required: true %>
           <div class="ask-box-actions">
+            <%# Shown by voice_note.js where the browser can record %>
+            <button type="button" class="btn btn-outline-secondary btn-sm" style="display: none" aria-label="Record a voice note" data-voice-note="/feedback/transcription" data-voice-note-target="#feedback-textarea" data-voice-note-status="#feedback-voice-note-status">
+              <i class="bi bi-mic" aria-hidden="true"></i>
+            </button>
             <button type="submit" class="btn btn-primary btn-sm" aria-label="Send feedback">
               <i class="bi bi-arrow-right" aria-hidden="true"></i>
             </button>
           </div>
         </div>
+        <div class="form-text" id="feedback-voice-note-status" role="status"></div>
       <% end %>
     <% end %>
   </div>

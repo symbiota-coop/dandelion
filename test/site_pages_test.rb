@@ -107,6 +107,48 @@ class SitePagesTest < ActiveSupport::TestCase
     assert_includes email.text, 'I love the new checkout'
   end
 
+  test 'someone records their feedback as a voice note, checks the transcript and sends it to the founder' do
+    covers_route 'POST /feedback/transcription', 'POST /feedback'
+    create_organisation
+    sign_in(@account)
+    recorded = []
+    transcribe = lambda do |audio, format:, **|
+      recorded << { size: audio.size, format: format }
+      'The new checkout is lovely'
+    end
+    emails = with_env('FOUNDER_EMAIL' => 'founder@example.com') do
+      recorded_emails do
+        OpenRouter.stub(:transcribe, transcribe) do
+          visit '/'
+          # A tone in place of a microphone, which headless Chrome hasn't got
+          page.execute_script(<<~JS)
+            navigator.mediaDevices.getUserMedia = function () {
+              var context = new AudioContext()
+              var tone = context.createOscillator()
+              var destination = context.createMediaStreamDestination()
+              tone.connect(destination)
+              tone.start()
+              return Promise.resolve(destination.stream)
+            }
+          JS
+          fill_in 'Give us feedback on Dandelion', with: 'Hello!'
+          find('button[aria-label="Record a voice note"]').click
+          assert page.has_content?('Recording 0:01')
+          find('button[aria-label="Stop recording"]').click
+          assert page.has_field?('Give us feedback on Dandelion', with: "Hello!\n\nThe new checkout is lovely")
+          find('button[aria-label="Send feedback"]').click
+          assert page.has_content?('Thank you for your feedback!')
+        end
+      end
+    end
+
+    assert_equal 1, recorded.length
+    assert_equal 'webm', recorded.first[:format]
+    assert_operator recorded.first[:size], :>, 0
+    assert_equal ['founder@example.com'], emails.last.recipients
+    assert_match(/Hello!\r?\n\r?\nThe new checkout is lovely/, emails.last.text)
+  end
+
   test 'the books and films pages list them newest first, by year' do
     covers_route 'GET /books', 'GET /films'
     LIBRARY_CACHE[:books] = [

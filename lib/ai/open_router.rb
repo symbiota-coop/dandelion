@@ -16,6 +16,10 @@ class OpenRouter
     dimensions: 1024
   }.freeze
   PROMPT_LOG_LIMIT = 10_000
+  # The audio formats transcription takes, as file extensions (MediaRecorder records webm in Chrome and Firefox and mp4,
+  # an m4a, in Safari), and the most audio it takes inline
+  TRANSCRIPTION_FORMATS = %w[webm ogg m4a aac mp3 wav flac].freeze
+  TRANSCRIPTION_MAX_BYTES = 25.megabytes
 
   class << self
     def chat(prompt, **)
