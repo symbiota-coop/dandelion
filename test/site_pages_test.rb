@@ -120,20 +120,12 @@ class SitePagesTest < ActiveSupport::TestCase
       recorded_emails do
         OpenRouter.stub(:transcribe, transcribe) do
           visit '/'
-          # A tone in place of a microphone, which headless Chrome hasn't got
-          page.execute_script(<<~JS)
-            navigator.mediaDevices.getUserMedia = function () {
-              var context = new AudioContext()
-              var tone = context.createOscillator()
-              var destination = context.createMediaStreamDestination()
-              tone.connect(destination)
-              tone.start()
-              return Promise.resolve(destination.stream)
-            }
-          JS
+          fake_microphone
           fill_in 'Give us feedback on Dandelion', with: 'Hello!'
           find('button[aria-label="Record a voice note"]').click
           assert page.has_content?('Recording 0:01')
+          # Sending now would replace the form, and the Stop button with it
+          assert page.has_css?('button[aria-label="Send feedback"][disabled]')
           find('button[aria-label="Stop recording"]').click
           assert page.has_field?('Give us feedback on Dandelion', with: "Hello!\n\nThe new checkout is lovely")
           find('button[aria-label="Send feedback"]').click
@@ -147,6 +139,37 @@ class SitePagesTest < ActiveSupport::TestCase
     assert_operator recorded.first[:size], :>, 0
     assert_equal ['founder@example.com'], emails.last.recipients
     assert_match(/Hello!\r?\n\r?\nThe new checkout is lovely/, emails.last.text)
+  end
+
+  test 'a double click on Record starts one recording, which Stop ends, microphone and all' do
+    covers_route 'POST /feedback/transcription'
+    create_organisation
+    sign_in(@account)
+    recorded = []
+    transcribe = lambda do |audio, **|
+      recorded << audio.size
+      'The new checkout is lovely'
+    end
+    OpenRouter.stub(:transcribe, transcribe) do
+      visit '/'
+      fake_microphone(hold: true)
+      # Two clicks before the browser has answered the request for the microphone
+      page.execute_script(<<~JS)
+        var button = document.querySelector('button[aria-label="Record a voice note"]')
+        button.click()
+        button.click()
+      JS
+      assert_equal 1, page.evaluate_script('window.microphoneRequests.length')
+      page.execute_script('window.microphoneRequests.forEach(function (allow) { allow() })')
+      assert page.has_content?('Recording 0:01')
+      find('button[aria-label="Stop recording"]').click
+      assert page.has_field?('Give us feedback on Dandelion', with: 'The new checkout is lovely')
+    end
+
+    assert_equal(['ended'], page.evaluate_script(<<~JS))
+      window.microphoneStreams.flatMap(function (stream) { return stream.getTracks() }).map(function (track) { return track.readyState })
+    JS
+    assert_equal 1, recorded.length
   end
 
   test 'the books and films pages list them newest first, by year' do
@@ -291,5 +314,33 @@ class SitePagesTest < ActiveSupport::TestCase
     visit '/privacy'
     assert page.has_content?('Privacy Policy')
     assert page.has_css?('#page-container.page-sidebar-minified')
+  end
+
+  private
+
+  # A tone in place of a microphone, which headless Chrome hasn't got. Each stream it gives goes in
+  # window.microphoneStreams; with hold, each request waits in window.microphoneRequests until it's called, as if the
+  # person hadn't yet answered the browser's question
+  def fake_microphone(hold: false)
+    page.execute_script(<<~JS, hold)
+      var hold = arguments[0]
+      window.microphoneStreams = []
+      window.microphoneRequests = []
+      navigator.mediaDevices.getUserMedia = function () {
+        return new Promise(function (resolve) {
+          var allow = function () {
+            var context = new AudioContext()
+            var tone = context.createOscillator()
+            var destination = context.createMediaStreamDestination()
+            tone.connect(destination)
+            tone.start()
+            window.microphoneStreams.push(destination.stream)
+            resolve(destination.stream)
+          }
+          window.microphoneRequests.push(allow)
+          if (!hold) allow()
+        })
+      }
+    JS
   end
 end

@@ -2,7 +2,8 @@
 
 // A button that records a voice note, has it transcribed (POST to its data-voice-note URL) and adds the text to the
 // textarea its data-voice-note-target names, for the person to check before they send it. Hidden where the browser
-// can't record
+// can't record. While it's waiting for the microphone, recording or transcribing, it can't start another recording and
+// its form can't be sent, which would replace the form and leave the recording running with no Stop button
 (function () {
   var MAX_MS = 5 * 60 * 1000
   var TYPES = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg']
@@ -29,7 +30,8 @@
     var $icon = $button.find('i')
     var $status = $($button.data('voice-note-status'))
     $button.data('voice-note-state', state)
-    $button.prop('disabled', state === 'transcribing')
+    $button.prop('disabled', state === 'requesting' || state === 'transcribing')
+    $button.closest('form').find('[type=submit]').prop('disabled', state !== 'idle')
     $icon.removeClass('bi-mic bi-stop-fill bi-arrow-repeat bi-spin')
     if (state === 'recording') {
       $icon.addClass('bi-stop-fill')
@@ -68,6 +70,7 @@
   }
 
   function start ($button) {
+    setState($button, 'requesting')
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
       var type = recordingType()
       var recorder = type ? new MediaRecorder(stream, { mimeType: type }) : new MediaRecorder(stream)
