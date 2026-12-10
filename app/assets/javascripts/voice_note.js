@@ -29,7 +29,7 @@
     var $icon = $button.find('i')
     var $status = $($button.data('voice-note-status'))
     $button.data('voice-note-state', state)
-    $button.prop('disabled', state === 'transcribing')
+    $button.prop('disabled', state === 'requesting' || state === 'transcribing')
     $icon.removeClass('bi-mic bi-stop-fill bi-arrow-repeat bi-spin')
     if (state === 'recording') {
       $icon.addClass('bi-stop-fill')
@@ -67,28 +67,42 @@
     })
   }
 
+  // Each recording keeps its own stream and timer, releasing them when it stops or fails. The button waits in
+  // 'requesting' while the browser asks for the microphone, so a second click can't start a second recording
   function start ($button) {
+    setState($button, 'requesting')
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      var timer
+      var release = function () {
+        clearInterval(timer)
+        stream.getTracks().forEach(function (track) { track.stop() })
+      }
       var type = recordingType()
-      var recorder = type ? new MediaRecorder(stream, { mimeType: type }) : new MediaRecorder(stream)
       var chunks = []
       var startedAt = Date.now()
-      recorder.ondataavailable = function (event) { if (event.data.size) chunks.push(event.data) }
-      recorder.onstop = function () {
-        clearInterval($button.data('voice-note-timer'))
-        stream.getTracks().forEach(function (track) { track.stop() })
-        $button.removeData('voice-note-recorder')
-        var recordedType = recorder.mimeType || type || 'audio/webm'
-        transcribe($button, new Blob(chunks, { type: recordedType }), recordedType)
+      var recorder
+      try {
+        recorder = type ? new MediaRecorder(stream, { mimeType: type }) : new MediaRecorder(stream)
+        recorder.ondataavailable = function (event) { if (event.data.size) chunks.push(event.data) }
+        recorder.onstop = function () {
+          release()
+          $button.removeData('voice-note-recorder')
+          var recordedType = recorder.mimeType || type || 'audio/webm'
+          transcribe($button, new Blob(chunks, { type: recordedType }), recordedType)
+        }
+        recorder.start()
+      } catch {
+        release()
+        showError($button, "Sorry, we couldn't record a voice note in this browser. Please type instead.")
+        return
       }
-      recorder.start()
       $button.data('voice-note-recorder', recorder)
       setState($button, 'recording', startedAt)
-      $button.data('voice-note-timer', setInterval(function () {
+      timer = setInterval(function () {
         if (Date.now() - startedAt >= MAX_MS) recorder.stop()
         else setState($button, 'recording', startedAt)
-      }, 1000))
-    }).catch(function () {
+      }, 1000)
+    }, function () {
       showError($button, 'We need access to your microphone to record a voice note.')
     })
   }
@@ -99,7 +113,7 @@
       var $button = $(this)
       var recorder = $button.data('voice-note-recorder')
       if (recorder) recorder.stop()
-      else if ($button.data('voice-note-state') !== 'transcribing') start($button)
+      else if (!$button.data('voice-note-state') || $button.data('voice-note-state') === 'idle') start($button)
     })
     // Buttons start hidden, and show once we know the browser can record
     $('[data-voice-note]').show()
