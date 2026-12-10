@@ -120,17 +120,7 @@ class SitePagesTest < ActiveSupport::TestCase
       recorded_emails do
         OpenRouter.stub(:transcribe, transcribe) do
           visit '/'
-          # A tone in place of a microphone, which headless Chrome hasn't got
-          page.execute_script(<<~JS)
-            navigator.mediaDevices.getUserMedia = function () {
-              var context = new AudioContext()
-              var tone = context.createOscillator()
-              var destination = context.createMediaStreamDestination()
-              tone.connect(destination)
-              tone.start()
-              return Promise.resolve(destination.stream)
-            }
-          JS
+          fake_microphone
           fill_in 'Give us feedback on Dandelion', with: 'Hello!'
           find('button[aria-label="Record a voice note"]').click
           assert page.has_content?('Recording 0:01')
@@ -147,6 +137,57 @@ class SitePagesTest < ActiveSupport::TestCase
     assert_operator recorded.first[:size], :>, 0
     assert_equal ['founder@example.com'], emails.last.recipients
     assert_match(/Hello!\r?\n\r?\nThe new checkout is lovely/, emails.last.text)
+  end
+
+  test "someone can't send their feedback while a voice note is recording, so they can still stop it and send the transcript" do
+    covers_route 'POST /feedback/transcription', 'POST /feedback'
+    create_organisation
+    sign_in(@account)
+    transcribe = ->(_audio, **) { 'The new checkout is lovely' }
+    emails = with_env('FOUNDER_EMAIL' => 'founder@example.com') do
+      recorded_emails do
+        OpenRouter.stub(:transcribe, transcribe) do
+          visit '/'
+          fake_microphone
+          fill_in 'Give us feedback on Dandelion', with: 'Hello!'
+          find('button[aria-label="Record a voice note"]').click
+          assert page.has_content?('Recording 0:01')
+          assert page.has_css?('button[aria-label="Send feedback"][disabled]')
+          # As pressing Enter in a field would, past the disabled button
+          page.execute_script("document.getElementById('feedback-textarea').form.requestSubmit()")
+          find('button[aria-label="Stop recording"]').click
+          assert page.has_field?('Give us feedback on Dandelion', with: "Hello!\n\nThe new checkout is lovely")
+          find('button[aria-label="Send feedback"]').click
+          assert page.has_content?('Thank you for your feedback!')
+        end
+      end
+    end
+
+    assert_equal 1, emails.length
+    assert_match(/Hello!\r?\n\r?\nThe new checkout is lovely/, emails.first.text)
+  end
+
+  test 'a voice note whose form leaves the page stops recording, and its audio is never sent' do
+    create_organisation
+    sign_in(@account)
+    recorded = []
+    transcribe = lambda do |audio, **|
+      recorded << audio.size
+      'The new checkout is lovely'
+    end
+    OpenRouter.stub(:transcribe, transcribe) do
+      visit '/'
+      fake_microphone
+      fill_in 'Give us feedback on Dandelion', with: 'Hello!'
+      find('button[aria-label="Record a voice note"]').click
+      assert page.has_content?('Recording 0:01')
+      assert_equal 'live', page.evaluate_script('window.fakeMicrophone.getTracks()[0].readyState')
+      page.execute_script("document.getElementById('feedback-textarea').form.remove()")
+      wait_until('the microphone is still recording') { page.evaluate_script('window.fakeMicrophone.getTracks()[0].readyState') == 'ended' }
+      wait_until('a request is still in flight') { page.evaluate_script('jQuery.active').zero? }
+    end
+
+    assert_empty recorded
   end
 
   test 'the books and films pages list them newest first, by year' do
@@ -291,5 +332,22 @@ class SitePagesTest < ActiveSupport::TestCase
     visit '/privacy'
     assert page.has_content?('Privacy Policy')
     assert page.has_css?('#page-container.page-sidebar-minified')
+  end
+
+  private
+
+  # A tone in place of a microphone, which headless Chrome hasn't got, its stream kept as window.fakeMicrophone
+  def fake_microphone
+    page.execute_script(<<~JS)
+      navigator.mediaDevices.getUserMedia = function () {
+        var context = new AudioContext()
+        var tone = context.createOscillator()
+        var destination = context.createMediaStreamDestination()
+        tone.connect(destination)
+        tone.start()
+        window.fakeMicrophone = destination.stream
+        return Promise.resolve(destination.stream)
+      }
+    JS
   end
 end
