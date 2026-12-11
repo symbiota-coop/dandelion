@@ -172,6 +172,55 @@ class SitePagesTest < ActiveSupport::TestCase
     assert_equal 1, recorded.length
   end
 
+  test "someone who doesn't answer the browser's question about the microphone can cancel and send what they typed" do
+    covers_route 'POST /feedback'
+    create_organisation
+    sign_in(@account)
+    recorded = []
+    transcribe = lambda do |audio, **|
+      recorded << audio.size
+      'The new checkout is lovely'
+    end
+    emails = with_env('FOUNDER_EMAIL' => 'founder@example.com') do
+      recorded_emails do
+        OpenRouter.stub(:transcribe, transcribe) do
+          visit '/'
+          fake_microphone(hold: true)
+          page.execute_script(<<~JS)
+            window.mediaRecorders = 0
+            window.MediaRecorder = class extends window.MediaRecorder {
+              constructor (...args) { super(...args); window.mediaRecorders++ }
+            }
+          JS
+          fill_in 'Give us feedback on Dandelion', with: 'I love the new checkout'
+          find('button[aria-label="Record a voice note"]').click
+          assert page.has_content?('Waiting for your microphone')
+          assert page.has_css?('button[aria-label="Send feedback"][disabled]')
+          click_on 'Cancel'
+          assert page.has_css?('button[aria-label="Send feedback"]:not([disabled])')
+          assert page.has_css?('button[aria-label="Record a voice note"]:not([disabled])')
+          assert page.has_no_content?('Waiting for your microphone')
+          find('button[aria-label="Send feedback"]').click
+          assert page.has_content?('Thank you for your feedback!')
+
+          # They answer the browser's question after all: the microphone is let go, and nothing is recorded
+          assert_equal 1, page.evaluate_script('window.microphoneRequests.length')
+          page.execute_script('window.microphoneRequests.forEach(function (allow) { allow() })')
+          Timeout.timeout(5) do
+            sleep 0.05 until page.evaluate_script(<<~JS) == ['ended']
+              window.microphoneStreams.flatMap(function (stream) { return stream.getTracks() }).map(function (track) { return track.readyState })
+            JS
+          end
+          assert_equal 0, page.evaluate_script('window.mediaRecorders')
+        end
+      end
+    end
+
+    assert_equal 1, emails.length
+    assert_includes emails.first.text, 'I love the new checkout'
+    assert_equal [], recorded
+  end
+
   test 'the books and films pages list them newest first, by year' do
     covers_route 'GET /books', 'GET /films'
     LIBRARY_CACHE[:books] = [

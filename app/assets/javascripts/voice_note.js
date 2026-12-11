@@ -3,7 +3,9 @@
 // A button that records a voice note, has it transcribed (POST to its data-voice-note URL) and adds the text to the
 // textarea its data-voice-note-target names, for the person to check before they send it. Hidden where the browser
 // can't record. While it's waiting for the microphone, recording or transcribing, it can't start another recording and
-// its form can't be sent, which would replace the form and leave the recording running with no Stop button
+// its form can't be sent, which would replace the form and leave the recording running with no Stop button. The browser
+// may wait as long as it likes for the person to answer its question about the microphone, so while it does, a Cancel
+// button gives them their form back; the microphone, if they then allow it, is let go at once
 (function () {
   var MAX_MS = 5 * 60 * 1000
   var TYPES = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg']
@@ -41,6 +43,12 @@
       $icon.addClass('bi-arrow-repeat bi-spin')
       $button.attr('aria-label', 'Transcribing')
       $status.text('Transcribing…')
+    } else if (state === 'requesting') {
+      $icon.addClass('bi-mic')
+      $button.attr('aria-label', 'Record a voice note')
+      $status.text('Waiting for your microphone… ').append(
+        $('<button type="button" class="btn btn-outline-secondary btn-sm">Cancel</button>').on('click', function () { cancel($button) })
+      )
     } else {
       $icon.addClass('bi-mic')
       $button.attr('aria-label', 'Record a voice note')
@@ -69,9 +77,25 @@
     })
   }
 
+  // Gives up waiting for the microphone: the request can't be withdrawn, so if it's allowed later, start() lets it go
+  function cancel ($button) {
+    var request = $button.data('voice-note-request')
+    if (!request) return
+    request.cancelled = true
+    $button.removeData('voice-note-request')
+    setState($button, 'idle')
+  }
+
   function start ($button) {
+    var request = { cancelled: false }
+    $button.data('voice-note-request', request)
     setState($button, 'requesting')
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      if (request.cancelled) {
+        stream.getTracks().forEach(function (track) { track.stop() })
+        return
+      }
+      $button.removeData('voice-note-request')
       var type = recordingType()
       var recorder = type ? new MediaRecorder(stream, { mimeType: type }) : new MediaRecorder(stream)
       var chunks = []
@@ -92,6 +116,8 @@
         else setState($button, 'recording', startedAt)
       }, 1000))
     }).catch(function () {
+      if (request.cancelled) return
+      $button.removeData('voice-note-request')
       showError($button, 'We need access to your microphone to record a voice note.')
     })
   }
