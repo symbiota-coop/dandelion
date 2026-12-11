@@ -9,7 +9,7 @@ class StatsPagesTest < ActiveSupport::TestCase
 
   PAGES = %w[
     /stats/charts /stats/comments /stats/contributions /stats/delivery /stats/donations /stats/files /stats/icons /stats/images /stats/messages
-    /stats/openrouter /stats/orders /stats/organisations /stats/packages /stats/packages?tab=frontend
+    /stats/openrouter /stats/orders /stats/organisations /stats/ownership /stats/packages /stats/packages?tab=frontend
     /stats/packages?tab=npm /stats/packages?tab=actions /stats/referrals /stats/routes /stats/sentry_spans /stats/spring_clean /stats/transactions
     /stats/traces
   ].freeze

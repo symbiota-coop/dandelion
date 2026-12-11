@@ -16,6 +16,15 @@ Dandelion::App.controller do
     erb :'stats/contributions'
   end
 
+  get '/stats/ownership' do
+    # The multiple and the raise can be tried out; anything that isn't a sensible number gets the default
+    multiple = params[:multiple].to_f
+    raise_amount = params[:raise].to_i
+    @plan = OwnershipPlan.from_fragment(multiple: multiple.between?(1, 20) ? multiple : OwnershipPlan::DEFAULT_MULTIPLE,
+                                        raise_amount: raise_amount.positive? ? raise_amount : OwnershipPlan::DEFAULT_RAISE)
+    erb :'stats/ownership'
+  end
+
   get '/stats/feedback' do
     @event_feedbacks = EventFeedback.includes(:account, event: :organisation).order('created_at desc')
     @event_feedbacks = @event_feedbacks.and(:id.in => EventFeedback.search(params[:q], @event_feedbacks).pluck(:id)) if params[:q]

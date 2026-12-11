@@ -1,0 +1,397 @@
+<%
+  plan = @plan
+  kr = ->(amount, rounding = -3) { "#{number_with_delimiter(amount.round(rounding).to_i)} kr" }
+  million_kr = ->(amount) { "#{format('%.1f', amount / 1_000_000.0)} million kr" }
+  percent = ->(share, digits = 0) { "#{format("%.#{digits}f", share * 100)}%" }
+%>
+
+<p class="lead">
+  How 5–10 friends can buy B shares in the company behind Dandelion, while the founder keeps voting control and a salary at the state-tax threshold.
+  Their money funds a buffer that pays the salary until Dandelion's revenue covers it, and they're paid back in dividends, as no sale is planned.
+</p>
+<p class="text-body-secondary">
+  Worked out from Dandelion's monthly revenue (<a href="/stats/contributions">Contributions</a>: Stripe charges and Connect application fees, after Stripe's fees) at <%= format('%.2f', plan.kr_per_pound) %> kr per pound, with 2026 Swedish tax figures.
+  Not legal or tax advice: a corporate lawyer and an accountant should review every term before signing.
+</p>
+
+<% if plan.enough_data? %>
+  <%
+    month_dates = plan.months.map { |label, _| Date.parse("1 #{label}") }
+    projected = plan.projected_monthly_revenue(24)
+    projected_labels = (1..24).map { |n| MonthlyContributionsCalculator.month_label(month_dates.last >> n) }
+    break_even_months = plan.months_to_break_even
+    break_even_month = MonthlyContributionsCalculator.month_label(month_dates.last >> break_even_months) if break_even_months&.positive?
+    raise_options = (OwnershipPlan::RAISE_OPTIONS | [plan.raise_amount]).sort
+    multiples = (OwnershipPlan::MULTIPLES | [plan.multiple]).sort
+    growths = (OwnershipPlan::GROWTHS | [plan.growth]).sort
+  %>
+
+  <% form_tag '', method: 'get', class: 'searchForm form-inline mb-3' do %>
+    <div class="form-group">
+      <label for="multiple">Revenue multiple</label>
+      <%= number_field_tag :multiple, id: 'multiple', value: plan.multiple, step: 0.5, min: 1, max: 20, class: 'form-control mx-1' %>
+    </div>
+    <div class="form-group">
+      <label for="raise">Raise (kr)</label>
+      <%= number_field_tag :raise, id: 'raise', value: plan.raise_amount, step: 50_000, min: 50_000, class: 'form-control mx-1' %>
+    </div>
+    <%= submit_tag 'Update', class: 'btn btn-primary' %>
+  <% end %>
+
+  <div class="row" id="ownership-figures">
+    <% [
+         ['Revenue', "#{kr.call(plan.revenue)} a year", "#{kr.call(plan.revenue / 12)} a month over the last 3 months"],
+         ['Growth', percent.call(plan.growth_last_12_months || 0), 'Last 12 months on the 12 before'],
+         ['Valuation', million_kr.call(plan.valuation), "#{format('%g', plan.multiple)} × next year's revenue"],
+         ['Friends own', percent.call(plan.friends_share, 1), "For a raise of #{kr.call(plan.raise_amount)}"]
+       ].each do |title, value, detail| %>
+      <div class="col-sm-6 col-xl-3 mb-3">
+        <div class="card h-100">
+          <div class="card-body">
+            <p class="text-body-secondary mb-1"><%= title %></p>
+            <h4 class="mb-1"><%= value %></h4>
+            <p class="mb-0 small"><%= detail %></p>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <h2 class="mt-4">Revenue and costs</h2>
+  <p>
+    Costs are about <%= kr.call(plan.costs / 12) %> a month: the founder's salary at the brytpunkt with employer contributions (<%= kr.call(plan.salary_cost) %> a year) and running costs of <%= kr.call(OwnershipPlan::RUNNING_COSTS_MONTHLY) %> a month.
+    <% if break_even_month %>
+      At <%= percent.call(plan.growth) %> growth, revenue covers them in about <%= pluralize(break_even_months, 'month') %>, by <%= break_even_month %>. Until then the buffer pays the gap, <%= kr.call(plan.gap) %> a year now.
+    <% elsif plan.gap.positive? %>
+      Revenue isn't growing, so it won't cover them without the buffer.
+    <% else %>
+      Revenue already covers them.
+    <% end %>
+  </p>
+  <div class="card mb-4">
+    <div class="card-body">
+      <div style="height: 24rem">
+        <canvas id="ownership-revenue-chart"></canvas>
+      </div>
+    </div>
+  </div>
+  <script>
+    $(function () {
+      var actual = <%== plan.monthly_revenue_kr.map(&:last).to_json %>
+      var projected = <%== projected.to_json %>
+      var labels = <%== (plan.months.map(&:first) + projected_labels).to_json %>
+      var monthlyCosts = <%== (plan.costs / 12).round.to_json %>
+      function formatKr (value) {
+        return Math.round(value || 0).toLocaleString('en-GB') + ' kr'
+      }
+      new Chart(document.getElementById('ownership-revenue-chart'), {
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              type: 'bar',
+              label: 'Revenue',
+              data: actual.concat(projected.map(function () { return null })),
+              backgroundColor: cssColor('var(--theme-500)')
+            },
+            {
+              type: 'line',
+              label: <%== "Projected at #{percent.call(plan.growth)} growth".to_json %>,
+              data: actual.map(function (value, index) { return index === actual.length - 1 ? value : null }).concat(projected),
+              borderColor: cssColor('var(--theme-500)'),
+              borderDash: [6, 4],
+              pointRadius: 0,
+              fill: false
+            },
+            {
+              type: 'line',
+              label: 'Costs',
+              data: labels.map(function () { return monthlyCosts }),
+              borderColor: cssColor('var(--color-red-500)'),
+              pointRadius: 0,
+              fill: false
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom' },
+            tooltip: { callbacks: { label: function (context) { return context.dataset.label + ': ' + formatKr(context.parsed.y) } } }
+          },
+          scales: { y: { beginAtZero: true, ticks: { callback: function (value) { return formatKr(value) } } } }
+        }
+      })
+    })
+  </script>
+
+  <h2 class="mt-4">Valuation</h2>
+  <p>
+    Dandelion is valued at <%= million_kr.call(plan.valuation) %> before the new money: <%= format('%g', plan.multiple) %> times the revenue expected over the next 12 months.
+    This is a forward revenue multiple, the usual way to value growing software companies.
+  </p>
+  <p class="lead"><code>V = m × R₀ × (1 + g)</code></p>
+  <table class="table" id="ownership-valuation">
+    <thead>
+      <tr>
+        <th>Term</th>
+        <th>Meaning</th>
+        <th>Today</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>R₀</td>
+        <td>Revenue a year: the last 3 months' revenue × 4 (<%= m(plan.last_three_months_pounds.round, 'GBP') %> in <%= plan.months.last(3).first.first %> to <%= plan.months.last.first %>)</td>
+        <td><%= kr.call(plan.revenue) %></td>
+      </tr>
+      <tr>
+        <td>g</td>
+        <td>Growth over the next 12 months: the last 12 months' growth (<%= m(plan.last_12_months_pounds.round, 'GBP') %> on <%= m(plan.previous_12_months_pounds.round, 'GBP') %>), at most <%= percent.call(OwnershipPlan::MAX_GROWTH) %></td>
+        <td><%= percent.call(plan.growth) %></td>
+      </tr>
+      <tr>
+        <td>R₀ × (1 + g)</td>
+        <td>Revenue expected over the next 12 months</td>
+        <td><%= kr.call(plan.revenue_after(1)) %></td>
+      </tr>
+      <tr>
+        <td>m</td>
+        <td>Revenue multiple: small private software companies usually sell for roughly 2–6 times a year's revenue. It's kept low as the shares can't easily be sold, Dandelion depends on one person, and costs still exceed revenue</td>
+        <td><%= format('%g', plan.multiple) %></td>
+      </tr>
+      <tr>
+        <td>V</td>
+        <td>Valuation before the new money (pre-money)</td>
+        <td><%= million_kr.call(plan.valuation) %></td>
+      </tr>
+    </tbody>
+  </table>
+  <p>How the valuation depends on growth and the multiple:</p>
+  <table class="table" id="ownership-sensitivity">
+    <thead>
+      <tr>
+        <th>Growth</th>
+        <th>Revenue next 12 months</th>
+        <% multiples.each do |multiple| %>
+          <th>m = <%= format('%g', multiple) %></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% growths.each do |growth| %>
+        <tr class="<%= 'table-active' if growth == plan.growth %>">
+          <td><%= percent.call(growth) %><%= ' (last 12 months)' if growth == plan.growth %></td>
+          <td><%= million_kr.call(plan.revenue_after(1, growth)) %></td>
+          <% multiples.each do |multiple| %>
+            <td><%= million_kr.call(plan.valuation(multiple, growth)) %></td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <h2 class="mt-4">Shares and votes</h2>
+  <p>
+    The founder holds A shares with <%= OwnershipPlan::VOTES_PER_A_SHARE %> votes each and the friends B shares with 1 vote each, the most Swedish company law allows. Both classes get the same dividend per share.
+    For a raise of <%= kr.call(plan.raise_amount) %>, the friends own <%= percent.call(plan.friends_share, 1) %> of the shares and the founder keeps <%= percent.call(plan.founder_votes, 1) %> of the votes.
+  </p>
+  <div class="card mb-4">
+    <div class="card-body">
+      <div style="height: 10rem">
+        <canvas id="ownership-shares-chart"></canvas>
+      </div>
+    </div>
+  </div>
+  <script>
+    $(function () {
+      new Chart(document.getElementById('ownership-shares-chart'), {
+        type: 'bar',
+        data: {
+          labels: ['Shares', 'Votes'],
+          datasets: [
+            { label: 'Founder (A shares)', data: <%== [plan.founder_share, plan.founder_votes].map { |share| (share * 100).round(1) }.to_json %>, backgroundColor: cssColor('var(--theme-500)') },
+            { label: 'Friends (B shares)', data: <%== [plan.friends_share, 1 - plan.founder_votes].map { |share| (share * 100).round(1) }.to_json %>, backgroundColor: cssColor('var(--color-yellow-500)') }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom' },
+            tooltip: { callbacks: { label: function (context) { return context.dataset.label + ': ' + context.parsed.x + '%' } } }
+          },
+          scales: { x: { stacked: true, max: 100, ticks: { callback: function (value) { return value + '%' } } }, y: { stacked: true } }
+        }
+      })
+    })
+  </script>
+  <ul>
+    <li><strong>Keep friends below a third of the shares:</strong> changes to the articles and directed share issues need two-thirds of both the votes cast and the shares represented, so the raise must stay below half the valuation (<%= kr.call(plan.max_raise) %>).</li>
+    <li><strong>Set up before any sale:</strong> add the A/B classes to the articles while the founder owns 100%, then convert the founder's shares to A shares.</li>
+    <li><strong>Minority rights:</strong> some rights in aktiebolagslagen depend on shares, not votes, such as demanding a minimum dividend, so they stay with the friends whatever the voting ratio.</li>
+  </ul>
+
+  <h2 class="mt-4">Raising money</h2>
+  <p>
+    The company issues new B shares to the friends at the valuation, and the money is earmarked to pay the founder's salary when revenue falls short, plus an operating reserve.
+    It's a private offer to named friends: a private AB may not offer shares to the public. Subscribers may qualify for the investor deduction (investeraravdrag).
+  </p>
+  <table class="table" id="ownership-raises">
+    <thead>
+      <tr>
+        <th>Raise</th>
+        <th>Friends' shares</th>
+        <th>Founder's shares</th>
+        <th>Founder's votes</th>
+        <th>Years of today's gap covered</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% raise_options.each do |amount| %>
+        <tr class="<%= 'table-active' if amount == plan.raise_amount %>">
+          <td><%= kr.call(amount) %></td>
+          <td><%= percent.call(plan.friends_share(amount), 1) %></td>
+          <td><%= percent.call(plan.founder_share(amount), 1) %></td>
+          <td><%= percent.call(plan.founder_votes(amount), 1) %></td>
+          <td><%= plan.years_covered(amount) ? format('%.1f', plan.years_covered(amount)) : '–' %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <h2 class="mt-4">Where revenue goes</h2>
+  <p>
+    Each year's revenue pays, in order: running costs, the founder's salary (from the buffer when revenue falls short), refilling the buffer and an operating reserve of 3–6 months of costs, then dividends of at least [50]% of what's left, to all shareholders by how many shares they hold.
+    Dividends are never paid from the buffer, only from distributable equity, and under the prudence rule (försiktighetsregeln).
+  </p>
+  <div class="card mb-4">
+    <div class="card-body">
+      <div style="height: 22rem">
+        <canvas id="ownership-waterfall-chart"></canvas>
+      </div>
+    </div>
+  </div>
+  <%
+    years = { 'Today (R₀)' => plan.revenue, 'Next 12 months' => plan.revenue_after(1), 'Year two' => plan.revenue_after(2) }
+    from_revenue_running = years.values.map { |revenue| [revenue, plan.running_costs].min.round }
+    from_revenue_salary = years.values.map { |revenue| (revenue - plan.running_costs).clamp(0, plan.salary_cost).round }
+    from_buffer = years.values.map { |revenue| [plan.costs - revenue, 0].max.round }
+    profit = years.values.map { |revenue| [revenue - plan.costs, 0].max.round }
+  %>
+  <script>
+    $(function () {
+      function formatKr (value) {
+        return Math.round(value || 0).toLocaleString('en-GB') + ' kr'
+      }
+      new Chart(document.getElementById('ownership-waterfall-chart'), {
+        type: 'bar',
+        data: {
+          labels: <%== years.keys.to_json %>,
+          datasets: [
+            { label: 'Running costs', data: <%== from_revenue_running.to_json %>, backgroundColor: cssColor('var(--color-lavender-400)') },
+            { label: 'Salary from revenue', data: <%== from_revenue_salary.to_json %>, backgroundColor: cssColor('var(--theme-500)') },
+            { label: 'Salary from the buffer', data: <%== from_buffer.to_json %>, backgroundColor: cssColor('var(--color-red-300)') },
+            { label: 'Profit before tax', data: <%== profit.to_json %>, backgroundColor: cssColor('var(--color-yellow-500)') }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom' },
+            tooltip: { callbacks: { label: function (context) { return context.dataset.label + ': ' + formatKr(context.parsed.y) } } }
+          },
+          scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true, ticks: { callback: function (value) { return formatKr(value) } } } }
+        }
+      })
+    })
+  </script>
+  <p>
+    In year two, if growth holds, a 50% payout of profit after corporate tax would pay the friends about <%= kr.call(plan.friends_dividend_after(2)) %>, or <%= percent.call(plan.friends_dividend_after(2) / plan.raise_amount, 1) %> of what they put in.
+  </p>
+
+  <h2 class="mt-4">Founder salary</h2>
+  <ul>
+    <li><strong>Amount:</strong> the brytpunkt for state income tax Skatteverket publishes each year (<%= kr.call(OwnershipPlan::BRYTPUNKT, 0) %> in 2026), so it needs no yearly renegotiation.</li>
+    <li><strong>Buffer floor:</strong> if the buffer falls below a year of salary cost (<%= kr.call(plan.salary_cost) %>), the salary becomes the lower of the brytpunkt and operating profit before the salary, less the reserve, divided by <%= 1 + OwnershipPlan::EMPLOYER_CONTRIBUTIONS %>.</li>
+    <li><strong>Payroll:</strong> the board sets the monthly salary each quarter and settles any difference once the annual accounts are adopted. No dividend is proposed for a year until its salary is paid in full.</li>
+    <li><strong>Also covered:</strong> pension contributions, benefits and expenses, so profit can't leave the company outside the agreed order.</li>
+  </ul>
+
+  <h2 class="mt-4">Other shareholder agreement terms</h2>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Term</th>
+        <th>What it does</th>
+        <th>Where it lives</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% [
+           ['Pre-emption (förköps- or hembudsförbehåll)', 'Shares offered for sale go to existing shareholders first', 'Articles of association'],
+           ['Buyback price', "A shareholder who wants out can sell at the valuation formula's price per share, from the latest revenue figures", 'Shareholder agreement'],
+           ['Information rights', "Annual report plus a yearly update on Dandelion's revenue, costs and growth", 'Shareholder agreement'],
+           ['Board', 'Founder as sole board member, or investors can name an observer', 'Articles and agreement'],
+           ['Founder leaving or incapacity', 'What happens to the A shares, the salary, control and the running of Dandelion, including who could keep it running with access to the code and hosting', 'Shareholder agreement'],
+           ['Sale of the company', 'Process if the founder ever wants to sell after all, with tag-along for investors', 'Shareholder agreement'],
+           ['Disputes', 'Mediation first, then arbitration or court', 'Shareholder agreement']
+         ].each do |term, what, place| %>
+        <tr>
+          <td><%= term %></td>
+          <td><%= what %></td>
+          <td><%= place %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <h2 class="mt-4">Tax notes</h2>
+  <p>
+    A salary up to the brytpunkt, then dividends taxed at 20% within the founder's low-taxed room, is the cheapest mix under the 3:12 rules. Passive friends are normally outside 3:12, and pay about 25% on dividends from unlisted shares. Approximate, assuming the founder lives in Stockholm.
+  </p>
+  <table class="table" id="ownership-tax">
+    <tbody>
+      <tr>
+        <td>Brytpunkt (state tax starts above this salary)</td>
+        <td><%= kr.call(OwnershipPlan::BRYTPUNKT, 0) %> a year</td>
+      </tr>
+      <tr>
+        <td>Salary cost with employer contributions (<%= percent.call(OwnershipPlan::EMPLOYER_CONTRIBUTIONS, 2) %>)</td>
+        <td><%= kr.call(plan.salary_cost) %> a year</td>
+      </tr>
+      <tr>
+        <td>Base amount for 20% dividend tax (grundbelopp), split across all shares</td>
+        <td><%= kr.call(OwnershipPlan::GRUNDBELOPP, 0) %> a year</td>
+      </tr>
+      <tr>
+        <td>Founder's low-taxed dividend room at <%= percent.call(plan.founder_share) %> of the shares</td>
+        <td><%= kr.call(plan.founder_low_taxed_room) %> a year, <%= kr.call(plan.founder_low_taxed_room * 0.8) %> after tax</td>
+      </tr>
+      <tr>
+        <td>Profit after salary and running costs to fill it (<%= percent.call(OwnershipPlan::CORPORATE_TAX, 1) %> corporate tax)</td>
+        <td><%= kr.call(plan.profit_for_low_taxed_room) %>, from revenue of <%= kr.call(plan.costs + plan.profit_for_low_taxed_room) %> a year</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="text-body-secondary">
+    Sources:
+    <a target="_blank" href="https://www.skatteverket.se/privat/skatter/beloppochprocent/2026.4.1522bf3f19aea8075ba89.html">Skatteverket, amounts and rates 2026</a> ·
+    <a target="_blank" href="https://www.forvismazars.com/se/en/insights/nyheter-artiklar/forvis-mazars-newsletter/riksdagen-har-beslutat-de-nya-3-12-reglerna">Forvis Mazars on the new 3:12 rules</a>
+  </p>
+
+  <h2 class="mt-4">Open decisions</h2>
+  <ul>
+    <li><strong>Valuation inputs:</strong> the revenue multiple and the growth figure.</li>
+    <li><strong>Raise size:</strong> below <%= kr.call(plan.max_raise) %> at today's valuation.</li>
+    <li><strong>Buffer floor and reserve:</strong> the levels that trigger the profit-based salary and that must be kept before dividends.</li>
+    <li><strong>Payout ratio:</strong> the minimum share of profit paid out, for example 50–75%. Shareholders with at least 10% can demand a minority dividend of about half the year's profit, capped at 5% of equity, so it should be at least that.</li>
+  </ul>
+<% else %>
+  <p class="text-body-secondary">
+    This needs <%= OwnershipPlan::MONTHS_NEEDED %> complete months of revenue in <a href="/stats/contributions">Contributions</a>, and has <%= plan.months.length %>.
+  </p>
+<% end %>
