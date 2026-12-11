@@ -2,8 +2,10 @@
 
 // A button that records a voice note, has it transcribed (POST to its data-voice-note URL) and adds the text to the
 // textarea its data-voice-note-target names, for the person to check before they send it. Hidden where the browser
-// can't record. While it's waiting for the microphone, recording or transcribing, it can't start another recording and
-// its form can't be sent, which would replace the form and leave the recording running with no Stop button
+// can't record. While it's waiting for the microphone, recording or transcribing, it can't start another recording.
+// While it's recording or transcribing its form can't be sent, which would replace the form and leave the recording
+// running with no Stop button. While it's waiting for the microphone the form can still be sent, as the browser may wait
+// as long as it likes for an answer: if the microphone is allowed once the form has gone, it's let go at once
 (function () {
   var MAX_MS = 5 * 60 * 1000
   var TYPES = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg']
@@ -31,7 +33,7 @@
     var $status = $($button.data('voice-note-status'))
     $button.data('voice-note-state', state)
     $button.prop('disabled', state === 'requesting' || state === 'transcribing')
-    $button.closest('form').find('[type=submit]').prop('disabled', state !== 'idle')
+    $button.closest('form').find('[type=submit]').prop('disabled', state === 'recording' || state === 'transcribing')
     $icon.removeClass('bi-mic bi-stop-fill bi-arrow-repeat bi-spin')
     if (state === 'recording') {
       $icon.addClass('bi-stop-fill')
@@ -41,6 +43,10 @@
       $icon.addClass('bi-arrow-repeat bi-spin')
       $button.attr('aria-label', 'Transcribing')
       $status.text('Transcribing…')
+    } else if (state === 'requesting') {
+      $icon.addClass('bi-mic')
+      $button.attr('aria-label', 'Record a voice note')
+      $status.text('Waiting for your microphone…')
     } else {
       $icon.addClass('bi-mic')
       $button.attr('aria-label', 'Record a voice note')
@@ -72,6 +78,11 @@
   function start ($button) {
     setState($button, 'requesting')
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      // The form was sent while the browser was asking
+      if (!document.body.contains($button[0])) {
+        stream.getTracks().forEach(function (track) { track.stop() })
+        return
+      }
       var type = recordingType()
       var recorder = type ? new MediaRecorder(stream, { mimeType: type }) : new MediaRecorder(stream)
       var chunks = []
