@@ -43,7 +43,7 @@ jobs:
           git_log_cmd: ${{ steps.setup.outputs.git_log_cmd }}
           review_window: ${{ steps.setup.outputs.review_window }}
 
-      - uses: anthropics/claude-code-action@79726e053e92242dd7646f03bbe761ca2a2a6aa6 # v1.0.293
+      - uses: anthropics/claude-code-action@8691f69327002595490e21392d8cf8d0308763df # v1.0.294
         if: steps.setup.outputs.has_commits == 'true'
         with:
           show_full_output: true
