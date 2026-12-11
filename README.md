@@ -8,4 +8,4 @@
 Check out the canonical install at https://dandelion.events \
 Created by [Stephen Reid](https://stephenreid.net) \
 Audited by [Greg Molnar](https://greg.molnar.io/) \
-Questions? stephen@symbiota.coop
+Questions? stephen@dandelion.events

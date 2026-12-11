@@ -7,7 +7,8 @@
 #   ruby script/gmail_mcp.rb              serves MCP over stdio
 #   ruby script/gmail_mcp.rb count QUERY  prints how many messages match a Gmail search (up to 100)
 #
-# Needs GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET and GMAIL_REFRESH_TOKEN, a refresh token with the gmail.modify scope
+# Needs GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET and GMAIL_REFRESH_TOKEN, a refresh token with the gmail.modify scope for
+# stephen@dandelion.events (script/gmail_refresh_token.rb gets one)
 require 'cgi/escape'
 require 'json'
 require 'net/http'
@@ -17,7 +18,7 @@ class Gmail
   class Error < StandardError; end
 
   API = 'https://gmail.googleapis.com/gmail/v1/users/me'.freeze
-  FROM = 'Stephen Reid <stephen@symbiota.coop>'.freeze
+  FROM = 'Stephen Reid <stephen@dandelion.events>'.freeze
   MAX_TEXT = 20_000 # characters of each message get_thread returns
   QUOTE_STYLE = 'margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex'.freeze
   # The tags the agent's HTML can keep, without attributes but for a link's http(s) or mailto href: an <img>, a
