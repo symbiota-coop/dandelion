@@ -294,9 +294,12 @@ class Event
     activity && account && activity.activityships.find_by(account: account)
   end
 
-  # Why account can't book this event (:locked, :monthly_donors_only or :members_only), or nil if they can. Admins can
-  # book a locked event: pass a block saying whether account admins it, or it's looked up
+  # Why account can't book this event (:no_organisation, :locked, :monthly_donors_only or :members_only), or nil if they
+  # can. Admins can book a locked event: pass a block saying whether account admins it, or it's looked up. An event
+  # whose organisation was deleted takes no bookings, from anyone: its page is gone, but a checkout form opened before
+  # still sends quotes and bookings
   def booking_restriction(account)
+    return :no_organisation unless organisation
     return :locked if locked? && !(block_given? ? yield : Event.admin?(self, account))
     return :monthly_donors_only if monthly_donors_only && !monthly_donor?(account)
 

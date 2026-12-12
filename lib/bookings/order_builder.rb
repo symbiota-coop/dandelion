@@ -125,12 +125,13 @@ class OrderBuilder
 
   class NotAllowed < Error
     MESSAGES = {
+      no_organisation: 'This event is not taking bookings right now.',
       locked: 'This event is not taking bookings right now.',
       monthly_donors_only: 'Only monthly donors to this organisation can book this event.',
       members_only: 'Only members can book this event.'
     }.freeze
 
-    # What Event#booking_restriction gave: :locked, :monthly_donors_only or :members_only
+    # What Event#booking_restriction gave: :no_organisation, :locked, :monthly_donors_only or :members_only
     attr_reader :restriction
 
     def initialize(restriction)

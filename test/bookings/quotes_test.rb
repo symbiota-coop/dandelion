@@ -383,6 +383,19 @@ class QuotesTest < ActiveSupport::TestCase
     post_quote(quantities: { ticket_type_id(0) => '1' })
     assert_equal 403, last_response.status
 
+    # The organisation deleted while the checkout form was open
+    @event.set(monthly_donors_only: false)
+    post_quote(quantities: { ticket_type_id(0) => '1' })
+    assert_equal 200, last_response.status
+    @organisation.destroy
+    post_quote(quantities: { ticket_type_id(0) => '1' })
+    assert_equal 403, last_response.status
+    assert_equal 'This event is not taking bookings right now.', JSON.parse(last_response.body)['error']
+    assert_nil @event.reload.organisation
+    error = assert_raises(OrderBuilder::NotAllowed) { book(@buyer, quantities: { ticket_type_id(0) => '1' }) }
+    assert_equal :no_organisation, error.restriction
+    assert_equal 0, Order.count
+
     post '/e/no-such-event/quote', ticketForm: { quantities: { ticket_type_id(0) => '1' } }
     assert_equal 404, last_response.status
   end
