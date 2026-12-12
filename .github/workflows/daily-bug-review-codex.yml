@@ -44,7 +44,7 @@ jobs:
 
       - name: Install Codex CLI
         if: steps.setup.outputs.has_commits == 'true'
-        run: npm install -g @openai/codex@latest # zizmor: ignore[adhoc-packages] -- the latest release, outside the cooldown, as new models (CODEX_MODEL) need the newest CLI
+        run: npm install -g @openai/codex@latest # zizmor: ignore[adhoc-packages] -- deliberately the latest release, exempt from the 7-day cooldown (AGENTS.md, Dependencies), as new models (CODEX_MODEL) need the newest CLI
 
       - name: Restore Codex login
         if: steps.setup.outputs.has_commits == 'true'
