@@ -5,7 +5,9 @@
 // can't record. While it's waiting for the microphone, recording or transcribing, it can't start another recording.
 // While it's recording or transcribing its form can't be sent, which would replace the form and leave the recording
 // running with no Stop button. While it's waiting for the microphone the form can still be sent, as the browser may wait
-// as long as it likes for an answer: if the microphone is allowed once the form has gone, it's let go at once
+// as long as it likes for an answer: sending it drops the request, so a microphone allowed after that is let go at once,
+// and no recording starts while the form is on its way (one can if sending it fails). A recording whose form has gone
+// is let go unheard, never sent to be transcribed
 (function () {
   var MAX_MS = 5 * 60 * 1000
   var TYPES = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg']
@@ -59,6 +61,14 @@
     $($button.data('voice-note-status')).text(message)
   }
 
+  function attached ($button) {
+    return document.body.contains($button[0])
+  }
+
+  function release (stream) {
+    stream.getTracks().forEach(function (track) { track.stop() })
+  }
+
   function transcribe ($button, blob, type) {
     setState($button, 'transcribing')
     var baseType = type.split(';')[0]
@@ -67,6 +77,7 @@
     $.ajax({ url: $button.data('voice-note'), method: 'POST', data: data, processData: false, contentType: false, dataType: 'json' }).done(function (response) {
       setState($button, 'idle')
       var textarea = document.querySelector($button.data('voice-note-target'))
+      if (!textarea) return
       textarea.value = textarea.value.trim() ? textarea.value.trim() + '\n\n' + response.text : response.text
       textarea.dispatchEvent(new Event('input', { bubbles: true }))
       textarea.focus()
@@ -76,11 +87,14 @@
   }
 
   function start ($button) {
+    // Sending the form drops this, so the request's answer can tell it's no longer wanted
+    var request = {}
+    $button.data('voice-note-request', request)
     setState($button, 'requesting')
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
-      // The form was sent while the browser was asking
-      if (!document.body.contains($button[0])) {
-        stream.getTracks().forEach(function (track) { track.stop() })
+      // The form was sent (or has gone) while the browser was asking
+      if ($button.data('voice-note-request') !== request || !attached($button)) {
+        release(stream)
         return
       }
       var type = recordingType()
@@ -90,19 +104,24 @@
       recorder.ondataavailable = function (event) { if (event.data.size) chunks.push(event.data) }
       recorder.onstop = function () {
         clearInterval($button.data('voice-note-timer'))
-        stream.getTracks().forEach(function (track) { track.stop() })
+        release(stream)
         $button.removeData('voice-note-recorder')
+        // The form has gone: what was recorded since isn't for us
+        if (!attached($button)) return
         var recordedType = recorder.mimeType || type || 'audio/webm'
         transcribe($button, new Blob(chunks, { type: recordedType }), recordedType)
       }
       recorder.start()
+      $button.removeData('voice-note-request')
       $button.data('voice-note-recorder', recorder)
       setState($button, 'recording', startedAt)
       $button.data('voice-note-timer', setInterval(function () {
-        if (Date.now() - startedAt >= MAX_MS) recorder.stop()
+        if (!attached($button) || Date.now() - startedAt >= MAX_MS) recorder.stop()
         else setState($button, 'recording', startedAt)
       }, 1000))
     }).catch(function () {
+      if ($button.data('voice-note-request') !== request) return
+      $button.removeData('voice-note-request')
       showError($button, 'We need access to your microphone to record a voice note.')
     })
   }
@@ -113,7 +132,17 @@
       var $button = $(this)
       var recorder = $button.data('voice-note-recorder')
       if (recorder) recorder.stop()
-      else if ($button.data('voice-note-state') !== 'transcribing') start($button)
+      // pagelets.js marks a form submitting until its POST is answered
+      else if ($button.data('voice-note-state') !== 'transcribing' && !$button.closest('form').data('submitting')) start($button)
+    })
+    // Sending the form drops a request for the microphone that hasn't been answered
+    $(document).on('submit', 'form', function () {
+      $(this).find('[data-voice-note]').each(function () {
+        var $button = $(this)
+        if (!$button.data('voice-note-request')) return
+        $button.removeData('voice-note-request')
+        setState($button, 'idle')
+      })
     })
     // Buttons start hidden, and show once we know the browser can record
     $('[data-voice-note]').show()
