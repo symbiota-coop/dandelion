@@ -1,0 +1,166 @@
+name: Videos
+
+# Each month, makes the how-to videos again from the tour tests (test/tours, with CREATE_VIDEO: VideoNarrationHelpers),
+# so they show the app as it is now, and opens a pull request with them, or updates the one already open, on the videos
+# branch, which each run rebuilds from master. Run workflow makes them at once.
+#
+# Auth: the OPENAI_API_KEY secret, for the narration (OpenAI's text to speech). The workflow's own token opens the pull
+# request, so CI doesn't run on it, which it needn't for videos alone
+#
+# Two jobs: the record job runs the app and Chrome with the OpenAI key and a read-only token, and hands on only the
+# videos. The publish job checks it got just those files, and only it can push and open the pull request
+
+concurrency:
+  group: videos
+  cancel-in-progress: false
+
+on:
+  schedule:
+    - cron: '0 3 1 * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  record:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      MONGODB_VERSION: 8.2.12
+      MONGODB_SHA256: 7489c024860eb33ee50190fba3ba75efca4a50d94265c4882de6c2d1751a9b88
+
+    steps:
+      # As in ruby.yml's test job (MongoDB's own build, under the same cache key)
+      - name: Cache MongoDB
+        id: mongodb-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/mongodb
+          key: mongodb-${{ env.MONGODB_VERSION }}-ubuntu2404-x86_64
+
+      - name: Start MongoDB
+        env:
+          CACHE_HIT: ${{ steps.mongodb-cache.outputs.cache-hit }}
+        run: |
+          if [ "$CACHE_HIT" != true ]; then
+            archive="mongodb-linux-x86_64-ubuntu2404-$MONGODB_VERSION"
+            curl --fail --silent --show-error --location "https://fastdl.mongodb.org/linux/$archive.tgz" --output "$RUNNER_TEMP/mongodb.tgz"
+            echo "$MONGODB_SHA256  $RUNNER_TEMP/mongodb.tgz" | sha256sum --check --quiet
+            mkdir -p ~/mongodb
+            tar --extract --gzip --file "$RUNNER_TEMP/mongodb.tgz" --directory ~/mongodb --strip-components 2 "$archive/bin/mongod"
+          fi
+          mkdir -p "$RUNNER_TEMP/mongodb-data"
+          ~/mongodb/mongod --dbpath "$RUNNER_TEMP/mongodb-data" --bind_ip 127.0.0.1 --port 27017 --fork --logpath "$RUNNER_TEMP/mongod.log" ||
+            { tail -n 30 "$RUNNER_TEMP/mongod.log"; exit 1; }
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Ruby
+        uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
+        with:
+          ruby-version: 4.0.10
+          bundler-cache: true
+
+      - name: Load env from .env.test.example
+        run: |
+          echo "CI=true" >> "$GITHUB_ENV"
+          grep -v '^#' .env.test.example | grep -v '^$' | while IFS='=' read -r key value; do
+            echo "$key=$value" >> "$GITHUB_ENV"
+          done
+
+      # Only restored: ruby.yml's test jobs keep it up to date
+      - name: Restore CDN files
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: tmp/cdn_cache
+          key: cdn-cache-${{ hashFiles('frontend/integrity.json', 'app/views/layouts/_head.erb') }}
+          restore-keys: cdn-cache-
+
+      # libvips for the app (as in ruby.yml), ffmpeg to make the videos
+      - name: Install libvips and ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends libvips-tools ffmpeg
+
+      # The files that make a video (not tour_test.rb, which tests the in-app tours), one at a time: each writes its
+      # video into app/assets/videos
+      - name: Make the videos
+        env:
+          CREATE_VIDEO: '1'
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          if [ -z "$OPENAI_API_KEY" ]; then
+            echo "::error::Set the OPENAI_API_KEY secret (see the top of this workflow)"
+            exit 1
+          fi
+          grep -l create_video test/tours/*_test.rb | while read -r file; do
+            bundle exec ruby -I test "$file" < /dev/null
+          done
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: videos
+          path: app/assets/videos
+          retention-days: 7
+
+  publish:
+    needs: record
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: videos
+          path: ${{ runner.temp }}/videos
+
+      # Only an .mp4 and .jpg for each tour, as plain files
+      - name: Copy in the videos
+        run: |
+          cd "$RUNNER_TEMP/videos"
+          unexpected=$(find . -mindepth 1 ! \( -type f -name '*.mp4' \) ! \( -type f -name '*.jpg' \) || true)
+          if [ -n "$unexpected" ]; then
+            echo "::error::The artifact has files it shouldn't: $unexpected"
+            exit 1
+          fi
+          for file in *; do
+            if [ ! -f "$GITHUB_WORKSPACE/test/tours/${file%.*}_test.rb" ]; then
+              echo "::error::$file is from no tour in test/tours"
+              exit 1
+            fi
+          done
+          cp -- * "$GITHUB_WORKSPACE/app/assets/videos/"
+
+      - name: Open or update the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTIFY: stephenreid321
+        run: |
+          open=$(gh pr list --head videos --state open --json number --jq '.[0].number')
+          if [ -z "$(git status --porcelain app/assets/videos)" ]; then
+            echo 'The videos are unchanged'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898231+github-actions[bot]@users.noreply.github.com'
+          git checkout -B videos
+          git add app/assets/videos
+          git commit --quiet --file - <<'EOF'
+          Make the how-to videos again from the tour tests (the videos workflow)
+          EOF
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" videos
+          body="The how-to videos made again from the tour tests (test/tours) on master, by the [videos workflow](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}). Watch them on this branch before merging."
+          if [ -z "$open" ]; then
+            gh pr create --base master --head videos --title 'Make the how-to videos again' --body "$body
+
+          @$NOTIFY New videos to review."
+          fi

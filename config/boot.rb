@@ -31,7 +31,9 @@ if RACK_ENV == 'test'
   port = (block...(block + 10)).find(&port_free)
   raise "No free port in #{block}-#{block + 9}" unless port
   ENV['PORT'] = port.to_s
-  ENV['BASE_URI'] = "http://127.0.0.1:#{ENV['PORT']}"
+  # The how-to videos (CREATE_VIDEO) show the links people will use, and Gravatar must fetch the avatar fallback from a
+  # host it can reach, so they use the canonical install's (no route redirects to BASE_URI, so the run stays local)
+  ENV['BASE_URI'] = ENV['CREATE_VIDEO'] ? 'https://dandelion.events' : "http://127.0.0.1:#{ENV['PORT']}"
 end
 
 require 'rubygems' unless defined?(Gem)
