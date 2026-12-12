@@ -1,4 +1,5 @@
 require 'rake/testtask'
+require_relative 'test_shares'
 
 # Each named by its path in test/, as test:events/hosts
 test_tasks = Dir['test/**/*_test.rb'].map { |f| f.delete_prefix('test/').delete_suffix('_test.rb') }
@@ -10,32 +11,23 @@ test_tasks.each do |t|
   end
 end
 
-# Several test files in one process, as CI runs each group of them (.github/workflows/ruby.yml):
+# Several test files in one process, as CI runs each share of them (.github/workflows/ruby.yml):
 # TEST_FILES="accounts/accounts accounts/sign_ins" rake test:files
 Rake::TestTask.new('test:files') do |test|
   test.test_files = ENV.fetch('TEST_FILES', '').split.map { |name| "test/#{name}_test.rb" }
 end
 
-# TEST_FILES split between TEST_PROCESSES (default 2) runs of test:files at once, as CI runs each group: a run is mostly
+# TEST_FILES split between TEST_PROCESSES (default 2) runs of test:files at once, as each CI test job does: a run is mostly
 # one Ruby process and one Chrome, and the runner has 4 CPUs. Each run has its own database, port and Chrome
 # (config/boot.rb), so they can't clash. Files are split by how long they took last time, from TEST_TIMES_FILE (default
-# tmp/test_times.json, which each run updates and CI caches between runs), or, with no time yet, by their number of tests
-# at the average time a test took: biggest first, each to the run with least so far. Each run's output is printed whole
-# once it's done, and the task fails if any run does.
+# tmp/test_times.json, which each run updates), or, with no time yet, by their number of tests at the average time a test
+# took (TestShares). Each run's output is printed whole once it's done, and the task fails if any run does.
 # TEST_FILES="accounts/accounts accounts/sign_ins" rake test:parallel
 task 'test:parallel' do
   times_file = ENV.fetch('TEST_TIMES_FILE', 'tmp/test_times.json')
-  times = File.exist?(times_file) ? JSON.parse(File.read(times_file)) : {}
-  tests_in = ->(path) { File.exist?(path) ? File.read(path, encoding: 'UTF-8').scan(/^\s*test\s+['"]/).length : 0 }
-  per_test = times.empty? ? 1.0 : times.values.sum / [times.keys.sum(&tests_in), 1].max
-  weights = ENV.fetch('TEST_FILES', '').split.to_h do |name|
-    path = "test/#{name}_test.rb"
-    [name, times[path] || (tests_in.call(path) * per_test)]
-  end
-  shares = Array.new([Integer(ENV.fetch('TEST_PROCESSES', '2')), weights.length].min) { [] }
-  weights.sort_by { |_name, seconds| -seconds }.each do |name, _seconds|
-    shares.min_by { |share| share.sum { |n| weights[n] } } << name
-  end
+  times = TestShares.times_from(times_file)
+  weights = TestShares.weights(ENV.fetch('TEST_FILES', '').split, times)
+  shares = TestShares.split(weights, Integer(ENV.fetch('TEST_PROCESSES', '2')))
   shares.each { |share| puts "Run of about #{share.sum { |n| weights[n] }.round}s: #{share.join(' ')}" }
 
   FileUtils.mkdir_p('tmp/test_runs')

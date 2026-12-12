@@ -11,7 +11,7 @@ on:
         description: Measure test coverage
         type: boolean
         default: false
-      # Which routes each test requests (RECORD_ROUTES, test/setup/route_recording.rb), as each group's routes-<group> artifact,
+      # Which routes each test requests (RECORD_ROUTES, test/setup/route_recording.rb), as each test job's routes-<job> artifact,
       # for finding the tests that cover a route (covers_route). Every run records them, to check each covers_route; this
       # only saves them
       record_routes:
@@ -104,8 +104,57 @@ jobs:
     - name: Test the linters
       run: script/lint --all --only lint_test
 
+  # Shares the test files between the test jobs so they take about as long as each other, by how long each file took in
+  # the last run (TestShares, test/test_shares.rb), as the slowest job sets how long CI takes. A file with no time yet (a
+  # new one) counts as its number of tests at the average time a test took. GitHub's Free plan runs 20 jobs at once
+  # across the organisation, and a push also starts lint, CodeQL's 3 and Sentry release, so there are at most 15 test
+  # jobs (TEST_SHARDS, checked by test/lint_test.rb) and they all start together
+  plan-tests:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+    - name: Git checkout
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+
+    # Plain Ruby: test/test_shares.rb needs no gems
+    - name: Install Ruby
+      uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
+      with:
+        ruby-version: 4.0.10
+        bundler: none
+
+    # Every test file's time in the last run, which the test-times job saves. A cache entry can't be overwritten, so each
+    # run saves its own and the next restores the newest (test-times-all-, as each group once had its own test-times-)
+    - name: Restore test times
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: tmp/test_times.json
+        key: test-times-all-${{ github.run_id }}
+        restore-keys: test-times-all-
+
+    - name: Share the test files between the test jobs
+      id: plan
+      env:
+        TEST_SHARDS: 15
+      run: |
+        matrix=$(ruby test/test_shares.rb "$TEST_SHARDS" tmp/test_times.json)
+        echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+        {
+          echo '### Test jobs planned'
+          echo
+          echo '| Job | Expected (s) | Files |'
+          echo '|---|---:|---|'
+          echo "$matrix" | jq -r '.[] | "| \(.shard) | \(.seconds) | \(.files) |"'
+          echo
+        } >> "$GITHUB_STEP_SUMMARY"
+
   test:
-    name: test (${{ matrix.group }})
+    name: test (${{ matrix.shard }})
+    needs: plan-tests
     runs-on: ubuntu-26.04
     # Two attempts at the tests' 10 minutes, and setting up
     timeout-minutes: 25
@@ -114,43 +163,10 @@ jobs:
       MONGODB_SHA256: 7489c024860eb33ee50190fba3ba75efca4a50d94265c4882de6c2d1751a9b88
     strategy:
       fail-fast: false
-      # Each job runs a group of test files (test/**/*_test.rb, named by their path in test/, but lint_test.rb, which the
-      # lint job runs) in one process.
-      # GitHub's Free plan runs 20 jobs at once across the organisation, and a push also starts lint, CodeQL's 3 and
-      # Sentry release, so the groups are at most 15 and all start together; each is kept under five minutes.
-      # test/lint_test.rb checks each test file is in one group, and the number of groups
+      # Each job runs its share of the test files (test/**/*_test.rb, named by their path in test/, but lint_test.rb,
+      # which the lint job runs), from the plan-tests job
       matrix:
-        include:
-          - group: accounts
-            files: accounts/accounts accounts/profile_validation accounts/sign_ins accounts/admin_sessions accounts/password_sign_in_pauses accounts/email_confirmation accounts/provider_sign_ins accounts/privacy accounts/email_search accounts/private_sessions accounts/private_session_vouches accounts/sign_out
-          - group: calendar
-            files: events/calendar events/evergreen events/listings events/card_times events/ical_dates events/listing_concurrency events/listing_busy_retry events/listing_filters events/carousel_buttons events/boosts messages/comments integrations/atproto_events events/organisation_listings gatherings/gathering_routes
-          - group: event_bookings
-            files: bookings/bookings bookings/rules events/opencollective events/feedback_permissions
-          - group: event_permissions
-            files: events/permissions events/cohost_permissions
-          - group: events
-            files: events/events events/drafts events/content_safety events/hosts events/creation events/event_images events/locked events/validations
-          - group: gathering_features
-            files: gatherings/features gatherings/rules gatherings/joining gatherings/validations
-          - group: gatherings
-            files: gatherings/gatherings gatherings/members gatherings/member_privacy notifications
-          - group: general
-            files: dadmin admin_pages_browser design images dragonfly_vips image_checks search errands record_lock sentry stats_database stats_pages organisations/activity_applications messages/markup site_pages site_routes get_writes
-          - group: integrations
-            files: admin_pages integrations/mcp integrations/mcp_checkout integrations/whatsapp integrations/zapier integrations/webhooks integrations/analytics_providers events/admin_reports events/my_events accounts/account_routes organisations/organisation_routes
-          - group: messages
-            files: messages/messages messages/pmails messages/mailer events/feedbacks events/discussions messages/pmail_sending events/daily messages/email_templates unsubscribe_links
-          - group: orders
-            files: orders/orders orders/tokens orders/admin orders/exports bookings/resales integrations/asn_blocking payments/dandelion_contributions
-          - group: organisations
-            files: organisations/organisations organisations/validations organisations/evm_payments organisations/caches organisations/followers organisations/local_groups organisations/activities organisations/calendar_imports organisations/calendar_import_updates organisations/calendar_import_luma organisations/local_group_admin organisations/admin
-          - group: payments
-            files: payments/gocardless payments/exchange_rates payments/revenue_sharing payments/mollie payments/paypal payments/stripe_connect payments/stripe_row_splitter payments/stripe_subscriptions payments/monthly_contributions orders/refunds bookings/donations organisations/payments organisations/payment_settings payments/paypal_checkout payments/stripe_charges payments/stripe_webhooks gatherings/payments messages/comment_routes
-          - group: ticket_types
-            files: bookings/ticket_types bookings/ticket_validations bookings/ticket_prices bookings/quotes bookings/waitlist bookings/discount_codes bookings/capacity_races bookings/changes_during_booking bookings/payment_minimums bookings/payment_errors events/event_admin_routes orders/ticket_admin
-          - group: tours
-            files: tours/tour tours/how_to_create_an_event tours/how_to_create_a_gathering gatherings/timetables gatherings/rotas gatherings/budget organisations/activity_admin organisations/local_group_routes
+        include: ${{ fromJSON(needs.plan-tests.outputs.matrix) }}
     steps:
     # mongod from MongoDB's own build, cached: a service container took about 17s to pull and create before the first step,
     # and docker run in the background still kept the tests waiting up to 22s. Restoring it takes a second or two, and
@@ -204,7 +220,7 @@ jobs:
           echo "$key=$value" >> "$GITHUB_ENV"
         done
 
-    # The CDN and font files browser tests are answered with (test/setup/cdn_cache.rb), so a group downloads none. Their
+    # The CDN and font files browser tests are answered with (test/setup/cdn_cache.rb), so a test job downloads none. Their
     # URLs name versions, so a cached file never goes stale; a new one is downloaded once and saved with the next key
     - name: Cache CDN files
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -213,22 +229,20 @@ jobs:
         key: cdn-cache-${{ hashFiles('frontend/integrity.json', 'app/views/layouts/_head.erb') }}
         restore-keys: cdn-cache-
 
-    # Dragonfly runs libvips (lib/dragonfly_vips.rb), which the app loads as it boots, so every group needs it. The
+    # Dragonfly runs libvips (lib/dragonfly_vips.rb), which the app loads as it boots, so every test job needs it. The
     # runner has none. libheif's HEVC decoder and encoder (HEIC) and AV1 decoder (AVIF) are plugins it only recommends
     - name: Install libvips
       run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends libvips-tools libheif-plugin-libde265 libheif-plugin-x265 libheif-plugin-dav1d
 
-    # How long each of the group's files took in its last run, which rake test:parallel splits them by, and saves after.
-    # A cache entry can't be overwritten, so each run saves its own and the next restores the newest; files with no time
-    # yet are split by their number of tests
-    - name: Cache test times
-      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+    # How long each file took in the last run, which rake test:parallel splits the job's files by, as plan-tests did
+    - name: Restore test times
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: tmp/test_times.json
-        key: test-times-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
-        restore-keys: test-times-${{ matrix.group }}-
+        key: test-times-all-${{ github.run_id }}
+        restore-keys: test-times-all-
 
-    # A failing test is retried on its own (TEST_ATTEMPTS in test/test_config.rb), so the group runs again only when it
+    # A failing test is retried on its own (TEST_ATTEMPTS in test/test_config.rb), so the files run again only when they
     # hangs past the timeout, which those retries can't catch
     - name: Run tests (${{ matrix.files }})
       uses: nick-fields/retry@ad984534de44a9489a53aefd81eb77f87c70dc60 # v4.0.0
@@ -236,7 +250,7 @@ jobs:
         TEST_FILES: ${{ matrix.files }}
         # Two runs at once: one is mostly one Ruby process and one Chrome, and the runner has 4 CPUs (rake test:parallel)
         TEST_PROCESSES: 2
-        # Coverage (test/setup/coverage.rb) only when asked for, as it slows the groups and changes slowly
+        # Coverage (test/setup/coverage.rb) only when asked for, as it slows the tests and changes slowly
         COVERAGE: ${{ inputs.coverage && '1' || '' }}
         RECORD_ROUTES: ${{ inputs.record_routes && '1' || '' }}
       with:
@@ -249,7 +263,7 @@ jobs:
       if: ${{ !cancelled() && inputs.coverage }}
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
-        name: coverage-${{ matrix.group }}
+        name: coverage-${{ matrix.shard }}
         path: coverage/.resultset.json
         include-hidden-files: true
         retention-days: 1
@@ -258,7 +272,7 @@ jobs:
       if: ${{ !cancelled() && inputs.record_routes }}
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
-        name: routes-${{ matrix.group }}
+        name: routes-${{ matrix.shard }}
         path: tmp/routes
         retention-days: 1
 
@@ -266,11 +280,12 @@ jobs:
       if: ${{ !cancelled() }}
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
-        name: file-times-${{ matrix.group }}
+        name: file-times-${{ matrix.shard }}
         path: tmp/file_times.json
         retention-days: 1
 
-  # How long each test group took, and the slowest test files of every group, in the run's summary
+  # How long each test job took, and the slowest test files, in the run's summary; and every file's time, saved for the
+  # next run's plan-tests
   test-times:
     needs: test
     if: ${{ !cancelled() }}
@@ -280,7 +295,7 @@ jobs:
     permissions:
       actions: read
     steps:
-    - name: List the time each group took
+    - name: List the time each test job took
       env:
         GH_TOKEN: ${{ github.token }}
       run: |
@@ -290,17 +305,17 @@ jobs:
           [(.name | ltrimstr("test (") | rtrimstr(")")), seconds, ([.steps[] | select(.name | startswith("Run tests")) | seconds][0] // "")] | @tsv
         ' | sort -t "$(printf '\t')" -k2,2 -g -r > groups.tsv
         {
-          echo '### Time each test group took'
+          echo '### Time each test job took'
           echo
           echo 'The job includes setting up (MongoDB, checkout, Ruby) before the tests'
           echo
-          echo '| Group | Job (s) | Tests (s) |'
+          echo '| Job | Whole job (s) | Tests (s) |'
           echo '|---|---:|---:|'
           awk -F '\t' '{ printf "| %s | %s | %s |\n", $1, $2, $3 }' groups.tsv
           echo
         } >> "$GITHUB_STEP_SUMMARY"
 
-    - name: Download the groups' file times
+    - name: Download the test jobs' file times
       uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
       with:
         pattern: file-times-*
@@ -310,21 +325,43 @@ jobs:
       run: |
         for file in file-times/file-times-*/file_times.json; do
           [ -e "$file" ] || continue
-          group=${file#file-times/file-times-}
-          group=${group%/file_times.json}
-          jq -r --arg group "$group" 'to_entries[] | [.value, .key, $group] | @tsv' "$file"
+          job=${file#file-times/file-times-}
+          job=${job%/file_times.json}
+          jq -r --arg job "$job" 'to_entries[] | [.value, .key, $job] | @tsv' "$file"
         done | sort -t "$(printf '\t')" -k1,1 -g -r > all.tsv
         {
           echo '### Slowest test files'
           echo
           awk -F '\t' '{ seconds += $1 } END { printf "%d files, %.0f seconds of tests in all\n", NR, seconds }' all.tsv
           echo
-          echo '| File | Group | Seconds |'
+          echo '| File | Job | Seconds |'
           echo '|---|---|---:|'
           head -n 15 all.tsv | awk -F '\t' '{ printf "| `%s` | %s | %s |\n", $2, $3, $1 }'
         } >> "$GITHUB_STEP_SUMMARY"
 
-  # The test groups' coverage in one report: its totals and least-covered files in the run's summary, and the whole report
+    # This run's times replace the last run's for the files it ran, so a job that failed to finish keeps its files'
+    # old times
+    - name: Restore the last run's test times
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: tmp/test_times.json
+        key: test-times-all-${{ github.run_id }}
+        restore-keys: test-times-all-
+
+    - name: Merge this run's test times
+      run: |
+        mkdir -p tmp
+        [ -e tmp/test_times.json ] || echo '{}' > tmp/test_times.json
+        jq -s 'add' tmp/test_times.json file-times/file-times-*/file_times.json > tmp/merged_times.json
+        mv tmp/merged_times.json tmp/test_times.json
+
+    - name: Save test times
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: tmp/test_times.json
+        key: test-times-all-${{ github.run_id }}-${{ github.run_attempt }}
+
+  # The test jobs' coverage in one report: its totals and least-covered files in the run's summary, and the whole report
   # in its coverage artifact
   coverage:
     needs: test
@@ -343,7 +380,7 @@ jobs:
         ruby-version: 4.0.10
         bundler-cache: true
 
-    - name: Download the groups' coverage
+    - name: Download the test jobs' coverage
       uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
       with:
         pattern: coverage-*

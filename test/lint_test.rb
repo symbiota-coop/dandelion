@@ -14,6 +14,7 @@ require 'rubocop'
 require 'erb_lint/all'
 require_relative '../lib/doc_claims'
 require_relative '../lib/route_marks'
+require_relative 'test_shares'
 
 class LintTest < Minitest::Test
   ROOT = File.expand_path('..', __dir__)
@@ -596,24 +597,45 @@ class LintTest < Minitest::Test
     assert_empty missing, "Say why after the rule (-- reason, or Linter: reason for erb_lint, or in an ERB comment on the line above for Herb)"
   end
 
-  def ci_test_groups
-    YAML.load_file(File.join(ROOT, '.github/workflows/ruby.yml'))['jobs']['test']['strategy']['matrix']['include']
-  end
-
-  # CI lists its test jobs, each a group of test files, rather than finding them, so each test file needs to be in one
-  def test_ci_runs_every_test_file
-    listed = ci_test_groups.flat_map { |group| group['files'].split }
-    files = Dir[File.join(ROOT, 'test/**/*_test.rb')].map { |f| f.delete_prefix(File.join(ROOT, 'test/')).delete_suffix('_test.rb') } - ['lint']
-    assert_equal files.sort, listed.sort, 'Put each test file in one group in .github/workflows/ruby.yml, once'
+  def ci_test_shards
+    plan = YAML.load_file(File.join(ROOT, '.github/workflows/ruby.yml'))['jobs']['plan-tests']['steps'].find { |step| step['id'] == 'plan' }
+    Integer(plan['env']['TEST_SHARDS'])
   end
 
   # GitHub's Free plan runs 20 jobs at once across the organisation, and a push to master also starts the lint job,
-  # CodeQL's 3 and Sentry release's 1. More test groups than this leaves some queued until others finish, as a second wave
+  # CodeQL's 3 and Sentry release's 1. More test jobs than this leaves some queued until others finish, as a second wave
   MAX_CI_TEST_GROUPS = 15
 
-  def test_ci_test_groups_fit_in_one_wave_of_jobs
-    assert_operator ci_test_groups.length, :<=, MAX_CI_TEST_GROUPS,
-                    "Only #{MAX_CI_TEST_GROUPS} CI test jobs fit in one wave: add a new test file to an existing group in .github/workflows/ruby.yml, one that runs quickly, rather than a group of its own"
+  def test_ci_test_jobs_fit_in_one_wave_of_jobs
+    assert_operator ci_test_shards, :<=, MAX_CI_TEST_GROUPS, "Only #{MAX_CI_TEST_GROUPS} CI test jobs fit in one wave: lower TEST_SHARDS in .github/workflows/ruby.yml"
+  end
+
+  # CI's test jobs are planned from every test file (test/test_shares.rb), so each runs once, timed or not
+  def test_ci_test_jobs_run_every_test_file_once
+    files = Dir[File.join(ROOT, 'test/**/*_test.rb')].map { |f| f.delete_prefix(File.join(ROOT, 'test/')).delete_suffix('_test.rb') } - ['lint']
+    assert_equal files.sort, TestShares.test_files
+    timed, untimed = TestShares.test_files.partition.with_index { |_, index| index.even? }
+    shares = TestShares.split(TestShares.weights(TestShares.test_files, timed.to_h { |name| ["test/#{name}_test.rb", 10.0] }), ci_test_shards)
+    assert_equal ci_test_shards, shares.length
+    assert_equal files.sort, shares.flatten.sort
+    refute_empty untimed
+  end
+
+  # Slowest first, each to the share with least so far: no share is longer than the even split and the slowest file
+  def test_test_shares_take_about_as_long_as_each_other
+    weights = { 'a' => 50.0, 'b' => 40.0, 'c' => 30.0, 'd' => 20.0, 'e' => 20.0, 'f' => 10.0, 'g' => 10.0, 'h' => 5.0 }
+    shares = TestShares.split(weights, 3)
+    seconds = shares.map { |share| share.sum { |name| weights[name] } }
+    assert_equal [[%w[a f h], %w[b e], %w[c d g]], [65.0, 60.0, 60.0]], [shares, seconds]
+    assert_equal shares, TestShares.split(weights, 3)
+    assert_equal [['a'], ['b']], TestShares.split({ 'a' => 1.0, 'b' => 1.0 }, 15)
+  end
+
+  # A file with no time yet counts as its number of tests at the average time a test of the timed files took
+  def test_test_shares_weigh_an_untimed_file_by_its_tests
+    timed, untimed = TestShares.test_files.select { |name| TestShares.tests_in(name).positive? }.first(2)
+    weights = TestShares.weights([timed, untimed], { "test/#{timed}_test.rb" => TestShares.tests_in(timed) * 3.0, 'test/gone_test.rb' => 1000.0 })
+    assert_in_delta TestShares.tests_in(untimed) * 3.0, weights[untimed]
   end
 
   # The copies other tools read are written from .mcp.json by rake mcp:sync, so none is edited on its own
