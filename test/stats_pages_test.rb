@@ -220,25 +220,30 @@ class StatsPagesTest < ActiveSupport::TestCase
     end
   end
 
-  test 'Donations and Organisations list only the top 100, but count them all' do
+  test 'Donations and Organisations list only the top 100, or as many as asked for, but count them all' do
     covers_route 'GET /stats/donations', 'GET /stats/organisations'
-    events = (1..101).map do |i|
+    events = (1..4).map do |i|
       FactoryBot.create(:event, name: "Event #{i}", organisation: FactoryBot.create(:organisation, name: "Organisation #{i}"))
     end
     events.each_with_index { |event, i| donate_at_checkout(event, i + 1) }
     sign_in(FactoryBot.create(:account, admin: true))
 
     visit '/stats/donations'
-    assert page.has_content?('101 events raised')
-    assert page.has_content?('The top 100 events are listed')
-    assert_equal 100, all('#donations tbody tr').count
+    assert page.has_content?('4 events raised')
+    assert_equal 4, all('#donations tbody tr').count
+    assert page.has_no_content?('are listed')
+
+    visit '/stats/donations?top=3'
+    assert page.has_content?('4 events raised')
+    assert page.has_content?('The top 3 events are listed')
+    assert_equal 3, all('#donations tbody tr').count
     assert page.has_link?('Event 2')
     assert page.has_no_link?('Event 1', exact: true)
 
-    visit '/stats/organisations'
-    assert page.has_content?('101 organisations sold')
-    assert page.has_content?('The top 100 organisations are listed')
-    assert_equal 100, all('#summary tbody tr').count
+    visit '/stats/organisations?top=3'
+    assert page.has_content?('4 organisations sold')
+    assert page.has_content?('The top 3 organisations are listed')
+    assert_equal 3, all('#summary tbody tr').count
     assert page.has_link?('Organisation 2')
     assert page.has_no_link?('Organisation 1', exact: true)
   end

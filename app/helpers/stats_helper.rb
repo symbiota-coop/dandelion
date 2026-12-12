@@ -1,4 +1,10 @@
 Dandelion::App.helpers do
+  # How many rows /stats/donations and /stats/organisations list, the events or organisations that raised or sold the
+  # most: 100, or ?top=
+  def stats_listed
+    params[:top] ? params[:top].to_i.clamp(1, 1000) : 100
+  end
+
   # The checks behind /stats/caches: each compares caches mirrored from other collections with what those collections
   # say, and with fix rebuilds the ones out of sync. The hosts check reads cohosts_ids_cache, so it runs after the
   # cohosts check. field is the event field an event check compares; an account check's entries name their own fields

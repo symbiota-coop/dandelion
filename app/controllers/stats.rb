@@ -62,8 +62,9 @@ Dandelion::App.controller do
     end
     @rows.select! { |_, row| row[:sold] }
     @rows.each_value { |row| row[:value] = row[:value].exchange_to('GBP') }
-    # The 100 that sold the most are listed
-    top_ids = @rows.keys.max_by(100) { |organisation_id| @rows[organisation_id][:value].cents }
+    # The ones that sold the most are listed
+    @listed = stats_listed
+    top_ids = @rows.keys.max_by(@listed) { |organisation_id| @rows[organisation_id][:value].cents }
 
     @tickets_count = ticket_counts.values.sum
     @total_value = order_sums.sum(Money.new(0, 'GBP')) { |r| Money.new(r['value'] * 100, r['_id']['currency']) }.exchange_to('GBP')
@@ -94,8 +95,9 @@ Dandelion::App.controller do
 
     @donations_count = @rows.values.sum { |row| row[:donations] }
     @total = @rows.values.sum(Money.new(0, 'GBP')) { |row| row[:amount] }
-    # The 100 that raised the most are listed
-    top_ids = @rows.keys.max_by(100) { |event_id| @rows[event_id][:amount].cents }
+    # The ones that raised the most are listed
+    @listed = stats_listed
+    top_ids = @rows.keys.max_by(@listed) { |event_id| @rows[event_id][:amount].cents }
     @events = Event.unscoped.and(:id.in => top_ids).includes(:organisation).only(:id, :name, :slug, :start_time, :organisation_id, :deleted_at)
                    .sort_by { |event| -@rows[event.id][:amount].cents }
     erb :'stats/donations'

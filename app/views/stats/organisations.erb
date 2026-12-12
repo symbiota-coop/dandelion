@@ -17,8 +17,8 @@
   worth
   <%= @total_value.format(no_cents: true) %>
 </p>
-<% if @rows.count > 100 %>
-  <p class="text-muted">The top 100 organisations are listed</p>
+<% if @rows.count > @listed %>
+  <p class="text-muted">The top <%= @listed %> organisations are listed</p>
 <% end %>
 
 <div class="mt-3">
