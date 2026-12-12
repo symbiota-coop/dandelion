@@ -5,7 +5,8 @@
 // can't record. While it's waiting for the microphone, recording or transcribing, it can't start another recording.
 // While it's recording or transcribing its form can't be sent, which would replace the form and leave the recording
 // running with no Stop button. While it's waiting for the microphone the form can still be sent, as the browser may wait
-// as long as it likes for an answer: if the microphone is allowed once the form has gone, it's let go at once
+// as long as it likes for an answer: if the microphone is allowed once the form is on its way or has gone, it's let go
+// at once. A recording whose form has gone is stopped and never sent to be transcribed
 (function () {
   var MAX_MS = 5 * 60 * 1000
   var TYPES = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg']
@@ -59,6 +60,10 @@
     $($button.data('voice-note-status')).text(message)
   }
 
+  function attached ($button) {
+    return document.body.contains($button[0])
+  }
+
   function transcribe ($button, blob, type) {
     setState($button, 'transcribing')
     var baseType = type.split(';')[0]
@@ -78,9 +83,10 @@
   function start ($button) {
     setState($button, 'requesting')
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
-      // The form was sent while the browser was asking
-      if (!document.body.contains($button[0])) {
+      // The form was sent while the browser was asking (pagelets.js marks it submitting until its POST is answered)
+      if (!attached($button) || $button.closest('form').data('submitting')) {
         stream.getTracks().forEach(function (track) { track.stop() })
+        setState($button, 'idle')
         return
       }
       var type = recordingType()
@@ -92,6 +98,7 @@
         clearInterval($button.data('voice-note-timer'))
         stream.getTracks().forEach(function (track) { track.stop() })
         $button.removeData('voice-note-recorder')
+        if (!attached($button)) return
         var recordedType = recorder.mimeType || type || 'audio/webm'
         transcribe($button, new Blob(chunks, { type: recordedType }), recordedType)
       }
@@ -99,7 +106,8 @@
       $button.data('voice-note-recorder', recorder)
       setState($button, 'recording', startedAt)
       $button.data('voice-note-timer', setInterval(function () {
-        if (Date.now() - startedAt >= MAX_MS) recorder.stop()
+        // The form has gone, between its POST being answered and the pagelet reloading
+        if (!attached($button) || Date.now() - startedAt >= MAX_MS) recorder.stop()
         else setState($button, 'recording', startedAt)
       }, 1000))
     }).catch(function () {

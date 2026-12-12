@@ -186,12 +186,7 @@ class SitePagesTest < ActiveSupport::TestCase
         OpenRouter.stub(:transcribe, transcribe) do
           visit '/'
           fake_microphone(hold: true)
-          page.execute_script(<<~JS)
-            window.mediaRecorders = 0
-            window.MediaRecorder = class extends window.MediaRecorder {
-              constructor (...args) { super(...args); window.mediaRecorders++ }
-            }
-          JS
+          count_media_recorders
           fill_in 'Give us feedback on Dandelion', with: 'I love the new checkout'
           find('button[aria-label="Record a voice note"]').click
           assert page.has_content?('Waiting for your microphone')
@@ -208,6 +203,59 @@ class SitePagesTest < ActiveSupport::TestCase
             JS
           end
           assert_equal 0, page.evaluate_script('window.mediaRecorders')
+        end
+      end
+    end
+
+    assert_equal 1, emails.length
+    assert_includes emails.first.text, 'I love the new checkout'
+    assert_equal [], recorded
+  end
+
+  test 'a microphone allowed while the feedback is on its way is let go, and nothing is recorded or transcribed' do
+    covers_route 'POST /feedback'
+    create_organisation
+    sign_in(@account)
+    recorded = []
+    transcribe = lambda do |audio, **|
+      recorded << audio.size
+      'The new checkout is lovely'
+    end
+    # Hold the feedback's POST until the microphone has been allowed
+    send_to_founder = EmailHelper.method(:send_to_founder)
+    reached = Queue.new
+    release = Queue.new
+    held = lambda do |**args|
+      reached << true
+      release.pop(timeout: 15)
+      send_to_founder.call(**args)
+    end
+    emails = with_env('FOUNDER_EMAIL' => 'founder@example.com') do
+      recorded_emails do
+        OpenRouter.stub(:transcribe, transcribe) do
+          EmailHelper.stub(:send_to_founder, held) do
+            visit '/'
+            fake_microphone(hold: true)
+            count_media_recorders
+            fill_in 'Give us feedback on Dandelion', with: 'I love the new checkout'
+            find('button[aria-label="Record a voice note"]').click
+            assert page.has_content?('Waiting for your microphone')
+            find('button[aria-label="Send feedback"]:not([disabled])').click
+            assert reached.pop(timeout: 10), 'the feedback never reached the server'
+
+            # They allow the microphone while the feedback is still on its way: it's let go, and nothing is recorded
+            assert_equal 1, page.evaluate_script('window.microphoneRequests.length')
+            page.execute_script('window.microphoneRequests.forEach(function (allow) { allow() })')
+            Timeout.timeout(5) do
+              sleep 0.05 until page.evaluate_script(<<~JS) == ['ended']
+                window.microphoneStreams.flatMap(function (stream) { return stream.getTracks() }).map(function (track) { return track.readyState })
+              JS
+            end
+            assert_equal 0, page.evaluate_script('window.mediaRecorders')
+
+            release << true
+            assert page.has_content?('Thank you for your feedback!')
+          end
         end
       end
     end
@@ -362,6 +410,16 @@ class SitePagesTest < ActiveSupport::TestCase
   end
 
   private
+
+  # Counts the MediaRecorders the page makes in window.mediaRecorders
+  def count_media_recorders
+    page.execute_script(<<~JS)
+      window.mediaRecorders = 0
+      window.MediaRecorder = class extends window.MediaRecorder {
+        constructor (...args) { super(...args); window.mediaRecorders++ }
+      }
+    JS
+  end
 
   # A tone in place of a microphone, which headless Chrome hasn't got. Each stream it gives goes in
   # window.microphoneStreams; with hold, each request waits in window.microphoneRequests until it's called, as if the
