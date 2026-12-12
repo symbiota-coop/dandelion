@@ -115,7 +115,9 @@ Sentry.init do |config|
       error_type == 'Errno::EIO' && error_message.include?('Input/output error'),
       error_type == 'Encoding::CompatibilityError' && error_message.include?('invalid byte sequence in UTF-8'),
       error_type == 'Faraday::ServerError' && error_message.match?(/status 50[023]/) &&
-        error_message.match?(/bsky\.(social|app)|public\.api\.bsky\.app/)
+        error_message.match?(/bsky\.(social|app)|public\.api\.bsky\.app/),
+      # Bluesky's rate limits: the nightly Event.sync_atproto publishes or updates the events these jobs missed
+      error_type == 'Faraday::TooManyRequestsError' && error_message.match?(/bsky\.(social|app)|public\.api\.bsky\.app/)
     ].any?
 
     should_ignore ? nil : event

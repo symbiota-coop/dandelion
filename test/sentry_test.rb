@@ -42,6 +42,17 @@ class SentryTest < ActiveSupport::TestCase
     assert_equal '2', event.request.query_string['page']
   end
 
+  test "Bluesky's rate limits are left out, but other 429s are reported" do
+    send_429 = lambda do |url|
+      Sentry.configuration.before_send.call(Sentry::ErrorEvent.new(configuration: Sentry.configuration),
+                                            { exception: Faraday::TooManyRequestsError.new("the server responded with status 429 for POST #{url}") })
+    end
+
+    assert_nil send_429.call('https://bsky.social/xrpc/com.atproto.repo.putRecord')
+    assert_nil send_429.call('https://bsky.social/xrpc/com.atproto.server.createSession')
+    refute_nil send_429.call('https://api.openai.com/v1/responses')
+  end
+
   test 'a sign in code in the query is filtered' do
     event = before_send(error_event_for(Rack::MockRequest.env_for('/events?sign_in_code=abc123&account%5Bpostcode%5D=N1')))
 
