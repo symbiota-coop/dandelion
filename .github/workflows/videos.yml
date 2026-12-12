@@ -4,8 +4,13 @@ name: Videos
 # so they show the app as it is now, and opens a pull request with them, or updates the one already open, on the videos
 # branch, which each run rebuilds from master. Run workflow makes them at once.
 #
-# Auth: the OPENAI_API_KEY secret, for the narration (OpenAI's text to speech). The workflow's own token opens the pull
-# request, so CI doesn't run on it, which it needn't for videos alone
+# Auth: the OPENAI_API_KEY secret, for the narration (OpenAI's text to speech), a secret of the videos environment
+# (Settings > Environments), whose deployment branches are master alone, not of the repo. The workflow's own token opens
+# the pull request, so CI doesn't run on it, which it needn't for videos alone
+#
+# Only master's code gets the key: the record job runs the tour tests, so on another branch it would hand the key to
+# whatever code that branch has. Run workflow on another branch skips it, and as a writer could change this file on
+# their branch, or add a workflow of their own, the environment refuses jobs from any branch but master its secret
 #
 # Two jobs: the record job runs the app and Chrome with the OpenAI key and a read-only token, and hands on only the
 # videos. The publish job checks it got just those files, and only it can push and open the pull request
@@ -23,6 +28,8 @@ permissions: {}
 
 jobs:
   record:
+    if: github.ref == 'refs/heads/master'
+    environment: videos
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     permissions:
@@ -92,7 +99,7 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           if [ -z "$OPENAI_API_KEY" ]; then
-            echo "::error::Set the OPENAI_API_KEY secret (see the top of this workflow)"
+            echo "::error::Set the videos environment's OPENAI_API_KEY secret (see the top of this workflow)"
             exit 1
           fi
           grep -l create_video test/tours/*_test.rb | while read -r file; do
