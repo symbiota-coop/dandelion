@@ -7,13 +7,13 @@
       </div>
       <div class="card-body">
         <div id="t1">
-          <div class="row g-2 mb-3">
+          <div class="row g-2 mb-3 provider-buttons">
             <% if !Provider.all.empty? %>
               <% Provider.all.each { |provider| %>
                 <% if provider.omniauth_name == 'atproto' %>
-                  <div class="col-12 col-lg"><a class="btn btn-primary w-100" id="atproto-btn" href="javascript:;" onclick="$('#atproto-form').show().find('input[type=text]').focus();$(this).parent().hide()"><i class="<%= provider.icon %>"></i> <span class="visually-hidden">Sign in with </span><%= provider.display_name %></a></div>
+                  <div class="col"><a class="btn btn-outline-primary w-100 h-100" id="atproto-btn" href="javascript:;" onclick="$('#atproto-form').show().find('input[type=text]').focus();$(this).parent().hide()"><i class="<%= provider.icon %>"></i> <span class="visually-hidden">Sign in with </span><span class="provider-name"><%= provider.display_name %></span></a></div>
                 <% else %>
-                  <div class="col-12 col-lg"><a class="btn btn-primary w-100" href="/auth/<%= provider.omniauth_name %>"><i class="<%= provider.icon %>"></i> <span class="visually-hidden">Sign in with </span><%= provider.display_name %></a></div>
+                  <div class="col"><a class="btn btn-outline-primary w-100 h-100" href="/auth/<%= provider.omniauth_name %>"><i class="<%= provider.icon %>"></i> <span class="visually-hidden">Sign in with </span><span class="provider-name"><%= provider.display_name %></span></a></div>
                 <% end %>
               <% } %>
             <% end %>

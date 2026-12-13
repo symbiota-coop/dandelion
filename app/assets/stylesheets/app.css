@@ -3401,6 +3401,37 @@ table.event-details td {
   background-color: var(--hairline);
 }
 
+/* Sign-in services (Google, Ethereum, Bluesky) on the sign-up and sign-in pages: one row at every width, the buttons changing together rather than one at a time. Where the row is too narrow for the longest label beside its icon, every icon goes above its label; narrower still, the buttons show only their icons, the labels kept for screen readers. The widths are set by the longest label, Ethereum: a longer one needs them raising */
+.provider-buttons {
+  container-type: inline-size;
+}
+
+/* A label never pushes its column wider, which would wrap the row */
+.provider-buttons > .col {
+  min-width: 0;
+}
+
+@container (max-width: 26rem) {
+  .provider-buttons .btn i {
+    display: block;
+  }
+}
+
+@container (max-width: 20rem) {
+  .provider-buttons .btn i {
+    display: inline;
+  }
+
+  .provider-buttons .provider-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
 .newsfeed-icon {
   display: inline-flex;
   align-items: center;
