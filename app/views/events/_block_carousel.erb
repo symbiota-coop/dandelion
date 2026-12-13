@@ -1,9 +1,9 @@
-<% image_source = event.image_source(@organisation) %>
+<% carousel_image = event.carousel_image_for(@organisation) %>
 <div class="m-1 position-relative">
-  <% if image_source %>
-    <a target="_parent" href="/e/<%= event.slug %><%= "?cohost=#{@organisation.slug}" if image_source.is_a?(Cohostship) %>"
+  <% if carousel_image %>
+    <a target="_parent" href="/e/<%= event.slug %><%= "?cohost=#{@organisation.slug}" if carousel_image[:cohostship] %>"
     <% if event.carousel_text %> data-bs-toggle="tooltip" title="<%= event.carousel_text %>" <% end %>>
-      <%= blurred_image_tag(image_source.image, width: image_source.image_width_unmagic, height: image_source.image_height_unmagic) %>
+      <%= blurred_image_tag(carousel_image[:image], width: carousel_image[:width], height: carousel_image[:height]) %>
     </a>
   <% end %>
   <%# Its tooltip is the span after it (app.js), so that localTimes can rewrite it %>

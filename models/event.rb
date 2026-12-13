@@ -27,6 +27,7 @@ class Event
 
   taggable tagships: :event_tagships, tag: :event_tag
   include ImageWithValidation
+  include EventCarouselImage
   include AnalyticsProviders
   include Searchable
 

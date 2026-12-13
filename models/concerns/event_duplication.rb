@@ -11,6 +11,7 @@ module EventDuplication
       currency: currency,
       location: location,
       image: image,
+      carousel_image: carousel_image,
       theme_color: theme_color,
       description: description,
       email: email,

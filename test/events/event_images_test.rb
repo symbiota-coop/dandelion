@@ -1,15 +1,10 @@
 require_relative '../test_config'
+require_relative '../helpers/event_images_helpers'
 
 # Which image an event's page and calendar image show: its cohost's, its own, or its organisation's
 class EventImagesTest < ActiveSupport::TestCase
   include Rack::Test::Methods
-
-  # Stored directly, as an earlier upload would have left it, so the test needs no image processing
-  def store_image(record)
-    record.set(image_uid: Dragonfly.app.store(File.binread('app/assets/images/test-event.jpg')), image_width_unmagic: 1920, image_height_unmagic: 1080)
-    # A fresh copy: the one in hand has already read its image as nil
-    record.class.find(record.id)
-  end
+  include EventImagesHelpers
 
   def og_image
     last_response.body[/<meta property="og:image" content="([^"]*)"/, 1]

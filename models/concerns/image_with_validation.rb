@@ -12,18 +12,9 @@ module ImageWithValidation
     dragonfly_accessor :image do
       after_assign do |attachment|
         image_span('assign') do
-          if attachment.size.to_i > MAX_IMAGE_BYTES
-            @image_too_large = true
-            attachment.assign(nil)
-          elsif !ImageSignature.allowed?(attachment)
-            # Before libvips reads it (image? and format read its header)
-            @image_format_not_allowed = true
-            attachment.assign(nil)
-          elsif attachment.image?
-            # Always written as a JPEG, whatever its name says: a JPEG named .png (as Luma's image CDN serves them) or
-            # .heic is one
-            attachment.process!(:thumb, '1920x1920>', 'format' => 'jpeg')
-            attachment.name = "#{SecureRandom.uuid}.jpeg"
+          case ImageWithValidation.screen(attachment)
+          when :too_large then @image_too_large = true
+          when :format_not_allowed then @image_format_not_allowed = true
           end
         end
       end
@@ -44,6 +35,25 @@ module ImageWithValidation
 
     def prewarm_opengraph_image_derivative?
       false
+    end
+  end
+
+  # Refuses an assigned file that's too large or not an allowed format, returning why, and turns an image into a JPEG
+  # of at most 1920px. Other attachments of an image (Event#carousel_image) are screened the same way
+  def self.screen(attachment)
+    if attachment.size.to_i > MAX_IMAGE_BYTES
+      attachment.assign(nil)
+      :too_large
+    elsif !ImageSignature.allowed?(attachment)
+      # Before libvips reads it (image? and format read its header)
+      attachment.assign(nil)
+      :format_not_allowed
+    elsif attachment.image?
+      # Always written as a JPEG, whatever its name says: a JPEG named .png (as Luma's image CDN serves them) or
+      # .heic is one
+      attachment.process!(:thumb, '1920x1920>', 'format' => 'jpeg')
+      attachment.name = "#{SecureRandom.uuid}.jpeg"
+      nil
     end
   end
 

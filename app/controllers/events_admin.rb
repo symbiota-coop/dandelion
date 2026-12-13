@@ -27,6 +27,26 @@ Dandelion::App.controller do
     end
   end
 
+  # Set apart from the event form, so the image carousels show isn't mistaken for the event's image
+  get '/e/:slug/carousel_image' do
+    @event = event_from_params
+    event_admins_only!
+    erb :'events/carousel_image'
+  end
+
+  post '/e/:slug/carousel_image' do
+    @event = event_from_params
+    event_admins_only!
+    @event.last_saved_by = current_account
+    if @event.update_attributes(mass_assigning((params[:event] || {}).slice('carousel_image', 'remove_carousel_image'), Event))
+      flash[:notice] = 'The carousel image was saved.'
+      redirect "/e/#{@event.slug}/carousel_image"
+    else
+      flash.now[:error] = 'There was an error saving the carousel image.'
+      erb :'events/carousel_image'
+    end
+  end
+
   get '/e/:slug/delete' do
     @event = event_from_params
     event_admins_only!
