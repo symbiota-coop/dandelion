@@ -371,6 +371,26 @@ class EventBookingRulesTest < ActiveSupport::TestCase
     assert_includes last_response.body, 'monthly donor'
   end
 
+  test "a checkout form opened before the event's organisation was deleted is refused, even with its opt-in" do
+    covers_route 'POST /e/:slug/purchase'
+    create_event(prices: [0], opt_in_organisation: true)
+    opted_in = lambda do |email|
+      { payment_method: 'rsvp', account: { name: 'Buyer', email: email, opt_in_organisation: '1' } }
+    end
+    post_purchase(@event, details_form: opted_in.('before@example.com'))
+    assert_equal 200, last_response.status
+    assert_equal 1, @event.orders.count
+    assert_equal true, @event.orders.first.opt_in_organisation
+
+    @organisation.destroy
+    assert_nil @event.reload.organisation
+    assert_equal true, @event.opt_in_organisation
+    post_purchase(@event, details_form: opted_in.('after@example.com'))
+    assert_equal 403, last_response.status
+    assert_equal 'This event is not taking bookings right now.', JSON.parse(last_response.body)['error']
+    assert_equal 1, @event.orders.count
+  end
+
   test "an email the organisation has banned can't book, and nothing is left behind" do
     covers_route 'POST /e/:slug/purchase'
     create_event(prices: [0])
