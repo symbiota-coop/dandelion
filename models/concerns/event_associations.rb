@@ -138,8 +138,10 @@ module EventAssociations
     ticket_type if ticket_type&.hidden && ticket_type.public_id == public_id.to_s
   end
 
+  # Without the organisation once it's deleted (the event is kept, without one), so a checkout form opened before still
+  # gets as far as being refused (Event#booking_restriction)
   def organisation_and_cohosts
-    [organisation] + cohosts
+    [organisation].compact + cohosts
   end
 
   # The event's discussion is one chat in one post, made with its first comment
