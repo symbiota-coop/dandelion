@@ -837,8 +837,10 @@ p.action a {
   --bs-toast-border-color: var(--variant-200);
 }
 
+/* As wide as their message, but never so narrow that a short one (Signed in.) looks lost */
 .flash-toasts .toast {
   width: max-content;
+  min-width: min(90vw, 20rem);
   max-width: min(90vw, 40rem);
 }
 
