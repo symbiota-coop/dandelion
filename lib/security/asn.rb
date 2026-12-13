@@ -10,7 +10,9 @@ module Asn
   MAX_WINDOW_LENGTH = DETECTION_CONFIGS.map { |c| c[:window_length] }.max
   TIMEZONE = 'Europe/Stockholm'.freeze
 
-  # Big residential ISPs run 10-20% bot, so a surge from one never blocks it
+  # Big residential ISPs run 10-20% bot, so the floor spares most of them, but not all: Paraguay's Tigo (23201) was
+  # blocked at 24.5%. That's deliberate, as we block first and ask questions later: unblocking at /stats/asns is quick,
+  # and the email for each block says to review it. So don't raise the floor to spare every ISP
   AUTOBLOCK_BOT_PCT_FLOOR = 20
   AUTOBLOCK_BOT_PCT_DEFAULT = 50
   AUTOBLOCK_BOT_PCT_LOW = 25
