@@ -121,6 +121,7 @@ class IntegrationsAsnBlockingTest < ActiveSupport::TestCase
   test 'the big companies are never autoblocked by number, whatever their networks are called' do
     assert_equal true, Asn.skip_autoblock?(32_934, 'FACEBOOK')
     assert_equal true, Asn.skip_autoblock?('15169', nil)
+    assert_equal true, Asn.skip_autoblock?('43515', 'YOUTUBE')
     assert_equal true, Asn.skip_autoblock?('64500', 'Meta Platforms, Inc.')
     assert_equal false, Asn.skip_autoblock?('64500', 'AS64500 network')
   end

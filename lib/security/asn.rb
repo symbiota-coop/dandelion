@@ -20,10 +20,11 @@ module Asn
 
   # The big companies' crawlers (link previews, search, ads) are never autoblocked. They're matched by number, as
   # analytics and Radar each name a network their own way, and names change: Meta's 32934 is Meta Platforms, Inc. in
-  # analytics and FACEBOOK in Radar, so it was autoblocked while this list only named Facebook, Inc.
+  # analytics and FACEBOOK in Radar, so it was autoblocked while this list only named Facebook, Inc., and Google
+  # Ireland's 43515 is YOUTUBE in Radar, so it was autoblocked while this list had only Google's American networks
   AUTOBLOCK_SKIP_ASNS = {
     'Amazon' => %w[16509 14618],
-    'Google' => %w[15169 396982 19527],
+    'Google' => %w[15169 396982 19527 16550 36040 36384 36492 41264 43515 139070],
     'Meta' => %w[32934 63293 54115],
     'Microsoft' => %w[8075 8068]
   }.values.flatten.freeze
