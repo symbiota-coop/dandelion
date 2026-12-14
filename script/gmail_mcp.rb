@@ -19,6 +19,9 @@ class Gmail
 
   API = 'https://gmail.googleapis.com/gmail/v1/users/me'.freeze
   FROM = 'Stephen Reid <stephen@dandelion.events>'.freeze
+  # Stephen forwards customers' emails from here to have replies drafted to them (the customer, not him)
+  FORWARDER = 'stephen@symbiota.coop'.freeze
+  FORWARD_MARKER = /^(?:-+ ?Forwarded message ?-+|Begin forwarded message:)[ \t]*\n/i
   MAX_TEXT = 20_000 # characters of each message get_thread returns
   QUOTE_STYLE = 'margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex'.freeze
   # The tags the agent's HTML can keep, without attributes but for a link's http(s) or mailto href: an <img>, a
@@ -62,12 +65,14 @@ class Gmail
         date: header(m, 'Date'),
         subject: header(m, 'Subject'),
         mine: sent?(m),
+        forwarded_from: forwarded(m)&.dig(:from),
         text: text(m)[0, MAX_TEXT]
-      }
+      }.compact
     end
   end
 
-  # Replies to the latest message in the thread, quoting it as Gmail does
+  # Replies to the latest message in the thread, quoting it as Gmail does. When that's a customer's email Stephen
+  # forwarded from FORWARDER, it replies to the customer instead, quoting their email
   def create_draft(thread_id, html)
     messages = request(:get, "threads/#{thread_id}", params: { format: 'full' })['messages']
     raise Error, 'This thread already has a draft' if messages.any? { |m| draft?(m) }
@@ -78,8 +83,13 @@ class Gmail
     message_id = one_line(header(inbound, 'Message-ID'))
     raise Error, 'The latest message has no Message-ID' unless message_id
 
-    to = one_line(header(inbound, 'Reply-To') || header(inbound, 'From'))
-    subject = one_line(header(inbound, 'Subject')).to_s
+    original = forwarded(inbound)
+    if !original && address(header(inbound, 'From')) == FORWARDER
+      raise Error, "The latest message is from #{FORWARDER}, but isn't a forward that Gmail verified came from it"
+    end
+
+    to = original ? original[:from] : one_line(header(inbound, 'Reply-To') || header(inbound, 'From'))
+    subject = one_line(original ? original[:subject] : header(inbound, 'Subject')).to_s.sub(/\A(fwd?|fw):\s*/i, '')
     subject = "Re: #{subject}" unless subject.match?(/\Are:/i)
     mime = [
       "From: #{FROM}",
@@ -91,7 +101,7 @@ class Gmail
       'Content-Type: text/html; charset=UTF-8',
       'Content-Transfer-Encoding: quoted-printable',
       '',
-      quoted_printable("#{sanitize(html)}<br><br>#{quote(inbound)}")
+      quoted_printable("#{sanitize(html)}<br><br>#{original ? quote_forwarded(original) : quote(inbound)}")
     ].join("\r\n")
 
     draft = request(:post, 'drafts', body: { message: { raw: base64url(mime), threadId: thread_id } })
@@ -156,6 +166,32 @@ class Gmail
     message.dig('payload', 'headers')&.find { |h| h['name'].casecmp?(name) }&.dig('value')
   end
 
+  def address(value) = value.to_s[/[^\s<>"',;:*]+@[^\s<>"',;:*]+/]&.downcase
+
+  # The customer's email in a forward from FORWARDER: who sent it, when, its subject and its text. Only for a message
+  # Gmail's own Authentication-Results (the topmost, as Gmail adds its own above any the sender wrote) say came from
+  # FORWARDER, by a DKIM signature of its domain or SPF for it, as anyone can write its address in a From
+  def forwarded(message)
+    return unless address(header(message, 'From')) == FORWARDER
+
+    results = one_line(header(message, 'Authentication-Results')).to_s
+    domain = Regexp.escape(FORWARDER.split('@').last)
+    return unless results.start_with?('mx.google.com;') &&
+                  results.match?(/\b(dkim=pass header\.i=@#{domain}|spf=pass [^;]*smtp\.mailfrom=[^\s;@]+@#{domain})(?![\w.-])/i)
+
+    _, after = text(message).gsub("\r\n", "\n").split(FORWARD_MARKER, 2)
+    return unless after
+
+    headers, body = after.sub(/\A\s*\n/, '').split(/\n[ \t]*\n/, 2)
+    fields = headers.to_s.scan(/^([A-Za-z-]+):[ \t]*(.*)$/).to_h { |name, value| [name.downcase, value.strip] }
+    # Only the first address, and a name without the characters that would add another
+    email = address(fields['from'])
+    return unless email
+
+    name = fields['from'][/\A([^<]*)</, 1].to_s.delete('"<>,;*').strip
+    { from: name.empty? ? email : "#{name} <#{email}>", date: fields['date'], subject: fields['subject'], text: body.to_s.strip }
+  end
+
   def draft?(message) = message['labelIds'].to_a.include?('DRAFT')
   def sent?(message) = message['labelIds'].to_a.include?('SENT')
 
@@ -214,6 +250,13 @@ class Gmail
       %(<blockquote class="gmail_quote" style="#{QUOTE_STYLE}">#{body.gsub(/<img\b[^>]*>/i, '')}</blockquote></div>)
   end
 
+  # A forwarded email's text inside a Gmail quote, as if replying to the email itself
+  def quote_forwarded(original)
+    attribution = CGI.escapeHTML("On #{one_line(original[:date]) || 'an earlier date'}, #{original[:from]} wrote:")
+    %(<div class="gmail_quote"><div dir="ltr" class="gmail_attr">#{attribution}<br></div>) +
+      %(<blockquote class="gmail_quote" style="#{QUOTE_STYLE}">#{CGI.escapeHTML(original[:text]).gsub("\n", '<br>')}</blockquote></div>)
+  end
+
   def encode_words(value) = value.ascii_only? ? value : "=?UTF-8?B?#{[value].pack('m0')}?="
 
   def encode_address(value)
@@ -253,7 +296,8 @@ module GmailMCP
     {
       name: 'create_draft',
       description: "Drafts a reply in the thread to its latest message, from #{Gmail::FROM}, quoting that message " \
-                   'below it. Refuses a thread that already has a draft or whose latest message is yours. It only drafts: ' \
+                   "below it, or, when that is a customer's email forwarded from #{Gmail::FORWARDER}, to the customer, " \
+                   'quoting their email. Refuses a thread that already has a draft or whose latest message is yours. It only drafts: ' \
                    'nothing is sent',
       inputSchema: {
         type: 'object',
