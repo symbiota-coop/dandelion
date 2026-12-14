@@ -22,6 +22,8 @@ class Gmail
   # Stephen forwards customers' emails from here to have replies drafted to them (the customer, not him)
   FORWARDER = 'stephen@symbiota.coop'.freeze
   FORWARD_MARKER = /^(?:-+ ?Forwarded message ?-+|Begin forwarded message:)[ \t]*\n/i
+  # A single address, as a dot-atom local part (so an apostrophe, asterisk or plus stays in it) and a domain
+  MAILBOX = %r{\A[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+\z}i
   MAX_TEXT = 20_000 # characters of each message get_thread returns
   QUOTE_STYLE = 'margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex'.freeze
   # The tags the agent's HTML can keep, without attributes but for a link's http(s) or mailto href: an <img>, a
@@ -87,6 +89,7 @@ class Gmail
     if !original && address(header(inbound, 'From')) == FORWARDER
       raise Error, "The latest message is from #{FORWARDER}, but isn't a forward that Gmail verified came from it"
     end
+    raise Error, "Couldn't read a single address in the forwarded email's From, so there's no one to reply to" if original && !original[:from]
 
     to = original ? original[:from] : one_line(header(inbound, 'Reply-To') || header(inbound, 'From'))
     subject = one_line(original ? original[:subject] : header(inbound, 'Subject')).to_s.sub(/\A(fwd?|fw):\s*/i, '')
@@ -166,7 +169,13 @@ class Gmail
     message.dig('payload', 'headers')&.find { |h| h['name'].casecmp?(name) }&.dig('value')
   end
 
-  def address(value) = value.to_s[/[^\s<>"',;:*]+@[^\s<>"',;:*]+/]&.downcase
+  # The address in a From like `Name <address>` or a bare `address`, or nil when it isn't exactly one address, rather
+  # than a guess at part of one (a draft to a guess would go to someone else)
+  def address(value)
+    value = value.to_s.strip
+    email = value.count('<').zero? && value.count('>').zero? ? value : value[/\A[^<>]*<([^<>]*)>\z/, 1].to_s.strip
+    email.downcase if email.match?(MAILBOX)
+  end
 
   # The customer's email in a forward from FORWARDER: who sent it, when, its subject and its text. Only for a message
   # Gmail's own Authentication-Results (the topmost, as Gmail adds its own above any the sender wrote) say came from
@@ -184,12 +193,12 @@ class Gmail
 
     headers, body = after.sub(/\A\s*\n/, '').split(/\n[ \t]*\n/, 2)
     fields = headers.to_s.scan(/^([A-Za-z-]+):[ \t]*(.*)$/).to_h { |name, value| [name.downcase, value.strip] }
-    # Only the first address, and a name without the characters that would add another
+    # The whole address or none (create_draft refuses a forward without one), and a name without the characters that
+    # would add another
     email = address(fields['from'])
-    return unless email
-
-    name = fields['from'][/\A([^<]*)</, 1].to_s.delete('"<>,;*').strip
-    { from: name.empty? ? email : "#{name} <#{email}>", date: fields['date'], subject: fields['subject'], text: body.to_s.strip }
+    name = fields['from'].to_s[/\A([^<]*)</, 1].to_s.delete('"<>,;*').strip
+    from = name.empty? ? email : "#{name} <#{email}>" if email
+    { from:, date: fields['date'], subject: fields['subject'], text: body.to_s.strip }
   end
 
   def draft?(message) = message['labelIds'].to_a.include?('DRAFT')
@@ -343,9 +352,11 @@ module GmailMCP
   end
 end
 
-gmail = Gmail.new(client_id: ENV.fetch('GMAIL_CLIENT_ID'), client_secret: ENV.fetch('GMAIL_CLIENT_SECRET'),
-                  refresh_token: ENV.fetch('GMAIL_REFRESH_TOKEN'))
-case ARGV
-in ['count', query] then puts gmail.count(query)
-in [] then GmailMCP.serve(gmail)
+if $PROGRAM_NAME == __FILE__ # test/integrations/gmail_mcp_test.rb loads it
+  gmail = Gmail.new(client_id: ENV.fetch('GMAIL_CLIENT_ID'), client_secret: ENV.fetch('GMAIL_CLIENT_SECRET'),
+                    refresh_token: ENV.fetch('GMAIL_REFRESH_TOKEN'))
+  case ARGV
+  in ['count', query] then puts gmail.count(query)
+  in [] then GmailMCP.serve(gmail)
+  end
 end
