@@ -27,6 +27,11 @@ class Gmail
   # The tags the agent's HTML can keep, without attributes but for a link's http(s) or mailto href: an <img>, a
   # stylesheet or a font would load when the draft's opened, sending whatever an email got the agent to put in its URL
   DRAFT_TAGS = %w[a b br em i li ol p strong u ul].freeze
+  # An Authentication-Results clause as Gmail writes it (from_forwarder?): a comment with nothing in it that could open or
+  # close something else, and a clause of a method=result and its properties, with no quotes, backslashes or parentheses
+  AUTH_COMMENT = /\([^()"\\]*\)/
+  AUTH_CLAUSE = /\A\s*([a-z][a-z0-9-]*)=([a-z]+)((?:\s+[a-z][a-z0-9-]*\.[a-z][a-z0-9-]*=[^\s;()"\\]+)*)\s*\z/i
+  AUTH_PROPERTY = /([a-z][a-z0-9-]*\.[a-z][a-z0-9-]*)=([^\s;()"\\]+)/i
 
   def initialize(client_id:, client_secret:, refresh_token:)
     @client_id = client_id
@@ -169,15 +174,9 @@ class Gmail
   def address(value) = value.to_s[/[^\s<>"',;:*]+@[^\s<>"',;:*]+/]&.downcase
 
   # The customer's email in a forward from FORWARDER: who sent it, when, its subject and its text. Only for a message
-  # Gmail's own Authentication-Results (the topmost, as Gmail adds its own above any the sender wrote) say came from
-  # FORWARDER, by a DKIM signature of its domain or SPF for it, as anyone can write its address in a From
+  # Gmail's own Authentication-Results say came from FORWARDER, as anyone can write its address in a From
   def forwarded(message)
-    return unless address(header(message, 'From')) == FORWARDER
-
-    results = one_line(header(message, 'Authentication-Results')).to_s
-    domain = Regexp.escape(FORWARDER.split('@').last)
-    return unless results.start_with?('mx.google.com;') &&
-                  results.match?(/\b(dkim=pass header\.i=@#{domain}|spf=pass [^;]*smtp\.mailfrom=[^\s;@]+@#{domain})(?![\w.-])/i)
+    return unless address(header(message, 'From')) == FORWARDER && from_forwarder?(message)
 
     _, after = text(message).gsub("\r\n", "\n").split(FORWARD_MARKER, 2)
     return unless after
@@ -190,6 +189,29 @@ class Gmail
 
     name = fields['from'][/\A([^<]*)</, 1].to_s.delete('"<>,;*').strip
     { from: name.empty? ? email : "#{name} <#{email}>", date: fields['date'], subject: fields['subject'], text: body.to_s.strip }
+  end
+
+  # Whether Gmail's own Authentication-Results (the topmost, as Gmail adds its own above any the sender wrote) has a
+  # clause saying FORWARDER's domain passed DKIM (header.i) or SPF (smtp.mailfrom). Gmail writes the sender's envelope
+  # address in raw, in the SPF clause's comment and smtp.mailfrom, and a quoted local part can hold spaces, semicolons,
+  # parentheses and "dkim=pass header.i=@<domain>", so the header is read clause by clause from the left, each clause a
+  # method=result and its ptype.property=value properties, its comments dropped, and the first clause that's anything
+  # else (a quote, a backslash, a parenthesis left over) ends the search, as nothing after it can be read for sure
+  def from_forwarder?(message)
+    authserv_id, *clauses = one_line(header(message, 'Authentication-Results')).to_s.split(';', -1)
+    return false unless authserv_id.to_s.strip.match?(/\Amx\.google\.com(?: \d+)?\z/i)
+
+    domain = FORWARDER.split('@').last
+    clauses.each do |clause|
+      method, result, properties = clause.gsub(AUTH_COMMENT, ' ').match(AUTH_CLAUSE)&.captures
+      return false unless method
+      next unless result.casecmp?('pass')
+
+      properties = properties.scan(AUTH_PROPERTY).to_h { |name, value| [name.downcase, value] }
+      value = { 'dkim' => properties['header.i'], 'spf' => properties['smtp.mailfrom'] }[method.downcase]
+      return true if value && value.split('@').last.casecmp?(domain) && value.count('@') == 1
+    end
+    false
   end
 
   def draft?(message) = message['labelIds'].to_a.include?('DRAFT')
@@ -343,9 +365,12 @@ module GmailMCP
   end
 end
 
-gmail = Gmail.new(client_id: ENV.fetch('GMAIL_CLIENT_ID'), client_secret: ENV.fetch('GMAIL_CLIENT_SECRET'),
-                  refresh_token: ENV.fetch('GMAIL_REFRESH_TOKEN'))
-case ARGV
-in ['count', query] then puts gmail.count(query)
-in [] then GmailMCP.serve(gmail)
+# Only when run, so tests can load the classes (test/integrations/gmail_mcp_test.rb)
+if $PROGRAM_NAME == __FILE__
+  gmail = Gmail.new(client_id: ENV.fetch('GMAIL_CLIENT_ID'), client_secret: ENV.fetch('GMAIL_CLIENT_SECRET'),
+                    refresh_token: ENV.fetch('GMAIL_REFRESH_TOKEN'))
+  case ARGV
+  in ['count', query] then puts gmail.count(query)
+  in [] then GmailMCP.serve(gmail)
+  end
 end
