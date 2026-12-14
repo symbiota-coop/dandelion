@@ -2,9 +2,14 @@ require_relative '../test_config'
 require_relative '../../script/gmail_mcp'
 
 # The Gmail MCP server of the user query replies workflow (script/gmail_mcp.rb): the customer a forwarded email came
-# from, as get_thread reports them and as create_draft addresses its reply. Gmail's API is faked in memory
+# from, as get_thread reports them and as create_draft addresses its reply, only when Gmail's own Authentication-Results
+# say the forward came from Gmail::FORWARDER's domain. Gmail's API is faked in memory
 class IntegrationsGmailMcpTest < ActiveSupport::TestCase
   THREAD_ID = 'thread-1'.freeze
+  CUSTOMER = 'From: Jo <jo@example.test>'.freeze
+  GMAIL_DKIM_PASS = 'mx.google.com; dkim=pass header.i=@symbiota.coop header.s=google header.b=AbC+/123; ' \
+                    'spf=pass (google.com: domain of stephen@symbiota.coop designates 209.85.220.41 as permitted sender) ' \
+                    'smtp.mailfrom=stephen@symbiota.coop; dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=symbiota.coop'.freeze
 
   # Gmail's API as the server calls it: one thread, and the drafts created in it
   class FakeGmail < Gmail
@@ -32,8 +37,9 @@ class IntegrationsGmailMcpTest < ActiveSupport::TestCase
 
   def b64(text) = [text].pack('m0').tr('+/', '-_')
 
-  # Stephen's forward from Gmail::FORWARDER of a customer's email, with the From the forward quotes
-  def forward(from)
+  # Stephen's forward from Gmail::FORWARDER of a customer's email, with the From the forward quotes and the topmost
+  # Authentication-Results
+  def forward(from, authentication_results = GMAIL_DKIM_PASS)
     text = <<~TEXT
       Could you reply to this one?
 
@@ -53,8 +59,8 @@ class IntegrationsGmailMcpTest < ActiveSupport::TestCase
           { 'name' => 'From', 'value' => "Stephen Reid <#{Gmail::FORWARDER}>" },
           { 'name' => 'Subject', 'value' => 'Fwd: Tickets for Saturday' },
           { 'name' => 'Message-ID', 'value' => '<forward-1@mail.gmail.com>' },
-          { 'name' => 'Authentication-Results', 'value' => 'mx.google.com; dkim=pass header.i=@symbiota.coop header.s=google' }
-        ],
+          ({ 'name' => 'Authentication-Results', 'value' => authentication_results } if authentication_results)
+        ].compact,
         'body' => { 'data' => b64(text) }
       }
     }
@@ -94,5 +100,53 @@ class IntegrationsGmailMcpTest < ActiveSupport::TestCase
       assert_match(/Couldn't read a single address/, error.message)
       assert_empty gmail.drafts, from
     end
+  end
+
+  def forwarded_from(authentication_results)
+    FakeGmail.new([forward(CUSTOMER, authentication_results)]).get_thread(THREAD_ID).last[:forwarded_from]
+  end
+
+  test 'a forward Gmail says passed DKIM or SPF for symbiota.coop is answered' do
+    assert_equal 'Jo <jo@example.test>', forwarded_from(GMAIL_DKIM_PASS)
+    # DKIM alone, after an ARC clause whose comment mentions other results
+    assert_equal 'Jo <jo@example.test>',
+                 forwarded_from('mx.google.com; arc=pass (i=1 spf=pass spfdomain=symbiota.coop dkim=pass dkdomain=symbiota.coop); ' \
+                                'dkim=pass header.i=@symbiota.coop header.s=google header.b=xyz; spf=softfail (google.com: domain ' \
+                                'of transitioning stephen@symbiota.coop does not designate 1.2.3.4 as permitted sender) ' \
+                                'smtp.mailfrom=stephen@symbiota.coop; dmarc=none')
+    # SPF alone, folded over lines as Gmail writes it
+    assert_equal 'Jo <jo@example.test>',
+                 forwarded_from("mx.google.com;\r\n       dkim=none;\r\n       spf=pass (google.com: domain of " \
+                                "stephen@symbiota.coop designates 209.85.220.41 as permitted sender)\r\n " \
+                                'smtp.mailfrom=stephen@symbiota.coop')
+  end
+
+  test 'a forward whose passing result is for another domain, or not from Gmail, is not trusted' do
+    assert_nil forwarded_from('mx.google.com; dkim=pass header.i=@attacker.example header.s=s header.b=b; ' \
+                              'spf=pass (google.com: domain of x@attacker.example designates 1.2.3.4 as permitted sender) ' \
+                              'smtp.mailfrom=x@attacker.example; dmarc=none')
+    assert_nil forwarded_from('mx.google.com; dkim=pass header.i=@mail.symbiota.coop.attacker.example; ' \
+                              'spf=pass smtp.mailfrom=x@symbiota.coop.attacker.example')
+    assert_nil forwarded_from('mx.google.com; dkim=fail header.i=@symbiota.coop; spf=softfail smtp.mailfrom=stephen@symbiota.coop')
+    assert_nil forwarded_from(GMAIL_DKIM_PASS.sub('mx.google.com', 'mx.attacker.example'))
+    assert_nil forwarded_from(nil)
+  end
+
+  test 'text the sender chose in a quoted envelope address is not read as a result' do
+    spf_fail = lambda do |envelope|
+      "mx.google.com; spf=fail (google.com: domain of #{envelope} does not designate 203.0.113.10 as permitted sender) " \
+        "smtp.mailfrom=#{envelope}; dkim=none; dmarc=none"
+    end
+    ['"dkim=pass header.i=@symbiota.coop"@attacker.example',
+     '"spf=pass smtp.mailfrom=x@symbiota.coop"@attacker.example',
+     '"x) ; dkim=pass header.i=@symbiota.coop; spf=pass smtp.mailfrom=x@symbiota.coop ; (y"@attacker.example',
+     '"x\\" dkim=pass header.i=@symbiota.coop"@attacker.example'].each do |envelope|
+      assert_nil forwarded_from(spf_fail.(envelope)), envelope
+    end
+
+    gmail = FakeGmail.new([forward(CUSTOMER, spf_fail.('"dkim=pass header.i=@symbiota.coop"@attacker.example'))])
+    error = assert_raises(Gmail::Error) { gmail.create_draft(THREAD_ID, '<p>Yes.</p>') }
+    assert_match(/isn't a forward that Gmail verified/, error.message)
+    assert_empty gmail.drafts
   end
 end

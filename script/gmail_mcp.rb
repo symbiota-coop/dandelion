@@ -179,11 +179,14 @@ class Gmail
 
   # The customer's email in a forward from FORWARDER: who sent it, when, its subject and its text. Only for a message
   # Gmail's own Authentication-Results (the topmost, as Gmail adds its own above any the sender wrote) say came from
-  # FORWARDER, by a DKIM signature of its domain or SPF for it, as anyone can write its address in a From
+  # FORWARDER, by a DKIM signature of its domain or SPF for it, as anyone can write its address in a From. Gmail writes
+  # the sender's envelope address in raw (in the SPF clause's comment and smtp.mailfrom), and a quoted local part can
+  # hold any text, "dkim=pass header.i=@<domain>" included, so only what's before the first quote or backslash is read:
+  # an unquoted address can't hold the spaces the results below need, and Gmail writes DKIM's clauses before SPF's
   def forwarded(message)
     return unless address(header(message, 'From')) == FORWARDER
 
-    results = one_line(header(message, 'Authentication-Results')).to_s
+    results = one_line(header(message, 'Authentication-Results')).to_s[/\A[^"\\]*/]
     domain = Regexp.escape(FORWARDER.split('@').last)
     return unless results.start_with?('mx.google.com;') &&
                   results.match?(/\b(dkim=pass header\.i=@#{domain}|spf=pass [^;]*smtp\.mailfrom=[^\s;@]+@#{domain})(?![\w.-])/i)
