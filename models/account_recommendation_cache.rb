@@ -9,6 +9,8 @@ class AccountRecommendationCache
 
   field :recommended_people_cache, type: Array
   field :recommended_events_cache, type: Array
+  # When the events were last recommended, which comes after the people, so Event.recommend can skip those it did recently
+  field :recommended_at, type: Time
 
 
   def recommend_people!
@@ -78,6 +80,6 @@ class AccountRecommendationCache
     events = events.sort_by { |_event_id, _people, count| -count }
                    .map { |event_id, matching_people, _count| [event_id, matching_people.sort_by { |_k, v| -v.size }] }
 
-    set(recommended_events_cache: events)
+    set(recommended_events_cache: events, recommended_at: Time.now)
   end
 end

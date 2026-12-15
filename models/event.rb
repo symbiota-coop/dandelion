@@ -140,7 +140,10 @@ class Event
     end
   end
 
-  def self.recommend
+  # Recommends people and events to every recommendable account, skipping those recommended to since skip_since, so a run
+  # that was interrupted (by a deploy) can be run again to finish. The nightly run comes a day after the last, so it
+  # redoes them all
+  def self.recommend(skip_since: 12.hours.ago)
     events_with_participant_ids = participant_ids_for_recommendations
 
     # Clean up caches for non-recommendable accounts
@@ -148,9 +151,13 @@ class Event
     purged = AccountRecommendationCache.and(:account_id.nin => recommendable_ids).delete_all
     puts "Purged #{purged} orphaned recommendation caches" if purged.positive?
 
+    done = AccountRecommendationCache.and(:recommended_at.gte => skip_since).pluck(:account_id).to_set
+    puts "Skipping #{done.size} account(s) recommended to since #{skip_since}" if done.any?
     total = recommendable_ids.count
     Account.recommendable.each_with_index do |account, i|
       puts "#{i + 1}/#{total}" if ((i + 1) % 1000).zero?
+      next if done.include?(account.id)
+
       account.recommend_people!
       account.recommend_events!(events_with_participant_ids)
     end
