@@ -106,19 +106,29 @@ class IntegrationsGmailMcpTest < ActiveSupport::TestCase
     FakeGmail.new([forward(CUSTOMER, authentication_results)]).get_thread(THREAD_ID).last[:forwarded_from]
   end
 
-  test 'a forward Gmail says passed DKIM or SPF for symbiota.coop is answered' do
+  test 'a forward Gmail says passed DKIM for symbiota.coop is answered' do
     assert_equal 'Jo <jo@example.test>', forwarded_from(GMAIL_DKIM_PASS)
-    # DKIM alone, after an ARC clause whose comment mentions other results
+    # After an ARC clause whose comment mentions other results, with SPF failing
     assert_equal 'Jo <jo@example.test>',
                  forwarded_from('mx.google.com; arc=pass (i=1 spf=pass spfdomain=symbiota.coop dkim=pass dkdomain=symbiota.coop); ' \
                                 'dkim=pass header.i=@symbiota.coop header.s=google header.b=xyz; spf=softfail (google.com: domain ' \
                                 'of transitioning stephen@symbiota.coop does not designate 1.2.3.4 as permitted sender) ' \
                                 'smtp.mailfrom=stephen@symbiota.coop; dmarc=none')
-    # SPF alone, folded over lines as Gmail writes it
+    # With the signature quoted, as Gmail writes one holding a + or /, folded over lines
     assert_equal 'Jo <jo@example.test>',
-                 forwarded_from("mx.google.com;\r\n       dkim=none;\r\n       spf=pass (google.com: domain of " \
-                                "stephen@symbiota.coop designates 209.85.220.41 as permitted sender)\r\n " \
-                                'smtp.mailfrom=stephen@symbiota.coop')
+                 forwarded_from("mx.google.com;\r\n       dkim=pass header.i=@symbiota.coop header.s=google header.b=\"AbC+/123\";\r\n " \
+                                '      arc=pass (i=1); spf=pass (google.com: domain of stephen@symbiota.coop designates ' \
+                                '209.85.220.41 as permitted sender) smtp.mailfrom=stephen@symbiota.coop')
+  end
+
+  test 'a forward that passed SPF but not DKIM for symbiota.coop is not trusted' do
+    # Signed with Google Workspace's default key, as before symbiota.coop had a DKIM key of its own
+    assert_nil forwarded_from('mx.google.com; dkim=pass header.i=@symbiota-coop.20260707.gappssmtp.com header.s=20260707 ' \
+                              'header.b="AbC+/123"; arc=pass (i=1); spf=pass (google.com: domain of stephen@symbiota.coop ' \
+                              'designates 209.85.220.41 as permitted sender) smtp.mailfrom=stephen@symbiota.coop')
+    assert_nil forwarded_from("mx.google.com;\r\n       dkim=none;\r\n       spf=pass (google.com: domain of " \
+                              "stephen@symbiota.coop designates 209.85.220.41 as permitted sender)\r\n " \
+                              'smtp.mailfrom=stephen@symbiota.coop')
   end
 
   test 'a forward whose passing result is for another domain, or not from Gmail, is not trusted' do
