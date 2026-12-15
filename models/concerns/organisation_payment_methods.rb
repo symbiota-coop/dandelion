@@ -29,6 +29,7 @@ module OrganisationPaymentMethods
     field :gocardless_instant_bank_pay, type: Mongoid::Boolean
     field :gocardless_instalments, type: Mongoid::Boolean
     field :gocardless_subscriptions, type: Mongoid::Boolean
+    field :gocardless_sync_error, type: String
 
     # Patreon: monthly donors, synced nightly with API v2
     field :patreon_client_id, type: String
@@ -79,6 +80,7 @@ module OrganisationPaymentMethods
         patreon_fields.each { |f| errors.add(f, 'must be provided if other Patreon details have been provided') unless send(f) }
       end
       self.patreon_sync_error = nil if patreon_refresh_token_changed?
+      self.gocardless_sync_error = nil if gocardless_access_token_changed?
     end
   end
 

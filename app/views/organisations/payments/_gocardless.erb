@@ -9,6 +9,9 @@
       <br>
       (We recommending leaving <code>Secret (optional)</code> blank then copying the auto-generated secret on the next screen)
     </p>
+    <% if @organisation.gocardless_sync_error %>
+      <div class="alert alert-danger"><i class="bi bi-exclamation-triangle-fill"></i> The last GoCardless sync failed: <%= @organisation.gocardless_sync_error %></div>
+    <% end %>
     <%= f.secret_block :gocardless_access_token %>
     <%= f.secret_block :gocardless_endpoint_secret %>
     <%= f.check_box_block :gocardless_instant_bank_pay %>

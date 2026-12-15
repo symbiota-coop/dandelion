@@ -212,6 +212,44 @@ class OrganisationFollowersTest < ActiveSupport::TestCase
     assert_nil lapsed.monthly_donation_amount
   end
 
+  test 'a rejected GoCardless access token is reported and leaves donors as they were, until a new token is saved' do
+    covers 'organisations/gocardless-token-rejected@62b4d9'
+    create_organisation(currency: 'GBP', gocardless_access_token: 'token', gocardless_subscriptions: true)
+    donor = @organisation.organisationships.create!(account: FactoryBot.create(:account), monthly_donation_method: 'GoCardless',
+                                                    monthly_donation_amount: 5, monthly_donation_currency: 'GBP', sent_monthly_donation_welcome: true)
+    subscriptions_service = Object.new
+    subscriptions_service.define_singleton_method(:list) do |params:| # rubocop:disable Lint/UnusedBlockArgument -- the client's own signature
+      raise GoCardlessPro::AuthenticationError, { 'message' => 'Access token not active', 'errors' => [] }
+    end
+    client = api_object(subscriptions: subscriptions_service)
+
+    GoCardlessPro::Client.stub(:new, client) { @organisation.sync_with_gocardless }
+
+    assert_equal ['GoCardless', 5.0, 'GBP'], [donor.reload.monthly_donation_method, donor.monthly_donation_amount, donor.monthly_donation_currency]
+    assert_includes @organisation.reload.gocardless_sync_error, 'access token'
+
+    sign_in(@account)
+    visit "/o/#{@organisation.slug}/edit"
+    click_link 'Payments'
+    within('#payment-gocardless') do
+      assert page.has_content? 'The last GoCardless sync failed: GoCardless rejected the access token'
+      fill_in 'GoCardless access token', with: 'new-token'
+    end
+    click_button 'Update organisation'
+    assert page.has_content? 'The organisation was saved'
+    assert_equal 'new-token', @organisation.reload.gocardless_access_token
+    assert_nil @organisation.gocardless_sync_error
+    visit "/o/#{@organisation.slug}/edit"
+    click_link 'Payments'
+    assert page.has_css? '#payment-gocardless'
+    assert page.has_no_content? 'The last GoCardless sync failed'
+
+    # A sync that works clears it too
+    @organisation.set(gocardless_sync_error: 'GoCardless rejected the access token: paste a new one')
+    GoCardlessPro::Client.stub(:new, gocardless_client([])) { @organisation.sync_with_gocardless }
+    assert_nil @organisation.reload.gocardless_sync_error
+  end
+
   test 'admins add a follower by email, making an account for an email that has none, and are told if they already follow' do
     covers_route 'POST /o/:slug/add_follower'
     create_organisation

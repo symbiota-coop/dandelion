@@ -11,14 +11,8 @@ module OrganisationMonthlyDonations
     (gocardless_subscriptions && gocardless_access_token) || patreon_refresh_token || monthly_donors_count.to_i.positive?
   end
 
-  def sync_with_gocardless
-    organisationships.and(monthly_donation_method: 'GoCardless').update_all(
-      monthly_donation_amount: nil,
-      monthly_donation_currency: nil,
-      monthly_donation_start_date: nil,
-      monthly_donation_annual: nil
-    )
-
+  # Active subscriptions, read in full before anything is changed, so a rejected token leaves donors as they were
+  def gocardless_active_subscriptions
     client = GoCardlessPro::Client.new(access_token: gocardless_access_token)
 
     list = client.subscriptions.list(params: { status: 'active' })
@@ -29,6 +23,25 @@ module OrganisationMonthlyDonations
       subscriptions += list.records
       after = list.after
     end
+    subscriptions
+  end
+
+  def sync_with_gocardless
+    begin
+      subscriptions = gocardless_active_subscriptions
+    rescue GoCardlessPro::Error, Faraday::Error => e
+      set(gocardless_sync_error: e.is_a?(GoCardlessPro::AuthenticationError) ? 'GoCardless rejected the access token: paste a new one' : e.message)
+      ErrorReporting.capture_exception(e, context: { organisation_id: id.to_s, source: 'gocardless' })
+      return
+    end
+    set(gocardless_sync_error: nil)
+
+    organisationships.and(monthly_donation_method: 'GoCardless').update_all(
+      monthly_donation_amount: nil,
+      monthly_donation_currency: nil,
+      monthly_donation_start_date: nil,
+      monthly_donation_annual: nil
+    )
 
     subscriptions.each do |subscription|
       gocardless_subscribe(subscription: subscription)
