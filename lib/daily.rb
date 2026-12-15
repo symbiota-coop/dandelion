@@ -1,6 +1,6 @@
 # The Dandelion Daily (/daily): each date's AI-written articles and facilitator of the day, worked out once and kept
 # in a Stash. Each Location with a Signal group has its own edition too (/daily/:name), from the events in
-# its area. Only late:errands makes them, with Daily.publish(Daily.today) and Daily.publish(Daily.today, location:);
+# its area. Only errands:late makes them, with Daily.publish(Daily.today) and Daily.publish(Daily.today, location:);
 # the pages just show what's been kept
 module Daily
   class GenerationFailed < StandardError; end
@@ -85,7 +85,7 @@ module Daily
     (date - FIRST_DATE).to_i + 1 if date >= FIRST_DATE
   end
 
-  # Today's edition's date. Editions are site-wide, so dated in UTC, the same for every reader (and as late:errands
+  # Today's edition's date. Editions are site-wide, so dated in UTC, the same for every reader (and as errands:late
   # has always published them), not by Time.zone, which is the reader's
   def self.today
     Time.now.utc.to_date
@@ -97,7 +97,7 @@ module Daily
   end
 
   # The nearest dates either side of date with an edition, for the arrows. Forward goes to today if no later
-  # edition is out, so today stays reachable before late:errands has made it
+  # edition is out, so today stays reachable before errands:late has made it
   def self.previous_date(date, location: nil)
     date_of(Stash.and(:key.gt => prefix(location), :key.lt => key(date, location: location)).order(key: -1), location)
   end
@@ -128,7 +128,7 @@ module Daily
     edition = generate(date, location: location)
     return if location && edition['articles'].empty?
 
-    # Don't keep an edition missing a summary the model failed to write. Errors raised in late:errands reach Sentry
+    # Don't keep an edition missing a summary the model failed to write. Errors raised in errands:late reach Sentry
     # anyway, but OpenRouter.chat returns nil when the model doesn't answer, so say so
     if (failed = edition['articles'].select { |article| article['summary'].nil? }).any?
       titles = failed.map { |article| article['title'] }.join(', ')

@@ -1,5 +1,5 @@
-namespace :hourly do
-  task errands: :environment do
+namespace :errands do
+  task hourly: :environment do
     Errand.step('hourly errands') do
       now = Time.now
       Errand.step('feedback requests') do
@@ -53,10 +53,8 @@ namespace :hourly do
       end
     end
   end
-end
 
-namespace :late do
-  task errands: :environment do
+  task late: :environment do
     Errand.step('late errands') do
       Errand.step('public home ticket stats (daily)') do
         Ticket.refresh_home_page_stats!

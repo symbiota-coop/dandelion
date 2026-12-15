@@ -1,6 +1,6 @@
 require_relative '../test_config'
 
-# The Dandelion Daily (/daily and a location's /daily/:name): the AI-written edition late:errands makes each day from
+# The Dandelion Daily (/daily and a location's /daily/:name): the AI-written edition errands:late makes each day from
 # public events (Daily.publish), and the pages that show it
 class EventsDailyTest < ActiveSupport::TestCase
   include Capybara::DSL
@@ -157,7 +157,7 @@ class EventsDailyTest < ActiveSupport::TestCase
 
   # Publishing
 
-  test "the edition is kept once a day: running late:errands again doesn't write it again" do
+  test "the edition is kept once a day: running errands:late again doesn't write it again" do
     today = Daily.today
     public_event('Sound Bath', noon(today))
 

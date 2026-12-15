@@ -98,7 +98,7 @@ class Location
     (area_events || Event.live.publicly_visible.browsable).future
   end
 
-  # The AI summary of the vibe of its events (markdown), made daily by late:errands. Keeps the last one if the model doesn't answer
+  # The AI summary of the vibe of its events (markdown), made daily by errands:late. Keeps the last one if the model doesn't answer
   def generate_summary
     events = self.events.to_a
     return if events.empty?
