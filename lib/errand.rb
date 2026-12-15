@@ -1,4 +1,4 @@
-# A step of a scheduled task (tasks/tasks.rake): prints its label as it starts and again with how long it took, also if
+# A step of a scheduled task (tasks/errands.rake): prints its label as it starts and again with how long it took, also if
 # it fails. Output is flushed line by line, as Render timestamps lines as they arrive and Ruby otherwise buffers them
 # when writing to a pipe, so a whole run's lines came in a batch or two.
 #

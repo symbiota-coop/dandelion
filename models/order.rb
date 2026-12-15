@@ -9,7 +9,7 @@ class Order
     const_set(error_class, Class.new(StandardError))
   end
 
-  # How long an unpaid order holds its tickets before the hourly cleanup deletes it (tasks/tasks.rake)
+  # How long an unpaid order holds its tickets before the hourly cleanup deletes it (tasks/errands.rake)
   UNPAID_HOLD = 1.hour
 
   include OrderFields
@@ -108,7 +108,7 @@ class Order
     incomplete.find_by(criteria) || deleted.incomplete.find_by(criteria)
   end
 
-  # Unpaid orders past their hold, deleted by the hourly errands (tasks/tasks.rake) to free their places
+  # Unpaid orders past their hold, deleted by the hourly errands (tasks/errands.rake) to free their places
   def self.destroy_expired_holds
     incomplete.and(:created_at.lt => UNPAID_HOLD.ago).destroy_all
   end
