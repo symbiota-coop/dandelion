@@ -63,7 +63,7 @@ GEM
     crass (1.0.9)
     crawler_detect (1.2.23)
       qonfig (>= 0.24)
-    css_parser (3.5.0)
+    css_parser (3.6.0)
       addressable
       base64
       ssrf_filter (~> 1.5)
@@ -90,7 +90,7 @@ GEM
     dragonfly-s3_data_store (1.3.0)
       dragonfly (~> 1.0)
       fog-aws
-    drb (2.2.3)
+    drb (2.3.0)
     email_address (0.2.10)
       base64
       simpleidn
@@ -206,7 +206,7 @@ GEM
       connection_pool (>= 2.2, < 4.0)
       http (>= 4.3, < 7.0)
       maxmind-db (~> 1.5)
-    mcp (1.13.0)
+    mcp (1.13.1)
       json_schemer (>= 2.4)
     mime-types (3.7.1)
       logger
@@ -337,11 +337,11 @@ GEM
       addressable
       css_parser (>= 3.1.0)
     prettyprint (0.2.1)
-    prism (2.1.0-aarch64-linux-gnu)
-    prism (2.1.0-arm64-darwin)
-    prism (2.1.0-x86_64-linux-gnu)
+    prism (2.2.0-aarch64-linux-gnu)
+    prism (2.2.0-arm64-darwin)
+    prism (2.2.0-x86_64-linux-gnu)
     public_suffix (7.1.0)
-    puma (8.1.4)
+    puma (8.2.0)
       nio4r (~> 2.0)
     qonfig (0.31.0)
       base64 (>= 0.2)
@@ -426,7 +426,7 @@ GEM
     ruby-vips (2.3.0)
       ffi (~> 1.12)
       logger
-    sanitize (7.0.3)
+    sanitize (7.0.4)
       crass (~> 1.0.9)
       nokogiri (>= 1.19.7)
     securerandom (0.4.1)
