@@ -8,14 +8,14 @@
         <%# The section names the first column, so it reads as the table's heading %>
         <th>
           <%= title %>
-          <% if summaries.size > 10 %><small class="fw-normal text-body-secondary ms-1">10 of <%= summaries.size %></small><% end %>
+          <% if summaries.size > 10 %><small class="fw-normal text-body-secondary ms-1"><%= t('stats._transactions_table.first_of', total: summaries.size) %></small><% end %>
         </th>
         <%# On phones, of the percentiles only the one filtered by %>
         <% %w[p50 p99 p100].each do |percentile| %>
           <th class="text-end <%= 'd-none d-md-table-cell' unless percentile == @percentile %>"><%= percentile %></th>
         <% end %>
-        <th class="text-end">Count</th>
-        <th class="text-end">Total</th>
+        <th class="text-end"><%= t('stats._transactions_table.count') %></th>
+        <th class="text-end"><%= t('stats._transactions_table.total') %></th>
       </tr>
     </thead>
     <tbody>
@@ -26,7 +26,7 @@
             <% if link %>
               <a href="/stats/traces?<%= transaction_query(summary[:name], summary[:xhr]) %>"><code><%= wrap_at_separators(summary[:name]) %></code></a>
               <%# Outside the XHR section, say which rows are, as Search has GET /search both ways %>
-              <% if summary[:xhr] && title != 'XHR' %><span class="badge text-bg-dark ms-1">XHR</span><% end %>
+              <% if summary[:xhr] && title != 'XHR' %><span class="badge text-bg-dark ms-1"><%= t('stats._transactions_table.xhr') %></span><% end %>
             <% else %>
               <%= summary[:name] %>
             <% end %>
