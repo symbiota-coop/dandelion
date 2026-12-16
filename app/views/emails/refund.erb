@@ -1,14 +1,14 @@
 <div class="main">
-  <p>Hi %recipient.firstname%,</p>
+  <p><%= t('emails.refund.greeting') %></p>
   <p>
-    A refund of <%= amount %> has been issued for <a href="<%= ENV['BASE_URI'] %>/e/<%= event.slug %>"><%= event.name %></a> via <%= provider %>. It can take a few days to appear on your statement.
+    <%= t('emails.refund.issued_html', amount: amount, url: "#{ENV['BASE_URI']}/e/#{event.slug}", event: event.name, provider: provider) %>
   </p>
   <p class="action">
-    <a href="<%= ENV['BASE_URI'] %>/e/<%= event.slug %>">View event</a>
+    <a href="<%= ENV['BASE_URI'] %>/e/<%= event.slug %>"><%= t('emails.refund.view_event') %></a>
   </p>
 </div>
 <div class="footer">
   <a href="<%= ENV['BASE_URI'] %>">
-    <img alt="Dandelion" class="footer-logo" src="<%= ENV['BASE_URI'] %>/images/logos/logo-text.png">
+    <img alt="<%= t('emails.refund.logo_alt') %>" class="footer-logo" src="<%= ENV['BASE_URI'] %>/images/logos/logo-text.png">
   </a>
 </div>

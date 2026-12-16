@@ -1,7 +1,5 @@
 <div class="main">
   <p>
-    <%= organisationship.account.name %> (<a href="mailto:<%= organisationship.account.email %>"><%= organisationship.account.email %></a>)
-    is no longer donating
-    to <%= organisation.name %>.
+    <%= t('emails.finished_monthly_donor.stopped_html', name: organisationship.account.name, email: organisationship.account.email, organisation: organisation.name) %>
   </p>
 </div>

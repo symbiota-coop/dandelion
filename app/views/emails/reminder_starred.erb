@@ -2,7 +2,7 @@
 
   <h2>
     <span class="text-body-secondary fw-normal">
-      Reminder about
+      <%= t('emails.reminder_starred.reminder_about') %>
     </span>
     <br>
     <%= event.name %>
@@ -14,14 +14,14 @@
 
   <hr>
 
-  <p>Hi %recipient.firstname%,</p>
-  <p>Just a reminder that your starred event <a href="<%= ENV['BASE_URI'] %>/e/<%= event.slug %>"><%= event.name %></a> takes place a week from now.</p>
+  <p><%= t('emails.reminder_starred.greeting') %></p>
+  <p><%= t('emails.reminder_starred.starred_html', url: "#{ENV['BASE_URI']}/e/#{event.slug}", event: event.name) %></p>
   <p>
-    Best wishes,
+    <%= t('emails.reminder_starred.best_wishes') %>
     <br>
-    Dandelion
+    <%= t('emails.reminder_starred.signature') %>
   </p>
 </div>
 <div class="footer">
-  <a href="<%= ENV['BASE_URI'] %>/accounts/subscriptions?link_token=%recipient.token%">Opt out of reminders</a>
+  <a href="<%= ENV['BASE_URI'] %>/accounts/subscriptions?link_token=%recipient.token%"><%= t('emails.reminder_starred.opt_out') %></a>
 </div>

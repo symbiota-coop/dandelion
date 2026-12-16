@@ -1,12 +1,12 @@
 <div class="main">
   <p>
-    <strong><%= messenger.name %></strong> sent you a message via Dandelion.
+    <%= t('emails.message.sent_html', name: messenger.name) %>
   </p>
   <blockquote>
     <%= nl2br(message.body) %>
   </blockquote>
-  <p><a href="<%= ENV['BASE_URI'] %>/messages/<%= messenger.username %>">View message history</a></p>
+  <p><a href="<%= ENV['BASE_URI'] %>/messages/<%= messenger.username %>"><%= t('emails.message.view_history') %></a></p>
 </div>
 <div class="footer">
-  <a href="<%= ENV['BASE_URI'] %>/accounts/subscriptions?link_token=%recipient.token%">Opt out of email notifications of messages</a>
+  <a href="<%= ENV['BASE_URI'] %>/accounts/subscriptions?link_token=%recipient.token%"><%= t('emails.message.opt_out') %></a>
 </div>

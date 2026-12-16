@@ -1,7 +1,7 @@
 <div class="main">
-  <p>Hi %recipient.firstname%,</p>
+  <p><%= t('emails.order.greeting') %></p>
   <p>
-    <%= account.name %> booked onto <%= order.original_description %>
+    <%= t('emails.order.booked', name: account.name, description: order.original_description) %>
   </p>
   <% if order.answers && order.answers.any? { |q, a| q && a } %>
     <% order.answers.each { |q, a| %>
@@ -24,5 +24,5 @@
     <% end %>
     <% } %>
   <% end %>
-  <p><a href="<%= ENV['BASE_URI'] %>/e/<%= event.slug %>/orders?link_token=%recipient.token%">View all orders</a></p>
+  <p><a href="<%= ENV['BASE_URI'] %>/e/<%= event.slug %>/orders?link_token=%recipient.token%"><%= t('emails.order.view_all') %></a></p>
 </div>
