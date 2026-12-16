@@ -39,7 +39,7 @@ module ImageWithValidation
   end
 
   # Refuses an assigned file that's too large or not an allowed format, returning why, and turns an image into a JPEG
-  # of at most 1920px. Other attachments of an image (Event#carousel_image) are screened the same way
+  # of at most 1920px. Other attachments of an image (Event#page_image) are screened the same way
   def self.screen(attachment)
     if attachment.size.to_i > MAX_IMAGE_BYTES
       attachment.assign(nil)

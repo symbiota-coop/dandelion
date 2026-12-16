@@ -271,6 +271,11 @@ $(function () {
     window.scrollTo(0, 0)
   })
 
+  $('#show-page-image a').on('click', function () {
+    $('#show-page-image').hide()
+    $('#page-image-fields').show()
+  })
+
   $('#event_evergreen').change(function () {
     if ($(this).is(':checked')) {
       $(this).closest('.form-check').parent().show()

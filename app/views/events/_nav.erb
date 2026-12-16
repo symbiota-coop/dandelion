@@ -52,7 +52,6 @@
              end),
             ([%(Feedback <span class="badge text-bg-primary">#{event_feedbacks_count}</span>), "/e/#{event.slug}/feedback"] if event_feedbacks_count.positive?),
             (['Ticket type photos', "/e/#{event.slug}/ticket_types"] if has_ticket_types),
-            ['Carousel image', "/e/#{event.slug}/carousel_image"],
             (['Co-host settings', "/e/#{event.slug}/cohosts"] if event.cohostships.exists?),
             (['Preview confirmation email', "/e/#{event.slug}/ticket_email"] if has_ticket_types),
             (['Preview reminder email', "/e/#{event.slug}/reminder_email"] if has_ticket_types && !event.evergreen?),

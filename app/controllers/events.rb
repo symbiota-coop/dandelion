@@ -228,10 +228,11 @@ Dandelion::App.controller do
     @organisation = @event.organisation
     cohost = params[:cohost] && Organisation.find_by_slug_or_id(slug: params[:cohost])
     image_source = @event.image_source(cohost)
+    # The page itself can show an image of its own (Event#page_image), while link previews, calendars and search
+    # engines get the image listings show
+    @page_image = @event.page_image_for(cohost)
     if image_source
       @event_image = image_source.image
-      @event_image_width = image_source.image_width_unmagic
-      @event_image_height = image_source.image_height_unmagic
       @og_image = image_source.image.encode('jpg', '-quality 90').thumb('1200x630').url
       @ical_image = @og_image
     elsif @event.organisation&.image

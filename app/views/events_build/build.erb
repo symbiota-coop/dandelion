@@ -104,6 +104,14 @@
         </div>
         <%= f.email_block :email %>
         <%= f.image_block :image %>
+        <%# Listings and carousels keep showing the image above; only the event page shows this one %>
+        <% show_page_image = @event.page_image || @event.errors[:page_image].any? %>
+        <p class="field-note" id="show-page-image" <% if show_page_image %> style="display: none"<% end %>>
+          <a href="javascript:;">Show an alternative image on the event page</a>
+        </p>
+        <div id="page-image-fields" <% unless show_page_image %> style="display: none"<% end %>>
+          <%= f.image_block :page_image, rotate: false %>
+        </div>
         <%= f.url_block :facebook_event_url %>
         <%= partial :tags_select, locals: { object: @event, tag_class: EventTag } %>
         <%= f.lookup_block :coordinator_id, lookup_url: '/accounts.json', placeholder: 'Search accounts', selected_link: (%(<a class="d-inline-block mt-1" target="_blank" href="/u/#{@event.coordinator.username}">View account</a>) if @event.coordinator) %>

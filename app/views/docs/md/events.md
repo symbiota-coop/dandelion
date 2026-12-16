@@ -158,11 +158,11 @@ A facilitator becomes an event admin of that event: they can edit it, handle tic
 
 Once a facilitator has received feedback on an event, they appear on the [Facilitators](/facilitators) page. <!-- claim: facilitators-page-after-feedback -->
 
-## Choosing the image carousels show
+## Showing a different image on the event page
 
-An image that suits the event page, like a wide, short banner, may not suit carousels, which show it much smaller.
+An image that suits the event page, like a wide, short banner, may not suit listings and carousels, which show it much smaller.
 
-To show a different image in carousels, choose **Carousel image** in the event dropdown and upload one there. Carousels then show it in place of the event image, while the event page keeps the event image. <!-- claim: carousel-image-in-carousels --> A co-host's own image (under **Co-host settings**) still comes first in that co-host's carousels. <!-- claim: cohost-image-before-carousel-image --> Events only appear in carousels once they have an event image.
+To show a different image on the event page, click **Show an alternative image on the event page** under the image field in the event form and upload one there. The event page then shows it in place of the event image, while listings, carousels, link previews and calendars keep showing the event image. <!-- claim: page-image-on-event-page --> A co-host's own image (under **Co-host settings**) still comes first on that co-host's view of the event page. <!-- claim: cohost-image-before-page-image -->
 
 ## Adding co-hosts
 
