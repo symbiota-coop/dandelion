@@ -1,9 +1,9 @@
 <% if current_account %>
   <% organisationship ||= current_account.organisationships.find_by(organisation: organisation)
      state_options = {
-       'not_following' => 'Follow',
-       'follow_without_subscribing' => 'Following',
-       'follow_and_subscribe' => 'Following with email updates <i class="bi bi-envelope-fill"></i>'
+       'not_following' => t('organisations._organisationship.follow'),
+       'follow_without_subscribing' => t('organisations._organisationship.following'),
+       'follow_and_subscribe' => t('organisations._organisationship.following_email_html')
      }
      current_state = if organisationship
                        organisationship.unsubscribed ? 'follow_without_subscribing' : 'follow_and_subscribe'
@@ -12,22 +12,22 @@
                      end
      text = state_options[current_state]
      state_tooltips = {
-       'follow_without_subscribing' => 'You follow this organisation but don\'t get its emails. Click to change',
-       'follow_and_subscribe' => 'You follow this organisation and get its emails. Click to change'
+       'follow_without_subscribing' => t('organisations._organisationship.tooltip_following'),
+       'follow_and_subscribe' => t('organisations._organisationship.tooltip_following_email')
      }
      action_options = {
-       'not_following' => 'Unfollow',
-       'follow_without_subscribing' => 'Follow',
-       'follow_and_subscribe' => 'Follow with email updates <i class="bi bi-envelope-fill"></i>'
+       'not_following' => t('organisations._organisationship.unfollow'),
+       'follow_without_subscribing' => t('organisations._organisationship.follow'),
+       'follow_and_subscribe' => t('organisations._organisationship.follow_email_html')
      }
 
      action_options.delete('not_following') if organisationship && (organisationship.admin? || organisationship.monthly_donor?) %>
   <% if current_state == 'not_following' %>
-    <a class="pagelet-trigger btn mb-1 btn-outline-primary <%= btn_class if defined?(btn_class) %>" data-method="post" href="/o/<%= organisation.slug %>/organisationship?f=follow_and_subscribe" data-bs-toggle="tooltip" title="Follow this organisation and get its emails">Follow</a>
+    <a class="pagelet-trigger btn mb-1 btn-outline-primary <%= btn_class if defined?(btn_class) %>" data-method="post" href="/o/<%= organisation.slug %>/organisationship?f=follow_and_subscribe" data-bs-toggle="tooltip" title="<%= t('organisations._organisationship.tooltip_follow') %>"><%= t('organisations._organisationship.follow') %></a>
 
     <% if defined?(create_event) && create_event %>
       <% if @organisation.allow_event_submissions %>
-        <a class="btn mb-1 btn-outline-primary" href="/events/new?organisation_id=<%= @organisation.id %>">Submit an event for review</a>
+        <a class="btn mb-1 btn-outline-primary" href="/events/new?organisation_id=<%= @organisation.id %>"><%= t('organisations._organisationship.submit') %></a>
       <% end %>
     <% end %>
 
@@ -45,25 +45,25 @@
 
     <% if organisationship.admin? %>
       <% if organisationship.receive_feedback? %>
-        <a class="btn mb-1 btn-primary" data-method="post" href="/o/<%= organisation.slug %>/receive_feedback/0" data-bs-toggle="tooltip" title="As an admin, you're emailed feedback and notifications. Click to stop">Receiving feedback</a>
+        <a class="btn mb-1 btn-primary" data-method="post" href="/o/<%= organisation.slug %>/receive_feedback/0" data-bs-toggle="tooltip" title="<%= t('organisations._organisationship.tooltip_receiving') %>"><%= t('organisations._organisationship.receiving_feedback') %></a>
       <% else %>
-        <a class="btn mb-1 btn-outline-primary" data-method="post" href="/o/<%= organisation.slug %>/receive_feedback/1" data-bs-toggle="tooltip" title="As an admin, you're not emailed feedback and notifications. Click to start">Not receiving feedback</a>
+        <a class="btn mb-1 btn-outline-primary" data-method="post" href="/o/<%= organisation.slug %>/receive_feedback/1" data-bs-toggle="tooltip" title="<%= t('organisations._organisationship.tooltip_not_receiving') %>"><%= t('organisations._organisationship.not_receiving_feedback') %></a>
       <% end %>
     <% end %>
 
     <% if defined?(membership_toggle) && membership_toggle %>
       <% if !organisationship.hide_membership? %>
-        <a class="btn mb-1 btn-primary" data-method="post" href="/o/<%= organisation.slug %>/show_membership/0" data-bs-toggle="tooltip" title="This organisation shows on your public profile. Click to hide it">Showing on your profile</a>
+        <a class="btn mb-1 btn-primary" data-method="post" href="/o/<%= organisation.slug %>/show_membership/0" data-bs-toggle="tooltip" title="<%= t('organisations._organisationship.tooltip_showing') %>"><%= t('organisations._organisationship.showing') %></a>
       <% else %>
-        <a class="btn mb-1 btn-outline-primary" data-method="post" href="/o/<%= organisation.slug %>/show_membership/1" data-bs-toggle="tooltip" title="This organisation doesn't show on your public profile. Click to show it">Not showing on your profile</a>
+        <a class="btn mb-1 btn-outline-primary" data-method="post" href="/o/<%= organisation.slug %>/show_membership/1" data-bs-toggle="tooltip" title="<%= t('organisations._organisationship.tooltip_not_showing') %>"><%= t('organisations._organisationship.not_showing') %></a>
       <% end %>
     <% end %>
 
     <% if defined?(create_event) && create_event %>
       <% if can_create_events_for_organisation? %>
-        <a class="btn mb-1 btn-primary" href="/events/new?organisation_id=<%= @organisation.id %>">Create an event</a>
+        <a class="btn mb-1 btn-primary" href="/events/new?organisation_id=<%= @organisation.id %>"><%= t('organisations._organisationship.create') %></a>
       <% elsif @organisation.allow_event_submissions %>
-        <a class="btn mb-1 btn-primary" href="/events/new?organisation_id=<%= @organisation.id %>">Submit an event for review</a>
+        <a class="btn mb-1 btn-primary" href="/events/new?organisation_id=<%= @organisation.id %>"><%= t('organisations._organisationship.submit') %></a>
       <% end %>
     <% end %>
 

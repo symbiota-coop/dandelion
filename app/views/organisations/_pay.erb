@@ -14,31 +14,29 @@
 
         <% if organisation.contribution_reminder %>
           <mark>
-            You're using
-            <%= EventPaymentMethod.contribution_reminder_label(organisation) || 'a special payment feature' %>,
-            which means we can't collect donations for Dandelion at checkout.
-            Please will you donate on behalf of your organisation instead,
-            to help us remain donation-based and ad-free?
+            <%= t('organisations._pay.reminder', label: EventPaymentMethod.contribution_reminder_label(organisation) || t('organisations._pay.special_feature')) %>
             <%= %w[🦄 🌈 🌸 🌻 🌼 ☘️ 🌱].sample %>
           </mark>
         <% else %>
           <mark>
-            Help us remain donation-based and ad-free.
+            <%= t('organisations._pay.help') %>
             <%= %w[🦄 🌈 🌸 🌻 🌼 ☘️ 🌱].sample %>
           </mark>
         <% end %>
       </p>
 
         <p class="lead">
-          The suggested contribution is <%= organisation.percent_requested || 1 %>% of ticket sales per event.
+          <%= t('organisations._pay.suggested', percent: organisation.percent_requested || 1) %>
         </p>
 
         <p class="lead">
-          <%= organisation.name %> has listed <%= pluralize(c, 'event') %>
-          and contributed
-          <%= m p, currency %>
-          of a
-          <% if request.path.split('/').last == 'contribute' %>suggested <%= m r, currency %><% else %><a href="/o/<%= organisation.slug %>/contribute">suggested <%= m r, currency %></a><% end %><% if balance <= 0 %>.<% else %>, leaving a balance of <%= m balance, currency %>.<% end %>
+          <% suggested = t('organisations._pay.suggested_amount', amount: m(r, currency)) %>
+          <% suggested = link_to(suggested, "/o/#{organisation.slug}/contribute") unless request.path.split('/').last == 'contribute' %>
+          <% if balance <= 0 %>
+            <%= t('organisations._pay.listed_html', name: organisation.name, count: c, paid: m(p, currency), suggested: suggested) %>
+          <% else %>
+            <%= t('organisations._pay.listed_balance_html', name: organisation.name, count: c, paid: m(p, currency), suggested: suggested, balance: m(balance, currency)) %>
+          <% end %>
         </p>
 
         <% if w && w <= 100 %>
@@ -54,30 +52,31 @@
             </div>
           </div>
           <button data-payment-method="stripe" type="submit" class="btn btn-primary mb-1 ms-0 me-1">
-            Contribute via card
+            <%= t('organisations._pay.card') %>
             <i class="bi bi-spin bi-slash-lg" style="display: none"></i>
           </button>
           <% if (rt = internal_redirect_uri(params[:return_to])&.to_s) %>
-            <a class="btn btn-secondary mb-1 me-1" href="<%= rt.include?('?') ? "#{rt}&contribution_skipped=1" : "#{rt}?contribution_skipped=1" %>">Not now</a>
+            <a class="btn btn-secondary mb-1 me-1" href="<%= rt.include?('?') ? "#{rt}&contribution_skipped=1" : "#{rt}?contribution_skipped=1" %>"><%= t('organisations._pay.not_now') %></a>
           <% end %>
           <%= hidden_field_tag :payment_method, value: 'stripe', disabled: true %>
         <% end %>
 
         <p class="mb-0">
           <% if organisation.stripe_customer_id %>
-            Auto top-up enabled<% if organisation.card_last4 %> using card ending in <%= organisation.card_last4 %><% end %>. <a data-method="post" href="/o/<%= organisation.slug %>/clear_stripe_customer_id">Click to disable</a>
+            <% if organisation.card_last4 %>
+              <%= t('organisations._pay.auto_topup_card_html', last4: organisation.card_last4, url: "/o/#{organisation.slug}/clear_stripe_customer_id") %>
+            <% else %>
+              <%= t('organisations._pay.auto_topup_html', url: "/o/#{organisation.slug}/clear_stripe_customer_id") %>
+            <% end %>
           <% else %>
             <a href="javascript:;" onclick="
                $.post(<%= "/o/#{organisation.slug}/stripe_setup".to_json %>, $(this).serializeObject(), function (data) {
                   var stripe = Stripe(<%= ENV['STRIPE_PK'].to_json %>);
                   stripe.redirectToCheckout({sessionId: data['session_id']})
                 })
-        ">Save time by enabling auto top-ups</a>
+        "><%= t('organisations._pay.enable_topup') %></a>
             <br>
-            When the suggested contribution exceeds <%= m Money.new(100 * 100, 'GBP'), currency %>
-            or you fall below <%= (organisation.paid_up_fraction_or_default * 100).to_i %>% of the suggested amount,
-            we'll top you up to 100%,
-            and donations will always go to your organisation.
+            <%= t('organisations._pay.topup_explanation', amount: m(Money.new(100 * 100, 'GBP'), currency), percent: (organisation.paid_up_fraction_or_default * 100).to_i) %>
           <% end %>
         </p>
 
