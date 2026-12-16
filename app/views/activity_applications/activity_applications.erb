@@ -5,45 +5,45 @@
     <%= hidden_field_tag :order, value: params[:order] %>
     <div class="row gx-2 align-items-end">
       <div class="form-group col-12 col-sm-auto">
-        <label>Applications between</label>
+        <label><%= t('activity_applications.activity_applications.applications_between') %></label>
         <%= text_field_tag :from, class: 'form-control datepicker mx-1', value: (@from.to_fs(:db_local) if @from) %>
       </div>
       <div class="form-group col-12 col-sm-auto">
-        <label>and</label>
+        <label><%= t('activity_applications.activity_applications.and') %></label>
         <%= text_field_tag :to, class: 'form-control datepicker mx-1', value: (@to.to_fs(:db_local) if @to) %>
       </div>
       <div class="form-group col-12 col-sm-auto">
-        <label>Name/email</label>
+        <label><%= t('activity_applications.activity_applications.name_email') %></label>
         <%= text_field_tag :q, class: 'form-control', value: params[:q] %>
       </div>
       <div class="form-group col-12 col-sm-auto">
-        <label>Gender</label>
-        <%= select_tag :gender, class: 'form-select', selected: @gender, options: %w[All Woman Man Other] %>
+        <label><%= t('activity_applications.activity_applications.gender') %></label>
+        <%= select_tag :gender, class: 'form-select', selected: @gender, options: %w[All Woman Man Other].map { |gender| [t("activity_applications.activity_applications.genders.#{gender.downcase}"), gender] } %>
       </div>
       <div class="form-group col-12 col-sm-auto">
-        <label>Status</label>
-        <%= select_tag :status, class: 'form-select', selected: @status, options: ActivityApplication.statuses.map { |s| ["#{s} (#{@activity.activity_applications.and(status: s).count})", s] } + [["All (#{@activity.activity_applications.count})", 'All']] %>
+        <label><%= t('activity_applications.activity_applications.status') %></label>
+        <%= select_tag :status, class: 'form-select', selected: @status, options: ActivityApplication.statuses.map { |s| [t('activity_applications.activity_applications.name_with_count', name: s, number: @activity.activity_applications.and(status: s).count), s] } + [[t('activity_applications.activity_applications.name_with_count', name: t('activity_applications.activity_applications.all'), number: @activity.activity_applications.count), 'All']] %>
       </div>
       <% if @activity.activity_applications.and(:statused_by.ne => nil).exists? %>
         <div class="form-group col-12 col-sm-auto">
-          <label>Processed by</label>
-          <%= select_tag :statused_by, class: 'form-select', selected: params[:statused_by], options: [''] + @activity.activity_applications.pluck(:statused_by).compact.uniq.map { |account_id| ["#{Account.find(account_id).name} (#{@activity.activity_applications.and(statused_by: account_id).count})", account_id] } %>
+          <label><%= t('activity_applications.activity_applications.processed_by') %></label>
+          <%= select_tag :statused_by, class: 'form-select', selected: params[:statused_by], options: [''] + @activity.activity_applications.pluck(:statused_by).compact.uniq.map { |account_id| [t('activity_applications.activity_applications.name_with_count', name: Account.find(account_id).name, number: @activity.activity_applications.and(statused_by: account_id).count), account_id] } %>
         </div>
       <% end %>
       <div class="form-group col-12 col-sm-auto">
-        <label>Min word count</label>
+        <label><%= t('activity_applications.activity_applications.min_word_count') %></label>
         <%= number_field_tag :min_word_count, class: 'form-control', value: params[:min_word_count] %>
       </div>
       <div class="form-group col-12 col-sm-auto">
-        <label>Max word count</label>
+        <label><%= t('activity_applications.activity_applications.max_word_count') %></label>
         <%= number_field_tag :max_word_count, class: 'form-control', value: params[:max_word_count] %>
       </div>
     </div>
     <div class="row gx-2 align-items-end mt-1">
-      <%= checkbox 'Photo', form_group_class: 'col-12 col-sm-auto' %>
-      <%= checkbox 'Location', form_group_class: 'col-12 col-sm-auto' %>
+      <%= checkbox t('activity_applications.activity_applications.photo'), slug: 'photo', form_group_class: 'col-12 col-sm-auto' %>
+      <%= checkbox t('activity_applications.activity_applications.location'), slug: 'location', form_group_class: 'col-12 col-sm-auto' %>
       <div class="form-group col-12 col-sm-auto">
-        <%= submit_tag 'Search', class: 'btn btn-primary mb-0' %>
+        <%= submit_tag t('activity_applications.activity_applications.search'), class: 'btn btn-primary mb-0' %>
       </div>
     </div>
   <% end %>
@@ -53,8 +53,8 @@
     <%= hidden_field_tag k, value: v %>
     <% } %>
     <%= hidden_field_tag :search, value: 1 %>
-    <label class="me-sm-2">Sort by</label>
-    <%= select_tag :order, options: { 'Application date' => 'created_at', 'Word count' => 'word_count' }, selected: params[:order], class: 'form-select' %>
+    <label class="me-sm-2"><%= t('activity_applications.activity_applications.sort_by') %></label>
+    <%= select_tag :order, options: { t('activity_applications.activity_applications.application_date') => 'created_at', t('activity_applications.activity_applications.word_count') => 'word_count' }, selected: params[:order], class: 'form-select' %>
   <% end %>
 
 </div>
@@ -64,8 +64,8 @@
 </pre>
 
 <div class="my-3">
-  <a class="btn btn-primary" data-method="post" href="<%= @activity.path %>/applications/csv">Download CSV</a>
-  <a href="javascript:;" onclick="$(this).hide().next().show()" class="btn btn-primary"><i class="bi bi-map-fill"></i> Show map</a>
+  <a class="btn btn-primary" data-method="post" href="<%= @activity.path %>/applications/csv"><%= t('activity_applications.activity_applications.download_csv') %></a>
+  <a href="javascript:;" onclick="$(this).hide().next().show()" class="btn btn-primary"><i class="bi bi-map-fill"></i> <%= t('activity_applications.activity_applications.show_map') %></a>
   <div style="display:none" class="mt-3">
     <%= partial :'maps/map', locals: { points: @points } %>
   </div>
@@ -77,14 +77,14 @@
 <table class="table">
   <thead>
     <tr>
-      <th>Name</th>
-      <th>Email</th>
-      <th>Location</th>
-      <th>Gender</th>
-      <th>Application date</th>
-      <th>Word count</th>
-      <th>Status</th>
-      <th>Tickets</th>
+      <th><%= t('activity_applications.activity_applications.name') %></th>
+      <th><%= t('activity_applications.activity_applications.email') %></th>
+      <th><%= t('activity_applications.activity_applications.location') %></th>
+      <th><%= t('activity_applications.activity_applications.gender') %></th>
+      <th><%= t('activity_applications.activity_applications.application_date') %></th>
+      <th><%= t('activity_applications.activity_applications.word_count') %></th>
+      <th><%= t('activity_applications.activity_applications.status') %></th>
+      <th><%= t('activity_applications.activity_applications.tickets') %></th>
       <th></th>
     </tr>
   </thead>
@@ -112,7 +112,7 @@
       <a href="<%= @activity.path %>/activity_applications/<%= activity_application.id %>"><%= activity_application.created_at %></a>
       <% if activity_application.via %>
         <br>
-        via <%= activity_application.via %>
+        <%= t('activity_applications.activity_applications.via', via: activity_application.via) %>
       <% end %>
     </td>
     <td>
@@ -124,8 +124,7 @@
       </a>
       <% if activity_application.statused_by %>
         <br>
-        by <%= activity_application.statused_by.name %>
-        on <%= activity_application.statused_at %>
+        <%= t('activity_applications.activity_applications.statused', name: activity_application.statused_by.name, date: activity_application.statused_at) %>
       <% end %>
     </td>
     <td>
