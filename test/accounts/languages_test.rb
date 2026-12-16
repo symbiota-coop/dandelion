@@ -1,4 +1,5 @@
 require_relative '../test_config'
+require_relative '../helpers/bookings_helpers'
 require_relative '../helpers/orders_helpers'
 require_relative '../helpers/recaptcha_helpers'
 require_relative '../helpers/sign_in_helpers'
@@ -8,6 +9,7 @@ require_relative '../helpers/sign_in_helpers'
 class AccountLanguagesTest < ActiveSupport::TestCase
   include Capybara::DSL
   include Rack::Test::Methods
+  include BookingsHelpers
   include OrdersHelpers
   include RecaptchaHelpers
   include SignInHelpers
@@ -118,5 +120,22 @@ class AccountLanguagesTest < ActiveSupport::TestCase
     assert_equal 'es', account.reload.locale
     I18n.with_locale(:fr) { account.adopt_visitor_locale }
     assert_equal 'es', account.reload.locale
+  end
+
+  test "Stripe's payment page is in the language the buyer booked in" do
+    create_event(prices: [10], suggested_donation: 0)
+    sign_in(FactoryBot.create(:account, locale: 'pt-PT'))
+    visit "/e/#{@event.slug}"
+    select 1, from: "quantities[#{@event.ticket_types.first.id}]"
+    session_params = nil
+    pay_by_card('Pagar £10.00') { |params| session_params = params }
+    assert_equal 'pt', session_params[:locale]
+  end
+
+  test 'every language the UI is in has its own on Stripe Checkout, and one Stripe lacks is left to the browser' do
+    assert_equal({ 'en' => 'en', 'de' => 'de', 'es' => 'es', 'fr' => 'fr', 'pt-PT' => 'pt', 'sv' => 'sv' },
+                 Translation::LOCALES.keys.to_h { |locale| [locale, Translation.stripe_checkout_locale(locale)] })
+    assert_equal 'pt-BR', Translation.stripe_checkout_locale('pt-BR')
+    assert_equal 'auto', Translation.stripe_checkout_locale('cy')
   end
 end

@@ -11,6 +11,7 @@ class GatheringPaymentMethod
           quantity: 1
         }],
         customer_email: account.email,
+        locale: Translation.stripe_checkout_locale,
         success_url: "#{ENV['BASE_URI']}/g/#{gathering.slug}",
         cancel_url: "#{ENV['BASE_URI']}/g/#{gathering.slug}",
         metadata: {

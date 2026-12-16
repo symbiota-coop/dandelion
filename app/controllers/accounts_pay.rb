@@ -35,6 +35,7 @@ Dandelion::App.controller do
         currency: params[:currency],
         quantity: 1
       }],
+      locale: Translation.stripe_checkout_locale,
       success_url: "#{ENV['BASE_URI']}/donate?thanks=true",
       cancel_url: "#{ENV['BASE_URI']}/donate",
       payment_intent_data: {
