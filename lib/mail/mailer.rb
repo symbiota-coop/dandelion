@@ -43,9 +43,11 @@ module Mailer
       api_key, api_host, host = mailgun_account(via, ENV[host_env])
       host = EmailHelper.mailgun_host(recipients.first&.first, host) if microsoft_workaround
 
-      # Each recipient reads it in their account's language (Account#mail_variables' locale), or else the current one,
-      # so each language is a batch of its own, with its subject and body rendered in it
-      batches = recipients.group_by { |_email, variables| recipient_locale(variables) }
+      # Each recipient reads it in their account's language (Account#mail_variables' locale, or for an address given
+      # without one, the account's with that address), or else the current one, so each language is a batch of its
+      # own, with its subject and body rendered in it
+      account_locales = account_locales(recipients)
+      batches = recipients.group_by { |email, variables| recipient_locale(variables) || account_locales[email.to_s.downcase] || I18n.locale.to_s }
       batches = { I18n.locale.to_s => [] } if batches.empty?
       results = batches.map do |locale, locale_recipients|
         I18n.with_locale(locale) do
@@ -94,7 +96,16 @@ module Mailer
 
     def recipient_locale(variables)
       locale = variables && variables['locale']
-      Translation.locale?(locale) ? locale : I18n.locale.to_s
+      locale if Translation.locale?(locale)
+    end
+
+    # The languages of the accounts with the addresses given without one: recipients built by hand ([email, variables]
+    # pairs, or ones saved earlier, like an RSVP's), which jobs send, whose own language is English
+    def account_locales(recipients)
+      emails = recipients.reject { |_email, variables| recipient_locale(variables) }.map { |email, _variables| email.to_s.downcase }.uniq
+      return {} if emails.empty?
+
+      Account.and(:email.in => emails, :locale.in => Translation::LOCALES.keys).pluck(:email, :locale).to_h
     end
 
     # [API key, API host, domain]

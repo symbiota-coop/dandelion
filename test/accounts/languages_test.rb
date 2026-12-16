@@ -103,6 +103,15 @@ class AccountLanguagesTest < ActiveSupport::TestCase
     assert_includes email.html, 'Hola'
   end
 
+  test 'an email to addresses saved without a language, as an RSVP cancellation is, goes in each account language' do
+    create_complete_order_with_ticket
+    @attendee.set(locale: 'es')
+    @order.destroy # by an organiser reading in English
+    emails = emails_sent_by_jobs(:send_rsvp_cancelled_email)
+    assert_equal [[@attendee.email]], emails.map(&:recipients)
+    assert_equal "Se ha cancelado tu confirmación de asistencia a #{@event.name}", emails.first.subject_line
+  end
+
   test 'an account without a language takes the visitor language, and one with a language keeps it' do
     account = FactoryBot.create(:account)
     I18n.with_locale(:es) { account.adopt_visitor_locale }
