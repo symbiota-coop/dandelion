@@ -30,7 +30,7 @@
   <%= f.text_block :duration_or_range %>
   <% choosing_currency = @private_session.errors[:currency].any? %>
   <%= f.price_range_block :price_or_range, money_symbol: money_symbol(@private_session.currency),
-                                           hint: %(#{ERB::Util.html_escape(PrivateSession.new_hints[:price_or_range])} <a href="javascript:;" id="change-currency"#{' style="display: none"' if choosing_currency}>Change currency</a>) %>
+                                           hint: %(#{ERB::Util.html_escape(PrivateSession.new_hints[:price_or_range])} <a href="javascript:;" id="change-currency"#{' style="display: none"' if choosing_currency}>#{t('private_sessions._form.change_currency')}</a>) %>
   <div id="private-session-currency"<% unless choosing_currency %> style="display: none"<% end %>>
     <%= f.select_block :currency %>
   </div>
