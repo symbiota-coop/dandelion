@@ -1,5 +1,5 @@
 <%# step: 1 to 3. organisation: to tick payments once a payment method is set up (it can be skipped) %>
-<% steps = ['Create your organisation', 'Set up payments', 'Create your first event'] %>
+<% steps = [t('root._onboarding_callout.create_organisation'), t('root._onboarding_callout.set_up_payments'), t('root._onboarding_callout.create_first_event')] %>
 <% icons = %w[bi-flag-fill bi-credit-card bi-calendar-event] %>
 <div class="onboarding-callout mb-3">
   <i class="bi <%= icons[step - 1] %> onboarding-callout-icon"></i>

@@ -6,7 +6,7 @@
       <%= partial :notification_summary, locals: { notification: notification } %>
     </a>
   <% end %>
-  <a class="list-group-item list-group-item-action text-center" href="/">All notifications <i class="bi bi-arrow-right"></i></a>
+  <a class="list-group-item list-group-item-action text-center" href="/"><%= t('root._notifications.all_html') %></a>
 </div>
 <% if current_account.unread_notifications?(network_notifications) %>
   <script>

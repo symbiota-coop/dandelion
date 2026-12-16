@@ -9,7 +9,7 @@
     <% if full_view %><a class="text-body" href="<%= notification.link[1] %>"><% end %>
     <%= notification.sentence %>
     <% if show_circle && notification.circle.is_a?(Gathering) %>
-      in <strong><%= notification.circle.name %></strong>
+      <%= t('root._notification_summary.in_circle_html', name: notification.circle.name) %>
     <% end %>
     <% if full_view %></a><% end %>
     <% if notification.type.to_sym == :applied; mapplication = notification.notifiable %>

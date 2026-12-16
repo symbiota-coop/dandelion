@@ -8,7 +8,7 @@
       <% lists.each do |list| %>
         <div class="col-md-6">
           <h3 class="h5 mb-1"><%= list[:title] %></h3>
-          <p class="small text-body-secondary mb-2">Drag to reorder</p>
+          <p class="small text-body-secondary mb-2"><%= t('root._reorder.drag') %></p>
           <ul class="list-group reorder-list" data-url="<%= list[:url] %>" data-owner="<%= list[:owner].to_json %>" data-ids-param="<%= list[:ids_param] %>" data-grid="<%= grid %>">
             <% list[:items].each do |id, name| %>
               <li class="list-group-item d-flex align-items-center gap-2" id="<%= id %>">
@@ -20,7 +20,7 @@
         </div>
       <% end %>
     </div>
-    <a class="btn btn-outline-primary mt-3" href="javascript:;" onclick="$('#reorder').hide()">Done</a>
+    <a class="btn btn-outline-primary mt-3" href="javascript:;" onclick="$('#reorder').hide()"><%= t('root._reorder.done') %></a>
   </div>
 </div>
 <script>
