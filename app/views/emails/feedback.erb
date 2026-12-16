@@ -9,5 +9,5 @@
       ).gsub('[feedback_url]', "#{ENV['BASE_URI']}/e/#{event.slug}/give_feedback?token=%recipient.feedback_token%") %>
 </div>
 <div class="footer">
-  <a href="<%= ENV['BASE_URI'] %>/accounts/subscriptions?link_token=%recipient.token%">Opt out of requests for feedback</a>
+  <a href="<%= ENV['BASE_URI'] %>/accounts/subscriptions?link_token=%recipient.token%"><%= t('emails.feedback.opt_out') %></a>
 </div>

@@ -1,5 +1,5 @@
 <div class="main">
-  <p><%= event.organisation.name %> responded to your feedback on <a href="<%= ENV['BASE_URI'] %>/e/<%= event.slug %>"><%= event.name %>, <%= event.when_details(nil) %></a>:</p>
+  <p><%= t('emails.event_feedback_response.responded_html', organisation: event.organisation.name, url: "#{ENV['BASE_URI']}/e/#{event.slug}", event: "#{event.name}, #{event.when_details(nil)}") %></p>
   <p class="stars">
     <%= event_feedback.rating.times.each.map { '★' }.join if event_feedback.rating %>
   </p>
@@ -13,7 +13,7 @@
       <% } %>
     </table>
   <% end %>
-  <p><em><%= event.organisation.name %> replied</em></p>
+  <p><em><%= t('emails.event_feedback_response.replied', organisation: event.organisation.name) %></em></p>
   <blockquote class="ms-0">
     <%= event_feedback.response %>
   </blockquote>

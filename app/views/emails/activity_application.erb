@@ -1,6 +1,6 @@
 <div class="main">
-  <p>Hi %recipient.firstname%,</p>
+  <p><%= t('emails.activity_application.greeting') %></p>
   <p>
-    <%= account.name %> applied to <%= activity.name %>. <a href="<%= ENV['BASE_URI'] %><%= activity.path %>/activity_applications/<%= activity_application.id %>?link_token=%recipient.token%">View the application</a>
+    <%= t('emails.activity_application.applied_html', name: account.name, activity: activity.name, url: "#{ENV['BASE_URI']}#{activity.path}/activity_applications/#{activity_application.id}?link_token=%recipient.token%") %>
   </p>
 </div>

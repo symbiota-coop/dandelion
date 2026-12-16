@@ -1,14 +1,12 @@
 <div class="main">
-  <p>Hi %recipient.firstname%,</p>
+  <p><%= t('emails.activation_notification.greeting') %></p>
   <p>
-    Welcome to Dandelion! This is a confirmation that you've just activated your account.
+    <%= t('emails.activation_notification.welcome') %>
   </p>
   <p>
-    <strong>Your privacy is important to us.</strong>
-    You can <a href="<%= ENV['BASE_URI'] %>/accounts/edit?link_token=%recipient.token%">visit the edit profile page</a> to choose what you share, make your profile private and visible only to you, or delete your account.
+    <%= t('emails.activation_notification.privacy_html', url: "#{ENV['BASE_URI']}/accounts/edit?link_token=%recipient.token%") %>
   </p>
   <p>
-    Best wishes,<br>
-    Dandelion
+    <%= t('emails.activation_notification.best_wishes_html') %>
   </p>
 </div>

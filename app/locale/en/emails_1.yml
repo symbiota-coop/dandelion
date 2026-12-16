@@ -1,0 +1,64 @@
+en:
+  emails:
+    _design_preview:
+      title: Your tickets to Full moon gathering
+      body: Thanks for booking, Maya. Your tickets are attached.
+    _purchase_error:
+      account_error_from_html: 'We received an error from %{provider} when %{name} (<a href="mailto:%{email}">%{email}</a>) attempted to purchase ticket(s) for the event <a href="%{event_url}">%{event_name}</a>:'
+      account_error_html: 'We received an error when %{name} (<a href="mailto:%{email}">%{email}</a>) attempted to purchase ticket(s) for the event <a href="%{event_url}">%{event_name}</a>:'
+      someone_error_from: "We received an error from %{provider} when someone tried to buy tickets:"
+      someone_error: "We received an error when someone tried to buy tickets:"
+      locked_on_dandelion: We've locked the event on Dandelion to prevent further errors, so it's visible to event admins only.
+      locked: We've locked the event to prevent further errors, so it's visible to event admins only.
+      log_in: Please log into your %{provider} account and resolve any warnings or notifications you see there.
+      unlock_html: Once you've done that, you can <a href="%{url}">edit the event</a> to uncheck the Locked checkbox and save to allow purchases again.
+    accepted:
+      greeting: "Hi %recipient.firstname%,"
+      body_html: You've been accepted to the %{activity} activity and can now <a href="%{url}">book tickets to %{activity} events</a>.
+    activation_notification:
+      greeting: "Hi %recipient.firstname%,"
+      welcome: Welcome to Dandelion! This is a confirmation that you've just activated your account.
+      privacy_html: <strong>Your privacy is important to us.</strong> You can <a href="%{url}">visit the edit profile page</a> to choose what you share, make your profile private and visible only to you, or delete your account.
+      best_wishes_html: Best wishes,<br> Dandelion
+    activity_application:
+      greeting: "Hi %recipient.firstname%,"
+      applied_html: '%{name} applied to %{activity}. <a href="%{url}">View the application</a>'
+    comment:
+      reply_above: Reply above this line
+      attached_image: Attached image
+      wrote: "On %{date}, %{name} wrote:"
+      continue_html: To continue the conversation, <a href="%{url}">view the post</a> or reply to this email.
+      unsubscribe_post: Unsubscribe from this post
+      unsubscribe_team: Unsubscribe from this team
+      unsubscribe_gathering: Unsubscribe from this gathering
+    confirm_email:
+      greeting: "Hi %recipient.firstname%,"
+      welcome: "Welcome to Dandelion! %recipient.confirm_or_activate%"
+    csv:
+      attached: Please find your CSV attached.
+    event_destroyed:
+      deleted: "%{name} deleted the event %{event}, %{when}."
+    event_feedback:
+      star_feedback: "%{rating} star feedback"
+      feedback_from_anonymous: Feedback from Anonymous
+      feedback_from_html: Feedback from <a href="%{url}">%{name}</a>
+      see_all: See all feedback for this event
+    event_feedback_destroyed:
+      deleted_html: '<strong>%{name}</strong> deleted feedback for the event <strong><a href="%{url}">%{event}</a></strong>:'
+      feedback_from_anonymous: Feedback from Anonymous
+      feedback_from_html: Feedback from <a href="%{url}">%{name}</a>
+    event_feedback_response:
+      responded_html: '%{organisation} responded to your feedback on <a href="%{url}">%{event}</a>:'
+      replied: "%{organisation} replied"
+    event_submission:
+      greeting: "Hi %recipient.firstname%,"
+      submitted: '%{name} submitted a new event "%{event}" to %{organisation}.'
+      review_html: The event is currently locked and needs your review. <a href="%{url}">Review the event</a>
+    feedback:
+      opt_out: Opt out of requests for feedback
+    feedback_summary:
+      greeting: "Hi %recipient.firstname%,"
+      intro: "There's a new AI-generated summary of the feedback on the events you've facilitated:"
+      visible_html: 'It''s visible on your <a href="%{profile_url}">profile page</a> and in the <a href="%{directory_url}">facilitators directory</a>. You can refresh it or remove it via the links on your profile page.'
+      questions: If you have any questions, feel free to reply to this email.
+      best_wishes_html: Best wishes,<br> Dandelion

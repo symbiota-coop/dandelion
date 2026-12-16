@@ -1,12 +1,12 @@
 <div class="tagline">
-  <%= event_feedback.rating %> star feedback
+  <%= t('emails.event_feedback.star_feedback', rating: event_feedback.rating) %>
 </div>
 <div class="main">
   <h1 class="mt-0">
     <%= event.name %>
   </h1>
   <p>
-    Feedback from <% if event_feedback.anonymous? %>Anonymous<% else %><a href="<%= ENV['BASE_URI'] %>/u/<%= event_feedback.account.username %>"><%= event_feedback.account.name %></a><% end %>
+    <% if event_feedback.anonymous? %><%= t('emails.event_feedback.feedback_from_anonymous') %><% else %><%= t('emails.event_feedback.feedback_from_html', url: "#{ENV['BASE_URI']}/u/#{event_feedback.account.username}", name: event_feedback.account.name) %><% end %>
   </p>
   <p class="stars">
     <%= event_feedback.rating.times.each.map { '★' }.join if event_feedback.rating %>
@@ -21,5 +21,5 @@
       <% } %>
     </table>
   <% end %>
-  <p><a href="<%= ENV['BASE_URI'] %>/e/<%= event.slug %>/feedback">See all feedback for this event</a></p>
+  <p><a href="<%= ENV['BASE_URI'] %>/e/<%= event.slug %>/feedback"><%= t('emails.event_feedback.see_all') %></a></p>
 </div>
