@@ -230,7 +230,7 @@ class LintTest < Minitest::Test
       '<div class="collapse show"><a class="btn form-toggle">', # .show is fine off a button, as on an open collapse
       # ESLint checks the template's own scripts and event attributes
       %(<script>$('#x').addClass('d-none')</script><a onclick="$(this).removeClass('text-left')">)
-    ].each { |template| assert_empty erb_offenses(template), template }
+    ].each { |template| assert_empty erb_offenses(template).reject { |linter, _| linter == 'UntranslatedText' }, template }
   end
 
   def test_jquery_requests
@@ -456,6 +456,29 @@ class LintTest < Minitest::Test
     assert_empty offenders, 'A button that opens a create or edit form opens it in a modal rather than showing it in place: ' \
                             "<%= partial :form_modal, locals: { id: 'create-tier', title: 'Create a tier', form: :'organisation_tiers/build' } %>, " \
                             'opened by a button with data-bs-toggle="modal" data-bs-target="#create-tier"'
+  end
+
+  def test_untranslated_text
+    [
+      '<p>Hello there</p>',
+      '<input placeholder="Your name">',
+      '<a href="#" title="Edit <%= x %>">x</a>',
+      '<img alt="Logo" src="/x.png">',
+      '<button aria-label="Close"></button>'
+    ].each do |template|
+      offenses = erb_offenses(template).select { |linter, _| linter == 'UntranslatedText' }
+      assert_equal 1, offenses.size, "UntranslatedText on #{template}: #{offenses.inspect}"
+    end
+    [
+      "<p><%= t('x.y') %></p>",
+      '<p>&nbsp;&middot; · – 42%</p>',
+      "<input placeholder=\"<%= t('x.y') %>\">",
+      '<script>var a = "some words"</script>',
+      '<style>.x { content: "some words" }</style>',
+      '<%# A comment in words %>'
+    ].each { |template| assert_empty erb_offenses(template).select { |linter, _| linter == 'UntranslatedText' }, template }
+    # Areas not yet moved to app/locale aren't checked
+    assert_empty(erb_offenses('<p>Hello there</p>', 'app/views/events/x.erb').select { |linter, _| linter == 'UntranslatedText' })
   end
 
   def test_icon_first

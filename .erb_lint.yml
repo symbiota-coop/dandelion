@@ -13,7 +13,7 @@ linters:
       - text/plain # held back until cookie consent (cookie_consent.js)
       - application/json
       - application/ld+json
-  # Flags all literal text, for translation, which we don't do
+  # Replaced by UntranslatedText (.erb_linters/untranslated_text.rb), which also checks attributes people read
   HardCodedString:
     enabled: false
   # Replaced by SafeErb (.erb_linters/safe_erb.rb), which leaves script types to AllowedScriptType
@@ -74,3 +74,88 @@ linters:
       # Each tag is checked on its own, so a variable set in one tag and used in a later one looks unused
       Lint/UselessAssignment:
         Enabled: false
+  # UI text comes from app/locale (.erb_linters/untranslated_text.rb). Areas whose text hasn't moved there yet are
+  # excluded: take an area off once it's done, and never add one back
+  UntranslatedText:
+    enabled: true
+    exclude:
+      - app/views/accounts/*
+      - app/views/activities/*
+      - app/views/activities_and_local_groups/*
+      - app/views/activity_applications/*
+      - app/views/books/*
+      - app/views/budget/*
+      - app/views/carousels/*
+      - app/views/code/*
+      - app/views/comments/*
+      - app/views/dadmin/*
+      - app/views/discount_codes/*
+      - app/views/docs/*
+      - app/views/emails/*
+      - app/views/event_boosts/*
+      - app/views/event_feedbacks/*
+      - app/views/event_stats_row/*
+      - app/views/events/*
+      - app/views/events_build/*
+      - app/views/facilitators/*
+      - app/views/films/*
+      - app/views/gatherings/*
+      - app/views/inventory/*
+      - app/views/layouts/*
+      - app/views/local_groups/*
+      - app/views/locations/*
+      - app/views/mapplications/*
+      - app/views/maps/*
+      - app/views/membership_row/*
+      - app/views/messages/*
+      - app/views/options/*
+      - app/views/orders/*
+      - app/views/organisation_tiers/*
+      - app/views/organisations/*
+      - app/views/photos/*
+      - app/views/pmails/*
+      - app/views/points/*
+      - app/views/private_sessions/*
+      - app/views/purchase/*
+      - app/views/questions/*
+      - app/views/recommendations/*
+      - app/views/referrals/*
+      - app/views/rotas/*
+      - app/views/rpayments/*
+      - app/views/stats/*
+      - app/views/teams/*
+      - app/views/timetables/*
+      - app/views/_alert.erb
+      - app/views/_back.erb
+      - app/views/_badges.erb
+      - app/views/_daily.erb
+      - app/views/_feedback.erb
+      - app/views/_flash.erb
+      - app/views/_form_modal.erb
+      - app/views/_modal_content.erb
+      - app/views/_nav.erb
+      - app/views/_nav_library.erb
+      - app/views/_nav_top.erb
+      - app/views/_newsfeed.erb
+      - app/views/_notification_summary.erb
+      - app/views/_notifications.erb
+      - app/views/_reorder.erb
+      - app/views/_scope_toggle.erb
+      - app/views/_stats.erb
+      - app/views/_stats_band.erb
+      - app/views/_tags_select.erb
+      - app/views/_view_as.erb
+      - app/views/birthdays.erb
+      - app/views/confirm_by_post.erb
+      - app/views/contact.erb
+      - app/views/daily.erb
+      - app/views/dandelion_vs_luma.erb
+      - app/views/design.erb
+      - app/views/donate.erb
+      - app/views/error.erb
+      - app/views/features.erb
+      - app/views/home_not_signed_in.erb
+      - app/views/home_signed_in.erb
+      - app/views/not_found.erb
+      - app/views/referrals.erb
+      - app/views/search.erb

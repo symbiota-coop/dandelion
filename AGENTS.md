@@ -153,6 +153,20 @@ A test is worth what it would catch, and a test that passes with its feature bro
 - `lib/form_builder.rb` defines the `_block` helpers like `text_block`, `wysiwyg_block` etc.
 - You can find documentation at app/views/docs/md. Keep it up to date.
 
+## Translation
+
+UI text is moving out of templates into `app/locale/en`, so the app can be translated later. English is the only language for now, and pages must read exactly as they did.
+
+- Files: one per folder of `app/views`, named for it (`app/locale/en/event_feedbacks.yml` for `app/views/event_feedbacks`), and `app/locale/en/root.yml` for the templates directly in `app/views`. Padrino loads them all
+- Keys: the template's path, then a short snake_case name for the text: `event_feedbacks.report.no_feedback` in `event_feedbacks/report.erb`, `events._ticket_type.change` in the partial `events/_ticket_type.erb`, `root.contact.title` in `contact.erb`. Write the full key: `t` has no relative keys. Don't share a key between templates
+- Show it with `t('key')`: `<%= t('...') %>` in text, `title="<%= t('...') %>"` in an attribute, `link_to t('...'), path` in Ruby. A key missing from `app/locale` raises outside production, so tests catch a mistyped one
+- Keep sentences whole: translators need the whole sentence, as word order differs between languages. A sentence with a link or markup in it is one key ending `_html`, with the HTML in the YAML (`download_html: <a href="/x">Download it</a> to read later`). Values that change go in as `%{name}` (`t('events.show.hosted_by_html', link: link_to(organisation.name, path))`): `t` escapes them unless they're `html_safe`, and marks the result `html_safe`. Only `_html` keys may hold HTML; any other key's text is escaped like any string
+- Counts: `one:` and `other:` under the key, and `t('key', count: n)`, rather than `pluralize`
+- Not UI text, so stays as it is: what people wrote (names, descriptions) and other data, JavaScript in `<script>` (for now), and text only admins see in `dadmin`
+- Quote YAML values that start with a quote, `%`, `@`, `` ` ``, `{`, `[`, `!`, `&`, `*`, `|`, `>` or `-`, contain `: ` or ` #`, or are `yes`, `no`, `true`, `false` or `null`
+- erb_lint's `UntranslatedText` (`.erb_linters/untranslated_text.rb`) flags text between tags and in `placeholder`, `title`, `alt`, `aria-label` and `data-confirm` attributes. It can't see text in Ruby (`link_to 'Delete'`, `submit_block button_text: 'Save'`), so read for those too. Areas not done yet are in its `exclude` list in `.erb_lint.yml`: take an area off when it's done, and never add one back
+- `script/i18n_verify <templates>` puts each `t(...)` back as its English and compares the template with its last commit (`--base <ref>` for another), ignoring whitespace, quotes and HTML escaping. Run it on each template you change: it should say OK, and where it can't (a plural, or a `link_to` that was an `<a>`), check the page by hand or with its tests
+
 ## Docs and tests
 
 What the docs (`app/views/docs/md`) say the app does is checked by tests, through claims (`lib/doc_claims.rb`):

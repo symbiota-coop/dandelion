@@ -78,6 +78,11 @@ Delayed::Worker.destroy_failed_jobs = false
 # The cost is stored in each hash, so hashes made here still verify anywhere
 BCrypt::Engine.cost = BCrypt::Engine::MIN_COST if %i[test development].include?(Padrino.env)
 
+# UI text is in app/locale/en (AGENTS.md, Translation), which Padrino loads. English is the only language so far;
+# padrino-helpers' own locale files are for others, so they're not available
+I18n.available_locales = [:en]
+I18n.default_locale = :en
+
 Money.default_currency = ENV['DEFAULT_CURRENCY']
 Money.default_bank = DandelionBank.new
 Money.locale_backend = :currency
