@@ -1,19 +1,19 @@
 <% if @organisation %>
   <% if @organisation == event.organisation && event.featured? %>
-    <span class="badge text-bg-yellow">Featured</span>
+    <span class="badge text-bg-yellow"><%= t('events._event_labels.featured') %></span>
   <% elsif event.cohostships.any? { |cohostship| cohostship.organisation == @organisation && cohostship.featured? } %>
-    <span class="badge text-bg-yellow">Featured</span>
+    <span class="badge text-bg-yellow"><%= t('events._event_labels.featured') %></span>
   <% end %>
 <% end %>
 <% if event.sold_out_cache %>
   <span class="badge text-bg-danger">
     <% if event.sold_out_due_to_sales_end_cache %>
-      Sales ended
+      <%= t('events._event_labels.sales_ended') %>
     <% else %>
-      Sold out
+      <%= t('events._event_labels.sold_out') %>
     <% end %>
   </span>
 <% end %>
 <% if event.locked? %>
-  <span class="badge text-bg-warning">Locked</span>
+  <span class="badge text-bg-warning"><%= t('events._event_labels.locked') %></span>
 <% end %>

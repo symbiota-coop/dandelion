@@ -18,10 +18,10 @@ end
   <%# dropdown: true gives the links as a dropdown menu's items %>
   <% item_class = 'dropdown-item' if defined?(dropdown) %>
   <a class="<%= item_class %>" target="_blank" href="https://www.google.com/calendar/render?action=TEMPLATE&text=<%= ERB::Util.url_encode(name) %>&details=<%= ERB::Util.url_encode(details) %>&location=<%= ERB::Util.url_encode(location) %>&dates=<%= ERB::Util.url_encode("#{start_time}/#{end_time}") %>">
-    <%= defined?(add_to) || item_class ? 'Add to Google Calendar' : 'Google' %>
+    <%= defined?(add_to) || item_class ? t('events._add_to_calendar.add_to_google_calendar') : t('events._add_to_calendar.google') %>
   </a>
   <% unless item_class %>&middot;<% end %>
   <a class="<%= item_class %>" target="_blank" href="<%= addable.is_a?(Event) ? "/e/#{addable.slug}" : "/event_sessions/#{addable.id}" %>.ics">
-    <%= defined?(add_to) || item_class ? 'Add as ICS' : 'ICS' %>
+    <%= defined?(add_to) || item_class ? t('events._add_to_calendar.add_as_ics') : t('events._add_to_calendar.ics') %>
   </a>
 <% end %>

@@ -2,9 +2,9 @@
   <tr>
     <td>
       <% if @event.purchase_url || (@event.organiser && @event.organisation && @event.organisation.stripe_client_id) || @event.revenue_sharer %>
-        Promoted by
+        <%= t('events._info_table.promoted_by') %>
       <% else %>
-        Hosted by
+        <%= t('events._info_table.hosted_by') %>
       <% end %>
     </td>
     <td>
@@ -16,7 +16,7 @@
       </div>
       <% if event_admin? && @event.revenue_sharer && !@event.organisation.organisationships.find_by(:account => @event.revenue_sharer, :stripe_connect_json.ne => nil) %>
         <span class="badge text-bg-danger">
-          <i class="bi bi-exclamation-triangle-fill"></i> Revenue sharer not connect to this organisation
+          <i class="bi bi-exclamation-triangle-fill"></i> <%= t('events._info_table.revenue_sharer_not_connected') %>
         </span>
       <% end %>
       <div data-pagelet-url="/e/<%= @event.slug %>/cohostships">
@@ -26,7 +26,7 @@
   </tr>
   <% if @event.activity && !@event.activity.locked? && @event.activity.name != @event.organisation.name %>
     <tr>
-      <td>Activity</td>
+      <td><%= t('events._info_table.activity') %></td>
       <td>
         <a href="<%= @event.activity.path %>"><%= @event.activity.name %></a>
       </td>
@@ -34,7 +34,7 @@
   <% end %>
   <% if @event.local_group %>
     <tr>
-      <td>Local group</td>
+      <td><%= t('events._info_table.local_group') %></td>
       <td>
         <a href="<%= @event.local_group.path %>"><%= @event.local_group.name %></a>
       </td>
@@ -42,7 +42,7 @@
   <% end %>
   <% if event_admin? || (@event.event_facilitations.exists? && @event.event_facilitations.any? { |event_facilitation| event_facilitation.account.publicly_visible? }) %>
     <tr>
-      <td>Facilitators</td>
+      <td><%= t('events._info_table.facilitators') %></td>
       <td>
         <div data-pagelet-url="/e/<%= @event.slug %>/event_facilitations">
           <%= partial :'events/facilitators_box' %>
@@ -52,7 +52,7 @@
   <% end %>
   <% if @event.facebook_event_url %>
     <tr>
-      <td>Facebook event</td>
+      <td><%= t('events._info_table.facebook_event') %></td>
       <td>
         <a target="_blank" href="<%= @event.facebook_event_url %>"><i class="bi bi-facebook"></i></a>
       </td>
@@ -60,7 +60,7 @@
   <% end %>
   <% if @event.email %>
     <tr>
-      <td>Enquiries to</td>
+      <td><%= t('events._info_table.enquiries_to') %></td>
       <td>
         <a target="_blank" href="mailto:<%= @event.email %>"><%= @event.email %></a>
       </td>
@@ -69,7 +69,7 @@
   <% unless @event.evergreen? %>
     <tr>
       <td>
-        Add to calendar
+        <%= t('events._info_table.add_to_calendar') %>
       </td>
       <td>
         <%= partial :'events/add_to_calendar', locals: { event: @event } %>
@@ -78,9 +78,9 @@
   <% end %>
   <% unless @event.secret? %>
     <tr>
-      <td>QR code</td>
+      <td><%= t('events._info_table.qr_code') %></td>
       <td>
-        <a target="_blank" href="/qr.png?url=<%= "#{ENV['BASE_URI']}/e/#{@event.slug}" %>"><img alt="QR code" src="/qr.png?url=<%= "#{ENV['BASE_URI']}/e/#{@event.slug}" %>" style="width: 3.125rem"></a>
+        <a target="_blank" href="/qr.png?url=<%= "#{ENV['BASE_URI']}/e/#{@event.slug}" %>"><img alt="<%= t('events._info_table.qr_code') %>" src="/qr.png?url=<%= "#{ENV['BASE_URI']}/e/#{@event.slug}" %>" style="width: 3.125rem"></a>
       </td>
     </tr>
   <% end %>

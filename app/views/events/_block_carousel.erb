@@ -9,10 +9,9 @@
   <%# Its tooltip is the span after it (app.js), so that localTimes can rewrite it %>
   <span data-bs-toggle="tooltip" class="badge badge-overlay text-bg-primary position-absolute top-0 end-0">
     <% if event.evergreen? %>
-      On-demand
+      <%= t('events._block_carousel.on_demand') %>
     <% elsif event.recording? %>
-      Recording from
-      <%= local_time_tag(event, :start_month) %> 🍿
+      <%= t('events._block_carousel.recording_from_html', month: local_time_tag(event, :start_month)) %>
     <% else %>
       <%= local_time_tag(event, :start_date) %>
     <% end %>
@@ -20,14 +19,14 @@
   <% if event.start_time && event.end_time %>
     <%= local_time_tag(event, :when_zone, class: 'd-none') %>
   <% else %>
-    <span class="d-none">On-demand</span>
+    <span class="d-none"><%= t('events._block_carousel.on_demand') %></span>
   <% end %>
   <% if event.sold_out_cache %>
     <span class="badge badge-overlay text-bg-danger position-absolute bottom-0 end-0">
       <% if event.sold_out_due_to_sales_end_cache %>
-        Sales ended
+        <%= t('events._block_carousel.sales_ended') %>
       <% else %>
-        Sold out
+        <%= t('events._block_carousel.sold_out') %>
       <% end %>
     </span>
   <% end %>
