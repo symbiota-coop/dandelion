@@ -1,0 +1,17 @@
+en:
+  membership_row:
+    _accepted_at:
+      accepted_at: Accepted at %{number} %{vouchers}
+    _actions:
+      only_admin_hint: Make someone else an admin before unadmining or removing them
+      only_admin: Only admin
+      unadmin: Unadmin
+      make_admin: Make admin
+      confirm_remove: Are you sure you want to remove this person from the gathering?
+      remove: Remove
+    _proposed_by:
+      and: " and "
+    _shifts:
+      shift_points:
+        one: "%{points}/%{required} shift point"
+        other: "%{points}/%{required} shift points"

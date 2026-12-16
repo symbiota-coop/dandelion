@@ -3,6 +3,6 @@
 <h1 class="mb-3" style="line-height: 1 !important">
   <span class="d-block mb-2"><%= location.name %></span>
   <span class="d-block text-body-secondary fs-4 fw-normal lh-base">
-    Check out <%= pluralize(events.count, 'upcoming event') %> near <%= location.query %> on Dandelion
+    <%= t('locations._header.check_out', count: events.count, query: location.query) %>
   </span>
 </h1>

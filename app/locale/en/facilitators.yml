@@ -1,0 +1,12 @@
+en:
+  facilitators:
+    _search_form:
+      search_facilitators: Search facilitators
+      near: near
+      search: Search
+    _view_options:
+      list: List
+      map: Map
+    facilitators:
+      title: Facilitators
+      intro: People who have been added as a facilitator on events, and have received feedback.

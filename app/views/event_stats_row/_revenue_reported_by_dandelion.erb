@@ -1,4 +1,4 @@
 <td data-sort="<%= event_method_in_organisation_currency(event, :revenue, organisation) %>">
-  <% dandelion = "#{m(event.revenue, event.currency)} from #{pluralize(event.orders_for_accounting.count { |order| order.transferred == false && !order.payment_intent.nil? }, 'order')}" %>
-  <%= dandelion.split(' from ').first %> from <a href="/e/<%= event.slug %>/orders"><%= dandelion.split(' from ').last %></a>
+  <% orders_count = event.orders_for_accounting.count { |order| order.transferred == false && !order.payment_intent.nil? } %>
+  <%= t('event_stats_row._revenue_reported_by_dandelion.from_orders_html', amount: m(event.revenue, event.currency), orders: t('event_stats_row._revenue_reported_by_dandelion.orders', count: orders_count), path: "/e/#{event.slug}/orders") %>
 </td>
