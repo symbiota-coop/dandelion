@@ -9,26 +9,26 @@
   <div>
     <a id="exclude-event-btn" class="mb-3" href="javascript:;" style="display: inline-block" onclick="$(this).hide().next().show();
                     $(this).next().next().hide()">
-      <small>Exclude people attending an event</small>
+      <small><%= t('pmails._exclude.exclude_event') %></small>
     </a>
     <div id="exclude-event" style="display: none">
-      <%= f.lookup_block :event_id, lookup_url: "/o/#{@organisation.id}/events/lookup.json", placeholder: 'Search events' %>
+      <%= f.lookup_block :event_id, lookup_url: "/o/#{@organisation.id}/events/lookup.json", placeholder: t('pmails._exclude.search_events') %>
     </div>
     <span class="exclude-separator">&middot;</span>
     <a id="exclude-activity-btn" class="mb-3" href="javascript:;" style="display: inline-block" onclick="$(this).hide().next().show();
             $(this).next().next().hide();$(this).prev().hide()">
-      <small>Exclude people attending upcoming events in an activity</small>
+      <small><%= t('pmails._exclude.exclude_activity') %></small>
     </a>
     <div id="exclude-activity" style="display: none">
-      <%= f.lookup_block :activity_id, lookup_url: "/o/#{@organisation.id}/activities.json", placeholder: 'Search activities' %>
+      <%= f.lookup_block :activity_id, lookup_url: "/o/#{@organisation.id}/activities.json", placeholder: t('pmails._exclude.search_activities') %>
     </div>
     <span class="exclude-separator">&middot;</span>
     <a id="exclude-local-group-btn" class="mb-3" href="javascript:;" style="display: inline-block" onclick="$(this).hide().next().show();
         $(this).prev().hide()">
-      <small>Exclude people in a local group</small>
+      <small><%= t('pmails._exclude.exclude_local_group') %></small>
     </a>
     <div id="exclude-local-group" style="display: none">
-      <%= f.lookup_block :local_group_id, lookup_url: "/o/#{@organisation.id}/local_groups.json", placeholder: 'Search local groups' %>
+      <%= f.lookup_block :local_group_id, lookup_url: "/o/#{@organisation.id}/local_groups.json", placeholder: t('pmails._exclude.search_local_groups') %>
     </div>
   </div>
 <% end %>

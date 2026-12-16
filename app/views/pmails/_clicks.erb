@@ -4,12 +4,12 @@
   <table class="table">
     <thead>
       <tr>
-        <th style="width: 1px">Link</th>
-        <th>Clicks</th>
+        <th style="width: 1px"><%= t('pmails._clicks.link') %></th>
+        <th><%= t('pmails._clicks.clicks') %></th>
         <% if show_device_breakdown %>
-          <th class="text-nowrap" style="width: 1px">Desktop</th>
-          <th class="text-nowrap" style="width: 1px">Mobile</th>
-          <th class="text-nowrap" style="width: 1px">Tablet</th>
+          <th class="text-nowrap" style="width: 1px"><%= t('pmails._clicks.desktop') %></th>
+          <th class="text-nowrap" style="width: 1px"><%= t('pmails._clicks.mobile') %></th>
+          <th class="text-nowrap" style="width: 1px"><%= t('pmails._clicks.tablet') %></th>
         <% end %>
       </tr>
     </thead>
