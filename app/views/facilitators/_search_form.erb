@@ -14,15 +14,15 @@
       <%= hidden_field_tag :order, value: params[:order] %>
       <div class="row gx-2 align-items-end">
         <div class="form-group col-12 col-sm-auto">
-          <label>Search facilitators</label>
+          <label><%= t('facilitators._search_form.search_facilitators') %></label>
           <%= text_field_tag :q, class: 'form-control', value: params[:q] %>
         </div>
         <div class="form-group col-12 col-sm-auto">
-          <label>near</label>
+          <label><%= t('facilitators._search_form.near') %></label>
           <%= text_field_tag :near, class: 'form-control', value: params[:near], id: 'events-search-near', placeholder: '' %>
         </div>
         <div class="form-group col-12 col-sm-auto">
-          <%= submit_tag 'Search', class: 'btn btn-primary' %>
+          <%= submit_tag t('facilitators._search_form.search'), class: 'btn btn-primary' %>
         </div>
         <%= hidden_field_tag :search, value: 1 %>
       </div>

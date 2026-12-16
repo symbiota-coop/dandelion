@@ -3,7 +3,7 @@
   <div class="col-12 col-sm">
     <div class="text-center text-lg-start">
       <h1>
-        <%= @local_group.name %> group of <a href="/o/<%= @local_group.organisation.slug %>"><%= @local_group.organisation.name %></a>
+        <%= t('local_groups.local_group.group_of_html', name: @local_group.name, path: "/o/#{@local_group.organisation.slug}", organisation: @local_group.organisation.name) %>
       </h1>
       <% if current_account %>
         <div class="mb-2">
@@ -18,7 +18,7 @@
     <table class="table table-hr">
       <% if local_group_admin? || @local_group.admins.exists? %>
         <tr>
-          <td>Admins</td>
+          <td><%= t('local_groups.local_group.admins') %></td>
           <td>
             <div data-pagelet-url="<%= @local_group.path %>/local_groupships/admins">
               <%= partial :'activities_and_local_groups/admins_box', locals: { resource: @local_group } %>
@@ -39,10 +39,10 @@
     #map-canvas { height: 50vh !important; margin-top: var(--space-base); margin-bottom: var(--space-base) }
   </style>
 <% end %>
-<h2 class="mt-5">Events</h2>
-<a class="btn btn-primary mb-3" href="/o/<%= @local_group.organisation.slug %>/events?search=1&local_group_id=<%= @local_group.id %>">All events</a>
+<h2 class="mt-5"><%= t('local_groups.local_group.events') %></h2>
+<a class="btn btn-primary mb-3" href="/o/<%= @local_group.organisation.slug %>/events?search=1&local_group_id=<%= @local_group.id %>"><%= t('local_groups.local_group.all_events') %></a>
 <% if local_group_admin? %>
-  <a class="btn btn-primary mb-3" href="/events/new?local_group_id=<%= @local_group.id %>">Create an event</a>
+  <a class="btn btn-primary mb-3" href="/events/new?local_group_id=<%= @local_group.id %>"><%= t('local_groups.local_group.create_an_event') %></a>
 <% end %>
 
 <% events = @local_group.events.live.publicly_visible.future_current_evergreen.with_key_includes.paginate(page: params[:events_page], per_page: 5) %>
@@ -53,13 +53,13 @@
   </div>
 <% else %>
   <div class="mb-3">
-    <span class="text-body-secondary">No upcoming events</span>
+    <span class="text-body-secondary"><%= t('local_groups.local_group.no_upcoming_events') %></span>
   </div>
 <% end %>
 
 <% events = @local_group.events.live.publicly_visible.past.with_key_includes.paginate(page: params[:past_events_page], per_page: 5) %>
 <% if events.exists? %>
-  <h3 class="mt-3">Past events</h3>
+  <h3 class="mt-3"><%= t('local_groups.local_group.past_events') %></h3>
   <%= partial :'events/blocks', locals: { events: events } %>
   <div class="mt-3">
     <%= will_paginate events, param_name: 'past_events_page', page_links: false, renderer: WillPaginate::ViewHelpers::BootstrapRenderer %>

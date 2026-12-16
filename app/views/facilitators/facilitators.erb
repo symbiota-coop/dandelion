@@ -1,8 +1,8 @@
 <% if !current_account %>
-  <h1>Facilitators</h1>
+  <h1><%= t('facilitators.facilitators.title') %></h1>
 <% end %>
 <p class="text-body-secondary">
-  People who have been added as a facilitator on events, and have received feedback.
+  <%= t('facilitators.facilitators.intro') %>
 </p>
 
 <%= partial :'facilitators/search_form' %>

@@ -1,22 +1,20 @@
 <%
   stripe_charges, stripe_charges_transferred = event.stripe_charges_by_transfer
   stripe_charges_money = stripe_charges.sum(&:balance)
-  stripe = "#{m stripe_charges_money, event.currency} from #{pluralize(stripe_charges.count, 'charge')}"
 
   stripe_charges_transferred_money = stripe_charges_transferred.sum(&:balance)
-  stripe_transferred = "#{m stripe_charges_transferred_money, event.currency} from #{pluralize(stripe_charges_transferred.count, 'transferred charge')}"
 
   close_enough = (stripe_charges_money - event.revenue).abs.cents < 100
   bg_class = if event.end_time && event.end_time.to_date < Time.zone.today - 1; (close_enough ? 'text-bg-primary' : 'text-bg-warning'); end
 %>
 <td data-sort="<%= event_method_in_organisation_currency(event, :stripe_revenue, organisation) %>" <% if bg_class %> class="<%= bg_class %>" <% end %>>
-  <%= stripe.split(' from ').first %> from <a <% if bg_class %> class="text-white fw-bold" <% end %> href="/e/<%= event.slug %>/stripe_charges"><%= stripe.split(' from ').last %></a>
+  <%= (bg_class ? t('event_stats_row._revenue_reported_by_stripe.from_charges_highlighted_html', amount: m(stripe_charges_money, event.currency), charges: t('event_stats_row._revenue_reported_by_stripe.charges', count: stripe_charges.count), path: "/e/#{event.slug}/stripe_charges") : t('event_stats_row._revenue_reported_by_stripe.from_charges_html', amount: m(stripe_charges_money, event.currency), charges: t('event_stats_row._revenue_reported_by_stripe.charges', count: stripe_charges.count), path: "/e/#{event.slug}/stripe_charges")) %>
   <% if stripe_charges_transferred.any? %>
     +
-    <%= stripe_transferred.split(' from ').first %> from <a <% if bg_class %> class="text-white fw-bold" <% end %> href="/e/<%= event.slug %>/stripe_charges"><%= stripe_transferred.split(' from ').last %></a>
+    <%= (bg_class ? t('event_stats_row._revenue_reported_by_stripe.from_charges_highlighted_html', amount: m(stripe_charges_transferred_money, event.currency), charges: t('event_stats_row._revenue_reported_by_stripe.transferred_charges', count: stripe_charges_transferred.count), path: "/e/#{event.slug}/stripe_charges") : t('event_stats_row._revenue_reported_by_stripe.from_charges_html', amount: m(stripe_charges_transferred_money, event.currency), charges: t('event_stats_row._revenue_reported_by_stripe.transferred_charges', count: stripe_charges_transferred.count), path: "/e/#{event.slug}/stripe_charges")) %>
   <% end %>
   <% if event.stripe_revenue_adjustment && event.stripe_revenue_adjustment != 0 %>
     +
-    <%= m event.stripe_revenue_adjustment, event.currency %> adjustment
+    <%= t('event_stats_row._revenue_reported_by_stripe.adjustment', amount: m(event.stripe_revenue_adjustment, event.currency)) %>
   <% end %>
 </td>

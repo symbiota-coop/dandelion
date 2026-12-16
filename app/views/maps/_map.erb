@@ -54,8 +54,8 @@
 </style>
 <div class="position-relative" id="map-container">
   <% if start_on_interaction %>
-    <div id="map-start" class="d-flex align-items-center justify-content-center bg-body-tertiary rounded text-body-secondary" style="height: <%= map_height %>">Click to view map</div>
+    <div id="map-start" class="d-flex align-items-center justify-content-center bg-body-tertiary rounded text-body-secondary" style="height: <%= map_height %>"><%= t('maps._map.click_to_view') %></div>
   <% end %>
   <div id="map-canvas" style="height: <%= map_height %>;<%= ' display: none' if start_on_interaction %>"></div>
-  <div id="points-warning" style="left: 1.25rem; right: 1.25rem; margin: auto; display: none" class="mt-3 alert alert-warning position-absolute top-0">There are too many points to display, please zoom in</div>
+  <div id="points-warning" style="left: 1.25rem; right: 1.25rem; margin: auto; display: none" class="mt-3 alert alert-warning position-absolute top-0"><%= t('maps._map.too_many_points') %></div>
 </div>
