@@ -250,6 +250,49 @@ class OrganisationFollowersTest < ActiveSupport::TestCase
     assert_nil @organisation.reload.gocardless_sync_error
   end
 
+  test 'a GoCardless sync that fails partway leaves every donor and the total as they were' do
+    covers 'organisations/gocardless-sync-failed-partway@93073a'
+    create_organisation(currency: 'GBP', gocardless_access_token: 'token', gocardless_subscriptions: true)
+    donors = [1, 2].map do |i|
+      @organisation.organisationships.create!(account: FactoryBot.create(:account, email: "donor#{i}@example.com"), monthly_donation_method: 'GoCardless',
+                                              monthly_donation_amount: 10, monthly_donation_currency: 'GBP', monthly_donation_start_date: Date.new(2026, 1, 1),
+                                              sent_monthly_donation_welcome: true)
+    end
+    @organisation.set_counts
+    total = @organisation.monthly_donations_count
+    assert_equal '£20', total
+    donor_details = -> { donors.map { |donor| donor.reload.attributes.slice(*%w[monthly_donation_method monthly_donation_amount monthly_donation_currency monthly_donation_start_date monthly_donation_annual]) } }
+    before = donor_details.call
+    # Both now give £15, so a donor updated before the failure would show
+    subscriptions = [1, 2].map do |i|
+      [gocardless_subscription(i, amount: 1500, currency: 'GBP'), api_object(given_name: 'Donor', family_name: i.to_s, email: "donor#{i}@example.com", postal_code: nil)]
+    end
+
+    # The first donor's mandate times out, or the second donor's customer is refused after the first was read
+    { mandates: ['MD1', Faraday::TimeoutError.new, 'timeout'],
+      customers: ['MD2', GoCardlessPro::AuthenticationError.new({ 'message' => 'Access token not active', 'errors' => [] }), 'access token'] }.each do |service, (failing_id, error, message)|
+      client = gocardless_client(subscriptions)
+      lookup = client.public_send(service)
+      get = lookup.method(:get)
+      lookup.define_singleton_method(:get) { |id| id == failing_id ? raise(error) : get.call(id) }
+
+      GoCardlessPro::Client.stub(:new, client) { @organisation.sync_with_gocardless }
+      Organisation.set_counts
+
+      assert_equal before, donor_details.call, service
+      assert_equal total, @organisation.reload.monthly_donations_count, service
+      assert_equal 2, @organisation.monthly_donors_count, service
+      assert_includes @organisation.gocardless_sync_error, message, service
+    end
+
+    # Once GoCardless answers, the sync goes through and clears the error
+    GoCardlessPro::Client.stub(:new, gocardless_client(subscriptions)) { @organisation.sync_with_gocardless }
+    Organisation.set_counts
+    assert_equal [15.0, 15.0], (donors.map { |donor| donor.reload.monthly_donation_amount })
+    assert_nil @organisation.reload.gocardless_sync_error
+    refute_equal total, @organisation.monthly_donations_count
+  end
+
   test 'admins add a follower by email, making an account for an email that has none, and are told if they already follow' do
     covers_route 'POST /o/:slug/add_follower'
     create_organisation
