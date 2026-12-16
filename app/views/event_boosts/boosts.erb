@@ -72,10 +72,10 @@
   <div class="col-lg-6">
     <div class="card mb-4">
       <div class="card-body">
-        <h4>Boost this event</h4>
+        <h4><%= t('event_boosts.boosts.boost_this_event') %></h4>
 
         <p>
-          <a target="_blank" href="/docs/events#event-boosts">Read more about boosts</a>
+          <a target="_blank" href="/docs/events#event-boosts"><%= t('event_boosts.boosts.read_more') %></a>
         </p>
 
         <% total_amount = (@event_boost.total_amount || (@event_boost.hourly_amount.to_f * @event_boost.hours.to_i)).round(2) %>
@@ -83,32 +83,32 @@
         <% form_tag '', class: 'mb-0', id: 'event-boost-form' do %>
           <%= hidden_field_tag :'event_boost[currency]', value: @event_boost.currency %>
           <div class="mb-3">
-            <label for="event_boost_start_time">Start at</label>
+            <label for="event_boost_start_time"><%= t('event_boosts.boosts.start_at') %></label>
             <%= text_field_tag :'event_boost[start_time]', value: (@event_boost.start_time&.to_fs(:db_local)), class: 'form-control datetimepicker', id: 'event_boost_start_time', required: true %>
-            <small class="form-text">Start time must be on the hour</small>
+            <small class="form-text"><%= t('event_boosts.boosts.start_on_hour') %></small>
           </div>
 
           <div class="row gx-2">
             <div class="mb-3 col-sm-6">
-              <label for="event_boost_hours">Hours</label>
+              <label for="event_boost_hours"><%= t('event_boosts.boosts.hours') %></label>
               <%= number_field_tag :'event_boost[hours]', value: @event_boost.hours, min: 1, step: 1, class: 'form-control', id: 'event_boost_hours', required: true %>
             </div>
             <div class="mb-3 col-sm-6">
-              <label for="event_boost_hourly_amount">Amount per hour</label>
+              <label for="event_boost_hourly_amount"><%= t('event_boosts.boosts.amount_per_hour') %></label>
               <div class="input-group">
                 <span class="input-group-text"><%= money_symbol(@event_boost.currency) %></span>
                 <%= number_field_tag :'event_boost[hourly_amount]', value: compact_amount_for_input(@event_boost.hourly_amount), min: @min_hourly_boost, step: 0.01, class: 'form-control', id: 'event_boost_hourly_amount', required: true %>
               </div>
-              <small class="form-text">Minimum <%= m(@min_hourly_boost, @event_boost.currency) %> per hour</small>
+              <small class="form-text"><%= t('event_boosts.boosts.minimum', amount: m(@min_hourly_boost, @event_boost.currency)) %></small>
             </div>
           </div>
 
           <p class="lead">
-            Total: <strong><span id="event-boost-total"><%= m(total_amount, @event_boost.currency) %></span></strong>
+            <%= t('event_boosts.boosts.total_html', total: m(total_amount, @event_boost.currency)) %>
           </p>
 
           <button type="submit" class="btn btn-primary">
-            Buy boost
+            <%= t('event_boosts.boosts.buy_boost') %>
             <i class="bi bi-spin bi-slash-lg" style="display: none"></i>
           </button>
         <% end %>
@@ -118,15 +118,15 @@
   </div>
 
   <div class="col-lg-6 mt-3 mt-lg-0">
-    <h4>Boosts</h4>
+    <h4><%= t('event_boosts.boosts.boosts') %></h4>
     <table class="table table-sm mb-4">
       <thead>
         <tr>
-          <th>Hour</th>
-          <th class="text-end">Boost</th>
-          <th class="text-end">Pool total</th>
-          <th class="text-end"><span data-bs-toggle="tooltip" title="Corresponds to the probability of the event being shown in the boost slot at the top of the unfiltered public events listing">Share <i class="bi bi-info-circle"></i></span></th>
-          <th class="text-end"><span data-bs-toggle="tooltip" title="How many times this event was actually shown in the boost slot">Impressions <i class="bi bi-info-circle"></i></span></th>
+          <th><%= t('event_boosts.boosts.hour') %></th>
+          <th class="text-end"><%= t('event_boosts.boosts.boost') %></th>
+          <th class="text-end"><%= t('event_boosts.boosts.pool_total') %></th>
+          <th class="text-end"><span data-bs-toggle="tooltip" title="<%= t('event_boosts.boosts.share_tooltip') %>"><%= t('event_boosts.boosts.share') %> <i class="bi bi-info-circle"></i></span></th>
+          <th class="text-end"><span data-bs-toggle="tooltip" title="<%= t('event_boosts.boosts.impressions_tooltip') %>"><%= t('event_boosts.boosts.impressions') %> <i class="bi bi-info-circle"></i></span></th>
         </tr>
       </thead>
       <tbody>
@@ -141,7 +141,7 @@
               <td>
                 <%= slot.to_fs(:date_no_double_zeros) %>
                 <br>
-                <small class="text-body-secondary">to <%= (slot + 1.hour).to_fs(:no_double_zeros) %></small>
+                <small class="text-body-secondary"><%= t('event_boosts.boosts.to_time', time: (slot + 1.hour).to_fs(:no_double_zeros)) %></small>
               </td>
               <td class="text-end"><%= ew.format %></td>
               <td class="text-end"><%= tw.format %></td>
@@ -158,7 +158,7 @@
         <% else %>
           <tr>
             <td colspan="5" class="text-body-secondary">
-              No boosts yet
+              <%= t('event_boosts.boosts.no_boosts') %>
             </td>
           </tr>
         <% end %>
@@ -168,19 +168,19 @@
 
 </div>
 
-<h4>Boost history</h4>
+<h4><%= t('event_boosts.boosts.boost_history') %></h4>
 <% if @event_boosts.any? %>
   <table class="table table-sm">
     <thead>
       <tr>
-        <th>When</th>
-        <th>Hours</th>
+        <th><%= t('event_boosts.boosts.when') %></th>
+        <th><%= t('event_boosts.boosts.hours_column') %></th>
         <th></th>
-        <th>Rate</th>
+        <th><%= t('event_boosts.boosts.rate') %></th>
         <th></th>
-        <th>Total</th>
-        <th>Status</th>
-        <th>Boosted at</th>
+        <th><%= t('event_boosts.boosts.total') %></th>
+        <th><%= t('event_boosts.boosts.status') %></th>
+        <th><%= t('event_boosts.boosts.boosted_at') %></th>
       </tr>
     </thead>
     <tbody>
@@ -190,12 +190,12 @@
             <%= event_boost.start_time.to_fs(:date_no_double_zeros) %>
             <% if event_boost.end_time %>
               <br>
-              <small class="text-body-secondary">to <%= event_boost.end_time.to_fs(:date_no_double_zeros) %></small>
+              <small class="text-body-secondary"><%= t('event_boosts.boosts.to_time', time: event_boost.end_time.to_fs(:date_no_double_zeros)) %></small>
             <% end %>
           </td>
           <td><%= event_boost.hours %></td>
           <td>&times;</td>
-          <td><%= m event_boost.hourly_amount, event_boost.currency %>/hour</td>
+          <td><%= t('event_boosts.boosts.per_hour', amount: m(event_boost.hourly_amount, event_boost.currency)) %></td>
           <td>=</td>
           <td><%= m event_boost.total_amount, event_boost.currency %></td>
           <td>
@@ -206,7 +206,7 @@
             <%= event_boost.created_at %>
             <% if event_boost.account %>
               <br>
-              <small class="text-body-secondary">by <%= event_boost.account.name %></small>
+              <small class="text-body-secondary"><%= t('event_boosts.boosts.by', name: event_boost.account.name) %></small>
             <% end %>
           </td>
         </tr>
@@ -214,5 +214,5 @@
     </tbody>
   </table>
 <% else %>
-  <p class="text-body-secondary">No boosts yet</p>
+  <p class="text-body-secondary"><%= t('event_boosts.boosts.no_boosts') %></p>
 <% end %>
