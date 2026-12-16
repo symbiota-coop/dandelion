@@ -1,5 +1,5 @@
 <% if !comment.comment_reactions.find_by(account: current_account) %>
-  <a data-bs-toggle="tooltip" title="React" class="btn btn-sm btn-outline-primary" href="javascript:;" onclick="$(this).tooltip('hide').hide().next().css('display', 'inline-flex')">
+  <a data-bs-toggle="tooltip" title="<%= t('comments._comment_reactions.react') %>" class="btn btn-sm btn-outline-primary" href="javascript:;" onclick="$(this).tooltip('hide').hide().next().css('display', 'inline-flex')">
     <i class="bi bi-heart-fill"></i>
   </a>
   <% form_tag "/comments/#{comment.id}/react", class: 'form-inline', style: 'display: none;' do %>
@@ -14,7 +14,7 @@
         </a>
       <% } %>
       <div class="input-group input-group-sm" style="width: 9.5rem">
-        <%= text_field_tag :body, class: 'form-control form-control-sm', placeholder: 'or word/emoji' %>
+        <%= text_field_tag :body, class: 'form-control form-control-sm', placeholder: t('comments._comment_reactions.word_or_emoji') %>
         <button class="btn btn-primary" type="submit"><i class="bi bi-send-fill"></i></button>
       </div>
     </div>

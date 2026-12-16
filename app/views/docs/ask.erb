@@ -8,21 +8,20 @@
       data-deepwiki-question="<%= @question %>"
       data-deepwiki-mcp="https://mcp.deepwiki.com/mcp">
       <div class="docs-ask-status text-body-secondary" role="status" aria-live="polite" aria-busy="true">
-        <span class="visually-hidden">Finding an answer</span>
-        <span class="docs-ask-status-word" aria-hidden="true">Thinking...</span>
+        <span class="visually-hidden"><%= t('docs.ask.finding') %></span>
+        <span class="docs-ask-status-word" aria-hidden="true"><%= t('docs.ask.thinking') %></span>
       </div>
     </div>
     <noscript>
       <div class="alert alert-warning">
-        JavaScript is needed to answer here.
-        <a target="_blank" rel="noopener noreferrer" href="https://deepwiki.com/symbiota-coop/dandelion">Ask on DeepWiki</a>.
+        <%= t('docs.ask.no_js_html') %>
       </div>
     </noscript>
 
     <div class="docs-deepwiki-source" id="deepwiki-source" style="display: none">
       <p>
         <a target="_blank" rel="noopener noreferrer" href="https://deepwiki.com/symbiota-coop/dandelion">
-          View this answer on DeepWiki
+          <%= t('docs.ask.view_answer') %>
         </a>
       </p>
       <hr>
@@ -30,8 +29,7 @@
 
     <div id="deepwiki-ask" style="display: none">
       <p>
-        Ask another question. Answers come from
-        <a target="_blank" rel="noopener noreferrer" href="https://deepwiki.com/symbiota-coop/dandelion">our DeepWiki</a>.
+        <%= t('docs.ask.ask_another_html') %>
       </p>
       <%= partial :'docs/deepwiki' %>
       <%= partial :'docs/support', locals: { skip_ai: true } %>

@@ -1,16 +1,19 @@
 <% unless defined?(skip_ai) && skip_ai %>
-<h3>Get an instant answer from AI</h3>
+<h3><%= t('docs._support.ai_heading') %></h3>
 <p>
-  Answers come from
-  <a target="_blank" rel="noopener noreferrer" href="https://deepwiki.com/symbiota-coop/dandelion">our DeepWiki</a>.
+  <%= t('docs._support.answers_from_html') %>
 </p>
 <%= partial :'docs/deepwiki' %>
 <% end %>
 
-<h3>Get an answer from a human</h3>
+<h3><%= t('docs._support.human_heading') %></h3>
 <p>
-  You can email us at <a href="mailto:<%= ENV['CONTACT_EMAIL'] %>"><%= ENV['CONTACT_EMAIL'] %></a><% if current_account %> or write in the box below<% end %>.
-  Please include links to any relevant events.
+  <% if current_account %>
+    <%= t('docs._support.email_or_write_html', email: ENV['CONTACT_EMAIL'].to_s) %>
+  <% else %>
+    <%= t('docs._support.email_html', email: ENV['CONTACT_EMAIL'].to_s) %>
+  <% end %>
+  <%= t('docs._support.include_links') %>
 </p>
 <% if current_account %>
   <div data-pagelet-url="/docs/question">

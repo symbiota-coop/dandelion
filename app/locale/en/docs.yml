@@ -1,0 +1,31 @@
+en:
+  docs:
+    _deepwiki:
+      ask_label: Ask a question about Dandelion
+      placeholder: How do I boost an event?
+    _index:
+      on_this_page: On this page
+    _question:
+      thanks: Thanks for your message. We'll get back to you as soon as possible.
+      help: How can we help?
+      send: Send
+    _search:
+      search: Search the docs
+    _select:
+      documentation_page: Documentation page
+    _support:
+      ai_heading: Get an instant answer from AI
+      answers_from_html: Answers come from <a target="_blank" rel="noopener noreferrer" href="https://deepwiki.com/symbiota-coop/dandelion">our DeepWiki</a>.
+      human_heading: Get an answer from a human
+      email_or_write_html: You can email us at <a href="mailto:%{email}">%{email}</a> or write in the box below.
+      email_html: You can email us at <a href="mailto:%{email}">%{email}</a>.
+      include_links: Please include links to any relevant events.
+    ask:
+      finding: Finding an answer
+      thinking: Thinking...
+      no_js_html: JavaScript is needed to answer here. <a target="_blank" rel="noopener noreferrer" href="https://deepwiki.com/symbiota-coop/dandelion">Ask on DeepWiki</a>.
+      view_answer: View this answer on DeepWiki
+      ask_another_html: Ask another question. Answers come from <a target="_blank" rel="noopener noreferrer" href="https://deepwiki.com/symbiota-coop/dandelion">our DeepWiki</a>.
+    doc_page:
+      on_this_page: On this page
+      still_need_support: Still need support?

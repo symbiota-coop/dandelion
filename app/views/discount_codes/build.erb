@@ -4,12 +4,12 @@
     <%= context_id_field %>
     <%= f.text_block :code %>
     <%= f.text_block :description %>
-    <%= f.number_block :maximum_uses, min: 1, step: 1, placeholder: 'Unlimited' %>
+    <%= f.number_block :maximum_uses, min: 1, step: 1, placeholder: t('discount_codes.build.unlimited') %>
     <%= f.text_block :filter %>
     <%= f.percentage_block :percentage_discount %>
 
     <p>
-      &mdash; or &mdash;
+      <%= t('discount_codes.build.or_html') %>
     </p>
     <%= f.currency_block :fixed_discount_amount, money_symbol: money_symbol(@discount_code.fixed_discount_currency) %>
 

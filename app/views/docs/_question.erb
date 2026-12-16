@@ -1,12 +1,12 @@
 <% if @sent %>
-  <div class="alert alert-primary">Thanks for your message. We'll get back to you as soon as possible.</div>
+  <div class="alert alert-primary"><%= t('docs._question.thanks') %></div>
 <% else %>
   <% form_tag '/docs/question' do %>
     <div class="ask-box">
-      <label class="visually-hidden" for="question-textarea">How can we help?</label>
-      <%= text_area_tag :question, id: 'question-textarea', class: 'form-control autosize', rows: 1, placeholder: 'How can we help?', required: true %>
+      <label class="visually-hidden" for="question-textarea"><%= t('docs._question.help') %></label>
+      <%= text_area_tag :question, id: 'question-textarea', class: 'form-control autosize', rows: 1, placeholder: t('docs._question.help'), required: true %>
       <div class="ask-box-actions">
-        <button type="submit" class="btn btn-primary btn-sm" aria-label="Send">
+        <button type="submit" class="btn btn-primary btn-sm" aria-label="<%= t('docs._question.send') %>">
           <i class="bi bi-arrow-right" aria-hidden="true"></i>
         </button>
       </div>

@@ -6,26 +6,26 @@
     <%= hidden_field_tag :from_homepage, value: true %>
   <% end %>
   <% if defined?(chat) && chat %>
-    <%= f.text_block :body, placeholder: 'Write a comment...', label_class: 'd-none', container_class: 'mb-2' %>
+    <%= f.text_block :body, placeholder: t('comments._comment_form.write_comment'), label_class: 'd-none', container_class: 'mb-2' %>
   <% elsif defined?(reply) %>
-    <%= f.text_area_block :body, placeholder: 'Write a comment...', label_class: 'd-none', rows: 2, autosize: true %>
+    <%= f.text_area_block :body, placeholder: t('comments._comment_form.write_comment'), label_class: 'd-none', rows: 2, autosize: true %>
   <% else %>
     <% if comment.new_record? && comment.first_in_post? %>
       <div id="comment-subject-container" <% if defined?(from_homepage) %> style="display: none"<% end %>>
         <%= f.text_block :subject, label_class: 'd-none', required: true %>
       </div>
     <% end %>
-    <%= f.text_area_block :body, placeholder: (defined?(placeholder) ? placeholder : 'Write a comment... (optional)'), label_class: 'd-none', rows: 2, autosize: true %>
+    <%= f.text_area_block :body, placeholder: (defined?(placeholder) ? placeholder : t('comments._comment_form.write_comment_optional')), label_class: 'd-none', rows: 2, autosize: true %>
   <% end %>
   <div class="comment-options"<% unless @show_buttons %> style="display: none"<% end %>>
     <% unless defined?(chat) %>
       <p class="field-note">
-        Add files, photos and polls after posting
+        <%= t('comments._comment_form.add_later') %>
       </p>
     <% end %>
     <% if comment.allow_force?(current_account) %>
       <%= f.check_box_block :force %>
     <% end %>
-    <%= f.submit_block button_text: 'Post', destroy_url: "/comments/#{comment.id}/destroy" %>
+    <%= f.submit_block button_text: t('comments._comment_form.post'), destroy_url: "/comments/#{comment.id}/destroy" %>
   </div>
 <% end %>

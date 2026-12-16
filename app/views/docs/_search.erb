@@ -1,11 +1,11 @@
-<label class="visually-hidden" for="<%= input_id %>">Search the docs</label>
+<label class="visually-hidden" for="<%= input_id %>"><%= t('docs._search.search') %></label>
 <div class="doc-search">
   <i class="bi bi-search" aria-hidden="true"></i>
   <input
     id="<%= input_id %>"
     type="search"
     class="form-control<%= ' form-control-sm' if defined?(compact) && compact %> doc-search-input"
-    placeholder="Search the docs"
+    placeholder="<%= t('docs._search.search') %>"
     autocomplete="off"
     autocorrect="off"
     spellcheck="false"
