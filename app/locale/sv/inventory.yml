@@ -1,0 +1,13 @@
+sv:
+  inventory:
+    _inventory:
+      list_item: Registrera artikel
+      list_an_item: Registrera en artikel
+      item: Artikel
+      team: Team
+      listed_by: Registrerad av
+      responsible_person: Ansvarig person
+      responsible: Ansvarig
+    build:
+      back_to: inventarier
+      add_an_item: Lägg till en artikel

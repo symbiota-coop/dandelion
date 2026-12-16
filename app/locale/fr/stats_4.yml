@@ -1,0 +1,83 @@
+fr:
+  stats:
+    packages:
+      gems: Gems
+      frontend: Frontend
+      npm: Linters et serveurs MCP
+      actions: GitHub Actions
+    referrals:
+      title: Parrainages
+      organisation: Organisation
+      referrer: Parrain
+      referred: Parrainé
+      revenue: Revenus
+      reward: Récompense
+      claimed_by_html: "Réclamé par %{link}"
+      claimable: Réclamable
+    routes:
+      method: Méthode
+      loc: LOC
+      file: Fichier
+      lines: Lignes
+    sentry_spans:
+      showing_html: "Affichage de %{spans} spans Sentry dans %{files} fichiers."
+      op: Op
+      description: Description
+      file: Fichier
+      line: Ligne
+    spring_clean:
+      title: Grand ménage
+      intro: Organisations et rassemblements qui semblent abandonnés, du plus ancien au plus récent, à supprimer depuis leurs propres pages. Rien n'est supprimé ici.
+      organisations: Organisations
+      organisations_description: Créées il y a plus d'un an, sans image, avec pour seul abonné la personne qui les a créées, et sans événements, activités, groupes locaux, envois ni quoi que ce soit d'autre
+      gatherings: Rassemblements
+      gatherings_description: Listés et créés il y a plus d'un mois, avec pour seul membre la personne qui les a créés, et sans options, programmes, plannings, paiements ni quoi que ce soit d'autre que leurs équipes
+      none: Aucun
+      name: Nom
+      created_by: Créé par
+      created: Créé
+    trace:
+      back: Traces
+      xhr: XHR
+      ms: "%{ms} ms"
+      no_spans: Aucun span
+      op: Op
+      spans: Spans
+      self_time: Temps propre
+      self_time_tooltip: "Le temps du span moins celui de ses enfants"
+      span: Span
+      time: Temps
+      start: Début
+    traces:
+      title: Traces
+      intro_html: "Transactions et leurs spans, enregistrées par <code>before_send_transaction</code> de Sentry."
+      transaction: Transaction
+      all: Toutes
+      xhr: XHR
+      yes_option: "Oui"
+      no_option: "Non"
+      at_least: Au moins (ms)
+      search: Rechercher
+      delete_old: Supprimer les anciennes traces
+      delete_before: Supprimer les traces des commits antérieurs à
+      delete: Supprimer
+      delete_confirm: Supprimer toutes les traces enregistrées par un commit antérieur ?
+      none: Aucune trace enregistrée pour le moment
+      time: Temps
+      duration: Durée
+      spans: Spans
+      commit: Commit
+      ms: "%{ms} ms"
+    transactions:
+      title: Transactions
+      intro: Durées des traces enregistrées, par transaction (hors pages /stats), de la plus longue en temps total à la plus courte, en pourcentage du maximum de chaque section.
+      over: au-delà de
+      seconds: secondes
+      filter: Filtrer
+      none: "Aucune transaction avec un %{percentile} supérieur à %{seconds} secondes"
+      search_pipeline: Pipeline de recherche
+    _contributions_chart:
+      projected_remainder: Reste projeté
+      monthly_total: Total mensuel
+      projected_total: Total projeté
+      three_month_average: Moyenne sur 3 mois

@@ -1,0 +1,10 @@
+es:
+  locations:
+    _header:
+      check_out:
+        one: Descubre %{count} próximo evento cerca de %{query} en Dandelion
+        other: Descubre %{count} próximos eventos cerca de %{query} en Dandelion
+    location:
+      read_more_daily: "[Lee más en el Daily de %{name}](%{path})"
+      ai_summary: Resumen generado por IA ✨
+      join_signal: Únete al grupo de Signal

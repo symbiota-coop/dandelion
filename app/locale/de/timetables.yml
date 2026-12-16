@@ -1,0 +1,49 @@
+de:
+  timetables:
+    _attendees:
+      you: Sie sind interessiert
+      you_and_others:
+        one: Sie und %{count} weitere Person interessiert
+        other: Sie und %{count} weitere Personen interessiert
+      people:
+        one: "%{count} Person interessiert"
+        other: "%{count} Personen interessiert"
+      no_longer: Nicht mehr interessiert
+      interested: Interessiert
+    _tactivity:
+      by_html: von %{link}
+      comments:
+        one: "%{count} Kommentar"
+        other: "%{count} Kommentare"
+      unschedule_confirm: Möchten Sie diese Aktivität wirklich aus dem Programm nehmen?
+      unschedule: Aus dem Programm nehmen
+      edit: Bearbeiten
+    _tactivity_form:
+      create: Aktivität erstellen
+      update: Aktivität aktualisieren
+    _timetable:
+      unscheduled: Nicht eingeplant
+      scheduled: Eingeplant
+      delete_space: Diesen Raum löschen?
+      delete_slot: Dieses Zeitfenster löschen?
+      new_space: Neuer Raum
+      new_slot: Neues Zeitfenster
+    build:
+      return_to_timetables: Programme
+      return_to_timetable: Programm
+      create: Ein Programm erstellen
+    tactivity:
+      host: Gastgeber
+      interested: Interessiert
+      no_longer: Nicht mehr interessiert
+      interested_button: Interessiert
+    tactivity_build:
+      return_to: Programm
+    timetable:
+      propose: Eine Aktivität vorschlagen
+      edit: Programm bearbeiten
+      reorder: Neu anordnen
+      spaces: Räume
+      slots: Zeitfenster
+    timetables:
+      create: Ein Programm erstellen

@@ -1,0 +1,83 @@
+sv:
+  lib:
+    recipient_limit:
+      sign_in_code_withheld: Vi har skickat flera inloggningskoder till den här adressen den senaste timmen, så vi skickade ingen till. Använd koden i det senaste mejlet eller försök igen senare.
+    form_builder:
+      remove: Ta bort
+      leave_blank_to_keep: Lämna tomt för att behålla det sparade värdet
+      click_to_copy: Klicka för att kopiera
+      rotate_by: Rotera med
+      create: Skapa %{thing}
+      update: Uppdatera %{thing}
+      confirm_delete: Är du säker på att du vill ta bort %{thing}?
+      delete: Ta bort
+    event_payment_method:
+      rsvp: Svara
+      pay: Betala
+      pay_with_mollie: Betala med Mollie
+      pay_with_paypal: Betala med PayPal
+      pay_with_gocardless: Betala med GoCardless
+      pay_with_open_collective: Betala med Open Collective
+      pay_in_instalments: Betala i %{n} månatliga delbetalningar
+      dashboard_help: Se också till att din åtkomsttoken har läs- och skrivåtkomst.
+      pay_with_bread: Betala med BREAD på Gnosis Chain
+      pay_with_chain: Betala med %{chain}
+    gathering_payment_method:
+      pay_with_card: Betala med kort
+      pay_with_chain: Betala med %{chain}
+    gathering_payment_method_stripe:
+      payment_for: Betalning för %{name}
+    event_payment_method_stripe:
+      donation_to_dandelion: Donation till Dandelion
+      donation_to: Donation till %{name}
+    order_builder:
+      error: Bokningen misslyckades. Försök igen.
+      account_invalid: Namnet eller e-postadressen är inte giltig.
+      payment_failed: Betalningsleverantören kunde inte ställa in den här betalningen. Försök igen senare.
+      banned_email: Det här kontot kan inte boka det här evenemanget.
+      ticket_type_not_found: Biljettypen hittades inte.
+      not_enough_tickets: Det finns inte tillräckligt många biljetter kvar av den typen.
+      sales_ended: Försäljningen av den biljettypen har avslutats.
+      monthly_donation_required: Den biljettypen är bara för månadsgivare som ger minst dess minimibelopp.
+      no_tickets: Välj minst en biljett.
+      terms_not_accepted: Du måste godkänna villkoren.
+      donation_invalid: Det här evenemanget tar inte emot donationer i kassan.
+      donation_too_small: En donation till Dandelion måste vara minst %{minimum}, eller ingenting.
+      donation_required: En donation på minst %{minimum} krävs.
+      payment_too_small: Betalningar med %{provider} måste vara minst %{minimum}. Välj ett annat betalsätt, eller ett högre pris eller en högre donation.
+      busy: Många bokar samtidigt. Försök igen.
+      payment_method_unavailable: Det betalsättet är inte tillgängligt för det här evenemanget.
+      not_taking_bookings: Det här evenemanget tar inte emot bokningar just nu.
+      monthly_donors_only: Bara månadsgivare till den här organisationen kan boka det här evenemanget.
+      members_only: Bara medlemmar kan boka det här evenemanget.
+      too_many_bookings: Det har gjorts flera bokningar för den här e-postadressen den senaste timmen. Logga in för att boka, eller försök igen senare.
+      email_looks_mistyped: Du angav din e-postadress som %{email}, vilket ser ut att vara felskrivet.
+      duplicate: En biljett till %{event} har redan bokats för %{email}.
+      discount_code_used_up: Rabattkoden %{code} har använts upp.
+    quote:
+      price_range: från %{min} till %{max}
+      price_or_more: '%{price} eller mer'
+      choose_a_price: Välj ett pris per biljett för %{problems}.
+      discount_code_used_up: Rabattkoden %{code} har använts upp.
+      discount_code_not_valid: Rabattkoden %{code} är inte giltig för det här evenemanget.
+      discount_code_only_applies: Rabattkoden %{code} gäller bara biljettyper vars namn innehåller %{filters}.
+      or: ' eller '
+    waitlist_joiner:
+      ticket_type_waitlists: Det här evenemanget har en väntelista för varje slutsåld biljettyp.
+      not_sold_out: Det här evenemanget är inte slutsålt.
+      no_waitlist: Det här evenemanget har ingen väntelista.
+      no_name_or_email: Ange ett namn och en e-postadress.
+    questions:
+      unknown_indexes: 'Okända frågeindex: %{indexes}'
+      choose_an_option: 'Välj ett av alternativen: %{questions}'
+      answer_required: 'Svara på de obligatoriska frågorna: %{questions}'
+    listing_concurrency_limit:
+      busy: Evenemangslistorna är hårt belastade just nu. Försök igen om några sekunder.
+      title: Upptaget
+      busy_page: '%{message} Den här sidan laddas om av sig själv.'
+    rack_attack_throttle:
+      ip_range_blocked: 'Förbjudet: Ditt IP-intervall har blockerats på grund av misstänkt aktivitet. Mejla %{email} om du tror att du har fått det här meddelandet av misstag.'
+      bots_search: 'Förbjudet: Botar får inte använda sökfunktionerna. Mejla %{email} om du tror att du har fått det här meddelandet av misstag.'
+      malicious_headers: 'Förbjudet: Skadliga förfrågningshuvuden upptäcktes. Din IP-adress har blockerats tillfälligt. Mejla %{email} om du tror att du har fått det här meddelandet av misstag.'
+    email_helper:
+      private_youtube_video: länk till privat YouTube-video

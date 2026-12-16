@@ -1,0 +1,92 @@
+sv:
+  stats:
+    _package_info_cells:
+      homepage: Hemsida
+      source_code: Källkod
+    _transactions_table:
+      first_of: "10 av %{total}"
+      count: Antal
+      total: Totalt
+      xhr: XHR
+    asns:
+      title: Misstänkta ASN:er
+      last_hours:
+        one: "Senaste %{count} timmen"
+        other: "Senaste %{count} timmarna"
+      detection_html: "%{window_length} h fönster, listade från %{listed_from}&times;, tröskel %{threshold}&times; baslinje (AS%{baseline_asn})"
+      blocked_when_html: "Blockeras när bot-% överstiger landets bot-% dividerat med &times; tröskeln (minst %{floor}%)"
+      window_cet: Fönster (CET)
+      rule: Regel
+      baseline: Baslinje
+      asn: ASN
+      description: Beskrivning
+      country: Land
+      bot_pct: "Bot-%"
+      count: Antal
+      times_baseline_html: "&times; baslinje"
+      times_threshold_html: "&times; tröskel"
+      blocked_over: Blockerad över
+      window_title_html: "%{window_length}-timmarsfönster, listade från %{listed_from}&times;, tröskel %{threshold}&times; baslinje"
+      never: aldrig
+      unblock: Avblockera
+      block: Blockera
+      mark_legit: Markera som legitim
+      none_above_threshold:
+        one: "Inga ASN:er över tröskeln den senaste %{count} timmen"
+        other: "Inga ASN:er över tröskeln de senaste %{count} timmarna"
+      blocked_asns: Blockerade ASN:er
+      name: Namn
+      no_blocked: Inga blockerade ASN:er
+      rule_fetch_failed: Det gick inte att hämta regeln från Cloudflares API.
+      legit_asns: Legitima ASN:er
+      remove_from_legit: Ta bort från legitima
+    atlas:
+      title: Atlas
+      description_html: "CI körs på vanlig MongoDB, och utvecklingsmiljön och testerna söker med reguljära uttryck, så de här kontrollerna prövar de funktioner som bara finns i Atlas, på den här databasen: varje sökbar modells Atlas Search-index, och sökningar via <code>Searchable</code> efter en nyligen skapad post med ett helt ord, med början av ett ord (autocomplete) och med dess embedding (<code>$vectorSearch</code> med <code>$rankFusion</code>), samt att ett kontos e-postadress, eller delen från @, bara hittar kontot för dem som kan se e-postadresser."
+    caches:
+      title: Cacher
+      description: "Fält som kopierar vad andra collections innehåller, så att sidor och utskick kan söka på dem via index, kontrollerade mot de collectionerna. Koden håller dem synkroniserade när collectionerna ändras; allt som listas här har glidit isär. Reparera bygger om det som listas utifrån collectionerna och tar bort dubbletter av organisationskopplingar."
+      all_in_sync: Allt är synkroniserat
+      records_out_of_sync:
+        one: "%{count} post är osynkroniserad"
+        other: "%{count} poster är osynkroniserade"
+      confirm_repair:
+        one: "Bygga om cacherna för den %{count} listade posten och ta bort dubbletter av organisationskopplingar?"
+        other: "Bygga om cacherna för de %{count} listade posterna och ta bort dubbletter av organisationskopplingar?"
+      repair: Reparera
+      in_sync: Synkroniserad
+      out_of_sync: "%{count} osynkroniserade"
+      account: Konto
+      event: Evenemang
+      field: Fält
+      current: Nuvarande
+      expected: Förväntat
+      deleted: Borttagen
+      ms: "%{ms} ms"
+      and_more: "och %{count} till"
+    charts:
+      events: Evenemang
+      active_organisations: Aktiva organisationer
+      orders: Beställningar
+      tickets: Biljetter
+      accounts: Konton
+      dominance: Ledande organisations dominans
+    collections:
+      title: Collections
+      description: "Databasens collections, de som tar mest plats på disk först. En collection som ingen modell använder är en kvarleva från en som inte finns längre, och kan tas bort när ingenting behöver dess data."
+      collections:
+        one: "%{count} collection"
+        other: "%{count} collections"
+      on_disk: "%{size} på disk"
+      of_indexes: "%{size} index"
+      every_has_model: Varje collection har en modell
+      without_model:
+        one: "%{count} collection utan modell"
+        other: "%{count} collections utan modell"
+      collection: Collection
+      documents: Dokument
+      data: Data
+      storage: Lagring
+      indexes: Index
+      average_document: Genomsnittligt dokument
+      no_model: Ingen modell

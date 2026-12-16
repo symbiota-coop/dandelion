@@ -1,0 +1,59 @@
+sv:
+  private_sessions:
+    _badges:
+      secret: Hemlig
+      location_and_online: "%{location} och online"
+      in_person: På plats
+      in_person_and_online: På plats och online
+      online: Online
+      vouched_by:
+        one: Rekommenderas av %{count} person
+        other: Rekommenderas av %{count} personer
+    _details:
+      edit: Redigera
+      how_to_book: Så bokar du
+    _form:
+      change_currency: Byt valuta
+    _modal:
+      with_html: med <a class="text-reset" href="%{path}">%{name}</a>
+      edit: Redigera
+      close: Stäng
+    _search_result:
+      with_html: med <a class="text-reset" href="%{path}">%{name}</a>
+    _vouch_form:
+      testimonial: Omdöme (valfritt)
+      name_and_picture: Ditt namn och din bild visas med din rekommendation
+      save: Spara
+      vouch: Rekommendera
+      remove_confirm: Ta bort din rekommendation av den här tjänsten?
+      remove: Ta bort min rekommendation
+    _vouches:
+      vouches: Rekommendationer
+      none: Ingen har rekommenderat den här tjänsten ännu
+      edit: Redigera
+      vouch_for_this_service: Rekommendera den här tjänsten
+      vouch: Rekommendera
+    build:
+      private_sessions: privata sessioner
+      offer: Erbjud en privat session
+    private_session:
+      private_sessions: privata sessioner
+      with_html: med <a class="text-reset" href="%{path}">%{name}</a>
+      edit: Redigera
+    private_sessions:
+      title: Privata sessioner
+      intro: "Enskilda sessioner och sessioner för små grupper som människor erbjuder efter överenskommelse: kroppsterapi, meditation, coachning och mycket mer."
+      offer: Erbjud en privat session
+      my_private_sessions: Mina privata sessioner
+      search: Sök privata sessioner
+      near: nära
+      tagged: taggade
+      online: Online
+      in_person: På plats
+      search_button: Sök
+      list: Lista
+      map: Karta
+      sort_by: Sortera efter
+      most_vouches: Flest rekommendationer
+      most_recent: Senast skapade
+      none_found: Inga privata sessioner hittades.

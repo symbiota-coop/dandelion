@@ -82,7 +82,7 @@ BCrypt::Engine.cost = BCrypt::Engine::MIN_COST if %i[test development].include?(
 # rake tasks and scripts send emails without that, so it's loaded here too. padrino-helpers' own locale files are for
 # other languages than ours, so they're not available; app/locale/pt-PT/framework.yml has Portuguese for the gems
 I18n.load_path |= Dir[File.expand_path('../app/locale/**/*.{rb,yml}', __dir__)]
-I18n.available_locales = %i[en pt-PT]
+I18n.available_locales = %i[en de es fr pt-PT sv]
 I18n.default_locale = :en
 # A key a translation lacks shows its English rather than failing (test_translations_complete keeps them complete)
 require 'i18n/backend/fallbacks'

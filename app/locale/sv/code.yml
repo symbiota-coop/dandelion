@@ -1,0 +1,6 @@
+sv:
+  code:
+    code:
+      lead_html: Dandelion är ett <a href="https://fair.io/">fair source</a>-projekt. <a target="_blank" href="https://github.com/symbiota-coop/dandelion">Se koden på Github</a> · <a href="/design">Se designguiden</a>
+      commits_on: Commits den %{date}
+      no_commits: Inga commits hittades

@@ -36,9 +36,9 @@ module EmailFields
            .gsub('[organisation_name]', h.call(event.organisation.name))
            .gsub('[event_location]', h.call(event.location))
            .gsub('[event_url]', "#{ENV['BASE_URI']}/e/#{event.slug}")
-           .gsub(' [at_event_location_if_not_online]', event.online? ? '' : " at #{h.call(event.location)}")
-           .gsub('[at_event_location_if_not_online]', event.online? ? '' : "at #{h.call(event.location)}")
-           .gsub('[key_information_again]', event.extra_info_for_ticket_email ? "<p>Here's the key information again for your convenience:</p><hr><p>#{event.extra_info_for_ticket_email}</p>" : '')
+           .gsub(' [at_event_location_if_not_online]', event.online? ? '' : " #{h.call(I18n.t('models.email_fields.at_location', location: event.location))}")
+           .gsub('[at_event_location_if_not_online]', event.online? ? '' : h.call(I18n.t('models.email_fields.at_location', location: event.location)))
+           .gsub('[key_information_again]', event.extra_info_for_ticket_email ? "<p>#{h.call(I18n.t('models.email_fields.key_information_again'))}</p><hr><p>#{event.extra_info_for_ticket_email}</p>" : '')
 
     if plain_text
       # plain_text output is used as a subject, which EmailHelper::RecipientVariables makes untrusted
@@ -52,8 +52,10 @@ module EmailFields
   end
 
   def self.recipient_tag_values(event:, account:, orders: [])
+    # In the recipient's language: Mailer.deliver sends each language its own batch, but these are worked out first
+    locale = Translation.locale?(account&.locale) ? account.locale : I18n.locale
     values = {
-      'firstname' => account&.firstname || 'there',
+      'firstname' => account ? account.greeting_name : I18n.t('models.pmail.firstname_fallback', locale: locale),
       'lastname' => account&.lastname || '',
       'fullname' => account&.name.to_s,
       'event_when' => event.when_details(account.try(:time_zone)) || ''
@@ -61,8 +63,8 @@ module EmailFields
 
     if orders.present?
       ticket_count = orders.sum { |o| o.tickets.length }
-      values['ticket_or_tickets'] = ticket_count == 1 ? 'Ticket' : 'Tickets'
-      values['tickets_are'] = ticket_count == 1 ? 'ticket is' : 'tickets are'
+      values['ticket_or_tickets'] = I18n.t('models.email_fields.ticket_or_tickets', count: ticket_count, locale: locale)
+      values['tickets_are'] = I18n.t('models.email_fields.tickets_are', count: ticket_count, locale: locale)
       values['description_elements'] = orders.flat_map(&:description_elements).join(', ')
     else
       values['ticket_or_tickets'] = ''

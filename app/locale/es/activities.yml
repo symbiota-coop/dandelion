@@ -1,0 +1,39 @@
+es:
+  activities:
+    _nav:
+      view_activity: Ver actividad
+      settings: Ajustes
+      preview_application_form: Vista previa del formulario de solicitud
+      applications_html: Solicitudes <span class="badge text-bg-primary">%{number}</span>
+      followers_html: Seguidores <span class="badge text-bg-primary">%{number}</span>
+      discount_codes: Códigos de descuento
+      discount_codes_with_count_html: Códigos de descuento <span class='badge text-bg-primary'>%{number}</span>
+      event_stats: Estadísticas de eventos
+      audience_stats: Estadísticas de audiencia
+      feedback: Opiniones
+      mailer: Newsletter
+    activity:
+      preview_application_form: Vista previa del formulario de solicitud
+      organisation: Organización
+      admins: Administradores
+      contact_email: Email de contacto
+      website: Sitio web
+      qr_code: Código QR
+      qr_code_alt: Código QR
+      apply: Solicitar
+      events: Eventos
+      all_events: Todos los eventos
+      create_an_event: Crear un evento
+      upcoming_events: Próximos eventos
+      no_upcoming_events: No hay próximos eventos
+      past_events: Eventos pasados
+      feedback_on_events: Opiniones sobre los eventos de %{name}
+    build:
+      questions_help: Preguntas para las personas que solicitan.
+      questions_placeholder: "p. ej. ¿Por qué quieres unirte?\n[He leído y acepto el código de conducta]"
+    event_feedbacks:
+      from_ratings:
+        one: "/5 de %{count} valoración"
+        other: "/5 de %{count} valoraciones"
+    stats:
+      locations: Ubicaciones

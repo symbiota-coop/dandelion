@@ -1,0 +1,17 @@
+fr:
+  membership_row:
+    _accepted_at:
+      accepted_at: Accepté le %{number} %{vouchers}
+    _actions:
+      only_admin_hint: Nommez un autre administrateur avant de retirer les droits d'administrateur de cette personne ou de la retirer
+      only_admin: Seul administrateur
+      unadmin: Retirer les droits d'administrateur
+      make_admin: Nommer administrateur
+      confirm_remove: Voulez-vous vraiment retirer cette personne du rassemblement ?
+      remove: Retirer
+    _proposed_by:
+      and: " et "
+    _shifts:
+      shift_points:
+        one: "%{points}/%{required} point de créneau"
+        other: "%{points}/%{required} points de créneau"

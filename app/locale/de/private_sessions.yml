@@ -1,0 +1,59 @@
+de:
+  private_sessions:
+    _badges:
+      secret: Geheim
+      location_and_online: "%{location} & online"
+      in_person: Vor Ort
+      in_person_and_online: Vor Ort & online
+      online: Online
+      vouched_by:
+        one: Empfohlen von %{count} Person
+        other: Empfohlen von %{count} Personen
+    _details:
+      edit: Bearbeiten
+      how_to_book: So buchen Sie
+    _form:
+      change_currency: Währung ändern
+    _modal:
+      with_html: mit <a class="text-reset" href="%{path}">%{name}</a>
+      edit: Bearbeiten
+      close: Schließen
+    _search_result:
+      with_html: mit <a class="text-reset" href="%{path}">%{name}</a>
+    _vouch_form:
+      testimonial: Empfehlungstext (optional)
+      name_and_picture: Ihr Name und Ihr Bild werden bei Ihrer Empfehlung angezeigt
+      save: Speichern
+      vouch: Empfehlen
+      remove_confirm: Ihre Empfehlung für dieses Angebot entfernen?
+      remove: Meine Empfehlung entfernen
+    _vouches:
+      vouches: Empfehlungen
+      none: Bisher hat niemand dieses Angebot empfohlen
+      edit: Bearbeiten
+      vouch_for_this_service: Dieses Angebot empfehlen
+      vouch: Empfehlen
+    build:
+      private_sessions: Einzelsitzungen
+      offer: Eine Einzelsitzung anbieten
+    private_session:
+      private_sessions: Einzelsitzungen
+      with_html: mit <a class="text-reset" href="%{path}">%{name}</a>
+      edit: Bearbeiten
+    private_sessions:
+      title: Einzelsitzungen
+      intro: "Einzel- und Kleingruppensitzungen, die Menschen nach Vereinbarung anbieten: Körperarbeit, Meditation, Coaching und mehr."
+      offer: Eine Einzelsitzung anbieten
+      my_private_sessions: Meine Einzelsitzungen
+      search: Einzelsitzungen suchen
+      near: in der Nähe von
+      tagged: mit Tag
+      online: Online
+      in_person: Vor Ort
+      search_button: Suchen
+      list: Liste
+      map: Karte
+      sort_by: Sortieren nach
+      most_vouches: Meiste Empfehlungen
+      most_recent: Zuletzt erstellt
+      none_found: Keine Einzelsitzungen gefunden.

@@ -39,6 +39,14 @@ pt-PT:
         google_ads_conversion_label: Da configuração da etiqueta do Google Ads (nem sempre é igual ao nome da conversão). Obrigatória com o ID de conversão.
         google_ads_enhanced_conversions: Enviar o email e o telemóvel com hash juntamente com a compra, para que o Google possa associar as conversões com maior precisão
     email_fields:
+      ticket_or_tickets:
+        one: "Bilhete"
+        other: "Bilhetes"
+      tickets_are:
+        one: "Segue o seu bilhete"
+        other: "Seguem os seus bilhetes"
+      at_location: "em %{location}"
+      key_information_again: "Aqui fica novamente a informação essencial, para sua comodidade:"
       attribute_names:
         ticket_email_title: Assunto do email de confirmação da encomenda
         ticket_email_greeting: Saudação do email de confirmação da encomenda
@@ -247,7 +255,7 @@ pt-PT:
 
         Veja a confirmação da sua encomenda em %{order_url}
       new_order_subject: "Nova encomenda para %{name}"
-      default_firstname: participante
+      default_firstname: "participante"
       rsvp_cancelled_subject: "A sua confirmação de presença em %{name} foi cancelada"
     ticket_notifications:
       default_subject: "Bilhete para %{name}"

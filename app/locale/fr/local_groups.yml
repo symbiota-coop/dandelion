@@ -1,0 +1,22 @@
+fr:
+  local_groups:
+    _nav:
+      view_local_group: Voir le groupe local
+      settings: Paramètres
+      followers_html: Abonnés <span class="badge text-bg-primary">%{number}</span>
+      discount_codes: Codes de réduction
+      discount_codes_with_count_html: Codes de réduction <span class='badge text-bg-primary'>%{number}</span>
+      event_stats: Statistiques des événements
+      audience_stats: Statistiques d'audience
+      feedback: Avis
+      mailer: Newsletter
+    local_group:
+      group_of_html: 'Groupe %{name} de <a href="%{path}">%{organisation}</a>'
+      admins: Administrateurs
+      events: Événements
+      all_events: Tous les événements
+      create_an_event: Créer un événement
+      no_upcoming_events: Aucun événement à venir
+      past_events: Événements passés
+    stats:
+      locations: Lieux

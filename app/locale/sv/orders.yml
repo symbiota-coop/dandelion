@@ -1,0 +1,6 @@
+sv:
+  orders:
+    confirm_cancel:
+      confirm_html: Är du säker på att du vill avboka din anmälan till <a href="%{path}">%{name}</a>?
+      keep: Nej, behåll min anmälan
+      cancel: Ja, avboka min anmälan

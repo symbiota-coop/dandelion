@@ -1,0 +1,52 @@
+sv:
+  event_stats_row:
+    _allocated_to_role:
+      paid: "%{amount} betalt"
+      overpaid: "%{amount} överbetalt"
+      remaining: "%{amount} kvar"
+    _buttons:
+      edit_event: Redigera evenemang
+      copy_linked_image: Kopiera länkad bild
+      image_copied: "Länkad bild kopierad"
+      image_not_copied: "Den länkade bilden kunde inte kopieras"
+    _checked_in:
+      tickets_sold: "%{checked_in}/%{total} sålda biljetter"
+    _donations:
+      reported_by_dandelion: Rapporterat av Dandelion
+      reported_by_stripe: Rapporterat av Stripe
+    _feedback:
+      responses:
+        one: "%{count} svar"
+        other: "%{count} svar"
+      average_rating: Genomsnittligt betyg %{rating}
+    _name:
+      locked: Låst
+      secret: Hemlig
+      monthly_donors_only: Endast månadsgivare
+      co_host: Medvärd
+    _revenue_reported_by_dandelion:
+      from_orders_html: '%{amount} från <a href="%{path}">%{orders}</a>'
+      orders:
+        one: "%{count} beställning"
+        other: "%{count} beställningar"
+    _revenue_reported_by_stripe:
+      from_charges_html: '%{amount} från <a href="%{path}">%{charges}</a>'
+      from_charges_highlighted_html: '%{amount} från <a class="text-white fw-bold" href="%{path}">%{charges}</a>'
+      charges:
+        one: "%{count} debitering"
+        other: "%{count} debiteringar"
+      transferred_charges:
+        one: "%{count} överförd debitering"
+        other: "%{count} överförda debiteringar"
+      adjustment: "%{amount} justering"
+    _ticket_revenue:
+      reported_by_dandelion: Rapporterat av Dandelion
+      reported_by_stripe: Rapporterat av Stripe
+      credit_applied: "%{amount} tillgodohavande använt"
+      discounts: "%{amount} rabatter"
+    _ticket_revenue_to_organisation:
+      reported_by_dandelion: Rapporterat av Dandelion
+      reported_by_stripe: Rapporterat av Stripe
+    _ticket_revenue_to_revenue_sharer:
+      reported_by_dandelion: Rapporterat av Dandelion
+      reported_by_stripe: Rapporterat av Stripe

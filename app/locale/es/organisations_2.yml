@@ -1,0 +1,96 @@
+es:
+  organisations:
+    _subscribed:
+      subscribed: Suscrito
+    _table:
+      website: Sitio web
+      location: Ubicación
+      admins: Administradores
+    activities:
+      title: Actividades
+    atproto_connect:
+      intro_html: De forma predeterminada, Dandelion publica los eventos en ATProto bajo <a href="https://www.atproto-browser.dev/at/did:plc:l4fwwgqgc5gdvtebisdumf4x" target="_blank">@dandelion.events</a>.
+      connect_own: Aquí puedes conectar la cuenta de Bluesky/ATProto de tu organización para publicar los eventos en ATProto con tu propia identidad.
+      connected_as_html: Conectado como <a href="%{url}" target="_blank">@%{handle}</a>
+      disconnect: Desconectar
+      handle_placeholder: tunombre.bsky.social
+      password_placeholder: xxxx-xxxx-xxxx-xxxx
+      not_login_password_html: Esta no es tu contraseña de inicio de sesión de Bluesky. <a href="https://bsky.app/settings/app-passwords" target="_blank">Crea una contraseña de aplicación</a> (el nombre de la contraseña no importa)
+      connect: Conectar
+    banned_emails:
+      intro: Impide que las siguientes direcciones de email compren entradas para tus eventos. Una dirección de email por línea.
+    build:
+      need_support: "¿Necesitas ayuda? Consulta la documentación"
+      tab_basics: Básicos
+      tab_payments: Pagos
+      tab_emails: Emails
+      tab_mailgun: Mailgun
+      tab_analytics: Analítica
+      tab_everything_else: Todo lo demás
+      tab_experimental: Experimental
+      onboarding_create_title: Vamos a crear tu primera organización
+      onboarding_create_text: Todos los eventos de Dandelion pertenecen a una organización. Introduce el nombre de la organización y personaliza la URL.
+      onboarding_payments_title: Configura los pagos
+      onboarding_payments_text: Para aceptar pagos, añade los datos de Stripe u otro procesador de pagos.
+      payment_required: Para aceptar pagos, debes añadir los datos de al menos un procesador de pagos.
+      magic_tags: "Etiquetas mágicas:"
+      mailgun_link_html: Si quieres usar la newsletter de Dandelion para escribir a todas las personas que siguen tu organización, o a quienes siguen las actividades y los grupos locales de tu organización, tendrás que vincular una <a href="https://www.mailgun.com/pricing/">cuenta de Mailgun de pago</a> (desde 15 $/mes por 10 000 emails).
+      mailgun_free_gift: "(Ofrecemos un regalo gratuito de 1 email al mes para hasta %{limit} suscriptores, y siempre puedes escribir a las personas asistentes a un evento aunque no indiques estos datos.)"
+      search_accounts: Buscar cuentas
+      view_account: Ver cuenta
+      update: Actualizar organización
+      save_and_continue: Guardar y continuar
+      nice_one: "¡Bien hecho!"
+      first_organisation: "Has creado tu primera organización 🎉"
+      admin_dropdown: "Este es el menú de administración de la organización"
+      add_payment_details: "Para aceptar pagos, añade ahora los datos de Stripe u otro procesador de pagos."
+    calendar_import:
+      intro_html: Añade una URL de iCal por línea de Luma, Google Calendar, Outlook o iCloud. Tras guardar, Dandelion importa los próximos eventos y los mantiene sincronizados. <a target="_blank" href="/docs/organisations#ical-sync">Más información</a>
+      last_synced: Última sincronización el %{time}
+      save_and_sync: Guardar y sincronizar
+    contribute:
+      suggested_contributions: Contribuciones sugeridas
+      event: Evento
+      suggested_contribution: Contribución sugerida
+      promotion_fee: Comisión de promoción
+      capped: Con límite
+      contributions: Contribuciones
+      date: Fecha
+      amount: Importe
+    credit_balance:
+      heading_html: Saldo de crédito de <a href="/u/%{username}">%{name}</a> en %{organisation}
+    delete:
+      instructions: Para eliminar la organización, escribe su nombre (%{name}) en el cuadro de abajo y haz clic en «Eliminar organización».
+      name_label: Nombre de la organización
+      submit: Eliminar organización
+    emails:
+      link_mailgun_html: <a href="/o/%{slug}/edit#tab-mailgun">Vincula una cuenta de Mailgun</a> para activar los emails de bienvenida.
+      welcome_followers: Bienvenida para seguidores
+      welcome_monthly: Bienvenida para donantes mensuales
+    events:
+      heading_html: Eventos de <a href="/o/%{slug}">%{name}</a>
+    followers:
+      search_people: Buscar personas
+      monthly_donor: Donante mensual
+      all: Todos
+      none: Ninguno
+      connected_to_stripe: Conectado a Stripe
+      subscribed_to_mailer: Suscrito a la newsletter
+      admin: Administrador
+      event_manager: Gestor de eventos
+      search: Buscar
+      upload_csv: Subir CSV
+      download_csv: Descargar CSV
+      add_a_follower: Añadir un seguidor
+      email: Email
+      add_follower: Añadir seguidor
+      name: Nombre
+      monthly_donation: Donación mensual
+      activities: Actividades
+      local_groups: Grupos locales
+      subscribed: Suscrito
+      credit_balance: Saldo de crédito
+      following_since: Sigue desde
+      notes: Notas
+      remove_confirm: ¿Seguro que quieres eliminar a esta persona de esta organización?
+      csv_format: "CSV, dos columnas, con encabezados: name, email"

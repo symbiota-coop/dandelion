@@ -1,0 +1,38 @@
+fr:
+  options:
+    _build:
+      admin_only_paid: Seuls les administrateurs peuvent ajouter des options payantes
+    _option_modal:
+      people_selected: Personnes ayant choisi %{name}
+      close: Fermer
+    _options:
+      option: Option
+      cost: Coût
+      places: Places
+      people: Personnes
+      total: "%{amount} au total"
+      currently: "(actuellement %{amount}/personne)"
+      per_person: "%{amount}/personne"
+      full: Complet
+      available: Disponible
+      leave: Quitter
+      by_invitation: Sur invitation
+      join: Rejoindre
+      people_count:
+        one: "%{count} personne"
+        other: "%{count} personnes"
+      leave_confirm: Quitter %{name} ?
+      remove_confirm: Retirer cette personne de %{name} ?
+    _optionship:
+      create: Créer la contribution
+      save: Enregistrer la contribution
+    build:
+      return_to: options
+      create: Créer une option
+    optionship:
+      return_to: options
+      add: Ajouter quelqu'un à une option
+      edit: Modifier la contribution
+    options:
+      add_option: Ajouter une option
+      add_someone: Ajouter quelqu'un à une option

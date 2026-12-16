@@ -1,0 +1,73 @@
+es:
+  gatherings:
+    _avatar_menu:
+      aria_edit: "%{name}: editar"
+      aria_edit_or_remove: "%{name}: editar o quitar"
+      edit: Editar
+      remove_confirm: ¿Quitar?
+      remove: Quitar
+    _cocreators:
+      title: Cocreadores
+    _explain:
+      lead: Los encuentros de Dandelion son reuniones muy cocreadas, que suelen durar entre 2 días y 2 semanas, para entre 20 y 200 personas.
+      about: Esta función se desarrolló originalmente para apoyar los campamentos de los eventos europeos de Burning Man Nowhere y Borderland, y desde entonces se ha usado en varios microburns independientes, además de en desconferencias solo en línea.
+      read_more_html: <a href="/docs/gatherings">Más información sobre la diferencia entre encuentros y eventos en Dandelion</a>
+    _joining_info:
+      join_html: Quienes no son miembros pueden unirse en <a href="%{url}">%{url}</a>
+      apply_html: Quienes no son miembros pueden solicitarlo en <a href="%{url}">%{url}</a>
+    _membership_modal:
+      title_html: <a href="/u/%{username}">%{name}</a> en %{gathering}
+      close: Cerrar
+    _names_toggle:
+      show_names: Mostrar nombres
+    _nav:
+      choose_and_pay: Elegir y pagar
+      settings: Ajustes
+      members_html: Miembros <span class="badge %{colour}">%{badge}</span>
+      applications: Solicitudes
+      applications_pending_html: Solicitudes <span class="badge %{colour}">%{count}</span>
+      teams: Equipos
+      overview: Resumen
+      create_team: Crear un equipo
+      timetables: Programas
+      create_timetable: Crear un programa
+      shifts: Turnos
+      create_rota: Crear un cuadrante
+      inventory: Inventario
+      budget: Presupuesto
+      home: Inicio
+    _owed:
+      owe: "Debes %{owed}. (Has pagado %{paid} de una contribución solicitada de %{requested}.)"
+      pay_with: Pagar con %{chain}
+      qr: "o usa este código QR con Valora:"
+      qr_alt: Código QR
+      manual: ¿Vas a hacer una transacción manual? Te será más fácil pegar estos datos si primero pulsas «Ampliar vista».
+      looking: Buscando tu transacción...
+    _subscribe:
+      notifications_off: Notificaciones por email desactivadas
+      notifications_on: Notificaciones por email activadas
+    _todos:
+      your_options: Tus opciones
+      choose_and_pay: Elegir y pagar
+      your_teams: Tus equipos
+      join_teams: Unirte a equipos
+      what_you_share: Lo que compartes
+      nothing_shared: Nada más allá de tu perfil
+      shared_with_admins: "%{detail} (administradores)"
+      shared_with_everyone: "%{detail} (todo el mundo)"
+      choose_what_you_share: Elige lo que compartes
+      your_shifts: Tus turnos
+      sign_up_to_shifts: Apuntarte a turnos
+    build:
+      support: ¿Necesitas ayuda? Consulta la documentación
+      tab_basics: Básicos
+      tab_joining: Incorporación
+      tab_welcome: Bienvenida
+      tab_payments: Pagos
+      tab_features: Funciones
+      joining_questions_placeholder: "p. ej. ¿Cómo conociste el encuentro?\n¿Cuándo piensas llegar?"
+      application_questions_placeholder: "p. ej. ¿Cómo conociste el encuentro?\n¿Por qué quieres participar?"
+      payments_warning: Para aceptar pagos, debes añadir los datos de al menos un procesador de pagos.
+      stripe: Stripe
+      experimental: Experimental
+      stripe_help_html: ¿No sabes dónde encontrar tus claves de API de Stripe? <a target="_blank" href="https://support.stripe.com/questions/locate-api-keys-in-the-dashboard">Consulta esta página de ayuda en el sitio de Stripe</a>

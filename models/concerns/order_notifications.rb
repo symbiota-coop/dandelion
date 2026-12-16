@@ -41,10 +41,15 @@ module OrderNotifications
   end
 
   def send_tickets
-    order = self
-    account = order.account
     # The buyer may have deleted their account (Account's orders are dependent: :nullify), leaving no one to send them to
     return unless account
+
+    # In the buyer's language, the PDFs and calendar files too, which are made before Mailer picks it
+    I18n.with_locale(Translation.locale?(account.locale) ? account.locale : I18n.locale) { send_tickets_to(account) }
+  end
+
+  def send_tickets_to(account)
+    order = self
 
     event = order.event
     header_image_url, from_email = sender_info

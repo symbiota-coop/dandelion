@@ -139,6 +139,7 @@ Dandelion::App.controller do
     @account = Account.new(mass_assigning(params[:account], Account))
     @account.password = Account.generate_password # not used
     @account.default_currency ||= visitor_currency
+    @account.locale = Account.visitor_locale if @account.locale.blank? # the language they were reading in
     load_context
 
     validate_recaptcha unless recaptcha_skip_secret_valid?

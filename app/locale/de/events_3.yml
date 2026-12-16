@@ -1,0 +1,99 @@
+de:
+  events:
+    _search_form:
+      popular_locations: "Beliebte Orte:"
+      events_between: Veranstaltungen zwischen
+      and: "und"
+      containing_the_word: mit dem Wort
+      near: in der Nähe von
+      online: Online
+      in_person: Vor Ort
+      search: Suchen
+    _sessions_box:
+      sessions:
+        one: "%{count} Sitzung"
+        other: "%{count} Sitzungen"
+    _sidebar:
+      thanks_for_attending: Danke für Ihre Teilnahme!
+      your_orders: Ihre Bestellungen
+      your_tickets: Ihre Tickets
+      your_rating: "Ihre Bewertung:"
+      give_feedback: Feedback geben
+      messages_from_facilitators: Nachrichten von Facilitators
+      select_tickets: Tickets auswählen
+      book_via: Buchen über %{host}
+      thanks: Danke!
+      be_in_touch: Wir melden uns, falls wir weitere Tickets ausgeben können.
+      get_tickets: Tickets erhalten
+    _star:
+      star: Diese Veranstaltung markieren (erscheint in Ihren bevorstehenden Veranstaltungen)
+      unstar: Markierung dieser Veranstaltung entfernen
+    _stripe_charges_table:
+      name: Name
+      charge_id: Zahlungs-ID
+      description: Beschreibung
+      original_amount: Ursprünglicher Betrag
+      paid_to_revenue_sharer: An Umsatzbeteiligte ausgezahlt
+      application_fee: Anwendungsgebühr
+      balance: Saldo
+      order: Bestellung
+      created_at: Erstellt am
+      deleted_account: (gelöschtes Konto)
+      deleted_account_plain: (gelöschtes Konto)
+      refunded: Erstattet
+      partial_refund: Teilerstattung
+      order_on: "%{name} am %{date}"
+      transferred: Übertragen
+    _stripe_report:
+      currency: Währung
+      charges: Zahlungen
+      gross: Brutto
+      refunded: Erstattet
+      donations_to_dandelion: Spenden an Dandelion
+      donation_to_dandelion: Spende an Dandelion
+      revenue: Umsatz
+      stripe_fees: Stripe-Gebühren
+      net: Netto
+      date: Datum
+      customer: Kunde
+      charges_heading: Zahlungen
+      stripe_error: "Stripe hat einen Fehler zurückgegeben: %{error}"
+      no_charges: Keine Stripe-Zahlungen für diese Veranstaltung.
+      n_disputed:
+        one: "%{count} angefochten"
+        other: "%{count} angefochten"
+      disputed: Angefochten
+      view_in_stripe: In Stripe ansehen
+    _success:
+      thanks: Danke für Ihre Buchung für %{name}!
+      view_confirmation: Bestätigung ansehen
+      view_confirmation_and_tickets:
+        one: Bestätigung und Ticket ansehen
+        other: Bestätigung und Tickets ansehen
+      sent_via_email: Wir haben die Bestätigung außerdem per E-Mail gesendet. Falls Sie nichts in Ihrem Posteingang finden, prüfen Sie bitte Ihren Spam-Ordner.
+      for_someone_else_with_confirmation:
+        one: "Falls Sie das Ticket für jemand anderen gebucht haben, teilen Sie uns gern Name und E-Mail-Adresse der Ticketinhaberin oder des Ticketinhabers mit, damit sie oder er die Bestellbestätigung und wichtige Neuigkeiten zur Veranstaltung erhält (wir verwenden diese Angaben für nichts anderes):"
+        other: "Falls Sie die Tickets für andere Personen gebucht haben, teilen Sie uns gern Namen und E-Mail-Adressen der Ticketinhabenden mit, damit sie die Bestellbestätigung und wichtige Neuigkeiten zur Veranstaltung erhalten (wir verwenden diese Angaben für nichts anderes):"
+      for_someone_else:
+        one: "Falls Sie das Ticket für jemand anderen gebucht haben, teilen Sie uns gern Name und E-Mail-Adresse der Ticketinhaberin oder des Ticketinhabers mit, damit sie oder er wichtige Neuigkeiten zur Veranstaltung erhält (wir verwenden diese Angaben für nichts anderes):"
+        other: "Falls Sie die Tickets für andere Personen gebucht haben, teilen Sie uns gern Namen und E-Mail-Adressen der Ticketinhabenden mit, damit sie wichtige Neuigkeiten zur Veranstaltung erhalten (wir verwenden diese Angaben für nichts anderes):"
+      affiliate_html: <a href="%{link}">Hier ist Ihr Partnerlink für diese Veranstaltung.</a> Für jede Bestellung über diesen Link erhalten Sie ein Guthaben für künftige Veranstaltungen in Höhe von %{percentage}% des Bestellwerts.
+      share_your_link: Teilen Sie Ihren Link
+      add_to_calendar: Zum Kalender hinzufügen
+      full_event: "Gesamte Veranstaltung:"
+      session: "Sitzung %{number}:"
+      redirecting_html: Sie werden weitergeleitet zu %{link}&hellip;
+      saved: "Gespeichert!"
+    _tag_labels:
+      ai_generated: KI-generiert
+    _ticket_holder:
+      ordered_for: bestellt für
+      deleted_account: (gelöschtes Konto)
+    _ticket_price:
+      transferred: Übertragen
+      discount: "%{code}: %{percentage}%"
+      discount_default: Rabatt
+      monthly_donor: "Monatliche Spende: %{percentage}%"
+      incomplete: Diese Person schließt gerade die Bestellung ab. Wenn sie sie nicht bald abschließt, wird die Bestellung entfernt.
+    _ticket_type:
+      deleted: Der Tickettyp wurde gelöscht

@@ -1,0 +1,118 @@
+sv:
+  events:
+    _ticket_types_progress:
+      secret_ticket_type: Hemlig biljettyp
+    _ticketholder_email:
+      email: E-postadress
+    _ticketholder_name:
+      name: Namn
+    _tickets_table:
+      csv: CSV
+      pdf: PDF
+      name: Namn
+      ticket_type: Biljettyp
+      ticket_id: Biljett-ID
+      price: Pris
+      created_at: Skapad
+      deleted_at: Borttagen
+      checked_in: Incheckad
+      feedback: Feedback
+      resend_feedback_confirm: Skicka feedbackmejlet igen till alla berättigade deltagare?
+      send_feedback_confirm: Skicka feedbackmejlet till alla berättigade deltagare?
+      actions: Åtgärder
+      timed_out: Tiden gick ut
+      restore: Återställ
+      link_to_order_confirmation: Länk till orderbekräftelsen
+      resend_order_confirmation: Skicka orderbekräftelsen igen
+      resend_single_ticket: Skicka enskild biljett igen
+      change_name_or_email: Ändra namn eller e-postadress
+      remove_and_refund_ticket: Ta bort och återbetala biljett
+      remove_ticket: Ta bort biljett
+      remove_and_refund_order: Ta bort och återbetala beställning
+      remove_order: Ta bort beställning
+    _toggle_search_well:
+      filter: Filtrera
+    _trending:
+      more_trending_html: Mer som är populärt just nu &rarr;
+    _upcoming:
+      title: Kommande evenemang från %{name}
+    _view_options:
+      list: Lista
+      grid: Rutnät
+      map: Karta
+      calendar: Kalender
+      sort_by: Sortera efter
+      event_date: Evenemangsdatum
+      most_recently_created: Senast skapade
+      random: Slumpmässigt
+      trending: Populärt just nu
+      ical_feed: iCal-flöde
+    _waitlist:
+      sales_ended: Försäljningen har avslutats för det här evenemanget
+      sold_out: Det här evenemanget är slutsålt
+      missed_out: Missade du biljetterna till %{name}?
+      happening_again_html: Det äger rum igen den <a href="%{path}">%{date}</a>.
+      on_demand_html: Det finns också en <a href="%{path}">version på begäran</a>.
+      join_if_date_fails_html: Om det datumet inte passar dig, <mark>gå med i väntelistan så meddelar vi dig när biljetter blir tillgängliga till det här evenemanget eller kommande evenemang.</mark>
+      contact_html: Du kan <a href="mailto:%{email}">kontakta evenemangets arrangör</a> om du har några frågor.
+      see_all_html: Se alla <a href="%{path}">kommande evenemang</a> från %{name}
+      join_html: <mark>Gå med i väntelistan så meddelar vi dig när biljetter blir tillgängliga till det här evenemanget eller kommande evenemang.</mark>
+      submit: Skicka
+      confirm_not_robot: "Bekräfta att du inte är en robot"
+    cancelled:
+      title: Det här evenemanget har ställts in
+      see_other_html: <a href="%{path}">Se andra evenemang från %{name}</a>
+    check_in:
+      no_video: 🎥 Det går inte att komma åt videoströmmen (kontrollera att du har en webbkamera aktiverad)
+      no_qr: Ingen QR-kod hittades.
+      ticket_id: 'Biljett-ID:'
+      assistants_html: Medhjälpare kan checka in deltagare på <a href="%{url}">%{url}</a>
+      checked_in: "%{name} %{code} har checkats in ✅"
+      ticket_not_found: "Biljett-ID hittades inte ⚠️"
+      already_checked_in: "Redan incheckad ⛔️"
+    check_in_list:
+      search_tickets: Sök biljetter
+      complete: Slutförda
+      incomplete: Ej slutförda
+      discounted: Med rabatt
+      deleted: Borttagna
+      search: Sök
+    check_in_secret_error:
+      title: Hoppsan, din hemliga kod är fel
+      enter: Ange rätt hemlig incheckningskod för evenemanget
+      secret: Hemlig incheckningskod
+      submit: Skicka
+    cohosts:
+      cohost: Medvärd
+      image: Bild
+      featured: Utvald
+    delete:
+      contact_html: Se till att du <a href="%{path}">kontaktar biljettinnehavarna och talar om att evenemanget är inställt</a> innan du ställer in eller tar bort evenemanget!
+      cancel_event: Ställ in evenemang
+      cancel_hint: Evenemangssidan finns kvar, med ett meddelande om att evenemanget har ställts in.
+      delete_event: Ta bort evenemang
+      delete_hint: Evenemangssidan tas bort helt.
+      cancellation_notice: Meddelande om inställt evenemang på evenemangssidan (valfritt)
+      refund_all: Försök återbetala alla beställningar
+      refund_hint: Avmarkera om du redan har återbetalat folk, eller inte tänker göra det.
+      confirm: Ställa in det här evenemanget?
+      confirm_label: Ja, ställ in evenemanget
+      ask_admin_html: Be en administratör för <a href="%{path}">%{name}</a> att ställa in eller ta bort evenemanget.
+      confirm_label_delete: "Ja, ta bort evenemanget"
+      confirm_cancel_refund: "Ställa in det här evenemanget och försöka återbetala alla dess beställningar?"
+      confirm_cancel_no_refund: "Ställa in det här evenemanget utan att återbetala dess beställningar?"
+      confirm_delete: "Ta bort det här evenemanget?"
+      confirm_delete_refund: "Ta bort det här evenemanget och försöka återbetala alla dess beställningar?"
+      confirm_delete_no_refund: "Ta bort det här evenemanget utan att återbetala dess beställningar?"
+    donations:
+      search_donations: Sök donationer
+      search: Sök
+      received_html: Tog emot <strong>%{amount}</strong> i donationer från det här evenemanget.
+      name: Namn
+      donation: Donation
+      created_at: Skapad
+      deleted_account: (borttaget konto)
+      to_dandelion: till Dandelion
+      incomplete: Den här personen håller på att slutföra beställningen. Om den inte slutförs inom kort tas beställningen bort.
+    duplicate:
+      duplicate_event: Duplicera evenemang

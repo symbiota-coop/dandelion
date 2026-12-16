@@ -1,0 +1,13 @@
+fr:
+  discount_codes:
+    build:
+      unlimited: Illimité
+      or_html: "&mdash; ou &mdash;"
+    discount_codes:
+      create: Créer un code de réduction
+      code: Code
+      discount: Réduction
+      uses: Utilisations
+      term: S'applique uniquement aux billets contenant le terme
+      created_by: Créé par
+      used_up: Épuisé

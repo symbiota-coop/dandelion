@@ -1,0 +1,328 @@
+es:
+  models:
+    account:
+      pronoun_his: su
+      pronoun_her: su
+      pronoun_their: su
+    activity:
+      new_hint_locked: Hacer que la actividad sea visible solo para los administradores
+      new_hint_thank_you_message: Se muestra a quienes solicitan unirse después de enviar la solicitud
+      new_hint_extra_info_for_application_form: Se muestra en la parte superior del formulario de solicitud
+      new_hint_extra_info_for_acceptance_email: Se incluye en el correo electrónico a las solicitudes aceptadas
+      label_privacy: Acceso
+      label_email: Correo electrónico de contacto
+      label_slug: URL
+      label_hide_image: No pedir foto
+      label_hide_location: No pedir ubicación
+      label_hide_date_of_birth: No pedir fecha de nacimiento
+      label_hide_gender: No pedir género
+      privacy_open: Cualquiera puede unirse
+      privacy_closed: Hay que solicitar unirse
+      privacy_secret: Solo por invitación
+      csv_export_subject: Exportación CSV de Dandelion
+    activity_application:
+      application_subject: Solicitud para %{activity_name}
+      accepted_subject: Te han aceptado en %{activity_name}
+    carousel:
+      new_hint_weeks: Mostrar los eventos de hasta este número de semanas a partir de hoy
+      label_button: Mostrar botón
+      label_hidden: Ocultar carrusel
+    cohostship:
+      organisation_is_already_the_host: ya es la anfitriona
+      image_must_be_at_least_992px_wide: debe tener al menos 992 px de ancho
+      image_must_be_more_wide_than_high: debe ser más ancha que alta
+      image_is_not_supported_or_corrupted: no es compatible o está dañada
+    comment:
+      body_cannot_be_a_duplicate: no puede estar duplicado
+      label_force: Enviar a las personas que se han dado de baja de los correos de Dandelion (¡úsalo con cuidado!)
+      mapplication_subject: 'Solicitud de %{name}'
+      reply_subject: 'Re: %{subject}'
+    discount_code:
+      percentage_discount_or_fixed_discount_must_be_present: o el descuento fijo debe estar presente
+      percentage_discount_cannot_be_present_if_there_is_a: no puede estar presente si hay un descuento fijo
+      percentage_discount_must_be_positive: debe ser positivo
+      percentage_discount_must_be_less_or_equal_to_100: debe ser menor o igual que 100 %
+      fixed_discount_currency_must_be_present_if_there_is_a: debe estar presente si hay un importe de descuento fijo
+      fixed_discount_amount_must_be_positive: debe ser positivo
+      maximum_uses_must_be_at_least_1_or_blank: debe ser al menos 1, o estar en blanco para usos ilimitados
+      new_hint_description: Descripción privada, visible solo para los administradores
+      new_hint_maximum_uses: El número máximo de veces que se puede usar este código. Déjalo en blanco para usos ilimitados
+      new_hint_percentage_discount: El porcentaje de descuento que se aplica al pedido, p. ej. 50 para un 50 %
+      new_hint_fixed_discount_amount: El descuento fijo que se aplica al pedido, p. ej. 10 para 10 £
+      new_hint_filter: Aplicar el descuento solo a los tipos de entrada cuyo nombre contenga este término o estos términos. Separa varios términos con comas
+    donation:
+      amount_minimum_is_0_01: el mínimo es 0,01
+      amount_is_insufficient: es insuficiente
+    event_boost:
+      event_must_be_live: debe estar publicado
+      event_must_be_publicly_visible: debe ser visible públicamente
+      start_time_must_be_on_the_hour: debe ser en punto
+      start_time_must_be_this_hour_or_later: debe ser esta hora o una posterior
+      status_pending_payment: Pago pendiente
+      status_active_now: Activo ahora
+      status_upcoming: Próximo
+      status_ended: Finalizado
+      hourly_amount_must_be_at_least: debe ser al menos %{amount}
+    event_feedback:
+      response_cannot_be_set_when_feedback_is_anonymous: no se puede establecer cuando la opinión es anónima y no es visible públicamente
+      already_has_your_feedback: ya tiene tu opinión
+      anonymous: Anónimo
+      response_subject: '%{organisation_name} ha respondido a tu opinión sobre %{event_name}'
+      destroyed_subject: '%{name} ha eliminado una opinión sobre %{event_name}'
+    event_session:
+      start_time_must_be_after_event_start_time: debe ser posterior al inicio del evento
+      end_time_must_be_before_event_end_time: debe ser anterior al final del evento
+      end_time_must_be_after_the_start_time: debe ser posterior a la hora de inicio
+    follow:
+      followee_cannot_be_the_same_as_follower: no puede ser la misma que quien sigue
+    gathering:
+      fixed_threshold_cannot_be_negative: no puede ser negativo
+      member_limit_must_be_positive: debe ser positivo
+      stripe_sk_must_start_with_sk: debe empezar por sk_
+      stripe_pk_must_start_with_pk: debe empezar por pk_
+      stripe_sk_must_be_present_if_stripe_public_key: debe estar presente si hay una clave pública de Stripe
+      image_is_not_supported_or_corrupted: no es compatible o está dañada
+      welcome_email_default: "<p>Hola %recipient.firstname%:</p>\n\n<p>Ya eres miembro de [gathering_name] en Dandelion.</p>\n\n<p>\n  [sign_in_details]\n</p>"
+      filter_payment: Pago
+      filter_paid_something: Ha pagado algo
+      filter_paid_nothing: No ha pagado nada
+      filter_balance: Saldo
+      filter_more_to_pay: Le queda por pagar
+      filter_no_more_to_pay: No le queda nada por pagar
+      filter_overpaid: Ha pagado de más
+      filter_shifts: Turnos
+      filter_with_shifts: Con turnos
+      filter_without_shifts: Sin turnos
+      filter_shift_points: Puntos de turno
+      filter_sufficient_points: Puntos de turno suficientes
+      filter_insufficient_points: Puntos de turno insuficientes
+      filter_teams: Equipos
+      filter_with_teams: Con equipos
+      filter_without_teams: Sin equipos
+      filter_with_option: Con %{option}
+      filter_without_option: Sin %{option}
+      filter_gender: Género
+      filter_women: Mujeres
+      filter_men: Hombres
+      filter_other_genders: Otros géneros
+      filter_unknown_gender: Género no incluido en la lista
+      filter_admins: Administradores
+      filter_threshold: Sugiriendo el número mágico
+    inventory_item:
+      label_name: Nombre del artículo
+    local_group:
+      geometry_must_be_a_geojson_polygon_or_multipolygon: debe ser un Polygon o MultiPolygon de GeoJSON
+      geometry_is_invalid_unable_to_create_valid_polygons: 'no es válida: no se han podido crear polígonos válidos'
+      geometry_is_not_a_valid_shape_check_for: no es una forma válida (comprueba si hay bordes que se cruzan y anillos sin cerrar)
+      label_slug: URL
+      label_hide_members: Ocultar el mapa de miembros
+      new_hint_geometry: Admite un Polygon o MultiPolygon de GeoJSON creado en https://geojson.io/ (copia y pega el contenido del recuadro de la derecha)
+    membership:
+      shared_with_admins: Los administradores del encuentro
+      shared_with_members: Todas las personas del encuentro
+      gathering_is_full: está lleno
+      welcome_subject: Ya eres miembro de %{gathering_name}
+    message:
+      messenger_is_not_able_to_message: no puede enviar mensajes
+      messengee_cant_be_yourself: no puede ser tú mismo
+      rate_limit: Estás enviando mensajes demasiado rápido. Espera antes de enviar más; si necesitas llegar a mucha gente, usa las herramientas de tu evento u organización.
+      email_subject: '[Dandelion] Mensaje de %{name}'
+    notification:
+      type_not_found: no encontrado
+      applied: '%{account_name} ha enviado una solicitud'
+      commented_on_application: '%{account_name} ha comentado en la solicitud de %{application_owner_name}'
+      commented_replied: '%{account_name} ha respondido a %{post_subject}'
+      commented_started_thread: '%{account_name} ha iniciado un hilo: %{post_subject}'
+      created_event: '%{organisation_name} ha creado el evento %{event_name}'
+      created_event_with_when: '%{organisation_name} ha creado el evento %{event_name}, %{when}'
+      created_gathering: '%{account_name} ha creado el encuentro'
+      created_inventory_item: '%{account_name} ha añadido el artículo %{inventory_item_name}'
+      created_inventory_item_anonymous: Alguien ha añadido el artículo %{inventory_item_name}
+      created_option: '%{account_name} ha creado la opción %{option_name}'
+      created_order: '%{account_name} va a ir a %{event_name}'
+      created_organisation: '%{account_name} ha creado la organización %{organisation_name}'
+      created_organisation_anonymous: Se ha creado una nueva organización, %{organisation_name}
+      created_payment: '%{account_name} ha hecho un pago de %{amount}'
+      created_profile: '%{account_name} se ha unido a Dandelion.'
+      created_rota: '%{account_name} ha creado el cuadrante %{rota_name}'
+      created_spend: '%{account_name} ha gastado %{amount} en %{spend_item}'
+      created_tactivity: '%{account_name} ha propuesto la actividad %{tactivity_name} en %{timetable_name}'
+      created_team: '%{account_name} ha creado el equipo %{team_name}'
+      created_timetable: '%{account_name} ha creado el programa %{timetable_name}'
+      interested_in_tactivity: '%{account_name} está interesado en %{tactivity_name}'
+      joined_gathering_accepted: '%{account_name} ha sido aceptado'
+      joined_gathering_accepted_by: '%{account_name} ha sido aceptado por %{processed_by_name}'
+      joined_gathering_added_by: '%{account_name} ha sido añadido por %{added_by_name}'
+      joined_gathering_joined: '%{account_name} se ha unido al encuentro'
+      joined_team: '%{account_name} se ha unido al equipo %{team_name}'
+      left_feedback: '%{account_name} ha dejado su opinión sobre %{event_name}'
+      left_feedback_no_event: '%{account_name} ha dejado su opinión sobre un evento'
+      left_gathering: '%{account_name} ya no es miembro'
+      link_view_activity: Ver actividad
+      link_view_applications: Ver solicitudes
+      link_view_budget: Ver presupuesto
+      link_view_event: Ver evento
+      link_view_gathering: Ver encuentro
+      link_view_inventory: Ver inventario
+      link_view_members: Ver miembros
+      link_view_options: Ver opciones
+      link_view_organisation: Ver organización
+      link_view_post: Ver publicación
+      link_view_profile: Ver perfil
+      link_view_rotas: Ver cuadrantes
+      link_view_team: Ver equipo
+      link_view_timetable: Ver programa
+      made_admin: '%{admin_status_changed_by_name} ha nombrado administrador a %{account_name}'
+      mapplication_removed: 'Se ha eliminado la solicitud de %{account_name}'
+      reacted_to_a_comment: '%{account_name} ha reaccionado con %{reaction} al comentario de %{commenter_name} en %{post_subject}'
+      scheduled_tactivity: '%{scheduled_by_name} ha programado la actividad %{tactivity_name}'
+      scheduled_tactivity_anonymous: Se ha programado la actividad %{tactivity_name}
+      signed_up_to_a_shift: '%{account_name} se ha apuntado a un turno de %{rota_name}'
+      starred_event: '%{account_name} ha marcado con estrella el evento %{event_name}'
+      unadmined: '%{admin_status_changed_by_name} ha quitado el rol de administrador a %{account_name}'
+      unscheduled_tactivity: '%{scheduled_by_name} ha quitado de la programación la actividad %{tactivity_name}'
+      unscheduled_tactivity_anonymous: Se ha quitado de la programación la actividad %{tactivity_name}
+      updated_event: '%{organisation_name} ha actualizado el evento %{event_name}'
+      updated_event_with_when: '%{organisation_name} ha actualizado el evento %{event_name}, %{when}'
+      updated_profile: '%{account_name} ha actualizado %{account_pronoun} perfil'
+    option:
+      label_split_cost: Repartir el coste entre las personas participantes
+    optionship:
+      option_is_full: está llena
+    order:
+      receipt_title: RECIBO DE DONACIÓN
+      receipt_no: N.º de recibo
+      receipt_date_of_payment: Fecha de pago
+      receipt_received_from: Recibido de
+      receipt_payment_reference: Referencia de pago
+      receipt_description: Descripción
+      receipt_amount: Importe
+      receipt_donation_line: 'Donación a Dandelion
+
+        Hecha con un pedido para %{event_name} (%{url})'
+      receipt_total_received: Total recibido
+      receipt_thank_you: Gracias por apoyar a Dandelion.
+    organisation:
+      ticket_email_title_default: '[ticket_or_tickets] para [event_name]'
+      recording_email_title_default: Grabación de [event_name]
+      reminder_email_title_default: Recordatorio sobre [event_name]
+      feedback_email_title_default: Opiniones sobre [event_name]
+      csv_export_subject: Exportación CSV de Dandelion
+      ticket_email_greeting_default: '<p>Hola [firstname]:</p>
+
+        <p>Gracias por reservar en [event_name], [event_when] [at_event_location_if_not_online]. Adjuntamos [tickets_are].</p>'
+      recording_email_greeting_default: '<p>Hola [firstname]:</p>
+
+        <p>Gracias por comprar la grabación de [event_name], [event_when] [at_event_location_if_not_online].</p>'
+      feedback_email_body_default: '<p>Hola [firstname]:</p>
+
+        <p>Gracias por asistir a [event_name].</p>
+
+        <p>¿Podrías dedicar un minuto a <a href="[feedback_url]">visitar esta página y darnos tu opinión sobre el evento</a>, para que podamos seguir mejorando?</p>
+
+        <p>Gracias,<br>[organisation_name]</p>'
+      reminder_email_body_default: "<p>Hola [firstname]:</p>\n  <p>Te recordamos que [event_name] es muy pronto.</p>\n  <p>\n    Deberías haber recibido un correo de confirmación con tus entradas poco después de la compra. (Si no ves nada en tu bandeja de entrada, mira en la carpeta de spam.)\n  </p>\n  [key_information_again]"
+    organisation_tier:
+      label_gc_plan_id: ID del plan de GoCardless
+    pmail:
+      to_option_is_not_permitted: no está permitido
+      event_must_belong_to_the_same_organisation: debe pertenecer a la misma organización
+      link_params_cannot_contain_spaces: no puede contener espacios
+      cannot_contain_a_link_token_link_token: no puede contener un token de enlace (link_token= o sign_in_token=)
+      to_option_is_invalid: no es válido
+      base_this_mail_cannot_be_duplicated_because_its: Esta newsletter no se puede duplicar porque su grupo de entradas ya no existe.
+      base_this_mail_cannot_be_duplicated_because_its_x: Esta newsletter no se puede duplicar porque su tipo de entrada ya no existe.
+      new_hint_link_params: 'Por ejemplo: utm_source=newsletter&utm_medium=email&utm_campaign=launch'
+      new_hint_preview_text: Aparece junto al asunto en algunos clientes de correo
+      label_to_option: Para
+      label_event_id: Excluir a las personas que asisten a este evento
+      label_activity_id: Excluir a las personas que asisten a próximos eventos de esta actividad
+      label_local_group_id: Excluir a las personas de este grupo local
+      label_link_params: Parámetros que añadir a los enlaces
+      firstname_fallback: a ti
+      view_your_profile: Ver tu perfil
+      activate_your_account: Activar tu cuenta
+      signal_message: 'Nuevo mensaje sobre %{name}
+
+
+        Consulta el mensaje ''%{subject}'' en %{url}'
+    pmail_link:
+      url_is_invalid: no es válida
+      url_cannot_contain_a_link_token: no puede contener un token de enlace
+    private_session:
+      duration_or_range_must_be_more_than_0_minutes: debe ser de más de 0 minutos
+      price_or_range_must_not_be_below_0: no debe ser inferior a 0
+      duration_or_range_must_go_from_the_lower_to_the: debe ir del número menor al mayor
+      price_or_range_must_go_from_the_lower_to_the: debe ir del número menor al mayor
+      duration_or_range_must_give_the_lower_number_of_a: debe indicar el número menor de un rango
+      price_or_range_must_give_both_ends_of_a_range: debe indicar ambos extremos de un rango
+      price_or_range_must_be_a_price_or_a_range: debe ser un precio o un rango, no ambos
+      duration_or_range_must_be_a_number_of_minutes_like: debe ser un número de minutos, como 60, o un rango, como 60-90
+      price_or_range_must_be_a_number_like_60_or: debe ser un número, como 60, o un rango, como 40-80
+      label_title: Nombre de la sesión
+      label_slug: URL
+      label_delivery: Presencial u online
+      label_duration_or_range: Duración (minutos)
+      label_price_or_range: Precio
+      label_max_participants: Número máximo de personas
+      label_secret: Secreta
+      new_hint_slug: Solo letras minúsculas, números y guiones (sin espacios)
+      new_hint_how_to_book: Tu correo electrónico, número de teléfono o enlace de reserva, y todo lo que deba saber la gente al reservar
+      new_hint_description: Qué ocurre en una sesión, a quién le conviene y qué conviene saber de antemano
+      new_hint_location: 'Dónde la ofreces: basta con una ciudad o una zona'
+      new_hint_max_participants: 1 para sesiones individuales, o el máximo de personas que atenderás a la vez. Déjalo en blanco si no hay máximo
+      new_hint_duration_or_range: Un número de minutos, como 60, o un rango, como 60-90
+      new_hint_price_or_range: Un precio, como 60, o una escala variable, como 40-80
+      new_hint_image: 'Las imágenes cuadradas quedan mejor: las de otros tamaños se recortarán a un cuadrado. Por defecto, tu imagen de perfil'
+      new_hint_secret: 'No aparece en la lista de sesiones privadas ni en tu perfil: solo la ven quienes tengan el enlace'
+      delivery_in_person: Presencial
+      delivery_online: Online
+      delivery_either: Presencial u online
+      duration_label: '%{duration} min'
+      group_size_label: Hasta %{max} personas
+    shift:
+      account_must_be_a_member_of_the_same: debe ser miembro del mismo encuentro
+      label_rslot_id: Franja
+    spend:
+      label_amount: Coste
+      label_account_id: Pagado por
+    tactivity:
+      space_must_belong_to_the_same_timetable: debe pertenecer al mismo programa
+      tslot_must_belong_to_the_same_timetable: debe pertenecer al mismo programa
+      label_name: Nombre de la actividad
+      label_tslot_id: Franja
+    ticket:
+      price_must_be_a_number: debe ser un número
+      price_is_too_low: es demasiado bajo
+      ticket_type_is_full: está completo
+      ticket_type_is_not_available_as_sales_have_ended: no está disponible porque las ventas han terminado
+      ticket_type_is_not_available_to_someone_donating_this: no está disponible para quien dona este importe
+      email_error: '- %{error}'
+    ticket_group:
+      event_cannot_be_changed: no se puede cambiar
+      capacity_must_not_be_0: no debe ser < 0
+    ticket_type:
+      slots_add_on: 0 plazas (complemento, no cuenta para el aforo)
+      slots_standard: 1 plaza (estándar)
+      slots_couple: 2 plazas (pareja)
+      event_cannot_be_changed: no se puede cambiar
+      range_min_must_not_be_0: no debe ser < 0
+      range_max_must_not_be_0: no debe ser < 0
+      range_max_must_be_range_min: debe ser > mínimo del rango
+      price_must_not_be_0: no debe ser < 0
+      quantity_must_not_be_0: no debe ser < 0
+      max_quantity_per_transaction_must_not_be_0: no debe ser < 0
+      slots_must_not_be_0: no debe ser < 0
+    ticket_type_waitship:
+      base_ticket_type_waitlists_are_not_enabled_for: Las listas de espera por tipo de entrada no están activadas para este evento.
+      base_sales_are_closed_for_this_ticket: Las ventas de esta entrada están cerradas.
+      base_this_ticket_type_is_not_sold_out: Este tipo de entrada no está agotado.
+      waitlist_subject: Nuevo registro en la lista de espera de %{event_name}
+    timetable:
+      new_hint_scheduling_by_all: Por defecto, solo los administradores pueden programar actividades
+      label_scheduling_by_all: Permitir que todos los miembros programen actividades
+    verdict:
+      type_is_restricted_by_gathering_proposing_delay: está restringido por gathering.proposing_delay
+      type_requires_a_reason: requiere un motivo
+    waitship:
+      waitlist_subject: Nuevo registro en la lista de espera de %{event_name}

@@ -1,0 +1,75 @@
+fr:
+  root:
+    _newsfeed:
+      empty: Votre fil d'actualité est vide.
+    _notification_summary:
+      in_circle_html: dans <strong>%{name}</strong>
+    _notifications:
+      all_html: Toutes les notifications <i class="bi bi-arrow-right"></i>
+    _onboarding_callout:
+      create_organisation: Créez votre organisation
+      set_up_payments: Configurez les paiements
+      create_first_event: Créez votre premier événement
+    _reorder:
+      drag: Faites glisser pour réorganiser
+      done: Terminé
+    _scope_toggle:
+      all: Tous
+    _stats:
+      followers: Abonnés
+      ages: Âges
+      age: Âge
+      people_in_their: Personnes dans la tranche des %{decade} ans
+      people_in_their_chart: "Personnes dans la tranche des %{decade} ans"
+      unknown: Inconnu
+      genders: Genres
+      gender: Genre
+      women: Femmes
+      men: Hommes
+      other: Autre
+    _stats_band:
+      in_numbers: Dandelion en chiffres
+      tickets_sold: billets vendus
+      in_ticket_sales: de ventes de billets
+      zero_fees: 0 % de frais de plateforme
+      out_of_five: " / 5"
+      average_review: note moyenne des participants
+    _tags_select:
+      tags: Étiquettes
+      hint: "Appuyez sur la virgule pour ajouter une étiquette ou sur Entrée pour accepter une suggestion. Inutile de saisir #"
+    _view_as:
+      view_as: Afficher en tant que
+      view: "Vue %{label}"
+    birthdays:
+      title_html: Anniversaires <i class="bi bi-cake2-fill"></i>
+      ical_feed: Flux iCal
+    confirm_by_post:
+      cancel: Annuler
+    contact:
+      title: Nous contacter
+      about: Dandelion est une plateforme qui héberge les événements et rassemblements de nombreuses organisations différentes.
+      event_question_html: <strong><mark>Si votre question concerne un événement en particulier</mark></strong>, veuillez contacter l'organisateur de l'événement.
+      organisation_question_html: <strong><mark>Si votre question concerne une organisation en particulier</mark></strong>, veuillez contacter l'organisation.
+      platform_question: "Si vous avez une question sur la plateforme Dandelion elle-même (par exemple, si vous avez besoin d'une assistance technique) :"
+      explore_docs: Parcourir notre documentation
+      docs_html: Nous proposons une <a href="/docs">documentation avec recherche</a> sur les événements, les organisations, les rassemblements et plus encore.
+      terms: Lire nos conditions générales
+      privacy: Lire notre politique de confidentialité
+      cookie_policy: Lire notre politique relative aux cookies
+      cookie_preferences: Préférences en matière de cookies
+      team_alt: L'équipe de Symbiota
+      made_by_html: <em>Fait avec</em> 💗 <em>par <a href="https://symbiota.coop">Symbiota</a>, une coopérative de travailleurs à but non lucratif, à Totnes (Devon, Royaume-Uni) et à Stockholm (Suède)</em>
+    daily:
+      title: The Dandelion Daily
+      editions: "Éditions :"
+      motto: Imprimé par une coopérative, offert en cadeau
+      number: "N° %{number}"
+      previous_edition: Édition précédente
+      next_edition: Édition suivante
+      price: "Prix : gratuit"
+      still_at_printers: Encore à l'imprimerie
+      not_available: Non disponible
+      not_out_location: "Cette édition du Daily n'est pas encore parue. %{location} en reçoit une les jours où il y a des nouvelles, revenez bientôt !"
+      not_out: "Cette édition du Daily n'est pas encore parue. Revenez bientôt !"
+      no_daily: "Il n'y a pas de Daily pour ce jour."
+      read_latest: Lire le dernier Daily

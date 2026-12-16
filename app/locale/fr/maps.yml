@@ -1,0 +1,5 @@
+fr:
+  maps:
+    _map:
+      click_to_view: Cliquez pour voir la carte
+      too_many_points: Il y a trop de points à afficher, veuillez zoomer

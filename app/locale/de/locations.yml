@@ -1,0 +1,10 @@
+de:
+  locations:
+    _header:
+      check_out:
+        one: "Entdecken Sie %{count} bevorstehende Veranstaltung in der Nähe von %{query} auf Dandelion"
+        other: "Entdecken Sie %{count} bevorstehende Veranstaltungen in der Nähe von %{query} auf Dandelion"
+    location:
+      read_more_daily: "[Mehr dazu im %{name} Daily](%{path})"
+      ai_summary: KI-generierte Zusammenfassung ✨
+      join_signal: Der Signal-Gruppe beitreten

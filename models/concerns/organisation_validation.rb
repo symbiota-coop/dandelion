@@ -15,7 +15,7 @@ module OrganisationValidation
 
       self.paid_up = true if new_record?
       self.currency = ENV['DEFAULT_CURRENCY'] unless currency
-      %w[ticket_email_title ticket_email_greeting recording_email_title recording_email_greeting reminder_email_title reminder_email_body feedback_email_title feedback_email_body].each do |f|
+      Organisation::EMAIL_TEMPLATE_FIELDS.each do |f|
         send("#{f}=", send("#{f}_default")) unless send(f)
       end
       errors.add(:affiliate_credit_percentage, I18n.t('models.organisation_validation.errors.affiliate_credit_percentage_must_be_between_1_and_100')) if affiliate_credit_percentage && (affiliate_credit_percentage < 1 || affiliate_credit_percentage > 100)

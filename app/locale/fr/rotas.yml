@@ -1,0 +1,58 @@
+fr:
+  rotas:
+    _create_shift:
+      assign: Affecter au créneau
+    _progress:
+      filled:
+        one: "%{done}/%{count} créneau pourvu"
+        other: "%{done}/%{count} créneaux pourvus"
+    _rota:
+      points:
+        one: "%{number} point"
+        other: "%{number} points"
+      new_role: Nouveau rôle
+      new_slot: Nouvelle place
+    _rota_rslot_role:
+      reopen: "Non nécessaire : cliquez pour rouvrir"
+      not_needed: Non nécessaire
+      sign_up: S'inscrire
+      mark_not_needed: Marquer comme non nécessaire
+    _rslot_form:
+      update: Mettre à jour la place
+    _shift_form:
+      update: Mettre à jour le créneau
+    _shift_summary:
+      your_shifts: Vos créneaux
+      points:
+        one: "%{number} point"
+        other: "%{number} points"
+      resign_confirm: Se retirer de ce créneau ?
+      remove_confirm: Retirer cette personne de ce créneau ?
+    build:
+      return_to_shifts: créneaux
+      return_to_rota: planning
+      create: Créer un planning
+    create_shift:
+      return_to: planning
+      title: Ajouter quelqu'un à un créneau
+    role:
+      return_to: planning
+    rslot:
+      return_to: planning
+    shift:
+      return_to: planning
+    rota:
+      add_someone: Ajouter quelqu'un à un créneau
+      edit: Modifier le planning
+      reorder: Réorganiser
+      export_csv: Exporter en CSV
+      roles: Rôles
+      slots: Places
+    rotas:
+      create: Créer un planning
+      your_shifts: Vos créneaux
+      shift_points:
+        one: "%{number} point de créneau"
+        other: "%{number} points de créneau"
+      sign_up_below: Inscrivez-vous ci-dessous !
+      sign_up_to_shifts: S'inscrire à des créneaux

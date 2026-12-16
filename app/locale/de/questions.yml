@@ -1,0 +1,15 @@
+de:
+  questions:
+    _questions_help:
+      one_per_line: Eine Frage pro Zeile
+      text_fields: "Textfelder wie: Frage?"
+      checkboxes: "Kontrollkästchen wie: [Frage?]"
+      multiple_checkboxes: "Mehrere Kontrollkästchen wie: Frage? [Option1, Option2, Option3]"
+      select_fields: "Auswahlfelder wie: Frage? <Option1, Option2, Option3>"
+      date_fields: "Datumsfelder wie: {Frage?}"
+      headers: "Überschriften wie: # Überschrift"
+      standard_text: "Standardtext wie: - Text"
+      required: Beenden Sie eine Zeile mit einem Stern *, um die Frage zu einer Pflichtfrage zu machen
+      view_answers_html: Antworten auf der Seite <a target="_blank" href="%{url}">Bestellungen</a> ansehen
+    _questions_with_preview:
+      preview: Vorschau

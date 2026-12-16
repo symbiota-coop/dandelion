@@ -1,0 +1,17 @@
+de:
+  membership_row:
+    _accepted_at:
+      accepted_at: Aufgenommen am %{number} %{vouchers}
+    _actions:
+      only_admin_hint: Machen Sie zuerst jemand anderen zum Administrator, bevor Sie diese Person als Administrator entfernen oder aus der Zusammenkunft entfernen
+      only_admin: Einziger Administrator
+      unadmin: Administratorrolle entziehen
+      make_admin: Zum Administrator machen
+      confirm_remove: Möchten Sie diese Person wirklich aus der Zusammenkunft entfernen?
+      remove: Entfernen
+    _proposed_by:
+      and: " und "
+    _shifts:
+      shift_points:
+        one: "%{points}/%{required} Schichtpunkt"
+        other: "%{points}/%{required} Schichtpunkte"

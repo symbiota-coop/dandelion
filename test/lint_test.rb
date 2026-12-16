@@ -490,7 +490,7 @@ class LintTest < Minitest::Test
     assert_empty missing, 'Add these keys to app/locale/en, or fix the key'
   end
 
-  # Every language in app/locale has every English key (Translation::LOCALES), with the same %{values}, %recipient.x%
+  # Every language in app/locale has every English key (Translation::LOCALES), with no %{values} English lacks, the same %recipient.x%
   # variables, HTML tags and plural forms, and no keys English lacks but the frameworks' own (dates, numbers, errors,
   # Mongoid's field labels, will_paginate's), which English takes from the gems
   def test_translations_complete
@@ -511,10 +511,24 @@ class LintTest < Minitest::Test
     end
     tokens = lambda do |text|
       text = text.to_s
-      [text.scan(/%\{\w+\}/).sort, text.scan(/%recipient\.\w+%/).sort, text.scan(%r{</?([a-z][a-z0-9]*)}i).flatten.map(&:downcase).sort]
+      [text.scan(/%\{\w+\}/).uniq.sort, text.scan(/%recipient\.\w+%/).sort, text.scan(%r{</?([a-z][a-z0-9]*)}i).flatten.map(&:downcase).sort]
+    end
+    # A translation may leave out a %{value} its language doesn't need (a pronoun that agrees with what follows, say),
+    # but not use one English doesn't pass, which would raise
+    same = lambda do |english, translation|
+      ours, theirs = tokens.(english), tokens.(translation)
+      (theirs[0] - ours[0]).empty? && ours[1..] == theirs[1..]
     end
     framework = /\A(date|time|datetime|number|errors|support|mongoid|will_paginate|models\.errors\.template)(\.|\z)/
     english = load_locale.('en')
+    # t escapes a key's text unless it ends _html, and in an email, escaped text goes through EmailHelper.untrusted,
+    # which disables every Mailgun variable but the public ones: a sign in code would arrive as %recipient.token%
+    # (f991ae3a). Every language has English's variables (below), so English is the one to check
+    public = File.read(File.join(ROOT, 'lib/mail/email_helper.rb'))[/PUBLIC_RECIPIENT_VARIABLES = %w\[([^\]]*)\]/, 1].split
+    disabled = english.reject { |key, _| key.end_with?('_html') }.flat_map do |key, value|
+      (value.is_a?(Hash) ? value.values : [value]).flat_map { |text| text.to_s.scan(/%recipient\.(\w+)%/).flatten - public }.uniq.map { |name| "#{key}: %recipient.#{name}%" }
+    end
+    assert_empty disabled, 'A key with a %recipient.x% variable that isn\'t public (EmailHelper::PUBLIC_RECIPIENT_VARIABLES) must end _html, or t escapes it and the email shows it as text'
     locales = Dir[File.join(ROOT, 'app/locale/*/')].map { |dir| File.basename(dir) } - ['en']
     assert_equal Translation::LOCALES.keys.sort, (locales + ['en']).sort, 'app/locale has a folder for each of Translation::LOCALES'
     locales.each do |locale|
@@ -527,8 +541,8 @@ class LintTest < Minitest::Test
         elsif plural.(value) != plural.(translation) || (plural.(value) && value.keys.sort != translation.keys.sort)
           problems << "#{key}: plural forms must be #{plural.(value) ? value.keys.sort.join('/') : 'none'}"
         elsif plural.(value)
-          value.each { |form, text| problems << "#{key}.#{form}: #{tokens.(text)} differ" if tokens.(text) != tokens.(translation[form]) }
-        elsif tokens.(value) != tokens.(translation)
+          value.each { |form, text| problems << "#{key}.#{form}: #{tokens.(text)} differ" unless same.(text, translation[form]) }
+        elsif !same.(value, translation)
           problems << "#{key}: #{tokens.(value)} differ from #{tokens.(translation)}"
         end
       end

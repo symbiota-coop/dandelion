@@ -1,0 +1,188 @@
+fr:
+  date:
+    formats:
+      default: "%d/%m/%Y"
+      short: "%-d %b"
+      long: "%-d %B %Y"
+      month_year: "%b %Y"
+    day_names: [dimanche, lundi, mardi, mercredi, jeudi, vendredi, samedi]
+    abbr_day_names: [dim, lun, mar, mer, jeu, ven, sam]
+    month_names: [~, janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre]
+    abbr_month_names: [~, janv., févr., mars, avr., mai, juin, juil., août, sept., oct., nov., déc.]
+    order:
+      - day
+      - month
+      - year
+
+  time:
+    formats:
+      default: "%a, %d %b %Y %H:%M:%S %z"
+      short: "%d %b %H:%M"
+      long: "%-d %B %Y %H:%M"
+    am: "am"
+    pm: "pm"
+
+  support:
+    array:
+      words_connector: ", "
+      two_words_connector: " et "
+      last_word_connector: " et "
+
+  number:
+    format:
+      separator: ","
+      delimiter: " "
+      precision: 3
+      round_mode: default
+      significant: false
+      strip_insignificant_zeros: false
+    currency:
+      format:
+        format: "%n %u"
+        negative_format: "-%n %u"
+        unit: "€"
+        separator: ","
+        delimiter: " "
+        precision: 2
+        significant: false
+        strip_insignificant_zeros: false
+    percentage:
+      format:
+        delimiter: ""
+        format: "%n %"
+    precision:
+      format:
+        delimiter: ""
+    human:
+      format:
+        delimiter: ""
+        precision: 3
+        significant: true
+        strip_insignificant_zeros: true
+      storage_units:
+        format: "%n %u"
+        units:
+          byte:
+            one: "octet"
+            other: "octets"
+          kb: "Ko"
+          mb: "Mo"
+          gb: "Go"
+          tb: "To"
+          pb: "Po"
+          eb: "Eo"
+          zb: "Zo"
+      decimal_units:
+        format: "%n %u"
+        units:
+          unit: ""
+          thousand: "mille"
+          million: "million"
+          billion: "milliard"
+          trillion: "billion"
+          quadrillion: "billiard"
+
+  errors:
+    format: "%{attribute} %{message}"
+    messages:
+      model_invalid: "La validation a échoué : %{errors}"
+      inclusion: "n'est pas inclus(e) dans la liste"
+      exclusion: "est réservé(e)"
+      invalid: "n'est pas valide"
+      confirmation: "ne correspond pas à %{attribute}"
+      accepted: "doit être accepté(e)"
+      empty: "ne peut pas être vide"
+      blank: "ne peut pas être vide"
+      present: "doit être vide"
+      too_long:
+        one: "est trop long (maximum : 1 caractère)"
+        other: "est trop long (maximum : %{count} caractères)"
+      password_too_long: "est trop long"
+      too_short:
+        one: "est trop court (minimum : 1 caractère)"
+        other: "est trop court (minimum : %{count} caractères)"
+      wrong_length:
+        one: "n'a pas la bonne longueur (doit comporter 1 caractère)"
+        other: "n'a pas la bonne longueur (doit comporter %{count} caractères)"
+      not_a_number: "n'est pas un nombre"
+      not_an_integer: "doit être un nombre entier"
+      greater_than: "doit être supérieur à %{count}"
+      greater_than_or_equal_to: "doit être supérieur ou égal à %{count}"
+      equal_to: "doit être égal à %{count}"
+      less_than: "doit être inférieur à %{count}"
+      less_than_or_equal_to: "doit être inférieur ou égal à %{count}"
+      other_than: "doit être différent de %{count}"
+      in: "doit être dans %{count}"
+      odd: "doit être impair"
+      even: "doit être pair"
+      taken: "est déjà utilisé(e)"
+
+  mongoid:
+    errors:
+      messages:
+        blank_in_locale: "ne peut pas être vide en %{location}"
+
+  datetime:
+    distance_in_words:
+      half_a_minute: "une demi-minute"
+      less_than_x_seconds:
+        one: "moins d'une seconde"
+        other: "moins de %{count} secondes"
+      x_seconds:
+        one: "1 seconde"
+        other: "%{count} secondes"
+      less_than_x_minutes:
+        one: "moins d'une minute"
+        other: "moins de %{count} minutes"
+      x_minutes:
+        one: "1 minute"
+        other: "%{count} minutes"
+      about_x_hours:
+        one: "environ 1 heure"
+        other: "environ %{count} heures"
+      x_days:
+        one: "1 jour"
+        other: "%{count} jours"
+      about_x_months:
+        one: "environ 1 mois"
+        other: "environ %{count} mois"
+      x_months:
+        one: "1 mois"
+        other: "%{count} mois"
+      about_x_years:
+        one: "environ 1 an"
+        other: "environ %{count} ans"
+      over_x_years:
+        one: "plus de 1 an"
+        other: "plus de %{count} ans"
+      almost_x_years:
+        one: "presque 1 an"
+        other: "presque %{count} ans"
+
+  models:
+    errors:
+      template:
+        header:
+          one: "1 erreur a empêché l'enregistrement de ce(tte) %{model}"
+          other: "%{count} erreurs ont empêché l'enregistrement de ce(tte) %{model}"
+        body: "Des problèmes sont survenus dans les champs suivants :"
+
+  will_paginate:
+    previous_label: "&#8592; Précédent"
+    previous_aria_label: "Page précédente"
+    next_label: "Suivant &#8594;"
+    next_aria_label: "Page suivante"
+    page_gap: "&hellip;"
+    container_aria_label: "Pagination"
+    page_aria_label: "Page %{page}"
+    page_entries_info:
+      single_page:
+        zero: "Aucun(e) %{model} trouvé(e)"
+        one: "Affichage de 1 %{model}"
+        other: "Affichage de tous les %{count} %{model}"
+      single_page_html:
+        zero: "Aucun(e) %{model} trouvé(e)"
+        one: "Affichage de <b>1</b> %{model}"
+        other: "Affichage de <b>tous&nbsp;les&nbsp;%{count}</b> %{model}"
+      multi_page: "Affichage de %{model} %{from} - %{to} sur %{count} au total"
+      multi_page_html: "Affichage de %{model} <b>%{from}&nbsp;-&nbsp;%{to}</b> sur <b>%{count}</b> au total"

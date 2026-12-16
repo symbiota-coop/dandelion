@@ -1,0 +1,32 @@
+fr:
+  event_boosts:
+    boosts:
+      boost_this_event: Mettre en avant cet événement
+      read_more: En savoir plus sur les mises en avant
+      start_at: Début à
+      start_on_hour: L'heure de début doit être une heure pile
+      hours: Heures
+      amount_per_hour: Montant par heure
+      minimum: Minimum %{amount} par heure
+      total_html: 'Total : <strong><span id="event-boost-total">%{total}</span></strong>'
+      buy_boost: Acheter une mise en avant
+      boosts: Mises en avant
+      hour: Heure
+      boost: Mise en avant
+      pool_total: Total de la réserve
+      share: Part
+      share_tooltip: Correspond à la probabilité que l'événement soit affiché dans l'emplacement mis en avant en haut de la liste publique non filtrée des événements
+      impressions: Affichages
+      impressions_tooltip: Nombre de fois où cet événement a réellement été affiché dans l'emplacement mis en avant
+      to_time: jusqu'à %{time}
+      no_boosts: Aucune mise en avant pour le moment
+      boost_history: Historique des mises en avant
+      when: Quand
+      hours_column: Heures
+      rate: Tarif
+      total: Total
+      status: Statut
+      boosted_at: Mis en avant le
+      per_hour: "%{amount}/heure"
+      by: par %{name}
+      error_creating: "Une erreur s'est produite lors de la création de la mise en avant."

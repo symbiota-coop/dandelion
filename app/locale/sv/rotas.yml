@@ -1,0 +1,58 @@
+sv:
+  rotas:
+    _create_shift:
+      assign: Tilldela pass
+    _progress:
+      filled:
+        one: "%{done}/%{count} pass bemannat"
+        other: "%{done}/%{count} pass bemannade"
+    _rota:
+      points:
+        one: "%{number} poäng"
+        other: "%{number} poäng"
+      new_role: Ny roll
+      new_slot: Ny tidslucka
+    _rota_rslot_role:
+      reopen: "Behövs inte: klicka för att öppna igen"
+      not_needed: Behövs inte
+      sign_up: Anmäl dig
+      mark_not_needed: Markera som onödig
+    _rslot_form:
+      update: Uppdatera tidslucka
+    _shift_form:
+      update: Uppdatera pass
+    _shift_summary:
+      your_shifts: Dina pass
+      points:
+        one: "%{number} poäng"
+        other: "%{number} poäng"
+      resign_confirm: Avanmäla dig från det här passet?
+      remove_confirm: Ta bort den här personen från passet?
+    build:
+      return_to_shifts: pass
+      return_to_rota: schema
+      create: Skapa ett schema
+    create_shift:
+      return_to: schema
+      title: Lägg till någon i ett pass
+    role:
+      return_to: schema
+    rslot:
+      return_to: schema
+    shift:
+      return_to: schema
+    rota:
+      add_someone: Lägg till någon i ett pass
+      edit: Redigera schema
+      reorder: Ändra ordning
+      export_csv: Exportera som CSV
+      roles: Roller
+      slots: Tidsluckor
+    rotas:
+      create: Skapa ett schema
+      your_shifts: Dina pass
+      shift_points:
+        one: "%{number} passpoäng"
+        other: "%{number} passpoäng"
+      sign_up_below: Anmäl dig nedan!
+      sign_up_to_shifts: Anmäl dig till pass

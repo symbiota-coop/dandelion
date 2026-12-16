@@ -1,0 +1,65 @@
+fr:
+  mapplications:
+    _mapplication:
+      proposers: Proposants
+      supporters: Soutiens
+      discussion: Discussion (visible uniquement par les membres)
+    _mapplication_modal:
+      title_html: "Candidature de %{link} à %{gathering}"
+      close: Fermer
+    _mapplication_row:
+      accepted: Acceptée !
+      paused_by: Mise en pause par %{name}
+      accept: Accepter
+      unpause: Reprendre
+      pause: Mettre en pause
+      confirm_delete: Voulez-vous vraiment supprimer cette candidature ?
+      delete: Supprimer
+    _mapplications:
+      name: Nom
+      applied_on: Candidature du
+      proposers_and_supporters: Proposants et soutiens
+    _threshold:
+      places_remaining:
+        one: "%{count} place restante"
+        other: "%{count} places restantes"
+      automatically_accepting: Acceptation automatique des candidatures avec %{threshold} %{vouchers}
+      magic_number: Quel devrait être, selon vous, le nombre magique ?
+    _threshold_info:
+      accepted_upon: Les candidatures sont visibles par tous les membres actuels et sont acceptées dès qu'elles reçoivent %{threshold} %{vouchers}.
+      democratic: Ce nombre est décidé démocratiquement par tous les membres du rassemblement.
+      visible: Les candidatures sont visibles par tous les membres actuels.
+    _verdicts:
+      propose: Proposer
+      unpropose: Retirer ma proposition
+      support: Soutenir
+      unsupport: Retirer mon soutien
+      proposers_count:
+        one: "%{count} proposant"
+        other: "%{count} proposants"
+      supporters_count:
+        one: "%{count} soutien"
+        other: "%{count} soutiens"
+      proposers_accepted_in: Proposants acceptés en %{time}
+      explain_required: Expliquez votre décision (obligatoire)
+      explain_optional: Expliquez votre décision (facultatif)
+      submit: Valider
+    apply:
+      preview: Aperçu du formulaire de candidature (vous êtes déjà membre de %{gathering})
+      accepted_title: Vous avez été accepté à %{gathering}
+      check_email: Consultez votre application de messagerie pour trouver un lien de connexion.
+      thanks: Merci pour votre candidature
+      apply: Candidater
+      confirm_not_robot: "Veuillez confirmer que vous n'êtes pas un robot"
+    mapplication:
+      title_html: "Candidature de %{link}"
+    paused:
+      title: Candidatures en pause
+    pending:
+      search_applicants: Rechercher des candidats
+      search: Rechercher
+      details: Détails
+      pictures: Photos
+      view_paused:
+        one: Voir %{count} candidature en pause
+        other: Voir %{count} candidatures en pause

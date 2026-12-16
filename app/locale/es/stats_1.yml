@@ -1,0 +1,109 @@
+es:
+  stats:
+    _checks:
+      passed: "%{passed} de %{total} superadas"
+      check: Comprobación
+      result: Resultado
+      detail: Detalle
+      time: Tiempo
+      ms: "%{ms} ms"
+      status_passed: Superada
+      status_failed: Fallida
+    _frontend_dependencies:
+      version: Versión
+      major: Mayor
+      minor: Menor
+      patch: Parche
+      release_date: Fecha de lanzamiento
+      latest_release_date: Fecha del último lanzamiento
+      description: Descripción
+      links: Enlaces
+      package: Paquete
+      size: Tamaño
+      loaded_on: Cargado en
+      weekly_downloads: Descargas semanales
+      weekly_downloads_tooltip: Descargas de npm en la última semana
+      every_page: Todas las páginas
+    _gems:
+      version: Versión
+      major: Mayor
+      minor: Menor
+      patch: Parche
+      release_date: Fecha de lanzamiento
+      latest_release_date: Fecha del último lanzamiento
+      description: Descripción
+      links: Enlaces
+      gem: Gema
+      downloads: Descargas
+      gemfile_badge: "Gemfile: %{version}"
+      gemfile_tooltip: El Gemfile pide %{version}
+    _github_actions:
+      version: Versión
+      major: Mayor
+      minor: Menor
+      patch: Parche
+      release_date: Fecha de lanzamiento
+      latest_release_date: Fecha del último lanzamiento
+      description: Descripción
+      links: Enlaces
+      action: Acción
+      stars: Estrellas
+      used_in: Usado en
+      versions_tooltip: Fijado en %{versions} en distintos archivos
+      versions_badge:
+        one: "%{count} versión"
+        other: "%{count} versiones"
+    _npm_packages:
+      version: Versión
+      major: Mayor
+      minor: Menor
+      patch: Parche
+      release_date: Fecha de lanzamiento
+      latest_release_date: Fecha del último lanzamiento
+      description: Descripción
+      links: Enlaces
+      package: Paquete
+      pinned_in: Fijado en
+      weekly_downloads: Descargas semanales
+      weekly_downloads_tooltip: Descargas de npm en la última semana
+      override: Sustitución
+      override_tooltip: "Una sustitución: fija esta versión allí donde otro paquete depende de él"
+    _nav:
+      ci_status: Estado de CI
+      tools: Herramientas
+      admin: Administración
+      performance: Rendimiento
+      growth: Crecimiento
+      community: Comunidad
+      operations: Operaciones
+      mongo: Mongo
+      server_checks: Comprobaciones del servidor
+      code: Código
+      transactions: Transacciones
+      traces: Trazas
+      spans: Spans
+      orders: Pedidos
+      organisations: Organizaciones
+      donations: Donaciones
+      referrals: Referidos
+      contributions: Contribuciones
+      charts: Gráficos
+      feedback: Opiniones
+      comments: Comentarios
+      messages: Mensajes
+      delivery: Entrega
+      asns: ASN
+      openrouter: OpenRouter
+      collections: Colecciones
+      indexes: Índices
+      spring_clean: Limpieza general
+      atlas: Atlas
+      caches: Cachés
+      images: Imágenes
+      routes: Rutas
+      files: Archivos
+      packages: Paquetes
+      icons: Iconos
+      mongodb: MongoDB
+      cloudflare: Cloudflare
+      mailgun: Mailgun

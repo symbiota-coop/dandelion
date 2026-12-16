@@ -1,0 +1,88 @@
+# Text for scripts in app/assets/javascripts, which their t reads (AGENTS.md, Translation)
+sv:
+  js:
+    app:
+      starts: "Börjar %{day}"
+      copied: "Kopierat!"
+    calendar:
+      today: "Idag"
+      month: "Månad"
+      list: "Lista"
+      all_day: "Heldag"
+    carousels:
+      previous: "Föregående"
+      next: "Nästa"
+      page: "Sida %{number}"
+    comments:
+      keep_typing: "Fortsätt skriva ett namn eller användarnamn"
+      no_one_found: "Ingen hittades"
+    confirm:
+      confirm: "Bekräfta"
+      are_you_sure: "Är du säker?"
+      cancel: "Avbryt"
+    docs:
+      no_results_html: "Ingen dokumentation matchar &ldquo;%{query}&rdquo;."
+      result_count_html:
+        one: "%{count} resultat för &ldquo;%{query}&rdquo;"
+        other: "%{count} resultat för &ldquo;%{query}&rdquo;"
+      keep_typing: "Fortsätt skriva för att söka."
+    docs_ask:
+      failed_html: "DeepWiki kunde inte slutföra det här svaret. <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"%{href}\">Prova på DeepWiki</a>."
+    events_build:
+      great_job: "Bra jobbat!"
+      create_first_event: "Nu skapar vi ett evenemang under din nya organisation."
+      image_too_narrow: "Använd en bild som är minst 992 px bred"
+      image_too_wide: "Använd en bild som är smalare än 7680 px"
+      image_not_landscape: "Använd en bild som är bredare än den är hög"
+      image_required_width: "Använd en bild som är %{width} px bred"
+      image_required_height: "Använd en bild som är %{height} px hög"
+      required_dimensions: "Obligatoriska bildmått: %{width} px x %{height} px"
+      must_be_wide: "Bilden måste vara %{width} px bred"
+      must_be_high: "Bilden måste vara %{height} px hög"
+      next: "Nästa"
+      mark_evergreen: "Markera som återkommande/on demand, utan datum eller plats"
+    evm_payment:
+      send_html: "Skicka EXAKT %{amount} till %{address}"
+      switch_network: "Byt nätverk i din web3-plånbok till %{network}"
+      connect_wallet: "Anslut din web3-plånbok"
+    forms:
+      file_too_large: "Filen är för stor, den största tillåtna filstorleken är 10 MB. Ändra storlek på den innan du laddar upp."
+      copied: "Kopierat!"
+    map:
+      enable_cookies: "Aktivera cookies och ladda om sidan för att se kartan"
+      nothing_to_show: "Inget att visa"
+    purchase:
+      updating_price: "Uppdaterar priset…"
+      price_update_failed: "Priset kunde inte uppdateras. Kontrollera din anslutning och ändra dina val, eller ladda om sidan, för att försöka igen."
+      use_credit: "Använd tillgodohavande"
+      pay_via_card: "Betala %{amount} med kort"
+      confirm_not_robot: "Bekräfta att du inte är en robot."
+      joined_waitlist: "Du står nu på väntelistan!"
+      something_went_wrong: "Något gick fel. Försök igen."
+      phone_country_code: "Börja med +landskod (+46 för Sverige)"
+      press_again_duplicate: "%{error} Tryck på knappen igen för att ändå få en till biljett."
+      press_again_email: "%{error} Tryck på knappen igen för att boka med den här e-postadressen."
+      press_ok_duplicate: "%{error} Tryck på OK för att ändå få en till biljett, eller på Avbryt för att gå tillbaka."
+      press_ok_email: "%{error} Tryck på OK för att boka med den här e-postadressen, eller på Avbryt för att gå tillbaka."
+    rich_text:
+      read_more: "Läs mer"
+    sheets:
+      stats: "Statistik"
+    sign_in_with_ethereum:
+      no_wallet_html: "Ingen plånbok hittades.<br /><a href=\"https://zerion.io/download\">Installera Zerion Wallet</a>"
+      cancelled_html: "Signaturbegäran avbröts.<br /><a href=\"javascript:;\" onclick=\"$('#siwe-form button').click()\">Försök igen</a>"
+    tabs:
+      scroll_left: "Rulla åt vänster"
+      scroll_right: "Rulla åt höger"
+    utils:
+      loading: "Laddar..."
+    voice_note:
+      record: "Spela in ett röstmeddelande"
+      stop_recording: "Stoppa inspelningen"
+      recording: "Spelar in %{time}"
+      transcribing_label: "Transkriberar"
+      transcribing: "Transkriberar…"
+      waiting_for_microphone: "Väntar på din mikrofon…"
+      nothing_heard: "Vi kunde inte höra något i den inspelningen. Försök igen."
+      transcription_failed: "Tyvärr kunde vi inte transkribera den inspelningen. Försök igen, eller skriv istället."
+      microphone_needed: "Vi behöver åtkomst till din mikrofon för att spela in ett röstmeddelande."

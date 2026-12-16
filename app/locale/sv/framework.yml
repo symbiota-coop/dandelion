@@ -1,0 +1,188 @@
+sv:
+  date:
+    formats:
+      default: "%Y-%m-%d"
+      short: "%-d %b"
+      long: "%-d %B %Y"
+      month_year: "%b %Y"
+    day_names: [söndag, måndag, tisdag, onsdag, torsdag, fredag, lördag]
+    abbr_day_names: [sön, mån, tis, ons, tors, fre, lör]
+    month_names: [~, januari, februari, mars, april, maj, juni, juli, augusti, september, oktober, november, december]
+    abbr_month_names: [~, jan, feb, mars, apr, maj, juni, juli, aug, sep, okt, nov, dec]
+    order:
+      - day
+      - month
+      - year
+
+  time:
+    formats:
+      default: "%a, %d %b %Y %H:%M:%S %z"
+      short: "%d %b %H:%M"
+      long: "%-d %B %Y %H:%M"
+    am: "fm"
+    pm: "em"
+
+  support:
+    array:
+      words_connector: ", "
+      two_words_connector: " och "
+      last_word_connector: " och "
+
+  number:
+    format:
+      separator: ","
+      delimiter: " "
+      precision: 3
+      round_mode: default
+      significant: false
+      strip_insignificant_zeros: false
+    currency:
+      format:
+        format: "%n %u"
+        negative_format: "-%n %u"
+        unit: "kr"
+        separator: ","
+        delimiter: " "
+        precision: 2
+        significant: false
+        strip_insignificant_zeros: false
+    percentage:
+      format:
+        delimiter: ""
+        format: "%n%"
+    precision:
+      format:
+        delimiter: ""
+    human:
+      format:
+        delimiter: ""
+        precision: 3
+        significant: true
+        strip_insignificant_zeros: true
+      storage_units:
+        format: "%n %u"
+        units:
+          byte:
+            one: "byte"
+            other: "byte"
+          kb: "KB"
+          mb: "MB"
+          gb: "GB"
+          tb: "TB"
+          pb: "PB"
+          eb: "EB"
+          zb: "ZB"
+      decimal_units:
+        format: "%n %u"
+        units:
+          unit: ""
+          thousand: "tusen"
+          million: "miljon"
+          billion: "miljard"
+          trillion: "biljon"
+          quadrillion: "biljard"
+
+  errors:
+    format: "%{attribute} %{message}"
+    messages:
+      model_invalid: "Valideringen misslyckades: %{errors}"
+      inclusion: "finns inte i listan"
+      exclusion: "är reserverat"
+      invalid: "är ogiltigt"
+      confirmation: "stämmer inte överens med %{attribute}"
+      accepted: "måste accepteras"
+      empty: "får inte vara tomt"
+      blank: "måste fyllas i"
+      present: "måste vara tomt"
+      too_long:
+        one: "är för långt (max 1 tecken)"
+        other: "är för långt (max %{count} tecken)"
+      password_too_long: "är för långt"
+      too_short:
+        one: "är för kort (minst 1 tecken)"
+        other: "är för kort (minst %{count} tecken)"
+      wrong_length:
+        one: "har fel längd (ska vara 1 tecken)"
+        other: "har fel längd (ska vara %{count} tecken)"
+      not_a_number: "är inte ett tal"
+      not_an_integer: "måste vara ett heltal"
+      greater_than: "måste vara större än %{count}"
+      greater_than_or_equal_to: "måste vara större än eller lika med %{count}"
+      equal_to: "måste vara lika med %{count}"
+      less_than: "måste vara mindre än %{count}"
+      less_than_or_equal_to: "måste vara mindre än eller lika med %{count}"
+      other_than: "får inte vara %{count}"
+      in: "måste vara i %{count}"
+      odd: "måste vara udda"
+      even: "måste vara jämnt"
+      taken: "är redan upptaget"
+
+  mongoid:
+    errors:
+      messages:
+        blank_in_locale: "måste fyllas i för %{location}"
+
+  datetime:
+    distance_in_words:
+      half_a_minute: "en halv minut"
+      less_than_x_seconds:
+        one: "mindre än 1 sekund"
+        other: "mindre än %{count} sekunder"
+      x_seconds:
+        one: "1 sekund"
+        other: "%{count} sekunder"
+      less_than_x_minutes:
+        one: "mindre än en minut"
+        other: "mindre än %{count} minuter"
+      x_minutes:
+        one: "1 minut"
+        other: "%{count} minuter"
+      about_x_hours:
+        one: "ungefär 1 timme"
+        other: "ungefär %{count} timmar"
+      x_days:
+        one: "1 dag"
+        other: "%{count} dagar"
+      about_x_months:
+        one: "ungefär 1 månad"
+        other: "ungefär %{count} månader"
+      x_months:
+        one: "1 månad"
+        other: "%{count} månader"
+      about_x_years:
+        one: "ungefär 1 år"
+        other: "ungefär %{count} år"
+      over_x_years:
+        one: "mer än 1 år"
+        other: "mer än %{count} år"
+      almost_x_years:
+        one: "nästan 1 år"
+        other: "nästan %{count} år"
+
+  models:
+    errors:
+      template:
+        header:
+          one: "1 fel gjorde att %{model} inte kunde sparas"
+          other: "%{count} fel gjorde att %{model} inte kunde sparas"
+        body: "Det finns problem med följande fält:"
+
+  will_paginate:
+    previous_label: "&#8592; Föregående"
+    previous_aria_label: "Föregående sida"
+    next_label: "Nästa &#8594;"
+    next_aria_label: "Nästa sida"
+    page_gap: "&hellip;"
+    container_aria_label: "Sidnumrering"
+    page_aria_label: "Sida %{page}"
+    page_entries_info:
+      single_page:
+        zero: "Inga %{model} hittades"
+        one: "Visar 1 %{model}"
+        other: "Visar alla %{count} %{model}"
+      single_page_html:
+        zero: "Inga %{model} hittades"
+        one: "Visar <b>1</b> %{model}"
+        other: "Visar <b>alla&nbsp;%{count}</b> %{model}"
+      multi_page: "Visar %{model} %{from} - %{to} av totalt %{count}"
+      multi_page_html: "Visar %{model} <b>%{from}&nbsp;-&nbsp;%{to}</b> av totalt <b>%{count}</b>"

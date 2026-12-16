@@ -1,0 +1,81 @@
+es:
+  events_build:
+    _drafts:
+      title: Borradores
+      saved_ago: guardado hace %{time}
+      delete_draft: Eliminar borrador
+    _ticket_group_fields:
+      name: Nombre
+      capacity: Aforo
+      capacity_tooltip: Plazas de este grupo. Cada tipo de entrada puede ocupar un número distinto de plazas
+    _ticket_groups:
+      ticket_groups: Grupos de entradas
+      add: Añadir grupo de entradas
+      save_first: Guarda el evento para añadir entradas a estos grupos de entradas.
+    _ticket_types:
+      drag_to_reorder: Arrastra para reordenar
+      ticket_types: Tipos de entrada
+      add: Añadir tipo de entrada
+    _ticket_type_fields:
+      name: Nombre
+      description: Descripción
+      price_tooltip: Introduce un precio, un rango de precios (dos números separados por un guion) o déjalo en blanco para que cada asistente pague lo que quiera
+      quantity: Cantidad
+      quantity_tooltip: Número total de entradas de este tipo que quieres emitir
+      takes_up: Ocupa
+      slots_tooltip: Cuántas plazas ocupa cada una de estas entradas en el aforo del evento y del grupo de entradas
+      other: Otro…
+      number_of_places: Número de plazas
+      min_monthly_donation: Donación mensual mín.
+      group: Grupo
+      sales_end: Fin de la venta
+      limit_per_order: Límite por pedido
+      max_quantity_tooltip: Número máximo de entradas de este tipo que se pueden comprar en un solo pedido. (Si introduces 0, el tipo de entrada aparecerá agotado)
+      secret: ¿Secreta?
+      secret_tooltip: Permitir que solo compren esta entrada las personas que tengan el enlace
+      secret_link: Enlace al tipo de entrada secreta
+    build:
+      onboarding_title: Ahora vamos a crear un evento en tu nueva organización
+      onboarding_text: Recorre las pestañas y haz clic en «Crear evento».
+      deleted: Este evento se ha eliminado y no se puede guardar.
+      synced_html: Este evento se sincroniza desde un feed iCal externo%{source}. Los cambios se sobrescribirán la próxima vez que la organización sincronice.
+      synced_source_html: ' con <a target="_blank" href="%{url}">el evento original</a>'
+      support: ¿Necesitas ayuda? Consulta la documentación
+      time_zone_suffix: en %{zone} (UTC %{offset}) (la zona horaria de tu perfil)
+      tab_basics: Básicos
+      tab_description: Descripción y confirmación
+      tab_tickets: Entradas
+      tab_questions: Preguntas
+      tab_donations: Donaciones
+      tab_appearance: Apariencia
+      tab_emails: Emails
+      tab_integrations: Integraciones
+      tab_everything_else: Todo lo demás
+      tab_recording: Grabación
+      tab_revenue: Ingresos
+      alternative_image: Mostrar una imagen alternativa en la página del evento
+      search_accounts: Buscar cuentas
+      search_activities: Buscar actividades
+      search_local_groups: Buscar grupos locales
+      view_account: Ver cuenta
+      view_activity: Ver actividad
+      view_local_group: Ver grupo local
+      organisation: Organización
+      questions_placeholder: "p. ej. ¿Tienes algún requisito dietético?\n[Marca esta casilla para aceptar los términos y condiciones]"
+      questions_help: Preguntas para las personas participantes al hacer la reserva.
+      feedback_questions_help: Preguntas para las personas participantes en el formulario de opiniones posterior al evento.
+      one_per_line: Una pregunta por línea
+      text_only: 'Solo campos de texto, como: ¿pregunta?'
+      leave_blank: Déjalo en blanco para desactivar las opiniones
+      view_answers_html: Consulta las respuestas en la página de <a target="_blank" href="/e/%{slug}/feedback">Opiniones</a>
+      preview: Vista previa
+      donations_pending_html: Los ajustes de abajo no se aplicarán hasta que hayas cumplido la <a target="_blank" href="/o/%{slug}/contribute">contribución sugerida</a>.
+      donations_connect_html: Mientras tu organización cumpla la <strong><a target="_blank" href="/o/%{slug}/contribute">contribución sugerida</a></strong> del 1 % de las ventas de entradas, aplicaremos los ajustes de abajo y transferiremos las donaciones a tu organización. <strong><a target="_blank" href="/docs/events#donations-and-the-suggested-contribution">Más información</a></strong>
+      blank_field_html: Si dejas un campo en blanco, el email usará el valor de los <a target="_blank" href="/o/%{slug}/edit#tab-emails">ajustes de email de la organización</a>.
+      magic_tags_html: 'Etiquetas mágicas: %{tags}'
+      no_need_to_repeat_html: No hace falta repetir la información que ya has introducido en la pestaña <a href="#tab-description">Descripción y confirmación</a>; se incluirá debajo de este saludo.
+      preview_order_email_html: <a target="_blank" href="/e/%{slug}/ticket_email">Vista previa del email de confirmación del pedido &rarr;</a>
+      preview_reminder_email_html: <a target="_blank" href="/e/%{slug}/reminder_email">Vista previa del email de recordatorio &rarr;</a>
+      preview_feedback_email_html: <a target="_blank" href="/e/%{slug}/feedback_request_email">Vista previa del email de solicitud de opiniones &rarr;</a>
+      reminder_sent: Recordatorio enviado %{time}
+      feedback_request_sent: Solicitud de opiniones enviada %{time}

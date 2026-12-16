@@ -1,0 +1,112 @@
+de:
+  events:
+    _location:
+      online: Online
+    _locked:
+      duplicate_unlock_html: "Dies ist ein Duplikat von %{original} und derzeit nur für Veranstaltungsadministratoren sichtbar: Nehmen Sie Ihre Änderungen vor, deaktivieren Sie dann das Kontrollkästchen „Gesperrt“ und speichern Sie, um die Sperre aufzuheben."
+      duplicate_unlock_edit_html: "Dies ist ein Duplikat von %{original} und derzeit nur für Veranstaltungsadministratoren sichtbar: <a href=\"%{path}\">Nehmen Sie Ihre Änderungen vor</a>, deaktivieren Sie dann das Kontrollkästchen „Gesperrt“ und speichern Sie, um die Sperre aufzuheben."
+      duplicate_html: Dies ist ein Duplikat von %{original}. Nehmen Sie Ihre Änderungen hier vor.
+      add_payment_details_html: Sie müssen <a href="%{path}">im Tab „Zahlungen“ Ihrer Organisation Angaben zu Stripe oder einem anderen Zahlungsdienstleister hinzufügen</a>, um Zahlungen anzunehmen.
+      locked_admin: Diese Veranstaltung ist derzeit gesperrt und nur für Veranstaltungsadministratoren sichtbar.
+      unlock: Deaktivieren Sie das Kontrollkästchen „Gesperrt“ und speichern Sie, um die Sperre aufzuheben.
+      edit_and_unlock_html: <a href="%{path}">Bearbeiten Sie die Veranstaltung</a>, deaktivieren Sie das Kontrollkästchen „Gesperrt“ und speichern Sie, um die Sperre aufzuheben.
+      submitted: Die Veranstaltung wurde zur Prüfung eingereicht. Sie ist derzeit gesperrt und nur für Veranstaltungsadministratoren sichtbar.
+    _my_upcoming:
+      in_time: in %{time}
+      see_all: Alle Ihre Veranstaltungen ansehen →
+      nothing_upcoming_html: Nichts Bevorstehendes. <a class="browse-events" href="/events">Veranstaltungen durchsuchen</a>
+      nothing_upcoming_past_html: Nichts Bevorstehendes. <a class="browse-events" href="/events">Veranstaltungen durchsuchen</a> oder <a href="/events/my?tab=past">Ihre vergangenen Veranstaltungen ansehen →</a>
+    _nav:
+      view_deleted_event: Gelöschte Veranstaltung ansehen
+      view_event: Veranstaltung ansehen
+      stats: Statistiken
+      edit_event: Veranstaltung bearbeiten
+      cancel_or_delete_event: Veranstaltung absagen oder löschen
+      duplicate_event: Veranstaltung duplizieren
+      duplicate_confirm: Sind Sie sicher, dass Sie die Veranstaltung duplizieren möchten?
+      discount_codes: Rabattcodes
+      discount_codes_html: Rabattcodes <span class="badge text-bg-primary">%{number}</span>
+      orders_html: Bestellungen <span class="badge text-bg-primary">%{number}</span>
+      tickets_html: Tickets <span class="badge text-bg-primary">%{number}</span>
+      donations_html: Spenden <span class="badge text-bg-primary">%{number}</span>
+      boosts: Hervorhebungen
+      boosts_html: Hervorhebungen <span class="badge text-bg-primary">%{number}</span>
+      payments_html: Zahlungen <span class="badge text-bg-primary">%{number}</span>
+      waitlist_html: Warteliste <span class="badge text-bg-primary">%{number}</span>
+      ticket_type_waitlists_html: Wartelisten der Tickettypen <span class="badge text-bg-primary">%{number}</span>
+      feedback_html: Feedback <span class="badge text-bg-primary">%{number}</span>
+      ticket_type_photos: Fotos der Tickettypen
+      co_host_settings: Einstellungen für Mitgastgeber
+      preview_confirmation_email: Vorschau der Bestätigungs-E-Mail
+      preview_reminder_email: Vorschau der Erinnerungs-E-Mail
+      preview_feedback_request_email: Vorschau der Feedback-Anfrage-E-Mail
+      stripe_report: Stripe-Bericht
+      audience_stats: Publikumsstatistiken
+      check_in_scanner: Check-in-Scanner
+      mailer: Newsletter
+    _notes:
+      private_note: Private Notiz
+      private_notes: Private Notizen
+      placeholder: Private Notizen (nur für Veranstaltungsadministratoren sichtbar)
+      save: Notizen speichern
+    _orders:
+      order_number: "Bestellung Nr. %{number}"
+      view_confirmation: Bestätigungs-E-Mail ansehen
+      edit_ticketholders: Ticketinhaber bearbeiten
+      cancel_confirm: Sind Sie sicher, dass Sie Ihre Anmeldung stornieren möchten?
+      cancel_rsvp: Anmeldung stornieren
+      on_resale: Im Wiederverkauf
+      remove_resale: Aus dem Wiederverkauf nehmen
+      mark_resale: Für den Wiederverkauf markieren
+      complimentary:
+        one: Freikarte
+        other: Freikarten
+      ticket: Ticket
+    _orders_table:
+      csv: CSV
+      pdf: PDF
+      name: Name
+      event: Veranstaltung
+      organisation: Organisation
+      value: Wert
+      donation_to_dandelion: Spende an Dandelion
+      via: Über
+      answers: Antworten
+      clear_answers_confirm: Die Antworten für alle Bestellungen dieser Veranstaltung aus Datenschutzgründen löschen? Dies kann nicht rückgängig gemacht werden.
+      updates_organisation: Neuigkeiten von der Organisation?
+      updates_facilitator: Neuigkeiten vom Facilitator?
+      created_at: Erstellt am
+      deleted_at: Gelöscht am
+      feedback: Feedback
+      resend_feedback_confirm: Feedback-E-Mail erneut an alle berechtigten Teilnehmenden senden?
+      send_feedback_confirm: Feedback-E-Mail an alle berechtigten Teilnehmenden senden?
+      actions: Aktionen
+      deleted_account: (gelöschtes Konto)
+      to_go: "noch %{time}"
+      paid_to_html: "(%{amount} an %{link} gezahlt)"
+      paid_to_sharer: "(%{amount} an den Einnahmenpartner gezahlt)"
+      transferred: Übertragen
+      credit_applied: "%{amount} Guthaben angerechnet"
+      discount: Rabatt
+      discount_amount: "%{name}: %{amount}"
+      monthly_donor: "Monatlicher Spender: %{percentage}"
+      timed_out: Zeitüberschreitung
+      incomplete: Diese Person schließt gerade die Bestellung ab. Falls sie sie nicht bald abschließt, wird die Bestellung entfernt.
+      deleted: Gelöscht
+      via_modal: über Modal
+      restore_and_complete: Wiederherstellen und abschließen
+      link_to_confirmation: Link zur Bestellbestätigung
+      resend_confirmation: Bestellbestätigung erneut senden
+      transfer: Auf eine andere Veranstaltung übertragen
+      remove_and_refund: Bestellung entfernen und erstatten
+      remove: Bestellung entfernen
+    _progress:
+      tickets:
+        one: "%{count} Ticket"
+        other: "%{count} Tickets"
+      places_filled: "%{taken}/%{capacity} Plätze belegt"
+      incomplete_order: Jemand schließt gerade eine Bestellung ab. Falls die Person sie nicht bald abschließt, wird die Bestellung entfernt.
+      sales_ended: Verkauf beendet
+      sold_out: Ausverkauft
+    _search_event_tags:
+      tagged: getaggt mit

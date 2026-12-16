@@ -1,0 +1,83 @@
+sv:
+  stats:
+    packages:
+      gems: Gems
+      frontend: Frontend
+      npm: Linters och MCP-servrar
+      actions: GitHub Actions
+    referrals:
+      title: Värvningar
+      organisation: Organisation
+      referrer: Värvare
+      referred: Värvad
+      revenue: Intäkter
+      reward: Belöning
+      claimed_by_html: "Hämtad av %{link}"
+      claimable: Kan hämtas
+    routes:
+      method: Metod
+      loc: LOC
+      file: Fil
+      lines: Rader
+    sentry_spans:
+      showing_html: "Visar %{spans} Sentry-spans i %{files} filer."
+      op: Op
+      description: Beskrivning
+      file: Fil
+      line: Rad
+    spring_clean:
+      title: Vårstädning
+      intro: Organisationer och sammankomster som verkar övergivna, äldst först, att ta bort från sina egna sidor. Inget tas bort här.
+      organisations: Organisationer
+      organisations_description: Över ett år gamla, utan bild, med bara den följare som skapade dem, och utan evenemang, aktiviteter, lokalgrupper, utskick eller något annat
+      gatherings: Sammankomster
+      gatherings_description: Listade och över en månad gamla, med bara den medlem som skapade dem, och utan alternativ, scheman, pass, betalningar eller något annat än sina team
+      none: Inga
+      name: Namn
+      created_by: Skapad av
+      created: Skapad
+    trace:
+      back: Traces
+      xhr: XHR
+      ms: "%{ms} ms"
+      no_spans: Inga spans
+      op: Op
+      spans: Spans
+      self_time: Egen tid
+      self_time_tooltip: "Spanens tid minus dess underordnade"
+      span: Span
+      time: Tid
+      start: Start
+    traces:
+      title: Traces
+      intro_html: "Transaktioner och deras spans, sparade av Sentrys <code>before_send_transaction</code>."
+      transaction: Transaktion
+      all: Alla
+      xhr: XHR
+      yes_option: "Ja"
+      no_option: "Nej"
+      at_least: Minst (ms)
+      search: Sök
+      delete_old: Ta bort gamla traces
+      delete_before: Ta bort traces från commits före
+      delete: Ta bort
+      delete_confirm: Ta bort alla traces som sparats av en tidigare commit?
+      none: Inga traces sparade ännu
+      time: Tid
+      duration: Varaktighet
+      spans: Spans
+      commit: Commit
+      ms: "%{ms} ms"
+    transactions:
+      title: Transaktioner
+      intro: Varaktigheter för de sparade traces, per transaktion (utom /stats-sidorna), mest total tid först, som procent av det högsta i varje avsnitt.
+      over: över
+      seconds: sekunder
+      filter: Filtrera
+      none: "Inga transaktioner med en %{percentile} över %{seconds} sekunder"
+      search_pipeline: Sökpipeline
+    _contributions_chart:
+      projected_remainder: Beräknat återstående
+      monthly_total: Månadstotal
+      projected_total: Beräknad total
+      three_month_average: Tremånadersmedelvärde

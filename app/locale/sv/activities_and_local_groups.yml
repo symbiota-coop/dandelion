@@ -1,0 +1,42 @@
+sv:
+  activities_and_local_groups:
+    _followers:
+      search_people: Sök personer
+      subscribed_to_mailer: Prenumererar på nyhetsbrev
+      search: Sök
+      upload_csv: Ladda upp CSV
+      download_csv: Ladda ner CSV
+      add_a_follower: Lägg till en följare
+      email: E-post
+      add_follower: Lägg till följare
+      name: Namn
+      subscribed: Prenumererar
+      following_since: Följer sedan
+      remove_confirm: Är du säker på att du vill ta bort den här personen?
+      csv_format: "CSV, två kolumner, med rubriker: name, email"
+    _subscribed:
+      subscribed: Prenumererar
+    _resourceship:
+      nouns:
+        activity: aktivitet
+        local_group: lokalgrupp
+      follow: Följ
+      following: Följer
+      following_with_email_updates_html: Följer med e-postuppdateringar <i class="bi bi-envelope-fill"></i>
+      follow_with_email_updates_html: Följ med e-postuppdateringar <i class="bi bi-envelope-fill"></i>
+      unfollow: Sluta följa
+      tooltip_follow_without_subscribing: Du följer den här %{noun}en men får inte dess e-post. Klicka för att ändra
+      tooltip_follow_and_subscribe: Du följer den här %{noun}en och får dess e-post. Klicka för att ändra
+      follow_tooltip: Följ den här %{noun}en och få dess e-post
+      receiving_feedback: Får feedback
+      receiving_feedback_tooltip: Som administratör får du feedback och aviseringar via e-post. Klicka för att sluta
+      not_receiving_feedback: Får inte feedback
+      not_receiving_feedback_tooltip: Som administratör får du inte feedback och aviseringar via e-post. Klicka för att börja
+      showing: Visas på din profil
+      showing_tooltip: Den här %{noun}en visas på din offentliga profil. Klicka för att dölja den
+      not_showing: Visas inte på din profil
+      not_showing_tooltip: Den här %{noun}en visas inte på din offentliga profil. Klicka för att visa den
+      view_latest_application: Visa senaste ansökan
+      apply_again: Ansök igen
+      apply: Ansök
+      invitation_only: Endast med inbjudan

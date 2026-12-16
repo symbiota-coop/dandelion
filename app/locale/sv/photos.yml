@@ -1,0 +1,10 @@
+sv:
+  photos:
+    _photo:
+      photo: Foto
+      close: Stäng
+      delete_confirm: Är du säker på att du vill ta bort den här bilden?
+      delete: Ta bort
+    _photos:
+      add_photo: Lägg till foto
+      add_a_photo: Lägg till ett foto

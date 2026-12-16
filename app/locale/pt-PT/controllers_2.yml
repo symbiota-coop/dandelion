@@ -108,7 +108,7 @@ pt-PT:
       scheduled: Agendada!
       choose_send_time: Escolha uma data e hora para enviar mais tarde.
     pmails_public:
-      there: aqui
+      there: participante
       view_your_profile: Ver o seu perfil
     private_sessions:
       index_title: Sessões privadas

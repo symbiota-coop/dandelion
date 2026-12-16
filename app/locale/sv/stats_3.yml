@@ -1,0 +1,120 @@
+sv:
+  stats:
+    comments:
+      title: Kommentarer
+      subject: Ämne
+      account: Konto
+      comment: Kommentar
+      created_at: Skapad
+    messages:
+      title: Meddelanden
+      from: Från
+      to: Till
+      message: Meddelande
+      sent_at: Skickat
+    contributions:
+      legacy_total: Tidigare total
+      total: Total
+      this_month: Denna månad
+      projected: Beräknat %{amount}
+      three_month_average: Genomsnitt för 3 månader
+      complete_months_only: Endast fullständiga månader
+      best_month: Bästa månad
+      last_refreshed_html: Senast uppdaterad %{time}
+      no_data: Inga månatliga bidragsdata har beräknats ännu
+    delivery:
+      last_24_hours: Senaste 24 timmarna
+      last_7_days: Senaste 7 dagarna
+      last_30_days: Senaste 30 dagarna
+      last_90_days: Senaste 90 dagarna
+      provider: Leverantör
+      delivered: Levererade
+      bounce: Studsade
+      delivered_percent: Levererade %
+    donations:
+      donations_between: Donationer mellan
+      and: och
+      search: Sök
+      raised: "%{events} samlade in %{total} i %{donations} till Dandelion vid betalningen"
+      events:
+        one: "%{count} evenemang"
+        other: "%{count} evenemang"
+      donations_count:
+        one: "%{count} donation"
+        other: "%{count} donationer"
+      top_listed: De %{count} främsta evenemangen visas
+      event: Evenemang
+      organisation: Organisation
+      start_time: Starttid
+      donations: Donationer
+      amount: Belopp
+      deleted: Borttagna
+    feedback:
+      search_feedback: Sök feedback
+      hide_5_stars: Dölj 5 stjärnor
+      search: Sök
+    files:
+      showing_html: Visar <strong>%{files}</strong> filer
+      totaling_html: som tillsammans är <strong>%{size}</strong>
+      file: Fil
+      size: Storlek
+      modified: Ändrad
+      bytes: "%{size} B"
+      kilobytes: "%{size} kB"
+    icons:
+      pattern: Mönster
+      icon: Ikon
+      count: Antal
+    images:
+      title: Bilder
+      description: "Kontrollerar att libvips, så som det är installerat på den här servern, läser, ritar och skriver bilder på det sätt som uppladdningar och sidor kräver: varje format, en uppladdning som lagras som JPEG, de miniatyrer som sidorna ber om och en avatars initialer. De körs i minnet och lagrar ingenting. Kontrollerna i produktion tittar på det som lagrats under de senaste %{hours} timmarna."
+    indexes:
+      title: Index
+      description_html: "Varje index, med hur många gånger frågor har använt det sedan servern senast startades om (<code>$indexStats</code>, räknat på den nod som svarar). Ett index som ingen fråga har använt tar plats och gör skrivningar långsammare, men följ det under tillräckligt lång tid innan du tar bort det, från konsolen. Bara index som kan tas bort räknas som oanvända: inte TTL-index, som MongoDB:s TTL-övervakning använder i stället för frågor, inte heller unika index, som vägrar dubbletter vid skrivning (vilket inte räknas som användning), och inte de som är markerade att behållas, eftersom frågor skulle gå sönder utan dem."
+      unused_only: Endast oanvända
+      ttl_only: Endast TTL
+      count:
+        one: "%{count} index"
+        other: "%{count} index"
+      none_unused: Inga oanvända
+      unused_summary:
+        one: "%{count} oanvänt index, %{size}"
+        other: "%{count} oanvända index, %{size}"
+      collection: Samling
+      index: Index
+      key: Nyckel
+      options: Alternativ
+      size: Storlek
+      uses: Användningar
+      since: Sedan
+      keep: Behåll
+      unused: Oanvänt
+      unique: "Unikt"
+      ttl: "TTL: %{duration}"
+    openrouter:
+      title: OpenRouter
+      intro_html: Genererade texter från <code>OpenRouter.chat</code>, de senaste först.
+      none: Inga genereringar har loggats ännu
+      unknown: okänd
+      prompt: Prompt
+    orders:
+      donation_to_dandelion: Donation till Dandelion
+    organisations:
+      events_between: Evenemang mellan
+      and: och
+      search: Sök
+      sold: "%{organisations} sålde %{tickets} till ett värde av %{total}"
+      organisations_count:
+        one: "%{count} organisation"
+        other: "%{count} organisationer"
+      tickets_count:
+        one: "%{count} biljett"
+        other: "%{count} biljetter"
+      top_listed: De %{count} främsta organisationerna visas
+      organisation: Organisation
+      events: Evenemang
+      tickets: Biljetter
+      value: Värde
+      created_at: Skapad
+      suggested_contribution: Föreslaget bidrag
+      auto_top_up: Automatisk påfyllning

@@ -1,0 +1,120 @@
+de:
+  stats:
+    comments:
+      title: Kommentare
+      subject: Betreff
+      account: Konto
+      comment: Kommentar
+      created_at: Erstellt am
+    messages:
+      title: Nachrichten
+      from: Von
+      to: An
+      message: Nachricht
+      sent_at: Gesendet am
+    contributions:
+      legacy_total: Altbestand gesamt
+      total: Gesamt
+      this_month: Diesen Monat
+      projected: Prognose %{amount}
+      three_month_average: 3-Monats-Durchschnitt
+      complete_months_only: Nur vollständige Monate
+      best_month: Bester Monat
+      last_refreshed_html: Zuletzt aktualisiert %{time}
+      no_data: Es wurden noch keine monatlichen Beitragsdaten berechnet
+    delivery:
+      last_24_hours: Letzte 24 Stunden
+      last_7_days: Letzte 7 Tage
+      last_30_days: Letzte 30 Tage
+      last_90_days: Letzte 90 Tage
+      provider: Anbieter
+      delivered: Zugestellt
+      bounce: Unzustellbar
+      delivered_percent: Zugestellt %
+    donations:
+      donations_between: Spenden zwischen
+      and: und
+      search: Suchen
+      raised: "%{events} haben beim Bezahlen %{total} in %{donations} an Dandelion gespendet"
+      events:
+        one: "%{count} Veranstaltung"
+        other: "%{count} Veranstaltungen"
+      donations_count:
+        one: "%{count} Spende"
+        other: "%{count} Spenden"
+      top_listed: Die Top %{count} Veranstaltungen werden aufgelistet
+      event: Veranstaltung
+      organisation: Organisation
+      start_time: Startzeit
+      donations: Spenden
+      amount: Betrag
+      deleted: Gelöscht
+    feedback:
+      search_feedback: Feedback suchen
+      hide_5_stars: 5 Sterne ausblenden
+      search: Suchen
+    files:
+      showing_html: Es werden <strong>%{files}</strong> Dateien angezeigt
+      totaling_html: mit insgesamt <strong>%{size}</strong>
+      file: Datei
+      size: Größe
+      modified: Geändert
+      bytes: "%{size} B"
+      kilobytes: "%{size} KB"
+    icons:
+      pattern: Muster
+      icon: Symbol
+      count: Anzahl
+    images:
+      title: Bilder
+      description: "Prüft, ob libvips, wie es auf diesem Server installiert ist, Bilder so liest, zeichnet und schreibt, wie Uploads und Seiten es brauchen: jedes Format, ein als JPEG gespeicherter Upload, die Vorschaubilder, die Seiten anfordern, und die Initialen eines Avatars. Die Prüfungen laufen im Arbeitsspeicher und speichern nichts. Die Produktionsprüfungen betrachten, was in den letzten %{hours} Stunden gespeichert wurde."
+    indexes:
+      title: Indizes
+      description_html: "Jeder Index, mit der Anzahl, wie oft Abfragen ihn seit dem letzten Neustart des Servers verwendet haben (<code>$indexStats</code>, gezählt auf dem antwortenden Knoten). Ein Index, den keine Abfrage verwendet hat, kostet Speicherplatz und verlangsamt Schreibvorgänge. Prüfen Sie ihn aber über einen ausreichend langen Zeitraum, bevor Sie ihn über die Konsole löschen. Nur Indizes, die gelöscht werden könnten, zählen als ungenutzt: nicht TTL-Indizes, die der TTL-Monitor von MongoDB statt Abfragen verwendet, nicht eindeutige Indizes, die beim Schreiben Duplikate verweigern (was nicht als Verwendung zählt), und nicht die als beizubehalten markierten, ohne die Abfragen nicht mehr funktionieren würden."
+      unused_only: Nur ungenutzte
+      ttl_only: Nur TTL
+      count:
+        one: "%{count} Index"
+        other: "%{count} Indizes"
+      none_unused: Keine ungenutzt
+      unused_summary:
+        one: "%{count} ungenutzter Index, %{size}"
+        other: "%{count} ungenutzte Indizes, %{size}"
+      collection: Collection
+      index: Index
+      key: Schlüssel
+      options: Optionen
+      size: Größe
+      uses: Verwendungen
+      since: Seit
+      keep: Beibehalten
+      unused: Ungenutzt
+      unique: "Eindeutig"
+      ttl: "TTL: %{duration}"
+    openrouter:
+      title: OpenRouter
+      intro_html: Von <code>OpenRouter.chat</code> generierte Texte, die neuesten zuerst.
+      none: Noch keine Generierungen protokolliert
+      unknown: unbekannt
+      prompt: Prompt
+    orders:
+      donation_to_dandelion: Spende an Dandelion
+    organisations:
+      events_between: Veranstaltungen zwischen
+      and: und
+      search: Suchen
+      sold: "%{organisations} haben %{tickets} im Wert von %{total} verkauft"
+      organisations_count:
+        one: "%{count} Organisation"
+        other: "%{count} Organisationen"
+      tickets_count:
+        one: "%{count} Ticket"
+        other: "%{count} Tickets"
+      top_listed: Die Top %{count} Organisationen werden aufgelistet
+      organisation: Organisation
+      events: Veranstaltungen
+      tickets: Tickets
+      value: Wert
+      created_at: Erstellt am
+      suggested_contribution: Empfohlener Beitrag
+      auto_top_up: Automatisches Aufladen

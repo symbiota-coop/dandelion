@@ -239,7 +239,7 @@ pt-PT:
       label_activity_id: Excluir pessoas que participam em próximos eventos desta atividade
       label_local_group_id: Excluir pessoas deste grupo local
       label_link_params: Parâmetros a adicionar às ligações
-      firstname_fallback: olá
+      firstname_fallback: participante
       view_your_profile: Ver o seu perfil
       activate_your_account: Ativar a sua conta
       signal_message: 'Nova mensagem sobre %{name}

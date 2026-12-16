@@ -1,0 +1,55 @@
+sv:
+  purchase:
+    _discounts:
+      apply_a_code: Använd en kod
+      remove: Ta bort
+      discount_applied: Rabatt tillämpad
+      code_used_up: Koden du angav är förbrukad
+      code_not_valid: Koden du angav är inte giltig
+      apply: Använd
+      no_membership_discounts: Medlemsrabatter gäller inte för det här evenemanget.
+      tier_discount: "%{name}-rabatt"
+    _pay_with_evm:
+      pay_with: Betala med %{name}
+      qr_valora: "eller använd den här QR-koden med Valora:"
+      qr_alt: QR-kod
+      manual_transaction: Gör du en manuell transaktion? Det är enklare att klistra in de här uppgifterna om du först väljer 'Expand view'.
+      looking: Letar efter din transaktion...
+    _pay_with_opencollective:
+      title: Betala med Open Collective
+      looking: Letar efter din transaktion...
+    _purchase:
+      select_tickets: Välj biljetter
+      total: Totalt
+      credit: Tillgodohavande
+      discount: Rabatt
+      balance: Saldo
+      register_for_free: Anmäl dig gratis
+      your_details: Dina uppgifter
+      signed_in_as: Inloggad som %{name} (%{email})
+      payment_continues_html: Betalningen fortsätter i en ny flik. Om den inte öppnades kan du <a target="_blank" rel="noopener">fortsätta till betalningen</a>.
+      card_error_title: Ett fel uppstod när transaktionen behandlades
+      not_charged: Du har inte debiterats. Ladda om sidan och försök igen.
+    _purchase_gate:
+      select_tickets: Välj biljetter
+      monthly_donors_html: Du måste vara månadsgivare till %{link} för att boka biljetter till det här evenemanget.
+      monthly_donors_signed_out_html: Du måste vara inloggad och månadsgivare till %{link} för att boka biljetter till det här evenemanget.
+      members_only_html: Du måste vara medlem i aktiviteten %{link} för att boka biljetter till det här evenemanget.
+      members_only_signed_out_html: Du måste vara inloggad och medlem i aktiviteten %{link} för att boka biljetter till det här evenemanget.
+      sign_in: Logga in
+      become_a_member: Bli medlem
+      apply: Ansök
+    _started:
+      recording: Se en inspelning av det här evenemanget som började %{date} 🍿
+      started_ago: Det här evenemanget började för %{time} sedan
+    _suggested_donation:
+      add_to_dandelion: Lägg till en donation till Dandelion
+      modal_title: Vill du lägga till en donation på %{amount}?
+      close: Stäng
+      about_dandelion: Dandelion är en del av ett ideellt arbetarkooperativ. Vi tar inga plattformsavgifter utan förlitar oss i stället på generositeten hos människor som du.
+      small_donation: Vill du lägga till en liten donation för att hjälpa oss hålla plattformen igång?
+      donate_nothing: Donera ingenting
+      donate_another: Donera ett annat belopp
+      donate_amount: Donera %{amount}
+      add_to: Lägg till en donation till %{name}
+      minimum: "(minst %{amount})"

@@ -1,0 +1,146 @@
+es:
+  helpers:
+    gatherings_helper:
+      processed_via_dandelion: "(%{amount} procesados a través de Dandelion)"
+    access_control:
+      no_access: No tienes acceso a esa página
+      sign_in_required: Regístrate o inicia sesión para continuar
+      membership_required: Debes ser miembro de ese encuentro para acceder a esa página
+    accounts_helper:
+      bot: Nuestros sistemas creen que eres un bot. Prueba con otro dispositivo o navegador, o escribe a %{email} si sigues teniendo problemas.
+      email_required: Indica una dirección de correo electrónico
+      not_saved_html: <strong>Vaya.</strong> Unos errores han impedido guardar la cuenta.
+      created_html: <strong>¡Genial!</strong> Tu cuenta se ha creado correctamente.
+      on_the_list: ¡Listo, estás en la lista!
+      already_registered: Ya hay una cuenta registrada con ese correo electrónico. Puedes pedir un código de inicio de sesión más abajo.
+    almanac_helper:
+      moon:
+        new_moon: Luna nueva
+        waxing_crescent: Luna creciente
+        first_quarter: Cuarto creciente
+        waxing_gibbous: Gibosa creciente
+        full_moon: Luna llena
+        waning_gibbous: Gibosa menguante
+        last_quarter: Cuarto menguante
+        waning_crescent: Luna menguante
+    events_helper:
+      columns:
+        activity: Actividad
+        buttons: Botones
+        checked_in: Con check-in
+        coordinator: Coordinador
+        date: Fecha
+        donations: Donaciones
+        facebook_event: Evento de Facebook
+        facilitators: Facilitadores
+        feedback: Opiniones
+        local_group: Grupo local
+        name: Nombre
+        organiser: Organizador
+        profit: Beneficio
+        profit_including_donations_after_allocations: Beneficio incluidas las donaciones tras las asignaciones
+        profit_less_donations_after_allocations: Beneficio sin donaciones tras las asignaciones
+        profit_less_donations_before_allocations: Beneficio sin donaciones antes de las asignaciones
+        remaining_to_be_paid: Pendiente de pago
+        revenue_reported_by_dandelion: Ingresos según Dandelion
+        revenue_reported_by_stripe: Ingresos según Stripe
+        stripe_fees: Comisiones de Stripe
+        tags: Etiquetas
+        ticket_revenue: Ingresos por entradas
+        ticket_revenue_to_organisation: Ingresos por entradas para la organización
+        ticket_revenue_to_revenue_sharer: Ingresos por entradas para quien comparte ingresos
+        tickets_sold: Entradas vendidas
+        views: Visitas
+        allocated_to_organiser: Asignado al organizador
+        remaining_to_organiser: Pendiente para el organizador
+        allocated_to_coordinator: Asignado al coordinador
+        remaining_to_coordinator: Pendiente para el coordinador
+        allocated_to_category_steward: Asignado al responsable de categoría
+        remaining_to_category_steward: Pendiente para el responsable de categoría
+        allocated_to_social_media: Asignado a redes sociales
+        remaining_to_social_media: Pendiente para redes sociales
+      ical_starts: 'Empieza %{name}'
+      revenue_reported_by_dandelion: Ingresos según Dandelion
+      revenue_reported_by_stripe: Ingresos según Stripe
+      profit_less_donations_before_allocations: Beneficio sin donaciones, antes de las asignaciones
+      profit_less_donations_after_allocations: Beneficio sin donaciones, tras las asignaciones
+      profit_including_donations_after_allocations: Beneficio incluidas las donaciones, tras las asignaciones
+    helpers:
+      pagination_models:
+        charge:
+          one: cargo
+          other: cargos
+        ticket:
+          one: entrada
+          other: entradas
+        person:
+          one: persona
+          other: personas
+        donation:
+          one: donación
+          other: donaciones
+        order:
+          one: pedido
+          other: pedidos
+        application:
+          one: solicitud
+          other: solicitudes
+      pagination_none: No se han encontrado %{things}
+      pagination_one_html: Mostrando <b>1</b> %{thing}
+      pagination_all_html: Mostrando <b>todos los %{total}</b> %{things}
+      pagination_page_html: Mostrando %{things} <b>%{from} - %{to}</b> de <b>%{total}</b> en total
+      not_attended: No asististe a ese evento
+      already_left_feedback: Ya has dejado tu opinión sobre ese evento
+    markup_helpers:
+      show_transcript: Mostrar transcripción
+    sign_in:
+      link_invalid: Ese enlace de inicio de sesión ya no es válido. Inicia sesión de nuevo.
+      site_admin_no_link: Los administradores del sitio inician sesión con una contraseña o un código de inicio de sesión, no con un enlace enviado por correo. Inicia sesión para continuar.
+      code_invalid: Ese código de inicio de sesión ya no es válido. Pide uno nuevo.
+      signed_in_with_code: Has iniciado sesión con un código
+      signed_in_via_link: Has iniciado sesión con un enlace
+      confirmed_elsewhere: Se ha confirmado tu correo electrónico. Se confirmó desde un navegador distinto del que creó esta cuenta, así que hemos cerrado la sesión en los demás navegadores y hemos cambiado su contraseña, su clave de API y su clave de calendario.
+      confirmed_elsewhere_providers:
+        one: Se ha confirmado tu correo electrónico. Se confirmó desde un navegador distinto del que creó esta cuenta, así que hemos cerrado la sesión en los demás navegadores y hemos cambiado su contraseña, su clave de API y su clave de calendario. %{providers} estaba conectado a esta cuenta antes de confirmar su correo electrónico, así que lo hemos desconectado. Si fuiste tú, vuelve a conectarlo desde los ajustes de tu cuenta.
+        other: Se ha confirmado tu correo electrónico. Se confirmó desde un navegador distinto del que creó esta cuenta, así que hemos cerrado la sesión en los demás navegadores y hemos cambiado su contraseña, su clave de API y su clave de calendario. %{providers} estaban conectados a esta cuenta antes de confirmar su correo electrónico, así que los hemos desconectado. Si fuiste tú, vuelve a conectarlos desde los ajustes de tu cuenta.
+      code_emailed: Te hemos enviado por correo un código de inicio de sesión para confirmar que eres tú. %{notice}
+    subgroups_helper:
+      csv_emailed: Recibirás el CSV por correo electrónico en breve.
+      followers_importing: Los seguidores se añadirán en breve. Actualiza la página para ver el progreso.
+      created: '%{kind}: creado correctamente.'
+      saved: '%{kind}: guardado correctamente.'
+      error_saving: 'Se ha producido un error al guardar: %{kind}'
+      already_following: 'Esa persona ya sigue: %{kind}'
+      unsubscribed: Te has dado de baja de %{name}.
+    stripe_connect_helper:
+      link_expired: Ese enlace de conexión de Stripe ya se ha usado o ha caducado. Intenta conectar de nuevo.
+    stats_helper:
+      account_organisation_caches: Cachés de organizaciones de la cuenta
+      account_organisation_caches_description: organisation_ids_cache, organisation_ids_public_cache, subscribed_organisation_ids_cache y unsubscribed_organisation_ids_cache de cada cuenta frente a sus organisationships, y organisationships duplicadas
+      event_co_hosts: Coanfitriones del evento
+      event_co_hosts_description: cohosts_ids_cache de cada evento frente a sus cohostships
+      event_hosts: Anfitriones del evento
+      event_hosts_description: hosts_ids_cache de cada evento frente a su organización y a cohosts_ids_cache
+      hinted_by_code: Indicado por el código
+      beside_filtered_index: Junto a un índice filtrado
+      ttl_at_field_value: en el valor del campo
+      ttl_hours:
+        one: '%{count} hora'
+        other: '%{count} horas'
+      ttl_days:
+        one: '%{count} día'
+        other: '%{count} días'
+      ttl_months:
+        one: '%{count} mes (~%{days} días)'
+        other: '%{count} meses (~%{days} días)'
+      short_minutes: '%{count} min'
+      short_hours: '%{count} h'
+      short_days: '%{count} d'
+      short_years: '%{count} a'
+      duration_ms: '%{value} ms'
+      duration_s: '%{value} s'
+      duration_min: '%{value} min'
+      duration_h: '%{value} h'
+      ruby_info: El Ruby con el que se ejecuta la app
+    date_helpers:
+      starts: Empieza el %{date}

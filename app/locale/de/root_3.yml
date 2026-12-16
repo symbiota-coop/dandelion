@@ -1,0 +1,125 @@
+de:
+  root:
+    dandelion_vs_luma:
+      strapline_html: Die 5 wichtigsten Gründe, sich für <strong class="gradient-text">Dandelion statt Luma</strong> zu entscheiden
+      hero_intro: Darum entscheiden sich Veranstalter für eine gebührenfreie, genossenschaftlich betriebene Alternative mit transparentem Reputationssystem.
+      list_an_event: Veranstaltung eintragen
+      see_all_features: Alle Funktionen ansehen
+      why_switching: Warum Veranstalter wechseln
+      ready: Bereit für den Wechsel?
+      join: Werden Sie Teil einer wachsenden Community von Veranstaltern, die seelenvolle, partizipative und regenerative Veranstaltungen schaffen, auf einer Plattform, die Menschen vor Profit stellt.
+      reason_1_title: Keine Plattformgebühren, niemals
+      reason_1_desc: Luma erhebt auf kostenpflichtige Tickets eine Plattformgebühr von 5 % oder verlangt 59 $ im Monat, um sie zu entfernen. Bei Dandelion gibt es keine Plattformgebühren, Punkt. Sie zahlen nur, was der Zahlungsdienstleister berechnet. So landet mehr Geld direkt bei Ihnen und Ihrer Veranstaltung.
+      reason_1_detail: Als gemeinnützige Arbeitergenossenschaft müssen wir keine Gebühren abschöpfen, um Investoren zufriedenzustellen.
+      reason_2_title: Reputation, Feedback und KI-Zusammenfassungen
+      reason_2_desc: Bei Dandelion sind die Bewertungen der Teilnehmenden öffentlich und bauen für Sie als Veranstalter eine sichtbare Reputation auf, und KI-gestützte Zusammenfassungen machen aus Ihrem Feedback konkrete Erkenntnisse. Auch Luma hat Feedback, aber es ist verborgen und baut keine Reputation auf.
+      reason_2_detail: Ein transparentes Reputationssystem, das Teilnehmenden hilft, großartige Veranstalter zu finden, und Ihnen hilft, sich stetig zu verbessern.
+      reason_3_title: Banner in voller Breite
+      reason_3_desc: Dandelion verleiht Ihren Veranstaltungen die visuelle Wirkung, die sie verdienen, mit Bannerbildern in voller Breite, die Ihre Veranstaltungsseite hervorstechen lassen. Bei Luma ist Ihr Bildmaterial auf eine kleine Box am Seitenanfang beschränkt.
+      reason_3_detail: Der erste Eindruck zählt. Ein beeindruckendes Banner in voller Breite stimmt auf Ihre Veranstaltung ein, bevor die Teilnehmenden ein einziges Wort gelesen haben.
+      reason_4_title: Betrieben von einer Arbeitergenossenschaft, nicht von Risikokapital
+      reason_4_desc: 'Luma ist ein von Risikokapital finanziertes Startup, das Renditen für Investoren erwirtschaften muss. Dandelion gehört den Menschen, die es entwickeln, und wird von ihnen betrieben: einer gemeinnützigen Arbeitergenossenschaft mit Sitz im Vereinigten Königreich. Unsere Interessen decken sich mit Ihren: die bestmögliche Plattform für Veranstalter zu schaffen.'
+      reason_4_detail: Wir werden die Plattform nie "enshittifizieren", aufdringliche Werbung einbauen oder Wachstumskennzahlen auf Kosten unserer Mission nachjagen.
+      reason_5_title: Fair Source und offene Daten
+      reason_5_desc: 'Luma ist eine geschlossene Plattform. Der Code von Dandelion ist Fair Source und Veranstaltungen werden auch auf ATProto veröffentlicht, sodass Ihre Inhalte nicht in einem abgeschotteten Garten eingesperrt sind. Gleichzeitig nimmt Dandelion den Datenschutz ernst: Wir sind sicherheitsgeprüft und vollständig DSGVO-konform.'
+      reason_5_detail: Sie können nachvollziehen, wie die Plattform funktioniert, und Ihre Veranstaltungen leben im offenen Web, nicht nur im Silo eines einzelnen Unternehmens.
+    donate:
+      thanks_html: <mark>Vielen herzlichen Dank für Ihre Spende!</mark> 🎉
+      thanks_body: Jeder Beitrag, egal wie groß, hilft uns, diese genossenschaftlich betriebene Plattform weiterzuentwickeln. Danke, dass Sie an Dandelion glauben!
+      monthly_html: Danke für Ihren <a href="https://billing.stripe.com/p/login/14kg1O9HD49fg2kcMM">monatlichen Beitrag</a> an Dandelion!
+    error:
+      title: Hoppla! Etwas ist schiefgelaufen.
+      apology: Wir entschuldigen uns für die Unannehmlichkeiten. Wir melden uns, sobald wir eine Lösung haben.
+    not_found:
+      title: Hmm, diese Seite konnten wir nicht finden.
+      try_search_html: Möchten Sie es vielleicht mit der <a href="/search">Suche</a> versuchen?
+    features:
+      strapline_html: Die Plattform für <strong class="gradient-text">Veranstaltungen, die zählen</strong>
+      hero_intro_html: Betrieben von einer gemeinnützigen Arbeitergenossenschaft.<br class="d-lg-none"> Keine Plattformgebühren.
+      list_an_event: Veranstaltung eintragen
+      explore_events: Veranstaltungen entdecken
+      compare: Dandelion und Luma vergleichen
+      events_heading: Veranstaltungen & Ticketing
+      events_sub: Alles, was Sie brauchen, um Ihre Veranstaltungen einzutragen, zu verwalten und Tickets dafür zu verkaufen.
+      gatherings_heading: Gemeinsam gestaltete Zusammenkünfte
+      gatherings_sub: Werkzeuge für partizipative Veranstaltungen, zu denen alle beitragen.
+      orgs_heading: Organisationen & Community
+      orgs_sub: Lassen Sie Ihre Community wachsen und halten Sie alle auf dem Laufenden.
+      values_heading: Auf Werten aufgebaut, nicht auf Risikokapital
+      cta_heading: Wofür möchten Sie Menschen zusammenbringen?
+      cta_body: Werden Sie Teil einer wachsenden Community von Veranstaltern, die seelenvolle, partizipative und regenerative Veranstaltungen schaffen.
+      video_title: So erstellen Sie eine Veranstaltung auf Dandelion
+      item_1_title: Veranstaltungseinträge
+      item_1_desc: Erstellen Sie ansprechende Veranstaltungsseiten mit Bildern, Beschreibungen, Orten und allen Details, die Teilnehmende brauchen.
+      item_2_title: Flexibles Ticketing
+      item_2_desc: Bieten Sie kostenlose, kostenpflichtige, spendenbasierte oder Pay-what-you-feel-Tickets an, mit Kapazitätsgrenzen, Wartelisten und Rabattcodes.
+      item_3_title: Mehrere Zahlungsoptionen
+      item_3_desc: Nehmen Sie Zahlungen über Stripe, Mollie, PayPal, GoCardless, Open Collective oder Kryptowährung an.
+      item_4_title: Check-in-Scanner
+      item_4_desc: Checken Sie Personen mit einem mobilen Scanner ein. Teilen Sie einen Check-in-Link mit Helfenden, ohne ihnen vollen Administratorzugriff zu geben.
+      item_5_title: Feedback & Bewertungen
+      item_5_desc: Sammeln Sie Feedback nach der Veranstaltung mit KI-gestützten Zusammenfassungen, um Ihre Reputation aufzubauen und künftige Veranstaltungen zu verbessern.
+      item_6_title: Intelligente Empfehlungen
+      item_6_desc: Erhalten Sie personalisierte Vorschläge für Veranstaltungen und Menschen, basierend auf Ihrem Teilnahmeverlauf und Ihren Verbindungen in der Community.
+      item_7_title: Räume für Zusammenkünfte
+      item_7_desc: Erstellen Sie eigene Räume mit offenem Zugang, Zugang auf Bewerbung oder nur auf Einladung.
+      item_8_title: Programme
+      item_8_desc: Gestalten Sie gemeinsam Programme im Unconference-Stil, zu denen Teilnehmende Sitzungen beisteuern können.
+      item_9_title: Dienstpläne
+      item_9_desc: Organisieren Sie Schichten von Freiwilligen, damit die Arbeit zur Durchführung Ihrer Zusammenkunft fair verteilt wird.
+      item_10_title: Teams
+      item_10_desc: Erstellen Sie Kanäle, um verschiedene Aspekte der Zusammenkunft zu organisieren, von der Logistik bis zum Programm.
+      item_11_title: Wählen & Zahlen
+      item_11_desc: Richten Sie Beitragsstufen ein, damit Teilnehmende ihre Stufe wählen und zu den gemeinsamen Kosten beitragen können.
+      item_12_title: Inventar & Budget
+      item_12_desc: Verfolgen Sie gemeinsame Ressourcen, Ausrüstung und Budgets transparent mit allen Organisatoren.
+      item_13_title: Organisationsprofile
+      item_13_desc: Erstellen Sie ein öffentliches Profil für Ihre Organisation mit Veranstaltungen, Mitgliedern und einer individuellen Startseite.
+      item_14_title: Aktivitäten
+      item_14_desc: Bündeln Sie Gruppen ähnlicher Veranstaltungen. Beschränken Sie den Zugang mit Bewerbungsformularen, um Ihr Publikum zusammenzustellen.
+      item_15_title: Lokalgruppen
+      item_15_desc: Erreichen Sie Teilnehmende in der Nähe Ihrer Veranstaltungen über lokale Community-Gruppen.
+      item_16_title: E-Mail-Kampagnen
+      item_16_desc: Senden Sie gezielte E-Mails an Ihre Teilnehmenden und Community-Mitglieder direkt von der Plattform aus.
+      item_17_title: Analysen & Statistiken
+      item_17_desc: Behalten Sie Ticketverkäufe, Einnahmen, Teilnahme und andere wichtige Kennzahlen auf einen Blick im Auge.
+      item_18_title: Einbettbare Widgets
+      item_18_desc: Betten Sie Veranstaltungslisten oder Ticketformulare mit automatisch skalierenden Iframes in Ihre eigene Website ein.
+      item_19_title: Keine Plattformgebühren
+      item_19_desc: Wir behalten keinen Anteil der Ticketverkäufe ein. Sie zahlen nur den Zahlungsdienstleister.
+      item_20_title: Betrieben von einer Arbeitergenossenschaft
+      item_20_desc: Die Plattform gehört den Menschen, die sie entwickeln und pflegen, und wird von ihnen betrieben.
+      item_21_title: Fair Source & offene Daten
+      item_21_desc: Unser Code ist Fair Source, und Veranstaltungen werden auch auf ATProto veröffentlicht.
+    home_not_signed_in:
+      find_and_host: Finden und veranstalten Sie
+      regenerative: regenerative
+      events_and_gatherings: Veranstaltungen und gemeinsam gestaltete Zusammenkünfte
+      learn_html: <a href="/docs/events#creating-an-event">Sehen Sie sich das einminütige Anleitungsvideo an</a> oder <a href="/docs/gatherings">erfahren Sie mehr über Zusammenkünfte</a>
+      list_an_event: Veranstaltung eintragen
+      features: Funktionen
+    home_signed_in:
+      your_upcoming: Ihre bevorstehenden Veranstaltungen
+      upcoming_birthdays: Bevorstehende Geburtstage
+      all_birthdays_html: <a href="/birthdays">Alle Geburtstage &rarr;</a>
+      ical_feed: iCal-Feed
+    referrals:
+      title: Empfehlungsprämien
+      intro: Wir belohnen Sie dafür, dass Organisationen mit Dandelion beginnen!
+      share: Teilen Sie unten Ihren Empfehlungslink, und Sie werden automatisch als Empfehler eingetragen (als der Grund, warum eine Organisation zu Dandelion gekommen ist). Alternativ können neue Organisationen Sie in den Organisationseinstellungen unter „Alles andere“ manuell als Empfehler auswählen.
+      your_link: Ihr Empfehlungslink
+      copy: Kopieren
+      reward_explainer: Sobald eine Organisation Spenden in Höhe von %{reward} an Dandelion generiert hat, können Sie eine Prämie von %{reward} einfordern. Unten sehen Sie die Organisationen, die Sie als Empfehler angegeben haben, samt einem Fortschrittsbalken zur Prämie.
+    search:
+      ai_search_html: KI-Suche für vergangene und künftige Veranstaltungen. <br class="d-sm-none">
+      precise_html: Genaue Suchoptionen ansehen &rarr;
+      events: Veranstaltungen
+      people: Personen
+      organisations: Organisationen
+      gatherings: Zusammenkünfte
+    _intro_tour:
+      hi: "Hallo %{name}!"
+      welcome: Willkommen bei Dandelion!
+      newsfeed: Hier ist der Newsfeed, in dem Sie Aktivitäten sehen, die für Sie relevant sind
+      upcoming: Hier sehen Sie Ihre bevorstehenden Veranstaltungen
+      first_event: Zeit, Ihre erste Veranstaltung zu finden!

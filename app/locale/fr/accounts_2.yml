@@ -1,0 +1,54 @@
+fr:
+  accounts:
+    _star:
+      star: Ajouter aux favoris
+      starred: Favori
+    _table:
+      email: E-mail
+      phone: Téléphone
+      website: Site web
+      age: Âge
+      birthday: Anniversaire
+      gender: Genre
+      location: Lieu
+      last_active: Dernière activité
+      last_active_ago: "il y a %{time}"
+    _unhide:
+      private_html: Votre profil est actuellement privé et visible uniquement par vous. <a data-method="post" href="/accounts/unhide">Rendre mon profil public</a>
+    account:
+      upcoming_events: Événements à venir
+      upcoming_events_featuring: Événements à venir avec %{name} et les personnes que %{name} a mises en favori
+      private_sessions: Séances privées
+      feedback: Avis sur les événements de %{name}
+      organisations: Organisations
+      local_groups: Groupes locaux
+      activities: Activités
+      gatherings: Rassemblements
+      following: Abonnements
+      followers: Abonnés
+    api_key:
+      api_key: Clé d'API
+      api_key_intro_html: 'Votre clé d''API relie Dandelion à <a href="/docs/integrations">Zapier et aux assistants IA</a>. Toute personne qui la possède peut agir en votre nom, gardez-la donc secrète. Si quelqu''un d''autre peut l''avoir, remplacez-la : tout ce qui utilise l''ancienne cesse de fonctionner jusqu''à ce que vous lui donniez la nouvelle.'
+      replace_api_key_confirm: Remplacer votre clé d'API ? Tout ce qui utilise l'ancienne cessera de fonctionner.
+      replace_api_key: Remplacer la clé d'API
+      calendar_key: Clé de calendrier
+      calendar_key_intro_html: 'Votre clé de calendrier se trouve dans les liens de vos flux de calendrier, comme <a href="/events/my">vos événements</a> et <a href="/birthdays">les anniversaires</a>, afin que les applications de calendrier puissent les afficher. Toute personne qui la possède peut voir ces flux. Si quelqu''un d''autre peut l''avoir, remplacez-la : les calendriers abonnés à vos flux devront se réabonner.'
+      subscribe: "Pour vous abonner dans une application de calendrier, ajoutez l'un de ces liens :"
+      your_events: Vos événements
+      birthdays: Anniversaires
+      replace_calendar_key_confirm: Remplacer votre clé de calendrier ? Les calendriers abonnés à vos flux devront se réabonner.
+      replace_calendar_key: Remplacer la clé de calendrier
+    confirm_email:
+      signed_out: "Nous avons déconnecté les autres navigateurs, car l'adresse e-mail de ce compte n'a pas encore été confirmée. Si quelqu'un d'autre a pu créer ce compte, confirmez votre adresse e-mail : cela remplace aussi son mot de passe et déconnecte les comptes tels que Google qui étaient reliés auparavant, afin qu'ils ne puissent plus se reconnecter."
+      confirm_html: Confirmer que <strong>%{email}</strong> est votre adresse e-mail ?
+      confirm_button: Confirmer mon adresse e-mail
+      not_now: Pas maintenant
+    confirm_provider:
+      confirm_html: Relier le compte %{provider} <strong>%{nickname}</strong> à votre compte Dandelion (%{email}) ? Toute personne pouvant se connecter à ce compte %{provider} pourra se connecter à votre compte Dandelion.
+      connect: Relier
+      cancel: Annuler
+    delete:
+      only_admin: "Vous êtes le seul administrateur de ces rassemblements. Nommez un autre administrateur pour chacun, ou supprimez-le, avant de supprimer votre compte :"
+      instructions: Pour supprimer complètement votre compte, saisissez votre adresse e-mail (%{email}) dans le champ ci-dessous et cliquez sur « Supprimer le compte ».
+      email: E-mail
+      delete_account: Supprimer le compte

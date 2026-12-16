@@ -1,0 +1,6 @@
+de:
+  orders:
+    confirm_cancel:
+      confirm_html: Sind Sie sicher, dass Sie Ihre Zusage für <a href="%{path}">%{name}</a> stornieren möchten?
+      keep: Nein, meine Zusage behalten
+      cancel: Ja, meine Zusage stornieren

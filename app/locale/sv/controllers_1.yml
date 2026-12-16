@@ -1,0 +1,111 @@
+sv:
+  controllers:
+    accounts:
+      confirm_email_sent: Klicka på länken i mejlet för att bekräfta din e-postadress.
+      confirmation_link_invalid: Den bekräftelselänken är inte giltig. Be om en ny.
+      already_confirmed: Din e-postadress är redan bekräftad.
+      email_confirmed: Din e-postadress har bekräftats.
+      sign_in_with_ethereum: Logga in med Ethereum
+      no_account_for_email: Det finns inget konto registrerat med den e-postadressen.
+      sign_out_question: Logga ut från Dandelion i den här webbläsaren?
+      sign_out_button: Logga ut
+      oops: Hoppsan.
+      errors_prevented_save: Några fel gjorde att kontot inte kunde sparas.
+      change_password_code: Ange koden nedan för att ändra ditt lösenord.
+      password_not_changed_code: 'Ditt lösenord ändrades inte: ange koden nedan och ändra det sedan igen.'
+      enter_new_password: Ange ett nytt lösenord.
+      passwords_mismatch: Lösenorden matchade inte.
+      password_changed: Ditt lösenord har ändrats och andra webbläsare har loggats ut.
+      password_not_changed: 'Ditt lösenord ändrades inte: %{errors}.'
+      other_browsers_not_signed_out_code: 'Dina andra webbläsare loggades inte ut: ange koden nedan och logga sedan ut dem igen.'
+      other_browsers_signed_out: Dina andra webbläsare har loggats ut.
+      see_keys_code: Ange koden nedan för att se dina API- och kalendernycklar.
+      api_key_not_replaced_code: 'Din API-nyckel byttes inte ut: ange koden nedan och byt ut den sedan igen.'
+      api_key_replaced: Din API-nyckel har bytts ut. Allt som använder den gamla, som Zapier eller en AI-assistent, behöver den nya.
+      calendar_key_not_replaced_code: 'Din kalendernyckel byttes inte ut: ange koden nedan och byt ut den sedan igen.'
+      calendar_key_replaced: Din kalendernyckel har bytts ut. Kalendrar som prenumererar på dina flöden behöver prenumerera igen.
+      change_email_code: Ange koden nedan för att ändra din e-postadress.
+      email_not_changed_code: 'Din e-postadress ändrades inte: ange koden nedan och ändra den sedan igen.'
+      already_your_email: Det är redan din e-postadress.
+      email_changed: Din e-postadress har ändrats. Klicka på länken i mejlet vi skickade för att bekräfta din nya e-postadress.
+      email_not_changed: 'Din e-postadress ändrades inte: %{errors}.'
+      delete_account_code: Ange koden nedan för att ta bort ditt konto.
+      preferences_saved: Dina inställningar har sparats.
+      awesome: Toppen!
+      account_updated: Ditt konto har uppdaterats.
+      feedback_summary_once_per_day: Sammanfattningen av feedback kan bara uppdateras en gång per dag
+      feedback_summary_removed: Sammanfattningen av feedback har tagits bort.
+      profile_private: Den profilen är privat
+      disconnect_code: 'Inget kopplades bort: ange koden nedan och koppla sedan bort det igen.'
+      disconnected: Bortkopplad!
+      disconnect_failed: Bortkopplingen lyckades inte.
+      account_not_deleted_code: 'Ditt konto togs inte bort: ange koden nedan och ta sedan bort det igen.'
+      account_not_deleted: Ditt konto togs inte bort
+      account_deleted: Ditt konto har tagits bort
+      email_mismatch: E-postadressen du skrev matchade inte e-postadressen på det här kontot
+    accounts_pay:
+      description: Bidrag till Dandelion
+    activities:
+      feedback_summary_once_per_day: Sammanfattningen av feedback kan bara uppdateras en gång per dag
+      feedback_summary_removed: Sammanfattningen av feedback har tagits bort.
+      unsubscribe_question: Är du säker på att du vill avprenumerera %{email} från %{organisation}s aktivitet %{activity}?
+      unsubscribe_button: Ja, avprenumerera
+    activity_applications:
+      problem_saving: Det gick inte att spara ansökan
+      already_part: Du är redan med i den aktiviteten
+      csv_emailed: Du får CSV-filen via e-post inom kort.
+    auth:
+      too_many_wrong_passwords: För många felaktiga lösenord.
+      try_again_in: Du kan försöka med ditt lösenord igen om %{wait}, eller få en inloggningskod till din e-post nu.
+      hmm: Hmm.
+      problem_signing_in: Det blev ett problem när du skulle loggas in.
+      already_connected: Någon är redan kopplad till det kontot!
+      connect_code: Ange koden nedan för att koppla %{provider} och koppla det sedan igen.
+      signed_in: Inloggad!
+      not_connected_address_html: Den %{provider}-adressen, <strong>%{identity}</strong>, är inte kopplad till något Dandelion-konto än. Vi skapar ett nytt Dandelion-konto åt dig!
+      not_connected_account_html: Det %{provider}-kontot, <strong>%{identity}</strong>, är inte kopplat till något Dandelion-konto än. Vi skapar ett nytt Dandelion-konto åt dig!
+      connect_account_code: Ange koden nedan för att koppla ett konto och koppla det sedan igen.
+      connected: Kopplat!
+      error_connecting: Det blev ett fel när kontot skulle kopplas
+    carousels:
+      saved: Karusellen har sparats.
+    comments:
+      unsubscribe_question: Sluta skicka mejl till %{email} om svar på det här inlägget?
+      unsubscribe_button: Avprenumerera
+      unsubscribed: Du har avprenumererat från inlägget
+    daily:
+      title: '%{name} Daily'
+    discount_codes:
+      saved: Rabattkoden har sparats.
+    docs:
+      ask_title: Fråga DeepWiki
+      integrations_name: Zapier & MCP
+      page_title: '%{name} · Dokumentation'
+    event_boosts:
+      line_item_name: Lyft av evenemang för %{name}
+      line_item_description: '%{hours} h à %{amount}/h, med start %{start_time}'
+      error_creating: Det blev ett fel när lyftet skulle skapas.
+    event_feedbacks:
+      intro_event: Utifrån feedbacken för det här evenemanget finns här upp till 5 möjliga förbättringsområden
+      intro_facilitator: Utifrån feedback från det senaste året finns här upp till 5 möjliga förbättringsområden
+      title_for_account: Feedback på %{event} för %{account}
+      title: Feedback på %{event}
+      thanks: Tack för din feedback!
+    events:
+      my_calendar_name: Mina Dandelion-evenemang
+      no_permission_create: Du har inte behörighet att skapa evenemang för den här organisationen
+      error_saving: Det blev ett fel när evenemanget skulle sparas
+      on_demand: On demand
+      unsubscribe_discussion_question: Sluta skicka mejl om diskussionen om %{name}?
+      unsubscribe_button: Avprenumerera
+      unsubscribe_this_discussion_question: Sluta skicka mejl om den här diskussionen?
+      unsubscribed_from_discussion_of: Du har avprenumererat från diskussionen om %{name}
+      unsubscribed_from_discussion: Du har avprenumererat från diskussionen
+    events_admin:
+      saved: Evenemanget har sparats.
+      error_saving: Det blev ett fel när evenemanget skulle sparas.
+      cancelled: Evenemanget har ställts in.
+      deleted: Evenemanget har tagits bort.
+      error_saving_cohost: Det blev ett fel när medvärden skulle sparas.
+      feedback_email_resent: Feedbackmejlet har skickats igen.
+      feedback_emails_sending: Feedbackmejl skickas till alla berättigade deltagare.

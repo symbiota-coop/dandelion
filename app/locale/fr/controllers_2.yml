@@ -1,0 +1,143 @@
+fr:
+  controllers:
+    app:
+      og_desc: Trouvez et organisez des événements %{adjectives} et des rassemblements co-créés
+      upload_images_only: Seules les images peuvent être importées
+      upload_failed: Échec de l'importation
+      referral_claimed: Votre demande de récompense de parrainage a été envoyée, nous reviendrons vers vous très bientôt.
+      csv_too_big: "Ce CSV dépasse 5 Mo : découpez-le en fichiers plus petits"
+      features_title: Fonctionnalités
+      luma_title: Dandelion vs Luma
+      luma_og_desc: Voici pourquoi les organisateurs choisissent une alternative sans frais, gérée en coopérative, avec un système de réputation transparent
+    gatherings:
+      create_error: Des erreurs ont empêché la création du rassemblement
+      saved: Le rassemblement a été enregistré.
+      save_error: Des erreurs ont empêché l'enregistrement du rassemblement
+      deleted: Le rassemblement a été supprimé
+      unsubscribe_confirm: "Ne plus recevoir les e-mails de %{gathering} à l'adresse %{email} ?"
+      unsubscribe_button: Se désabonner
+      unsubscribed: "%{email} ne recevra plus d'e-mails de %{gathering}"
+      choices_saved: Vos choix ont été enregistrés
+      copy_needs_other_gathering: Vous devez être administrateur d'un autre rassemblement pour y copier celui-ci.
+      copy_choose_gathering: Veuillez choisir un rassemblement dont vous êtes administrateur.
+    icons:
+      invalid_date: Format de mois ou de jour invalide
+    inventory:
+      item_save_error_html: "<strong>Oups.</strong> Des erreurs ont empêché l'enregistrement de l'article."
+      inventory_item_save_error_html: "<strong>Oups.</strong> Des erreurs ont empêché l'enregistrement de l'article d'inventaire."
+    library:
+      books_title: Livres
+      films_title: Films
+    local_groups:
+      unsubscribe_confirm: "Voulez-vous vraiment désabonner %{email} du groupe local %{local_group} de %{organisation} ?"
+      unsubscribe_button: Oui, me désabonner
+    mapplications:
+      og_desc: "%{gathering} est en cours de co-création sur Dandelion"
+      account_save_error_html: "<strong>Oups.</strong> Des erreurs ont empêché l'enregistrement du compte."
+      already_member: Vous faites déjà partie de ce rassemblement
+      already_applied: Vous avez déjà postulé à ce rassemblement
+      save_error: Un problème est survenu lors de l'enregistrement de la candidature
+    members:
+      og_desc: "%{gathering} est en cours de co-création sur Dandelion"
+      sign_in: Connectez-vous pour continuer
+      account_save_error_html: "<strong>Oups.</strong> Des erreurs ont empêché l'enregistrement du compte."
+      already_member: Vous faites déjà partie de ce rassemblement
+      only_admin: "Vous êtes le seul administrateur de %{gathering} : nommez un autre administrateur avant de partir"
+      left: Vous avez quitté %{gathering}
+      out_of_invitations: Vous n'avez plus d'invitations
+      already_a_member: Cette personne est déjà membre du rassemblement
+      needs_another_admin_unadmin: Le rassemblement a besoin d'un autre administrateur avant que son seul administrateur puisse être retiré de ce rôle
+      needs_another_admin_remove: Le rassemblement a besoin d'un autre administrateur avant que son seul administrateur puisse être retiré
+    messages:
+      cant_message_yourself: Vous ne pouvez pas vous envoyer de message
+    options:
+      option_save_error_html: "<strong>Oups.</strong> Des erreurs ont empêché l'enregistrement de l'option."
+      optionship_save_error_html: "<strong>Oups.</strong> Des erreurs ont empêché l'enregistrement du choix de l'option."
+    orders:
+      confirmation_title: Confirmation de commande pour %{event}
+      resale_pending: Quelqu'un est en train d'acheter la place de ce billet, il ne peut donc pas être retiré de la revente
+    orders_admin:
+      tickets_resent: Les billets de la commande ont été renvoyés.
+      order_buyer_deleted: L'acheteur de la commande a supprimé son compte, il n'y a donc personne à qui envoyer les billets.
+      transferred: La commande a été transférée.
+      ticket_resent: Le billet a été renvoyé.
+      ticket_buyer_deleted: L'acheteur du billet a supprimé son compte, il n'y a donc personne à qui envoyer le billet.
+      ticket_updated: Le billet a été mis à jour.
+      ticket_update_error: Une erreur s'est produite lors de la mise à jour du billet.
+      change_ticket_title: Modifier le nom ou l'e-mail
+    organisations:
+      save_error: Une erreur s'est produite lors de l'enregistrement de l'organisation.
+      featured: À la une
+      unsubscribe_confirm: Voulez-vous vraiment désabonner %{email} de %{organisation} ?
+      unsubscribe_button: Oui, me désabonner
+      unsubscribed: "%{email} a été désabonné de %{organisation}."
+    organisations_admin:
+      saved: L'organisation a été enregistrée.
+      save_error: Une erreur s'est produite lors de l'enregistrement de l'organisation.
+      deleted: L'organisation a été supprimée
+      name_mismatch: Le nom saisi ne correspond pas au nom de l'organisation
+      settings_saved: Vos paramètres ont été enregistrés.
+      settings_error: Une erreur s'est produite lors de l'enregistrement de vos paramètres.
+      ical_feeds_saved: Vos flux iCal ont été enregistrés et seront synchronisés en arrière-plan.
+      ical_settings_saved: Les paramètres de vos flux iCal ont été enregistrés.
+      already_following: Cette personne suit déjà l'organisation
+      tier_error: Une erreur s'est produite lors de l'enregistrement du palier.
+      csv_coming: Vous recevrez bientôt le CSV par e-mail.
+      followers_importing: Les abonnés seront ajoutés sous peu. Actualisez la page pour suivre la progression.
+      feedback_summary_once_per_day: Le résumé des avis ne peut être actualisé qu'une fois par jour
+      feedback_summary_removed: Résumé des avis supprimé.
+    organisations_atproto:
+      connected: Connecté à Bluesky/ATProto !
+      invalid_credentials: Identifiants Bluesky/ATProto invalides. Veuillez vérifier votre identifiant et votre mot de passe d'application.
+      disconnected: Déconnecté de Bluesky/ATProto
+    organisations_pay:
+      contribution_description: Contribution à Dandelion
+    organisations_stripe_connect:
+      security_check_failed: La connexion à Stripe a échoué lors du contrôle de sécurité. Veuillez réessayer.
+      cancelled: La connexion à Stripe a été annulée
+      connected: Connecté !
+      organisation_error: Une erreur s'est produite lors de la connexion de votre organisation
+      connected_to: "Connecté à %{organisation} !"
+      account_error: Une erreur s'est produite lors de la connexion de votre compte
+    pmails:
+      saved: La newsletter a été enregistrée. Prévisualisez-la et envoyez-la avec les boutons ci-dessous.
+      duplicated: La newsletter a été dupliquée.
+      test_sent: Test envoyé.
+      already_sent: Cette newsletter a déjà été envoyée.
+      sent: Envoyée !
+      scheduled: Programmée !
+      choose_send_time: Veuillez choisir une date et une heure d'envoi différé.
+    pmails_public:
+      there: à vous
+      view_your_profile: Voir votre profil
+    private_sessions:
+      index_title: Séances privées
+      offer_title: Proposer une séance privée
+      created: La séance privée a été créée.
+      save_error: Une erreur s'est produite lors de l'enregistrement de la séance privée
+      edit_title: Modifier %{title}
+      edit_modal_title: Modifier la séance privée
+      saved: La séance privée a été enregistrée.
+      sign_in_to_vouch: Inscrivez-vous ou connectez-vous pour recommander cette séance
+      vouched: Merci pour votre recommandation.
+      testimonial_saved: Votre témoignage a été enregistré.
+      vouch_error: "Votre recommandation n'a pas pu être enregistrée : %{errors}"
+      vouch_removed: Votre recommandation a été retirée.
+      deleted: La séance privée a été supprimée.
+    rotas:
+      rota_save_error_html: "<strong>Oups.</strong> Des erreurs ont empêché l'enregistrement du planning."
+      slot_save_error_html: "<strong>Oups.</strong> Des erreurs ont empêché l'enregistrement du créneau."
+      shift_save_error: Une erreur s'est produite lors de l'enregistrement du créneau
+    rpayments:
+      save_error: Une erreur s'est produite lors de l'enregistrement du paiement
+      edit_title: Modifier le paiement
+    teams:
+      teamship_save_error_html: "<strong>Oups.</strong> Des erreurs ont empêché l'enregistrement de l'appartenance à l'équipe."
+      subscribed: Vous recevrez désormais des notifications par e-mail pour les nouveaux messages de %{team}
+      unsubscribe_confirm: Ne plus recevoir les e-mails de %{team} à l'adresse %{email} ?
+      unsubscribe_button: Se désabonner
+      unsubscribed: C'est noté ! Vous ne recevrez plus d'e-mails de %{team}
+    timetables:
+      timetable_save_error_html: "<strong>Oups.</strong> Des erreurs ont empêché l'enregistrement du programme."
+      tactivity_create_error: Une erreur s'est produite lors de la création de l'activité
+      tactivity_save_error: Une erreur s'est produite lors de l'enregistrement de l'activité

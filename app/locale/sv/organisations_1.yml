@@ -1,0 +1,121 @@
+sv:
+  organisations:
+    _activities:
+      create: Skapa en aktivitet
+      show_inactive:
+        one: Visa %{count} inaktiv aktivitet
+        other: Visa %{count} inaktiva aktiviteter
+      inactive: Inaktiva aktiviteter
+      show_locked:
+        one: Visa %{count} låst aktivitet
+        other: Visa %{count} låsta aktiviteter
+      locked: Låsta aktiviteter
+    _add:
+      search: Sök organisationer
+      add: Lägg till %{role}
+      remove: Ta bort %{role}
+    _buttons:
+      credit: "%{amount} i tillgodohavande"
+      connected_to_account: "Kopplad till %{name}s Stripe-konto (id: %{id})"
+      connected_to_stripe: "Kopplad till Stripe (id: %{id})"
+      disconnect: Koppla från
+      connect: Anslut Stripe
+    _carousel_buttons:
+      location: Plats
+      anywhere: Var som helst
+      online: Online
+    _event_manager:
+      admin: Administratör
+      event_manager: Evenemangsansvarig
+    _events:
+      none: Inga evenemang
+      see_all: Se alla evenemang
+    _events_block:
+      all_events: Alla evenemang
+      create: Skapa ett evenemang
+      submit: Skicka in ett evenemang för granskning
+    _events_block_placeholder:
+      all_events: Alla evenemang
+      create: Skapa ett evenemang
+      submit: Skicka in ett evenemang för granskning
+    _events_search_form:
+      between: Evenemang mellan
+      and: och
+      containing: som innehåller ordet
+      near: nära
+      event_type: Typ av evenemang
+      search: Sök
+      online: Online
+      in_person: På plats
+      members_events: Medlemmarnas evenemang
+    _local_groups:
+      create: Skapa en lokalgrupp
+    _monthly_donation:
+      per_month: "%{amount}/månad"
+      via: via %{method}
+      since: sedan %{date}
+      annual: Betalas årligen
+    _nav:
+      view_html: <i class="bi bi-flag-fill"></i> Visa organisation
+      settings_html: <i class="bi bi-gear-fill"></i> Inställningar
+      followers_html: <i class="bi bi-people-fill"></i> Följare <span class="badge text-bg-primary">%{count}</span>
+      events_html: <i class="bi bi-calendar-event"></i> Evenemang
+      event_stats_html: <i class="bi bi-bar-chart-line-fill"></i> Evenemangsstatistik
+      create_event_html: <i class="bi bi-plus-square-fill"></i> Skapa ett evenemang
+      orders_html: <i class="bi bi-cart-fill"></i> Beställningar
+      discount_codes_html: <i class="bi bi-terminal"></i> Rabattkoder
+      feedback_html: <i class="bi bi-chat-left-quote"></i> Feedback
+      ical_html: <i class="bi bi-calendar-plus"></i> iCal-synk
+      bluesky_html: <i class="bi bi-bluesky"></i> Bluesky/ATProto
+      mailer_html: <i class="bi bi-envelope-fill"></i> Nyhetsbrev
+      activities: Aktiviteter
+      local_groups: Lokalgrupper
+      carousels: Karuseller
+      tiers: Nivåer
+      welcome_emails: Välkomstmejl
+      bans: Avstängningar
+      audience_stats: Publikstatistik
+      contribute: Bidra
+      delete: Ta bort organisation
+    _notes:
+      notes: Anteckningar
+      save: Spara anteckningar
+    _organisationship:
+      follow: Följ
+      following: Följer
+      following_email_html: Följer med e-postuppdateringar <i class="bi bi-envelope-fill"></i>
+      unfollow: Sluta följa
+      follow_email_html: Följ med e-postuppdateringar <i class="bi bi-envelope-fill"></i>
+      tooltip_following: Du följer den här organisationen men får inte dess mejl. Klicka för att ändra
+      tooltip_following_email: Du följer den här organisationen och får dess mejl. Klicka för att ändra
+      tooltip_follow: Följ den här organisationen och få dess mejl
+      submit: Skicka in ett evenemang för granskning
+      create: Skapa ett evenemang
+      receiving_feedback: Får feedback
+      not_receiving_feedback: Får inte feedback
+      showing: Visas på din profil
+      not_showing: Visas inte på din profil
+      tooltip_receiving: Som administratör får du feedback och notiser via mejl. Klicka för att sluta
+      tooltip_not_receiving: Som administratör får du inte feedback och notiser via mejl. Klicka för att börja
+      tooltip_showing: Den här organisationen visas på din offentliga profil. Klicka för att dölja den
+      tooltip_not_showing: Den här organisationen visas inte på din offentliga profil. Klicka för att visa den
+    _pay:
+      reminder: "Du använder %{label}, vilket innebär att vi inte kan samla in donationer till Dandelion vid betalningen. Vill du donera för din organisations räkning i stället, så att vi kan fortsätta vara donationsbaserade och reklamfria?"
+      special_feature: en särskild betalningsfunktion
+      help: Hjälp oss att fortsätta vara donationsbaserade och reklamfria.
+      suggested: Det föreslagna bidraget är %{percent} % av biljettförsäljningen per evenemang.
+      suggested_amount: föreslaget %{amount}
+      listed_html:
+        one: "%{name} har lagt upp %{count} evenemang och bidragit med %{paid} av %{suggested}."
+        other: "%{name} har lagt upp %{count} evenemang och bidragit med %{paid} av %{suggested}."
+      listed_balance_html:
+        one: "%{name} har lagt upp %{count} evenemang och bidragit med %{paid} av %{suggested}, vilket lämnar ett saldo på %{balance}."
+        other: "%{name} har lagt upp %{count} evenemang och bidragit med %{paid} av %{suggested}, vilket lämnar ett saldo på %{balance}."
+      card: Bidra med kort
+      not_now: Inte nu
+      auto_topup_card_html: Automatisk påfyllning är aktiverad med kort som slutar på %{last4}. <a data-method="post" href="%{url}">Klicka för att inaktivera</a>
+      auto_topup_html: Automatisk påfyllning är aktiverad. <a data-method="post" href="%{url}">Klicka för att inaktivera</a>
+      enable_topup: Spara tid genom att aktivera automatisk påfyllning
+      topup_explanation: När det föreslagna bidraget överstiger %{amount} eller du hamnar under %{percent} % av det föreslagna beloppet fyller vi på upp till 100 %, och donationerna går alltid till din organisation.
+    _search_event_tags:
+      tagged: taggade

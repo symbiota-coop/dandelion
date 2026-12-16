@@ -1,0 +1,32 @@
+es:
+  event_boosts:
+    boosts:
+      boost_this_event: Destacar este evento
+      read_more: Más información sobre los destacados
+      start_at: Empieza a las
+      start_on_hour: La hora de inicio debe ser en punto
+      hours: Horas
+      amount_per_hour: Importe por hora
+      minimum: Mínimo de %{amount} por hora
+      total_html: 'Total: <strong><span id="event-boost-total">%{total}</span></strong>'
+      buy_boost: Comprar destacado
+      boosts: Destacados
+      hour: Hora
+      boost: Destacado
+      pool_total: Total del fondo
+      share: Cuota
+      share_tooltip: Corresponde a la probabilidad de que el evento se muestre en el espacio destacado de la parte superior del listado público de eventos sin filtrar
+      impressions: Impresiones
+      impressions_tooltip: Cuántas veces se mostró realmente este evento en el espacio destacado
+      to_time: hasta las %{time}
+      no_boosts: Aún no hay destacados
+      boost_history: Historial de destacados
+      when: Cuándo
+      hours_column: Horas
+      rate: Tarifa
+      total: Total
+      status: Estado
+      boosted_at: Destacado el
+      per_hour: "%{amount}/hora"
+      by: por %{name}
+      error_creating: "Se ha producido un error al crear el destacado."

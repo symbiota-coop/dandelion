@@ -1,0 +1,146 @@
+de:
+  helpers:
+    gatherings_helper:
+      processed_via_dandelion: "(%{amount} über Dandelion abgewickelt)"
+    access_control:
+      no_access: Sie haben keinen Zugriff auf diese Seite
+      sign_in_required: Bitte registrieren Sie sich oder melden Sie sich an, um fortzufahren
+      membership_required: Sie müssen Mitglied dieser Zusammenkunft sein, um auf diese Seite zuzugreifen
+    accounts_helper:
+      bot: Unsere Systeme halten Sie für einen Bot. Bitte versuchen Sie es mit einem anderen Gerät oder Browser oder schreiben Sie an %{email}, falls weiterhin Probleme auftreten.
+      email_required: Bitte geben Sie eine E-Mail-Adresse an
+      not_saved_html: <strong>Hoppla.</strong> Aufgrund von Fehlern konnte das Konto nicht gespeichert werden.
+      created_html: <strong>Super!</strong> Ihr Konto wurde erfolgreich erstellt.
+      on_the_list: OK, Sie stehen auf der Liste!
+      already_registered: Unter dieser E-Mail-Adresse ist bereits ein Konto registriert. Sie können unten einen Anmeldecode anfordern.
+    almanac_helper:
+      moon:
+        new_moon: Neumond
+        waxing_crescent: Zunehmende Sichel
+        first_quarter: Erstes Viertel
+        waxing_gibbous: Zunehmender Mond
+        full_moon: Vollmond
+        waning_gibbous: Abnehmender Mond
+        last_quarter: Letztes Viertel
+        waning_crescent: Abnehmende Sichel
+    events_helper:
+      columns:
+        activity: Aktivität
+        buttons: Buttons
+        checked_in: Eingecheckt
+        coordinator: Koordinator
+        date: Datum
+        donations: Spenden
+        facebook_event: Facebook-Veranstaltung
+        facilitators: Facilitators
+        feedback: Feedback
+        local_group: Lokalgruppe
+        name: Name
+        organiser: Organisator
+        profit: Gewinn
+        profit_including_donations_after_allocations: Gewinn einschließlich Spenden nach Zuweisungen
+        profit_less_donations_after_allocations: Gewinn abzüglich Spenden nach Zuweisungen
+        profit_less_donations_before_allocations: Gewinn abzüglich Spenden vor Zuweisungen
+        remaining_to_be_paid: Noch zu zahlen
+        revenue_reported_by_dandelion: Von Dandelion gemeldeter Umsatz
+        revenue_reported_by_stripe: Von Stripe gemeldeter Umsatz
+        stripe_fees: Stripe-Gebühren
+        tags: Tags
+        ticket_revenue: Ticketumsatz
+        ticket_revenue_to_organisation: Ticketumsatz an die Organisation
+        ticket_revenue_to_revenue_sharer: Ticketumsatz an den Umsatzbeteiligten
+        tickets_sold: Verkaufte Tickets
+        views: Aufrufe
+        allocated_to_organiser: Dem Organisator zugewiesen
+        remaining_to_organiser: Verbleibend für den Organisator
+        allocated_to_coordinator: Dem Koordinator zugewiesen
+        remaining_to_coordinator: Verbleibend für den Koordinator
+        allocated_to_category_steward: Dem Kategorie-Verantwortlichen zugewiesen
+        remaining_to_category_steward: Verbleibend für den Kategorie-Verantwortlichen
+        allocated_to_social_media: Social Media zugewiesen
+        remaining_to_social_media: Verbleibend für Social Media
+      ical_starts: '%{name} beginnt'
+      revenue_reported_by_dandelion: Von Dandelion gemeldeter Umsatz
+      revenue_reported_by_stripe: Von Stripe gemeldeter Umsatz
+      profit_less_donations_before_allocations: Gewinn abzüglich Spenden, vor Zuweisungen
+      profit_less_donations_after_allocations: Gewinn abzüglich Spenden, nach Zuweisungen
+      profit_including_donations_after_allocations: Gewinn einschließlich Spenden, nach Zuweisungen
+    helpers:
+      pagination_models:
+        charge:
+          one: Abbuchung
+          other: Abbuchungen
+        ticket:
+          one: Ticket
+          other: Tickets
+        person:
+          one: Person
+          other: Personen
+        donation:
+          one: Spende
+          other: Spenden
+        order:
+          one: Bestellung
+          other: Bestellungen
+        application:
+          one: Bewerbung
+          other: Bewerbungen
+      pagination_none: Keine %{things} gefunden
+      pagination_one_html: Angezeigt wird <b>1</b> %{thing}
+      pagination_all_html: Angezeigt werden <b>alle %{total}</b> %{things}
+      pagination_page_html: Angezeigt werden %{things} <b>%{from} - %{to}</b> von insgesamt <b>%{total}</b>
+      not_attended: Sie haben an dieser Veranstaltung nicht teilgenommen!
+      already_left_feedback: Sie haben bereits Feedback zu dieser Veranstaltung hinterlassen
+    markup_helpers:
+      show_transcript: Transkript anzeigen
+    sign_in:
+      link_invalid: Dieser Anmeldelink ist nicht mehr gültig. Bitte melden Sie sich erneut an.
+      site_admin_no_link: Website-Administratoren melden sich mit einem Passwort oder einem Anmeldecode an, nicht über einen Link in einer E-Mail. Melden Sie sich an, um fortzufahren.
+      code_invalid: Dieser Anmeldecode ist nicht mehr gültig. Bitte fordern Sie einen neuen an.
+      signed_in_with_code: Mit einem Anmeldecode angemeldet
+      signed_in_via_link: Über einen Link angemeldet
+      confirmed_elsewhere: Ihre E-Mail-Adresse wurde bestätigt. Die Bestätigung erfolgte in einem anderen Browser als dem, mit dem dieses Konto eingerichtet wurde. Deshalb haben wir andere Browser abgemeldet und das Passwort, den API-Schlüssel und den Kalenderschlüssel des Kontos ersetzt.
+      confirmed_elsewhere_providers:
+        one: Ihre E-Mail-Adresse wurde bestätigt. Die Bestätigung erfolgte in einem anderen Browser als dem, mit dem dieses Konto eingerichtet wurde. Deshalb haben wir andere Browser abgemeldet und das Passwort, den API-Schlüssel und den Kalenderschlüssel des Kontos ersetzt. %{providers} war mit diesem Konto verbunden, bevor die E-Mail-Adresse bestätigt wurde, daher haben wir die Verbindung getrennt. Falls Sie das waren, verbinden Sie es erneut in Ihren Kontoeinstellungen.
+        other: Ihre E-Mail-Adresse wurde bestätigt. Die Bestätigung erfolgte in einem anderen Browser als dem, mit dem dieses Konto eingerichtet wurde. Deshalb haben wir andere Browser abgemeldet und das Passwort, den API-Schlüssel und den Kalenderschlüssel des Kontos ersetzt. %{providers} waren mit diesem Konto verbunden, bevor die E-Mail-Adresse bestätigt wurde, daher haben wir die Verbindungen getrennt. Falls Sie das waren, verbinden Sie sie erneut in Ihren Kontoeinstellungen.
+      code_emailed: Wir haben Ihnen einen Anmeldecode per E-Mail geschickt, um zu bestätigen, dass Sie es sind. %{notice}
+    subgroups_helper:
+      csv_emailed: Sie erhalten die CSV-Datei in Kürze per E-Mail.
+      followers_importing: Die Follower werden in Kürze hinzugefügt. Laden Sie die Seite neu, um den Fortschritt zu prüfen.
+      created: '%{kind} wurde erstellt.'
+      saved: '%{kind} wurde gespeichert.'
+      error_saving: 'Beim Speichern von %{kind} ist ein Fehler aufgetreten'
+      already_following: Diese Person folgt %{kind} bereits
+      unsubscribed: Sie wurden von %{name} abgemeldet.
+    stripe_connect_helper:
+      link_expired: Dieser Stripe-Verbindungslink wurde bereits verwendet oder ist abgelaufen. Bitte versuchen Sie erneut, die Verbindung herzustellen.
+    stats_helper:
+      account_organisation_caches: Organisations-Caches der Konten
+      account_organisation_caches_description: Die organisation_ids_cache, organisation_ids_public_cache, subscribed_organisation_ids_cache und unsubscribed_organisation_ids_cache jedes Kontos im Vergleich zu seinen Organisationsmitgliedschaften sowie doppelte Organisationsmitgliedschaften
+      event_co_hosts: Mitgastgeber von Veranstaltungen
+      event_co_hosts_description: Die cohosts_ids_cache jeder Veranstaltung im Vergleich zu ihren Mitgastgeberschaften
+      event_hosts: Gastgeber von Veranstaltungen
+      event_hosts_description: Die hosts_ids_cache jeder Veranstaltung im Vergleich zu ihrer Organisation und cohosts_ids_cache
+      hinted_by_code: Per Code mit Hint versehen
+      beside_filtered_index: Neben einem gefilterten Index
+      ttl_at_field_value: beim Feldwert
+      ttl_hours:
+        one: '%{count} Stunde'
+        other: '%{count} Stunden'
+      ttl_days:
+        one: '%{count} Tag'
+        other: '%{count} Tage'
+      ttl_months:
+        one: '%{count} Monat (~%{days} Tage)'
+        other: '%{count} Monate (~%{days} Tage)'
+      short_minutes: '%{count} Min.'
+      short_hours: '%{count} Std.'
+      short_days: '%{count} T.'
+      short_years: '%{count} J.'
+      duration_ms: '%{value} ms'
+      duration_s: '%{value} s'
+      duration_min: '%{value} Min.'
+      duration_h: '%{value} Std.'
+      ruby_info: Das Ruby, in dem die App läuft
+    date_helpers:
+      starts: Beginnt %{date}

@@ -25,14 +25,20 @@ class MessagesEmailTemplatesTest < ActiveSupport::TestCase
     test("#{name} email renders") { check_case(name, &block) }
   end
 
-  # Records the emails the block sends, and the templates rendered as it does
+  # Records the emails the block sends, and the templates rendered as it does, sending them once in each language
+  # (Translation::LOCALES), so a translation that breaks an email (a disabled %recipient.x% variable, a tag shown as
+  # text, a magic tag left in) fails here and not in someone's inbox
   def sent(&)
     render = EmailHelper.method(:render)
     spy = lambda do |template_name, **locals|
       @rendered << template_name.to_s
       render.call(template_name, **locals)
     end
-    @sent_emails += EmailHelper.stub(:render, spy) { recorded_emails(&) }
+    Translation::LOCALES.each_key do |locale|
+      emails = I18n.with_locale(locale) { EmailHelper.stub(:render, spy) { recorded_emails(&) } }
+      @sent_emails += emails.map { |email| [locale, email] }
+    end
+    @sent_emails.filter_map { |locale, email| email if locale == 'en' }
   end
 
   def check_case(name, &block)
@@ -40,11 +46,11 @@ class MessagesEmailTemplatesTest < ActiveSupport::TestCase
     @sent_emails = []
     instance_exec(&block)
     kase = self.class.cases[name]
-    emails = @sent_emails.select { |email| email.recipients.any? }
-    assert emails.any?, "#{name}: no email sent"
+    emails = @sent_emails.select { |_, email| email.recipients.any? }
+    Translation::LOCALES.each_key { |locale| assert emails.any? { |l, _| l == locale }, "#{name}: no email sent in #{locale}" }
     missing = kase[:renders] - @rendered
     assert_empty missing, "#{name}: didn't render #{missing.join(', ')}"
-    emails.each { |email| assert_email_built(email, name, unsubscribe: kase[:unsubscribe]) }
+    emails.each { |locale, email| assert_email_built(email, "#{name} (#{locale})", unsubscribe: kase[:unsubscribe]) }
   end
 
   PLACEHOLDERS = [
@@ -167,7 +173,8 @@ class MessagesEmailTemplatesTest < ActiveSupport::TestCase
   end
 
   email 'sign_in_code', renders: %i[sign_in_code] do
-    sent { attendee.send_sign_in_code }
+    # Sent once in each language: more often than RecipientLimit lets one address have a code
+    RecipientLimit.stub(:allow?, true) { sent { attendee.send_sign_in_code } }
   end
 
   email 'activation_notification', renders: %i[activation_notification] do
@@ -229,7 +236,7 @@ class MessagesEmailTemplatesTest < ActiveSupport::TestCase
   email 'feedback', renders: %i[feedback], unsubscribe: true do
     event_with_admin(feedback_questions: 'How was it?')
     free_order
-    sent { @event.send_feedback_requests_without_delay(:all) }
+    sent { @event.send_feedback_requests_without_delay(:all, true) } # force_all: sent once in each language
   end
 
   email 'event_feedback', renders: %i[event_feedback] do
@@ -464,7 +471,7 @@ class MessagesEmailTemplatesTest < ActiveSupport::TestCase
     post = @gathering.teams.find_by(name: 'General').posts.create!(account: member, subject: 'Rota')
     post.comments.create!(account: member, body: 'First thoughts')
     comment = post.comments.create!(account: @account, body: "Second\nthoughts")
-    sent { comment.send_comment_without_delay }
+    sent { comment.unset(:sent_at) && comment.send_comment_without_delay } # sent once in each language
   end
 
   # Admins and the founder
@@ -476,7 +483,7 @@ class MessagesEmailTemplatesTest < ActiveSupport::TestCase
       [low, { error: 'Mailgun is down' }].each do |result|
         MailgunDeliveryStats.stub(:fetch, result) { sent { MailgunDeliveryStats.check_and_notify } }
       end
-      assert_equal 2, @sent_emails.length
+      assert_equal 2 * Translation::LOCALES.size, @sent_emails.length
     end
   end
 
@@ -507,7 +514,7 @@ class MessagesEmailTemplatesTest < ActiveSupport::TestCase
     create_organisation(referrer: attendee)
     @organisation.organisation_contributions.create!(amount: 200, currency: 'EUR', payment_completed: true)
     sign_in_with_rack(attendee)
-    sent { post "/referrals/#{@organisation.id}/claim" }
+    sent { @organisation.unset(:reward_claimer_id) && post("/referrals/#{@organisation.id}/claim") } # sent once in each language
     assert last_response.redirect?
   end
 

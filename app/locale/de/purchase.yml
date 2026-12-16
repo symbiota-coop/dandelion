@@ -1,0 +1,55 @@
+de:
+  purchase:
+    _discounts:
+      apply_a_code: Code anwenden
+      remove: Entfernen
+      discount_applied: Rabatt angewendet
+      code_used_up: Der eingegebene Code ist aufgebraucht
+      code_not_valid: Der eingegebene Code ist ungültig
+      apply: Anwenden
+      no_membership_discounts: Mitgliedschaftsrabatte gelten für diese Veranstaltung nicht.
+      tier_discount: "%{name}-Rabatt"
+    _pay_with_evm:
+      pay_with: Mit %{name} bezahlen
+      qr_valora: "oder verwenden Sie diesen QR-Code mit Valora:"
+      qr_alt: QR-Code
+      manual_transaction: Sie führen eine manuelle Transaktion durch? Das Einfügen dieser Angaben ist einfacher, wenn Sie zuerst die Ansicht erweitern („Expand view“).
+      looking: Ihre Transaktion wird gesucht ...
+    _pay_with_opencollective:
+      title: Mit Open Collective bezahlen
+      looking: Ihre Transaktion wird gesucht ...
+    _purchase:
+      select_tickets: Tickets auswählen
+      total: Gesamt
+      credit: Guthaben
+      discount: Rabatt
+      balance: Restbetrag
+      register_for_free: Kostenlos anmelden
+      your_details: Ihre Angaben
+      signed_in_as: Angemeldet als %{name} (%{email})
+      payment_continues_html: Die Zahlung wird in einem neuen Tab fortgesetzt. Falls er sich nicht geöffnet hat, <a target="_blank" rel="noopener">fahren Sie mit der Zahlung fort</a>.
+      card_error_title: Bei der Verarbeitung der Transaktion ist ein Fehler aufgetreten
+      not_charged: Ihnen wurde nichts berechnet. Bitte laden Sie die Seite neu, um es erneut zu versuchen.
+    _purchase_gate:
+      select_tickets: Tickets auswählen
+      monthly_donors_html: Sie müssen monatlicher Spender von %{link} sein, um Tickets für diese Veranstaltung zu buchen.
+      monthly_donors_signed_out_html: Sie müssen angemeldet und monatlicher Spender von %{link} sein, um Tickets für diese Veranstaltung zu buchen.
+      members_only_html: Sie müssen Mitglied der Aktivität %{link} sein, um Tickets für diese Veranstaltung zu buchen.
+      members_only_signed_out_html: Sie müssen angemeldet und Mitglied der Aktivität %{link} sein, um Tickets für diese Veranstaltung zu buchen.
+      sign_in: Anmelden
+      become_a_member: Mitglied werden
+      apply: Bewerben
+    _started:
+      recording: Zugang zu einer Aufzeichnung dieser Veranstaltung, die am %{date} begann 🍿
+      started_ago: Diese Veranstaltung hat vor %{time} begonnen
+    _suggested_donation:
+      add_to_dandelion: Eine Spende an Dandelion hinzufügen
+      modal_title: Möchten Sie eine Spende von %{amount} hinzufügen?
+      close: Schließen
+      about_dandelion: Dandelion ist Teil einer gemeinnützigen Arbeitergenossenschaft. Wir erheben keine Plattformgebühren, sondern sind auf die Großzügigkeit von Menschen wie Ihnen angewiesen.
+      small_donation: Möchten Sie eine kleine Spende hinzufügen, damit wir die Plattform weiter betreiben können?
+      donate_nothing: Nichts spenden
+      donate_another: Anderen Betrag spenden
+      donate_amount: "%{amount} spenden"
+      add_to: Eine Spende an %{name} hinzufügen
+      minimum: "(mindestens %{amount})"

@@ -1,0 +1,68 @@
+sv:
+  organisations:
+    local_groups:
+      title: Lokalgrupper
+    orders:
+      search_between: Sök beställningar mellan
+      and: och
+      containing: som innehåller ordet
+      via_affiliate: via affiliate
+      deleted: Borttagen
+      search: Sök
+    organisation:
+      latest_newsletters: Senaste nyhetsbreven
+      events: Evenemang
+      activities: Aktiviteter
+      local_groups: Lokalgrupper
+      feedback: Feedback på evenemang av %{name}
+    organisations:
+      title: Organisationer
+      create: Skapa en organisation
+      following: Följer
+      admin: Administratör
+      search_organisations: Sök organisationer
+      search: Sök
+      blocks: Block
+      network: Nätverk
+      map: Karta
+      sort_by: Sortera efter
+      most_followers: Flest följare
+      most_recent: Senast skapade
+      network_help: Nodstorlek ~ antal följare, kanttjocklek ~ antal ömsesidiga följare.
+      not_following_html: Du följer inga organisationer än. <a href="/organisations">Bläddra bland alla organisationer</a>
+      not_admin_html: Du är inte administratör för någon organisation. <a href="/o/new">Skapa en organisation</a>
+    stats:
+      locations: Platser
+    payments:
+      _evm:
+        title: Krypto
+      _gocardless:
+        title: GoCardless
+        access_token_html: Gå till <code>Developers</code> &gt; <code>Create</code> &gt; <code>Access token</code> och skapa en åtkomsttoken med <code>Read-write access</code>
+        webhook_html: 'Gå till <code>Developers</code> &gt; <code>Create</code> &gt; <code>Webhook endpoint</code> och lägg till <span class="underline-dotted">%{url}</span>'
+        secret_html: (Vi rekommenderar att du lämnar <code>Secret (optional)</code> tomt och sedan kopierar den automatiskt genererade hemligheten på nästa skärm)
+        sync_failed: "Den senaste GoCardless-synkningen misslyckades: %{error}"
+      _mollie:
+        title: Mollie
+        api_key_html: Gå till <code>Developers</code> &gt; <code>API keys</code> i din <a href="https://my.mollie.com/dashboard/developers/api-keys">Mollie Dashboard</a> och kopiera den skarpa API-nyckeln.
+        methods_html: Aktivera de betalningsmetoder du vill ha på din <a href="https://my.mollie.com/dashboard/settings/profiles">webbplatsprofil</a> – köpare ser Mollies egen kassa med de metoderna.
+      _opencollective:
+        title: Open Collective
+        slug_html: Ange organisationens slug från din <a href="https://opencollective.com/">Open Collective</a>-URL – om URL:en till exempel är <code>https://opencollective.com/mystica</code> är sluggen <code>mystica</code>.
+        event_slug: Lägg sedan till Open Collective-evenemangets slug på varje Dandelion-evenemang för att visa Betala med Open Collective i kassan.
+      _patreon:
+        title: Patreon
+        setup_html: Gå till <a href="https://www.patreon.com/portal/registration/register-clients">Clients &amp; API Keys</a> i Patreons utvecklarportal, skapa en klient (ange %{base_uri} som <code>Redirect URIs</code>) och kopiera dess <code>Client ID</code>, <code>Client Secret</code> och <code>Creator's Refresh Token</code>.
+        nightly: Varje natt registrerar Dandelion personer med aktiva Patreon-löften som månatliga givare.
+        sync_failed: "Den senaste Patreon-synkningen misslyckades: %{error}"
+      _paypal:
+        title: PayPal
+        setup_html: Skapa en app under <code>Apps &amp; Credentials</code> i <a href="https://developer.paypal.com/dashboard/applications/live">PayPal Developer Dashboard</a> och kopiera det skarpa klient-ID:t och hemligheten.
+      _stripe:
+        title: Stripe
+        revenue_sharing: Använder intäktsdelning
+        connected_to_account: "Kopplad till %{name}s Stripe-konto"
+        connected_to_stripe: Kopplad till Stripe
+        id: "(id: %{id})"
+        disconnect: Koppla från
+        connect: Koppla Stripe

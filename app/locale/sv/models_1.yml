@@ -1,0 +1,313 @@
+sv:
+  models:
+    account:
+      pronoun_his: sin
+      pronoun_her: sin
+      pronoun_their: sin
+    activity:
+      new_hint_locked: Gör aktiviteten synlig endast för administratörer
+      new_hint_thank_you_message: Visas för sökande efter att de har ansökt
+      new_hint_extra_info_for_application_form: Visas överst i ansökningsformuläret
+      new_hint_extra_info_for_acceptance_email: Ingår i e-postmeddelandet till antagna sökande
+      label_privacy: Åtkomst
+      label_email: Kontakt-e-post
+      label_slug: URL
+      label_hide_image: Be inte om foto
+      label_hide_location: Be inte om plats
+      label_hide_date_of_birth: Be inte om födelsedatum
+      label_hide_gender: Be inte om kön
+      privacy_open: Vem som helst kan gå med
+      privacy_closed: Man måste ansöka för att gå med
+      privacy_secret: Endast med inbjudan
+      csv_export_subject: CSV-export från Dandelion
+    activity_application:
+      application_subject: Ansökan till %{activity_name}
+      accepted_subject: Du har blivit antagen till %{activity_name}
+    carousel:
+      new_hint_weeks: Visa evenemang upp till så här många veckor framåt
+      label_button: Visa knapp
+      label_hidden: Dölj karusell
+    cohostship:
+      organisation_is_already_the_host: är redan värd
+      image_must_be_at_least_992px_wide: måste vara minst 992 px bred
+      image_must_be_more_wide_than_high: måste vara bredare än den är hög
+      image_is_not_supported_or_corrupted: stöds inte eller är skadad
+    comment:
+      body_cannot_be_a_duplicate: får inte vara en dubblett
+      label_force: Skicka till personer som har avregistrerat sig från e-post från Dandelion (använd med försiktighet!)
+      mapplication_subject: "%{name}s ansökan"
+      reply_subject: 'Sv: %{subject}'
+    discount_code:
+      percentage_discount_or_fixed_discount_must_be_present: eller fast rabatt måste anges
+      percentage_discount_cannot_be_present_if_there_is_a: får inte anges om det finns en fast rabatt
+      percentage_discount_must_be_positive: måste vara positiv
+      percentage_discount_must_be_less_or_equal_to_100: får vara högst 100 %
+      fixed_discount_currency_must_be_present_if_there_is_a: måste anges om det finns ett fast rabattbelopp
+      fixed_discount_amount_must_be_positive: måste vara positivt
+      maximum_uses_must_be_at_least_1_or_blank: måste vara minst 1, eller tomt för obegränsad användning
+      new_hint_description: Privat beskrivning, synlig endast för administratörer
+      new_hint_maximum_uses: Det högsta antal gånger som koden kan användas. Lämna tomt för obegränsad användning
+      new_hint_percentage_discount: Procentrabatten som ges på beställningen, t.ex. 50 för 50 %
+      new_hint_fixed_discount_amount: Den fasta rabatten som ges på beställningen, t.ex. 10 för 10 £
+      new_hint_filter: Ge bara rabatt på biljettyper vars namn innehåller dessa ord. Separera flera ord med kommatecken
+    donation:
+      amount_minimum_is_0_01: lägsta belopp är 0,01
+      amount_is_insufficient: är för lågt
+    event_boost:
+      event_must_be_live: måste vara publicerat
+      event_must_be_publicly_visible: måste vara offentligt synligt
+      start_time_must_be_on_the_hour: måste vara på en hel timme
+      start_time_must_be_this_hour_or_later: måste vara denna timme eller senare
+      status_pending_payment: Väntar på betalning
+      status_active_now: Aktiv nu
+      status_upcoming: Kommande
+      status_ended: Avslutad
+      hourly_amount_must_be_at_least: måste vara minst %{amount}
+    event_feedback:
+      response_cannot_be_set_when_feedback_is_anonymous: kan inte anges när feedbacken är anonym och inte offentligt synlig
+      already_has_your_feedback: har redan din feedback
+      anonymous: Anonym
+      response_subject: '%{organisation_name} svarade på din feedback om %{event_name}'
+      destroyed_subject: '%{name} tog bort feedback om %{event_name}'
+    event_session:
+      start_time_must_be_after_event_start_time: måste vara efter evenemangets starttid
+      end_time_must_be_before_event_end_time: måste vara före evenemangets sluttid
+      end_time_must_be_after_the_start_time: måste vara efter starttiden
+    follow:
+      followee_cannot_be_the_same_as_follower: får inte vara samma som följaren
+    gathering:
+      fixed_threshold_cannot_be_negative: får inte vara negativt
+      member_limit_must_be_positive: måste vara positivt
+      stripe_sk_must_start_with_sk: måste börja med sk_
+      stripe_pk_must_start_with_pk: måste börja med pk_
+      stripe_sk_must_be_present_if_stripe_public_key: måste anges om Stripes publika nyckel anges
+      image_is_not_supported_or_corrupted: stöds inte eller är skadad
+      welcome_email_default: "<p>Hej %recipient.firstname%,</p>\n\n<p>Du är nu medlem i [gathering_name] på Dandelion.</p>\n\n<p>\n  [sign_in_details]\n</p>"
+      filter_payment: Betalning
+      filter_paid_something: Har betalat något
+      filter_paid_nothing: Har inte betalat något
+      filter_balance: Saldo
+      filter_more_to_pay: Har mer att betala
+      filter_no_more_to_pay: Har inget mer att betala
+      filter_overpaid: Har betalat för mycket
+      filter_shifts: Pass
+      filter_with_shifts: Med pass
+      filter_without_shifts: Utan pass
+      filter_shift_points: Passpoäng
+      filter_sufficient_points: Tillräckligt med passpoäng
+      filter_insufficient_points: Otillräckligt med passpoäng
+      filter_teams: Team
+      filter_with_teams: Med team
+      filter_without_teams: Utan team
+      filter_with_option: Med %{option}
+      filter_without_option: Utan %{option}
+      filter_gender: Kön
+      filter_women: Kvinnor
+      filter_men: Män
+      filter_other_genders: Andra kön
+      filter_unknown_gender: Kön ej angivet
+      filter_admins: Administratörer
+      filter_threshold: Föreslår magiskt tal
+    inventory_item:
+      label_name: Föremålets namn
+    local_group:
+      geometry_must_be_a_geojson_polygon_or_multipolygon: måste vara en GeoJSON-polygon eller multipolygon
+      geometry_is_invalid_unable_to_create_valid_polygons: är ogiltig – det gick inte att skapa giltiga polygoner
+      geometry_is_not_a_valid_shape_check_for: är inte en giltig form (kontrollera korsande kanter och oslutna ringar)
+      label_slug: URL
+      label_hide_members: Dölj medlemskarta
+      new_hint_geometry: Godtar en GeoJSON-polygon eller multipolygon skapad via https://geojson.io/ (kopiera och klistra in innehållet i rutan till höger)
+    membership:
+      shared_with_admins: Sammankomstens administratörer
+      shared_with_members: Alla i sammankomsten
+      gathering_is_full: är full
+      welcome_subject: Du är nu medlem i %{gathering_name}
+    message:
+      messenger_is_not_able_to_message: kan inte skicka meddelanden
+      messengee_cant_be_yourself: kan inte vara du själv
+      rate_limit: Du skickar meddelanden för snabbt. Vänta lite innan du skickar fler. Om du behöver nå många personer, använd i stället verktygen för ditt evenemang eller din organisation.
+      email_subject: '[Dandelion] Meddelande från %{name}'
+    notification:
+      type_not_found: hittades inte
+      applied: '%{account_name} ansökte'
+      commented_on_application: '%{account_name} kommenterade %{application_owner_name}s ansökan'
+      commented_replied: '%{account_name} svarade på %{post_subject}'
+      commented_started_thread: '%{account_name} startade en tråd, %{post_subject}'
+      created_event: '%{organisation_name} skapade evenemanget %{event_name}'
+      created_event_with_when: '%{organisation_name} skapade evenemanget %{event_name}, %{when}'
+      created_gathering: '%{account_name} skapade sammankomsten'
+      created_inventory_item: '%{account_name} lade till föremålet %{inventory_item_name}'
+      created_inventory_item_anonymous: Någon lade till föremålet %{inventory_item_name}
+      created_option: '%{account_name} skapade alternativet %{option_name}'
+      created_order: '%{account_name} ska på %{event_name}'
+      created_organisation: '%{account_name} skapade organisationen %{organisation_name}'
+      created_organisation_anonymous: En ny organisation, %{organisation_name}, skapades
+      created_payment: '%{account_name} gjorde en betalning på %{amount}'
+      created_profile: '%{account_name} gick med i Dandelion!'
+      created_rota: '%{account_name} skapade schemat %{rota_name}'
+      created_spend: '%{account_name} spenderade %{amount} på %{spend_item}'
+      created_tactivity: '%{account_name} föreslog aktiviteten %{tactivity_name} i %{timetable_name}'
+      created_team: '%{account_name} skapade teamet %{team_name}'
+      created_timetable: '%{account_name} skapade schemat %{timetable_name}'
+      interested_in_tactivity: '%{account_name} är intresserad av %{tactivity_name}'
+      joined_gathering_accepted: '%{account_name} blev antagen'
+      joined_gathering_accepted_by: '%{account_name} blev antagen av %{processed_by_name}'
+      joined_gathering_added_by: '%{account_name} lades till av %{added_by_name}'
+      joined_gathering_joined: '%{account_name} gick med i sammankomsten'
+      joined_team: '%{account_name} gick med i teamet %{team_name}'
+      left_feedback: '%{account_name} lämnade feedback om %{event_name}'
+      left_feedback_no_event: '%{account_name} lämnade feedback om ett evenemang'
+      left_gathering: '%{account_name} är inte längre medlem'
+      link_view_activity: Visa aktivitet
+      link_view_applications: Visa ansökningar
+      link_view_budget: Visa budget
+      link_view_event: Visa evenemang
+      link_view_gathering: Visa sammankomst
+      link_view_inventory: Visa inventarier
+      link_view_members: Visa medlemmar
+      link_view_options: Visa alternativ
+      link_view_organisation: Visa organisation
+      link_view_post: Visa inlägg
+      link_view_profile: Visa profil
+      link_view_rotas: Visa scheman
+      link_view_team: Visa team
+      link_view_timetable: Visa schema
+      made_admin: '%{account_name} gjordes till administratör av %{admin_status_changed_by_name}'
+      mapplication_removed: '%{account_name}s ansökan togs bort'
+      reacted_to_a_comment: '%{account_name} reagerade med %{reaction} på %{commenter_name}s kommentar i %{post_subject}'
+      scheduled_tactivity: '%{scheduled_by_name} schemalade aktiviteten %{tactivity_name}'
+      scheduled_tactivity_anonymous: Aktiviteten %{tactivity_name} schemalades
+      signed_up_to_a_shift: '%{account_name} anmälde sig till ett pass i %{rota_name}'
+      starred_event: '%{account_name} stjärnmärkte evenemanget %{event_name}'
+      unadmined: '%{account_name} fråntogs administratörsrollen av %{admin_status_changed_by_name}'
+      unscheduled_tactivity: '%{scheduled_by_name} avschemalade aktiviteten %{tactivity_name}'
+      unscheduled_tactivity_anonymous: Aktiviteten %{tactivity_name} avschemalades
+      updated_event: '%{organisation_name} uppdaterade evenemanget %{event_name}'
+      updated_event_with_when: '%{organisation_name} uppdaterade evenemanget %{event_name}, %{when}'
+      updated_profile: '%{account_name} uppdaterade %{account_pronoun} profil'
+    option:
+      label_split_cost: Dela kostnaden mellan deltagarna
+    optionship:
+      option_is_full: är full
+    order:
+      receipt_title: KVITTO PÅ DONATION
+      receipt_no: Kvittonr
+      receipt_date_of_payment: Betalningsdatum
+      receipt_received_from: Mottaget från
+      receipt_payment_reference: Betalningsreferens
+      receipt_description: Beskrivning
+      receipt_amount: Belopp
+      receipt_donation_line: "Donation till Dandelion\nGjord med en beställning för %{event_name} (%{url})"
+      receipt_total_received: Totalt mottaget
+      receipt_thank_you: Tack för att du stöder Dandelion.
+    organisation:
+      ticket_email_title_default: '[ticket_or_tickets] till [event_name]'
+      recording_email_title_default: Inspelning av [event_name]
+      reminder_email_title_default: Påminnelse om [event_name]
+      feedback_email_title_default: Feedback på [event_name]
+      csv_export_subject: CSV-export från Dandelion
+      ticket_email_greeting_default: "<p>Hej [firstname],</p>\n<p>Tack för din bokning till [event_name], [event_when] [at_event_location_if_not_online]. [tickets_are] bifogas.</p>"
+      recording_email_greeting_default: "<p>Hej [firstname],</p>\n<p>Tack för att du köpte inspelningen av [event_name], [event_when] [at_event_location_if_not_online].</p>"
+      feedback_email_body_default: "<p>Hej [firstname],</p>\n<p>Tack för att du deltog i [event_name].</p>\n<p>Har du en minut att <a href=\"[feedback_url]\">besöka den här sidan och ge oss feedback på evenemanget</a>, så att vi kan fortsätta förbättras?</p>\n<p>Med tack,<br>[organisation_name]</p>"
+      reminder_email_body_default: "<p>Hej [firstname],</p>\n  <p>Bara en påminnelse om att [event_name] snart är här.</p>\n  <p>\n    Du bör ha fått ett bekräftelsemejl med din biljett eller dina biljetter strax efter köpet. (Om du inte hittar något i inkorgen, titta i skräpposten.)\n  </p>\n  [key_information_again]"
+    organisation_tier:
+      label_gc_plan_id: GoCardless-plan-ID
+    pmail:
+      to_option_is_not_permitted: är inte tillåtet
+      event_must_belong_to_the_same_organisation: måste tillhöra samma organisation
+      link_params_cannot_contain_spaces: får inte innehålla mellanslag
+      cannot_contain_a_link_token_link_token: får inte innehålla en länktoken (link_token= eller sign_in_token=)
+      to_option_is_invalid: är ogiltigt
+      base_this_mail_cannot_be_duplicated_because_its: Det här nyhetsbrevet kan inte dupliceras eftersom dess biljettgrupp inte längre finns.
+      base_this_mail_cannot_be_duplicated_because_its_x: Det här nyhetsbrevet kan inte dupliceras eftersom dess biljettyp inte längre finns.
+      new_hint_link_params: 'Till exempel: utm_source=newsletter&utm_medium=email&utm_campaign=launch'
+      new_hint_preview_text: Visas bredvid ämnesraden i vissa e-postprogram
+      label_to_option: Till
+      label_event_id: Utesluta personer som deltar i det här evenemanget
+      label_activity_id: Utesluta personer som deltar i kommande evenemang i den här aktiviteten
+      label_local_group_id: Utesluta personer i den här lokalgruppen
+      label_link_params: Parametrar att lägga till i länkar
+      firstname_fallback: du
+      view_your_profile: Visa din profil
+      activate_your_account: Aktivera ditt konto
+      signal_message: "Nytt meddelande om %{name}\n\nLäs meddelandet '%{subject}' på %{url}"
+    pmail_link:
+      url_is_invalid: är ogiltig
+      url_cannot_contain_a_link_token: får inte innehålla en länktoken
+    private_session:
+      duration_or_range_must_be_more_than_0_minutes: måste vara mer än 0 minuter
+      price_or_range_must_not_be_below_0: får inte vara under 0
+      duration_or_range_must_go_from_the_lower_to_the: måste gå från det lägre till det högre talet
+      price_or_range_must_go_from_the_lower_to_the: måste gå från det lägre till det högre talet
+      duration_or_range_must_give_the_lower_number_of_a: måste ange det lägre talet i ett intervall
+      price_or_range_must_give_both_ends_of_a_range: måste ange båda ändarna av ett intervall
+      price_or_range_must_be_a_price_or_a_range: måste vara ett pris eller ett intervall, inte båda
+      duration_or_range_must_be_a_number_of_minutes_like: måste vara ett antal minuter, som 60, eller ett intervall, som 60-90
+      price_or_range_must_be_a_number_like_60_or: måste vara ett tal, som 60, eller ett intervall, som 40-80
+      label_title: Sessionens namn
+      label_slug: URL
+      label_delivery: På plats eller online
+      label_duration_or_range: Längd (minuter)
+      label_price_or_range: Pris
+      label_max_participants: Högsta antal personer
+      label_secret: Hemlig
+      new_hint_slug: Endast små bokstäver, siffror och bindestreck (inga mellanslag)
+      new_hint_how_to_book: Din e-postadress, ditt telefonnummer eller din bokningslänk, och sådant som folk bör veta när de bokar
+      new_hint_description: Vad som händer under en session, vem den passar och sådant som folk bör veta i förväg
+      new_hint_location: 'Var du erbjuder den: en ort eller ett område räcker'
+      new_hint_max_participants: 1 för enskilda sessioner, eller det högsta antal du tar emot samtidigt. Lämna tomt om det inte finns något tak
+      new_hint_duration_or_range: Ett antal minuter, som 60, eller ett intervall, som 60-90
+      new_hint_price_or_range: Ett pris, som 60, eller en glidande skala, som 40-80
+      new_hint_image: 'Kvadratiska bilder fungerar bäst: bilder i andra format beskärs till en kvadrat. Använder som standard din profilbild'
+      new_hint_secret: 'Utelämnas från listan över privata sessioner och från din profil: bara personer med länken ser den'
+      delivery_in_person: På plats
+      delivery_online: Online
+      delivery_either: På plats eller online
+      duration_label: '%{duration} min'
+      group_size_label: Upp till %{max} personer
+    shift:
+      account_must_be_a_member_of_the_same: måste vara medlem i samma sammankomst
+      label_rslot_id: Tidslucka
+    spend:
+      label_amount: Kostnad
+      label_account_id: Betalat av
+    tactivity:
+      space_must_belong_to_the_same_timetable: måste tillhöra samma schema
+      tslot_must_belong_to_the_same_timetable: måste tillhöra samma schema
+      label_name: Aktivitetens namn
+      label_tslot_id: Tidslucka
+    ticket:
+      price_must_be_a_number: måste vara ett tal
+      price_is_too_low: är för lågt
+      ticket_type_is_full: är full
+      ticket_type_is_not_available_as_sales_have_ended: är inte tillgänglig eftersom försäljningen har avslutats
+      ticket_type_is_not_available_to_someone_donating_this: är inte tillgänglig för någon som donerar detta belopp
+      email_error: '- %{error}'
+    ticket_group:
+      event_cannot_be_changed: kan inte ändras
+      capacity_must_not_be_0: får inte vara < 0
+    ticket_type:
+      slots_add_on: 0 platser (tillägg, räknas inte mot kapaciteten)
+      slots_standard: 1 plats (standard)
+      slots_couple: 2 platser (par)
+      event_cannot_be_changed: kan inte ändras
+      range_min_must_not_be_0: får inte vara < 0
+      range_max_must_not_be_0: får inte vara < 0
+      range_max_must_be_range_min: måste vara > intervallets lägsta värde
+      price_must_not_be_0: får inte vara < 0
+      quantity_must_not_be_0: får inte vara < 0
+      max_quantity_per_transaction_must_not_be_0: får inte vara < 0
+      slots_must_not_be_0: får inte vara < 0
+    ticket_type_waitship:
+      base_ticket_type_waitlists_are_not_enabled_for: Väntelistor för biljettyper är inte aktiverade för det här evenemanget.
+      base_sales_are_closed_for_this_ticket: Försäljningen av den här biljetten har stängts.
+      base_this_ticket_type_is_not_sold_out: Den här biljettypen är inte slutsåld.
+      waitlist_subject: Ny registrering på väntelistan för %{event_name}
+    timetable:
+      new_hint_scheduling_by_all: Som standard kan bara administratörer schemalägga aktiviteter
+      label_scheduling_by_all: Låt alla medlemmar schemalägga aktiviteter
+    verdict:
+      type_is_restricted_by_gathering_proposing_delay: begränsas av gathering.proposing_delay
+      type_requires_a_reason: kräver en anledning
+    waitship:
+      waitlist_subject: Ny registrering på väntelistan för %{event_name}

@@ -1,0 +1,59 @@
+fr:
+  gatherings:
+    copy:
+      lead: Copiez les programmes, plannings et options d'un rassemblement vers un autre.
+      select: "Sélectionnez le rassemblement vers lequel copier :"
+      gathering: Rassemblement
+      copy: Copier
+    gathering:
+      welcome: Bienvenue à %{name} !
+      online_now: En ligne maintenant
+      ago: "il y a %{time}"
+      hidden_from_sidebar: Masqué dans la barre latérale
+      showing_in_sidebar: Affiché dans la barre latérale
+      copy: Copier
+      only_admin: "Vous êtes le seul administrateur : nommez un autre administrateur avant de partir"
+      leave: Quitter le rassemblement
+      leave_confirm: Voulez-vous vraiment quitter le rassemblement ?
+    gatherings:
+      title: Rassemblements
+      create: Créer un rassemblement
+      my_gatherings: Mes rassemblements
+      search_gatherings: Rechercher des rassemblements
+      search: Rechercher
+      blocks: Blocs
+      map: Carte
+      sort_by: Trier par
+      most_recent: Créés le plus récemment
+      most_members: Plus de membres
+      none_yet_html: Vous n'êtes dans aucun rassemblement pour l'instant. <a href="/gatherings">Parcourir tous les rassemblements</a>
+    join:
+      preview: Aperçu du formulaire d'adhésion (vous êtes déjà membre de %{name})
+      full: "%{name} est maintenant complet, les %{limit} places étant prises"
+      join: Rejoindre
+      confirm_not_robot: "Veuillez confirmer que vous n'êtes pas un robot"
+    members:
+      search_members: Rechercher des membres
+      any: "%{label} (tous)"
+      search: Rechercher
+      details: Détails
+      pictures: Photos
+      dietary_requirements: Régimes alimentaires
+      map: Carte
+      add_member: Ajouter un membre
+      invitations_remaining:
+        one: "%{count} invitation restante"
+        other: "%{count} invitations restantes"
+      email: E-mail
+      csv: CSV
+      name: Nom
+      no_dietary_requirements: Aucun régime alimentaire
+    sharing:
+      lead: Que souhaitez-vous partager avec %{name} ?
+      privacy: Les paramètres de confidentialité de votre profil s'appliquent toujours. Ici, vous pouvez partager davantage avec ce rassemblement uniquement.
+      open: Toute personne disposant du lien peut rejoindre ce rassemblement, ses membres peuvent donc inclure des personnes que vous ne connaissez pas.
+      no_one_else: Personne d'autre
+      profile_option: Seulement les personnes auxquelles votre profil le montre (%{level})
+      not_added_html: 'Vous n''en avez pas ajouté : <a href="/accounts/edit">modifiez votre profil</a>'
+      location_note: Affichée comme une zone sur la carte des membres, pas votre adresse
+      save: Enregistrer

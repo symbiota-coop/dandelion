@@ -1,0 +1,146 @@
+fr:
+  helpers:
+    gatherings_helper:
+      processed_via_dandelion: "(%{amount} traités via Dandelion)"
+    access_control:
+      no_access: Vous n'avez pas accès à cette page
+      sign_in_required: Veuillez vous inscrire ou vous connecter pour continuer
+      membership_required: Vous devez être membre de ce rassemblement pour accéder à cette page
+    accounts_helper:
+      bot: Nos systèmes pensent que vous êtes un robot. Veuillez essayer avec un autre appareil ou navigateur, ou écrivez à %{email} si le problème persiste.
+      email_required: Veuillez indiquer une adresse e-mail
+      not_saved_html: "<strong>Oups.</strong> Des erreurs ont empêché l'enregistrement du compte."
+      created_html: "<strong>Parfait !</strong> Votre compte a bien été créé."
+      on_the_list: "C'est bon, vous êtes sur la liste !"
+      already_registered: Un compte est déjà enregistré avec cette adresse e-mail. Vous pouvez demander un code de connexion ci-dessous.
+    almanac_helper:
+      moon:
+        new_moon: Nouvelle lune
+        waxing_crescent: Premier croissant
+        first_quarter: Premier quartier
+        waxing_gibbous: Lune gibbeuse croissante
+        full_moon: Pleine lune
+        waning_gibbous: Lune gibbeuse décroissante
+        last_quarter: Dernier quartier
+        waning_crescent: Dernier croissant
+    events_helper:
+      columns:
+        activity: Activité
+        buttons: Boutons
+        checked_in: Enregistrés
+        coordinator: Coordinateur
+        date: Date
+        donations: Dons
+        facebook_event: Événement Facebook
+        facilitators: Animateurs
+        feedback: Avis
+        local_group: Groupe local
+        name: Nom
+        organiser: Organisateur
+        profit: Bénéfice
+        profit_including_donations_after_allocations: Bénéfice dons inclus, après répartition
+        profit_less_donations_after_allocations: Bénéfice hors dons, après répartition
+        profit_less_donations_before_allocations: Bénéfice hors dons, avant répartition
+        remaining_to_be_paid: Reste à payer
+        revenue_reported_by_dandelion: Revenus déclarés par Dandelion
+        revenue_reported_by_stripe: Revenus déclarés par Stripe
+        stripe_fees: Frais Stripe
+        tags: Étiquettes
+        ticket_revenue: Revenus des billets
+        ticket_revenue_to_organisation: Revenus des billets pour l'organisation
+        ticket_revenue_to_revenue_sharer: Revenus des billets pour le partenaire de partage des revenus
+        tickets_sold: Billets vendus
+        views: Vues
+        allocated_to_organiser: Réparti à l'organisateur
+        remaining_to_organiser: Reste à l'organisateur
+        allocated_to_coordinator: Réparti au coordinateur
+        remaining_to_coordinator: Reste au coordinateur
+        allocated_to_category_steward: Réparti au responsable de catégorie
+        remaining_to_category_steward: Reste au responsable de catégorie
+        allocated_to_social_media: Réparti aux réseaux sociaux
+        remaining_to_social_media: Reste aux réseaux sociaux
+      ical_starts: "%{name} commence"
+      revenue_reported_by_dandelion: Revenus déclarés par Dandelion
+      revenue_reported_by_stripe: Revenus déclarés par Stripe
+      profit_less_donations_before_allocations: Bénéfice hors dons, avant répartition
+      profit_less_donations_after_allocations: Bénéfice hors dons, après répartition
+      profit_including_donations_after_allocations: Bénéfice dons inclus, après répartition
+    helpers:
+      pagination_models:
+        charge:
+          one: paiement
+          other: paiements
+        ticket:
+          one: billet
+          other: billets
+        person:
+          one: personne
+          other: personnes
+        donation:
+          one: don
+          other: dons
+        order:
+          one: commande
+          other: commandes
+        application:
+          one: candidature
+          other: candidatures
+      pagination_none: Aucun résultat (%{things})
+      pagination_one_html: Affichage de <b>1</b> %{thing}
+      pagination_all_html: Affichage de <b>tous les %{total}</b> %{things}
+      pagination_page_html: Affichage de %{things} <b>%{from} - %{to}</b> sur <b>%{total}</b> au total
+      not_attended: Vous n'avez pas participé à cet événement !
+      already_left_feedback: Vous avez déjà laissé un avis sur cet événement
+    markup_helpers:
+      show_transcript: Afficher la transcription
+    sign_in:
+      link_invalid: Ce lien de connexion n'est plus valide. Veuillez vous reconnecter.
+      site_admin_no_link: Les administrateurs du site se connectent avec un mot de passe ou un code de connexion plutôt qu'avec un lien envoyé par e-mail. Connectez-vous pour continuer.
+      code_invalid: Ce code de connexion n'est plus valide. Veuillez en demander un nouveau.
+      signed_in_with_code: Connexion avec un code de connexion
+      signed_in_via_link: Connexion via un lien
+      confirmed_elsewhere: Votre adresse e-mail a été confirmée. Elle l'a été dans un autre navigateur que celui qui a servi à créer ce compte. Nous avons donc déconnecté les autres navigateurs et remplacé le mot de passe, la clé d'API et la clé d'agenda du compte.
+      confirmed_elsewhere_providers:
+        one: Votre adresse e-mail a été confirmée. Elle l'a été dans un autre navigateur que celui qui a servi à créer ce compte. Nous avons donc déconnecté les autres navigateurs et remplacé le mot de passe, la clé d'API et la clé d'agenda du compte. %{providers} était connecté à ce compte avant la confirmation de l'adresse e-mail, nous l'avons donc déconnecté. Si c'était bien vous, reconnectez-le depuis les paramètres de votre compte.
+        other: Votre adresse e-mail a été confirmée. Elle l'a été dans un autre navigateur que celui qui a servi à créer ce compte. Nous avons donc déconnecté les autres navigateurs et remplacé le mot de passe, la clé d'API et la clé d'agenda du compte. %{providers} étaient connectés à ce compte avant la confirmation de l'adresse e-mail, nous les avons donc déconnectés. Si c'était bien vous, reconnectez-les depuis les paramètres de votre compte.
+      code_emailed: "Nous vous avons envoyé par e-mail un code de connexion pour confirmer votre identité. %{notice}"
+    subgroups_helper:
+      csv_emailed: Vous recevrez bientôt le CSV par e-mail.
+      followers_importing: Les abonnés seront ajoutés sous peu. Actualisez la page pour suivre la progression.
+      created: "Création réussie (%{kind})."
+      saved: "Enregistrement réussi (%{kind})."
+      error_saving: "Une erreur s'est produite lors de l'enregistrement (%{kind})"
+      already_following: "Cette personne suit déjà cet élément (%{kind})"
+      unsubscribed: Vous avez été désabonné de %{name}.
+    stripe_connect_helper:
+      link_expired: Ce lien de connexion Stripe a déjà été utilisé ou a expiré. Veuillez réessayer de vous connecter.
+    stats_helper:
+      account_organisation_caches: Caches d'organisations des comptes
+      account_organisation_caches_description: organisation_ids_cache, organisation_ids_public_cache, subscribed_organisation_ids_cache et unsubscribed_organisation_ids_cache de chaque compte comparés à ses adhésions aux organisations, et adhésions en double
+      event_co_hosts: Co-hôtes des événements
+      event_co_hosts_description: cohosts_ids_cache de chaque événement comparé à ses co-hôtes
+      event_hosts: Hôtes des événements
+      event_hosts_description: hosts_ids_cache de chaque événement comparé à son organisation et à cohosts_ids_cache
+      hinted_by_code: Indiqué par le code
+      beside_filtered_index: À côté d'un index filtré
+      ttl_at_field_value: à la valeur du champ
+      ttl_hours:
+        one: "%{count} heure"
+        other: "%{count} heures"
+      ttl_days:
+        one: "%{count} jour"
+        other: "%{count} jours"
+      ttl_months:
+        one: "%{count} mois (~%{days} jours)"
+        other: "%{count} mois (~%{days} jours)"
+      short_minutes: "%{count} min"
+      short_hours: "%{count} h"
+      short_days: "%{count} j"
+      short_years: "%{count} a"
+      duration_ms: "%{value} ms"
+      duration_s: "%{value} s"
+      duration_min: "%{value} min"
+      duration_h: "%{value} h"
+      ruby_info: La version de Ruby qui exécute l'application
+    date_helpers:
+      starts: Début le %{date}

@@ -39,6 +39,14 @@ en:
         google_ads_conversion_label: "From Google Ads tag setup (not always the same as the conversion name). Required with the conversion ID."
         google_ads_enhanced_conversions: "Send hashed email and phone with the purchase so Google can match conversions more accurately"
     email_fields:
+      ticket_or_tickets:
+        one: "Ticket"
+        other: "Tickets"
+      tickets_are:
+        one: "ticket is"
+        other: "tickets are"
+      at_location: "at %{location}"
+      key_information_again: "Here's the key information again for your convenience:"
       attribute_names:
         ticket_email_title: "Order confirmation email subject"
         ticket_email_greeting: "Order confirmation email greeting"

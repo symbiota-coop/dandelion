@@ -1,0 +1,17 @@
+fr:
+  rpayments:
+    _build:
+      create: Créer le paiement
+      save: Enregistrer le paiement
+    build:
+      return_to: paiements
+      add: Ajouter un paiement
+      edit: Modifier le paiement
+    rpayments:
+      add: Ajouter un paiement
+      add_title: Ajouter un paiement
+      role: Rôle
+      amount: Montant
+      notes: Notes
+      logged: Enregistré
+      by_html: par %{link}

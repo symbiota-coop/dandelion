@@ -8,7 +8,7 @@ module Translation
   # The languages people can read the UI in, by their own names. app/locale has a folder for each, kept in step with
   # en (test_translations_complete). A page is in the signed in account's language, or the one they picked with the
   # switcher (session), or else the first their browser asks for (Accept-Language), or else English (set_locale)
-  LOCALES = { 'en' => 'English', 'pt-PT' => 'Português' }.freeze
+  LOCALES = { 'en' => 'English', 'de' => 'Deutsch', 'es' => 'Español', 'fr' => 'Français', 'pt-PT' => 'Português', 'sv' => 'Svenska' }.freeze
 
   def self.locale?(locale)
     LOCALES.key?(locale.to_s)

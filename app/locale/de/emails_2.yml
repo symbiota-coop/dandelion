@@ -1,0 +1,69 @@
+de:
+  emails:
+    finished_monthly_donor:
+      stopped_html: "%{name} (<a href=\"mailto:%{email}\">%{email}</a>) spendet nicht mehr an %{organisation}."
+    first_event:
+      body: |-
+        Hallo %recipient.firstname%,
+
+        Herzlichen Glückwunsch zu Ihrer ersten Veranstaltung auf Dandelion! 🎉
+
+        Wenn Sie Fragen zur Plattform haben, antworten Sie gerne auf diese E-Mail ☺️
+
+        Beste Grüße
+        Stephen und das Dandelion-Team
+    insufficient_funds_topup:
+      greeting: Hallo %recipient.firstname%,
+      declined: Wir haben versucht, den Beitrag für %{organisation} automatisch mit Ihrer gespeicherten Karte aufzustocken, aber die Zahlung wurde abgelehnt, weil die Karte nicht gedeckt war.
+      retry_html: Wir versuchen es morgen erneut, falls es sich um ein vorübergehendes Problem handelt. Sie können auch <a href="%{url}">Ihre Beitragsseite besuchen</a>, um Ihre Zahlungsmethode zu aktualisieren.
+      thanks: Danke, dass Sie Dandelion unterstützen!
+    message:
+      sent_html: "<strong>%{name}</strong> hat Ihnen über Dandelion eine Nachricht gesendet."
+      view_history: Nachrichtenverlauf ansehen
+      opt_out: E-Mail-Benachrichtigungen über Nachrichten abbestellen
+    new_monthly_donor:
+      donating_html: "%{name} (<a href=\"mailto:%{email}\">%{email}</a>) spendet jetzt monatlich %{amount} an %{organisation} über %{method}."
+      donating_annual_html: "%{name} (<a href=\"mailto:%{email}\">%{email}</a>) spendet jetzt monatlich %{amount} an %{organisation} über %{method}, jährlich bezahlt."
+    notification:
+      unsubscribe: Diese Zusammenkunft abbestellen
+    order:
+      greeting: Hallo %recipient.firstname%,
+      booked: "%{name} hat %{description} gebucht"
+      view_all: Alle Bestellungen ansehen
+    purchase_failed:
+      greeting: Hallo %recipient.firstname%,
+    refund:
+      logo_alt: Dandelion
+      greeting: Hallo %recipient.firstname%,
+      issued_html: Eine Rückerstattung von %{amount} für <a href="%{url}">%{event}</a> wurde über %{provider} veranlasst. Es kann einige Tage dauern, bis sie auf Ihrem Kontoauszug erscheint.
+      view_event: Veranstaltung ansehen
+    refund_failed_order:
+      greeting: Hallo %recipient.firstname%,
+      tried_html: "Wir haben versucht, die Bestellung von %{name} (<a href=\"mailto:%{email}\">%{email}</a>) für die Veranstaltung <a href=\"%{url}\">%{event}</a> über %{provider} zu erstatten, haben aber einen Fehler erhalten:"
+      retry: Sie können die Rückerstattung in Ihrem %{provider}-Dashboard erneut versuchen.
+    refund_failed_ticket:
+      greeting: Hallo %recipient.firstname%,
+      tried_html: "Wir haben versucht, das Ticket von %{name} (<a href=\"mailto:%{email}\">%{email}</a>) für die Veranstaltung <a href=\"%{url}\">%{event}</a> über %{provider} zu erstatten, haben aber einen Fehler erhalten:"
+      retry: Sie können die Rückerstattung in Ihrem %{provider}-Dashboard erneut versuchen.
+    reminder:
+      reminder_about: Erinnerung an
+      cancel_rsvp_html: <a href="%recipient.cancel_rsvp_url%">Sagen Sie Ihre Anmeldung ab</a>, falls Sie nicht mehr teilnehmen können (möglicherweise müssen Sie einen Anmeldelink anfordern).
+      opt_out: Erinnerungen abbestellen
+    reminder_starred:
+      reminder_about: Erinnerung an
+      greeting: Hallo %recipient.firstname%,
+      starred_html: "Zur Erinnerung: Ihre markierte Veranstaltung <a href=\"%{url}\">%{event}</a> findet in einer Woche statt."
+      best_wishes: Beste Grüße
+      signature: Dandelion
+      opt_out: Erinnerungen abbestellen
+    rsvp_cancelled:
+      logo_alt: Dandelion
+      greeting: Hallo %recipient.firstname%,
+      cancelled_html: Ihre Anmeldung zu <a href="%{url}">%{event}</a> wurde abgesagt.
+      mistake: Falls das ein Versehen war, können Sie sich auf der Veranstaltungsseite erneut anmelden.
+      view_event: Veranstaltung ansehen
+    sign_in_code:
+      greeting: Hallo %recipient.firstname%,
+      requested: "Jemand (hoffentlich Sie) hat einen Anmeldecode für Dandelion angefordert:"
+      best_wishes: Beste Grüße
+      signature: Das Dandelion-Team

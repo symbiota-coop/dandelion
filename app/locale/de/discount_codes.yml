@@ -1,0 +1,13 @@
+de:
+  discount_codes:
+    build:
+      unlimited: Unbegrenzt
+      or_html: "&mdash; oder &mdash;"
+    discount_codes:
+      create: Rabattcode erstellen
+      code: Code
+      discount: Rabatt
+      uses: Verwendungen
+      term: Gilt nur für Tickets, die den Begriff enthalten
+      created_by: Erstellt von
+      used_up: Aufgebraucht

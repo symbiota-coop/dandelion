@@ -1,0 +1,143 @@
+es:
+  controllers:
+    app:
+      og_desc: Encuentra y organiza eventos %{adjectives} y encuentros cocreados
+      upload_images_only: Solo se pueden subir imágenes
+      upload_failed: Error al subir el archivo
+      referral_claimed: Hemos recibido tu solicitud de recompensa por recomendación y nos pondremos en contacto contigo pronto.
+      csv_too_big: 'Ese CSV supera los 5 MB: divídelo en archivos más pequeños'
+      features_title: Funciones
+      luma_title: Dandelion frente a Luma
+      luma_og_desc: Por qué las personas organizadoras eligen una alternativa sin comisiones, gestionada como cooperativa y con un sistema de reputación transparente
+    gatherings:
+      create_error: Unos errores han impedido crear el encuentro
+      saved: El encuentro se ha guardado.
+      save_error: Unos errores han impedido guardar el encuentro
+      deleted: El encuentro se ha eliminado
+      unsubscribe_confirm: ¿Dejar de enviar a %{email} los correos de %{gathering}?
+      unsubscribe_button: Darse de baja
+      unsubscribed: '%{email} no recibirá correos de %{gathering}'
+      choices_saved: Tus elecciones se han guardado
+      copy_needs_other_gathering: Tienes que ser administrador de otro encuentro para copiar en él.
+      copy_choose_gathering: Elige un encuentro del que seas administrador.
+    icons:
+      invalid_date: Formato de mes o día no válido
+    inventory:
+      item_save_error_html: <strong>Vaya.</strong> Unos errores han impedido guardar el artículo.
+      inventory_item_save_error_html: <strong>Vaya.</strong> Unos errores han impedido guardar el artículo del inventario.
+    library:
+      books_title: Libros
+      films_title: Películas
+    local_groups:
+      unsubscribe_confirm: ¿Seguro que quieres dar de baja a %{email} del grupo local %{local_group} de %{organisation}?
+      unsubscribe_button: Sí, darme de baja
+    mapplications:
+      og_desc: '%{gathering} se está cocreando en Dandelion'
+      account_save_error_html: <strong>Vaya.</strong> Unos errores han impedido guardar la cuenta.
+      already_member: Ya formas parte de ese encuentro
+      already_applied: Ya has enviado una solicitud a ese encuentro
+      save_error: Ha habido un problema al guardar la solicitud
+    members:
+      og_desc: '%{gathering} se está cocreando en Dandelion'
+      sign_in: Inicia sesión para continuar
+      account_save_error_html: <strong>Vaya.</strong> Unos errores han impedido guardar la cuenta.
+      already_member: Ya formas parte de ese encuentro
+      only_admin: 'Eres el único administrador de %{gathering}: nombra administrador a otra persona antes de irte'
+      left: Has salido de %{gathering}
+      out_of_invitations: Te has quedado sin invitaciones
+      already_a_member: Esa persona ya es miembro del encuentro
+      needs_another_admin_unadmin: El encuentro necesita otro administrador antes de poder quitar el rol al único administrador
+      needs_another_admin_remove: El encuentro necesita otro administrador antes de poder eliminar al único administrador
+    messages:
+      cant_message_yourself: No puedes enviarte mensajes a ti mismo
+    options:
+      option_save_error_html: <strong>Vaya.</strong> Unos errores han impedido guardar la opción.
+      optionship_save_error_html: <strong>Vaya.</strong> Unos errores han impedido guardar la optionship.
+    orders:
+      confirmation_title: Confirmación del pedido para %{event}
+      resale_pending: Alguien está comprando el lugar de esta entrada, así que no se puede retirar de la reventa
+    orders_admin:
+      tickets_resent: Se han reenviado las entradas del pedido.
+      order_buyer_deleted: Quien hizo el pedido ha eliminado su cuenta, así que no hay a quién enviar las entradas.
+      transferred: El pedido se ha transferido.
+      ticket_resent: Se ha reenviado la entrada.
+      ticket_buyer_deleted: Quien compró la entrada ha eliminado su cuenta, así que no hay a quién enviarla.
+      ticket_updated: La entrada se ha actualizado.
+      ticket_update_error: Se ha producido un error al actualizar la entrada.
+      change_ticket_title: Cambiar nombre o correo electrónico
+    organisations:
+      save_error: Se ha producido un error al guardar la organización.
+      featured: Destacada
+      unsubscribe_confirm: ¿Seguro que quieres dar de baja a %{email} de %{organisation}?
+      unsubscribe_button: Sí, darme de baja
+      unsubscribed: '%{email} se ha dado de baja de %{organisation}.'
+    organisations_admin:
+      saved: La organización se ha guardado.
+      save_error: Se ha producido un error al guardar la organización.
+      deleted: La organización se ha eliminado
+      name_mismatch: El nombre que has escrito no coincide con el de la organización
+      settings_saved: Tus ajustes se han guardado.
+      settings_error: Se ha producido un error al guardar tus ajustes.
+      ical_feeds_saved: Tus feeds de iCal se han guardado y se sincronizarán en segundo plano.
+      ical_settings_saved: Los ajustes de tu feed de iCal se han guardado.
+      already_following: Esa persona ya sigue a la organización
+      tier_error: Se ha producido un error al guardar el nivel.
+      csv_coming: Recibirás el CSV por correo electrónico en breve.
+      followers_importing: Los seguidores se añadirán en breve. Actualiza la página para ver el progreso.
+      feedback_summary_once_per_day: El resumen de opiniones solo se puede actualizar una vez al día
+      feedback_summary_removed: Resumen de opiniones eliminado.
+    organisations_atproto:
+      connected: ¡Conectado a Bluesky/ATProto!
+      invalid_credentials: Credenciales de Bluesky/ATProto no válidas. Comprueba tu identificador y la contraseña de aplicación.
+      disconnected: Desconectado de Bluesky/ATProto
+    organisations_pay:
+      contribution_description: Contribución a Dandelion
+    organisations_stripe_connect:
+      security_check_failed: La conexión con Stripe no ha superado la comprobación de seguridad. Inténtalo de nuevo.
+      cancelled: Se ha cancelado la conexión con Stripe
+      connected: ¡Conectado!
+      organisation_error: Se ha producido un error al conectar tu organización
+      connected_to: ¡Conectado a %{organisation}!
+      account_error: Se ha producido un error al conectar tu cuenta
+    pmails:
+      saved: La newsletter se ha guardado. Previsualízala y envíala con los botones de abajo.
+      duplicated: La newsletter se ha duplicado.
+      test_sent: Prueba enviada.
+      already_sent: Esta newsletter ya se ha enviado.
+      sent: ¡Enviada!
+      scheduled: ¡Programada!
+      choose_send_time: Elige una fecha y una hora para enviarla más tarde.
+    pmails_public:
+      there: a ti
+      view_your_profile: Ver tu perfil
+    private_sessions:
+      index_title: Sesiones privadas
+      offer_title: Ofrecer una sesión privada
+      created: La sesión privada se ha creado.
+      save_error: Se ha producido un error al guardar la sesión privada
+      edit_title: Editar %{title}
+      edit_modal_title: Editar sesión privada
+      saved: La sesión privada se ha guardado.
+      sign_in_to_vouch: Regístrate o inicia sesión para recomendar esta sesión
+      vouched: Gracias por recomendarla.
+      testimonial_saved: Tu testimonio se ha guardado.
+      vouch_error: 'No se ha podido guardar tu recomendación: %{errors}'
+      vouch_removed: Se ha retirado tu recomendación.
+      deleted: La sesión privada se ha eliminado.
+    rotas:
+      rota_save_error_html: <strong>Vaya.</strong> Unos errores han impedido guardar el cuadrante.
+      slot_save_error_html: <strong>Vaya.</strong> Unos errores han impedido guardar la franja.
+      shift_save_error: Se ha producido un error al guardar el turno
+    rpayments:
+      save_error: Se ha producido un error al guardar el pago
+      edit_title: Editar pago
+    teams:
+      teamship_save_error_html: <strong>Vaya.</strong> Unos errores han impedido guardar la teamship.
+      subscribed: A partir de ahora recibirás notificaciones por correo de las nuevas publicaciones de %{team}
+      unsubscribe_confirm: ¿Dejar de enviar a %{email} los correos sobre %{team}?
+      unsubscribe_button: Darse de baja
+      unsubscribed: ¡Listo! No recibirás correos sobre %{team}
+    timetables:
+      timetable_save_error_html: <strong>Vaya.</strong> Unos errores han impedido guardar el programa.
+      tactivity_create_error: Se ha producido un error al crear la actividad
+      tactivity_save_error: Se ha producido un error al guardar la actividad

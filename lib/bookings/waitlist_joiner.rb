@@ -63,7 +63,7 @@ class WaitlistJoiner
   def find_or_create_account
     raise Error.new(I18n.t('lib.waitlist_joiner.no_name_or_email'), :no_name_or_email) if @name.empty? || @email.empty?
 
-    @account = Account.find_by(email: @email.downcase) || Account.new(name: @name, email: @email, password: Account.generate_password)
+    @account = Account.find_by(email: @email.downcase) || Account.new(name: @name, email: @email, password: Account.generate_password, locale: Account.visitor_locale)
     saved = if !@account.persisted?
               @account.save
             elsif @signed_in_account && @signed_in_account.id == @account.id

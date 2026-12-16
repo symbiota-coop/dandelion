@@ -1,0 +1,841 @@
+fr:
+  mongoid:
+    attributes:
+      account:
+        name: Nom complet
+        name_transliterated: Nom translittéré
+        email: E-mail
+        phone: Numéro de téléphone
+        username: Nom d'utilisateur
+        website: Site web
+        gender: Genre
+        date_of_birth: Date de naissance
+        dietary_requirements: Régime alimentaire
+        time_zone: Fuseau horaire
+        crypted_password: Mot de passe chiffré
+        has_image: A une image
+        sign_ins_count: Nombre de connexions
+        link_token: Jeton de lien
+        sign_in_code_digest: Empreinte du code de connexion
+        sign_in_code_nonce: Nonce du code de connexion
+        sign_in_code_expires_at: Le code de connexion expire le
+        session_token: Jeton de session
+        api_key: Clé d'API
+        ics_key: Clé ICS
+        last_active: Dernière activité
+        last_checked_notifications: Notifications consultées pour la dernière fois
+        last_checked_messages: Messages consultés pour la dernière fois
+        location: Lieu
+        coordinates: Coordonnées
+        map_hex: Hexagone de carte
+        default_currency: Devise par défaut
+        bio: Biographie
+        can_message: Peut envoyer des messages
+        blocked_from_messaging: Bloqué de la messagerie
+        failed_sign_in_attempts: Tentatives de connexion échouées
+        password_sign_in_paused_until: Connexion par mot de passe suspendue jusqu'au
+        minimal_head: En-tête minimal
+        theme_color: Couleur du thème
+        feedback_summary: Résumé des avis
+        feedback_summary_last_refreshed_at: Résumé des avis actualisé pour la dernière fois le
+        feedback_summary_requested_at: Résumé des avis demandé le
+        feedback_summary_failed_at: Échec du résumé des avis le
+        youtube_video_url: URL de la vidéo YouTube
+        sent_first_event_email: E-mail du premier événement envoyé
+        event_feedbacks_as_facilitator_count: Nombre d'avis sur les événements en tant qu'animateur
+        event_feedbacks_as_facilitator_average_rating: Note moyenne des avis sur les événements en tant qu'animateur
+        past_events_as_facilitator_count: Nombre d'événements passés en tant qu'animateur
+        event_tag_names: Noms des étiquettes d'événement
+        email_confirmed: E-mail confirmé
+        updated_profile: Profil mis à jour
+        admin: Administrateur
+        unsubscribed: Se désabonner de tous les e-mails de Dandelion
+        unsubscribed_messages: Se désabonner des notifications par e-mail des messages directs
+        unsubscribed_feedback: Se désabonner des demandes d'avis
+        unsubscribed_reminders: Se désabonner des rappels d'événement
+        block_reply_by_email: Bloquer les réponses par e-mail
+        hidden: Rendre mon profil privé et visible uniquement par moi
+        seen_intro_tour: A vu la visite d'introduction
+        has_signed_in: S'est connecté
+        legacy_sessions_revoked: Anciennes sessions révoquées
+        ended_sessions_for_email_sign_in: Sessions terminées pour la connexion par e-mail
+        confirm_email_prompt_owed: Invite de confirmation de l'e-mail due
+        email_privacy: Confidentialité de l'e-mail
+        location_privacy: Confidentialité de la localisation
+        phone_privacy: Confidentialité du téléphone
+        website_privacy: Confidentialité du site web
+        date_of_birth_privacy: Confidentialité de la date de naissance
+        gender_privacy: Confidentialité du genre
+        bio_privacy: Confidentialité de la biographie
+        last_active_privacy: Confidentialité de la dernière activité
+        organisations_privacy: Confidentialité des organisations
+        local_groups_privacy: Confidentialité des groupes locaux
+        activities_privacy: Confidentialité des activités
+        gatherings_privacy: Confidentialité des rassemblements
+        following_privacy: Confidentialité des abonnements
+        followers_privacy: Confidentialité des abonnés
+      account_contribution:
+        amount: Montant
+        currency: Devise
+        payment_intent: Intention de paiement
+        payment_completed: Paiement terminé
+        source: Source
+      account_notification_cache:
+        expires_at: Expire le
+      account_recommendation_cache:
+        recommended_at: Recommandé le
+      activity:
+        name: Nom
+        email: E-mail de contact
+        website: Site web
+        intro_text: Texte d'introduction
+        has_image: A une image
+        privacy: Accès
+        application_questions: Questions de candidature
+        thank_you_message: Message de remerciement
+        locked: Verrouillé
+        extra_info_for_application_form: Informations supplémentaires pour le formulaire de candidature
+        extra_info_for_acceptance_email: Informations supplémentaires pour l'e-mail d'acceptation
+        feedback_summary: Résumé des avis
+        feedback_summary_last_refreshed_at: Résumé des avis actualisé pour la dernière fois le
+        feedback_summary_requested_at: Résumé des avis demandé le
+        feedback_summary_failed_at: Échec du résumé des avis le
+        slug: URL
+        hide_image: Ne pas demander de photo
+        hide_location: Ne pas demander la localisation
+        hide_date_of_birth: Ne pas demander la date de naissance
+        hide_gender: Ne pas demander le genre
+      activity_application:
+        answers: Réponses
+        status: Statut
+        statused_at: Statut défini le
+        word_count: Nombre de mots
+        via: Via
+      activityship:
+        admin: Administrateur
+        unsubscribed: Désabonné
+        hide_membership: Masquer l'adhésion
+        receive_feedback: Recevoir des avis
+      attachment:
+        file_name: Nom du fichier
+        cid: CID
+      carousel:
+        name: Nom
+        weeks: Semaines
+        o: O
+        hidden: Masqué
+        button: Bouton
+        tag_names: Noms des étiquettes
+        update_tag_names: Mettre à jour les noms des étiquettes
+      cohostship:
+        image_width_unmagic: Largeur de l'image (non magique)
+        image_height_unmagic: Hauteur de l'image (non magique)
+        has_image: A une image
+        featured: À la une
+      comment:
+        commentable_type: Type de commentable
+        body: Corps
+        force: Envoyer aux personnes qui se sont désabonnées des e-mails de Dandelion (à utiliser avec précaution !)
+        sent_at: Envoyé le
+      comment_reaction:
+        commentable_type: Type de commentable
+        body: Corps
+      crediting:
+        amount: Montant
+        currency: Devise
+      discount_code:
+        codeable_type: Type de codable
+        code: Code
+        description: Description
+        percentage_discount: Réduction en pourcentage
+        fixed_discount_amount: Montant de la réduction fixe
+        fixed_discount_currency: Devise de la réduction fixe
+        filter: Filtre
+        maximum_uses: Nombre maximal d'utilisations
+      donation:
+        deleted_at: Supprimé le
+        amount: Montant
+        currency: Devise
+        application_fee_paid_to_dandelion: Frais d'application versés à Dandelion
+        payment_completed: Paiement terminé
+        transferred: Transféré
+      draft:
+        model: Modèle
+        name: Nom
+        url: URL
+        json: JSON
+      dragonfly_job:
+        signature: Signature
+        uid: UID
+      event:
+        deleted_at: Supprimé le
+        ticket_email_title: Objet de l'e-mail de confirmation de commande
+        ticket_email_greeting: Formule d'introduction de l'e-mail de confirmation de commande
+        recording_email_title: Objet de l'e-mail de confirmation de commande pour l'enregistrement de l'événement
+        recording_email_greeting: Formule d'introduction de l'e-mail de confirmation de commande pour l'enregistrement de l'événement
+        reminder_email_title: Objet de l'e-mail de rappel
+        reminder_email_body: Corps de l'e-mail de rappel
+        feedback_email_title: Objet de l'e-mail de demande d'avis
+        feedback_email_body: Corps de l'e-mail de demande d'avis
+        name: Titre de l'événement
+        slug: URL courte
+        start_time: Date et heure de début
+        end_time: Date et heure de fin
+        location: Lieu
+        coordinates: Coordonnées
+        image_width_unmagic: Largeur de l'image (non magique)
+        image_height_unmagic: Hauteur de l'image (non magique)
+        has_image: A une image
+        description: Description publique de l'événement
+        email: E-mail de contact
+        facebook_event_url: URL de l'événement Facebook
+        feedback_questions: Questions d'avis
+        sent_feedback_requests_at: Demandes d'avis envoyées le
+        sent_reminders_at: Rappels envoyés le
+        sent_star_reminders_at: Rappels des favoris envoyés le
+        suggested_donation: Don suggéré
+        minimum_donation: Don minimum
+        capacity: Capacité totale
+        extra_info_for_ticket_email: Informations supplémentaires pour l'e-mail de confirmation de commande
+        extra_info_for_recording_email: Informations supplémentaires pour l'e-mail de confirmation de commande
+        notes: Notes privées
+        cancelled: Annulé
+        cancellation_message: Message d'annulation
+        redirect_url: URL de redirection après un paiement réussi
+        purchase_url: URL d'achat des billets
+        currency: Devise
+        time_zone: Fuseau horaire
+        questions: Questions supplémentaires à poser dans le formulaire de commande
+        add_a_donation_to: Texte à côté du champ de don
+        donation_text: Texte sous le champ de don
+        carousel_text: Texte d'aperçu
+        select_tickets_intro: Introduction de la sélection des billets
+        select_tickets_outro: Conclusion de la sélection des billets
+        select_tickets_title: Titre de la sélection des billets
+        rsvp_button_text: Bouton de réponse (RSVP)
+        thank_you_text: Texte de remerciement
+        fixed_contribution_gbp: Contribution fixe (GBP)
+        cap_gbp: Plafond (GBP)
+        promotion_fee_gbp: Frais de promotion (GBP)
+        oc_slug: Slug d'événement Open Collective
+        gocardless_instalment_count: Paiements échelonnés GoCardless
+        match_phrase: Phrase de correspondance de la liste déroulante
+        theme_color: Couleur du thème
+        voyage_embedding: Embedding Voyage
+        atproto_uri: URI ATProto
+        calendar_import_feed_url: URL du flux d'import de calendrier
+        calendar_import_source_url: URL source de l'import de calendrier
+        calendar_import_last_synced_at: Dernière synchronisation de l'import de calendrier
+        reminder_hours_before: Heures avant l'événement pour envoyer l'e-mail de rappel
+        feedback_hours_after: Heures après l'événement pour envoyer l'e-mail de demande d'avis
+        terms_and_conditions_url: URL des conditions générales
+        terms_and_conditions: Conditions générales
+        locked_error: Erreur de verrouillage
+        locked_error_provider: Fournisseur de l'erreur de verrouillage
+        page_views_count: Nombre de pages vues
+        revenue_share_to_revenue_sharer: Part des revenus pour le bénéficiaire de revenus
+        profit_share_to_organiser: Part des bénéfices pour l'organisateur
+        profit_share_to_coordinator: Part des bénéfices pour le coordinateur
+        profit_share_to_category_steward: Part des bénéfices pour le responsable de catégorie
+        profit_share_to_social_media: Part des bénéfices pour les réseaux sociaux
+        stripe_revenue_adjustment: Ajustement des revenus Stripe
+        no_discounts: Pas de réductions pour les donateurs mensuels
+        hide_deleted_filters: Masquer les filtres supprimés
+        hide_discussion: Masquer la discussion
+        monthly_donors_only: Donateurs mensuels uniquement
+        locked: Verrouillé
+        secret: Secret
+        show_emails: Autoriser tous les administrateurs de l'événement à voir les adresses e-mail des participants
+        featured: À la une
+        opt_in_organisation: Permettre aux personnes de s'abonner aux e-mails des organisations hôtes
+        opt_in_facilitator: Permettre aux personnes de s'abonner aux e-mails des animateurs
+        hide_few_left: Masquer les libellés « Il reste peu de billets »
+        hide_organisation_footer: Masquer le pied de page de l'organisation
+        ask_hear_about: Demander aux personnes comment elles ont entendu parler de l'événement
+        send_order_notifications: Envoyer des notifications par e-mail pour les commandes et les inscriptions sur liste d'attente
+        raw_description: Description brute
+        trending: Tendance
+        hide_from_carousels: Masquer des carrousels
+        no_tickets_pdf: Ne pas joindre le PDF des billets à l'e-mail de confirmation
+        send_ticketholder_confirmation: Envoyer la confirmation de commande aux autres détenteurs de billets
+        enable_resales: Activer les reventes
+        donations_to_organisation: Dons à l'organisation
+        browsable: Consultable
+        hide_unavailable_tickets: Masquer les billets indisponibles
+        hidden_from_homepage: Masqué de la page d'accueil
+        blank_price_for_free_tickets: Prix vide pour les billets gratuits
+        ai_tagged: Étiqueté par l'IA
+        has_organisation: A une organisation
+        minimal_only: Afficher uniquement dans les intégrations
+        direct_charges: Paiements directs
+        no_sales_after_end_time: Pas de ventes après la fin de l'événement
+        always_show_full_ticket_form: Toujours afficher le formulaire de billet complet
+        show_after_start_time: Afficher après l'heure de début
+        has_recording: A un enregistrement
+        hide_waitlist: Masquer la liste d'attente
+        allow_ticket_type_waitlists: Listes d'attente pour les types de billets
+        evergreen: Permanent
+        terms_and_conditions_check_box: Case à cocher des conditions générales
+        refund_deleted_orders: Rembourser les commandes supprimées
+        page_image_width_unmagic: Largeur de l'image de la page (non magique)
+        page_image_height_unmagic: Hauteur de l'image de la page (non magique)
+        google_ads_conversion_label: Libellé de conversion Google Ads
+        google_ads_enhanced_conversions: Conversions optimisées Google Ads
+        tag_names: Noms des étiquettes
+        update_tag_names: Mettre à jour les noms des étiquettes
+        update_activity_events: Mettre à jour tous les événements à venir de cette activité avec les mêmes informations clés
+      event_boost:
+        start_time: Heure de début
+        end_time: Heure de fin
+        hours: Heures
+        currency: Devise
+        hourly_amount: Montant horaire
+        total_amount: Montant total
+        hourly_weight_gbp_pence: Pondération horaire (pence GBP)
+        payment_intent: Intention de paiement
+        payment_completed: Paiement terminé
+      event_feedback:
+        deleted_at: Supprimé le
+        answers: Réponses
+        publicly_visible: Visible publiquement
+        anonymous: Anonyme
+        public_answers: Réponses publiques
+        rating: Note
+        response: Réponse
+        has_public_answers: A des réponses publiques
+      event_session:
+        start_time: Heure de début
+        end_time: Heure de fin
+      event_tag:
+        name: Nom
+      follow:
+        starred: Favori
+      fragment:
+        key: Clé
+        value: Valeur
+        expires: Expire
+      gathering:
+        name: Nom
+        slug: URL
+        location: Lieu
+        coordinates: Coordonnées
+        image_width_unmagic: Largeur de l'image (non magique)
+        image_height_unmagic: Hauteur de l'image (non magique)
+        has_image: A une image
+        intro_for_members: Introduction pour les membres
+        welcome_email: E-mail de bienvenue
+        privacy: Accès
+        intro_for_non_members: Introduction pour les non-membres
+        application_questions: Questions de candidature
+        joining_questions: Questions d'adhésion
+        fixed_threshold: Nombre magique
+        member_limit: Limite de membres
+        proposing_delay: Délai de proposition
+        processed_via_dandelion: Traité via Dandelion
+        balance: Solde
+        paypal_email: E-mail PayPal
+        currency: Devise
+        invitations_granted: Les personnes peuvent inviter par défaut ce nombre d'autres personnes
+        stripe_endpoint_secret: Secret du point de terminaison Stripe
+        stripe_pk: Clé publique Stripe
+        stripe_sk: Clé secrète Stripe
+        evm_address: Adresse EVM
+        redirect_on_acceptance: Rediriger à l'acceptation
+        redirect_home: Rediriger vers l'accueil
+        choose_and_pay_label: Libellé Choisir et payer
+        membership_count: Nombre d'adhésions
+        enable_contributions: Activer Choisir et payer
+        enable_teams: Activer les équipes
+        enable_timetables: Activer les programmes
+        enable_rotas: Activer les créneaux
+        enable_shift_worth: Activer la valeur des créneaux
+        enable_inventory: Activer l'inventaire
+        enable_budget: Activer le budget
+        enable_partial_payments: Activer les paiements partiels
+        enable_supporters: Activer les soutiens
+        clear_up_optionships: Retirer périodiquement les personnes des options impayées
+        anonymise_supporters: Anonymiser les soutiens
+        democratic_threshold: Autoriser tous les membres du rassemblement à proposer un nombre magique, et utiliser la médiane
+        require_reason_proposer: Les auteurs de propositions doivent donner une raison
+        require_reason_supporter: Les soutiens doivent donner une raison
+        hide_members_on_application_form: Ne pas afficher les membres existants dans le formulaire de candidature
+        hide_invitations: Rendre le nombre d'invitations accordées visible uniquement par les administrateurs
+        listed: Lister ce rassemblement publiquement
+        hide_paid: Masquer les colonnes financières dans la liste des membres
+      inventory_item:
+        name: Nom de l'article
+        description: Description
+      local_group:
+        name: Nom
+        intro_text: Texte d'introduction
+        geometry: Géométrie
+        area: Zone
+        hide_members: Masquer la carte des membres
+        type: Type
+        slug: URL
+      local_groupship:
+        admin: Administrateur
+        unsubscribed: Désabonné
+        hide_membership: Masquer l'adhésion
+        receive_feedback: Recevoir des avis
+      location:
+        name: Nom
+        query: Requête
+        events_count: Nombre d'événements
+        signal_group_link: Lien du groupe Signal
+        summary: Résumé
+      mapplication:
+        status: Statut
+        answers: Réponses
+        submitted_signed_out: Soumis sans être connecté
+      membership:
+        paid: Payé
+        desired_threshold: Seuil souhaité
+        requested_contribution: Contribution demandée
+        invitations_granted: Invitations accordées
+        shift_points_required: Points de créneaux requis
+        answers: Réponses
+        admin: Administrateur
+        unsubscribed: Désabonné
+        hide_from_sidebar: Masquer de la barre latérale
+        added_without_applying: Ajouté sans candidature
+        phone_shared_with: Téléphone partagé avec
+        dietary_requirements_shared_with: Régime alimentaire partagé avec
+        location_shared_with: Localisation partagée avec
+        sharing_chosen_at: Partage choisi le
+      message:
+        body: Corps
+      message_receipt:
+        received_at: Reçu le
+      notification:
+        circle_type: Type de cercle
+        notifiable_type: Type de notifiable
+        type: Type
+      open_router_generation:
+        prompt: Invite
+        response: Réponse
+        model: Modèle
+        source: Source
+      option:
+        name: Nom
+        description: Description
+        capacity: Capacité
+        cost: Coût
+        split_cost: Répartir le coût entre les participants
+        type: Type
+        by_invitation: Sur invitation
+        hide_members: Masquer les membres
+        order: Commande
+      order:
+        deleted_at: Supprimé le
+        value: Valeur
+        original_description: Description d'origine
+        percentage_discount: Réduction en pourcentage
+        percentage_discount_monthly_donor: Réduction en pourcentage pour les donateurs mensuels
+        payment_completed: Paiement terminé
+        application_fee_amount: Montant des frais d'application
+        application_fee_paid_to_dandelion: Frais d'application versés à Dandelion
+        currency: Devise
+        opt_in_organisation: Abonnement à l'organisation
+        opt_in_facilitator: Abonnement à l'animateur
+        credit_applied: Crédit appliqué
+        fixed_discount_applied: Réduction fixe appliquée
+        organisation_revenue_share: Part des revenus de l'organisation
+        hear_about: Comment vous avez connu l'événement
+        via: Via
+        http_referrer: Référent HTTP
+        answers: Réponses
+        transferred: Transféré
+        restored: Restauré
+        completing_at: Fin prévue le
+        completed_at: Terminé le
+        idempotency_key: Clé d'idempotence
+        checkout_url: URL de paiement
+        donation_via_modal: Don via une fenêtre modale
+        token: Jeton
+        payment_intent: Intention de paiement
+        evm_secret: Secret EVM
+        evm_value: Valeur EVM
+        oc_secret: Secret OC
+        affiliate_type: Type d'affilié
+      organisation:
+        ticket_email_title: Objet de l'e-mail de confirmation de commande
+        ticket_email_greeting: Formule d'introduction de l'e-mail de confirmation de commande
+        recording_email_title: Objet de l'e-mail de confirmation de commande pour les enregistrements d'événements passés
+        recording_email_greeting: Formule d'introduction de l'e-mail de confirmation de commande pour les enregistrements d'événements passés
+        reminder_email_title: Objet de l'e-mail de rappel
+        reminder_email_body: Corps de l'e-mail de rappel
+        feedback_email_title: Objet de l'e-mail de demande d'avis
+        feedback_email_body: Corps de l'e-mail de demande d'avis
+        name: Nom de l'organisation
+        slug: URL
+        website: Site web
+        reply_to: Adresse de réponse pour les e-mails de billets
+        intro_text: Texte d'introduction pour la page d'accueil de l'organisation
+        image_width_unmagic: Largeur de l'image (non magique)
+        image_height_unmagic: Hauteur de l'image (non magique)
+        has_image: A une image
+        plausible_analytics_domain: Domaine Plausible Analytics
+        simple_analytics_domain: Domaine Simple Analytics
+        mailgun_api_key: Clé d'API Mailgun
+        mailgun_domain: Domaine Mailgun
+        mailgun_region: Région Mailgun
+        mailgun_webhook_signing_key: Clé de signature du webhook Mailgun
+        mailgun_sto: Mailgun STO
+        calendar_import_urls: URL iCal
+        calendar_import_last_synced_at: Dernière synchronisation de l'import de calendrier
+        calendar_import_last_sync_error: Dernière erreur de synchronisation de l'import de calendrier
+        calendar_import_feed_calendar_names: Noms des calendriers du flux d'import de calendrier
+        location: Lieu
+        coordinates: Coordonnées
+        collect_location: Demander la localisation des acheteurs de billets
+        collect_phone: Demander le numéro de téléphone des acheteurs de billets
+        post_url: URL de la publication
+        extra_info_for_ticket_email: Informations supplémentaires pour l'e-mail de confirmation de commande
+        event_footer: Pied de page de l'événement
+        minimal_head: Contenu supplémentaire pour &lt;head&gt; lors de l'intégration de la page des événements
+        theme_color: Couleur du thème
+        theme_background_color: Couleur d'arrière-plan du thème
+        near_select_suffix: Suffixe de proximité
+        followers_count: Nombre d'abonnés
+        subscribed_accounts_count: Nombre de comptes abonnés
+        monthly_donors_count: Nombre de donateurs mensuels
+        monthly_donations_count: Nombre de dons mensuels
+        currency: Devise
+        affiliate_credit_percentage: Récompense de commande (%)
+        welcome_from: Expéditeur de l'e-mail de bienvenue
+        welcome_subject: Objet de l'e-mail de bienvenue
+        welcome_body: Corps de l'e-mail de bienvenue
+        monthly_donation_welcome_from: Expéditeur de l'e-mail de bienvenue pour les nouveaux donateurs mensuels
+        monthly_donation_welcome_subject: Objet de l'e-mail de bienvenue pour les nouveaux donateurs mensuels
+        monthly_donation_welcome_body: Corps de l'e-mail de bienvenue pour les nouveaux donateurs mensuels
+        add_a_donation_to: Texte à côté du champ de don
+        donation_text: Texte sous le champ de don
+        become_a_member_url: URL pour devenir membre
+        events_banner: Bannière des événements
+        banned_emails: E-mails bannis
+        paid_up: À jour des paiements
+        paid_up_fraction: Fraction payée
+        send_ticket_emails_from_organisation: Envoyer les e-mails de billets depuis l'organisation
+        show_sign_in_link_in_ticket_emails: Afficher le lien de connexion dans les e-mails de billets
+        show_ticketholder_link_in_ticket_emails: Afficher un lien permettant de renseigner les détenteurs de billets dans les e-mails de billets
+        experimental: Expérimental
+        unsanitized_ok: Non nettoyé accepté
+        can_set_contribution: Peut définir la contribution
+        contribution_not_required: Contribution non obligatoire
+        ical_full: iCal complet
+        allow_purchase_url: Autoriser l'URL d'achat
+        change_select_tickets_title: Modifier le titre de la sélection des billets
+        event_image_required_height: Hauteur de l'image de l'événement
+        event_image_required_width: Largeur de l'image de l'événement
+        restrict_cohosting: Limiter la co-organisation aux administrateurs et aux gestionnaires d'événement
+        psychedelic: Psychédélique
+        hide_few_left: Masquer « il en reste peu »
+        terms_and_conditions_url: URL des conditions générales
+        terms_and_conditions: Conditions générales
+        terms_and_conditions_check_box: Case à cocher des conditions générales
+        require_organiser_or_revenue_sharer: Exiger un organisateur ou un bénéficiaire de revenus
+        hide_ticket_revenue: Masquer les recettes des billets
+        allow_iframes: Autoriser les iframes
+        time_zone: Fuseau horaire
+        fixed_contribution_gbp: Contribution fixe (GBP)
+        feedback_summary: Résumé des avis
+        feedback_summary_last_refreshed_at: Résumé des avis actualisé pour la dernière fois le
+        feedback_summary_requested_at: Résumé des avis demandé le
+        feedback_summary_failed_at: Échec du résumé des avis le
+        use_event_slugs_in_order_descriptions: Utiliser les slugs d'événement dans les descriptions de commande
+        percent_requested: Pourcentage demandé
+        event_types: Types d'événement
+        start_date_placeholder: Texte indicatif de la date de début
+        end_date_placeholder: Texte indicatif de la date de fin
+        event_types_placeholder: Texte indicatif des types d'événement
+        show_details_table_in_ticket_emails: Afficher l'en-tête avec les icônes de date et de lieu dans les e-mails de billets
+        hide_from_homepage: Masquer de la page d'accueil
+        event_questions_to_include_in_metadata: Questions de l'événement à inclure dans les métadonnées
+        atproto_handle: Identifiant Bluesky/ATProto
+        atproto_app_password: Mot de passe d'application Bluesky/ATProto
+        atproto_did: DID ATProto
+        no_referrer: Sans référent
+        referred_at: Référé le
+        allow_event_submissions: Autoriser tout le monde à soumettre des événements pour validation
+        disable_new_account_form: Désactiver le formulaire de nouveau compte
+        stripe_connect_json: JSON Stripe Connect
+        stripe_account_json: JSON du compte Stripe
+        stripe_endpoint_secret: Secret du point de terminaison Stripe
+        stripe_pk: Clé publique Stripe
+        stripe_sk: Clé secrète Stripe
+        card_last4: 4 derniers chiffres de la carte
+        billing_address_collection: Collecte de l'adresse de facturation
+        mollie_api_key: Clé d'API Mollie
+        paypal_secret: Secret PayPal
+        paypal_sandbox: Utiliser le bac à sable PayPal
+        gocardless_access_token: Jeton d'accès GoCardless
+        gocardless_endpoint_secret: Secret du webhook GoCardless
+        gocardless_filter: Filtre GoCardless
+        gocardless_instant_bank_pay: Activer GoCardless Instant Bank Pay
+        gocardless_instalments: Activer les paiements échelonnés GoCardless
+        gocardless_subscriptions: Enregistrer les personnes ayant un abonnement GoCardless actif comme donateurs mensuels
+        gocardless_sync_error: Erreur de synchronisation GoCardless
+        patreon_client_secret: Secret client Patreon
+        patreon_refresh_token: Jeton d'actualisation du créateur Patreon
+        patreon_sync_error: Erreur de synchronisation Patreon
+        evm_address: Adresse EVM
+        oc_slug: Slug Open Collective
+        google_ads_conversion_label: Libellé de conversion Google Ads
+        google_ads_enhanced_conversions: Conversions optimisées Google Ads
+      organisation_contribution:
+        amount: Montant
+        currency: Devise
+        payment_intent: Intention de paiement
+        payment_completed: Paiement terminé
+      organisation_edge:
+        mutual_followers: Abonnés communs
+      organisation_tier:
+        name: Nom
+        description: Description
+        threshold: Seuil
+        discount: Réduction
+      organisationship:
+        stripe_connect_json: JSON Stripe Connect
+        stripe_account_json: JSON du compte Stripe
+        monthly_donation_method: Mode de paiement du don mensuel
+        monthly_donation_amount: Montant du don mensuel
+        monthly_donation_currency: Devise du don mensuel
+        monthly_donation_start_date: Date de début du don mensuel
+        monthly_donation_postcode: Code postal du don mensuel
+        monthly_donation_annual: Don mensuel annuel
+        monthly_donation_revision: Révision du don mensuel
+        coordinates: Coordonnées
+        notes: Notes
+        admin: Administrateur
+        event_manager: Gestionnaire d'événement
+        unsubscribed: Désabonné
+        hide_membership: Masquer l'adhésion
+        receive_feedback: Recevoir des avis
+        sent_welcome: Accueil envoyé
+        sent_monthly_donation_welcome: Accueil du don mensuel envoyé
+      page_view:
+        path: Chemin
+        query_string: Chaîne de requête
+        user_agent: Agent utilisateur
+        referrer: Référent
+        ip: IP
+        country: Pays
+        x_requested_with: X-Requested-With
+      payment:
+        gathering_name: Nom du rassemblement
+        amount: Montant
+        currency: Devise
+        payment_intent: Intention de paiement
+        evm_secret: Secret EVM
+        evm_amount: Montant EVM
+        payment_completed: Paiement terminé
+      photo:
+        photoable_type: Type de photographiable
+        has_image: A une image
+      pmail:
+        token: Jeton
+        mailable_type: Type de mailable
+        from: De
+        subject: Objet
+        preview_text: Texte d'aperçu
+        recipient_kind: Type de destinataire
+        body: Corps
+        will_send_at: Sera envoyé le
+        requested_send_at: Envoi demandé le
+        sent_at: Envoyé le
+        link_params: Paramètres à ajouter aux liens
+        markdown: Markdown
+        gift: Cadeau
+        file: Fichier
+        to_option: À
+      pmail_link:
+        url: URL
+        clicks: Clics
+        desktop_clicks: Clics sur ordinateur
+        mobile_clicks: Clics sur mobile
+        tablet_clicks: Clics sur tablette
+        other_clicks: Autres clics
+      polygon:
+        coordinates: Coordonnées
+        type: Type
+      post:
+        commentable_type: Type de commentable
+        subject: Objet
+      private_session:
+        title: Nom de la séance
+        slug: URL
+        description: Description
+        how_to_book: Comment réserver
+        delivery: En personne ou en ligne
+        location: Lieu
+        coordinates: Coordonnées
+        duration_min: Durée minimale
+        duration_max: Durée maximale
+        max_participants: Nombre maximal de personnes
+        price: Prix
+        price_min: Prix minimal
+        price_max: Prix maximal
+        currency: Devise
+        has_image: A une image
+        secret: Secret
+        vouches_count: Nombre de recommandations
+        tag_names: Noms des étiquettes
+        update_tag_names: Mettre à jour les noms des étiquettes
+        duration_or_range: Durée (minutes)
+        price_or_range: Prix
+      private_session_tag:
+        name: Nom
+      private_session_vouch:
+        testimonial: Témoignage
+      provider_link:
+        provider: Fournisseur
+        omniauth_hash: Hash Omniauth
+        before_email_confirmed: Avant la confirmation de l'e-mail
+      role:
+        name: Nom
+        o: O
+        worth: Valeur
+      rota:
+        name: Nom
+        description: Description
+      rpayment:
+        amount: Montant
+        currency: Devise
+        role: Rôle
+        notes: Notes
+      rslot:
+        name: Nom
+        o: O
+        worth: Valeur
+      sign_in:
+        path: Chemin
+        query_string: Chaîne de requête
+        user_agent: Agent utilisateur
+        referrer: Référent
+        ip: IP
+        country: Pays
+        x_requested_with: X-Requested-With
+      space:
+        name: Nom
+        o: O
+        has_image: A une image
+      spend:
+        item: Article
+        amount: Coût
+        reimbursed: Remboursé
+      stash:
+        key: Clé
+        value: Valeur
+      stripe_charge:
+        amount: Montant
+        application_fee: Frais d'application
+        application_fee_amount: Montant des frais d'application
+        balance_transaction: Transaction de solde
+        created: Créé
+        currency: Devise
+        customer: Client
+        description: Description
+        destination: Destination
+        payment_intent: Intention de paiement
+        de_donation_revenue: Recettes des dons (DE)
+        de_ticket_revenue: Recettes des billets (DE)
+        de_discounted_ticket_revenue: Recettes des billets réduits (DE)
+        de_percentage_discount: Réduction en pourcentage (DE)
+        de_percentage_discount_monthly_donor: Réduction en pourcentage pour les donateurs mensuels (DE)
+        de_credit_applied: Crédit appliqué (DE)
+        de_fixed_discount_applied: Réduction fixe appliquée (DE)
+        balance_float: Solde (décimal)
+        fees_float: Frais (décimal)
+      stripe_transaction:
+        created_utc: Créé le (UTC)
+        available_on_utc: Disponible le (UTC)
+        currency: Devise
+        gross: Brut
+        fee: Frais
+        net: Net
+        reporting_category: Catégorie de rapport
+        description: Description
+        customer_facing_amount: Montant affiché au client
+        customer_facing_currency: Devise affichée au client
+        automatic_payout_effective_at: Versement automatique effectif le
+      subscription:
+        commentable_type: Type de commentable
+      tactivity:
+        name: Nom de l'activité
+        description: Description
+        has_image: A une image
+      team:
+        name: Nom
+        intro: Introduction
+        budget: Budget
+      teamship:
+        unsubscribed: Désabonné
+      ticket:
+        deleted_at: Supprimé le
+        payment_intent: Intention de paiement
+        token: Jeton
+        price: Prix
+        discounted_price: Prix réduit
+        id_string: ID (texte)
+        currency: Devise
+        percentage_discount: Réduction en pourcentage
+        percentage_discount_monthly_donor: Réduction en pourcentage pour les donateurs mensuels
+        organisation_revenue_share: Part des revenus de l'organisation
+        checked_in: Enregistré
+        checked_in_at: Enregistré le
+        name: Nom
+        email: E-mail
+        payment_completed: Paiement terminé
+        transferred: Transféré
+        made_available_at: Rendu disponible le
+        original_ticket_type_name: Nom d'origine du type de billet
+      ticket_group:
+        name: Nom
+        capacity: Capacité
+      ticket_type:
+        token: Jeton
+        name: Nom
+        description: Description
+        price: Prix
+        quantity: Quantité
+        order: Commande
+        hidden: Masqué
+        range_min: Minimum de la fourchette
+        range_max: Maximum de la fourchette
+        max_quantity_per_transaction: Quantité maximale par transaction
+        minimum_monthly_donation: Don mensuel minimum
+        sales_end: Fin des ventes
+        slots: Créneaux
+        price_or_range: Prix ou fourchette
+        price_or_range_submitted: Prix ou fourchette soumis
+      timetable:
+        name: Nom
+        description: Description
+        hide_schedule: Masquer le programme
+        scheduling_by_all: Autoriser tous les membres à programmer des activités
+      trace:
+        name: Nom
+        status: Statut
+        http_status: Statut HTTP
+        url: URL
+        user_agent: Agent utilisateur
+        http_method: Méthode HTTP
+        release: Version
+        release_committed_at: Version validée le
+        xhr: XHR
+        started_at: Commencé le
+        duration_ms: Durée (ms)
+        span_count: Nombre de segments
+        spans_zstd: Segments zstd
+        search_spans: Segments de recherche
+      tslot:
+        name: Nom
+        o: O
+      upload:
+        file_name: Nom du fichier
+      verdict:
+        type: Type
+        reason: Raison
+      voption:
+        text: Texte

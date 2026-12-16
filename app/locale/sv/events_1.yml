@@ -1,0 +1,84 @@
+sv:
+  events:
+    _add_event_session:
+      session: Session %{number}
+      add_to_calendar: Lägg till session %{number} i kalendern
+      more: '%{number} till'
+      add_session_tooltip: Lägg till en session
+      remove_session_tooltip: Ta bort en session
+      add_session: Lägg till session
+      remove_session: Ta bort session
+    _add_to_calendar:
+      add_to_google_calendar: Lägg till i Google Kalender
+      google: Google
+      add_as_ics: Lägg till som ICS
+      ics: ICS
+    _awesome:
+      upcoming: Dina kommande evenemang
+      recommended: Rekommenderat för dig
+      more_recommendations_html: Fler rekommendationer &rarr;
+      view_recommendations_html: Visa dina personliga rekommendationer &rarr;
+      trending: Populärt just nu
+    _block_carousel:
+      on_demand: On demand
+      recording_from_html: Inspelning från %{month} 🍿
+      sales_ended: Försäljningen har avslutats
+      sold_out: Slutsåld
+    _block_main:
+      host_facilitators: Värd/facilitatorer
+      dates_times: Datum/tider
+      location: Plats
+    _blocks:
+      boosted_by_html: Lyft av <a class="text-body-secondary" href="%{path}">%{name}</a>
+    _check_in_list_table:
+      name: Namn
+      ticket_type: Biljettyp
+      ticket_id: Biljett-ID
+      created_at: Skapad
+      checked_in: Incheckad
+    _check_in_nav:
+      scanner: Incheckningsskanner
+      list: Incheckningslista
+    _check_in_toggle:
+      checked_in: Incheckad
+    _details:
+      in_distance: om %{distance}
+      distance_ago: '%{distance} sedan'
+      online: Online
+      location: Plats
+      event_url: Evenemangets URL (klicka för att kopiera)
+      click_to_copy: Klicka för att kopiera
+    _discussion:
+      title: Diskussion
+      subtitle: Bara deltagare och facilitatorer kan se detta
+    _event_labels:
+      featured: Utvalt
+      sales_ended: Försäljningen har avslutats
+      sold_out: Slutsåld
+      locked: Låst
+    _facilitators:
+      and: ' och '
+      in_collaboration_with: i samarbete med
+    _feedback:
+      events_of: Feedback på evenemang med %{name}
+      facilitator_events: Feedback på evenemang med %{name}
+    _feedback_cell:
+      unsubscribed: Har avregistrerat sig från feedbackmejl
+      resend: Skicka feedbackmejlet igen
+      send: Skicka feedbackmejl
+    _grid:
+      all_events: Alla evenemang
+      no_events: Inga evenemang
+      show_more: Visa fler
+      see_all_html: Se alla evenemang <i class="bi bi-arrow-right"></i>
+    _info_table:
+      promoted_by: Marknadsförs av
+      hosted_by: Värd
+      revenue_sharer_not_connected: Intäktsdelaren är inte kopplad till den här organisationen
+      activity: Aktivitet
+      local_group: Lokalgrupp
+      facilitators: Facilitatorer
+      facebook_event: Facebook-evenemang
+      enquiries_to: Frågor till
+      add_to_calendar: Lägg till i kalendern
+      qr_code: QR-kod

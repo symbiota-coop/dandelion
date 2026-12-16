@@ -1,0 +1,39 @@
+de:
+  activities:
+    _nav:
+      view_activity: Aktivität ansehen
+      settings: Einstellungen
+      preview_application_form: Bewerbungsformular in der Vorschau ansehen
+      applications_html: Bewerbungen <span class="badge text-bg-primary">%{number}</span>
+      followers_html: Follower <span class="badge text-bg-primary">%{number}</span>
+      discount_codes: Rabattcodes
+      discount_codes_with_count_html: Rabattcodes <span class='badge text-bg-primary'>%{number}</span>
+      event_stats: Veranstaltungsstatistiken
+      audience_stats: Publikumsstatistiken
+      feedback: Feedback
+      mailer: Newsletter
+    activity:
+      preview_application_form: Bewerbungsformular in der Vorschau ansehen
+      organisation: Organisation
+      admins: Administratoren
+      contact_email: Kontakt-E-Mail
+      website: Website
+      qr_code: QR-Code
+      qr_code_alt: QR-Code
+      apply: Bewerben
+      events: Veranstaltungen
+      all_events: Alle Veranstaltungen
+      create_an_event: Veranstaltung erstellen
+      upcoming_events: Bevorstehende Veranstaltungen
+      no_upcoming_events: Keine bevorstehenden Veranstaltungen
+      past_events: Vergangene Veranstaltungen
+      feedback_on_events: Feedback zu Veranstaltungen von %{name}
+    build:
+      questions_help: Fragen an die Bewerbenden.
+      questions_placeholder: "z. B. Warum möchten Sie mitmachen?\n[Ich habe den Verhaltenskodex gelesen und stimme ihm zu]"
+    event_feedbacks:
+      from_ratings:
+        one: "/5 aus %{count} Bewertung"
+        other: "/5 aus %{count} Bewertungen"
+    stats:
+      locations: Orte

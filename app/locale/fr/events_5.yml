@@ -1,0 +1,121 @@
+fr:
+  events:
+    event:
+      confirming_title: Confirmation de votre paiement
+      confirming: Nous confirmons votre paiement...
+      confirming_with: Nous confirmons votre paiement auprès de %{provider}...
+      takes_a_minute: "Cela prend généralement une ou deux minutes, mais peut parfois être plus long. Vous pouvez fermer cette page : nous vous enverrons votre billet par e-mail dès que votre paiement sera confirmé."
+      book_via: Réserver via %{host}
+      join_waitlist: Rejoindre la liste d'attente
+      get_tickets: Obtenir des billets
+      dates:
+        one: "%{count} date"
+        other: "%{count} dates"
+      nice_one: "Bravo !"
+      first_event: "Vous avez créé votre premier événement 🎉"
+      admin_dropdown: "Voici le menu d'administration de l'événement"
+    event_feedbacks:
+      from_ratings:
+        one: "/5 sur %{count} note"
+        other: "/5 sur %{count} notes"
+      ai_generated: Généré par IA ✨
+    event_stats:
+      events_between: Événements entre le
+      and: et le
+      start_end_date: date de début/fin
+      start_date: date de début
+      end_date: date de fin
+      containing_the_word: contenant le mot
+      tagged: étiqueté
+      coordinator: Coordinateur
+      local_group: Groupe local
+      activity: Activité
+      carousel: Carrousel
+      featured: Mis en avant
+      co_host: Co-hôte
+      online: En ligne
+      in_person: En personne
+      no_coordinator: Sans coordinateur
+      no_facilitators: Sans animateurs
+      evergreen: Permanent
+      exclude_co_hosted: Exclure les co-organisés
+      discrepancy: Écart
+      deleted: Supprimés
+      search: Rechercher
+      events:
+        one: "%{count} événement"
+        other: "%{count} événements"
+      csv: CSV
+    events:
+      title: Événements
+      list_an_event: Publier un événement
+      want_to_list_html: Vous voulez publier un événement ? Vous devez d'abord <a href="/o/new">créer une organisation</a>
+      create_an_event: Créer un événement
+      create_under: Créer un événement pour
+      or_create_organisation_html: ou <a href="/o/new">créer une nouvelle organisation</a>
+      view_your_events: Voir vos événements à venir et passés
+    feedback_request_email:
+      preview_title: Aperçu de l'e-mail de demande d'avis
+    reminder_email:
+      preview_title: Aperçu de l'e-mail de rappel
+    ticket_email:
+      preview_title: Aperçu de l'e-mail de billet
+    my:
+      upcoming: À venir
+      starred: Favoris
+      past: Passés
+      ical_feed: Flux iCal
+      no_upcoming: Aucun événement à venir
+      no_starred: Aucun événement à venir en favori
+      no_past: Aucun événement passé
+      give_feedback: Donner votre avis
+      give_feedback_link: Donner votre avis
+    orders:
+      search_orders: Rechercher des commandes
+      search: Rechercher
+      complete: Terminées
+      incomplete: Incomplètes
+      discounted: Avec réduction
+      deleted: Supprimées
+      create_a_ticket: Créer un billet
+    tickets:
+      search_tickets: Rechercher des billets
+      search: Rechercher
+      complete: Terminés
+      incomplete: Incomplets
+      discounted: Avec réduction
+      deleted: Supprimés
+      create_a_ticket: Créer un billet
+      create_a_ticket_title: Créer un billet
+      view_answers_html: Consultez les réponses aux questions de réservation sur la page <a href="%{path}">Commandes</a>
+    stripe_charges:
+      search_charges: Rechercher des paiements
+      search: Rechercher
+    waitlist:
+      search_waitlist: Rechercher dans la liste d'attente
+      search: Rechercher
+      name: Nom
+      joined: Inscrit le
+    ticket_type_waitlists:
+      search_waitlists: Rechercher dans les listes d'attente des types de billet
+      search: Rechercher
+      ticket_type: Type de billet
+      name: Nom
+      joined: Inscrit le
+    ticket_types:
+      ticket_type: Type de billet
+      photos: Photos
+    stats:
+      locations: Lieux
+      attendees: Participants
+    ticket:
+      tickets: billets
+      change_name_or_email: Modifier le nom ou l'e-mail
+    transfer_order:
+      return_to_event_html: "&larr; Retour à l'événement"
+      transfer_order_of: Transférer la commande de %{name}
+      transfer_this_order: Transférer cette commande
+      no_other_events: Il n'y a aucun autre événement à venir de %{name} que vous administrez et vers lequel la transférer.
+    stripe_report:
+      about: "Récupéré auprès de Stripe au chargement de la page, donc les remboursements effectués dans le tableau de bord de Stripe sont inclus. Les paiements de la dernière minute environ peuvent ne pas encore apparaître. Les montants sont dans la devise de versement de votre compte Stripe. Les frais de litige ne sont pas inclus."
+      charges: Paiements

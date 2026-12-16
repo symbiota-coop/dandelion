@@ -1,0 +1,52 @@
+de:
+  event_stats_row:
+    _allocated_to_role:
+      paid: "%{amount} bezahlt"
+      overpaid: "%{amount} zu viel bezahlt"
+      remaining: "%{amount} offen"
+    _buttons:
+      edit_event: Veranstaltung bearbeiten
+      copy_linked_image: Verlinktes Bild kopieren
+      image_copied: "Verlinktes Bild kopiert"
+      image_not_copied: "Das verlinkte Bild konnte nicht kopiert werden"
+    _checked_in:
+      tickets_sold: "%{checked_in}/%{total} Tickets verkauft"
+    _donations:
+      reported_by_dandelion: Gemeldet von Dandelion
+      reported_by_stripe: Gemeldet von Stripe
+    _feedback:
+      responses:
+        one: "%{count} Antwort"
+        other: "%{count} Antworten"
+      average_rating: Durchschnittliche Bewertung %{rating}
+    _name:
+      locked: Gesperrt
+      secret: Geheim
+      monthly_donors_only: Nur monatliche Spender
+      co_host: Mitgastgeber
+    _revenue_reported_by_dandelion:
+      from_orders_html: '%{amount} aus <a href="%{path}">%{orders}</a>'
+      orders:
+        one: "%{count} Bestellung"
+        other: "%{count} Bestellungen"
+    _revenue_reported_by_stripe:
+      from_charges_html: '%{amount} aus <a href="%{path}">%{charges}</a>'
+      from_charges_highlighted_html: '%{amount} aus <a class="text-white fw-bold" href="%{path}">%{charges}</a>'
+      charges:
+        one: "%{count} Zahlung"
+        other: "%{count} Zahlungen"
+      transferred_charges:
+        one: "%{count} übertragene Zahlung"
+        other: "%{count} übertragene Zahlungen"
+      adjustment: "%{amount} Anpassung"
+    _ticket_revenue:
+      reported_by_dandelion: Gemeldet von Dandelion
+      reported_by_stripe: Gemeldet von Stripe
+      credit_applied: "%{amount} Guthaben angewendet"
+      discounts: "%{amount} Rabatte"
+    _ticket_revenue_to_organisation:
+      reported_by_dandelion: Gemeldet von Dandelion
+      reported_by_stripe: Gemeldet von Stripe
+    _ticket_revenue_to_revenue_sharer:
+      reported_by_dandelion: Gemeldet von Dandelion
+      reported_by_stripe: Gemeldet von Stripe

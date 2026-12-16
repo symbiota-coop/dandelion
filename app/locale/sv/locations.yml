@@ -1,0 +1,10 @@
+sv:
+  locations:
+    _header:
+      check_out:
+        one: Kolla in %{count} kommande evenemang nära %{query} på Dandelion
+        other: Kolla in %{count} kommande evenemang nära %{query} på Dandelion
+    location:
+      read_more_daily: "[Läs mer i %{name} Daily](%{path})"
+      ai_summary: AI-genererad sammanfattning ✨
+      join_signal: Gå med i Signal-gruppen

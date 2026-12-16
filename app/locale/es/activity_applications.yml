@@ -1,0 +1,59 @@
+es:
+  activity_applications:
+    _application_form_preview:
+      full_name: Nombre completo
+      email: Email
+      photo: Foto
+      location: Ubicación
+      date_of_birth: Fecha de nacimiento
+      gender: Género
+    _set_status:
+      statused: por %{name} el %{date}
+    _status:
+      accepted: Aceptada
+      rejected_contacted: Rechazada, contactada
+      rejected_to_contact: Rechazada, pendiente de contactar
+      to_interview: Para entrevistar
+      on_hold: En espera
+      pending: Pendiente
+    activity_application:
+      back: Solicitudes de %{activity}
+      title_html: Solicitud de <a class="text-body" href="%{account_path}">%{account_name}</a> a <a class="text-body" href="%{activity_path}">%{activity_name}</a>
+      discussion: Conversación
+    view:
+      title_html: Solicitud de <a class="text-body" href="%{account_path}">%{account_name}</a> a <a class="text-body" href="%{activity_path}">%{activity_name}</a>
+    apply:
+      preview: Vista previa del formulario de solicitud (ya eres miembro de %{activity})
+      thanks_html: Gracias por solicitar unirte a <a href="%{path}">%{name}</a>
+      get_back: "¡Te responderemos lo antes posible!"
+      title_html: Solicitar unirte a <a href="%{path}">%{name}</a>
+      apply: Enviar solicitud
+    activity_applications:
+      applications_between: Solicitudes entre
+      and: y
+      name_email: Nombre/email
+      gender: Género
+      genders:
+        all: Todos
+        woman: Mujer
+        man: Hombre
+        other: Otro
+      status: Estado
+      all: Todas
+      name_with_count: "%{name} (%{number})"
+      processed_by: Procesadas por
+      min_word_count: Mínimo de palabras
+      max_word_count: Máximo de palabras
+      photo: Foto
+      location: Ubicación
+      search: Buscar
+      sort_by: Ordenar por
+      application_date: Fecha de solicitud
+      word_count: Número de palabras
+      download_csv: Descargar CSV
+      show_map: Mostrar mapa
+      name: Nombre
+      email: Email
+      tickets: Entradas
+      via: mediante %{via}
+      statused: por %{name} el %{date}

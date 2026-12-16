@@ -1,0 +1,13 @@
+de:
+  models:
+    core_extensions:
+      same_parent: muss zum selben %{parent} gehören
+      http_url: muss eine gültige http- oder https-URL sein
+      not_a_class: ist keine gültige Klasse
+      does_not_exist: existiert nicht
+    rpayment:
+      roles:
+        organiser: Organisator
+        coordinator: Koordinator
+        category_steward: Kategorieverantwortlicher
+        social_media: Social Media

@@ -1,0 +1,68 @@
+de:
+  organisations:
+    local_groups:
+      title: Lokalgruppen
+    orders:
+      search_between: Bestellungen suchen zwischen
+      and: und
+      containing: mit dem Wort
+      via_affiliate: über Partner
+      deleted: Gelöscht
+      search: Suchen
+    organisation:
+      latest_newsletters: Neueste Newsletter
+      events: Veranstaltungen
+      activities: Aktivitäten
+      local_groups: Lokalgruppen
+      feedback: Feedback zu Veranstaltungen von %{name}
+    organisations:
+      title: Organisationen
+      create: Organisation erstellen
+      following: Folge ich
+      admin: Administrator
+      search_organisations: Organisationen suchen
+      search: Suchen
+      blocks: Blöcke
+      network: Netzwerk
+      map: Karte
+      sort_by: Sortieren nach
+      most_followers: Meiste Follower
+      most_recent: Zuletzt erstellt
+      network_help: Knotengröße ~ Anzahl der Follower, Kantengewicht ~ Anzahl gemeinsamer Follower.
+      not_following_html: Sie folgen noch keiner Organisation. <a href="/organisations">Alle Organisationen durchstöbern</a>
+      not_admin_html: Sie sind bei keiner Organisation Administrator. <a href="/o/new">Organisation erstellen</a>
+    stats:
+      locations: Orte
+    payments:
+      _evm:
+        title: Krypto
+      _gocardless:
+        title: GoCardless
+        access_token_html: Gehen Sie zu <code>Developers</code> &gt; <code>Create</code> &gt; <code>Access token</code> und erstellen Sie ein Zugriffstoken mit <code>Read-write access</code>
+        webhook_html: 'Gehen Sie zu <code>Developers</code> &gt; <code>Create</code> &gt; <code>Webhook endpoint</code> und fügen Sie <span class="underline-dotted">%{url}</span> hinzu'
+        secret_html: (Wir empfehlen, <code>Secret (optional)</code> leer zu lassen und das automatisch erzeugte Secret auf dem nächsten Bildschirm zu kopieren)
+        sync_failed: "Die letzte GoCardless-Synchronisierung ist fehlgeschlagen: %{error}"
+      _mollie:
+        title: Mollie
+        api_key_html: Gehen Sie in Ihrem <a href="https://my.mollie.com/dashboard/developers/api-keys">Mollie-Dashboard</a> zu <code>Developers</code> &gt; <code>API keys</code> und kopieren Sie den Live-API-Schlüssel.
+        methods_html: Aktivieren Sie in Ihrem <a href="https://my.mollie.com/dashboard/settings/profiles">Website-Profil</a> die gewünschten Zahlungsmethoden – Käufer sehen dann den gehosteten Checkout von Mollie mit diesen Methoden.
+      _opencollective:
+        title: Open Collective
+        slug_html: Geben Sie den Organisations-Slug aus der URL Ihres <a href="https://opencollective.com/">Open Collective</a> ein – lautet die URL z. B. <code>https://opencollective.com/mystica</code>, ist der Slug <code>mystica</code>.
+        event_slug: Fügen Sie dann bei jeder Dandelion-Veranstaltung den Open-Collective-Veranstaltungs-Slug hinzu, damit an der Kasse „Mit Open Collective bezahlen“ angezeigt wird.
+      _patreon:
+        title: Patreon
+        setup_html: Gehen Sie im Patreon-Entwicklerportal zu <a href="https://www.patreon.com/portal/registration/register-clients">Clients &amp; API Keys</a>, erstellen Sie einen Client (geben Sie bei <code>Redirect URIs</code> %{base_uri} ein) und kopieren Sie dessen <code>Client ID</code>, <code>Client Secret</code> und <code>Creator's Refresh Token</code>.
+        nightly: Jede Nacht registriert Dandelion Personen mit aktiven Patreon-Zusagen als monatliche Spender.
+        sync_failed: "Die letzte Patreon-Synchronisierung ist fehlgeschlagen: %{error}"
+      _paypal:
+        title: PayPal
+        setup_html: Erstellen Sie im <a href="https://developer.paypal.com/dashboard/applications/live">PayPal Developer Dashboard</a> unter <code>Apps &amp; Credentials</code> eine App und kopieren Sie die Live-Client-ID und das Secret.
+      _stripe:
+        title: Stripe
+        revenue_sharing: Umsatzbeteiligung wird genutzt
+        connected_to_account: "Mit dem Stripe-Konto von %{name} verbunden"
+        connected_to_stripe: Mit Stripe verbunden
+        id: "(ID: %{id})"
+        disconnect: Trennen
+        connect: Stripe verbinden

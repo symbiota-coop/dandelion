@@ -257,6 +257,21 @@ class Organisation
     false
   end
 
+  # The email templates an organisation starts with are saved in the language it was made in. Until it changes one,
+  # it reads in the language of whoever it's for (the recipient's, in Mailer.deliver), as a template is the same text
+  # as a language's default
+  EMAIL_TEMPLATE_FIELDS = %w[ticket_email_title ticket_email_greeting recording_email_title recording_email_greeting reminder_email_title reminder_email_body feedback_email_title feedback_email_body].freeze
+  EMAIL_TEMPLATE_FIELDS.each do |field|
+    define_method(field) do
+      value = super()
+      if value && Translation::LOCALES.keys.any? { |locale| value == I18n.t("models.organisation.#{field}_default", locale: locale) }
+        send("#{field}_default")
+      else
+        value
+      end
+    end
+  end
+
   def ticket_email_title_default
     I18n.t('models.organisation.ticket_email_title_default')
   end

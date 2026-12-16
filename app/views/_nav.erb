@@ -150,15 +150,23 @@
       <span><%= t('root._nav.donate') %></span>
     </a>
   </li>
-  <%# Each other language, by its own name (Translation::LOCALES) %>
-  <% Translation::LOCALES.except(I18n.locale.to_s).each do |locale, name| %>
-    <li class="nav-item">
-      <a class="nav-link d-flex align-items-center gap-2" href="/locale?<%= Rack::Utils.build_query(locale: locale, return_to: request.fullpath) %>" data-method="post" lang="<%= locale %>" hreflang="<%= locale %>" data-bs-toggle="tooltip" title="<%= name %>" data-bs-placement="right">
-        <i class="bi bi-translate"></i>
-        <span><%= name %></span>
-      </a>
-    </li>
-  <% end %>
+  <%# The language switcher: the current language, opening onto every language by its own name (Translation::LOCALES) %>
+  <li class="nav-item has-sub">
+    <a class="nav-link d-flex align-items-center gap-2" href="#sidebar-languages" role="button" aria-expanded="false">
+      <i class="bi bi-translate"></i>
+      <span class="flex-grow-1"><%= Translation::LOCALES[I18n.locale.to_s] %></span>
+      <i class="bi bi-chevron-down caret"></i>
+    </a>
+    <ul class="sub-menu list-unstyled collapse" id="sidebar-languages">
+      <% Translation::LOCALES.each do |locale, name| %>
+        <% if locale == I18n.locale.to_s %>
+          <li class="active"><a href="#" aria-current="true" lang="<%= locale %>"><%= name %></a></li>
+        <% else %>
+          <li><a href="/locale?<%= Rack::Utils.build_query(locale: locale, return_to: request.fullpath) %>" data-method="post" lang="<%= locale %>" hreflang="<%= locale %>"><%= name %></a></li>
+        <% end %>
+      <% end %>
+    </ul>
+  </li>
   <% if admin? %>
     <%= partial :'stats/nav' %>
   <% end %>

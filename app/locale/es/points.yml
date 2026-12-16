@@ -1,0 +1,4 @@
+es:
+  points:
+    _private_session:
+      with_html: con <a class="text-reset" target="_parent" href="%{path}">%{name}</a>

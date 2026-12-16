@@ -1,0 +1,121 @@
+sv:
+  events:
+    event:
+      confirming_title: Bekräftar din betalning
+      confirming: Vi bekräftar din betalning...
+      confirming_with: Vi bekräftar din betalning med %{provider}...
+      takes_a_minute: "Det tar vanligtvis en till två minuter, men kan ibland ta längre tid. Du kan stänga den här sidan: vi mejlar din biljett så fort betalningen är bekräftad."
+      book_via: Boka via %{host}
+      join_waitlist: Gå med i väntelistan
+      get_tickets: Skaffa biljetter
+      dates:
+        one: "%{count} datum"
+        other: "%{count} datum"
+      nice_one: "Bra jobbat!"
+      first_event: "Du har skapat ditt första evenemang 🎉"
+      admin_dropdown: "Här är administratörsmenyn för evenemanget"
+    event_feedbacks:
+      from_ratings:
+        one: "/5 från %{count} betyg"
+        other: "/5 från %{count} betyg"
+      ai_generated: AI-genererat ✨
+    event_stats:
+      events_between: Evenemang mellan
+      and: och
+      start_end_date: start-/slutdatum
+      start_date: startdatum
+      end_date: slutdatum
+      containing_the_word: som innehåller ordet
+      tagged: taggade
+      coordinator: Koordinator
+      local_group: Lokalgrupp
+      activity: Aktivitet
+      carousel: Karusell
+      featured: Utvalda
+      co_host: Medvärd
+      online: Online
+      in_person: På plats
+      no_coordinator: Ingen koordinator
+      no_facilitators: Inga facilitatorer
+      evergreen: Återkommande
+      exclude_co_hosted: Uteslut medvärdskap
+      discrepancy: Avvikelse
+      deleted: Borttagna
+      search: Sök
+      events:
+        one: "%{count} evenemang"
+        other: "%{count} evenemang"
+      csv: CSV
+    events:
+      title: Evenemang
+      list_an_event: Lägg upp ett evenemang
+      want_to_list_html: Vill du lägga upp ett evenemang? Först behöver du <a href="/o/new">skapa en organisation</a>
+      create_an_event: Skapa ett evenemang
+      create_under: Skapa ett evenemang under
+      or_create_organisation_html: eller <a href="/o/new">skapa en ny organisation</a>
+      view_your_events: Visa dina kommande och tidigare evenemang
+    feedback_request_email:
+      preview_title: Förhandsgranskning av mejlet med feedbackförfrågan
+    reminder_email:
+      preview_title: Förhandsgranskning av påminnelsemejlet
+    ticket_email:
+      preview_title: Förhandsgranskning av biljettmejlet
+    my:
+      upcoming: Kommande
+      starred: Stjärnmärkta
+      past: Tidigare
+      ical_feed: iCal-flöde
+      no_upcoming: Inga kommande evenemang
+      no_starred: Inga stjärnmärkta kommande evenemang
+      no_past: Inga tidigare evenemang
+      give_feedback: Ge feedback
+      give_feedback_link: Ge feedback
+    orders:
+      search_orders: Sök beställningar
+      search: Sök
+      complete: Slutförda
+      incomplete: Ej slutförda
+      discounted: Med rabatt
+      deleted: Borttagna
+      create_a_ticket: Skapa en biljett
+    tickets:
+      search_tickets: Sök biljetter
+      search: Sök
+      complete: Slutförda
+      incomplete: Ej slutförda
+      discounted: Med rabatt
+      deleted: Borttagna
+      create_a_ticket: Skapa en biljett
+      create_a_ticket_title: Skapa en biljett
+      view_answers_html: Se svar på bokningsfrågor på sidan <a href="%{path}">Beställningar</a>
+    stripe_charges:
+      search_charges: Sök debiteringar
+      search: Sök
+    waitlist:
+      search_waitlist: Sök i väntelistan
+      search: Sök
+      name: Namn
+      joined: Gick med
+    ticket_type_waitlists:
+      search_waitlists: Sök i biljettypernas väntelistor
+      search: Sök
+      ticket_type: Biljettyp
+      name: Namn
+      joined: Gick med
+    ticket_types:
+      ticket_type: Biljettyp
+      photos: Foton
+    stats:
+      locations: Platser
+      attendees: Deltagare
+    ticket:
+      tickets: biljetter
+      change_name_or_email: Ändra namn eller e-postadress
+    transfer_order:
+      return_to_event_html: "&larr; Tillbaka till evenemanget"
+      transfer_order_of: Överför %{name}s beställning
+      transfer_this_order: Överför den här beställningen
+      no_other_events: Det finns inga andra kommande evenemang av %{name} som du är administratör för och kan överföra den till.
+    stripe_report:
+      about: "Hämtas från Stripe när du laddar sidan, så återbetalningar som gjorts i Stripes översikt ingår. Debiteringar från den senaste minuten kanske inte syns ännu. Beloppen anges i den valuta som ditt Stripe-konto betalar ut i. Avgifter för tvister ingår inte."
+      charges: Debiteringar

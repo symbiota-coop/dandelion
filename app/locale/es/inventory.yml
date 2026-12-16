@@ -1,0 +1,13 @@
+es:
+  inventory:
+    _inventory:
+      list_item: Añadir artículo
+      list_an_item: Añadir un artículo
+      item: Artículo
+      team: Equipo
+      listed_by: Añadido por
+      responsible_person: Persona responsable
+      responsible: Responsable
+    build:
+      back_to: inventario
+      add_an_item: Añadir un artículo

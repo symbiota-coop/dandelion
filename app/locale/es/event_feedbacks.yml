@@ -1,0 +1,87 @@
+es:
+  event_feedbacks:
+    report:
+      download_html: <a target="_blank" href="/event_feedbacks/feedback.txt">Descarga las opiniones de tu evento como archivo Markdown</a> (para pegarlo en tu IA favorita)
+      areas_for_improvement: Posibles áreas de mejora
+      ai_generated: Generado por IA ✨
+      no_feedback: No has recibido ninguna opinión en el último año.
+    _average_rating:
+      from_ratings:
+        one: de %{count} valoración
+        other: de %{count} valoraciones
+      across_events:
+        one: en %{count} evento
+        other: en %{count} eventos
+    _event_feedback:
+      replied: "%{name} ha respondido"
+    _event_feedbacks:
+      removed: Eliminada
+      anonymous: Anónimo
+      on_event: "en"
+      replied: "%{name} ha respondido"
+    _feedback_summary:
+      ai_generated_summary: Resumen de opiniones generado por IA ✨
+      generating: Generando el resumen de opiniones…
+      failed: No se ha podido generar el resumen de opiniones ·
+      try_again: Volver a intentarlo
+      refresh_summary: Actualizar el resumen de opiniones
+      last_updated_html: Última actualización %{time} ·
+      refresh: Actualizar
+      refresh_again: Podrás actualizar de nuevo en %{time}
+      remove_confirm: ¿Seguro que quieres eliminar este resumen de opiniones?
+      remove: Eliminar
+    _public:
+      show_extract: Mostrar un extracto
+      public_extract: Extracto público
+      placeholder: Pega aquí un extracto para mostrarlo públicamente
+      save_extract: Guardar extracto
+    _rating_breakdown:
+      ratings:
+        one: "%{count} valoración"
+        other: "%{count} valoraciones"
+      star_ratings:
+        one: "%{count} valoración de %{stars} estrellas"
+        other: "%{count} valoraciones de %{stars} estrellas"
+    _report:
+      nothing_to_improve: Las opiniones no señalan nada que mejorar.
+    _response:
+      respond: Responder
+      placeholder: "Respuesta pública de %{name} a esta opinión"
+      organiser: La organización
+      send: Enviar
+      save: Guardar
+    _stars:
+      out_of_5: "%{rating} de 5"
+    build:
+      feedback_on: Opiniones sobre %{event}
+      preview: Esta es una vista previa del formulario de opiniones. El envío está desactivado.
+      your_star_rating: Tu valoración en estrellas
+      rating_public: Tu valoración en estrellas es siempre pública y cuenta para la media del anfitrión.
+      stars_out_of_5: "%{rating} de 5 estrellas"
+      privacy: Privacidad
+      allow_quotes: Permitir que las respuestas escritas se citen públicamente
+      anonymise: Anonimizar esta opinión
+      submit: Enviar opinión
+      provide_rating: "Indica una valoración en estrellas"
+    event_feedback:
+      event: Evento
+      attendee: Asistente
+      anonymous: Anónimo
+      rating: Valoración
+      your_response: Tu respuesta
+      delete: Eliminar
+      delete_confirm: ¿Seguro que quieres eliminar esta opinión de forma permanente? No se puede deshacer.
+    _event_feedbacks_table:
+      csv: CSV
+      name: Nombre
+      event: Evento
+      activity: Actividad
+      rating: Valoración
+      answers: Respuestas
+      response: Respuesta
+      date: Fecha
+      show_details: Mostrar detalles
+      anonymous: Anónimo
+      delete_confirm: ¿Seguro que quieres eliminar esta opinión? Desaparecerá de las páginas de administración, pero seguirá visible como Eliminada en las páginas públicas.
+    _home:
+      account_on_event_html: <a href="/u/%{username}">%{account}</a> en <a href="/e/%{slug}">%{event}</a>

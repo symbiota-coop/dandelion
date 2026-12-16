@@ -7,8 +7,9 @@ module AccountNotifications
   end
 
   # What an email greets someone by: %recipient.firstname%
+  # (or a word that fits after a greeting, in their language)
   def greeting_name
-    firstname || 'there'
+    firstname || I18n.t('models.pmail.firstname_fallback', locale: Translation.locale?(locale) ? locale : I18n.locale)
   end
 
   # The recipient variables most emails send: %recipient.firstname%, the token their links sign in with, and the id

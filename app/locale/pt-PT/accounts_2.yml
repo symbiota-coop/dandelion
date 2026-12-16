@@ -17,7 +17,7 @@ pt-PT:
       private_html: O seu perfil é atualmente privado e só é visível para si. <a data-method="post" href="/accounts/unhide">Tornar o meu perfil público</a>
     account:
       upcoming_events: Próximos eventos
-      upcoming_events_featuring: Próximos eventos com %{name} e os favoritos %{pronoun}
+      upcoming_events_featuring: Próximos eventos com %{name} e as pessoas que %{name} marcou como favoritas
       private_sessions: Sessões privadas
       feedback: Feedback sobre os eventos de %{name}
       organisations: Organizações

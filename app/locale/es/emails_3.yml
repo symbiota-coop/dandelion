@@ -1,0 +1,45 @@
+es:
+  emails:
+    ticket_email_update:
+      greeting: "Hola %recipient.firstname%:"
+      body_html: 'Solo para que lo sepas: %{name} (<a href="mailto:%{email}">%{email}</a>) ha actualizado el email de una entrada para el evento <a href="%{event_url}">%{event_name}</a>. El nuevo email es <a href="mailto:%{new_email}">%{new_email}</a>.'
+    ticket_resale:
+      greeting: "Hola %recipient.firstname%:"
+      body_html: 'Solo para que lo sepas: %{name} (<a href="mailto:%{email}">%{email}</a>) ha comprado una entrada de reventa para el evento <a href="%{event_url}">%{event_name}</a> a %{previous_name} (<a href="mailto:%{previous_email}">%{previous_email}</a>).'
+      credit_refund_price: " (%{amount})"
+      credit_refund: "Dandelion no ha reembolsado esta entrada automáticamente. Se compró en un pedido que usó crédito o un descuento fijo, así que su precio%{price} puede ser mayor que lo que se pagó por ella: el pedido pagó %{total} en total. Reembolsa a la persona que tenía la entrada originalmente lo que pagó por esta."
+      manual_refund_amount: " (%{amount})"
+      manual_refund_intro: "Dandelion no ha podido reembolsar esta entrada automáticamente%{amount}."
+      gocardless_html: 'Se pagó mediante cuotas de GoCardless, así que reembolsa los pagos ya cobrados y cancela las cuotas restantes desde el <a href="https://manage.gocardless.com/">panel de GoCardless</a>.'
+      refund_separately: "Reembolsa por separado a la persona que tenía la entrada originalmente."
+    ticket_resale_previous_ticketholder:
+      greeting: "Hola %recipient.firstname%:"
+      resold_html: 'Tu entrada para <a href="%{event_url}">%{event_name}</a> se ha revendido.'
+      organiser_notified: "Hemos avisado a la organización, que tramitará tu reembolso."
+      gocardless: "Como pagaste mediante cuotas de GoCardless, también tendrán que reembolsarte los pagos ya cobrados y cancelar las cuotas restantes."
+      refund_shortly: "Deberías recibir el reembolso en breve."
+    tickets:
+      heading_link: "Tu enlace para"
+      heading_one: "Tu entrada para"
+      heading_many: "Tus entradas para"
+      add_details_html: '<a href="%{url}">Visita esta página para añadir los datos de las personas asistentes.</a>'
+      affiliate_html: "<a href=\"%{link}\">Este es tu enlace de afiliado para este evento.</a> Por cada pedido hecho con este enlace, recibes crédito para futuros eventos equivalente al %{percentage}% del valor del pedido."
+      create_profile_attending_html: '<a href="%{url}">Haz clic aquí para crear un perfil en Dandelion y conectar con otras personas que asistirán al evento.</a>'
+      create_profile_attended_html: '<a href="%{url}">Haz clic aquí para crear un perfil en Dandelion y conectar con otras personas que asistieron al evento.</a>'
+      sign_in_attending_html: '<a href="%{url}">Inicia sesión en Dandelion</a> para mostrar u ocultar tu asistencia y conectar con otras personas que asistirán al evento.'
+      sign_in_attended_html: '<a href="%{url}">Inicia sesión en Dandelion</a> para mostrar u ocultar tu asistencia y conectar con otras personas que asistieron al evento.'
+      cancel_rsvp_html: '<a href="%{url}">Cancela tu asistencia</a> si cambian tus planes (puede que tengas que solicitar un enlace para iniciar sesión).'
+      logo_alt: "Dandelion"
+      download_pdf_one: "Descargar PDF de la entrada"
+      download_pdf_many: "Descargar PDF de las entradas"
+    waitlist:
+      greeting: "Hola %recipient.firstname%:"
+      joined_ticket_type: "%{name} se ha apuntado a la lista de espera de entradas %{ticket_type} para %{event}"
+      joined_event: "%{name} se ha apuntado a la lista de espera de %{event}"
+      view_waitlist_html: '<a href="%{url}">Ver lista de espera</a>'
+    waitlist_tickets_available:
+      greeting: "Hola %recipient.firstname%:"
+      previously_ticket_type_html: 'Te apuntaste antes a la lista de espera de entradas %{ticket_type} para <a href="%{url}">%{event}</a>.'
+      previously_event_html: 'Te apuntaste antes a la lista de espera de <a href="%{url}">%{event}</a>.'
+      good_news_html: '¡Buenas noticias! Ya hay entradas disponibles. <a href="%{url}">Reserva ahora antes de que se agoten otra vez</a>.'
+      get_tickets_html: '<a href="%{url}">Conseguir entradas</a>'

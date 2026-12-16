@@ -1,0 +1,88 @@
+# Text for scripts in app/assets/javascripts, which their t reads (AGENTS.md, Translation)
+de:
+  js:
+    app:
+      starts: "Beginnt %{day}"
+      copied: "Kopiert!"
+    calendar:
+      today: "Heute"
+      month: "Monat"
+      list: "Liste"
+      all_day: "Ganztägig"
+    carousels:
+      previous: "Zurück"
+      next: "Weiter"
+      page: "Seite %{number}"
+    comments:
+      keep_typing: "Tippen Sie weiter, um einen Namen oder Benutzernamen einzugeben"
+      no_one_found: "Niemand gefunden"
+    confirm:
+      confirm: "Bestätigen"
+      are_you_sure: "Sind Sie sicher?"
+      cancel: "Abbrechen"
+    docs:
+      no_results_html: "Keine passenden Dokumente für &ldquo;%{query}&rdquo;."
+      result_count_html:
+        one: "%{count} Ergebnis für &ldquo;%{query}&rdquo;"
+        other: "%{count} Ergebnisse für &ldquo;%{query}&rdquo;"
+      keep_typing: "Tippen Sie weiter, um zu suchen."
+    docs_ask:
+      failed_html: "DeepWiki konnte diese Antwort nicht fertigstellen. <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"%{href}\">Auf DeepWiki ausprobieren</a>."
+    events_build:
+      great_job: "Gut gemacht!"
+      create_first_event: "Erstellen wir nun eine Veranstaltung für Ihre neue Organisation."
+      image_too_narrow: "Bitte verwenden Sie ein Bild, das mindestens 992 px breit ist"
+      image_too_wide: "Bitte verwenden Sie ein Bild, das weniger als 7680 px breit ist"
+      image_not_landscape: "Bitte verwenden Sie ein Bild im Querformat (breiter als hoch)"
+      image_required_width: "Bitte verwenden Sie ein Bild, das %{width} px breit ist"
+      image_required_height: "Bitte verwenden Sie ein Bild, das %{height} px hoch ist"
+      required_dimensions: "Erforderliche Bildgröße: %{width} px x %{height} px"
+      must_be_wide: "Das Bild muss %{width} px breit sein"
+      must_be_high: "Das Bild muss %{height} px hoch sein"
+      next: "Weiter"
+      mark_evergreen: "Als Dauerveranstaltung/On-Demand markieren, ohne Datum und Ort"
+    evm_payment:
+      send_html: "Senden Sie GENAU %{amount} an %{address}"
+      switch_network: "Bitte wechseln Sie das Netzwerk Ihrer Web3-Wallet zu %{network}"
+      connect_wallet: "Verbinden Sie Ihre Web3-Wallet"
+    forms:
+      file_too_large: "Diese Datei ist zu groß, die maximale Dateigröße beträgt 10 MB. Bitte verkleinern Sie sie vor dem Hochladen."
+      copied: "Kopiert!"
+    map:
+      enable_cookies: "Bitte aktivieren Sie Cookies und laden Sie die Seite neu, um die Karte anzuzeigen"
+      nothing_to_show: "Nichts anzuzeigen"
+    purchase:
+      updating_price: "Preis wird aktualisiert…"
+      price_update_failed: "Der Preis konnte nicht aktualisiert werden. Prüfen Sie Ihre Verbindung und ändern Sie Ihre Auswahl oder laden Sie die Seite neu, um es erneut zu versuchen."
+      use_credit: "Guthaben verwenden"
+      pay_via_card: "%{amount} per Karte bezahlen"
+      confirm_not_robot: "Bitte bestätigen Sie, dass Sie kein Roboter sind."
+      joined_waitlist: "Auf die Warteliste gesetzt!"
+      something_went_wrong: "Etwas ist schiefgegangen. Bitte versuchen Sie es erneut."
+      phone_country_code: "Bitte beginnen Sie mit der +Landesvorwahl (+49 für Deutschland)"
+      press_again_duplicate: "%{error} Klicken Sie erneut auf die Schaltfläche, um trotzdem ein weiteres Ticket zu erhalten."
+      press_again_email: "%{error} Klicken Sie erneut auf die Schaltfläche, um mit dieser E-Mail-Adresse zu buchen."
+      press_ok_duplicate: "%{error} Klicken Sie auf OK, um trotzdem ein weiteres Ticket zu erhalten, oder auf Abbrechen, um zurückzugehen."
+      press_ok_email: "%{error} Klicken Sie auf OK, um mit dieser E-Mail-Adresse zu buchen, oder auf Abbrechen, um zurückzugehen."
+    rich_text:
+      read_more: "Mehr lesen"
+    sheets:
+      stats: "Statistiken"
+    sign_in_with_ethereum:
+      no_wallet_html: "Keine Wallet gefunden.<br /><a href=\"https://zerion.io/download\">Zerion Wallet installieren</a>"
+      cancelled_html: "Die Signaturanfrage wurde abgebrochen.<br /><a href=\"javascript:;\" onclick=\"$('#siwe-form button').click()\">Erneut versuchen</a>"
+    tabs:
+      scroll_left: "Nach links scrollen"
+      scroll_right: "Nach rechts scrollen"
+    utils:
+      loading: "Wird geladen..."
+    voice_note:
+      record: "Sprachnachricht aufnehmen"
+      stop_recording: "Aufnahme beenden"
+      recording: "Aufnahme %{time}"
+      transcribing_label: "Transkription"
+      transcribing: "Wird transkribiert…"
+      waiting_for_microphone: "Warte auf Ihr Mikrofon…"
+      nothing_heard: "In dieser Aufnahme war nichts zu hören. Bitte versuchen Sie es erneut."
+      transcription_failed: "Leider konnten wir diese Aufnahme nicht transkribieren. Bitte versuchen Sie es erneut oder tippen Sie stattdessen."
+      microphone_needed: "Wir benötigen Zugriff auf Ihr Mikrofon, um eine Sprachnachricht aufzunehmen."

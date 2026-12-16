@@ -1,0 +1,11 @@
+sv:
+  carousels:
+    carousels:
+      create_a_carousel: Skapa en karusell
+      name: Namn
+      duration: Varaktighet
+      tags: Taggar
+      button: Knapp
+      weeks:
+        one: "%{count} vecka"
+        other: "%{count} veckor"

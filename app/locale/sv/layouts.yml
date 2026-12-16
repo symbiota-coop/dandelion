@@ -1,0 +1,35 @@
+sv:
+  layouts:
+    _cookie_consent:
+      cookie_preferences: Cookieinställningar
+      title: Cookies på Dandelion
+      intro: Dandelion kräver några nödvändiga cookies. Vi använder andra cookies bara om du tillåter det.
+      cookie_policy: Cookiepolicy
+      privacy_policy: Integritetspolicy
+      necessary: Nödvändiga
+      analytics: Analys
+      marketing: Marknadsföring
+      necessary_only: Bara nödvändiga
+      customise: Anpassa
+      save_choices: Spara val
+      accept_all: Godkänn alla
+    _opengraph:
+      site_name: Dandelion
+    application:
+      dandelion: Dandelion
+      menu: Meny
+      search: Sök
+      close: Stäng
+      collapse_sidebar: Fäll ihop eller visa sidofältet
+    pmail:
+      read_in_browser: Läs och dela det här e-postmeddelandet i din webbläsare
+      sent_with: Skickat med Dandelion
+      receiving_because: Du får det här e-postmeddelandet eftersom du är %{reason}
+      manage_notifications: Hantera dina aviseringar
+      unsubscribe_from: Avsluta prenumerationen på %{name}
+    teams:
+      team_members: Teammedlemmar
+      active_ago: Aktiv för %{time} sedan
+      leave_team: Lämna team
+      join: Gå med
+      edit_team: Redigera team

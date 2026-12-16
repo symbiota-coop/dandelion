@@ -1,0 +1,71 @@
+sv:
+  accounts:
+    edit:
+      signal_phone_hint: Ange ditt telefonnummer med +landskod för att få orderbekräftelser via Signal
+      locale_hint: Lämna tomt för att använda webbläsarens språk
+      thanks_for_interest: Tack för ditt intresse för %{name}!
+      complete_profile: 'Fyll i din profil för att få ut så mycket som möjligt av Dandelion:'
+      welcome_first_sign_in: Välkommen! Du har just loggat in för första gången och aktiverat ditt Dandelion-konto.
+      privacy_toggles_html: Din integritet är viktig för oss. Välj vad du delar med reglagen till höger.<br> På den här sidan kan du också göra din profil privat och synlig bara för dig, eller ta bort ditt konto.
+      welcome: Välkommen till Dandelion!
+      privacy_toggles: Din integritet är viktig för oss. Välj vad du delar med reglagen till höger.
+      change_email: Ändra e-postadress
+      resend_confirmation: Skicka bekräftelsemejlet igen
+      time_zone: 'Din tidszon: %{zone} (UTC %{offset})'
+      save_profile: Spara profil
+    email:
+      email_confirmed_html: Din e-postadress är <strong>%{email}</strong> och är bekräftad.
+      email_unconfirmed_html: Din e-postadress är <strong>%{email}</strong>.
+      not_confirmed_html: 'Den är inte bekräftad än: <a data-method="post" href="/confirm_email">skicka bekräftelsemejlet igen</a>.'
+      new_email: Ny e-postadress
+      confirm_note: Vi skickar en länk till den nya adressen så att du kan bekräfta den.
+      change_email: Ändra e-postadress
+    ethereum:
+      title: Logga in med Ethereum
+      sign_in: Logga in
+    new:
+      title: Gå med oss
+    password:
+      new_password: Nytt lösenord
+      confirm_new_password: Bekräfta nytt lösenord
+      change_password: Ändra lösenord
+      other_browsers: Andra webbläsare
+      other_browsers_note: Om du är inloggad någonstans där du inte längre använder kontot, eller där någon annan kan ha åtkomst, kan du logga ut överallt utom här. Inloggningslänkar och koder som redan skickats slutar också fungera.
+      confirm_sign_out: Logga ut från alla webbläsare utom den här?
+      confirm_label: Logga ut andra webbläsare
+      sign_out_others: Logga ut mig från andra webbläsare
+    providers:
+      disconnect: Koppla från
+      connect: Koppla
+    requested_sign_in_code:
+      title: Logga in
+      sent_to_html: En inloggningskod skickades till %{email}. Kolla din e-postapp och klistra in koden nedan ✨
+      your_email_address: din e-postadress
+      no_code_html: (Om du inte får någon kod inom 2 minuter, mejla <a href="mailto:%{email}">%{email}</a>.)
+      code: Kod
+      submit: Skicka
+    sign_in:
+      title: Logga in
+      sign_in_with: 'Logga in med '
+      sign_in: Logga in
+      email: E-post
+      password: Lösenord
+      forgot_password: Glömt lösenordet, eller har du inget lösenord?
+      get_code: Få en inloggningskod till din e-post
+      sign_up: Inte registrerad än? Registrera dig här
+      get_code_button: Få kod
+    subscriptions:
+      save_preferences: Spara inställningar
+      following: Följer
+      filter_by_name: Filtrera efter namn
+      activities:
+        one: "%{count} aktivitet"
+        other: "%{count} aktiviteter"
+      local_groups:
+        one: "%{count} lokalgrupp"
+        other: "%{count} lokalgrupper"
+      teams:
+        one: "%{count} team"
+        other: "%{count} team"
+      organisations: Organisationer
+      gatherings: Sammankomster

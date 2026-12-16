@@ -1,28 +1,36 @@
 require_relative '../test_config'
+require_relative '../helpers/orders_helpers'
+require_relative '../helpers/recaptcha_helpers'
+require_relative '../helpers/sign_in_helpers'
 
 # The UI's language (Translation::LOCALES): the account's, the switcher's, or the browser's, and emails in each
 # recipient's
 class AccountLanguagesTest < ActiveSupport::TestCase
   include Capybara::DSL
   include Rack::Test::Methods
+  include OrdersHelpers
+  include RecaptchaHelpers
+  include SignInHelpers
 
-  test 'the sidebar switches the page to Portuguese and back, and a signed in account keeps the choice' do
+  test 'the language menu in the sidebar switches the page to Portuguese and back, and a signed in account keeps the choice' do
     covers_route 'POST /locale'
     account = FactoryBot.create(:account)
     sign_in account
     visit '/contact'
     assert page.has_link?('Contact us')
+    find('#sidebar a[href="#sidebar-languages"]', text: 'English').click
     click_on 'Português'
     assert page.has_link?('Contacte-nos')
     assert page.has_current_path?('/contact')
     assert_equal 'pt-PT', account.reload.locale
-    click_on 'English'
+    find('#sidebar a[href="#sidebar-languages"]', text: 'Português').click
+    within('#sidebar-languages') { click_on 'English' }
     assert page.has_link?('Contact us')
     assert_equal 'en', account.reload.locale
   end
 
   test 'the browser language picks the page language until an account or the switcher says otherwise' do
-    header 'Accept-Language', 'fr-FR, pt-BR;q=0.9, en;q=0.5'
+    header 'Accept-Language', 'nl-NL, pt-BR;q=0.9, en;q=0.5'
     get '/contact'
     assert_includes last_response.body, 'Contacte-nos'
     assert_includes last_response.headers['Vary'], 'Accept-Language'
@@ -70,5 +78,34 @@ class AccountLanguagesTest < ActiveSupport::TestCase
     by_recipient = emails.to_h { |email| [email.recipients, email] }
     assert_equal 'Sign in code for Dandelion', by_recipient[[english.email]].subject_line
     assert_equal 'Código de início de sessão do Dandelion', by_recipient[[portuguese.email]].subject_line
+  end
+
+  test 'an account made while reading in another language keeps it, and one made in English follows the browser' do
+    header 'Accept-Language', 'es'
+    spanish = FactoryBot.build_stubbed(:account)
+    with_recaptcha(skip_secret: 'right-secret') { post_new_account(spanish, recaptcha_skip_secret: 'right-secret') }
+    assert_equal 'es', Account.find_by(email: spanish.email.downcase).locale
+
+    header 'Accept-Language', 'en'
+    english = FactoryBot.build_stubbed(:account)
+    with_recaptcha(skip_secret: 'right-secret') { post_new_account(english, recaptcha_skip_secret: 'right-secret') }
+    assert_nil Account.find_by(email: english.email.downcase).locale
+  end
+
+  test 'the booking confirmation is in the language of the buyer, whatever language the job runs in' do
+    create_complete_order_with_ticket
+    @attendee.set(locale: 'es')
+    email = recorded_email { @order.send_tickets_without_delay }
+    assert_equal [@attendee.email], email.recipients
+    assert_equal "Entrada para #{@event.name}", email.subject_line
+    assert_includes email.html, 'Hola'
+  end
+
+  test 'an account without a language takes the visitor language, and one with a language keeps it' do
+    account = FactoryBot.create(:account)
+    I18n.with_locale(:es) { account.adopt_visitor_locale }
+    assert_equal 'es', account.reload.locale
+    I18n.with_locale(:fr) { account.adopt_visitor_locale }
+    assert_equal 'es', account.reload.locale
   end
 end

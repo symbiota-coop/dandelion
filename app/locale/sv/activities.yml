@@ -1,0 +1,39 @@
+sv:
+  activities:
+    _nav:
+      view_activity: Visa aktivitet
+      settings: Inställningar
+      preview_application_form: Förhandsgranska ansökningsformulär
+      applications_html: Ansökningar <span class="badge text-bg-primary">%{number}</span>
+      followers_html: Följare <span class="badge text-bg-primary">%{number}</span>
+      discount_codes: Rabattkoder
+      discount_codes_with_count_html: Rabattkoder <span class='badge text-bg-primary'>%{number}</span>
+      event_stats: Evenemangsstatistik
+      audience_stats: Publikstatistik
+      feedback: Feedback
+      mailer: Nyhetsbrev
+    activity:
+      preview_application_form: Förhandsgranska ansökningsformulär
+      organisation: Organisation
+      admins: Administratörer
+      contact_email: Kontakt-e-post
+      website: Webbplats
+      qr_code: QR-kod
+      qr_code_alt: QR-kod
+      apply: Ansök
+      events: Evenemang
+      all_events: Alla evenemang
+      create_an_event: Skapa ett evenemang
+      upcoming_events: Kommande evenemang
+      no_upcoming_events: Inga kommande evenemang
+      past_events: Tidigare evenemang
+      feedback_on_events: Feedback på evenemang inom %{name}
+    build:
+      questions_help: Frågor att ställa till sökande.
+      questions_placeholder: "t.ex. Varför vill du gå med?\n[Jag har läst och godkänner uppförandekoden]"
+    event_feedbacks:
+      from_ratings:
+        one: "/5 från %{count} betyg"
+        other: "/5 från %{count} betyg"
+    stats:
+      locations: Platser

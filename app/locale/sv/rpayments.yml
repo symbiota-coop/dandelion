@@ -1,0 +1,17 @@
+sv:
+  rpayments:
+    _build:
+      create: Skapa betalning
+      save: Spara betalning
+    build:
+      return_to: betalningar
+      add: Lägg till betalning
+      edit: Redigera betalning
+    rpayments:
+      add: Lägg till betalning
+      add_title: Lägg till betalning
+      role: Roll
+      amount: Belopp
+      notes: Anteckningar
+      logged: Registrerad
+      by_html: av %{link}

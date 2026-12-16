@@ -90,6 +90,18 @@ class Account
     %w[unsubscribed unsubscribed_messages unsubscribed_feedback unsubscribed_reminders]
   end
 
+  # The language the visitor is reading in, for an account they create or book with, so emails sent to them later (by
+  # jobs, which run in English) are in it too. nil in English, the default, so an account follows the browser's until
+  # someone picks a language
+  def self.visitor_locale
+    I18n.locale.to_s unless I18n.locale == I18n.default_locale
+  end
+
+  # Gives the account the visitor's language unless it has one: only where the visitor is the account's owner
+  def adopt_visitor_locale
+    set(locale: Account.visitor_locale) if locale.blank? && Account.visitor_locale
+  end
+
   # Blank follows the browser's language
   def self.locales
     [['', '']] + Translation::LOCALES.map { |locale, name| [name, locale] }

@@ -1,0 +1,71 @@
+es:
+  accounts:
+    edit:
+      signal_phone_hint: Introduce tu número de teléfono con el prefijo +país para recibir las confirmaciones de pedido por Signal
+      locale_hint: Déjalo en blanco para usar el idioma de tu navegador
+      thanks_for_interest: ¡Gracias por tu interés en %{name}!
+      complete_profile: 'Completa tu perfil para aprovechar Dandelion al máximo:'
+      welcome_first_sign_in: ¡Te damos la bienvenida! Acabas de iniciar sesión por primera vez y has activado tu cuenta de Dandelion.
+      privacy_toggles_html: Tu privacidad es importante para nosotros. Elige lo que compartes con los interruptores de la derecha.<br> En esta página también puedes hacer tu perfil privado y visible solo para ti, o eliminar tu cuenta.
+      welcome: ¡Te damos la bienvenida a Dandelion!
+      privacy_toggles: Tu privacidad es importante para nosotros. Elige lo que compartes con los interruptores de la derecha.
+      change_email: Cambiar email
+      resend_confirmation: Reenviar email de confirmación
+      time_zone: 'Tu zona horaria: %{zone} (UTC %{offset})'
+      save_profile: Guardar perfil
+    email:
+      email_confirmed_html: Tu email es <strong>%{email}</strong> y está confirmado.
+      email_unconfirmed_html: Tu email es <strong>%{email}</strong>.
+      not_confirmed_html: 'Aún no está confirmado: <a data-method="post" href="/confirm_email">reenviar el email de confirmación</a>.'
+      new_email: Nuevo email
+      confirm_note: Enviaremos un enlace de confirmación a la nueva dirección.
+      change_email: Cambiar email
+    ethereum:
+      title: Iniciar sesión con Ethereum
+      sign_in: Iniciar sesión
+    new:
+      title: Únete
+    password:
+      new_password: Nueva contraseña
+      confirm_new_password: Confirmar nueva contraseña
+      change_password: Cambiar contraseña
+      other_browsers: Otros navegadores
+      other_browsers_note: Si tienes la sesión iniciada en algún sitio que ya no usas, o que podría usar otra persona, cierra sesión en todas partes menos aquí. Los enlaces y códigos de inicio de sesión ya enviados también dejarán de funcionar.
+      confirm_sign_out: ¿Cerrar sesión en todos los navegadores menos este?
+      confirm_label: Cerrar sesión en otros navegadores
+      sign_out_others: Cerrar mi sesión en otros navegadores
+    providers:
+      disconnect: Desconectar
+      connect: Conectar
+    requested_sign_in_code:
+      title: Iniciar sesión
+      sent_to_html: Se ha enviado un código de inicio de sesión a %{email}. Revisa tu aplicación de correo y pega el código abajo ✨
+      your_email_address: tu dirección de email
+      no_code_html: (Si no recibes un código en 2 minutos, escribe a <a href="mailto:%{email}">%{email}</a>.)
+      code: Código
+      submit: Enviar
+    sign_in:
+      title: Iniciar sesión
+      sign_in_with: 'Iniciar sesión con '
+      sign_in: Iniciar sesión
+      email: Email
+      password: Contraseña
+      forgot_password: ¿Has olvidado tu contraseña o no tienes una?
+      get_code: Recibir un código de inicio de sesión por email
+      sign_up: ¿Aún no te has registrado? Regístrate aquí
+      get_code_button: Recibir código
+    subscriptions:
+      save_preferences: Guardar preferencias
+      following: Siguiendo
+      filter_by_name: Filtrar por nombre
+      activities:
+        one: "%{count} actividad"
+        other: "%{count} actividades"
+      local_groups:
+        one: "%{count} grupo local"
+        other: "%{count} grupos locales"
+      teams:
+        one: "%{count} equipo"
+        other: "%{count} equipos"
+      organisations: Organizaciones
+      gatherings: Encuentros

@@ -1,0 +1,92 @@
+de:
+  stats:
+    _package_info_cells:
+      homepage: Startseite
+      source_code: Quellcode
+    _transactions_table:
+      first_of: "10 von %{total}"
+      count: Anzahl
+      total: Gesamt
+      xhr: XHR
+    asns:
+      title: Verdächtige ASNs
+      last_hours:
+        one: "Letzte %{count} Stunde"
+        other: "Letzte %{count} Stunden"
+      detection_html: "%{window_length}-h-Fenster, gelistet ab %{listed_from}&times;, Schwellenwert %{threshold}&times; Basiswert (AS%{baseline_asn})"
+      blocked_when_html: "Gesperrt, wenn der Bot-Anteil den Bot-Anteil des Landes geteilt durch &times; Schwellenwert übersteigt (mindestens %{floor}%)"
+      window_cet: Fenster (MEZ)
+      rule: Regel
+      baseline: Basiswert
+      asn: ASN
+      description: Beschreibung
+      country: Land
+      bot_pct: "Bot-Anteil %"
+      count: Anzahl
+      times_baseline_html: "&times; Basiswert"
+      times_threshold_html: "&times; Schwellenwert"
+      blocked_over: Gesperrt über
+      window_title_html: "%{window_length}-Stunden-Fenster, gelistet ab %{listed_from}&times;, Schwellenwert %{threshold}&times; Basiswert"
+      never: nie
+      unblock: Entsperren
+      block: Sperren
+      mark_legit: Als legitim markieren
+      none_above_threshold:
+        one: "Keine ASNs über dem Schwellenwert in der letzten %{count} Stunde"
+        other: "Keine ASNs über dem Schwellenwert in den letzten %{count} Stunden"
+      blocked_asns: Gesperrte ASNs
+      name: Name
+      no_blocked: Keine gesperrten ASNs
+      rule_fetch_failed: Die Regel konnte nicht von der Cloudflare-API abgerufen werden.
+      legit_asns: Legitime ASNs
+      remove_from_legit: Aus legitimen entfernen
+    atlas:
+      title: Atlas
+      description_html: "CI läuft auf einfachem MongoDB, und Entwicklung und Tests suchen mit Regex. Diese Prüfungen testen daher die Funktionen, die nur Atlas hat, auf dieser Datenbank: den Atlas-Search-Index jedes durchsuchbaren Modells sowie Suchen über <code>Searchable</code> nach einem aktuellen Datensatz per ganzem Wort, per Wortanfang (Autocomplete) und mit seinem Embedding (<code>$vectorSearch</code> mit <code>$rankFusion</code>), und dass die E-Mail-Adresse eines Kontos, oder der Teil ab dem @, es nur für diejenigen findet, die E-Mail-Adressen sehen dürfen."
+    caches:
+      title: Caches
+      description: "Felder, die kopieren, was andere Collections enthalten, damit Seiten und Mailings sie per Index abfragen können, abgeglichen mit diesen Collections. Der Code hält sie synchron, wenn sich die Collections ändern; alles hier Aufgeführte weicht davon ab. „Reparieren“ baut die aufgeführten Felder aus den Collections neu auf und bereinigt doppelte Organisationszugehörigkeiten."
+      all_in_sync: Alles synchron
+      records_out_of_sync:
+        one: "%{count} Datensatz nicht synchron"
+        other: "%{count} Datensätze nicht synchron"
+      confirm_repair:
+        one: "Die Caches des aufgeführten Datensatzes (%{count}) neu aufbauen und doppelte Organisationszugehörigkeiten bereinigen?"
+        other: "Die Caches der aufgeführten %{count} Datensätze neu aufbauen und doppelte Organisationszugehörigkeiten bereinigen?"
+      repair: Reparieren
+      in_sync: Synchron
+      out_of_sync: "%{count} nicht synchron"
+      account: Konto
+      event: Veranstaltung
+      field: Feld
+      current: Aktuell
+      expected: Erwartet
+      deleted: Gelöscht
+      ms: "%{ms} ms"
+      and_more: "und %{count} weitere"
+    charts:
+      events: Veranstaltungen
+      active_organisations: Aktive Organisationen
+      orders: Bestellungen
+      tickets: Tickets
+      accounts: Konten
+      dominance: Dominanz der führenden Organisation
+    collections:
+      title: Collections
+      description: "Die Collections der Datenbank, die größten auf der Festplatte zuerst. Eine Collection, die kein Modell verwendet, ist ein Überbleibsel eines nicht mehr vorhandenen Modells und kann gelöscht werden, sobald niemand ihre Daten mehr braucht."
+      collections:
+        one: "%{count} Collection"
+        other: "%{count} Collections"
+      on_disk: "%{size} auf der Festplatte"
+      of_indexes: "%{size} Indizes"
+      every_has_model: Jede Collection hat ein Modell
+      without_model:
+        one: "%{count} Collection ohne Modell"
+        other: "%{count} Collections ohne Modell"
+      collection: Collection
+      documents: Dokumente
+      data: Daten
+      storage: Speicher
+      indexes: Indizes
+      average_document: Durchschnittliches Dokument
+      no_model: Kein Modell

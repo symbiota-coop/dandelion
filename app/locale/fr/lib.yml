@@ -1,0 +1,83 @@
+fr:
+  lib:
+    recipient_limit:
+      sign_in_code_withheld: "Nous avons envoyé plusieurs codes de connexion à cette adresse au cours de la dernière heure, nous n'en avons donc pas envoyé d'autre. Utilisez le code du dernier e-mail, ou réessayez plus tard."
+    form_builder:
+      remove: "Retirer"
+      leave_blank_to_keep: "Laissez vide pour conserver la valeur enregistrée"
+      click_to_copy: "Cliquer pour copier"
+      rotate_by: "Faire pivoter de"
+      create: "Créer %{thing}"
+      update: "Mettre à jour %{thing}"
+      confirm_delete: "Voulez-vous vraiment supprimer ce %{thing} ?"
+      delete: "Supprimer"
+    event_payment_method:
+      rsvp: "Confirmer ma présence"
+      pay: "Payer"
+      pay_with_mollie: "Payer avec Mollie"
+      pay_with_paypal: "Payer avec PayPal"
+      pay_with_gocardless: "Payer avec GoCardless"
+      pay_with_open_collective: "Payer avec Open Collective"
+      pay_in_instalments: "Payer en %{n} mensualités"
+      dashboard_help: "Assurez-vous également que votre jeton d'accès dispose d'un accès en lecture et en écriture."
+      pay_with_bread: "Payer avec BREAD sur Gnosis Chain"
+      pay_with_chain: "Payer avec %{chain}"
+    gathering_payment_method:
+      pay_with_card: "Payer par carte"
+      pay_with_chain: "Payer avec %{chain}"
+    gathering_payment_method_stripe:
+      payment_for: "Paiement pour %{name}"
+    event_payment_method_stripe:
+      donation_to_dandelion: "Don à Dandelion"
+      donation_to: "Don à %{name}"
+    order_builder:
+      error: "La réservation a échoué. Veuillez réessayer."
+      account_invalid: "Le nom ou l'adresse e-mail n'est pas valide."
+      payment_failed: "Le prestataire de paiement n'a pas pu mettre en place ce paiement. Veuillez réessayer plus tard."
+      banned_email: "Ce compte ne peut pas réserver cet événement."
+      ticket_type_not_found: "Type de billet introuvable."
+      not_enough_tickets: "Il ne reste pas assez de billets de ce type."
+      sales_ended: "La vente de ce type de billet est terminée."
+      monthly_donation_required: "Ce type de billet est réservé aux donateurs mensuels qui donnent au moins son minimum."
+      no_tickets: "Choisissez au moins un billet."
+      terms_not_accepted: "Vous devez accepter les conditions générales."
+      donation_invalid: "Cet événement n'accepte pas les dons au moment du paiement."
+      donation_too_small: "Un don à Dandelion doit être d'au moins %{minimum}, ou nul."
+      donation_required: "Un don d'au moins %{minimum} est requis."
+      payment_too_small: "Les paiements avec %{provider} doivent être d'au moins %{minimum}. Choisissez un autre moyen de paiement, ou un prix ou un don plus élevé."
+      busy: "Beaucoup de personnes réservent en même temps. Veuillez réessayer."
+      payment_method_unavailable: "Ce moyen de paiement n'est pas disponible pour cet événement."
+      not_taking_bookings: "Cet événement n'accepte pas de réservations pour le moment."
+      monthly_donors_only: "Seuls les donateurs mensuels de cette organisation peuvent réserver cet événement."
+      members_only: "Seuls les membres peuvent réserver cet événement."
+      too_many_bookings: "Plusieurs réservations ont été faites avec cette adresse e-mail au cours de la dernière heure. Connectez-vous pour réserver, ou réessayez plus tard."
+      email_looks_mistyped: "Vous avez saisi votre adresse e-mail sous la forme %{email}, qui semble contenir une faute de frappe."
+      duplicate: "Un billet pour %{event} a déjà été réservé pour %{email}."
+      discount_code_used_up: "Le code de réduction %{code} a été entièrement utilisé."
+    quote:
+      price_range: "de %{min} à %{max}"
+      price_or_more: "%{price} ou plus"
+      choose_a_price: "Choisissez un prix par billet pour %{problems}."
+      discount_code_used_up: "Le code de réduction %{code} a été entièrement utilisé."
+      discount_code_not_valid: "Le code de réduction %{code} n'est pas valable pour cet événement."
+      discount_code_only_applies: "Le code de réduction %{code} ne s'applique qu'aux types de billet dont le nom contient %{filters}."
+      or: " ou "
+    waitlist_joiner:
+      ticket_type_waitlists: "Cet événement a une liste d'attente pour chaque type de billet épuisé."
+      not_sold_out: "Cet événement n'est pas complet."
+      no_waitlist: "Cet événement n'a pas de liste d'attente."
+      no_name_or_email: "Indiquez un nom et une adresse e-mail."
+    questions:
+      unknown_indexes: "Index de question inconnus : %{indexes}"
+      choose_an_option: "Choisissez l'une des options : %{questions}"
+      answer_required: "Répondez aux questions obligatoires : %{questions}"
+    listing_concurrency_limit:
+      busy: "Les listes d'événements sont très sollicitées en ce moment. Veuillez réessayer dans quelques secondes."
+      title: "Occupé"
+      busy_page: "%{message} Cette page se rechargera automatiquement."
+    rack_attack_throttle:
+      ip_range_blocked: "Accès interdit : votre plage d'adresses IP a été bloquée en raison d'une activité suspecte. Écrivez à %{email} si vous pensez avoir reçu ce message par erreur."
+      bots_search: "Accès interdit : les robots ne sont pas autorisés à utiliser les fonctions de recherche. Écrivez à %{email} si vous pensez avoir reçu ce message par erreur."
+      malicious_headers: "Accès interdit : des en-têtes de requête malveillants ont été détectés. Votre adresse IP a été temporairement bloquée. Écrivez à %{email} si vous pensez avoir reçu ce message par erreur."
+    email_helper:
+      private_youtube_video: "lien vers une vidéo YouTube privée"

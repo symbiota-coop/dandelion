@@ -1,0 +1,32 @@
+sv:
+  event_boosts:
+    boosts:
+      boost_this_event: Lyft det här evenemanget
+      read_more: Läs mer om lyft
+      start_at: Starttid
+      start_on_hour: Starttiden måste vara på en hel timme
+      hours: Timmar
+      amount_per_hour: Belopp per timme
+      minimum: Minst %{amount} per timme
+      total_html: 'Totalt: <strong><span id="event-boost-total">%{total}</span></strong>'
+      buy_boost: Köp lyft
+      boosts: Lyft
+      hour: Timme
+      boost: Lyft
+      pool_total: Poolens summa
+      share: Andel
+      share_tooltip: Motsvarar sannolikheten att evenemanget visas på lyftplatsen högst upp i den ofiltrerade offentliga evenemangslistan
+      impressions: Visningar
+      impressions_tooltip: Hur många gånger det här evenemanget faktiskt visades på lyftplatsen
+      to_time: till %{time}
+      no_boosts: Inga lyft ännu
+      boost_history: Lyfthistorik
+      when: När
+      hours_column: Timmar
+      rate: Pris
+      total: Totalt
+      status: Status
+      boosted_at: Lyft vid
+      per_hour: "%{amount}/timme"
+      by: av %{name}
+      error_creating: "Det gick inte att skapa lyftet."

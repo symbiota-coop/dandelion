@@ -1,0 +1,17 @@
+es:
+  rpayments:
+    _build:
+      create: Crear pago
+      save: Guardar pago
+    build:
+      return_to: pagos
+      add: Añadir pago
+      edit: Editar pago
+    rpayments:
+      add: Añadir pago
+      add_title: Añadir pago
+      role: Rol
+      amount: Importe
+      notes: Notas
+      logged: Registrado
+      by_html: por %{link}

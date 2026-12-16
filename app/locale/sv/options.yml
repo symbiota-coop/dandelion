@@ -1,0 +1,38 @@
+sv:
+  options:
+    _build:
+      admin_only_paid: Bara administratörer kan lägga till betalda alternativ
+    _option_modal:
+      people_selected: Personer som valde %{name}
+      close: Stäng
+    _options:
+      option: Alternativ
+      cost: Kostnad
+      places: Platser
+      people: Personer
+      total: "totalt %{amount}"
+      currently: "(just nu %{amount}/person)"
+      per_person: "%{amount}/person"
+      full: Fullt
+      available: Tillgängligt
+      leave: Lämna
+      by_invitation: Med inbjudan
+      join: Gå med
+      people_count:
+        one: "%{count} person"
+        other: "%{count} personer"
+      leave_confirm: Lämna %{name}?
+      remove_confirm: Ta bort den här personen från %{name}?
+    _optionship:
+      create: Skapa bidrag
+      save: Spara bidrag
+    build:
+      return_to: alternativ
+      create: Skapa ett alternativ
+    optionship:
+      return_to: alternativ
+      add: Lägg till någon i ett alternativ
+      edit: Redigera bidrag
+    options:
+      add_option: Lägg till ett alternativ
+      add_someone: Lägg till någon i ett alternativ

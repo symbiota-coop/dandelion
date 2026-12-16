@@ -1,0 +1,64 @@
+de:
+  emails:
+    _design_preview:
+      title: Ihre Tickets für die Vollmond-Zusammenkunft
+      body: Danke für Ihre Buchung, Maya. Ihre Tickets sind angehängt.
+    _purchase_error:
+      account_error_from_html: 'Wir haben einen Fehler von %{provider} erhalten, als %{name} (<a href="mailto:%{email}">%{email}</a>) versucht hat, Ticket(s) für die Veranstaltung <a href="%{event_url}">%{event_name}</a> zu kaufen:'
+      account_error_html: 'Wir haben einen Fehler erhalten, als %{name} (<a href="mailto:%{email}">%{email}</a>) versucht hat, Ticket(s) für die Veranstaltung <a href="%{event_url}">%{event_name}</a> zu kaufen:'
+      someone_error_from: "Wir haben einen Fehler von %{provider} erhalten, als jemand versucht hat, Tickets zu kaufen:"
+      someone_error: "Wir haben einen Fehler erhalten, als jemand versucht hat, Tickets zu kaufen:"
+      locked_on_dandelion: Wir haben die Veranstaltung auf Dandelion gesperrt, um weitere Fehler zu vermeiden, sodass sie nur für Administratoren der Veranstaltung sichtbar ist.
+      locked: Wir haben die Veranstaltung gesperrt, um weitere Fehler zu vermeiden, sodass sie nur für Administratoren der Veranstaltung sichtbar ist.
+      log_in: Bitte melden Sie sich bei Ihrem %{provider}-Konto an und beheben Sie alle dort angezeigten Warnungen oder Hinweise.
+      unlock_html: Danach können Sie die <a href="%{url}">Veranstaltung bearbeiten</a>, das Kontrollkästchen „Gesperrt“ deaktivieren und speichern, um Käufe wieder zuzulassen.
+    accepted:
+      greeting: "Hallo %recipient.firstname%,"
+      body_html: Sie wurden für die Aktivität %{activity} angenommen und können jetzt <a href="%{url}">Tickets für Veranstaltungen von %{activity} buchen</a>.
+    activation_notification:
+      greeting: "Hallo %recipient.firstname%,"
+      welcome: Willkommen bei Dandelion! Dies ist die Bestätigung, dass Sie Ihr Konto gerade aktiviert haben.
+      privacy_html: <strong>Ihre Privatsphäre ist uns wichtig.</strong> Auf der <a href="%{url}">Seite zum Bearbeiten Ihres Profils</a> können Sie wählen, was Sie teilen, Ihr Profil privat und nur für Sie sichtbar machen oder Ihr Konto löschen.
+      best_wishes_html: Beste Grüße,<br> Dandelion
+    activity_application:
+      greeting: "Hallo %recipient.firstname%,"
+      applied_html: '%{name} hat sich bei %{activity} beworben. <a href="%{url}">Bewerbung ansehen</a>'
+    comment:
+      reply_above: Oberhalb dieser Zeile antworten
+      attached_image: Angehängtes Bild
+      wrote: "Am %{date} schrieb %{name}:"
+      continue_html: Um die Unterhaltung fortzusetzen, <a href="%{url}">sehen Sie sich den Beitrag an</a> oder antworten Sie auf diese E-Mail.
+      unsubscribe_post: Diesen Beitrag abbestellen
+      unsubscribe_team: Dieses Team abbestellen
+      unsubscribe_gathering: Diese Zusammenkunft abbestellen
+    confirm_email:
+      greeting: "Hallo %recipient.firstname%,"
+      welcome: Willkommen bei Dandelion!
+    csv:
+      attached: Anbei finden Sie Ihre CSV-Datei.
+    event_destroyed:
+      deleted: "%{name} hat die Veranstaltung %{event} gelöscht, %{when}."
+    event_feedback:
+      star_feedback: "Feedback mit %{rating} Sternen"
+      feedback_from_anonymous: Feedback von Anonym
+      feedback_from_html: Feedback von <a href="%{url}">%{name}</a>
+      see_all: Das gesamte Feedback zu dieser Veranstaltung ansehen
+    event_feedback_destroyed:
+      deleted_html: '<strong>%{name}</strong> hat Feedback zur Veranstaltung <strong><a href="%{url}">%{event}</a></strong> gelöscht:'
+      feedback_from_anonymous: Feedback von Anonym
+      feedback_from_html: Feedback von <a href="%{url}">%{name}</a>
+    event_feedback_response:
+      responded_html: '%{organisation} hat auf Ihr Feedback zu <a href="%{url}">%{event}</a> geantwortet:'
+      replied: "%{organisation} hat geantwortet"
+    event_submission:
+      greeting: "Hallo %recipient.firstname%,"
+      submitted: '%{name} hat eine neue Veranstaltung „%{event}“ bei %{organisation} eingereicht.'
+      review_html: Die Veranstaltung ist derzeit gesperrt und muss von Ihnen geprüft werden. <a href="%{url}">Veranstaltung prüfen</a>
+    feedback:
+      opt_out: Anfragen nach Feedback abbestellen
+    feedback_summary:
+      greeting: "Hallo %recipient.firstname%,"
+      intro: "Es gibt eine neue KI-generierte Zusammenfassung des Feedbacks zu den Veranstaltungen, die Sie als Facilitator geleitet haben:"
+      visible_html: 'Sie ist auf Ihrer <a href="%{profile_url}">Profilseite</a> und im <a href="%{directory_url}">Facilitator-Verzeichnis</a> sichtbar. Über die Links auf Ihrer Profilseite können Sie sie aktualisieren oder entfernen.'
+      questions: Wenn Sie Fragen haben, antworten Sie einfach auf diese E-Mail.
+      best_wishes_html: Beste Grüße,<br> Dandelion

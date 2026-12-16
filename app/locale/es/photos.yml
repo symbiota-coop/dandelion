@@ -1,0 +1,10 @@
+es:
+  photos:
+    _photo:
+      photo: Foto
+      close: Cerrar
+      delete_confirm: ¿Seguro que quieres eliminar esta imagen?
+      delete: Eliminar
+    _photos:
+      add_photo: Añadir foto
+      add_a_photo: Añadir una foto

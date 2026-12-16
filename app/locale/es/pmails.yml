@@ -1,0 +1,107 @@
+es:
+  pmails:
+    _attachments:
+      copy_url: Copiar URL
+      confirm_delete: ¿Seguro?
+      delete: Eliminar
+    _block:
+      ago: "hace %{time}"
+    _clicks:
+      link: Enlace
+      clicks: Clics
+      desktop: Ordenador
+      mobile: Móvil
+      tablet: Tableta
+    _exclude:
+      exclude_event: Excluir a las personas que asisten a un evento
+      search_events: Buscar eventos
+      exclude_activity: Excluir a las personas que asisten a próximos eventos de una actividad
+      search_activities: Buscar actividades
+      exclude_local_group: Excluir a las personas de un grupo local
+      search_local_groups: Buscar grupos locales
+    _files:
+      search_files: Buscar archivos
+      upload: Subir
+      files_title: "Archivos de %{name}"
+    _header:
+      sending_completed: Envío completado el %{time}.
+      view_analytics: Ver estadísticas en Mailgun
+      delivered_rate: Porcentaje de correos enviados que se entregaron.
+      opened_rate: Eventos de apertura en bruto sobre eventos de entrega.
+      unique_opened_rate: Porcentaje de correos entregados que recibieron un evento de apertura único.
+      clicked_rate: Eventos de clic en bruto sobre eventos de entrega.
+      unique_clicked_rate: Porcentaje de correos entregados que recibieron un evento de clic único.
+      view: Ver
+      duplicate: Duplicar
+      queued_for_sending: En cola para enviarse el %{time}
+      will_be_sent: Se enviará el %{time}
+      preview: Vista previa
+      send_test: Enviar prueba a %{email}
+      send: Enviar
+      confirm_send:
+        one: ¿Seguro que quieres enviar este correo a %{count} persona?
+        other: ¿Seguro que quieres enviar este correo a %{count} personas?
+      send_later: Enviar más tarde
+    _to:
+      everyone: Todas las personas de %{name}
+      monthly_donors: Donantes mensuales
+      not_monthly_donors: Personas que no son donantes mensuales
+      facilitators: Facilitadores
+      activity_html: 'Actividad: <a href="%{path}">%{name}</a>'
+      activity_tag: Una etiqueta de actividad (ya no disponible)
+      local_group_html: 'Grupo local: <a href="%{path}">%{name}</a>'
+      ticket_group_html: 'Grupo de entradas %{group} de <a href="%{path}">%{name}</a>'
+      deleted_group: "[grupo eliminado]"
+      ticket_type_waitlist_html: 'Lista de espera del tipo de entrada %{ticket_type} de <a href="%{path}">%{name}</a>'
+      deleted_ticket_type: "[tipo de entrada eliminado]"
+      all_ticket_type_waitlists_html: 'Listas de espera de tipos de entrada: <a href="%{path}">%{name}</a>'
+      waitlist_html: 'Lista de espera: <a href="%{path}">%{name}</a>'
+      event_html: 'Evento: <a href="%{path}">%{name}</a>'
+    _to_options:
+      event: "%{event} (%{when})"
+      waitlist: "Lista de espera de %{event} (%{when})"
+      all_ticket_type_waitlists: "Listas de espera de tipos de entrada de %{event} (%{when})"
+      ticket_type_waitlist: "Lista de espera del tipo de entrada %{ticket_type} de %{event} (%{when})"
+      ticket_group: "Grupo de entradas %{group} de %{event} (%{when})"
+      deleted_group: "Grupo de entradas [grupo eliminado] de %{event} (%{when})"
+      deleted_ticket_type: "Lista de espera del tipo de entrada [tipo de entrada eliminado] de %{event} (%{when})"
+      everyone: Todas las personas de %{name}
+      monthly_donors: Donantes mensuales
+      not_monthly_donors: Personas que no son donantes mensuales
+      facilitators: Facilitadores
+      activity: "Actividad: %{name}"
+      local_group: "Grupo local: %{name}"
+    build:
+      people:
+        one: "%{count} persona"
+        other: "%{count} personas"
+      save_and_continue: Guardar y continuar
+      save: Guardar
+      set_to_field: "Indica el campo Para"
+    pmails:
+      new_message: Nuevo mensaje
+      free_gift: Has usado tu regalo gratuito de 1 correo al mes para hasta %{limit} suscriptores.
+      link_mailgun: Vincula una cuenta de Mailgun para continuar
+      being_sent: Tu mensaje se está enviando. Puede tardar unos instantes.
+      to: Para
+      everyone: Todas las personas de %{name}
+      monthly_donors: Donantes mensuales
+      not_monthly_donors: Personas que no son donantes mensuales
+      facilitators: Facilitadores
+      activities: Actividades
+      local_groups: Grupos locales
+      events: Eventos
+      waitlists: Listas de espera
+      subject: Asunto
+      search: Buscar
+      from: De
+      created_by: Creado por
+      status: Estado
+      sent: Enviado
+      sending: Enviando
+      edit: Editar
+      created_at: Creado el %{time}
+      last_saved_at: Guardado por última vez el %{time}
+      queued_for_sending_at: En cola para enviarse el %{time}
+      sent_at: Enviado el %{time}
+      will_be_sent_at: Se enviará el %{time}
