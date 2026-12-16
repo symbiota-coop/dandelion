@@ -42,11 +42,11 @@ class SiteRoutesTest < ActiveSupport::TestCase
 
     get '/not_found'
     assert_equal 200, last_response.status
-    assert_includes last_response.body, "Hmm, we couldn't find that page."
+    assert_includes CGI.unescapeHTML(last_response.body), "Hmm, we couldn't find that page."
 
     get '/no-such-page'
     assert_equal 404, last_response.status
-    assert_includes last_response.body, "Hmm, we couldn't find that page."
+    assert_includes CGI.unescapeHTML(last_response.body), "Hmm, we couldn't find that page."
   end
 
   test "a page's error is the error page, with a 500" do

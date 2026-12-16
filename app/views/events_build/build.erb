@@ -237,7 +237,7 @@
             <%= t('events_build.build.blank_field_html', slug: @event.organisation.slug) %>
           </p>
         </div>
-        <p><%= t('events_build.build.magic_tags_html', tags: safe_join(EmailFields::MAGIC_TAGS.map { |tag| content_tag(:code, "[#{tag}]") }, ', ')) %></p>
+        <p><%= t('events_build.build.magic_tags_html', tags: EmailFields::MAGIC_TAGS.map { |tag| content_tag(:code, "[#{tag}]") }.reduce { |list, code| list + ', ' + code }) %></p>
         <div>
           <%= f.text_block :ticket_email_title %>
           <%= f.wysiwyg_block :ticket_email_greeting %>
