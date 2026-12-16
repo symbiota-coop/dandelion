@@ -5,7 +5,7 @@
 <p>
   <a target="_blank" href="/docs/gatherings">
     <i class="bi bi-question-circle-fill"></i>
-    Need support? Check out the docs
+    <%= t('gatherings.build.support') %>
   </a>
 </p>
 
@@ -115,11 +115,11 @@
 <% form_for @gathering, @gathering.new_record? ? '/g/new' : "/g/#{@edit_slug || @gathering.slug}/edit", multipart: true do |f| %>
   <div class="nav-wrapper">
     <ul id="gathering-build-nav" class="nav nav-tabs" role="tablist">
-      <li role="presentation" class="nav-item"><a class="nav-link active" href="#tab-basics" role="tab" data-bs-toggle="tab">Basics</a></li>
-      <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-joining" role="tab" data-bs-toggle="tab">Joining</a></li>
-      <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-welcome" role="tab" data-bs-toggle="tab">Welcome</a></li>
-      <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-payments" role="tab" data-bs-toggle="tab">Payments</a></li>
-      <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-features" role="tab" data-bs-toggle="tab">Features</a></li>
+      <li role="presentation" class="nav-item"><a class="nav-link active" href="#tab-basics" role="tab" data-bs-toggle="tab"><%= t('gatherings.build.tab_basics') %></a></li>
+      <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-joining" role="tab" data-bs-toggle="tab"><%= t('gatherings.build.tab_joining') %></a></li>
+      <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-welcome" role="tab" data-bs-toggle="tab"><%= t('gatherings.build.tab_welcome') %></a></li>
+      <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-payments" role="tab" data-bs-toggle="tab"><%= t('gatherings.build.tab_payments') %></a></li>
+      <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-features" role="tab" data-bs-toggle="tab"><%= t('gatherings.build.tab_features') %></a></li>
     </ul>
   </div>
   <div class="container">
@@ -159,10 +159,10 @@
         </div>
         <%# <div id="closed-and-open-options" style="display: none"></div> %>
         <div id="joining-options" style="display: none">
-          <%= f.text_area_block :joining_questions, placeholder: "e.g. How did you hear about the gathering?\nWhen do you plan to arrive?" %>
+          <%= f.text_area_block :joining_questions, placeholder: t('gatherings.build.joining_questions_placeholder') %>
         </div>
         <div id="application-options" style="display: none">
-          <%= f.text_area_block :application_questions, placeholder: "e.g. How did you hear about the gathering?\nWhy do you want to participate?" %>
+          <%= f.text_area_block :application_questions, placeholder: t('gatherings.build.application_questions_placeholder') %>
           <%= f.check_box_block :require_reason_proposer %>
           <%= f.check_box_block :enable_supporters %>
           <div id="supporters-options" style="display: none">
@@ -190,21 +190,21 @@
       <div role="tabpanel" class="tab-pane" id="tab-payments">
         <% if !@gathering.stripe_sk %>
           <div class="alert alert-warning">
-            <p class="m-0"><i class="bi bi-exclamation-triangle-fill"></i> To accept payments, you must add details for at least one payment processor.</p>
+            <p class="m-0"><i class="bi bi-exclamation-triangle-fill"></i> <%= t('gatherings.build.payments_warning') %></p>
           </div>
         <% end %>
         <div class="card mb-3">
-          <h3 class="card-header text-bg-primary">Stripe</h3>
+          <h3 class="card-header text-bg-primary"><%= t('gatherings.build.stripe') %></h3>
           <div class="card-body">
             <p>
-              Don't know where to find your Stripe API keys? <a target="_blank" href="https://support.stripe.com/questions/locate-api-keys-in-the-dashboard">Check this help page on Stripe's site</a>
+              <%= t('gatherings.build.stripe_help_html') %>
             </p>
             <%= f.text_block :stripe_pk %>
             <%= f.secret_block :stripe_sk %>
           </div>
         </div>
         <div class="card mb-3">
-          <h3 class="card-header text-bg-primary">Experimental</h3>
+          <h3 class="card-header text-bg-primary"><%= t('gatherings.build.experimental') %></h3>
           <div class="card-body">
             <%= f.text_block :evm_address %>
           </div>

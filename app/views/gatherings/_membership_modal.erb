@@ -1,6 +1,6 @@
 <div class="modal-header">
-  <h3 class="modal-title"><a href="/u/<%= membership.account.username %>"><%= membership.account.name %></a> in <%= membership.gathering.name %></h3>
-  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+  <h3 class="modal-title"><%= t('gatherings._membership_modal.title_html', username: membership.account.username, name: membership.account.name, gathering: membership.gathering.name) %></h3>
+  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t('gatherings._membership_modal.close') %>"></button>
 </div>
 <div class="modal-body">
   <%= partial :'gatherings/membership', locals: { membership: membership } %>

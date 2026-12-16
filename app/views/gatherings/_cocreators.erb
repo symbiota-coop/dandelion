@@ -1,6 +1,6 @@
 <div class="mb-3">
   <h2 class="mt-0">
-    Co-creators
+    <%= t('gatherings._cocreators.title') %>
     <span class="small">
       <% if @gathering.member_limit %>
         <span class="badge text-bg-primary mb-1"><%= @gathering.memberships.count %>/<%= @gathering.member_limit %></span>

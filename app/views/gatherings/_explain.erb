@@ -1,11 +1,9 @@
 <p class="lead">
-  Dandelion Gatherings are highly co-created gatherings
-  typically lasting between 2 days – 2 weeks, for 20 – 200 people.
+  <%= t('gatherings._explain.lead') %>
 </p>
 <p>
-  This feature was originally developed to support camps at European Burning Man events Nowhere and the Borderland,
-  and has since been used for several standalone microburns, along with online-only unconferences.
+  <%= t('gatherings._explain.about') %>
   <% if defined?(read_more) && read_more %>
-    <a href="/docs/gatherings">Read more about the difference between Gatherings and Events on Dandelion</a>
+    <%= t('gatherings._explain.read_more_html') %>
   <% end %>
 </p>

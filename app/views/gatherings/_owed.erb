@@ -2,8 +2,7 @@
 <% if @membership.requested_contribution && @membership.requested_contribution > 0 && (!@membership.paid || (@membership.paid < @membership.requested_contribution)) %>
   <div id="owed" class="card text-bg-danger mb-3">
     <div class="card-body">
-      You owe <%= m (@membership.requested_contribution - @membership.paid), @gathering.currency %>.
-      (You've paid <%= m (@membership.paid || 0), @gathering.currency %> of a requested contribution of <%= m @membership.requested_contribution, @gathering.currency %>.)
+      <%= t('gatherings._owed.owe', owed: m(@membership.requested_contribution - @membership.paid, @gathering.currency), paid: m(@membership.paid || 0, @gathering.currency), requested: m(@membership.requested_contribution, @gathering.currency)) %>
       <div class="mt-2">
         <%= partial :'gatherings/pay', locals: { amount: (@membership.requested_contribution - @membership.paid) } %>
       </div>
@@ -13,19 +12,19 @@
   <% if @gathering.chain %>
     <div class="card" id="pay-with-evm" style="display: none">
       <h3 class="card-header chill">
-        Pay with <%= @gathering.chain.name %>
+        <%= t('gatherings._owed.pay_with', chain: @gathering.chain.name) %>
       </h3>
       <div class="card-body">
         <p class="lead please"></p>
         <p class="web3wallet"></p>
         <% if @gathering.chain.name == 'Celo' %>
           <div class="qr mb-3">
-            <p class="mb-1">or use this QR code with Valora:</p>
-            <img src="/qr.png?url=<%= CGI.escape("celo://wallet/pay?address=#{@gathering.evm_address}") %>" alt="QR code" style="width: 16rem">
+            <p class="mb-1"><%= t('gatherings._owed.qr') %></p>
+            <img src="/qr.png?url=<%= CGI.escape("celo://wallet/pay?address=#{@gathering.evm_address}") %>" alt="<%= t('gatherings._owed.qr_alt') %>" style="width: 16rem">
           </div>
         <% end %>
-        <p>Making a manual transaction? You will find pasting these details easier if you 'Expand view' first.</p>
-        <p>Looking for your transaction... <i class="bi bi-spin bi-slash-lg"></i></p>
+        <p><%= t('gatherings._owed.manual') %></p>
+        <p><%= t('gatherings._owed.looking') %> <i class="bi bi-spin bi-slash-lg"></i></p>
       </div>
     </div>
   <% end %>
