@@ -1,0 +1,54 @@
+en:
+  accounts:
+    _star:
+      star: Star
+      starred: Starred
+    _table:
+      email: Email
+      phone: Phone
+      website: Website
+      age: Age
+      birthday: Birthday
+      gender: Gender
+      location: Location
+      last_active: Last active
+      last_active_ago: "%{time} ago"
+    _unhide:
+      private_html: Your profile is currently private and visible only to you. <a data-method="post" href="/accounts/unhide">Make my profile public</a>
+    account:
+      upcoming_events: Upcoming events
+      upcoming_events_featuring: Upcoming events featuring %{name} and %{pronoun} stars
+      private_sessions: Private sessions
+      feedback: Feedback on %{name}'s events
+      organisations: Organisations
+      local_groups: Local groups
+      activities: Activities
+      gatherings: Gatherings
+      following: Following
+      followers: Followers
+    api_key:
+      api_key: API key
+      api_key_intro_html: 'Your API key connects Dandelion to <a href="/docs/integrations">Zapier and AI assistants</a>. Anyone with it can act as you, so keep it secret. If someone else might have it, replace it: anything using the old one stops working until you give it the new one.'
+      replace_api_key_confirm: Replace your API key? Anything using the old one stops working.
+      replace_api_key: Replace API key
+      calendar_key: Calendar key
+      calendar_key_intro_html: 'Your calendar key is in the links to your calendar feeds, like <a href="/events/my">your events</a> and <a href="/birthdays">birthdays</a>, so calendar apps can show them. Anyone with it can see those feeds. If someone else might have it, replace it: calendars subscribed to your feeds need subscribing to again.'
+      subscribe: "To subscribe in a calendar app, add one of these links:"
+      your_events: Your events
+      birthdays: Birthdays
+      replace_calendar_key_confirm: Replace your calendar key? Calendars subscribed to your feeds need subscribing to again.
+      replace_calendar_key: Replace calendar key
+    confirm_email:
+      signed_out: "We signed out other browsers, as this account's email address hasn't been confirmed yet. If someone else might have set this account up, confirm your email address: that also replaces its password and disconnects any accounts like Google that were connected before, so they can't sign back in."
+      confirm_html: Confirm that <strong>%{email}</strong> is your email address?
+      confirm_button: Confirm my email address
+      not_now: Not now
+    confirm_provider:
+      confirm_html: Connect the %{provider} account <strong>%{nickname}</strong> to your Dandelion account (%{email})? Anyone who can sign in to that %{provider} account will be able to sign in to your Dandelion account.
+      connect: Connect
+      cancel: Cancel
+    delete:
+      only_admin: "You're the only admin of these gatherings. Make someone else an admin of each, or delete it, before you delete your account:"
+      instructions: To completely remove your account, type your email address (%{email}) into the box below and click 'Delete account'.
+      email: Email
+      delete_account: Delete account

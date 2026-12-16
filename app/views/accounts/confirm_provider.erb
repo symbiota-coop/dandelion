@@ -1,15 +1,14 @@
 <%= partial :'accounts/nav' %>
 <div class="container">
   <p>
-    Connect the <%= @provider.display_name %> account <strong><%= @nickname %></strong>
-    to your Dandelion account (<%= @account.email %>)? Anyone who can sign in to that <%= @provider.display_name %> account will be able to sign in to your Dandelion account.
+    <%= t('accounts.confirm_provider.confirm_html', provider: @provider.display_name, nickname: @nickname, email: @account.email) %>
   </p>
   <div class="d-flex">
     <% form_tag '/accounts/providers/confirm', class: 'me-2' do %>
-      <button type="submit" class="btn btn-primary"><i class="<%= @provider.icon %>"></i> Connect</button>
+      <button type="submit" class="btn btn-primary"><i class="<%= @provider.icon %>"></i> <%= t('accounts.confirm_provider.connect') %></button>
     <% end %>
     <% form_tag '/accounts/providers/cancel' do %>
-      <button type="submit" class="btn btn-secondary">Cancel</button>
+      <button type="submit" class="btn btn-secondary"><%= t('accounts.confirm_provider.cancel') %></button>
     <% end %>
   </div>
 </div>
