@@ -24,8 +24,8 @@ class PmailLink
 
   before_validation do
     if url
-      errors.add(:url, 'is invalid') unless HttpUrl.valid?(url)
-      errors.add(:url, 'cannot contain a link token') if url.match?(LINK_TOKEN)
+      errors.add(:url, I18n.t('models.pmail_link.url_is_invalid')) unless HttpUrl.valid?(url)
+      errors.add(:url, I18n.t('models.pmail_link.url_cannot_contain_a_link_token')) if url.match?(LINK_TOKEN)
     end
   end
 

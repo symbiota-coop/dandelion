@@ -43,14 +43,14 @@ class PrivateSession
   # How many people have vouched for it, kept by PrivateSessionVouch, so lists needn't count each session's
   field :vouches_count, type: Integer, default: 0
 
-  DELIVERIES = { 'In person' => 'in_person', 'Online' => 'online', 'In person or online' => 'either' }.freeze
+  DELIVERY_VALUES = %w[in_person online either].freeze
   # A number, or a range of two (60, or 60-90), as the form takes length in minutes and price
   NUMBER_OR_RANGE = /\A(\d+(?:\.\d+)?)(?:-(\d+(?:\.\d+)?))?\z/
 
   validates_presence_of :title, :slug
   validates_uniqueness_of :slug
   validates_format_of :slug, with: /\A[a-z0-9-]+\z/
-  validates_inclusion_of :delivery, in: DELIVERIES.values, allow_nil: true
+  validates_inclusion_of :delivery, in: DELIVERY_VALUES, allow_nil: true
   validates_numericality_of :max_participants, only_integer: true, greater_than_or_equal_to: 1, allow_nil: true
   validates_presence_of :location, if: :in_person?
   validates_inclusion_of :currency, in: FIAT_CURRENCIES
@@ -60,14 +60,14 @@ class PrivateSession
     self.location = nil if delivery == 'online'
     assign_duration_or_range if @duration_or_range_given
     assign_price_or_range if @price_or_range_given
-    errors.add(:duration_or_range, 'must be more than 0 minutes') if (duration_min && duration_min < 1) || (duration_max && duration_max < 1)
-    errors.add(:price_or_range, 'must not be below 0') if [price, price_min, price_max].compact.any?(&:negative?)
-    errors.add(:duration_or_range, 'must go from the lower to the higher number') if duration_min && duration_max && duration_max <= duration_min
-    errors.add(:price_or_range, 'must go from the lower to the higher number') if price_min && price_max && price_max <= price_min
+    errors.add(:duration_or_range, I18n.t('models.private_session.duration_or_range_must_be_more_than_0_minutes')) if (duration_min && duration_min < 1) || (duration_max && duration_max < 1)
+    errors.add(:price_or_range, I18n.t('models.private_session.price_or_range_must_not_be_below_0')) if [price, price_min, price_max].compact.any?(&:negative?)
+    errors.add(:duration_or_range, I18n.t('models.private_session.duration_or_range_must_go_from_the_lower_to_the')) if duration_min && duration_max && duration_max <= duration_min
+    errors.add(:price_or_range, I18n.t('models.private_session.price_or_range_must_go_from_the_lower_to_the')) if price_min && price_max && price_max <= price_min
     # However they were set: a range has both ends, and isn't beside a single price
-    errors.add(:duration_or_range, 'must give the lower number of a range') if duration_max && !duration_min
-    errors.add(:price_or_range, 'must give both ends of a range') if price_min.nil? != price_max.nil?
-    errors.add(:price_or_range, 'must be a price or a range, not both') if price && (price_min || price_max)
+    errors.add(:duration_or_range, I18n.t('models.private_session.duration_or_range_must_give_the_lower_number_of_a')) if duration_max && !duration_min
+    errors.add(:price_or_range, I18n.t('models.private_session.price_or_range_must_give_both_ends_of_a_range')) if price_min.nil? != price_max.nil?
+    errors.add(:price_or_range, I18n.t('models.private_session.price_or_range_must_be_a_price_or_a_range')) if price && (price_min || price_max)
   end
 
   after_validation do
@@ -119,7 +119,7 @@ class PrivateSession
   end
 
   def self.deliveries
-    { '' => '' }.merge(DELIVERIES)
+    { '' => '', I18n.t('models.private_session.delivery_in_person') => 'in_person', I18n.t('models.private_session.delivery_online') => 'online', I18n.t('models.private_session.delivery_either') => 'either' }
   end
 
   def self.listed
@@ -128,27 +128,27 @@ class PrivateSession
 
   def self.human_attribute_name(attr, options = {})
     {
-      title: 'Name of the session',
-      slug: 'URL',
-      delivery: 'In person or online',
-      duration_or_range: 'Length (minutes)',
-      price_or_range: 'Price',
-      max_participants: 'Maximum number of people',
-      secret: 'Secret'
+      title: I18n.t('models.private_session.label_title'),
+      slug: I18n.t('models.private_session.label_slug'),
+      delivery: I18n.t('models.private_session.label_delivery'),
+      duration_or_range: I18n.t('models.private_session.label_duration_or_range'),
+      price_or_range: I18n.t('models.private_session.label_price_or_range'),
+      max_participants: I18n.t('models.private_session.label_max_participants'),
+      secret: I18n.t('models.private_session.label_secret')
     }[attr.to_sym] || super
   end
 
   def self.new_hints
     {
-      slug: 'Lowercase letters, numbers and dashes only (no spaces)',
-      how_to_book: 'Your email address, phone number or booking link, and anything people should know when booking',
-      description: 'What happens in a session, who it suits and anything people should know beforehand',
-      location: 'Where you offer it: a town or area is enough',
-      max_participants: "1 for one-to-one sessions, or the most you'll see at once. Leave it blank if there's no maximum",
-      duration_or_range: 'A number of minutes, like 60, or a range, like 60-90',
-      price_or_range: 'A price, like 60, or a sliding scale, like 40-80',
-      image: 'Square images work best: images of other sizes will be cropped to a square. Defaults to your profile image',
-      secret: 'Leave it off the list of private sessions and your profile: only people with the link see it'
+      slug: I18n.t('models.private_session.new_hint_slug'),
+      how_to_book: I18n.t('models.private_session.new_hint_how_to_book'),
+      description: I18n.t('models.private_session.new_hint_description'),
+      location: I18n.t('models.private_session.new_hint_location'),
+      max_participants: I18n.t('models.private_session.new_hint_max_participants'),
+      duration_or_range: I18n.t('models.private_session.new_hint_duration_or_range'),
+      price_or_range: I18n.t('models.private_session.new_hint_price_or_range'),
+      image: I18n.t('models.private_session.new_hint_image'),
+      secret: I18n.t('models.private_session.new_hint_secret')
     }
   end
 
@@ -192,7 +192,7 @@ class PrivateSession
   end
 
   def duration_label
-    "#{number_or_range_text(duration_min, duration_max, '–')} min" if duration_min
+    I18n.t('models.private_session.duration_label', duration: number_or_range_text(duration_min, duration_max, '–')) if duration_min
   end
 
   # Nothing without a price. A range missing an end, which validation refuses, shows the end it has
@@ -205,7 +205,7 @@ class PrivateSession
   def group_size_label
     return unless max_participants
 
-    one_to_one? ? '1-1' : "Up to #{max_participants} people"
+    one_to_one? ? '1-1' : I18n.t('models.private_session.group_size_label', max: max_participants)
   end
 
   private
@@ -234,7 +234,7 @@ class PrivateSession
 
     low, high = number_or_range_bounds(@duration_or_range)
     if !low || low != low.to_i || high != high.to_i
-      errors.add(:duration_or_range, 'must be a number of minutes, like 60, or a range, like 60-90')
+      errors.add(:duration_or_range, I18n.t('models.private_session.duration_or_range_must_be_a_number_of_minutes_like'))
     else
       self.duration_min = low.to_i
       self.duration_max = high.to_i if high != low
@@ -247,7 +247,7 @@ class PrivateSession
 
     low, high = number_or_range_bounds(@price_or_range)
     if !low
-      errors.add(:price_or_range, 'must be a number, like 60, or a range, like 40-80')
+      errors.add(:price_or_range, I18n.t('models.private_session.price_or_range_must_be_a_number_like_60_or'))
     elsif high == low
       self.price = low.to_f
     else

@@ -117,8 +117,8 @@ module ImageWithValidation
   end
 
   def validate_image_size
-    errors.add(:image, 'must be smaller than 20 MB') if @image_too_large
-    errors.add(:image, "must be a #{ImageSignature::FORMATS} image") if @image_format_not_allowed
+    errors.add(:image, I18n.t('models.image_with_validation.errors.image_must_be_smaller_than_20_mb')) if @image_too_large
+    errors.add(:image, I18n.t('models.image_with_validation.errors.image_format_not_allowed', formats: ImageSignature::FORMATS)) if @image_format_not_allowed
   end
 
   def validate_image_format
@@ -128,10 +128,10 @@ module ImageWithValidation
       if image.image?
         image.name = "#{SecureRandom.uuid}.#{image.format}"
       else
-        errors.add(:image, 'must be an image')
+        errors.add(:image, I18n.t('models.image_with_validation.errors.image_must_be_an_image'))
       end
     rescue StandardError, Dragonfly::Shell::CommandFailed
-      errors.add(:image, 'is not supported or corrupted')
+      errors.add(:image, I18n.t('models.image_with_validation.errors.image_is_not_supported_or_corrupted'))
     end
   end
 end

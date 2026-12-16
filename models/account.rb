@@ -385,11 +385,11 @@ class Account
   def pronoun
     case gender
     when 'Man'
-      'his'
+      I18n.t('models.account.pronoun_his')
     when 'Woman'
-      'her'
+      I18n.t('models.account.pronoun_her')
     else
-      'their'
+      I18n.t('models.account.pronoun_their')
     end
   end
 

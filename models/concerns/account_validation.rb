@@ -27,7 +27,7 @@ module AccountValidation
       self.name_transliterated = I18n.transliterate(name) if name
       self.username = username.downcase if username
       # Links made before accounts' URLs used usernames name them by id, which find_by_slug_or_id tries first
-      errors.add(:username, "can't look like an account id") if username_changed? && username && BSON::ObjectId.legal?(username)
+      errors.add(:username, I18n.t('models.account_validation.errors.username_can_t_look_like_an_account')) if username_changed? && username && BSON::ObjectId.legal?(username)
       self.email = email.downcase.strip if email
 
       if email_changed?
@@ -40,26 +40,26 @@ module AccountValidation
 
       # Signal confirmations go only to numbers with their country code (SignalMessaging#normalize_phone). Checked only
       # when it changes, so accounts with older numbers still save
-      errors.add(:phone, 'must start with the + country code (+44 for UK)') if phone_changed? && phone && !phone.strip.start_with?('+', '00')
+      errors.add(:phone, I18n.t('models.account_validation.errors.phone_must_start_with_the_country_code')) if phone_changed? && phone && !phone.strip.start_with?('+', '00')
 
       %w[email phone location].each do |p|
         send("#{p}_privacy=", 'People I follow') unless send("#{p}_privacy")
       end
 
-      errors.add(:bio, 'cannot contain links yet as an anti-spam measure, use Dandelion for a while first!') if !live_player? && (bio =~ %r{https?://})
+      errors.add(:bio, I18n.t('models.account_validation.errors.bio_cannot_contain_links_yet_as_an')) if !live_player? && (bio =~ %r{https?://})
 
       # As NFKC, so lookalikes (＠, ＄, ｈｔｔｐｓ：／／) count too. An ASCII @ was cut off above
       normalized_name = name&.unicode_normalize(:nfkc)
       %w[$ @ www. http:// https://].each do |s|
-        errors.add(:name, "must not contain #{s}") if normalized_name&.include?(s)
+        errors.add(:name, I18n.t('models.account_validation.errors.name_must_not_contain', word: s)) if normalized_name&.include?(s)
       end
-      # errors.add(:name, 'must not contain digits') if self.name and self.name =~ /\d/
+      # errors.add(:name, I18n.t('models.account_validation.errors.name_must_not_contain_digits')) if self.name and self.name =~ /\d/
 
       # If there's no password, just set one. Nobody is given it, so it's hashed at BCrypt's minimum cost
       # (see Account#encrypt_password)
       self.password = @unused_password = Account.generate_password if !password && !crypted_password
 
-      errors.add(:date_of_birth, 'is invalid') if age && age <= 0
+      errors.add(:date_of_birth, I18n.t('models.account_validation.errors.date_of_birth_is_invalid')) if age && age <= 0
     end
 
     after_validation do

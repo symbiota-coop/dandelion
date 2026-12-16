@@ -44,19 +44,19 @@ module AnalyticsProviders
   class_methods do
     def analytics_human_attribute_names
       {
-        facebook_pixel_id: 'Facebook Pixel ID',
-        google_ads_conversion_id: 'Google Ads conversion ID',
-        google_ads_conversion_label: 'Google Ads conversion label',
-        google_ads_enhanced_conversions: 'Google Ads Enhanced Conversions'
+        facebook_pixel_id: I18n.t('models.analytics_providers.attribute_names.facebook_pixel_id'),
+        google_ads_conversion_id: I18n.t('models.analytics_providers.attribute_names.google_ads_conversion_id'),
+        google_ads_conversion_label: I18n.t('models.analytics_providers.attribute_names.google_ads_conversion_label'),
+        google_ads_enhanced_conversions: I18n.t('models.analytics_providers.attribute_names.google_ads_enhanced_conversions')
       }
     end
 
     def analytics_hints
       {
-        facebook_pixel_id: 'Your Facebook Pixel ID for tracking sales',
-        google_ads_conversion_id: 'From Google Ads tag setup (digits only, or AW-1234567890). Required with the conversion label.',
-        google_ads_conversion_label: 'From Google Ads tag setup (not always the same as the conversion name). Required with the conversion ID.',
-        google_ads_enhanced_conversions: 'Send hashed email and phone with the purchase so Google can match conversions more accurately'
+        facebook_pixel_id: I18n.t('models.analytics_providers.hints.facebook_pixel_id'),
+        google_ads_conversion_id: I18n.t('models.analytics_providers.hints.google_ads_conversion_id'),
+        google_ads_conversion_label: I18n.t('models.analytics_providers.hints.google_ads_conversion_label'),
+        google_ads_enhanced_conversions: I18n.t('models.analytics_providers.hints.google_ads_enhanced_conversions')
       }
     end
   end

@@ -85,14 +85,14 @@ class TicketType
     end
     self.slots = 1 if self[:slots].nil?
 
-    errors.add(:event, 'cannot be changed') if persisted? && event_id_changed?
-    errors.add(:range_min, 'must not be < 0') if range_min && range_min < 0
-    errors.add(:range_max, 'must not be < 0') if range_max && range_max < 0
-    errors.add(:range_max, 'must be > range min') if range_min && range_max && range_max <= range_min
-    errors.add(:price, 'must not be < 0') if price && price < 0
-    errors.add(:quantity, 'must not be < 0') if quantity && quantity < 0
-    errors.add(:max_quantity_per_transaction, 'must not be < 0') if max_quantity_per_transaction && max_quantity_per_transaction < 0
-    errors.add(:slots, 'must not be < 0') if self[:slots] && self[:slots] < 0
+    errors.add(:event, I18n.t('models.ticket_type.event_cannot_be_changed')) if persisted? && event_id_changed?
+    errors.add(:range_min, I18n.t('models.ticket_type.range_min_must_not_be_0')) if range_min && range_min < 0
+    errors.add(:range_max, I18n.t('models.ticket_type.range_max_must_not_be_0')) if range_max && range_max < 0
+    errors.add(:range_max, I18n.t('models.ticket_type.range_max_must_be_range_min')) if range_min && range_max && range_max <= range_min
+    errors.add(:price, I18n.t('models.ticket_type.price_must_not_be_0')) if price && price < 0
+    errors.add(:quantity, I18n.t('models.ticket_type.quantity_must_not_be_0')) if quantity && quantity < 0
+    errors.add(:max_quantity_per_transaction, I18n.t('models.ticket_type.max_quantity_per_transaction_must_not_be_0')) if max_quantity_per_transaction && max_quantity_per_transaction < 0
+    errors.add(:slots, I18n.t('models.ticket_type.slots_must_not_be_0')) if self[:slots] && self[:slots] < 0
   end
 
   after_save do

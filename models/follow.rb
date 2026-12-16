@@ -10,7 +10,7 @@ class Follow
 
   validates_uniqueness_of :followee, scope: :follower
   before_validation do
-    errors.add(:followee, 'cannot be the same as follower') if follower.id == followee.id
+    errors.add(:followee, I18n.t('models.follow.followee_cannot_be_the_same_as_follower')) if follower.id == followee.id
   end
 
   def self.mutual(alice, bob)

@@ -27,7 +27,7 @@ module AccountNotifications
       to: [account.email, { 'firstname' => account.greeting_name }],
       from: ENV['FOUNDER_EMAIL_FULL'],
       reply_to: ENV['FOUNDER_EMAIL'],
-      subject: 'Congratulations on listing your first event on Dandelion!',
+      subject: I18n.t('models.account_notifications.first_event_subject'),
       text: EmailHelper.render(:first_event)
     )
     account.set(sent_first_event_email: Time.now)
@@ -42,7 +42,7 @@ module AccountNotifications
     Mailer.deliver(
       :sign_in_code,
       to: [account.email, { 'firstname' => account.greeting_name, 'token' => account.issue_sign_in_code!, 'id' => account.id.to_s }],
-      subject: 'Sign in code for Dandelion',
+      subject: I18n.t('models.account_notifications.sign_in_code_subject'),
       microsoft_workaround: true
     )
     true
@@ -54,14 +54,14 @@ module AccountNotifications
     account = self
     Mailer.deliver(
       :confirm_email,
-      to: account.mail_recipient('confirm_or_activate' => (account.has_signed_in? ? 'Click here to confirm your email address:' : "If you'd like to activate your account, click the link below:")),
-      subject: 'Confirm your email address',
+      to: account.mail_recipient('confirm_or_activate' => (account.has_signed_in? ? I18n.t('models.account_notifications.confirm_email_prompt') : I18n.t('models.account_notifications.activate_account_prompt'))),
+      subject: I18n.t('models.account_notifications.confirm_email_subject'),
       microsoft_workaround: true
     )
   end
 
   def send_activation_notification
-    Mailer.deliver(:activation_notification, to: self, subject: "You've activated your Dandelion account")
+    Mailer.deliver(:activation_notification, to: self, subject: I18n.t('models.account_notifications.activation_subject'))
   end
 
   def send_stripe_subscription_created_notification(subscription)

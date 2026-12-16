@@ -88,27 +88,27 @@ module EmailFields
   class_methods do
     def email_human_attribute_names
       {
-        ticket_email_title: 'Order confirmation email subject',
-        ticket_email_greeting: 'Order confirmation email greeting',
-        recording_email_title: 'Order confirmation email subject for recordings of past events',
-        recording_email_greeting: 'Order confirmation email greeting for recordings of past events',
-        reminder_email_title: 'Reminder email subject',
-        reminder_email_body: 'Reminder email body',
-        feedback_email_title: 'Feedback request email subject',
-        feedback_email_body: 'Feedback request email body'
+        ticket_email_title: I18n.t('models.email_fields.attribute_names.ticket_email_title'),
+        ticket_email_greeting: I18n.t('models.email_fields.attribute_names.ticket_email_greeting'),
+        recording_email_title: I18n.t('models.email_fields.attribute_names.recording_email_title'),
+        recording_email_greeting: I18n.t('models.email_fields.attribute_names.recording_email_greeting'),
+        reminder_email_title: I18n.t('models.email_fields.attribute_names.reminder_email_title'),
+        reminder_email_body: I18n.t('models.email_fields.attribute_names.reminder_email_body'),
+        feedback_email_title: I18n.t('models.email_fields.attribute_names.feedback_email_title'),
+        feedback_email_body: I18n.t('models.email_fields.attribute_names.feedback_email_body')
       }
     end
 
     def email_hints
       {
-        ticket_email_title: 'Custom subject line for the order confirmation email.',
-        ticket_email_greeting: 'Custom greeting for the order confirmation email.',
-        recording_email_title: 'Custom subject line for the order confirmation email for recordings of past events.',
-        recording_email_greeting: 'Custom greeting for the order confirmation email for recordings of past events.',
-        reminder_email_title: 'Custom subject line for the reminder email.',
-        reminder_email_body: 'Custom body for the reminder email.',
-        feedback_email_title: 'Custom subject line for the feedback request email.',
-        feedback_email_body: 'Custom body for the feedback request email. If you want attendees to be able to leave feedback on Dandelion, include the magic tag <code>[feedback_url]</code>, which we replace with a real URL unique to each attendee.'
+        ticket_email_title: I18n.t('models.email_fields.hints.ticket_email_title'),
+        ticket_email_greeting: I18n.t('models.email_fields.hints.ticket_email_greeting'),
+        recording_email_title: I18n.t('models.email_fields.hints.recording_email_title'),
+        recording_email_greeting: I18n.t('models.email_fields.hints.recording_email_greeting'),
+        reminder_email_title: I18n.t('models.email_fields.hints.reminder_email_title'),
+        reminder_email_body: I18n.t('models.email_fields.hints.reminder_email_body'),
+        feedback_email_title: I18n.t('models.email_fields.hints.feedback_email_title'),
+        feedback_email_body: I18n.t('models.email_fields.hints.feedback_email_body')
       }
     end
   end

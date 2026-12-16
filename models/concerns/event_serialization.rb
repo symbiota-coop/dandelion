@@ -76,9 +76,9 @@ module EventSerialization
   # The opt-ins the checkout form offers, with their labels
   def checkout_opt_ins
     opt_ins = []
-    opt_ins << { name: 'opt_in_organisation', label: "Get email updates from #{organisation_and_cohosts.map(&:name).to_sentence(last_word_connector: ' and ')}" } if opt_in_organisation
+    opt_ins << { name: 'opt_in_organisation', label: I18n.t('models.event_serialization.opt_in_organisation_label', names: organisation_and_cohosts.map(&:name).to_sentence(last_word_connector: I18n.t('models.event_serialization.and_connector'))) } if opt_in_organisation
     if opt_in_facilitator && event_facilitators.exists?
-      opt_ins << { name: 'opt_in_facilitator', label: "Get email updates from #{event_facilitators.map(&:firstname).to_sentence(last_word_connector: ' and ')}" }
+      opt_ins << { name: 'opt_in_facilitator', label: I18n.t('models.event_serialization.opt_in_facilitator_label', names: event_facilitators.map(&:firstname).to_sentence(last_word_connector: I18n.t('models.event_serialization.and_connector'))) }
     end
     opt_ins
   end

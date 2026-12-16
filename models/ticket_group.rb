@@ -17,8 +17,8 @@ class TicketGroup
   validates_presence_of :name, :capacity
 
   before_validation do
-    errors.add(:event, 'cannot be changed') if persisted? && event_id_changed?
-    errors.add(:capacity, 'must not be < 0') if capacity && capacity < 0
+    errors.add(:event, I18n.t('models.ticket_group.event_cannot_be_changed')) if persisted? && event_id_changed?
+    errors.add(:capacity, I18n.t('models.ticket_group.capacity_must_not_be_0')) if capacity && capacity < 0
   end
 
   after_save do

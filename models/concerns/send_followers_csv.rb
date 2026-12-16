@@ -19,6 +19,6 @@ module SendFollowersCsv
       end
     end
 
-    Mailer.deliver(:csv, to: account, subject: 'Dandelion CSV export', attachments: { 'followers.csv' => csv })
+    Mailer.deliver(:csv, to: account, subject: I18n.t('models.send_followers_csv.csv_subject'), attachments: { 'followers.csv' => csv })
   end
 end

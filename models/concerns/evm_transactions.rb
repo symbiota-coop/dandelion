@@ -20,7 +20,7 @@ module EvmTransactions
     hex = evm_address.delete_prefix('0x')
     return if [hex.downcase, hex.upcase].include?(hex) || evm_address == self.class.evm_checksum_address(evm_address)
 
-    errors.add(:evm_address, "doesn't match its checksum, so a character may be mistyped: copy it from your wallet again")
+    errors.add(:evm_address, I18n.t('models.evm_transactions.errors.evm_address_doesn_t_match_its_checksum_so'))
   end
 
   class_methods do

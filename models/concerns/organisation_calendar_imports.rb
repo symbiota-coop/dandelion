@@ -31,10 +31,10 @@ module OrganisationCalendarImports
 
   class_methods do
     def normalize_feed_url(feed_url)
-      raise OrganisationCalendarImports::ConfigurationError, 'Add an iCal URL first' if feed_url.blank?
+      raise OrganisationCalendarImports::ConfigurationError, I18n.t('models.organisation_calendar_imports.add_url_first') if feed_url.blank?
 
       uri = URI.parse(feed_url)
-      raise OrganisationCalendarImports::ConfigurationError, 'iCal URL must include a host' if uri.host.blank?
+      raise OrganisationCalendarImports::ConfigurationError, I18n.t('models.organisation_calendar_imports.url_needs_host') if uri.host.blank?
 
       case uri.scheme&.downcase
       when 'http', 'https'
@@ -42,15 +42,15 @@ module OrganisationCalendarImports
       when 'webcal'
         uri.scheme = 'https'
       else
-        raise OrganisationCalendarImports::ConfigurationError, 'iCal URL must start with http, https or webcal'
+        raise OrganisationCalendarImports::ConfigurationError, I18n.t('models.organisation_calendar_imports.url_bad_scheme')
       end
 
       host = uri.host.to_s.downcase
-      raise OrganisationCalendarImports::ConfigurationError, "iCal host is not allowed (supported: #{OrganisationCalendarImports::ALLOWED_FEED_HOSTS.join(', ')})" unless OrganisationCalendarImports::ALLOWED_FEED_HOSTS.include?(host)
+      raise OrganisationCalendarImports::ConfigurationError, I18n.t('models.organisation_calendar_imports.host_not_allowed', hosts: OrganisationCalendarImports::ALLOWED_FEED_HOSTS.join(', ')) unless OrganisationCalendarImports::ALLOWED_FEED_HOSTS.include?(host)
 
       uri.to_s
     rescue URI::InvalidURIError
-      raise OrganisationCalendarImports::ConfigurationError, 'iCal URL must be a valid URL'
+      raise OrganisationCalendarImports::ConfigurationError, I18n.t('models.organisation_calendar_imports.url_invalid')
     end
 
     # X-WR-CALNAME (common) or RFC 7986 NAME (ip_name in icalendar).
@@ -157,12 +157,12 @@ module OrganisationCalendarImports
       req.options.open_timeout = FETCH_OPEN_TIMEOUT
       req.options.timeout = FETCH_TIMEOUT
     end
-    raise OrganisationCalendarImports::ConfigurationError, "iCal feed returned #{response.status}" unless response.success?
-    raise OrganisationCalendarImports::ConfigurationError, 'iCal feed did not return a VCALENDAR payload' unless Organisation.valid_calendar_body?(response.body)
+    raise OrganisationCalendarImports::ConfigurationError, I18n.t('models.organisation_calendar_imports.feed_status', status: response.status) unless response.success?
+    raise OrganisationCalendarImports::ConfigurationError, I18n.t('models.organisation_calendar_imports.feed_not_vcalendar') unless Organisation.valid_calendar_body?(response.body)
 
     calendars = Icalendar::Calendar.parse(response.body)
     # A body the parser can't read gives no calendars, which would otherwise remove all the feed's events
-    raise OrganisationCalendarImports::ConfigurationError, 'iCal feed could not be read' if calendars.empty?
+    raise OrganisationCalendarImports::ConfigurationError, I18n.t('models.organisation_calendar_imports.feed_unreadable') if calendars.empty?
     calendar_name = Organisation.calendar_name_from_parsed_calendars(calendars)
 
     @initial_calendar_import = !events.and(calendar_import_feed_url: normalized_feed_url).exists?
@@ -297,7 +297,7 @@ module OrganisationCalendarImports
       begin
         response = (@luma_og_html_faraday ||= Faraday.new(request: { open_timeout: FETCH_OPEN_TIMEOUT, timeout: FETCH_TIMEOUT }) do |f|
           f.response :follow_redirects, limit: 5, callback: lambda { |_response_env, new_request_env|
-            raise OrganisationCalendarImports::ConfigurationError, 'Unexpected redirect host' unless luma_event_page_url?(new_request_env[:url].to_s)
+            raise OrganisationCalendarImports::ConfigurationError, I18n.t('models.organisation_calendar_imports.unexpected_redirect_host') unless luma_event_page_url?(new_request_env[:url].to_s)
           }
           f.adapter Faraday.default_adapter
         end).get(source_url) do |req|
@@ -357,7 +357,11 @@ module OrganisationCalendarImports
 
   def calendar_import_event_error(event)
     start = event.start_time&.in_time_zone(time_zone || ENV['DEFAULT_TIME_ZONE'])&.strftime('%-d %b %Y %H:%M')
-    "#{[event.name, start].compact.join(' on ')} wasn't imported: #{event.errors.full_messages.to_sentence}"
+    if start
+      I18n.t('models.organisation_calendar_imports.event_error_with_start', name: event.name, start: start, errors: event.errors.full_messages.to_sentence)
+    else
+      I18n.t('models.organisation_calendar_imports.event_error', name: event.name, errors: event.errors.full_messages.to_sentence)
+    end
   end
 
   def mark_present_imported(event)

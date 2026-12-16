@@ -29,17 +29,17 @@ class Cohostship
 
   before_validation do
     # New ones only, so any such co-hostship already saved can still be edited or removed
-    errors.add(:organisation, 'is already the host') if new_record? && event && organisation_id == event.organisation_id
+    errors.add(:organisation, I18n.t('models.cohostship.organisation_is_already_the_host')) if new_record? && event && organisation_id == event.organisation_id
     if image
       begin
         if measure_image?
           self.image_width_unmagic = image.width
           self.image_height_unmagic = image.height
         end
-        errors.add(:image, 'must be at least 992px wide') if image_width_unmagic < 800 # legacy images are 800px
-        errors.add(:image, 'must be more wide than high') if image_height_unmagic > image_width_unmagic
+        errors.add(:image, I18n.t('models.cohostship.image_must_be_at_least_992px_wide')) if image_width_unmagic < 800 # legacy images are 800px
+        errors.add(:image, I18n.t('models.cohostship.image_must_be_more_wide_than_high')) if image_height_unmagic > image_width_unmagic
       rescue StandardError, Dragonfly::Shell::CommandFailed
-        errors.add(:image, 'is not supported or corrupted')
+        errors.add(:image, I18n.t('models.cohostship.image_is_not_supported_or_corrupted'))
       end
     end
   end

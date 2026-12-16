@@ -35,7 +35,7 @@ class InventoryItem
 
   def self.human_attribute_name(attr, options = {})
     {
-      name: 'Item name'
+      name: I18n.t('models.inventory_item.label_name')
     }[attr.to_sym] || super
   end
 end

@@ -16,7 +16,7 @@ class Waitship
   end
 
   def send_notification
-    Mailer.deliver(:waitlist, to: event.event_facilitators, subject: "New waitlist registration for #{event.name}", locals: { account: account, event: event })
+    Mailer.deliver(:waitlist, to: event.event_facilitators, subject: I18n.t('models.waitship.waitlist_subject', event_name: event.name), locals: { account: account, event: event })
   end
   handle_asynchronously :send_notification
 end

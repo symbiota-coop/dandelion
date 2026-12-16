@@ -44,7 +44,7 @@ class ActivityApplication
     Mailer.deliver(
       :activity_application,
       to: activity.admins,
-      subject: "Application to #{activity.name}",
+      subject: I18n.t('models.activity_application.application_subject', activity_name: activity.name),
       locals: { account: account, activity: activity, activity_application: self }
     )
   end
@@ -56,7 +56,7 @@ class ActivityApplication
     Mailer.deliver(
       :accepted,
       to: account,
-      subject: "You've been accepted to #{activity.name}",
+      subject: I18n.t('models.activity_application.accepted_subject', activity_name: activity.name),
       locals: { activity: activity },
       **({ reply_to: activity.email } if activity.email)
     )

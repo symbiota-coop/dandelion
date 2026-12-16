@@ -127,7 +127,7 @@ class Comment
     self.commentable = post.commentable if post
 
     if new_record? && post && (previous_comment = post.comments(true).last) && previous_comment.body == body
-      errors.add(:body, 'cannot be a duplicate')
+      errors.add(:body, I18n.t('models.comment.body_cannot_be_a_duplicate'))
       account.set(block_reply_by_email: true) if via_email
     end
   end
@@ -194,14 +194,14 @@ class Comment
       when Mapplication
         mapplication = commentable
         s << '/'
-        s << "#{mapplication.account.name}'s application"
+        s << I18n.t('models.comment.mapplication_subject', name: mapplication.account.name)
       end
       s << '] '
     end
     s << if first_in_post? || first_real_comment?
            post.subject
          else
-           "Re: #{post.subject}"
+           I18n.t('models.comment.reply_subject', subject: post.subject)
          end
   end
 
@@ -235,7 +235,7 @@ class Comment
 
   def self.human_attribute_name(attr, options = {})
     {
-      force: 'Send to people that have unsubscribed from Dandelion emails (use with care!)'
+      force: I18n.t('models.comment.label_force')
     }[attr.to_sym] || super
   end
 end

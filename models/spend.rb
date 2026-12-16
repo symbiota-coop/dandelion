@@ -39,8 +39,8 @@ class Spend
 
   def self.human_attribute_name(attr, options = {})
     {
-      amount: 'Cost',
-      account_id: 'Paid by'
+      amount: I18n.t('models.spend.label_amount'),
+      account_id: I18n.t('models.spend.label_account_id')
     }[attr.to_sym] || super
   end
 end

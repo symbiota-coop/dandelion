@@ -53,8 +53,8 @@ class Tactivity
     self.space = nil if tslot.nil?
     self.tslot = nil if space.nil?
 
-    errors.add(:space, 'must belong to the same timetable') if space && timetable && space.timetable_id != timetable_id
-    errors.add(:tslot, 'must belong to the same timetable') if tslot && timetable && tslot.timetable_id != timetable_id
+    errors.add(:space, I18n.t('models.tactivity.space_must_belong_to_the_same_timetable')) if space && timetable && space.timetable_id != timetable_id
+    errors.add(:tslot, I18n.t('models.tactivity.tslot_must_belong_to_the_same_timetable')) if tslot && timetable && tslot.timetable_id != timetable_id
   end
 
   validates_presence_of :name
@@ -79,8 +79,8 @@ class Tactivity
 
   def self.human_attribute_name(attr, options = {})
     {
-      name: 'Activity name',
-      tslot_id: 'Slot'
+      name: I18n.t('models.tactivity.label_name'),
+      tslot_id: I18n.t('models.tactivity.label_tslot_id')
     }[attr.to_sym] || super
   end
 end
