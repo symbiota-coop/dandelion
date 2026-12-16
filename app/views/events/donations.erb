@@ -1,11 +1,11 @@
 <%= partial :'events/nav', locals: { event: @event } %>
 <% form_tag '', method: 'get', class: 'submitOnChange searchForm form-inline mb-3' do %>
   <div class="form-group">
-    <label>Search donations</label>
+    <label><%= t('events.donations.search_donations') %></label>
     <%= text_field_tag :q, class: 'form-control', value: params[:q], autocomplete: 'off' %>
   </div>
   <%= hidden_field_tag :search, value: 1 %>
-  <%= submit_tag 'Search', class: 'btn btn-primary' %>
+  <%= submit_tag t('events.donations.search'), class: 'btn btn-primary' %>
 <% end %>
 <% if event_email_viewer? %>
   <pre>
@@ -13,7 +13,7 @@
   </pre>
 <% end %>
 <p>
-  Received <strong><%= m @event.donation_revenue_less_application_fees_paid_to_dandelion, @event.currency %></strong> in donations from this event.
+  <%= t('events.donations.received_html', amount: m(@event.donation_revenue_less_application_fees_paid_to_dandelion, @event.currency)) %>
 </p>
 <% @donations = @donations.order('created_at desc')
    @donations = @donations.paginate(page: params[:page], per_page: 50) %>
@@ -21,9 +21,9 @@
 <table class="table">
   <thead>
     <tr>
-      <th>Name</th>
-      <th>Donation</th>
-      <th>Created at</th>
+      <th><%= t('events.donations.name') %></th>
+      <th><%= t('events.donations.donation') %></th>
+      <th><%= t('events.donations.created_at') %></th>
     </tr>
   </thead>
   <% @donations.each { |donation| %>
@@ -32,15 +32,15 @@
       <% if donation.account %>
         <%= partial :'accounts/account', locals: { account: donation.account, show_email: donation_email_viewer?(donation) } %>
       <% else %>
-        <em class="text-body-secondary">(deleted account)</em>
+        <em class="text-body-secondary"><%= t('events.donations.deleted_account') %></em>
       <% end %>
     </td>
     <td>
       <%= m donation.amount, donation.order.currency %>
       <% if donation.order.application_fee_paid_to_dandelion? %>
-        to Dandelion
+        <%= t('events.donations.to_dandelion') %>
       <% end %>
-      <% if donation.incomplete? %><i data-bs-toggle="tooltip" title="This person is in the process of completing the order. If they don't complete it soon, the order will be removed." class="bi bi-spin bi-arrow-repeat"></i><% end %>
+      <% if donation.incomplete? %><i data-bs-toggle="tooltip" title="<%= t('events.donations.incomplete') %>" class="bi bi-spin bi-arrow-repeat"></i><% end %>
     </td>
     <td data-sort="<%= donation.created_at.iso8601 %>">
       <%= donation.created_at %>

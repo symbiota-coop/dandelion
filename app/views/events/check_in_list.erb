@@ -10,15 +10,15 @@
       return false
     } do %>
   <div class="form-group">
-    <label>Search tickets</label>
+    <label><%= t('events.check_in_list.search_tickets') %></label>
     <%= text_field_tag :q, class: 'form-control', value: params[:q], autocomplete: 'off' %>
   </div>
-  <%= checkbox 'Complete' %>
-  <%= checkbox 'Incomplete' %>
-  <%= checkbox 'Discounted' %>
-  <%= checkbox 'Deleted' %>
+  <%= checkbox t('events.check_in_list.complete'), slug: 'complete' %>
+  <%= checkbox t('events.check_in_list.incomplete'), slug: 'incomplete' %>
+  <%= checkbox t('events.check_in_list.discounted'), slug: 'discounted' %>
+  <%= checkbox t('events.check_in_list.deleted'), slug: 'deleted' %>
   <%= hidden_field_tag :search, value: 1 %>
-  <%= submit_tag 'Search', class: 'btn btn-primary' %>
+  <%= submit_tag t('events.check_in_list.search'), class: 'btn btn-primary' %>
 <% end %>
 
 <div id="tickets-table" data-pagelet-url="/e/<%= @event.slug %>/check_in_list">

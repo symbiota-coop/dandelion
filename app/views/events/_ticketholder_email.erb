@@ -1,4 +1,4 @@
 <% form_tag "/e/#{@event.slug}/orders/#{@order.public_id}/ticketholders/#{ticket.public_id}/email", id: 'ticketholders', class: 'mb-0' do %>
   <%= hidden_field_tag :success, value: success %>
-  <%= email_field_tag :email, value: ticket.email, onchange: "showSavedTooltipAndSubmit(this);", class: 'form-control', placeholder: "Email" %>
+  <%= email_field_tag :email, value: ticket.email, onchange: "showSavedTooltipAndSubmit(this);", class: 'form-control', placeholder: t('events._ticketholder_email.email') %>
 <% end %>
