@@ -357,10 +357,14 @@ module OrganisationCalendarImports
 
   def calendar_import_event_error(event)
     start = event.start_time&.in_time_zone(time_zone || ENV['DEFAULT_TIME_ZONE'])&.strftime('%-d %b %Y %H:%M')
-    if start
-      I18n.t('models.organisation_calendar_imports.event_error_with_start', name: event.name, start: start, errors: event.errors.full_messages.to_sentence)
+    errors = event.errors.full_messages.to_sentence
+    if start && event.name
+      I18n.t('models.organisation_calendar_imports.event_error_with_start', name: event.name, start: start, errors: errors)
+    elsif start
+      # An event with no name is named by its start
+      I18n.t('models.organisation_calendar_imports.event_error', name: start, errors: errors)
     else
-      I18n.t('models.organisation_calendar_imports.event_error', name: event.name, errors: event.errors.full_messages.to_sentence)
+      I18n.t('models.organisation_calendar_imports.event_error', name: event.name, errors: errors)
     end
   end
 
