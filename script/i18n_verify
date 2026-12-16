@@ -27,7 +27,8 @@ ROOT = File.expand_path('..', __dir__)
 def flatten(hash, prefix = nil, out = {})
   hash.each do |key, value|
     full = prefix ? "#{prefix}.#{key}" : key.to_s
-    value.is_a?(Hash) ? flatten(value, full, out) : out[full] = value
+    # A plural (one:, other:) is one value, so its key isn't reported missing
+    value.is_a?(Hash) && !value.key?('other') ? flatten(value, full, out) : out[full] = value
   end
   out
 end
