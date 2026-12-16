@@ -1,0 +1,12 @@
+en:
+  organisation_tiers:
+    build:
+      return_to: tiers
+      create: Create a tier
+    organisation_tiers:
+      intro: Tiers allow you to give discounts to people making regular donations to your organisation.
+      create: Create a tier
+      tier_name: Tier name
+      threshold: Threshold
+      discount: Discount
+      gocardless_id: GoCardless ID
