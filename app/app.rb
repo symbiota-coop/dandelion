@@ -77,7 +77,7 @@ module Dandelion
         sign_in_via_api_key
       end
       PageView.create(request: request) if !request.head? && File.extname(request.path).blank? && !request.xhr? && !request.is_crawler? && !request.path.match?(%r{\A/z(/|\.|\z)})
-      @og_desc = "Find and host #{ADJECTIVES.join(' · ')} events and co-created gatherings"
+      @og_desc = t('controllers.app.og_desc', adjectives: ADJECTIVES.join(' · '))
       @og_image = "#{ENV['BASE_URI']}/images/link.png"
       if current_account
         # Pagelets and polls are XHR, so skipping them saves a write on most requests; page loads keep it current
@@ -281,9 +281,9 @@ module Dandelion
       sign_in_required!
       upload = current_account.uploads.new(file: params[:upload])
       # image? reads the header with libvips, so only on the bytes of an image it may read (ImageSignature)
-      halt 422, { error: { message: 'Only images can be uploaded' } }.to_json unless upload.file && ImageSignature.allowed?(upload.file) && upload.file.image?
+      halt 422, { error: { message: t('controllers.app.upload_images_only') } }.to_json unless upload.file && ImageSignature.allowed?(upload.file) && upload.file.image?
       upload.save
-      halt 422, { error: { message: 'Upload failed' } }.to_json unless upload.persisted?
+      halt 422, { error: { message: t('controllers.app.upload_failed') } }.to_json unless upload.persisted?
       { default: upload.file.url }.to_json
     end
 
@@ -313,7 +313,7 @@ module Dandelion
 
       @organisation.set(reward_claimer_id: current_account.id)
 
-      flash[:notice] = "Your referral reward claim has been submitted, and we'll be in touch soon."
+      flash[:notice] = t('controllers.app.referral_claimed')
       redirect '/referrals'
     end
 
@@ -325,7 +325,7 @@ module Dandelion
     post '/stripe_row_splitter', provides: :csv do
       sign_in_required!
       halt 400 unless params[:csv].is_a?(Tempfile)
-      halt 413, 'That CSV is over 5 MB: split it into smaller files' if params[:csv].size > StripeRowSplitter::MAX_UPLOAD_SIZE
+      halt 413, t('controllers.app.csv_too_big') if params[:csv].size > StripeRowSplitter::MAX_UPLOAD_SIZE
       halt 429 unless AccountLimit.allow?(:stripe_row_splitter, current_account)
       StripeRowSplitter.split(File.read(params[:csv].path))
     end
@@ -367,16 +367,16 @@ module Dandelion
 
     get '/features' do
       @no_content_padding_bottom = true
-      @title = 'Features'
+      @title = t('controllers.app.features_title')
       @og_image = "#{ENV['BASE_URI']}/images/features.png"
       erb :features
     end
 
     get '/dandelion-vs-luma' do
       @no_content_padding_bottom = true
-      @title = 'Dandelion vs Luma'
+      @title = t('controllers.app.luma_title')
       @og_image = "#{ENV['BASE_URI']}/images/dandelion_vs_luma.png"
-      @og_desc = "Here's why organisers are choosing a fee-free, co-op-run alternative with a transparent reputation system"
+      @og_desc = t('controllers.app.luma_og_desc')
       erb :dandelion_vs_luma
     end
 

@@ -241,7 +241,7 @@
     if (failed) {
       stopVerbs()
       var href = sourceUrl()
-      root.innerHTML = '<div class="alert alert-danger">DeepWiki couldn\'t finish this answer. <a target="_blank" rel="noopener noreferrer" href="' + href + '">Try it on DeepWiki</a>.</div>'
+      root.innerHTML = '<div class="alert alert-danger">' + t('docs_ask.failed_html', { href: href }) + '</div>'
       return
     }
     if (!targetHtml) return

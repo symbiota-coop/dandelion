@@ -37,13 +37,13 @@ $(function () {
 
   discoverProvider().then(function (provider) {
     if (!provider) {
-      $heading.html('No wallet found.<br /><a href="https://zerion.io/download">Install Zerion Wallet</a>')
+      $heading.html(t('sign_in_with_ethereum.no_wallet_html'))
       return
     }
     $('#siwe-form button').on('click', function (e) {
       e.preventDefault()
       signIn(provider).catch(function () {
-        $heading.html('Signature request was cancelled.<br /><a href="javascript:;" onclick="$(\'#siwe-form button\').click()">Try again</a>')
+        $heading.html(t('sign_in_with_ethereum.cancelled_html'))
       })
     })
     $('#siwe-form button').click()

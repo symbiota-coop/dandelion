@@ -23,7 +23,7 @@ Dandelion::App.controller do
     redirect '/' if @gathering.privacy == 'secret'
     redirect "/g/#{@gathering.slug}/join" if @gathering.privacy == 'open'
     @title = @gathering.name
-    @og_desc = "#{@gathering.name} is being co-created on Dandelion"
+    @og_desc = t('controllers.mapplications.og_desc', gathering: @gathering.name)
     @og_image = @gathering.image.encode('jpg', '-quality 90').thumb('1200x630').url if @gathering.image
     @account = Account.new
     erb :'mapplications/apply'
@@ -46,17 +46,17 @@ Dandelion::App.controller do
         @account = Account.new(mass_assigning(params[:account], Account))
         @account.password = Account.generate_password # not used
         unless @account.save
-          flash.now[:error] = '<strong>Oops.</strong> Some errors prevented the account from being saved.'
+          flash.now[:error] = t('controllers.mapplications.account_save_error_html')
           halt 400, erb(:'mapplications/apply')
         end
       end
     end
 
     if @gathering.memberships.find_by(account: @account)
-      flash[:notice] = "You're already part of that gathering"
+      flash[:notice] = t('controllers.mapplications.already_member')
       redirect back
     elsif @gathering.mapplications.find_by(account: @account)
-      flash[:notice] = "You've already applied to that gathering"
+      flash[:notice] = t('controllers.mapplications.already_applied')
       redirect back
     else
       @mapplication = @gathering.mapplications.build account: @account, status: 'pending', answers: question_answer_pairs(params), submitted_signed_out: submitted_signed_out
@@ -67,7 +67,7 @@ Dandelion::App.controller do
           redirect "/g/#{@gathering.slug}/apply?applied=true"
         end
       else
-        flash.now[:error] = 'There was a problem saving the application'
+        flash.now[:error] = t('controllers.mapplications.save_error')
         halt 400, erb(:'mapplications/apply')
       end
     end

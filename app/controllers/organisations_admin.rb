@@ -9,7 +9,7 @@ Dandelion::App.controller do
     @organisation = organisation_from_params
     organisation_admins_only!
     if @organisation.update_attributes(mass_assigning(params[:organisation], Organisation))
-      flash[:notice] = 'The organisation was saved.'
+      flash[:notice] = t('controllers.organisations_admin.saved')
 
       redirect(
         if @organisation.events.empty?
@@ -22,7 +22,7 @@ Dandelion::App.controller do
       )
     else
       @edit_slug = params[:slug] # Use original slug for form action, not the (possibly invalid) in-memory value
-      flash.now[:error] = 'There was an error saving the organisation.'
+      flash.now[:error] = t('controllers.organisations_admin.save_error')
       erb :'organisations/build'
     end
   end
@@ -38,10 +38,10 @@ Dandelion::App.controller do
     organisation_admins_only!
     if params[:organisation_name] && (params[:organisation_name] == @organisation.name)
       @organisation.destroy
-      flash[:notice] = 'The organisation was deleted'
+      flash[:notice] = t('controllers.organisations_admin.deleted')
       redirect '/organisations'
     else
-      flash[:error] = "The name you typed didn't match the organisation name"
+      flash[:error] = t('controllers.organisations_admin.name_mismatch')
       redirect back
     end
   end
@@ -56,10 +56,10 @@ Dandelion::App.controller do
     @organisation = organisation_from_params
     organisation_admins_only!
     if @organisation.update_attributes(mass_assigning(params[:organisation], Organisation))
-      flash[:notice] = 'Your settings were saved.'
+      flash[:notice] = t('controllers.organisations_admin.settings_saved')
       redirect "/o/#{@organisation.slug}/emails"
     else
-      flash.now[:error] = 'There was an error saving your settings.'
+      flash.now[:error] = t('controllers.organisations_admin.settings_error')
       erb :'organisations/emails'
     end
   end
@@ -76,13 +76,13 @@ Dandelion::App.controller do
     if @organisation.update_attributes(mass_assigning(params[:organisation], Organisation))
       if @organisation.calendar_import_urls_a.any?
         Padrino.env == :production ? @organisation.delay.sync_calendar_imports : @organisation.sync_calendar_imports
-        flash[:notice] = 'Your iCal feeds were saved and will sync in the background.'
+        flash[:notice] = t('controllers.organisations_admin.ical_feeds_saved')
       else
-        flash[:notice] = 'Your iCal feed settings were saved.'
+        flash[:notice] = t('controllers.organisations_admin.ical_settings_saved')
       end
       redirect "/o/#{@organisation.slug}/calendar_import"
     else
-      flash.now[:error] = 'There was an error saving your settings.'
+      flash.now[:error] = t('controllers.organisations_admin.settings_error')
       erb :'organisations/calendar_import'
     end
   end
@@ -97,10 +97,10 @@ Dandelion::App.controller do
     @organisation = organisation_from_params
     organisation_admins_only!
     if @organisation.set(banned_emails: params[:organisation][:banned_emails])
-      flash[:notice] = 'Your settings were saved.'
+      flash[:notice] = t('controllers.organisations_admin.settings_saved')
       redirect "/o/#{@organisation.slug}/banned_emails"
     else
-      flash.now[:error] = 'There was an error saving your settings.'
+      flash.now[:error] = t('controllers.organisations_admin.settings_error')
       erb :'organisations/banned_emails'
     end
   end
@@ -112,7 +112,7 @@ Dandelion::App.controller do
     @account = account_from_email_param!
 
     if @organisation.organisationships.find_by(account: @account)
-      flash[:warning] = 'That person is already following the organisation'
+      flash[:warning] = t('controllers.organisations_admin.already_following')
     else
       @account.associate_with_organisation!(@organisation)
     end
@@ -159,7 +159,7 @@ Dandelion::App.controller do
     if @organisation_tier.save
       redirect "/o/#{@organisation.slug}/tiers"
     else
-      flash.now[:error] = 'There was an error saving the tier.'
+      flash.now[:error] = t('controllers.organisations_admin.tier_error')
       erb :'organisation_tiers/organisation_tiers'
     end
   end
@@ -178,7 +178,7 @@ Dandelion::App.controller do
     if @organisation_tier.update_attributes(mass_assigning(params[:organisation_tier], OrganisationTier))
       redirect "/o/#{@organisation.slug}/tiers"
     else
-      flash.now[:error] = 'There was an error saving the tier.'
+      flash.now[:error] = t('controllers.organisations_admin.tier_error')
       erb :'organisation_tiers/build'
     end
   end
@@ -213,7 +213,7 @@ Dandelion::App.controller do
     @organisation = organisation_from_params
     organisation_admins_only!
     @organisation.send_followers_csv(current_account)
-    flash[:notice] = 'You will receive the CSV via email shortly.'
+    flash[:notice] = t('controllers.organisations_admin.csv_coming')
     redirect back
   end
 
@@ -226,7 +226,7 @@ Dandelion::App.controller do
       flash[:error] = error
     else
       @organisation.import_from_csv(csv, :organisationships)
-      flash[:notice] = 'The followers will be added shortly. Refresh the page to check progress.'
+      flash[:notice] = t('controllers.organisations_admin.followers_importing')
     end
     redirect "/o/#{@organisation.slug}/followers"
   end
@@ -387,7 +387,7 @@ Dandelion::App.controller do
     @organisation = organisation_from_params
     organisation_admins_only!
     if !admin? && @organisation.feedback_summary_last_refreshed_at && @organisation.feedback_summary_last_refreshed_at > 24.hours.ago
-      flash[:error] = 'Feedback summary can only be refreshed once per day'
+      flash[:error] = t('controllers.organisations_admin.feedback_summary_once_per_day')
     else
       @organisation.request_feedback_summary!
     end
@@ -404,7 +404,7 @@ Dandelion::App.controller do
     organisation_admins_only!
     @organisation.set(feedback_summary: nil)
     @organisation.set(feedback_summary_last_refreshed_at: Time.now)
-    flash[:notice] = 'Feedback summary removed.'
+    flash[:notice] = t('controllers.organisations_admin.feedback_summary_removed')
     redirect back('#feedback')
   end
 end

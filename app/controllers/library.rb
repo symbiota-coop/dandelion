@@ -1,6 +1,6 @@
 Dandelion::App.controller do
   get '/books' do
-    @title = 'Books'
+    @title = t('controllers.library.books_title')
     @books = Library.books.sort_by { |b| -b[:original_publication_year_or_year_published].to_i }
     erb :'books/books'
   end
@@ -17,7 +17,7 @@ Dandelion::App.controller do
   end
 
   get '/films' do
-    @title = 'Films'
+    @title = t('controllers.library.films_title')
     @films = Library.films.sort_by { |f| -f[:year].to_i }
     erb :'films/films'
   end

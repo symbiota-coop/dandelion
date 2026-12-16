@@ -131,7 +131,7 @@ Dandelion::App.controller do
       session.delete(:organisation_referrer_id)
       redirect "/o/#{@organisation.slug}/edit?created=1"
     else
-      flash.now[:error] = 'There was an error saving the organisation.'
+      flash.now[:error] = t('controllers.organisations.save_error')
       erb :'organisations/build'
     end
   end
@@ -145,7 +145,7 @@ Dandelion::App.controller do
   get '/o/:slug/carousels/:id' do
     @organisation = organisation_from_params
     if params[:id] == 'featured'
-      partial :'events/carousel', locals: { title: 'Featured', events: @organisation.featured_events, hide_featured_title: params[:hide_featured_title], skip_margin: true }
+      partial :'events/carousel', locals: { title: t('controllers.organisations.featured'), events: @organisation.featured_events, hide_featured_title: params[:hide_featured_title], skip_margin: true }
     else
       carousel = @organisation.carousels.find(params[:id]) || not_found
       partial :'events/carousel', locals: { title: carousel.name, events: carousel.events(minimal: params[:minimal]) }
@@ -183,11 +183,11 @@ Dandelion::App.controller do
     send(verb, '/o/:slug/unsubscribe') do
       @organisation = organisation_from_params
       @account = current_account || Account.from_organisation_unsubscribe_token(@organisation, params[:token]) || sign_in_required!
-      confirm_by_post!("Are you sure you want to unsubscribe #{@account.email} from #{@organisation.name}?",
-                       button: 'Yes, unsubscribe', cancel_path: "/o/#{@organisation.slug}", hidden: { token: params[:token] }.compact, nav: @organisation)
+      confirm_by_post!(t('controllers.organisations.unsubscribe_confirm', email: @account.email, organisation: @organisation.name),
+                       button: t('controllers.organisations.unsubscribe_button'), cancel_path: "/o/#{@organisation.slug}", hidden: { token: params[:token] }.compact, nav: @organisation)
       @organisationship = @account.organisationships.find_by(organisation: @organisation) || @account.organisationships.create(organisation: @organisation)
       @organisationship.set_unsubscribed!(true)
-      flash[:notice] = "#{@account.email} was unsubscribed from #{@organisation.name}."
+      flash[:notice] = t('controllers.organisations.unsubscribed', email: @account.email, organisation: @organisation.name)
       # Someone here by the token alone isn't signed in, so has no subscriptions page
       redirect current_account ? '/accounts/subscriptions' : "/o/#{@organisation.slug}"
     end

@@ -49,7 +49,7 @@ discount_code_used_up = discount_code_problem == :used_up
           <table class="table">
 
             <% @no_ticket_groups = @event.ticket_types.all? { |ticket_type| !ticket_type.ticket_group } %>
-            <% @previous_ticket_group = 'Other tickets' %>
+            <% @previous_ticket_group = t('purchase._ticket_type.other_tickets') %>
 
             <% @event.ticket_types.order('order asc, price desc').each { |ticket_type| %>
             <% next if ticket_type.hidden && params[:ticket_type_id] != ticket_type.public_id; %>

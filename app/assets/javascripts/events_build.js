@@ -14,8 +14,8 @@ $(function () {
     if (typeof introJs !== 'undefined') {
       introJs.tour().setOptions({
         steps: [{
-          title: 'Great job!',
-          intro: "Now let's create an event under your new organisation."
+          title: t('events_build.great_job'),
+          intro: t('events_build.create_first_event')
         }]
       }).start()
     }
@@ -244,7 +244,7 @@ $(function () {
 
     $('.tab-pane').each(function () {
       const tabPane = this
-      $('<a href="javascript:;" class="next btn btn-primary">Next</a>').appendTo(tabPane)
+      $('<a href="javascript:;" class="next btn btn-primary">' + t('events_build.next') + '</a>').appendTo(tabPane)
       $(this).find('a.next').click(function () {
         const nextTab = $(tabPane).next().attr('id')
         $('#event-build-nav a[href="#' + nextTab + '"]').tab('show')
@@ -299,7 +299,7 @@ $(function () {
   const $evergreen = $('#event_evergreen')
   if (!$evergreen.is(':checked')) {
     const $startSmall = $('#event_start_time').siblings('small')
-    $('<a href="javascript:;" class="mt-1">Mark as evergreen/on-demand, with no dates or location</a>')
+    $('<a href="javascript:;" class="mt-1">' + t('events_build.mark_evergreen') + '</a>')
       .insertAfter($startSmall)
       .on('click', function () {
         $(this).hide()
@@ -332,27 +332,27 @@ $(function () {
         const width = this.width
 
         if (width < 992) {
-          alert('Please use an image that is at least 992px wide')
+          alert(t('events_build.image_too_narrow'))
           $(fileUpload).val('')
         }
         if (width > 7680) {
-          alert('Please use an image that is less than 7680px wide')
+          alert(t('events_build.image_too_wide'))
           $(fileUpload).val('')
         }
         if (height > width) {
-          alert('Please use an image that is more wide than high')
+          alert(t('events_build.image_not_landscape'))
           $(fileUpload).val('')
         }
 
         if (config.imageRequiredWidth) {
           if (width !== config.imageRequiredWidth) {
-            alert('Please use an image that is ' + config.imageRequiredWidth + 'px wide')
+            alert(t('events_build.image_required_width', { width: config.imageRequiredWidth }))
             $(fileUpload).val('')
           }
         }
         if (config.imageRequiredHeight) {
           if (height !== config.imageRequiredHeight) {
-            alert('Please use an image that is ' + config.imageRequiredHeight + 'px high')
+            alert(t('events_build.image_required_height', { height: config.imageRequiredHeight }))
             $(fileUpload).val('')
           }
         }
@@ -363,11 +363,11 @@ $(function () {
   if (config.imageRequiredWidth || config.imageRequiredHeight) {
     const $small = $('label[for="event_image"]').parent().find('small')
     if (config.imageRequiredWidth && config.imageRequiredHeight) {
-      $small.text('Required image dimensions: ' + config.imageRequiredWidth + 'px x ' + config.imageRequiredHeight + 'px')
+      $small.text(t('events_build.required_dimensions', { width: config.imageRequiredWidth, height: config.imageRequiredHeight }))
     } else if (config.imageRequiredWidth) {
-      $small.text('Image must be ' + config.imageRequiredWidth + 'px wide')
+      $small.text(t('events_build.must_be_wide', { width: config.imageRequiredWidth }))
     } else if (config.imageRequiredHeight) {
-      $small.text('Image must be ' + config.imageRequiredHeight + 'px high')
+      $small.text(t('events_build.must_be_high', { height: config.imageRequiredHeight }))
     }
   }
 

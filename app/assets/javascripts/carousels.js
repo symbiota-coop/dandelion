@@ -6,8 +6,8 @@ $(function () {
     const track = carousel.querySelector('.snap-carousel-track')
     if (!track) return
 
-    const prev = arrow('prev', 'Previous', 'bi-chevron-compact-left')
-    const next = arrow('next', 'Next', 'bi-chevron-compact-right')
+    const prev = arrow('prev', t('carousels.previous'), 'bi-chevron-compact-left')
+    const next = arrow('next', t('carousels.next'), 'bi-chevron-compact-right')
     const dots = document.createElement('div')
     dots.className = 'snap-carousel-dots'
     carousel.append(prev, next, dots)
@@ -38,7 +38,7 @@ $(function () {
         dots.replaceChildren(...Array.from({ length: count }, function (_, i) {
           const dot = document.createElement('button')
           dot.type = 'button'
-          dot.setAttribute('aria-label', 'Page ' + (i + 1))
+          dot.setAttribute('aria-label', t('carousels.page', { number: i + 1 }))
           dot.addEventListener('click', function () { track.scrollTo({ left: i * track.clientWidth }) })
           return dot
         }))

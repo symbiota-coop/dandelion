@@ -26,7 +26,7 @@ Dandelion::App.controller do
     event_feedbacks_with_answers = @event.event_feedbacks.and(:answers.ne => nil)
     halt 404 unless event_feedbacks_with_answers.exists?
     halt 404 unless event_feedbacks_with_answers.count >= 5 || Padrino.env == :development
-    stash_partial(:'event_feedbacks/report', locals: { feedback: event_feedbacks_with_answers.joined, subject: 'this event', intro: 'Based on the feedback for this event, here are up to 5 possible areas for improvement' }, key: "/e/#{@event.slug}/feedback_report")
+    stash_partial(:'event_feedbacks/report', locals: { feedback: event_feedbacks_with_answers.joined, subject: 'this event', intro: t('controllers.event_feedbacks.intro_event') }, key: "/e/#{@event.slug}/feedback_report")
   end
 
   get '/e/:slug/feedback', provides: %i[html csv] do
@@ -44,7 +44,7 @@ Dandelion::App.controller do
   get '/event_feedbacks/report' do
     sign_in_required!
     if request.xhr?
-      cp(:'event_feedbacks/report', locals: { feedback: current_account.event_feedbacks_as_facilitator.and(:created_at.gte => 1.year.ago).joined, subject: 'this facilitator', intro: 'Based on feedback from the past year, here are up to 5 possible areas for improvement' }, key: "/event_feedbacks/#{current_account.id}/report", expires: 7.days.from_now)
+      cp(:'event_feedbacks/report', locals: { feedback: current_account.event_feedbacks_as_facilitator.and(:created_at.gte => 1.year.ago).joined, subject: 'this facilitator', intro: t('controllers.event_feedbacks.intro_facilitator') }, key: "/event_feedbacks/#{current_account.id}/report", expires: 7.days.from_now)
     else
       erb :'event_feedbacks/report'
     end
@@ -84,7 +84,7 @@ Dandelion::App.controller do
     @event = event_from_params
     @preview = @event.valid_feedback_preview_token?(params[:token])
     resolve_feedback_account! unless @preview
-    @title = "Feedback on #{@event.name}#{" for #{@account.name}" if params[:email]}"
+    @title = params[:email] ? t('controllers.event_feedbacks.title_for_account', event: @event.name, account: @account.name) : t('controllers.event_feedbacks.title', event: @event.name)
     @event_feedback = @event.event_feedbacks.build(account: @account)
     erb :'event_feedbacks/build'
   end
@@ -93,7 +93,7 @@ Dandelion::App.controller do
     @event = event_from_params
     halt 403 if @event.valid_feedback_preview_token?(params[:token])
     resolve_feedback_account!
-    @title = "Feedback on #{@event.name}"
+    @title = t('controllers.event_feedbacks.title', event: @event.name)
     @event_feedback = @event.event_feedbacks.new(mass_assigning(params[:event_feedback], EventFeedback))
     @event_feedback.account = @account
     @event_feedback.publicly_visible = params[:publicly_visible]
@@ -103,7 +103,7 @@ Dandelion::App.controller do
       flash[:error] = @event_feedback.errors.full_messages.to_sentence
       redirect back
     end
-    flash[:notice] = 'Thanks for your feedback!'
+    flash[:notice] = t('controllers.event_feedbacks.thanks')
 
     last_completed_contribution = @event_feedback.account.account_contributions.and(payment_completed: true).order('created_at desc').first
     if !last_completed_contribution || last_completed_contribution.created_at < 1.month.ago

@@ -30,7 +30,7 @@ Dandelion::App.controller do
     stripe_session_hash = {
       line_items: [{
         name: 'Dandelion',
-        description: 'Contribution to Dandelion',
+        description: t('controllers.accounts_pay.description'),
         amount: (params[:amount].to_f * 100).round,
         currency: params[:currency],
         quantity: 1

@@ -25,7 +25,7 @@ Dandelion::App.controller do
     case content_type
     when :html
       @private_sessions = @private_sessions.includes(:account).paginate(page: params[:page], per_page: 20)
-      @title = 'Private sessions'
+      @title = t('controllers.private_sessions.index_title')
       erb :'private_sessions/private_sessions'
     when :json
       # The map view's points in its box (maps/_map.erb), with the list's filters
@@ -37,7 +37,7 @@ Dandelion::App.controller do
     sign_in_required!
     @private_session = current_account.private_sessions.new(max_participants: 1)
     @private_session.currency = @private_session.default_currency
-    @title = 'Offer a private session'
+    @title = t('controllers.private_sessions.offer_title')
     # From the list, in #modal (app.js, data-open-in-modal)
     request.xhr? ? partial(:modal_content, locals: { title: @title, form: :'private_sessions/form' }) : erb(:'private_sessions/build')
   end
@@ -46,17 +46,17 @@ Dandelion::App.controller do
     sign_in_required!
     @private_session = current_account.private_sessions.new(mass_assigning(params[:private_session], PrivateSession))
     saved = @private_session.save
-    flash[:notice] = 'The private session was created.' if saved
+    flash[:notice] = t('controllers.private_sessions.created') if saved
     if request.xhr?
       # Created in #modal (data-save-in-modal, app.js): the session's page opens, or the form comes back with its errors
       return partial(:'private_sessions/modal') if saved
 
-      return partial(:modal_content, locals: { title: 'Offer a private session', form: :'private_sessions/form' })
+      return partial(:modal_content, locals: { title: t('controllers.private_sessions.offer_title'), form: :'private_sessions/form' })
     end
     if saved
       redirect @private_session.path
     else
-      flash.now[:error] = 'There was an error saving the private session'
+      flash.now[:error] = t('controllers.private_sessions.save_error')
       erb :'private_sessions/build'
     end
   end
@@ -71,10 +71,10 @@ Dandelion::App.controller do
   get '/ps/:slug/edit' do
     @private_session = private_session_from_params
     own_private_session_only!
-    @title = "Edit #{@private_session.title}"
+    @title = t('controllers.private_sessions.edit_title', title: @private_session.title)
     # From a session's modal, in #modal (app.js, data-open-in-modal)
     if request.xhr?
-      partial :modal_content, locals: { title: 'Edit private session', form: :'private_sessions/form' }
+      partial :modal_content, locals: { title: t('controllers.private_sessions.edit_modal_title'), form: :'private_sessions/form' }
     else
       erb :'private_sessions/build'
     end
@@ -84,17 +84,17 @@ Dandelion::App.controller do
     @private_session = private_session_from_params
     own_private_session_only!
     saved = @private_session.update_attributes(mass_assigning(params[:private_session], PrivateSession))
-    flash[:notice] = 'The private session was saved.' if saved
+    flash[:notice] = t('controllers.private_sessions.saved') if saved
     if request.xhr?
       # Saved in #modal (data-save-in-modal, app.js): the session's page opens, or the form comes back with its errors
       return partial(:'private_sessions/modal') if saved
 
-      return partial(:modal_content, locals: { title: 'Edit private session', form: :'private_sessions/form' })
+      return partial(:modal_content, locals: { title: t('controllers.private_sessions.edit_modal_title'), form: :'private_sessions/form' })
     end
     if saved
       redirect @private_session.path
     else
-      flash.now[:error] = 'There was an error saving the private session'
+      flash.now[:error] = t('controllers.private_sessions.save_error')
       erb :'private_sessions/build'
     end
   end
@@ -102,7 +102,7 @@ Dandelion::App.controller do
   # Vouch, signed out: sign in, and come back to the session's vouches (kick! keeps this URL to return to)
   get '/ps/:slug/vouch' do
     @private_session = private_session_from_params
-    sign_in_required!(notice: 'Sign up or sign in to vouch for this session')
+    sign_in_required!(notice: t('controllers.private_sessions.sign_in_to_vouch'))
     redirect "#{@private_session.path}#vouches"
   end
 
@@ -115,9 +115,9 @@ Dandelion::App.controller do
     created = vouch.new_record?
     vouch.testimonial = params[:testimonial]
     if vouch.save
-      flash[:notice] = created ? 'Thanks for vouching.' : 'Your testimonial was saved.'
+      flash[:notice] = created ? t('controllers.private_sessions.vouched') : t('controllers.private_sessions.testimonial_saved')
     else
-      flash[:error] = "Your vouch couldn't be saved: #{vouch.errors.full_messages.to_sentence}"
+      flash[:error] = t('controllers.private_sessions.vouch_error', errors: vouch.errors.full_messages.to_sentence)
     end
     redirect @private_session.path
   end
@@ -126,7 +126,7 @@ Dandelion::App.controller do
     @private_session = private_session_from_params
     sign_in_required!
     @private_session.private_session_vouches.find_by(account: current_account)&.destroy
-    flash[:notice] = 'Your vouch was removed.'
+    flash[:notice] = t('controllers.private_sessions.vouch_removed')
     redirect @private_session.path
   end
 
@@ -134,7 +134,7 @@ Dandelion::App.controller do
     @private_session = private_session_from_params
     own_private_session_only!
     @private_session.destroy
-    flash[:notice] = 'The private session was deleted.'
+    flash[:notice] = t('controllers.private_sessions.deleted')
     redirect "/u/#{@private_session.account.username}"
   end
 end

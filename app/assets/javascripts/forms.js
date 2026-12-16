@@ -121,7 +121,7 @@ $(function () {
 
   $(document).on('change', 'input[type=file]', function () {
     if (this.files.length > 0 && this.files[0].size > 10e6) {
-      alert('That file is too large, the maximum file size is 10MB. Please resize it before uploading.')
+      alert(t('forms.file_too_large'))
       $(this).val('')
     }
   })
@@ -132,7 +132,7 @@ $(function () {
     const $input = $(this).prev()
     navigator.clipboard.writeText($input.prev('.stem').text() + $input.val())
     const tooltip = bootstrap.Tooltip.getOrCreateInstance(this)
-    tooltip.setContent({ '.tooltip-inner': 'Copied!' })
+    tooltip.setContent({ '.tooltip-inner': t('forms.copied') })
     tooltip.show()
   })
   $(document).on('keydown', 'input.shorturl', function () {

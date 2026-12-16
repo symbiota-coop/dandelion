@@ -2,12 +2,12 @@ Dandelion::App.controller do
   get '/organisations/stripe_connect' do
     sign_in_required!
     unless (@organisation = organisation_from_stripe_connect_oauth_state(params[:state]))
-      flash[:error] = 'Stripe connection failed security check. Please try again.'
+      flash[:error] = t('controllers.organisations_stripe_connect.security_check_failed')
       redirect '/'
     end
     organisation_admins_only!
     if params[:error]
-      flash[:error] = params[:error_description] || 'Stripe connection was cancelled'
+      flash[:error] = params[:error_description] || t('controllers.organisations_stripe_connect.cancelled')
       redirect "/o/#{@organisation.slug}/edit#tab-payments"
     end
     begin
@@ -16,13 +16,13 @@ Dandelion::App.controller do
         stripe_user_id = JSON.parse(stripe_connect_json).fetch('stripe_user_id')
         stripe_account_json = Stripe::Account.retrieve(stripe_user_id, StripeOpts.call).to_json
         @organisation.set(stripe_connect_json: stripe_connect_json, stripe_account_json: stripe_account_json)
-        flash[:notice] = 'Connected!'
+        flash[:notice] = t('controllers.organisations_stripe_connect.connected')
       else
         flash[:error] = STRIPE_CONNECT_LINK_EXPIRED_MESSAGE
       end
     rescue StandardError => e
       ErrorReporting.capture_exception(e)
-      flash[:error] = 'There was an error connecting your organisation'
+      flash[:error] = t('controllers.organisations_stripe_connect.organisation_error')
     end
     redirect "/o/#{@organisation.slug}/edit#tab-payments"
   end
@@ -38,12 +38,12 @@ Dandelion::App.controller do
     sign_in_required!
     @organisation = organisation_from_params
     unless organisation_from_stripe_connect_oauth_state(params[:state], personal: true) == @organisation
-      flash[:error] = 'Stripe connection failed security check. Please try again.'
+      flash[:error] = t('controllers.organisations_stripe_connect.security_check_failed')
       redirect "/o/#{@organisation.slug}"
     end
     @organisationship = current_account.organisationships.find_by(organisation: @organisation) || current_account.organisationships.create(organisation: @organisation)
     if params[:error]
-      flash[:error] = params[:error_description] || 'Stripe connection was cancelled'
+      flash[:error] = params[:error_description] || t('controllers.organisations_stripe_connect.cancelled')
       redirect "/o/#{@organisation.slug}"
     end
     begin
@@ -52,13 +52,13 @@ Dandelion::App.controller do
         stripe_user_id = JSON.parse(stripe_connect_json).fetch('stripe_user_id')
         stripe_account_json = Stripe::Account.retrieve(stripe_user_id, StripeOpts.call(api_key: @organisation.stripe_sk)).to_json
         @organisationship.set(stripe_connect_json: stripe_connect_json, stripe_account_json: stripe_account_json)
-        flash[:notice] = "Connected to #{@organisation.name}!"
+        flash[:notice] = t('controllers.organisations_stripe_connect.connected_to', organisation: @organisation.name)
       else
         flash[:error] = STRIPE_CONNECT_LINK_EXPIRED_MESSAGE
       end
     rescue StandardError => e
       ErrorReporting.capture_exception(e)
-      flash[:error] = 'There was an error connecting your account'
+      flash[:error] = t('controllers.organisations_stripe_connect.account_error')
     end
     redirect "/o/#{@organisation.slug}"
   end

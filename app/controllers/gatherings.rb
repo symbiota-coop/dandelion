@@ -50,7 +50,7 @@ Dandelion::App.controller do
     if @gathering.save
       redirect "/g/#{@gathering.slug}"
     else
-      flash.now[:error] = 'Some errors prevented the gathering from being created'
+      flash.now[:error] = t('controllers.gatherings.create_error')
       erb :'gatherings/build'
     end
   end
@@ -96,11 +96,11 @@ Dandelion::App.controller do
     @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     if @gathering.update_attributes(mass_assigning(params[:gathering], Gathering))
-      flash[:notice] = 'The gathering was saved.'
+      flash[:notice] = t('controllers.gatherings.saved')
       redirect "/g/#{@gathering.slug}"
     else
       @edit_slug = params[:slug] # Use original slug for form action, not the (possibly invalid) in-memory value
-      flash.now[:error] = 'Some errors prevented the gathering from being saved'
+      flash.now[:error] = t('controllers.gatherings.save_error')
       erb :'gatherings/build'
     end
   end
@@ -110,7 +110,7 @@ Dandelion::App.controller do
     @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @gathering.destroy
-    flash[:notice] = 'The gathering was deleted'
+    flash[:notice] = t('controllers.gatherings.deleted')
     redirect '/'
   end
 
@@ -136,13 +136,13 @@ Dandelion::App.controller do
       membership = @gathering.memberships.find_by(account: account)
       # The gathering's nav shows the viewer's own contribution and its teams, timetables and rotas, so only to a member
       # signed in, never to someone (or a mail scanner) here by the token alone
-      confirm_by_post!("Stop emails from #{@gathering.name} to #{account.email}?", button: 'Unsubscribe', cancel_path: "/g/#{@gathering.slug}",
+      confirm_by_post!(t('controllers.gatherings.unsubscribe_confirm', gathering: @gathering.name, email: account.email), button: t('controllers.gatherings.unsubscribe_button'), cancel_path: "/g/#{@gathering.slug}",
                                                                                    hidden: { token: params[:token] }.compact,
                                                                                    nav: (@gathering if find_membership(@gathering, current_account)))
       membership.set(unsubscribed: true)
       halt 200 if request.xhr?
 
-      flash[:notice] = "#{account.email} won't receive emails from #{@gathering.name}"
+      flash[:notice] = t('controllers.gatherings.unsubscribed', email: account.email, gathering: @gathering.name)
       # Someone here by the token alone isn't signed in, so has no subscriptions page
       redirect current_account ? '/accounts/subscriptions' : '/'
     end
@@ -179,7 +179,7 @@ Dandelion::App.controller do
     end
     @membership.sharing_chosen_at = Time.now
     halt 400 unless @membership.save
-    flash[:notice] = 'Your choices were saved'
+    flash[:notice] = t('controllers.gatherings.choices_saved')
     redirect "/g/#{@gathering.slug}"
   end
 
@@ -188,7 +188,7 @@ Dandelion::App.controller do
     membership_required!
     @destination_memberships = current_account.memberships.and(admin: true).and(:gathering_id.ne => @gathering.id)
     if @destination_memberships.empty?
-      flash[:error] = 'You need to be an admin of another gathering to copy into it.'
+      flash[:error] = t('controllers.gatherings.copy_needs_other_gathering')
       redirect "/g/#{@gathering.slug}"
     end
 
@@ -201,7 +201,7 @@ Dandelion::App.controller do
 
     destination_membership = current_account.memberships.and(admin: true).and(:gathering_id.ne => @gathering.id).find_by(gathering_id: params[:gathering_id])
     unless destination_membership
-      flash[:error] = "Please choose a gathering you're an admin of."
+      flash[:error] = t('controllers.gatherings.copy_choose_gathering')
       redirect "/g/#{@gathering.slug}/copy"
     end
 

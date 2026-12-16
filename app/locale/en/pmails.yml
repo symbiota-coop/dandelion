@@ -77,6 +77,7 @@ en:
         other: "%{count} people"
       save_and_continue: Save and continue
       save: Save
+      set_to_field: "Please set the To field"
     pmails:
       new_message: New message
       free_gift: You've used your free gift of 1 email per month for up to %{limit} subscribers.

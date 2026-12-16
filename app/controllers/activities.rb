@@ -40,7 +40,7 @@ Dandelion::App.controller do
     @activity = activity_from_params
     activity_admins_only!
     if !admin? && @activity.feedback_summary_last_refreshed_at && @activity.feedback_summary_last_refreshed_at > 24.hours.ago
-      flash[:error] = 'Feedback summary can only be refreshed once per day'
+      flash[:error] = t('controllers.activities.feedback_summary_once_per_day')
     else
       @activity.request_feedback_summary!
     end
@@ -59,7 +59,7 @@ Dandelion::App.controller do
     activity_admins_only!
     @activity.set(feedback_summary: nil)
     @activity.set(feedback_summary_last_refreshed_at: Time.now)
-    flash[:notice] = 'Feedback summary removed.'
+    flash[:notice] = t('controllers.activities.feedback_summary_removed')
     redirect back('#feedback')
   end
 
@@ -135,8 +135,8 @@ Dandelion::App.controller do
     send(verb, '/o/:organisation_slug/a/:slug/unsubscribe') do
       sign_in_required!
       @activity = activity_from_params
-      confirm_by_post!("Are you sure you want to unsubscribe #{current_account.email} from #{@activity.organisation.name}'s activity #{@activity.name}?",
-                       button: 'Yes, unsubscribe', cancel_path: @activity.path, nav: @activity)
+      confirm_by_post!(t('controllers.activities.unsubscribe_question', email: current_account.email, organisation: @activity.organisation.name, activity: @activity.name),
+                       button: t('controllers.activities.unsubscribe_button'), cancel_path: @activity.path, nav: @activity)
       unsubscribe_from_subgroup(@activity, @activity.activityships.find_by(account: current_account))
     end
   end

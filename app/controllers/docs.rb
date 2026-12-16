@@ -7,7 +7,7 @@ Dandelion::App.controller do
   get '/docs/ask' do
     @question = params[:q].to_s.strip
     @question = @question.empty? ? nil : @question[0, 2000]
-    @title = @question || 'Ask DeepWiki'
+    @title = @question || t('controllers.docs.ask_title')
     erb :'docs/ask'
   end
 
@@ -36,7 +36,7 @@ Dandelion::App.controller do
   get '/docs/:slug' do
     redirect '/docs/integrations' if %w[zapier mcp].include?(params[:slug])
 
-    names = { 'integrations' => 'Zapier & MCP' }
+    names = { 'integrations' => t('controllers.docs.integrations_name') }
     pages = %w[events organisations gatherings mailer integrations private_sessions].filter_map do |slug|
       path = File.expand_path("app/views/docs/md/#{slug}.md", Padrino.root)
       next unless File.exist?(path)
@@ -57,7 +57,7 @@ Dandelion::App.controller do
       end
     end
 
-    @title = "#{@doc_page[:name]} · Docs"
+    @title = t('controllers.docs.page_title', name: @doc_page[:name])
     erb :'docs/doc_page'
   end
 end

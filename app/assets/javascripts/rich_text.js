@@ -22,7 +22,7 @@ $(function () {
 
         // Keep the full content for the Read more link below
         $element.data('full-content', html)
-        $element.html(beforeBr + '<br /><a href="javascript:;" class="read-more-toggle">Read more</a>')
+        $element.html(beforeBr + '<br /><a href="javascript:;" class="read-more-toggle">' + t('rich_text.read_more') + '</a>')
       }
     })
 

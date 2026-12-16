@@ -14,14 +14,14 @@
 
       $('#new-account-form').submit(function () {
         if ($(this).find('.g-recaptcha').length && (!grecaptcha || grecaptcha.getResponse().length === 0)) {
-          alert('Please confirm you are not a robot');
+          alert(<%== t('accounts._new_compact.confirm_not_robot').to_json %>);
           return false
         }
       })
 
     $("[name='account[country]']").select2({
       theme: 'bootstrap-5',
-      placeholder: 'Country',
+      placeholder: <%== t('accounts._new_compact.country').to_json %>,
       allowClear: true,
       width: '100%'
     })

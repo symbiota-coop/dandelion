@@ -53,7 +53,7 @@ Dandelion::App.controller do
       erb :'events/my'
     when :ics
       events = current_account.upcoming_events.without_heavy_fields.limit(500)
-      cp(key: "/events/my.ics?account=#{current_account.id}") { build_events_ical(events, 'My Dandelion events') }
+      cp(key: "/events/my.ics?account=#{current_account.id}") { build_events_ical(events, t('controllers.events.my_calendar_name')) }
     end
   end
 
@@ -80,7 +80,7 @@ Dandelion::App.controller do
     end
 
     unless can_create_events_for_organisation?(@event.organisation) || @event.organisation.allow_event_submissions?
-      flash[:error] = "You don't have permission to create events for this organisation"
+      flash[:error] = t('controllers.events.no_permission_create')
       redirect '/events'
     end
 
@@ -105,7 +105,7 @@ Dandelion::App.controller do
     @event = Event.new(mass_assigning(params[:event], Event))
     @event.organisation_id = params.dig(:event, :organisation_id)
     unless @event.organisation
-      flash[:error] = 'There was an error saving the event'
+      flash[:error] = t('controllers.events.error_saving')
       if current_account.organisations_for_creating_events.empty?
         redirect '/o/new'
       else
@@ -113,7 +113,7 @@ Dandelion::App.controller do
       end
     end
     unless can_create_events_for_organisation?(@event.organisation) || @event.organisation.allow_event_submissions?
-      flash[:error] = "You don't have permission to create events for this organisation"
+      flash[:error] = t('controllers.events.no_permission_create')
       redirect '/events'
     end
     @event.account = current_account
@@ -124,7 +124,7 @@ Dandelion::App.controller do
       @event.send_public_submission_notification if public_submission
       redirect "/e/#{@event.slug}?created=1"
     else
-      flash.now[:error] = 'There was an error saving the event'
+      flash.now[:error] = t('controllers.events.error_saving')
       erb :'events_build/build'
     end
   end
@@ -223,7 +223,7 @@ Dandelion::App.controller do
       @pending_order = @order if @order && (params[:success] || params[:payment_request_id] || params[:billing_request_id])
       @order = nil
     end
-    @og_desc = when_details(@event) || 'On-demand'
+    @og_desc = when_details(@event) || t('controllers.events.on_demand')
     @title = @event.name
     @organisation = @event.organisation
     cohost = params[:cohost] && Organisation.find_by_slug_or_id(slug: params[:cohost])
@@ -313,12 +313,12 @@ Dandelion::App.controller do
       event = event_from_params
       @event = event unless event.locked? && !event_admin?(event)
       if @event
-        confirm_by_post!("Stop emails about the discussion of #{@event.name}?", button: 'Unsubscribe', cancel_path: "/e/#{@event.slug}", nav: @event)
+        confirm_by_post!(t('controllers.events.unsubscribe_discussion_question', name: @event.name), button: t('controllers.events.unsubscribe_button'), cancel_path: "/e/#{@event.slug}", nav: @event)
       else
-        confirm_by_post!('Stop emails about this discussion?', button: 'Unsubscribe')
+        confirm_by_post!(t('controllers.events.unsubscribe_this_discussion_question'), button: t('controllers.events.unsubscribe_button'))
       end
       event.discussion_post&.subscriptions&.and(account: current_account)&.destroy_all
-      flash[:notice] = @event ? "You unsubscribed from the discussion of #{@event.name}" : 'You unsubscribed from the discussion'
+      flash[:notice] = @event ? t('controllers.events.unsubscribed_from_discussion_of', name: @event.name) : t('controllers.events.unsubscribed_from_discussion')
       redirect @event ? "/e/#{@event.slug}" : '/'
     end
   end

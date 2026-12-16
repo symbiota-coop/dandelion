@@ -16,7 +16,7 @@ Dandelion::App.controller do
     if @rota.save
       redirect "/g/#{@gathering.slug}/rotas/#{@rota.id}"
     else
-      flash.now[:error] = '<strong>Oops.</strong> Some errors prevented the rota from being saved.'
+      flash.now[:error] = t('controllers.rotas.rota_save_error_html')
       erb :'rotas/build'
     end
   end
@@ -75,7 +75,7 @@ Dandelion::App.controller do
     if @rota.update_attributes(mass_assigning(params[:rota], Rota))
       redirect "/g/#{@gathering.slug}/rotas/#{@rota.id}"
     else
-      flash.now[:error] = '<strong>Oops.</strong> Some errors prevented the rota from being saved.'
+      flash.now[:error] = t('controllers.rotas.rota_save_error_html')
       erb :'rotas/build'
     end
   end
@@ -148,7 +148,7 @@ Dandelion::App.controller do
     if @role.update_attributes(mass_assigning(params[:role], Role))
       redirect "/g/#{@gathering.slug}/rotas/#{@role.rota_id}"
     else
-      flash.now[:error] = '<strong>Oops.</strong> Some errors prevented the slot from being saved.'
+      flash.now[:error] = t('controllers.rotas.slot_save_error_html')
       erb :'rotas/role'
     end
   end
@@ -199,7 +199,7 @@ Dandelion::App.controller do
     if @rslot.update_attributes(mass_assigning(params[:rslot], Rslot))
       redirect "/g/#{@gathering.slug}/rotas/#{@rslot.rota_id}"
     else
-      flash.now[:error] = '<strong>Oops.</strong> Some errors prevented the slot from being saved.'
+      flash.now[:error] = t('controllers.rotas.slot_save_error_html')
       erb :'rotas/rslot'
     end
   end
@@ -244,7 +244,7 @@ Dandelion::App.controller do
     if @shift.update_attributes(mass_assigning(shift_params, Shift))
       redirect "/g/#{@gathering.slug}/rotas/#{@shift.rota_id}"
     else
-      flash.now[:error] = 'There was an error saving the shift'
+      flash.now[:error] = t('controllers.rotas.shift_save_error')
       erb :'rotas/shift'
     end
   end

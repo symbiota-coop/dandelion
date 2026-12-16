@@ -6,7 +6,7 @@ Dandelion::App.controller do
 
   get '/daily/:name' do
     @location = Location.find_by(name: params[:name]) || not_found
-    @title = "#{@location.name} Daily"
+    @title = t('controllers.daily.title', name: @location.name)
     @daily_path = "/daily/#{@location.name}"
     daily
   end

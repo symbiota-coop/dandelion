@@ -35,7 +35,7 @@
             $(function () {
               $('#apply').submit(function () {
                 if ($(this).find('.g-recaptcha').length && (!grecaptcha || grecaptcha.getResponse().length === 0)) {
-                  alert('Please confirm you are not a robot');
+                  alert(<%== t('mapplications.apply.confirm_not_robot').to_json %>);
                   return false
                 }
               })

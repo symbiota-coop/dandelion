@@ -5,8 +5,8 @@ Dandelion::App.controller do
     not_found unless @pmail.sent_at
     email_html_csp!
     @pmail.html(viewing_on_web: true)
-          .gsub('%recipient.firstname%', 'there')
-          .gsub('%recipient.view_or_activate%', 'View your profile')
+          .gsub('%recipient.firstname%', t('controllers.pmails_public.there'))
+          .gsub('%recipient.view_or_activate%', t('controllers.pmails_public.view_your_profile'))
           .gsub(/%recipient\.\w+%/, '_')
   end
 

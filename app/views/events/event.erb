@@ -16,11 +16,11 @@
 
         introJs.tour().setOptions({
           steps: [{
-            title: "Nice one!",
-            intro: "You've created your first event 🎉"
+            title: <%== t('events.event.nice_one').to_json %>,
+            intro: <%== t('events.event.first_event').to_json %>
           }, {
             element: $('#content button.dropdown-toggle').last()[0],
-            intro: "Here's the admin dropdown for the event"
+            intro: <%== t('events.event.admin_dropdown').to_json %>
           }]
         }).start();
 

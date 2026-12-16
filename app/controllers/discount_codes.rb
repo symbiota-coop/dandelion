@@ -52,7 +52,7 @@ Dandelion::App.controller do
       @discount_code.codeable = @event
     end
     if @discount_code.save
-      flash[:notice] = %(The discount code was saved.)
+      flash[:notice] = t('controllers.discount_codes.saved')
       if @organisation
         redirect "/o/#{@organisation.slug}/discount_codes"
       elsif @activity
@@ -75,7 +75,7 @@ Dandelion::App.controller do
   post '/discount_codes/:discount_code_id/edit' do
     @discount_code = @discount_codes.find(params[:discount_code_id]) || not_found
     if @discount_code.update_attributes(mass_assigning(params[:discount_code], DiscountCode))
-      flash[:notice] = 'The discount code was saved.'
+      flash[:notice] = t('controllers.discount_codes.saved')
       if @organisation
         redirect "/o/#{@organisation.slug}/discount_codes"
       elsif @activity

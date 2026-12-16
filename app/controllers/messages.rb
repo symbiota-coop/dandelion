@@ -19,7 +19,7 @@ Dandelion::App.controller do
   get '/messages/:username' do
     @account = account_from_params
     if @account.id == current_account.id
-      flash[:notice] = "You can't message yourself"
+      flash[:notice] = t('controllers.messages.cant_message_yourself')
       redirect '/messages'
     end
     MessageReceipt.mark_read!(messenger: @account, messengee: current_account)

@@ -8,7 +8,7 @@ Dandelion::App.controller do
     case content_type
     when :html
       email_html_csp!
-      @title = "Order confirmation for #{@event.name}"
+      @title = t('controllers.orders.confirmation_title', event: @event.name)
       header_image_url, = @order.sender_info
 
       tickets_table = EmailHelper.render(:_tickets_table, event: @event, account: account)
@@ -136,7 +136,7 @@ Dandelion::App.controller do
     if @ticket.made_available_at
       # Its place may already be held by a ticket that isn't paid for yet, which would replace it once paid for
       unless @ticket.fits_back_in_counts?
-        flash[:error] = "Someone is buying this ticket's place, so it can't come off resale"
+        flash[:error] = t('controllers.orders.resale_pending')
         redirect back
       end
       @ticket.made_available_at = nil

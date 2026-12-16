@@ -12,7 +12,7 @@
     </div>
     <div class="col-12 col-sm-auto">
       <a class="btn btn-primary" href="javascript:;" onclick="
-          alert('CSV, two columns, with headers: name, email');
+          alert(<%= t('activities_and_local_groups._followers.csv_format').to_json %>);
           $(this).hide();
           $('#member-upload').show().find('input').click()
          "><%= t('activities_and_local_groups._followers.upload_csv') %></a>

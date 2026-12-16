@@ -84,10 +84,10 @@
 
   var renderResults = function(query, terms, results) {
     if (!results.length) {
-      $results.html('<p class="text-body-secondary mb-0">No matching docs for &ldquo;' + escapeHtml(query) + '&rdquo;.</p>')
+      $results.html('<p class="text-body-secondary mb-0">' + t('docs.no_results_html', { query: escapeHtml(query) }) + '</p>')
       return
     }
-    var html = '<p class="doc-search-count">' + results.length + (results.length === 1 ? ' result' : ' results') + ' for &ldquo;' + escapeHtml(query) + '&rdquo;</p><ul class="doc-search-list">'
+    var html = '<p class="doc-search-count">' + t('docs.result_count_html', { count: results.length, query: escapeHtml(query) }) + '</p><ul class="doc-search-list">'
     results.forEach(function(result) {
       html += '<li><a href="' + escapeHtml(result.href) + '" class="doc-search-result">'
       html += '<span class="doc-search-page">' + escapeHtml(result.pageName) + '</span>'
@@ -115,7 +115,7 @@
     }
     var terms = parseTerms(q)
     if (terms.length) renderResults(q, terms, searchDocs(terms))
-    else $results.html('<p class="text-body-secondary mb-0">Keep typing to search.</p>')
+    else $results.html('<p class="text-body-secondary mb-0">' + t('docs.keep_typing') + '</p>')
     var wasSearching = $layout.hasClass('is-searching')
     $layout.addClass('is-searching')
     if (wasSearching) return

@@ -15,26 +15,26 @@ Dandelion::App.controller do
     if (account = Account.find_by(email: params[:account][:email].downcase.strip))
       @account = account
       unless save_or_update_account_from_email_form(@account, params[:account])
-        flash.now[:error] = 'There was a problem saving the application'
+        flash.now[:error] = t('controllers.activity_applications.problem_saving')
         halt 400, erb(:'activity_applications/apply')
       end
     else
       @account = Account.new(mass_assigning(params[:account], Account))
       unless @account.save
-        flash.now[:error] = 'There was a problem saving the application'
+        flash.now[:error] = t('controllers.activity_applications.problem_saving')
         halt 400, erb(:'activity_applications/apply')
       end
     end
 
     if @activity.activityships.find_by(account: @account)
-      flash[:notice] = "You're already part of that activity"
+      flash[:notice] = t('controllers.activity_applications.already_part')
       redirect back
     else
       @activity_application = @activity.activity_applications.build(account: @account, via: params[:via], status: 'Pending', answers: question_answer_pairs(params))
       if @activity_application.save
         redirect "#{@activity.path}/apply?applied=true"
       else
-        flash.now[:error] = 'There was a problem saving the application'
+        flash.now[:error] = t('controllers.activity_applications.problem_saving')
         halt 400, erb(:'activity_applications/apply')
       end
     end
@@ -78,7 +78,7 @@ Dandelion::App.controller do
     @activity = activity_from_params
     activity_admins_only!
     @activity.send_applications_csv(current_account)
-    flash[:notice] = 'You will receive the CSV via email shortly.'
+    flash[:notice] = t('controllers.activity_applications.csv_emailed')
     redirect back
   end
 

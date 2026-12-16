@@ -91,7 +91,7 @@ Dandelion::App.controller do
     if @teamship.save
       redirect "/g/#{@gathering.slug}/teams"
     else
-      flash.now[:error] = '<strong>Oops.</strong> Some errors prevented the teamship from being saved.'
+      flash.now[:error] = t('controllers.teams.teamship_save_error_html')
       erb :'teams/teamship'
     end
   end
@@ -129,7 +129,7 @@ Dandelion::App.controller do
     if request.xhr?
       200
     else
-      (flash[:notice] = "You'll now receive email notifications of new posts in #{@team.name}"
+      (flash[:notice] = t('controllers.teams.subscribed', team: @team.name)
        redirect('/accounts/subscriptions'))
     end
   end
@@ -145,7 +145,7 @@ Dandelion::App.controller do
         membership_required!
         own_or_gathering_admins_only!(@teamship)
       end
-      confirm_by_post!("Stop emails about #{@team.name} to #{@teamship.account.email}?", button: 'Unsubscribe', cancel_path: "/g/#{@gathering.slug}/teams/#{@team.id}",
+      confirm_by_post!(t('controllers.teams.unsubscribe_confirm', team: @team.name, email: @teamship.account.email), button: t('controllers.teams.unsubscribe_button'), cancel_path: "/g/#{@gathering.slug}/teams/#{@team.id}",
                                                                                          hidden: { token: params[:token] }.compact,
                                                                                          # The gathering's nav, only for a member signed in (see /g/:slug/unsubscribe)
                                                                                          nav: (@gathering if find_membership(@gathering, current_account)))
@@ -153,7 +153,7 @@ Dandelion::App.controller do
       @team.subscriptions.and(account: @teamship.account).destroy_all
       halt 200 if request.xhr?
 
-      flash[:notice] = "OK! You won't receive emails about #{@team.name}"
+      flash[:notice] = t('controllers.teams.unsubscribed', team: @team.name)
       # Someone here by the token alone isn't signed in, so has no subscriptions page
       redirect current_account ? '/accounts/subscriptions' : '/'
     end

@@ -42,13 +42,13 @@ $(function () {
       clearTimeout(this.timer)
       if (query.text.length < 2) {
         this.request++
-        return this.show([], 'Keep typing a name or username')
+        return this.show([], t('comments.keep_typing'))
       }
 
       const request = ++this.request
       this.timer = setTimeout(function () {
         $.get('/network?q=' + encodeURIComponent(query.text), function (people) {
-          if (request === mentions.request) mentions.show(people.slice(0, 8), 'No one found')
+          if (request === mentions.request) mentions.show(people.slice(0, 8), t('comments.no_one_found'))
         })
       }, 150)
     },

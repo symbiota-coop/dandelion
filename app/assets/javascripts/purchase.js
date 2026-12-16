@@ -118,10 +118,10 @@ $(function () {
         setQuotePending(false)
       } else if (attempt < QUOTE_RETRIES) {
         // The request failed (the connection, or the server): it's tried again, and a change asks afresh
-        showQuoteError('Updating the price…')
+        showQuoteError(t('purchase.updating_price'))
         quoteTimer = setTimeout(function () { requestQuote(attempt + 1) }, QUOTE_RETRY_DELAY)
       } else {
-        showQuoteError("The price couldn't be updated. Check your connection and change your choices, or reload the page, to try again.")
+        showQuoteError(t('purchase.price_update_failed'))
         setQuotePending(false)
       }
     })
@@ -244,13 +244,13 @@ $(function () {
       $rsvp.show()
       $paid.hide()
     } else if (!quote.payment_required) {
-      $rsvp.show().find('span').text('Use credit')
+      $rsvp.show().find('span').text(t('purchase.use_credit'))
       $paid.hide()
     } else {
       $firstPaidButton.removeClass('btn-outline-primary').addClass('btn-primary')
       $rsvp.hide()
       $paid.show()
-      $card.find('span').text('Pay ' + config.currencySymbol + (+b).toFixed(2) + ' via card')
+      $card.find('span').text(t('purchase.pay_via_card', { amount: config.currencySymbol + (+b).toFixed(2) }))
     }
 
     const method = $('#details form button[data-payment-method]:visible').first().attr('data-payment-method')
@@ -305,7 +305,7 @@ $(function () {
     if (config.recaptchaEnabled) {
       recaptchaResponse = window.grecaptcha && window.grecaptcha.getResponse()
       if (!recaptchaResponse) {
-        $('#ticket-type-waitlist-error').text('Please confirm you are not a robot.').show()
+        $('#ticket-type-waitlist-error').text(t('purchase.confirm_not_robot')).show()
         return
       }
     }
@@ -319,11 +319,11 @@ $(function () {
       email: email,
       'g-recaptcha-response': recaptchaResponse
     }).done(function () {
-      $ticketTypeWaitlistButton.replaceWith($('<span class="text-body-secondary joined-ticket-type-waitlist">Joined waitlist!</span>'))
+      $ticketTypeWaitlistButton.replaceWith($('<span class="text-body-secondary joined-ticket-type-waitlist">' + t('purchase.joined_waitlist') + '</span>'))
       $('#ticket-type-waitlist-modal').modal('hide')
     }).fail(function (xhr) {
       $ticketTypeWaitlistButton.prop('disabled', false)
-      let msg = 'Something went wrong. Please try again.'
+      let msg = t('purchase.something_went_wrong')
       try {
         const json = xhr.responseJSON || JSON.parse(xhr.responseText || '{}')
         if (json && json.error) { msg = json.error }
@@ -340,7 +340,7 @@ $(function () {
     if (phoneValue.length > 0 && !phoneValue.startsWith('+')) {
       $(this).addClass('is-invalid')
       if (!$(this).next('.invalid-feedback').length) {
-        $(this).after('<div class="invalid-feedback">Please start with the +country code (+44 for UK)</div>')
+        $(this).after('<div class="invalid-feedback">' + t('purchase.phone_country_code') + '</div>')
       }
     } else {
       $(this).removeClass('is-invalid')
@@ -446,11 +446,11 @@ $(function () {
         const confirmation = (json.duplicate && 'duplicate') || (json.mistyped_email && 'email')
         if (confirmation && !confirmed[confirmation]) {
           enableForm()
-          const again = confirmation === 'duplicate' ? 'get another ticket anyway' : 'book with this email address'
+          const duplicate = confirmation === 'duplicate'
           if (config.embedded) {
             embeddedConfirmed[confirmation] = true
-            showPurchaseAlert(json.error + ' Press the button again to ' + again + '.')
-          } else if (confirm(json.error + ' Press OK to ' + again + ', or Cancel to go back.')) {
+            showPurchaseAlert(t(duplicate ? 'purchase.press_again_duplicate' : 'purchase.press_again_email', { error: json.error }))
+          } else if (confirm(t(duplicate ? 'purchase.press_ok_duplicate' : 'purchase.press_ok_email', { error: json.error }))) {
             purchaseSubmitting = true
             syncPaymentButtonsDisabled()
             $('#details form button[data-payment-method-clicked] i').show()

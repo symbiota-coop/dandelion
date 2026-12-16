@@ -38,19 +38,19 @@
     $icon.removeClass('bi-mic bi-stop-fill bi-arrow-repeat bi-spin')
     if (state === 'recording') {
       $icon.addClass('bi-stop-fill')
-      $button.attr('aria-label', 'Stop recording')
-      $status.text('Recording ' + elapsed(Date.now() - startedAt))
+      $button.attr('aria-label', t('voice_note.stop_recording'))
+      $status.text(t('voice_note.recording', { time: elapsed(Date.now() - startedAt) }))
     } else if (state === 'transcribing') {
       $icon.addClass('bi-arrow-repeat bi-spin')
-      $button.attr('aria-label', 'Transcribing')
-      $status.text('Transcribing…')
+      $button.attr('aria-label', t('voice_note.transcribing_label'))
+      $status.text(t('voice_note.transcribing'))
     } else if (state === 'requesting') {
       $icon.addClass('bi-mic')
-      $button.attr('aria-label', 'Record a voice note')
-      $status.text('Waiting for your microphone…')
+      $button.attr('aria-label', t('voice_note.record'))
+      $status.text(t('voice_note.waiting_for_microphone'))
     } else {
       $icon.addClass('bi-mic')
-      $button.attr('aria-label', 'Record a voice note')
+      $button.attr('aria-label', t('voice_note.record'))
       $status.text('')
     }
   }
@@ -76,7 +76,7 @@
       textarea.dispatchEvent(new Event('input', { bubbles: true }))
       textarea.focus()
     }).fail(function (xhr) {
-      showError($button, xhr.status === 422 ? "We couldn't hear anything in that recording. Please try again." : "Sorry, we couldn't transcribe that recording. Please try again, or type instead.")
+      showError($button, xhr.status === 422 ? t('voice_note.nothing_heard') : t('voice_note.transcription_failed'))
     })
   }
 
@@ -111,7 +111,7 @@
         else setState($button, 'recording', startedAt)
       }, 1000))
     }).catch(function () {
-      showError($button, 'We need access to your microphone to record a voice note.')
+      showError($button, t('voice_note.microphone_needed'))
     })
   }
 

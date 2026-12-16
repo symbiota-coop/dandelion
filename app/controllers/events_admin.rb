@@ -18,11 +18,11 @@ Dandelion::App.controller do
     end
     if @event.update_attributes(mass_assigning(params[:event], Event))
       @event.delete_atproto if @event.locked
-      flash[:notice] = 'The event was saved.'
+      flash[:notice] = t('controllers.events_admin.saved')
       redirect "/e/#{@event.slug}/edit"
     else
       @edit_slug = params[:slug] # Use original slug for form action, not the (possibly invalid) in-memory value
-      flash.now[:error] = 'There was an error saving the event.'
+      flash.now[:error] = t('controllers.events_admin.error_saving')
       erb :'events_build/build'
     end
   end
@@ -46,10 +46,10 @@ Dandelion::App.controller do
     end
     @event.destroy
     if cancel
-      flash[:notice] = 'The event was cancelled.'
+      flash[:notice] = t('controllers.events_admin.cancelled')
       redirect "/e/#{@event.slug}"
     else
-      flash[:notice] = 'The event was deleted.'
+      flash[:notice] = t('controllers.events_admin.deleted')
       redirect "/o/#{@event.organisation.slug}/events"
     end
   end
@@ -313,7 +313,7 @@ Dandelion::App.controller do
     if @cohostship.update_attributes(mass_assigning(params[:cohostship], Cohostship))
       redirect "/e/#{@event.slug}/cohosts"
     else
-      flash.now[:error] = 'There was an error saving the cohost.'
+      flash.now[:error] = t('controllers.events_admin.error_saving_cohost')
       erb :'events/cohosts'
     end
   end
@@ -341,7 +341,7 @@ Dandelion::App.controller do
     @event = event_from_params
     event_admins_only!
     @event.send_feedback_requests(params[:account_id])
-    flash[:notice] = 'The feedback email was resent.'
+    flash[:notice] = t('controllers.events_admin.feedback_email_resent')
     redirect back
   end
 
@@ -349,7 +349,7 @@ Dandelion::App.controller do
     @event = event_from_params
     event_admins_only!
     @event.send_feedback_requests(:all, true)
-    flash[:notice] = 'Feedback emails are being sent to all eligible attendees.'
+    flash[:notice] = t('controllers.events_admin.feedback_emails_sending')
     redirect back
   end
 

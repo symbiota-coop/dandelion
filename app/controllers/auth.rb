@@ -9,9 +9,9 @@ Dandelion::App.controller do
     paused_until = session.delete('sign_in_paused_until')
     flash.now[:error] = if params[:message] == 'sign_in_paused' && paused_until
                           wait = distance_of_time_in_words(Time.now, Time.at([paused_until.to_i, Time.now.to_i + 1].max))
-                          "<strong>Too many wrong passwords.</strong> You can try your password again in #{wait}, or get a sign in code to your email now."
+                          "<strong>#{t('controllers.auth.too_many_wrong_passwords')}</strong> #{t('controllers.auth.try_again_in', wait: wait)}"
                         else
-                          '<strong>Hmm.</strong> There was a problem signing you in.'
+                          "<strong>#{t('controllers.auth.hmm')}</strong> #{t('controllers.auth.problem_signing_in')}"
                         end
     erb :'accounts/sign_in'
   end
@@ -39,10 +39,10 @@ Dandelion::App.controller do
                 end
       if current_account && env['omniauth.auth']['provider'] != 'account' # already signed in; ask before connecting
         if account # someone's already connected
-          flash[:error] = "Someone's already connected to that account!"
+          flash[:error] = t('controllers.auth.already_connected')
           redirect '/accounts/providers'
         end
-        verification_required!(return_to: '/accounts/providers', notice: "To connect #{@provider.display_name}, enter the code below, then connect it again.")
+        verification_required!(return_to: '/accounts/providers', notice: t('controllers.auth.connect_code', provider: @provider.display_name))
         # The OAuth flow can be started by a cross-site GET, so linking waits for a same-origin POST
         session['omniauth.connect'] = env['omniauth.auth']
         @account = current_account
@@ -51,12 +51,17 @@ Dandelion::App.controller do
       elsif account # not signed in
         account.sign_ins.create(request: request)
         start_session!(account)
-        flash[:notice] = 'Signed in!'
+        flash[:notice] = t('controllers.auth.signed_in')
         redirect session.delete(:return_to) || '/'
       else
         # Named, so someone sent here by another's sign-in sees whose account they'd be linking
         identity = @provider.nickname.call(env['omniauth.auth']) || provider_uid
-        flash.now[:notice] = "<i class=\"#{@provider.icon}\"></i> That #{@provider.display_name} #{@provider.display_name == 'Ethereum' ? 'address' : 'account'}, <strong>#{escape_html(identity)}</strong>, isn't yet connected to a Dandelion account. Let's create a new Dandelion account for you!"
+        not_connected = if @provider.display_name == 'Ethereum'
+                          t('controllers.auth.not_connected_address_html', provider: @provider.display_name, identity: identity)
+                        else
+                          t('controllers.auth.not_connected_account_html', provider: @provider.display_name, identity: identity)
+                        end
+        flash.now[:notice] = "<i class=\"#{@provider.icon}\"></i> #{not_connected}"
         session['omniauth.auth'] = env['omniauth.auth']
         @account = Account.new
         @account.name = env['omniauth.auth']['info']['name']
@@ -70,18 +75,18 @@ Dandelion::App.controller do
 
   post '/accounts/providers/confirm' do
     sign_in_required!
-    verification_required!(return_to: '/accounts/providers', notice: 'To connect an account, enter the code below, then connect it again.')
+    verification_required!(return_to: '/accounts/providers', notice: t('controllers.auth.connect_account_code'))
     omniauth_data = session.delete('omniauth.connect') || redirect('/accounts/providers')
     @provider = Provider.object(omniauth_data['provider']) || redirect('/accounts/providers')
     provider_uid = omniauth_data['uid'] || omniauth_data.dig('info', 'did')
     if ProviderLink.find_for(@provider.display_name, provider_uid)
-      flash[:error] = "Someone's already connected to that account!"
+      flash[:error] = t('controllers.auth.already_connected')
     else
       link_omniauth_provider(current_account, omniauth_data)
       if current_account.save
-        flash[:notice] = "<i class=\"#{@provider.icon}\"></i> Connected!"
+        flash[:notice] = "<i class=\"#{@provider.icon}\"></i> #{t('controllers.auth.connected')}"
       else
-        flash[:error] = 'There was an error connecting the account'
+        flash[:error] = t('controllers.auth.error_connecting')
       end
     end
     redirect '/accounts/providers'

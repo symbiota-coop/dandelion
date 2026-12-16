@@ -16,7 +16,7 @@ Dandelion::App.controller do
     if @timetable.save
       redirect "/g/#{@gathering.slug}/timetables/#{@timetable.id}"
     else
-      flash.now[:error] = '<strong>Oops.</strong> Some errors prevented the timetable from being saved.'
+      flash.now[:error] = t('controllers.timetables.timetable_save_error_html')
       erb :'timetables/build'
     end
   end
@@ -55,7 +55,7 @@ Dandelion::App.controller do
     if @timetable.update_attributes(mass_assigning(params[:timetable], Timetable))
       redirect "/g/#{@gathering.slug}/timetables/#{@timetable.id}"
     else
-      flash.now[:error] = '<strong>Oops.</strong> Some errors prevented the timetable from being saved.'
+      flash.now[:error] = t('controllers.timetables.timetable_save_error_html')
       erb :'timetables/build'
     end
   end
@@ -139,7 +139,7 @@ Dandelion::App.controller do
     if @tactivity.save
       redirect back
     else
-      flash.now[:error] = 'There was an error creating the tactivity'
+      flash.now[:error] = t('controllers.timetables.tactivity_create_error')
       erb :'timetables/timetables'
     end
   end
@@ -167,7 +167,7 @@ Dandelion::App.controller do
     if @tactivity.update_attributes(tactivity_params(@tactivity.timetable))
       redirect "/g/#{@gathering.slug}/timetables/#{@tactivity.timetable_id}"
     else
-      flash.now[:error] = 'There was an error saving the tactivity'
+      flash.now[:error] = t('controllers.timetables.tactivity_save_error')
       erb :'timetables/tactivity_build'
     end
   end
