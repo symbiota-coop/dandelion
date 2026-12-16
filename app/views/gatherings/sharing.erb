@@ -17,7 +17,7 @@
     <% profile_option = detail == 'dietary_requirements' ? t('gatherings.sharing.no_one_else') : t('gatherings.sharing.profile_option', level: current_account.privacy_level(detail)) %>
     <div class="mb-3">
       <label class="form-label fw-semibold" for="membership_<%= field %>"><%= Account.human_attribute_name(detail) %></label>
-      <%= select_tag "membership[#{field}]", id: "membership_#{field}", class: 'form-select w-auto', selected: @membership.send(field), options: [[profile_option, '']] + Membership::SHARED_WITH.map { |level, label| [label, level] } %>
+      <%= select_tag "membership[#{field}]", id: "membership_#{field}", class: 'form-select w-auto', selected: @membership.send(field), options: [[profile_option, '']] + Membership::SHARED_WITH.map { |level| [Membership.shared_with_label(level), level] } %>
       <div class="form-text">
         <% if value.blank? %>
           <%= t('gatherings.sharing.not_added_html') %>

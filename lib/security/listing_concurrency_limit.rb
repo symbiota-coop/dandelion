@@ -24,9 +24,6 @@ class ListingConcurrencyLimit
   ORGANISATION_PATH = %r{\A/o/([^/]+)/events}
   # Padrino serves each with a trailing slash and as .html too, so those count
   PATHS = [%r{\A/events(\.(html|ics|json))?/?\z}, %r{\A/o/[^/]+/events(\.(html|ics|json))?/?\z}].freeze
-  # The English of lib.listing_concurrency_limit.busy, for the tests that still read the constant: the middleware says
-  # busy_message, which is translated
-  BUSY_MESSAGE = 'Event listings are busy right now. Please try again in a few seconds.'.freeze
   # Only pages: feeds, JSON and XHR get the busy message as text
   PAGE_EXTENSIONS = [nil, 'html'].freeze
 

@@ -27,17 +27,22 @@ class Membership
   # (no one more), 'admins' or 'members'. Only the member chooses (POST /g/:slug/sharing): anyone can be added to a
   # gathering by email, so being in one never shares anything by itself
   SHARED_DETAILS = %w[phone dietary_requirements location].freeze
-  SHARED_WITH = { 'admins' => "The gathering's admins", 'members' => 'Everyone in the gathering' }.freeze
+  SHARED_WITH = %w[admins members].freeze
   SHARED_DETAILS.each do |detail|
     field :"#{detail}_shared_with", type: String
-    validates :"#{detail}_shared_with", inclusion: { in: SHARED_WITH.keys, allow_nil: true }
+    validates :"#{detail}_shared_with", inclusion: { in: SHARED_WITH, allow_nil: true }
   end
   # When the member last chose, so the gathering asks them until they have
   field :sharing_chosen_at, type: Time
 
   # The levels that share a detail with a member of the gathering who is (or isn't) its admin
   def self.shared_with_levels(gathering_admin)
-    gathering_admin ? SHARED_WITH.keys : ['members']
+    gathering_admin ? SHARED_WITH : ['members']
+  end
+
+  # What each level is called, for the sharing form
+  def self.shared_with_label(level)
+    { 'admins' => I18n.t('models.membership.shared_with_admins'), 'members' => I18n.t('models.membership.shared_with_members') }.fetch(level)
   end
 
   def shares?(detail, gathering_admin:)

@@ -166,7 +166,7 @@ class AccountSignInsTest < ActiveSupport::TestCase
     click_link 'Get a sign in code to your email'
     fill_in 'sign-in-code-email', with: account.email
     click_button 'Get code'
-    assert page.has_content?(RecipientLimit::SIGN_IN_CODE_WITHHELD)
+    assert page.has_content?(RecipientLimit.sign_in_code_withheld_message)
 
     fill_in 'code', with: code
     click_button 'Submit'
@@ -562,7 +562,7 @@ class AccountSignInsTest < ActiveSupport::TestCase
     emails = recorded_emails { get '/accounts/edit', account_id: account.id }
     assert_empty emails
     follow_redirect!
-    assert_includes last_response.body, RecipientLimit::SIGN_IN_CODE_WITHHELD
+    assert_includes last_response.body, RecipientLimit.sign_in_code_withheld_message
 
     # Signed in, the page shows, and nothing is emailed
     sign_in_with_rack(account)

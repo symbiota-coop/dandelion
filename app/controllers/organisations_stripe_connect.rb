@@ -18,7 +18,7 @@ Dandelion::App.controller do
         @organisation.set(stripe_connect_json: stripe_connect_json, stripe_account_json: stripe_account_json)
         flash[:notice] = t('controllers.organisations_stripe_connect.connected')
       else
-        flash[:error] = STRIPE_CONNECT_LINK_EXPIRED_MESSAGE
+        flash[:error] = stripe_connect_link_expired_message
       end
     rescue StandardError => e
       ErrorReporting.capture_exception(e)
@@ -54,7 +54,7 @@ Dandelion::App.controller do
         @organisationship.set(stripe_connect_json: stripe_connect_json, stripe_account_json: stripe_account_json)
         flash[:notice] = t('controllers.organisations_stripe_connect.connected_to', organisation: @organisation.name)
       else
-        flash[:error] = STRIPE_CONNECT_LINK_EXPIRED_MESSAGE
+        flash[:error] = stripe_connect_link_expired_message
       end
     rescue StandardError => e
       ErrorReporting.capture_exception(e)

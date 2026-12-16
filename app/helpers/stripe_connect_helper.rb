@@ -1,8 +1,5 @@
 STRIPE_CONNECT_OAUTH_STATE_PURPOSE = 'stripe_connect'.freeze
 STRIPE_CONNECT_OAUTH_STATE_EXPIRES_IN = 15.minutes
-# The English of helpers.stripe_connect_helper.link_expired, for the controllers that still read the constant:
-# use stripe_connect_link_expired_message, which is translated
-STRIPE_CONNECT_LINK_EXPIRED_MESSAGE = 'That Stripe connection link has already been used or has expired. Please try connecting again.'.freeze
 
 Dandelion::App.helpers do
   def stripe_connect_link_expired_message
