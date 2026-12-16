@@ -1,14 +1,14 @@
 <%= partial :'gatherings/nav', locals: { gathering: @gathering, membership: @membership } %>
 
 <p class="lead">
-  Copy the timetables, rotas and options from one gathering to another.
+  <%= t('gatherings.copy.lead') %>
 </p>
 <p>
-  Select the gathering you would like to copy to:
+  <%= t('gatherings.copy.select') %>
 </p>
 <% form_tag '' do %>
   <div class="input-group d-inline-flex w-auto">
-    <%= select_tag :gathering_id, options: @destination_memberships.map { |membership| [membership.gathering.name, membership.gathering.id] }, class: 'form-select', 'aria-label': 'Gathering' %>
-    <%= submit_tag 'Copy', class: 'btn btn-primary' %>
+    <%= select_tag :gathering_id, options: @destination_memberships.map { |membership| [membership.gathering.name, membership.gathering.id] }, class: 'form-select', 'aria-label': t('gatherings.copy.gathering') %>
+    <%= submit_tag t('gatherings.copy.copy'), class: 'btn btn-primary' %>
   </div>
 <% end %>

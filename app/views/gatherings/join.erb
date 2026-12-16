@@ -6,7 +6,7 @@
   </script>
   <div class="card mb-3">
     <div class="card-body">
-      <strong>Preview of joining form (you are already a member of <%= @gathering.name %>)</strong>
+      <strong><%= t('gatherings.join.preview', name: @gathering.name) %></strong>
     </div>
   </div>
 <% end %>
@@ -21,7 +21,7 @@
       </div>
     <% end %>
     <% if @gathering.member_limit && @gathering.memberships.count >= @gathering.member_limit %>
-      <p><em><%= @gathering.name %> is now full with all <%= @gathering.member_limit %> places taken</em></p>
+      <p><em><%= t('gatherings.join.full', name: @gathering.name, limit: @gathering.member_limit) %></em></p>
     <% else %>
       <% form_for @account, "/g/#{@gathering.slug}/join", class: 'mt-3', id: 'join' do |f| %>
         <% if !current_account || @membership %>
@@ -55,7 +55,7 @@
         <% if ENV['RECAPTCHA_SITE_KEY'] %>
           <div class="g-recaptcha mb-2" data-sitekey="<%= ENV['RECAPTCHA_SITE_KEY'] %>"></div>
         <% end %>
-        <%= f.submit_block button_text: 'Join' %>
+        <%= f.submit_block button_text: t('gatherings.join.join') %>
       <% end %>
     <% end %>
   </div>
