@@ -50,7 +50,7 @@ Dandelion::App.controller do
       @pmail.organisation = @event.organisation
     end
     if @pmail.save
-      flash[:notice] = 'The mail was saved. Preview and send using the buttons below.'
+      flash[:notice] = t('controllers.pmails.saved')
       redirect "/pmails/#{@pmail.id}/edit?#{@scope}"
     else
       erb :'pmails/build'
@@ -70,7 +70,7 @@ Dandelion::App.controller do
       @pmail.to_option = params[:pmail][:to_option]
       duplicated_pmail = @pmail.duplicate!(current_account)
       if duplicated_pmail
-        flash[:notice] = 'The mail was duplicated.'
+        flash[:notice] = t('controllers.pmails.duplicated')
         redirect "/pmails/#{duplicated_pmail.id}/edit?#{@scope}"
       else
         flash.now[:error] = @pmail.errors.full_messages.join('; ')
@@ -86,16 +86,16 @@ Dandelion::App.controller do
       unless params[:send] || params[:send_later]
         @pmail.set(will_send_at: nil) if @pmail.will_send_at && !@pmail.delayed_job
       end
-      flash[:notice] = 'The mail was saved. Preview and send using the buttons below.'
+      flash[:notice] = t('controllers.pmails.saved')
       if params[:send_test]
         @pmail.send_batch_message(test_to: Account.and(id: current_account.id))
-        flash[:notice] = 'Test sent.'
+        flash[:notice] = t('controllers.pmails.test_sent')
         redirect "/pmails/#{@pmail.id}/edit?#{@scope}"
       elsif params[:send] || params[:send_later]
         # Once queued, sending again (a second tab, a double click) mustn't cancel the queued send
         if @pmail.requested_send_at
           flash[:notice] = nil
-          flash[:error] = 'This mail has already been sent.'
+          flash[:error] = t('controllers.pmails.already_sent')
           redirect "/pmails/#{@pmail.id}/edit?#{@scope}"
         end
         @pmail.delayed_jobs.destroy_all
@@ -103,13 +103,13 @@ Dandelion::App.controller do
           @pmail.set(will_send_at: nil)
           @pmail.set(requested_send_at: Time.now)
           @pmail.delay.send_pmail
-          flash[:notice] = 'Sent!'
+          flash[:notice] = t('controllers.pmails.sent')
         elsif params[:send_later] && @pmail.will_send_at
           @pmail.delay(run_at: @pmail.will_send_at).send_pmail
-          flash[:notice] = 'Scheduled!'
+          flash[:notice] = t('controllers.pmails.scheduled')
         elsif params[:send_later]
           flash[:notice] = nil
-          flash[:error] = 'Please choose a date and time to send later.'
+          flash[:error] = t('controllers.pmails.choose_send_time')
           redirect "/pmails/#{@pmail.id}/edit?#{@scope}"
         end
         if @organisation

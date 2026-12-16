@@ -17,10 +17,10 @@ function runEvmPaymentFlow (config, data, options) {
   const displayUnit = config.currency === 'USD' ? 'BREAD' : config.currency
   $('#pay-with-evm').show()
   $('#pay-with-evm').find('.card-body p.lead.please').empty().append(
-    'Send EXACTLY ',
-    $('<strong>').text(data.value + ' ' + displayUnit),
-    ' to ',
-    $('<strong>').text(config.evmAddress)
+    t('evm_payment.send_html', {
+      amount: $('<strong>').text(data.value + ' ' + displayUnit).prop('outerHTML'),
+      address: $('<strong>').text(config.evmAddress).prop('outerHTML')
+    })
   )
   const offset = $('#pay-with-evm').offset()
   window.scrollTo(0, offset.top - $('#header').height() - 10)
@@ -32,7 +32,7 @@ function runEvmPaymentFlow (config, data, options) {
 
   chainId().then(thisNetworkId => {
     if (thisNetworkId !== Number(config.networkId)) {
-      $('#pay-with-evm').find('.card-body p.web3wallet').empty().append($('<mark>').text("Please switch your web3 wallet's network to " + config.networkName))
+      $('#pay-with-evm').find('.card-body p.web3wallet').empty().append($('<mark>').text(t('evm_payment.switch_network', { network: config.networkName })))
       ethereum.request({
         method: 'wallet_switchEthereumChain',
         params: [{ chainId: '0x' + Number(config.networkId).toString(16) }]
@@ -50,7 +50,7 @@ function runEvmPaymentFlow (config, data, options) {
   const connectWeb3Wallet = function () {
     ethereum.request({ method: 'eth_accounts' }).then(accounts => {
       if (accounts.length) { return pay(accounts[0]) }
-      $('#pay-with-evm').find('.card-body p.web3wallet').html('<a href="javascript:;">Connect your web3 wallet</a>')
+      $('#pay-with-evm').find('.card-body p.web3wallet').html('<a href="javascript:;">' + t('evm_payment.connect_wallet') + '</a>')
       $('#pay-with-evm').find('.card-body p.web3wallet a').click(function () {
         ethereum.request({
           method: 'eth_requestAccounts'

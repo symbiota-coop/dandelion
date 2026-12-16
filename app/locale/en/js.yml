@@ -1,3 +1,88 @@
 # Text for scripts in app/assets/javascripts, which their t reads (AGENTS.md, Translation)
 en:
-  js: {}
+  js:
+    app:
+      starts: "Starts %{day}"
+      copied: "Copied!"
+    calendar:
+      today: "Today"
+      month: "Month"
+      list: "List"
+      all_day: "All day"
+    carousels:
+      previous: "Previous"
+      next: "Next"
+      page: "Page %{number}"
+    comments:
+      keep_typing: "Keep typing a name or username"
+      no_one_found: "No one found"
+    confirm:
+      confirm: "Confirm"
+      are_you_sure: "Are you sure?"
+      cancel: "Cancel"
+    docs:
+      no_results_html: "No matching docs for &ldquo;%{query}&rdquo;."
+      result_count_html:
+        one: "%{count} result for &ldquo;%{query}&rdquo;"
+        other: "%{count} results for &ldquo;%{query}&rdquo;"
+      keep_typing: "Keep typing to search."
+    docs_ask:
+      failed_html: "DeepWiki couldn't finish this answer. <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"%{href}\">Try it on DeepWiki</a>."
+    events_build:
+      great_job: "Great job!"
+      create_first_event: "Now let's create an event under your new organisation."
+      image_too_narrow: "Please use an image that is at least 992px wide"
+      image_too_wide: "Please use an image that is less than 7680px wide"
+      image_not_landscape: "Please use an image that is more wide than high"
+      image_required_width: "Please use an image that is %{width}px wide"
+      image_required_height: "Please use an image that is %{height}px high"
+      required_dimensions: "Required image dimensions: %{width}px x %{height}px"
+      must_be_wide: "Image must be %{width}px wide"
+      must_be_high: "Image must be %{height}px high"
+      next: "Next"
+      mark_evergreen: "Mark as evergreen/on-demand, with no dates or location"
+    evm_payment:
+      send_html: "Send EXACTLY %{amount} to %{address}"
+      switch_network: "Please switch your web3 wallet's network to %{network}"
+      connect_wallet: "Connect your web3 wallet"
+    forms:
+      file_too_large: "That file is too large, the maximum file size is 10MB. Please resize it before uploading."
+      copied: "Copied!"
+    map:
+      enable_cookies: "Please enable cookies and refresh the page to view the map"
+      nothing_to_show: "Nothing to show"
+    purchase:
+      updating_price: "Updating the price…"
+      price_update_failed: "The price couldn't be updated. Check your connection and change your choices, or reload the page, to try again."
+      use_credit: "Use credit"
+      pay_via_card: "Pay %{amount} via card"
+      confirm_not_robot: "Please confirm you are not a robot."
+      joined_waitlist: "Joined waitlist!"
+      something_went_wrong: "Something went wrong. Please try again."
+      phone_country_code: "Please start with the +country code (+44 for UK)"
+      press_again_duplicate: "%{error} Press the button again to get another ticket anyway."
+      press_again_email: "%{error} Press the button again to book with this email address."
+      press_ok_duplicate: "%{error} Press OK to get another ticket anyway, or Cancel to go back."
+      press_ok_email: "%{error} Press OK to book with this email address, or Cancel to go back."
+    rich_text:
+      read_more: "Read more"
+    sheets:
+      stats: "Stats"
+    sign_in_with_ethereum:
+      no_wallet_html: "No wallet found.<br /><a href=\"https://zerion.io/download\">Install Zerion Wallet</a>"
+      cancelled_html: "Signature request was cancelled.<br /><a href=\"javascript:;\" onclick=\"$('#siwe-form button').click()\">Try again</a>"
+    tabs:
+      scroll_left: "Scroll left"
+      scroll_right: "Scroll right"
+    utils:
+      loading: "Loading..."
+    voice_note:
+      record: "Record a voice note"
+      stop_recording: "Stop recording"
+      recording: "Recording %{time}"
+      transcribing_label: "Transcribing"
+      transcribing: "Transcribing…"
+      waiting_for_microphone: "Waiting for your microphone…"
+      nothing_heard: "We couldn't hear anything in that recording. Please try again."
+      transcription_failed: "Sorry, we couldn't transcribe that recording. Please try again, or type instead."
+      microphone_needed: "We need access to your microphone to record a voice note."

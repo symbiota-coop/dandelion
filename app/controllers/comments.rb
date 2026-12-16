@@ -167,9 +167,9 @@ Dandelion::App.controller do
       @post = Post.find(params[:id]) || not_found
       account = Account.from_unsubscribe_token(@post, params[:token]) || current_account || sign_in_required!
       @commentable = @post.commentable
-      confirm_by_post!("Stop emails to #{account.email} about replies to this post?", button: 'Unsubscribe', cancel_path: @post.url, hidden: { token: params[:token] }.compact)
+      confirm_by_post!(t('controllers.comments.unsubscribe_question', email: account.email), button: t('controllers.comments.unsubscribe_button'), cancel_path: @post.url, hidden: { token: params[:token] }.compact)
       @post.subscriptions.find_by(account: account).try(:destroy)
-      flash[:notice] = 'You unsubscribed from the post'
+      flash[:notice] = t('controllers.comments.unsubscribed')
       # Someone here by the token alone isn't signed in, so can't see the post
       redirect current_account ? @post.url : '/'
     end

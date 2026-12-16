@@ -23,7 +23,7 @@ Dandelion::App.controller do
   post '/confirm_email' do
     sign_in_required!
     current_account.send_confirmation_email
-    flash[:notice] = 'Please click the link in the email to confirm your email address.'
+    flash[:notice] = t('controllers.accounts.confirm_email_sent')
     redirect '/accounts/edit'
   end
 
@@ -35,10 +35,10 @@ Dandelion::App.controller do
     link_token = params[:link_token].to_s
     link_for_current_account = Account.find_by(link_token: link_token) == current_account && !Account.link_token_expired?(link_token)
     if !@signed_in_via_email && !link_for_current_account
-      flash[:error] = "That confirmation link isn't valid. Please request a new one."
+      flash[:error] = t('controllers.accounts.confirmation_link_invalid')
       redirect '/accounts/edit'
     elsif current_account.email_confirmed?
-      flash[:notice] = 'Your email address is already confirmed.'
+      flash[:notice] = t('controllers.accounts.already_confirmed')
       redirect '/accounts/edit'
     else
       # The session vouches for the link, so the button needn't carry the link token
@@ -69,14 +69,14 @@ Dandelion::App.controller do
     session.delete(:confirm_email_later)
     confirming_email = session.delete(:confirming_email)
     unless confirming_email && confirming_email == current_account.email
-      flash[:error] = "That confirmation link isn't valid. Please request a new one."
+      flash[:error] = t('controllers.accounts.confirmation_link_invalid')
       redirect '/accounts/edit'
     end
     unless current_account.email_confirmed?
       undone = confirm_email_of(current_account, same_browser: account_set_up_in_this_session?(current_account))
       start_session!(current_account) # confirm_email_of may have revoked sessions
     end
-    flash[:notice] = undone || 'Your email address was confirmed.'
+    flash[:notice] = undone || t('controllers.accounts.email_confirmed')
     redirect '/accounts/edit'
   end
 
@@ -89,7 +89,7 @@ Dandelion::App.controller do
     # Taken, not read, so a reload or Back goes through /auth/ethereum for a fresh nonce rather than signing a spent or expired one
     @siwe_template = session.delete(OmniAuth::Strategies::Ethereum::TEMPLATE_SESSION_KEY)
     redirect '/auth/ethereum' unless @siwe_template
-    @title = 'Sign in with Ethereum'
+    @title = t('controllers.accounts.sign_in_with_ethereum')
     @body_class = 'lavender-wash'
     erb :'accounts/ethereum'
   end
@@ -110,7 +110,7 @@ Dandelion::App.controller do
     elsif params[:code]
       redirect "/?sign_in_code=#{CGI.escape(params[:code].strip)}"
     else
-      flash[:error] = "There's no account registered under that email address."
+      flash[:error] = t('controllers.accounts.no_account_for_email')
       redirect '/accounts/sign_in'
     end
   end
@@ -120,7 +120,7 @@ Dandelion::App.controller do
   %w[get post].each do |verb|
     send(verb, '/accounts/sign_out') do
       redirect '/' unless current_account
-      confirm_by_post!('Sign out of Dandelion in this browser?', button: 'Sign out')
+      confirm_by_post!(t('controllers.accounts.sign_out_question'), button: t('controllers.accounts.sign_out_button'))
       session.clear
       redirect '/'
     end
@@ -168,7 +168,7 @@ Dandelion::App.controller do
     elsif params[:recaptcha_skip_secret]
       400
     else
-      flash.now[:error] = '<strong>Oops.</strong> Some errors prevented the account from being saved.'
+      flash.now[:error] = "<strong>#{t('controllers.accounts.oops')}</strong> #{t('controllers.accounts.errors_prevented_save')}"
       erb :'accounts/new'
     end
   end
@@ -204,28 +204,28 @@ Dandelion::App.controller do
   # Asks for a code before showing the form, so what's typed into it isn't lost
   get '/accounts/password' do
     sign_in_required!
-    verification_required!(return_to: '/accounts/password', notice: 'To change your password, enter the code below.')
+    verification_required!(return_to: '/accounts/password', notice: t('controllers.accounts.change_password_code'))
     @account = current_account
     erb :'accounts/password'
   end
 
   post '/accounts/password' do
     sign_in_required!
-    verification_required!(return_to: '/accounts/password', notice: "Your password wasn't changed: enter the code below, then change it again.")
+    verification_required!(return_to: '/accounts/password', notice: t('controllers.accounts.password_not_changed_code'))
     @account = current_account
     error = if !params[:password]
-              'Please enter a new password.'
+              t('controllers.accounts.enter_new_password')
             elsif params[:password] != params[:password_confirmation]
-              "The passwords didn't match."
+              t('controllers.accounts.passwords_mismatch')
             else
               @account.password = params[:password]
               if @account.save
                 @account.revoke_sessions!
                 start_session!(@account)
-                flash[:notice] = 'Your password was changed, and other browsers were signed out.'
+                flash[:notice] = t('controllers.accounts.password_changed')
                 redirect '/accounts/password'
               end
-              "Your password wasn't changed: #{@account.errors.full_messages.to_sentence.downcase}."
+              t('controllers.accounts.password_not_changed', errors: @account.errors.full_messages.to_sentence.downcase)
             end
     flash.now[:error] = error
     erb :'accounts/password'
@@ -234,10 +234,10 @@ Dandelion::App.controller do
   # Asks for a code, as the password tab it's on does, so a session from a forwarded link can't sign out the account's owner
   post '/accounts/sign_out_other_browsers' do
     sign_in_required!
-    verification_required!(return_to: '/accounts/password', notice: "Your other browsers weren't signed out: enter the code below, then sign them out again.")
+    verification_required!(return_to: '/accounts/password', notice: t('controllers.accounts.other_browsers_not_signed_out_code'))
     current_account.revoke_sessions!
     start_session!(current_account)
-    flash[:notice] = 'Your other browsers were signed out.'
+    flash[:notice] = t('controllers.accounts.other_browsers_signed_out')
     redirect '/accounts/password'
   end
 
@@ -246,24 +246,24 @@ Dandelion::App.controller do
   # from a link in a forwarded email
   get '/accounts/api_key' do
     sign_in_required!
-    verification_required!(return_to: '/accounts/api_key', notice: 'To see your API and calendar keys, enter the code below.')
+    verification_required!(return_to: '/accounts/api_key', notice: t('controllers.accounts.see_keys_code'))
     @account = current_account
     erb :'accounts/api_key'
   end
 
   post '/accounts/api_key' do
     sign_in_required!
-    verification_required!(return_to: '/accounts/api_key', notice: "Your API key wasn't replaced: enter the code below, then replace it again.")
+    verification_required!(return_to: '/accounts/api_key', notice: t('controllers.accounts.api_key_not_replaced_code'))
     current_account.replace_api_key!
-    flash[:notice] = 'Your API key was replaced. Anything using the old one, like Zapier or an AI assistant, needs the new one.'
+    flash[:notice] = t('controllers.accounts.api_key_replaced')
     redirect '/accounts/api_key'
   end
 
   post '/accounts/ics_key' do
     sign_in_required!
-    verification_required!(return_to: '/accounts/api_key', notice: "Your calendar key wasn't replaced: enter the code below, then replace it again.")
+    verification_required!(return_to: '/accounts/api_key', notice: t('controllers.accounts.calendar_key_not_replaced_code'))
     current_account.replace_ics_key!
-    flash[:notice] = 'Your calendar key was replaced. Calendars subscribed to your feeds need subscribing to again.'
+    flash[:notice] = t('controllers.accounts.calendar_key_replaced')
     redirect '/accounts/api_key'
   end
 
@@ -272,27 +272,27 @@ Dandelion::App.controller do
   # editing the rest of the profile
   get '/accounts/email' do
     sign_in_required!
-    verification_required!(return_to: '/accounts/email', notice: 'To change your email, enter the code below.')
+    verification_required!(return_to: '/accounts/email', notice: t('controllers.accounts.change_email_code'))
     @account = current_account
     erb :'accounts/email'
   end
 
   post '/accounts/email' do
     sign_in_required!
-    verification_required!(return_to: '/accounts/email', notice: "Your email wasn't changed: enter the code below, then change it again.")
+    verification_required!(return_to: '/accounts/email', notice: t('controllers.accounts.email_not_changed_code'))
     @account = current_account
     email = params[:email].to_s.downcase.strip
     if email == @account.email
-      flash[:notice] = "That's already your email."
+      flash[:notice] = t('controllers.accounts.already_your_email')
       redirect '/accounts/email'
     elsif @account.update_attributes(email: email)
       @account.revoke_sessions!
       start_session!(@account)
       @account.send_confirmation_email # after revoke_sessions!, which ends the link token the email carries
-      flash[:notice] = 'Your email was changed. Please click the link in the email we sent to confirm your new email address.'
+      flash[:notice] = t('controllers.accounts.email_changed')
       redirect '/accounts/email'
     else
-      flash.now[:error] = "Your email wasn't changed: #{@account.errors.full_messages.to_sentence.downcase}."
+      flash.now[:error] = t('controllers.accounts.email_not_changed', errors: @account.errors.full_messages.to_sentence.downcase)
       @new_email = email
       @account.reset_email!
       erb :'accounts/email'
@@ -303,7 +303,7 @@ Dandelion::App.controller do
   # link in a forwarded email mustn't be able to delete it (the page shows the email it asks for)
   get '/accounts/delete' do
     sign_in_required!
-    verification_required!(return_to: '/accounts/delete', notice: 'To delete your account, enter the code below.')
+    verification_required!(return_to: '/accounts/delete', notice: t('controllers.accounts.delete_account_code'))
     @account = current_account
     @gatherings_as_only_admin = @account.gatherings_as_only_admin.order_by(name: 1).to_a
     erb :'accounts/delete'
@@ -314,10 +314,10 @@ Dandelion::App.controller do
     @account = current_account
     # Only the notification settings: changing the email goes through /accounts/email, which checks it's you
     if @account.update_attributes(mass_assigning((params[:account] || {}).slice(*Account.subscription_attributes), Account))
-      flash[:notice] = 'Your preferences were saved.'
+      flash[:notice] = t('controllers.accounts.preferences_saved')
       redirect back
     else
-      flash[:error] = '<strong>Oops.</strong> Some errors prevented the account from being saved.'
+      flash[:error] = "<strong>#{t('controllers.accounts.oops')}</strong> #{t('controllers.accounts.errors_prevented_save')}"
       redirect '/accounts/edit'
     end
   end
@@ -334,7 +334,7 @@ Dandelion::App.controller do
       account_params.delete('email')
     end
     if account_params.is_a?(Hash) && @account.update_attributes(mass_assigning(account_params, Account))
-      flash[:notice] = '<strong>Awesome!</strong> Your account was updated successfully.'
+      flash[:notice] = "<strong>#{t('controllers.accounts.awesome')}</strong> #{t('controllers.accounts.account_updated')}"
       @account.notifications_as_notifiable.and(type: 'updated_profile').destroy_all
       @account.notifications_as_notifiable.create! circle: @account, type: 'updated_profile'
       redirect(if params[:slug]
@@ -353,7 +353,7 @@ Dandelion::App.controller do
                  '/accounts/edit'
                end)
     else
-      flash.now[:error] = '<strong>Oops.</strong> Some errors prevented the account from being saved.'
+      flash.now[:error] = "<strong>#{t('controllers.accounts.oops')}</strong> #{t('controllers.accounts.errors_prevented_save')}"
       erb :'accounts/edit'
     end
   end
@@ -400,7 +400,7 @@ Dandelion::App.controller do
     @account = account_from_params
     kick! unless admin? || (current_account && @account == current_account)
     if !admin? && @account.feedback_summary_last_refreshed_at && @account.feedback_summary_last_refreshed_at > 24.hours.ago
-      flash[:error] = 'Feedback summary can only be refreshed once per day'
+      flash[:error] = t('controllers.accounts.feedback_summary_once_per_day')
     else
       @account.request_feedback_summary!
     end
@@ -418,7 +418,7 @@ Dandelion::App.controller do
     kick! unless admin? || (current_account && @account == current_account)
     @account.set(feedback_summary: nil)
     @account.set(feedback_summary_last_refreshed_at: Time.now)
-    flash[:notice] = 'Feedback summary removed.'
+    flash[:notice] = t('controllers.accounts.feedback_summary_removed')
     redirect back('#feedback')
   end
 
@@ -431,7 +431,7 @@ Dandelion::App.controller do
         partial :'accounts/modal'
       end
     elsif @account.private? && (!current_account || (current_account.id != @account.id))
-      flash[:error] = 'That profile is private'
+      flash[:error] = t('controllers.accounts.profile_private')
       redirect back
     else
       erb :'accounts/account'
@@ -488,32 +488,32 @@ Dandelion::App.controller do
 
   post '/accounts/disconnect/:provider' do
     sign_in_required!
-    verification_required!(return_to: '/accounts/providers', notice: 'Nothing was disconnected: enter the code below, then disconnect it again.')
+    verification_required!(return_to: '/accounts/providers', notice: t('controllers.accounts.disconnect_code'))
     @provider = Provider.object(params[:provider]) || not_found
     @account = current_account
     if @account.provider_links.find_by(provider: @provider.display_name).try(:destroy)
-      flash[:notice] = "<i class=\"#{@provider.icon}\"></i> Disconnected!"
+      flash[:notice] = "<i class=\"#{@provider.icon}\"></i> #{t('controllers.accounts.disconnected')}"
       redirect '/accounts/providers'
     else
-      flash.now[:error] = "<strong>Oops.</strong> The disconnect wasn't successful."
+      flash.now[:error] = "<strong>#{t('controllers.accounts.oops')}</strong> #{t('controllers.accounts.disconnect_failed')}"
       erb :'accounts/edit'
     end
   end
 
   post '/accounts/destroy' do
     sign_in_required!
-    verification_required!(return_to: '/accounts/delete', notice: "Your account wasn't deleted: enter the code below, then delete it again.")
+    verification_required!(return_to: '/accounts/delete', notice: t('controllers.accounts.account_not_deleted_code'))
     if params[:email] && (params[:email] == current_account.email)
       # Refused while it's the only admin of a gathering (which the page lists) or a site admin
       unless current_account.destroy
-        flash[:error] = "Your account wasn't deleted"
+        flash[:error] = t('controllers.accounts.account_not_deleted')
         redirect '/accounts/delete'
       end
-      flash[:notice] = 'Your account was deleted'
+      flash[:notice] = t('controllers.accounts.account_deleted')
       session.clear
       redirect '/'
     else
-      flash[:error] = "The email you typed didn't match the email on this account"
+      flash[:error] = t('controllers.accounts.email_mismatch')
       redirect back
     end
   end

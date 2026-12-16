@@ -8,7 +8,7 @@ Dandelion::App.controller do
     if @option.save
       redirect "/g/#{@gathering.slug}/options"
     else
-      flash.now[:error] = '<strong>Oops.</strong> Some errors prevented the option from being saved.'
+      flash.now[:error] = t('controllers.options.option_save_error_html')
       erb :'options/build'
     end
   end
@@ -62,7 +62,7 @@ Dandelion::App.controller do
     if @option.update_attributes(mass_assigning(params[:option], Option))
       redirect "/g/#{@gathering.slug}/options"
     else
-      flash.now[:error] = '<strong>Oops.</strong> Some errors prevented the option from being saved.'
+      flash.now[:error] = t('controllers.options.option_save_error_html')
       erb :'options/build'
     end
   end
@@ -104,7 +104,7 @@ Dandelion::App.controller do
     if @optionship.save
       redirect "/g/#{@gathering.slug}/options"
     else
-      flash.now[:error] = '<strong>Oops.</strong> Some errors prevented the optionship from being saved.'
+      flash.now[:error] = t('controllers.options.optionship_save_error_html')
       erb :'options/optionship'
     end
   end
@@ -129,7 +129,7 @@ Dandelion::App.controller do
     if @optionship.update_attributes(mass_assigning(params[:optionship], Optionship))
       redirect "/g/#{@gathering.slug}/options"
     else
-      flash.now[:error] = '<strong>Oops.</strong> Some errors prevented the optionship from being saved.'
+      flash.now[:error] = t('controllers.options.optionship_save_error_html')
       erb :'options/optionship'
     end
   end

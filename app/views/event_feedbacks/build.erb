@@ -67,7 +67,7 @@
 
     $($radios[0].form).submit(function() {
       if (!chosenRating()) {
-        alert('Please provide a star rating');
+        alert(<%== t('event_feedbacks.build.provide_rating').to_json %>);
         return false;
       }
     });

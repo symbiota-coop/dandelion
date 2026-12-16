@@ -83,6 +83,7 @@ en:
       full_event: "Full event:"
       session: "Session %{number}:"
       redirecting_html: Redirecting you to %{link}&hellip;
+      saved: "Saved!"
     _tag_labels:
       ai_generated: AI generated
     _ticket_holder:

@@ -58,6 +58,7 @@ en:
       see_all_html: See all %{name}'s <a href="%{path}">upcoming events</a>
       join_html: <mark>Join the waitlist and we'll let you know when tickets become available to this event or future events.</mark>
       submit: Submit
+      confirm_not_robot: "Please confirm you are not a robot"
     cancelled:
       title: This event has been cancelled
       see_other_html: <a href="%{path}">See other events by %{name}</a>
@@ -66,6 +67,9 @@ en:
       no_qr: No QR code detected.
       ticket_id: 'Ticket ID:'
       assistants_html: Assistants can check-in attendees at <a href="%{url}">%{url}</a>
+      checked_in: "Checked in %{name} %{code} ✅"
+      ticket_not_found: "Ticket ID not found ⚠️"
+      already_checked_in: "Already checked in ⛔️"
     check_in_list:
       search_tickets: Search tickets
       complete: Complete
@@ -94,6 +98,12 @@ en:
       confirm: Cancel this event?
       confirm_label: Yes, cancel event
       ask_admin_html: Please ask an admin of <a href="%{path}">%{name}</a> to cancel or delete the event.
+      confirm_label_delete: "Yes, delete event"
+      confirm_cancel_refund: "Cancel this event and attempt to refund all its orders?"
+      confirm_cancel_no_refund: "Cancel this event without refunding its orders?"
+      confirm_delete: "Delete this event?"
+      confirm_delete_refund: "Delete this event and attempt to refund all its orders?"
+      confirm_delete_no_refund: "Delete this event without refunding its orders?"
     donations:
       search_donations: Search donations
       search: Search

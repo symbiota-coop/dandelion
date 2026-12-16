@@ -7,7 +7,7 @@ Dandelion::App.controller do
 
     unless month.match?(/^[A-Z]{3}$/) && day.match?(/^\d{1,2}$/)
       status 400
-      return 'Invalid month or day format'
+      return t('controllers.icons.invalid_date')
     end
 
     partial :'icons/calendar', locals: { month: month, day: day }

@@ -50,6 +50,7 @@ en:
       check_email: Check your email app for a sign in link.
       thanks: Thanks for applying
       apply: Apply
+      confirm_not_robot: "Please confirm you are not a robot"
     mapplication:
       title_html: "%{link}'s application"
     paused:

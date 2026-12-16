@@ -57,7 +57,7 @@ Dandelion::App.controller do
     @membership = @gathering.memberships.find_by(account: current_account)
     redirect "/g/#{@gathering.slug}/apply" unless @gathering.privacy == 'open'
     @title = @gathering.name
-    @og_desc = "#{@gathering.name} is being co-created on Dandelion"
+    @og_desc = t('controllers.members.og_desc', gathering: @gathering.name)
     @og_image = @gathering.image.encode('jpg', '-quality 90').thumb('1200x630').url if @gathering.image
     @account = Account.new
     erb :'gatherings/join'
@@ -75,7 +75,7 @@ Dandelion::App.controller do
 
       redirect back unless params[:account] && params[:account][:email]
       if (@account = Account.find_by(email: params[:account][:email].downcase.strip))
-        kick! notice: 'Sign in to continue'
+        kick! notice: t('controllers.members.sign_in')
       else
         @account = Account.new(mass_assigning(params[:account], Account))
         @account.password = Account.generate_password # not used
@@ -83,14 +83,14 @@ Dandelion::App.controller do
           @account.sign_ins.create(request: request)
           start_session!(@account)
         else
-          flash[:error] = '<strong>Oops.</strong> Some errors prevented the account from being saved.'
+          flash[:error] = t('controllers.members.account_save_error_html')
           redirect back
         end
       end
     end
 
     if @gathering.memberships.find_by(account: @account)
-      flash[:notice] = "You're already part of that gathering"
+      flash[:notice] = t('controllers.members.already_member')
       redirect back
     else
       @gathering.memberships.create! account: @account, unsubscribed: true, answers: question_answer_pairs(params)
@@ -105,12 +105,12 @@ Dandelion::App.controller do
     # Under the gathering's lock, so two admins leaving at once can't each see the other stay
     RecordLock.hold(@gathering) do
       if @membership.only_admin?
-        flash[:error] = "You're the only admin of #{@gathering.name}: make someone else an admin before you leave"
+        flash[:error] = t('controllers.members.only_admin', gathering: @gathering.name)
         redirect "/g/#{@gathering.slug}"
       end
       @membership.destroy
     end
-    flash[:notice] = "You left #{@gathering.name}"
+    flash[:notice] = t('controllers.members.left', gathering: @gathering.name)
     redirect '/'
   end
 
@@ -120,14 +120,14 @@ Dandelion::App.controller do
     membership_required! unless gathering_admin?
 
     if !gathering_admin? && @membership.invitations_remaining <= 0
-      flash[:error] = 'You have run out of invitations'
+      flash[:error] = t('controllers.members.out_of_invitations')
       redirect back
     end
 
     @account = account_from_email_param!
 
     if @gathering.memberships.find_by(account: @account)
-      flash[:warning] = 'That person is already a member of the gathering'
+      flash[:warning] = t('controllers.members.already_a_member')
     else
       @gathering.memberships.create! account: @account, unsubscribed: true, prevent_notifications: params[:prevent_notifications], added_by: current_account
     end
@@ -155,7 +155,7 @@ Dandelion::App.controller do
     # Under the gathering's lock, so two admins unadmining each other at once can't each see the other stay
     RecordLock.hold(@gathering) do
       if membership.only_admin?
-        flash[:error] = 'The gathering needs another admin before its only admin can be unadmined'
+        flash[:error] = t('controllers.members.needs_another_admin_unadmin')
         redirect back
       end
       membership.admin = false
@@ -175,7 +175,7 @@ Dandelion::App.controller do
     # Under the gathering's lock, so two admins removing each other at once can't each see the other stay
     RecordLock.hold(@gathering) do
       if membership.only_admin?
-        flash[:error] = 'The gathering needs another admin before its only admin can be removed'
+        flash[:error] = t('controllers.members.needs_another_admin_remove')
         redirect back
       end
       membership.destroy

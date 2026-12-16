@@ -55,7 +55,7 @@ function localTimeText (format, start, end) {
   switch (format) {
     case 'when': return when
     case 'when_zone': return `${when} ${start.zone}`
-    case 'start_date': return `${sameDay ? '' : 'Starts '}${start.day}`
+    case 'start_date': return `${sameDay ? start.day : t('app.starts', { day: start.day })}`
     case 'start_month': return start.month
   }
 }
@@ -100,7 +100,7 @@ $(function () {
     e.preventDefault()
     navigator.clipboard.writeText($(this).text().trim())
     const tooltip = bootstrap.Tooltip.getOrCreateInstance(this)
-    tooltip.setContent({ '.tooltip-inner': 'Copied!' })
+    tooltip.setContent({ '.tooltip-inner': t('app.copied') })
     tooltip.show()
   })
   $(document).on('hidden.bs.tooltip', '.account-email', function () {
@@ -113,7 +113,7 @@ $(function () {
     const $link = $(this)
     navigator.clipboard.writeText($link.data('url')).then(() => {
       const originalHtml = $link.html()
-      $link.html('<i class="bi bi-clipboard-check"></i> Copied!')
+      $link.html('<i class="bi bi-clipboard-check"></i> ' + t('app.copied'))
       setTimeout(() => $link.html(originalHtml), 2000)
     })
   })

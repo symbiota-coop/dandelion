@@ -13,6 +13,7 @@ en:
       subscribed: Subscribed
       following_since: Following since
       remove_confirm: Are you sure you want to remove this person?
+      csv_format: "CSV, two columns, with headers: name, email"
     _subscribed:
       subscribed: Subscribed
     _resourceship:

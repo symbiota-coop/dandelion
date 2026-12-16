@@ -107,7 +107,7 @@ window.DandelionMap = {
       await Promise.all([google.maps.importLibrary('maps'), google.maps.importLibrary('marker')]);
     } catch (error) {
       console.error('Error loading Google Maps:', error);
-      $('#map-container').html('<div class="alert alert-warning"><p class="mb-0">Please enable cookies and refresh the page to view the map</p></div>');
+      $('#map-container').html('<div class="alert alert-warning"><p class="mb-0">' + t('map.enable_cookies') + '</p></div>');
       return;
     }
 
@@ -317,7 +317,7 @@ window.DandelionMap = {
     var pending = markers.length;
     var finish = function () {
       var content = contents.filter(Boolean).join('');
-      infowindow.setContent('<div class="infowindow">' + (content.length > 0 ? content : '<em>Nothing to show</em>') + '</div>');
+      infowindow.setContent('<div class="infowindow">' + (content.length > 0 ? content : '<em>' + t('map.nothing_to_show') + '</em>') + '</div>');
       infowindow.open({ map: window.map });
       if (clusterMarker) {
         clusterMarker.classList.remove('map-loading');

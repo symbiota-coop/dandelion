@@ -29,3 +29,4 @@ en:
       boosted_at: Boosted at
       per_hour: "%{amount}/hour"
       by: by %{name}
+      error_creating: "There was an error creating the boost."

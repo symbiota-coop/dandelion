@@ -33,7 +33,7 @@
 
           $('#waitlist-form').submit(function () {
             if ($(this).find('.g-recaptcha').length && (!grecaptcha || grecaptcha.getResponse().length === 0)) {
-              alert('Please confirm you are not a robot');
+              alert(<%== t('events._waitlist.confirm_not_robot').to_json %>);
               return false
             }
           })

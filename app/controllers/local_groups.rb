@@ -106,8 +106,8 @@ Dandelion::App.controller do
     send(verb, '/o/:organisation_slug/lg/:slug/unsubscribe') do
       sign_in_required!
       @local_group = local_group_from_params
-      confirm_by_post!("Are you sure you want to unsubscribe #{current_account.email} from #{@local_group.organisation.name}'s local group #{@local_group.name}?",
-                       button: 'Yes, unsubscribe', cancel_path: @local_group.path, nav: @local_group)
+      confirm_by_post!(t('controllers.local_groups.unsubscribe_confirm', email: current_account.email, organisation: @local_group.organisation.name, local_group: @local_group.name),
+                       button: t('controllers.local_groups.unsubscribe_button'), cancel_path: @local_group.path, nav: @local_group)
       unsubscribe_from_subgroup(@local_group, @local_group.local_groupships.find_or_create_by(account: current_account))
     end
   end

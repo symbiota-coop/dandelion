@@ -7,9 +7,9 @@
           return new Blob([text], { type: 'text/html' });
         });
         navigator.clipboard.write([new ClipboardItem({ 'text/html': html })]).then(function () {
-          alert('Linked image copied');
+          alert(<%= t('event_stats_row._buttons.image_copied').to_json %>);
         }, function () {
-          alert('The linked image could not be copied');
+          alert(<%= t('event_stats_row._buttons.image_not_copied').to_json %>);
         });
     "><i class="bi bi-image"></i></a>
   <% end %>

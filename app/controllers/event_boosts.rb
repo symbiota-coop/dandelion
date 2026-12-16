@@ -43,8 +43,8 @@ Dandelion::App.controller do
                                                  success_url: "#{ENV['BASE_URI']}/e/#{@event.slug}/boosts?thanks=1",
                                                  cancel_url: "#{ENV['BASE_URI']}/e/#{@event.slug}/boosts?cancelled=1",
                                                  line_items: [{
-                                                   name: "Event boost for #{@event.name}",
-                                                   description: "#{@event_boost.hours}h at #{Money.new((@event_boost.hourly_amount * 100).round, @event_boost.currency).format(no_cents_if_whole: true)}/h, starting #{@event_boost.start_time}",
+                                                   name: t('controllers.event_boosts.line_item_name', name: @event.name),
+                                                   description: t('controllers.event_boosts.line_item_description', hours: @event_boost.hours, amount: Money.new((@event_boost.hourly_amount * 100).round, @event_boost.currency).format(no_cents_if_whole: true), start_time: @event_boost.start_time),
                                                    amount: (@event_boost.total_amount * 100).round,
                                                    currency: @event_boost.currency,
                                                    quantity: 1
@@ -65,7 +65,7 @@ Dandelion::App.controller do
   rescue StandardError => e
     ErrorReporting.capture_exception(e)
     @event_boost.destroy if @event_boost&.persisted? && @event_boost.session_id.blank? && !@event_boost.payment_completed?
-    halt 400, { error: 'There was an error creating the boost.' }.to_json
+    halt 400, { error: t('controllers.event_boosts.error_creating') }.to_json
   end
 
   post '/event_boosts/stripe_webhook' do

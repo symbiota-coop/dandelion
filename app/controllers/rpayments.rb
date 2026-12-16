@@ -17,14 +17,14 @@ Dandelion::App.controller do
     if @rpayment.save
       redirect "/e/#{@event.slug}/rpayments"
     else
-      flash.now[:error] = 'There was an error saving the payment'
+      flash.now[:error] = t('controllers.rpayments.save_error')
       erb :'rpayments/build'
     end
   end
 
   get '/e/:event_slug/rpayments/:id/edit' do
     @rpayment = @event.rpayments.find(params[:id]) || not_found
-    request.xhr? ? partial(:modal_content, locals: { title: 'Edit payment', form: :'rpayments/build' }) : erb(:'rpayments/build')
+    request.xhr? ? partial(:modal_content, locals: { title: t('controllers.rpayments.edit_title'), form: :'rpayments/build' }) : erb(:'rpayments/build')
   end
 
   post '/e/:event_slug/rpayments/:id/edit' do
@@ -32,7 +32,7 @@ Dandelion::App.controller do
     if @rpayment.update_attributes(mass_assigning(params[:rpayment], Rpayment))
       redirect "/e/#{@event.slug}/rpayments"
     else
-      flash.now[:error] = 'There was an error saving the payment'
+      flash.now[:error] = t('controllers.rpayments.save_error')
       erb :'rpayments/build'
     end
   end

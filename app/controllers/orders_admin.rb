@@ -119,9 +119,9 @@ Dandelion::App.controller do
     event_admins_only!
     if @order.account
       @order.send_tickets
-      flash[:notice] = 'The tickets for the order were resent.'
+      flash[:notice] = t('controllers.orders_admin.tickets_resent')
     else
-      flash[:notice] = "The order's buyer has deleted their account, so there's no one to send the tickets to."
+      flash[:notice] = t('controllers.orders_admin.order_buyer_deleted')
     end
     redirect back
   end
@@ -157,7 +157,7 @@ Dandelion::App.controller do
     # set bypasses Ticket callbacks, so refresh both events' sold-out caches explicitly
     @event.refresh_sold_out_cache_and_notify_waitlist
     new_event.refresh_sold_out_cache_and_notify_waitlist
-    flash[:notice] = 'The order was transferred.'
+    flash[:notice] = t('controllers.orders_admin.transferred')
     redirect "/e/#{@event.slug}/orders"
   end
 
@@ -205,9 +205,9 @@ Dandelion::App.controller do
     event_admins_only!
     if @ticket.email || @ticket.account
       @ticket.send_ticket
-      flash[:notice] = 'The ticket was resent.'
+      flash[:notice] = t('controllers.orders_admin.ticket_resent')
     else
-      flash[:notice] = "The ticket's buyer has deleted their account, so there's no one to send the ticket to."
+      flash[:notice] = t('controllers.orders_admin.ticket_buyer_deleted')
     end
     redirect back
   end
@@ -216,7 +216,7 @@ Dandelion::App.controller do
     @ticket = Ticket.find(params[:id]) || not_found
     @event = @ticket.event
     event_admins_only!
-    request.xhr? ? partial(:modal_content, locals: { title: 'Change name or email', form: :'events/ticket_form', form_locals: { ticket: @ticket } }) : erb(:'events/ticket')
+    request.xhr? ? partial(:modal_content, locals: { title: t('controllers.orders_admin.change_ticket_title'), form: :'events/ticket_form', form_locals: { ticket: @ticket } }) : erb(:'events/ticket')
   end
 
   post '/tickets/:id/edit' do
@@ -224,10 +224,10 @@ Dandelion::App.controller do
     @event = @ticket.event
     event_admins_only!
     if @ticket.update_attributes(name: params[:ticket][:name], email: params[:ticket][:email])
-      flash[:notice] = 'The ticket was updated.'
+      flash[:notice] = t('controllers.orders_admin.ticket_updated')
       redirect "/e/#{@event.slug}/tickets"
     else
-      flash.now[:error] = 'There was an error updating the ticket.'
+      flash.now[:error] = t('controllers.orders_admin.ticket_update_error')
       erb :'events/ticket'
     end
   end

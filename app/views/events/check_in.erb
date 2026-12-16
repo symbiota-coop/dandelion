@@ -53,14 +53,14 @@
           return
         checkingIn = true
         $.post(<%== "/e/#{@event.slug}/check_in/".to_json %> + code, {checked_in: true}, function(accountName) {
-          alert('Checked in ' + accountName + ' ' + code + ' ✅')
+          alert(<%== t('events.check_in.checked_in', name: '%{name}', code: '%{code}').to_json %>.replace('%{name}', function () { return accountName }).replace('%{code}', function () { return code }))
         }).fail(function(data) {
           switch (data.status) {
           case 403:
-            alert('Ticket ID not found ⚠️')
+            alert(<%== t('events.check_in.ticket_not_found').to_json %>)
             break
           case 409:
-            alert('Already checked in ⛔️')
+            alert(<%== t('events.check_in.already_checked_in').to_json %>)
             break
         }
         }).always(function() {

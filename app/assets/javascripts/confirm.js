@@ -44,12 +44,12 @@
     confirming = el
 
     const ownLabel = (el.tagName === 'INPUT' ? el.value : el.textContent).trim().replace(/\s+/g, ' ') || el.getAttribute('title') || el.getAttribute('data-bs-original-title')
-    const label = el.getAttribute('data-confirm-label') || (ownLabel && ownLabel.length <= 24 ? ownLabel : 'Confirm')
+    const label = el.getAttribute('data-confirm-label') || (ownLabel && ownLabel.length <= 24 ? ownLabel : t('confirm.confirm'))
     const confirmButton = $('<button type="button" class="btn btn-sm">').addClass(danger ? 'btn-danger' : 'btn-primary').text(label)
     const body = $('<div>').append(
-      $('<p class="mb-2">').text(el.getAttribute('data-confirm') || 'Are you sure?'),
+      $('<p class="mb-2">').text(el.getAttribute('data-confirm') || t('confirm.are_you_sure')),
       $('<div class="d-flex flex-wrap justify-content-end gap-2">').append(
-        $('<button type="button" class="btn btn-sm btn-secondary">Cancel</button>').on('click', function () { closeConfirm(true) }),
+        $('<button type="button" class="btn btn-sm btn-secondary">' + t('confirm.cancel') + '</button>').on('click', function () { closeConfirm(true) }),
         confirmButton.on('click', function () {
           closeConfirm()
           confirmed = el
@@ -90,7 +90,7 @@
     if (!confirmable || confirmable === confirmed) return
 
     const native = window.matchMedia('(pointer: coarse)').matches
-    if (native && confirm(confirmable.getAttribute('data-confirm') || 'Are you sure?')) return
+    if (native && confirm(confirmable.getAttribute('data-confirm') || t('confirm.are_you_sure'))) return
     e.preventDefault()
     e.stopPropagation()
     if (!native) askToConfirm(confirmable, destroyLink || $(confirmable).is('.btn-danger, .btn-outline-danger, .text-danger'))

@@ -62,6 +62,7 @@ en:
       allow_quotes: Allow written answers to be quoted publicly
       anonymise: Anonymise this feedback
       submit: Submit feedback
+      provide_rating: "Please provide a star rating"
     event_feedback:
       event: Event
       attendee: Attendee

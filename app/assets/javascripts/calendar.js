@@ -10,9 +10,9 @@ function calendarOptions (options) {
       end: 'dayGridMonth,listMonth'
     },
     buttons: {
-      today: { text: 'Today', className: 'd-none d-md-inline-block' },
-      dayGridMonth: { text: 'Month' },
-      listMonth: { text: 'List' }
+      today: { text: t('calendar.today'), className: 'd-none d-md-inline-block' },
+      dayGridMonth: { text: t('calendar.month') },
+      listMonth: { text: t('calendar.list') }
     },
     height: 'auto',
     toolbarTitleClass: 'calendar-title',
@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded', function () {
         container: 'body'
       })
     },
-    allDayText: 'All day',
+    allDayText: t('calendar.all_day'),
     aspectRatio: 1.8
   })
   // Set only when there is one: an undefined eventColor would replace the theme's

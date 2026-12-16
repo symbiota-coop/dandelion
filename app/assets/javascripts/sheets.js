@@ -55,7 +55,7 @@ $(function () {
       if ($value.find('.progress').length) $value.addClass('flex-grow-1')
       $list.append($item)
     })
-    showSheet('Stats').append($list)
+    showSheet(t('sheets.stats')).append($list)
   })
 
   // An item that opens in #modal (data-open-in-modal, like a ticket's Change name or email) closes the sheet, rather

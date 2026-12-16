@@ -57,7 +57,7 @@
           alert(data.error);
         }
       }).fail(function (xhr) {
-        alert((xhr.responseJSON && xhr.responseJSON.error) || 'There was an error creating the boost.');
+        alert((xhr.responseJSON && xhr.responseJSON.error) || <%== t('event_boosts.boosts.error_creating').to_json %>);
       }).always(function () {
         $button.find('i').hide();
         $form.css('opacity', 1);

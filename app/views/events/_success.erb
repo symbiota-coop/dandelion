@@ -35,7 +35,7 @@
           function showSavedTooltipAndSubmit(element) {
             if (!bootstrap.Tooltip.getInstance(element)) {
               $(element).tooltip({
-                title: 'Saved!',
+                title: <%== t('events._success.saved').to_json %>,
                 trigger: 'manual',
                 placement: 'top'
               });

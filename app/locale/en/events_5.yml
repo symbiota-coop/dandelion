@@ -11,6 +11,9 @@ en:
       dates:
         one: "%{count} date"
         other: "%{count} dates"
+      nice_one: "Nice one!"
+      first_event: "You've created your first event 🎉"
+      admin_dropdown: "Here's the admin dropdown for the event"
     event_feedbacks:
       from_ratings:
         one: "/5 from %{count} rating"

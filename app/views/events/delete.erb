@@ -53,11 +53,19 @@
         const cancel = form.find('input[name=outcome]:checked').val() === 'cancel'
         const refundBox = form.find('#refund')
         form.find('#cancellation-message-field').toggle(cancel)
-        button.text(cancel ? 'Cancel event' : 'Delete event')
-        button.attr('data-confirm-label', cancel ? 'Yes, cancel event' : 'Yes, delete event')
-        let question = cancel ? 'Cancel this event' : 'Delete this event'
-        if (refundBox.length) question += refundBox.is(':checked') ? ' and attempt to refund all its orders' : ' without refunding its orders'
-        button.attr('data-confirm', question + '?')
+        button.text(cancel ? <%== t('events.delete.cancel_event').to_json %> : <%== t('events.delete.delete_event').to_json %>)
+        button.attr('data-confirm-label', cancel ? <%== t('events.delete.confirm_label').to_json %> : <%== t('events.delete.confirm_label_delete').to_json %>)
+        const questions = {
+          cancel: <%== t('events.delete.confirm').to_json %>,
+          cancel_refund: <%== t('events.delete.confirm_cancel_refund').to_json %>,
+          cancel_no_refund: <%== t('events.delete.confirm_cancel_no_refund').to_json %>,
+          delete: <%== t('events.delete.confirm_delete').to_json %>,
+          delete_refund: <%== t('events.delete.confirm_delete_refund').to_json %>,
+          delete_no_refund: <%== t('events.delete.confirm_delete_no_refund').to_json %>
+        }
+        let question = cancel ? 'cancel' : 'delete'
+        if (refundBox.length) question += refundBox.is(':checked') ? '_refund' : '_no_refund'
+        button.attr('data-confirm', questions[question])
       }
       form.find('input[name=outcome], #refund').on('change', update)
       update()

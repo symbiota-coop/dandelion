@@ -40,6 +40,10 @@ en:
       view_account: View account
       update: Update organisation
       save_and_continue: Save and continue
+      nice_one: "Nice one!"
+      first_organisation: "You've created your first organisation 🎉"
+      admin_dropdown: "Here's the admin dropdown for the organisation"
+      add_payment_details: "To accept payments, now add details for Stripe or another payment processor."
     calendar_import:
       intro_html: Add one iCal URL per line from Luma, Google Calendar, Outlook, or iCloud. After you save, Dandelion imports upcoming events and keeps them in sync. <a target="_blank" href="/docs/organisations#ical-sync">Read more</a>
       last_synced: Last synced on %{time}
@@ -89,3 +93,4 @@ en:
       following_since: Following since
       notes: Notes
       remove_confirm: Are you sure you want to remove this person from this organisation?
+      csv_format: "CSV, two columns, with headers: name, email"

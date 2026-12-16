@@ -224,7 +224,7 @@ $.fn.serializeObject = function () {
       // If there's an initial value, fetch its display text from the server (like v3 initSelection)
       if (initialId && initialId !== '') {
         var $option = $el.find('option:selected')
-        $option.text('Loading...')
+        $option.text(t('utils.loading'))
         var data = {}
         data[(options.id_param || $el.attr('name'))] = initialId
         data.rtype = options.rtype

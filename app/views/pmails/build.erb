@@ -14,7 +14,7 @@
 
     $('#pmail-form').submit(function() {
       if($('#pmail_to_option').val().length == 0) {
-        alert('Please set the To field')
+        alert(<%== t('pmails.build.set_to_field').to_json %>)
         return false
       }
     })

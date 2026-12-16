@@ -39,6 +39,7 @@ en:
       email: Email
       location: Location (postcode works best)
       subscribe: Subscribe
+      confirm_not_robot: "Please confirm you are not a robot"
     _modal:
       close: Close
     _nav:
@@ -53,6 +54,7 @@ en:
       sign_in: Already a member? Sign in
       sign_up_with: Sign up with
       sign_up: Sign up
+      confirm_not_robot: "Please confirm you are not a robot"
     _new_compact:
       subscribe: Subscribe
       get_updates_from: Get email updates from %{name}
@@ -61,6 +63,7 @@ en:
       email: Email
       postcode: Postcode
       country: Country
+      confirm_not_robot: "Please confirm you are not a robot"
     _pay:
       intro_html: Dandelion operates on a donation/gift economy basis.<br><span class="highlight">We rely on your generosity.</span>
       thanks_html: Thanks for contributing %{time} ago.<br>Will you chip in again so we can remain ad-free?

@@ -18,7 +18,7 @@ Dandelion::App.controller do
     if @inventory_item.save
       redirect "/g/#{@gathering.slug}/inventory"
     else
-      flash.now[:error] = '<strong>Oops.</strong> Some errors prevented the item from being saved.'
+      flash.now[:error] = t('controllers.inventory.item_save_error_html')
       erb :'inventory/build'
     end
   end
@@ -37,7 +37,7 @@ Dandelion::App.controller do
     if @inventory_item.update_attributes(mass_assigning(params[:inventory_item], InventoryItem))
       redirect "/g/#{@gathering.slug}/inventory"
     else
-      flash.now[:error] = '<strong>Oops.</strong> Some errors prevented the inventory item from being saved.'
+      flash.now[:error] = t('controllers.inventory.inventory_item_save_error_html')
       erb :'inventory/build'
     end
   end

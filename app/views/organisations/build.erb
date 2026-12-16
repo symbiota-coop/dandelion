@@ -6,13 +6,13 @@
 
         introJs.tour().setOptions({
           steps: [{
-            title: 'Nice one!',
-            intro: "You've created your first organisation 🎉"
+            title: <%== t('organisations.build.nice_one').to_json %>,
+            intro: <%== t('organisations.build.first_organisation').to_json %>
           }, {
             element: $('#content button.dropdown-toggle')[0],
-            intro: "Here's the admin dropdown for the organisation"
+            intro: <%== t('organisations.build.admin_dropdown').to_json %>
           }, {
-            intro: "To accept payments, now add details for Stripe or another payment processor.",
+            intro: <%== t('organisations.build.add_payment_details').to_json %>,
           }]
         }).start();
 

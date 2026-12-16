@@ -26,7 +26,7 @@
 
 <div class="mb-3">
   <a class="btn btn-primary" href="javascript:;" onclick="
-          alert('CSV, two columns, with headers: name, email');
+          alert(<%= t('organisations.followers.csv_format').to_json %>);
           $('#member-upload').show().find('input').click()
          "><%= t('organisations.followers.upload_csv') %></a>
   <a class="btn btn-primary" data-method="post" href="/o/<%= @organisation.slug %>/followers/csv"><%= t('organisations.followers.download_csv') %></a>
