@@ -1,4 +1,4 @@
 <%= partial :'gatherings/nav', locals: { gathering: @gathering, membership: @membership } %>
 <%= partial :back, locals: { to: 'applications', path: "/g/#{@gathering.slug}/applications" } %>
-<h2>Paused applications</h2>
+<h2><%= t('mapplications.paused.title') %></h2>
 <%= partial :'mapplications/mapplications' %>

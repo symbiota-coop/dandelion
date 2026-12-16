@@ -12,10 +12,10 @@
   <% } %>
 </div>
 <% end %>
-<% [%w[proposer propose], %w[supporter support]].each { |noun, verb| %>
+<% [['proposer', t('mapplications._mapplication.proposers')], ['supporter', t('mapplications._mapplication.supporters')]].each { |noun, heading| %>
 <% if @gathering.send("enable_#{noun.pluralize}") && mapplication.verdicts.send(noun.pluralize).exists? %>
   <div class="mb-5">
-    <h4 class="mb-3"><%= noun.humanize.pluralize %></h4>
+    <h4 class="mb-3"><%= heading %></h4>
     <% mapplication.verdicts.send(noun.pluralize).each { |verdict| account = verdict.account %>
     <div class="d-flex align-items-start mb-3">
       <span class="me-2">
@@ -43,7 +43,7 @@
   </div>
 <% end %>
 <% } %>
-<h4 class="mb-3">Discussion (visible only to members)</h4>
+<h4 class="mb-3"><%= t('mapplications._mapplication.discussion') %></h4>
 <div data-pagelet-url="/commentable?commentable_type=Mapplication&commentable_id=<%= mapplication.id %>">
   <%= partial :'comments/commentable', locals: { commentable: mapplication } %>
 </div>

@@ -8,21 +8,21 @@
 <div class="mb-3">
   <% form_tag '', method: 'get', class: 'submitOnChange searchForm form-inline' do %>
     <div class="form-group">
-      <label>Search applicants</label>
+      <label><%= t('mapplications.pending.search_applicants') %></label>
       <%= text_field_tag :q, class: 'form-control', value: params[:q] %>
     </div>
     <%= hidden_field_tag :display, value: params[:display] if params[:display] %>
-    <%= submit_tag 'Search', class: 'btn btn-primary me-2' %>
+    <%= submit_tag t('mapplications.pending.search'), class: 'btn btn-primary me-2' %>
   <% end %>
 </div>
 <div class="mb-3">
   <%= partial :view_as, locals: { view_options: [
-    { key: 'details', label: 'Details', icon: 'bi-list-task', active: params[:display] != 'pictures' },
-    { key: 'pictures', label: 'Pictures', icon: 'bi-person-square', active: params[:display] == 'pictures' }
+    { key: 'details', label: t('mapplications.pending.details'), icon: 'bi-list-task', active: params[:display] != 'pictures' },
+    { key: 'pictures', label: t('mapplications.pending.pictures'), icon: 'bi-person-square', active: params[:display] == 'pictures' }
   ] } %>
 </div>
 
 <%= partial :'mapplications/mapplications' %>
 <% if @gathering.mapplications.paused.exists? %>
-  <a href="/g/<%= @gathering.slug %>/applications/paused">View <%= pluralize(@gathering.mapplications.paused.count, 'paused application') %></a>
+  <a href="/g/<%= @gathering.slug %>/applications/paused"><%= t('mapplications.pending.view_paused', count: @gathering.mapplications.paused.count) %></a>
 <% end %>
