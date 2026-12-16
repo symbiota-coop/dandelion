@@ -24,6 +24,10 @@ class Gmail
   FORWARD_MARKER = /^(?:-+ ?Forwarded message ?-+|Begin forwarded message:)[ \t]*\n/i
   # A single address, as a dot-atom local part (so an apostrophe, asterisk or plus stays in it) and a domain
   MAILBOX = %r{\A[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+\z}i
+  # `Name <address>`, capturing the address. A From can list several mailboxes, so outside quotes the name can't hold
+  # what would end one or start another (`jo@example.test, Sam <sam@example.test>`): a comma, semicolon, colon, @ or
+  # backslash
+  NAMED_MAILBOX = /\A(?:"(?:[^"\\<>]|\\[^<>])*"|[^"\\<>,;:@])*<([^<>]*)>\z/
   MAX_TEXT = 20_000 # characters of each message get_thread returns
   QUOTE_STYLE = 'margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex'.freeze
   # The tags the agent's HTML can keep, without attributes but for a link's http(s) or mailto href: an <img>, a
@@ -173,7 +177,7 @@ class Gmail
   # than a guess at part of one (a draft to a guess would go to someone else)
   def address(value)
     value = value.to_s.strip
-    email = value.count('<').zero? && value.count('>').zero? ? value : value[/\A[^<>]*<([^<>]*)>\z/, 1].to_s.strip
+    email = value.count('<').zero? && value.count('>').zero? ? value : value[NAMED_MAILBOX, 1].to_s.strip
     email.downcase if email.match?(MAILBOX)
   end
 
@@ -199,7 +203,7 @@ class Gmail
     # The whole address or none (create_draft refuses a forward without one), and a name without the characters that
     # would add another
     email = address(fields['from'])
-    name = fields['from'].to_s[/\A([^<]*)</, 1].to_s.delete('"<>,;*').strip
+    name = fields['from'].to_s[/\A([^<]*)</, 1].to_s.delete('"<>,;:@\\\\*').strip
     from = name.empty? ? email : "#{name} <#{email}>" if email
     { from:, date: fields['date'], subject: fields['subject'], text: body.to_s.strip }
   end
