@@ -68,7 +68,10 @@ namespace :ckeditor do
       puts 'Building ckeditor.js...'
       system('npx', '--yes', 'yarn@1.22.22', '--silent', 'build', chdir: dir, out: File::NULL, exception: true)
 
-      FileUtils.cp(File.join(dir, 'build', 'ckeditor.js'), File.join(javascripts_dir, 'ckeditor.js'))
+      # The toolbar's other languages come out as files of their own (webpack.config.js), each adding its text to
+      # window.CKEDITOR_TRANSLATIONS, so they go on the end of the editor's file, which every page loads
+      translations = Dir[File.join(dir, 'build', 'translations', '*.js')].map { |file| File.read(file) }
+      File.write(File.join(javascripts_dir, 'ckeditor.js'), [File.read(File.join(dir, 'build', 'ckeditor.js')), *translations].join("\n"))
       puts 'Wrote app/assets/javascripts/ext/ckeditor.js'
     end
   end

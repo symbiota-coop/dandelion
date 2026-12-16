@@ -4,7 +4,7 @@
  */
 
 // Based on the webpack config of CKEditor 37.1.0's classic build (packages/ckeditor5-build-classic), for a JavaScript
-// source and English only
+// source, with the toolbar's text in each of the app's languages (Translation::LOCALES)
 
 'use strict';
 
@@ -47,8 +47,11 @@ module.exports = {
 
 	plugins: [
 		new CKEditorTranslationsPlugin( {
-			// UI language. When changing it, also change it in the editor's configuration (src/ckeditor.js)
-			language: 'en'
+			// The default UI language, as in the editor's configuration (src/ckeditor.js). The others come out in
+			// build/translations, which rake ckeditor:build adds to the editor's file, and wysiwyg.js picks the page's:
+			// CKEditor calls European Portuguese pt
+			language: 'en',
+			additionalLanguages: [ 'de', 'es', 'fr', 'pt', 'sv' ]
 		} ),
 		new webpack.BannerPlugin( {
 			banner: bundler.getLicenseBanner(),

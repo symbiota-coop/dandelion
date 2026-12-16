@@ -122,6 +122,14 @@ class AccountLanguagesTest < ActiveSupport::TestCase
     assert_equal 'es', account.reload.locale
   end
 
+  test "the rich text editor's toolbar is in the page's language" do
+    sign_in(FactoryBot.create(:account, locale: 'pt-PT'))
+    visit '/g/new'
+    # CKEditor calls European Portuguese pt (wysiwyg.js)
+    assert page.has_css?('.ck-toolbar .ck-button__label', text: 'Negrito', visible: :all)
+    assert page.has_no_css?('.ck-toolbar .ck-button__label', text: 'Bold', visible: :all)
+  end
+
   test "Stripe's payment page is in the language the buyer booked in" do
     create_event(prices: [10], suggested_donation: 0)
     sign_in(FactoryBot.create(:account, locale: 'pt-PT'))
