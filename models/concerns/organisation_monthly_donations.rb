@@ -94,14 +94,17 @@ module OrganisationMonthlyDonations
   end
 
   # The donation for an active subscription, or nil for one that isn't, or that the filter leaves out. An annual
-  # subscription counts as a twelfth of it a month
+  # subscription counts as a twelfth of it a month. A subscription's name is optional: one without counts as monthly,
+  # and a filter leaves it out
   def gocardless_donation(client, subscription)
     return unless subscription.status == 'active'
-    return if gocardless_filter && !subscription.name.include?(gocardless_filter)
+
+    name = subscription.name.to_s
+    return if gocardless_filter && !name.include?(gocardless_filter)
 
     mandate = client.mandates.get(subscription.links.mandate)
     customer = client.customers.get(mandate.links.customer)
-    annual = subscription.name.match?(/\bannual\b/i)
+    annual = name.match?(/\bannual\b/i)
     amount = subscription.amount.to_f / 100
     { email: customer.email, name: "#{customer.given_name} #{customer.family_name}", postcode: customer.postal_code,
       amount: annual ? (amount / 12).round(2) : amount, currency: subscription.currency, start_date: subscription.start_date, annual: annual }

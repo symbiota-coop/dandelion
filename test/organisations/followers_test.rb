@@ -175,6 +175,7 @@ class OrganisationFollowersTest < ActiveSupport::TestCase
     list = api_object(records: records, after: nil)
     subscriptions_service = Object.new
     subscriptions_service.define_singleton_method(:list) { |params:| params[:status] == 'active' ? list : raise }
+    subscriptions_service.define_singleton_method(:get) { |id| records.find { |subscription| subscription.links.mandate == "MD#{id}" } || raise }
     mandates = customers.keys.to_h { |id| [id, api_object(links: api_object(customer: id))] }
     mandates_service = Object.new
     mandates_service.define_singleton_method(:get) { |id| mandates.fetch(id) }
@@ -210,6 +211,44 @@ class OrganisationFollowersTest < ActiveSupport::TestCase
     assert new_donor.monthly_donation_annual
     assert_nil lapsed.reload.monthly_donation_method
     assert_nil lapsed.monthly_donation_amount
+  end
+
+  test 'a GoCardless subscription with no name counts as monthly, from the nightly sync or the webhook, and a filter leaves it out' do
+    create_organisation(currency: 'GBP', gocardless_access_token: 'token', gocardless_subscriptions: true)
+    subscriptions = [
+      [gocardless_subscription(1, amount: 1000, currency: 'GBP', name: nil),
+       api_object(given_name: 'Un', family_name: 'Named', email: 'unnamed@example.com', postal_code: nil)],
+      [gocardless_subscription(2, amount: 12_000, currency: 'GBP', name: 'Annual donation'),
+       api_object(given_name: 'An', family_name: 'Nual', email: 'annual@example.com', postal_code: nil)],
+      [gocardless_subscription(3, amount: 1500, currency: 'GBP', name: nil),
+       api_object(given_name: 'Web', family_name: 'Hook', email: 'webhook@example.com', postal_code: nil)]
+    ]
+    client = gocardless_client(subscriptions.first(2))
+    donor = ->(email) { @organisation.organisationships.find_by(account: Account.find_by(email: email)) }
+    donation = ->(email) { [donor.call(email).monthly_donation_method, donor.call(email).monthly_donation_amount, donor.call(email).monthly_donation_annual] }
+
+    GoCardlessPro::Client.stub(:new, client) { @organisation.sync_with_gocardless }
+
+    assert_nil @organisation.reload.gocardless_sync_error
+    assert_equal ['GoCardless', 10.0, false], donation.call('unnamed@example.com')
+    assert_equal ['GoCardless', 10.0, true], donation.call('annual@example.com')
+
+    GoCardlessPro::Client.stub(:new, gocardless_client(subscriptions)) { @organisation.gocardless_subscribe(subscription_id: 3) }
+
+    assert_equal ['GoCardless', 15.0, false], donation.call('webhook@example.com')
+
+    # A filter leaves out a subscription with no name, from the sync or the webhook
+    @organisation.update!(gocardless_filter: 'Annual')
+    donor.call('webhook@example.com').set(monthly_donation_method: nil, monthly_donation_amount: nil)
+    GoCardlessPro::Client.stub(:new, gocardless_client(subscriptions)) do
+      @organisation.sync_with_gocardless
+      @organisation.gocardless_subscribe(subscription_id: 3)
+    end
+
+    assert_nil @organisation.reload.gocardless_sync_error
+    assert_nil donor.call('unnamed@example.com').monthly_donation_method
+    assert_nil donor.call('webhook@example.com').monthly_donation_method
+    assert_equal ['GoCardless', 10.0, true], donation.call('annual@example.com')
   end
 
   test 'a rejected GoCardless access token is reported and leaves donors as they were, until a new token is saved' do
