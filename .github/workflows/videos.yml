@@ -87,9 +87,11 @@ jobs:
           key: cdn-cache-${{ hashFiles('frontend/integrity.json', 'app/views/layouts/_head.erb') }}
           restore-keys: cdn-cache-
 
-      # libvips for the app (as in ruby.yml), ffmpeg to make the videos
+      # libvips for the app (as in ruby.yml, which says why the Microsoft source goes), ffmpeg to make the videos
       - name: Install libvips and ffmpeg
-        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends libvips-tools ffmpeg
+        run: |
+          grep -l packages.microsoft.com /etc/apt/sources.list.d/* | xargs -r sudo rm -f
+          sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends libvips-tools ffmpeg
 
       # The files that make a video (not tour_test.rb, which tests the in-app tours), one at a time: each writes its
       # video into app/assets/videos

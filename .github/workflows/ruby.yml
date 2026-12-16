@@ -230,9 +230,13 @@ jobs:
         restore-keys: cdn-cache-
 
     # Dragonfly runs libvips (lib/dragonfly_vips.rb), which the app loads as it boots, so every test job needs it. The
-    # runner has none. libheif's HEVC decoder and encoder (HEIC) and AV1 decoder (AVIF) are plugins it only recommends
+    # runner has none. libheif's HEVC decoder and encoder (HEIC) and AV1 decoder (AVIF) are plugins it only recommends.
+    # The runner image's own packages.microsoft.com source, which we install nothing from, often answers 403 and fails
+    # apt-get update, so it goes first
     - name: Install libvips
-      run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends libvips-tools libheif-plugin-libde265 libheif-plugin-x265 libheif-plugin-dav1d
+      run: |
+        grep -l packages.microsoft.com /etc/apt/sources.list.d/* | xargs -r sudo rm -f
+        sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends libvips-tools libheif-plugin-libde265 libheif-plugin-x265 libheif-plugin-dav1d
 
     # How long each file took in the last run, which rake test:parallel splits the job's files by, as plan-tests did
     - name: Restore test times
