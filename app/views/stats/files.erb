@@ -1,8 +1,8 @@
 <div class="mb-3">
   <p>
-    Showing <strong><%= @files.count %></strong> files
+    <%= t('stats.files.showing_html', files: @files.count) %>
     <% if @total_size %>
-      totaling <strong><%= ActiveSupport::NumberHelper.number_to_human_size(@total_size) %></strong>
+      <%= t('stats.files.totaling_html', size: ActiveSupport::NumberHelper.number_to_human_size(@total_size)) %>
     <% end %>
   </p>
 </div>
@@ -11,9 +11,9 @@
   <table id="files-table" class="table table-hover">
     <thead>
       <tr>
-        <th>File</th>
-        <th class="text-end">Size</th>
-        <th>Modified</th>
+        <th><%= t('stats.files.file') %></th>
+        <th class="text-end"><%= t('stats.files.size') %></th>
+        <th><%= t('stats.files.modified') %></th>
       </tr>
     </thead>
     <tbody>
@@ -24,9 +24,9 @@
           </td>
           <td class="text-end" data-order="<%= file[:size] %>">
             <% if file[:size] < 1024 %>
-              <%= file[:size] %> B
+              <%= t('stats.files.bytes', size: file[:size]) %>
             <% elsif file[:size] < 1024 * 1024 %>
-              <%= sprintf('%.1f KB', file[:size] / 1024.0) %>
+              <%= t('stats.files.kilobytes', size: sprintf('%.1f', file[:size] / 1024.0)) %>
             <% else %>
               <%= ActiveSupport::NumberHelper.number_to_human_size(file[:size]) %>
             <% end %>
