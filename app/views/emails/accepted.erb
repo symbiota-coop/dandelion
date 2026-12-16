@@ -1,9 +1,7 @@
 <div class="main">
-  <p>Hi %recipient.firstname%,</p>
+  <p><%= t('emails.accepted.greeting') %></p>
   <p>
-    You've been accepted to the <%= activity.name %> activity
-    and
-    can now <a href="<%= ENV['BASE_URI'] %><%= activity.path %>?link_token=%recipient.token%">book tickets to <%= activity.name %> events</a>.
+    <%= t('emails.accepted.body_html', activity: activity.name, url: "#{ENV['BASE_URI']}#{activity.path}?link_token=%recipient.token%") %>
   </p>
   <% if activity.extra_info_for_acceptance_email %>
     <hr>

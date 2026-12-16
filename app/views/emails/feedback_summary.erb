@@ -1,7 +1,7 @@
 <div class="main">
-  <p>Hi %recipient.firstname%,</p>
+  <p><%= t('emails.feedback_summary.greeting') %></p>
   <p>
-    There's a new AI-generated summary of the feedback on the events you've facilitated:
+    <%= t('emails.feedback_summary.intro') %>
   </p>
   <p>
     <blockquote>
@@ -9,15 +9,12 @@
     </blockquote>
   </p>
   <p>
-    It's visible on your <a href="<%= ENV['BASE_URI'] %>/u/<%= account.username %>#feedback">profile page</a>
-    and in the <a href="<%= ENV['BASE_URI'] %>/facilitators">facilitators directory</a>.
-    You can refresh it or remove it via the links on your profile page.
+    <%= t('emails.feedback_summary.visible_html', profile_url: "#{ENV['BASE_URI']}/u/#{account.username}#feedback", directory_url: "#{ENV['BASE_URI']}/facilitators") %>
   </p>
   <p>
-    If you have any questions, feel free to reply to this email.
+    <%= t('emails.feedback_summary.questions') %>
   </p>
   <p>
-    Best wishes,<br>
-    Dandelion
+    <%= t('emails.feedback_summary.best_wishes_html') %>
   </p>
 </div>

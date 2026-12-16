@@ -1,7 +1,7 @@
 <div class="main">
-  <p><strong><%= destroyed_by.name %></strong> deleted feedback for the event <strong><a href="<%= ENV['BASE_URI'] %>/e/<%= event.slug %>"><%= event.name %>, <%= event.when_details(nil) %></a></strong>:</p>
+  <p><%= t('emails.event_feedback_destroyed.deleted_html', name: destroyed_by.name, url: "#{ENV['BASE_URI']}/e/#{event.slug}", event: "#{event.name}, #{event.when_details(nil)}") %></p>
   <p>
-    Feedback from <% if event_feedback.anonymous? %>Anonymous<% else %><a href="<%= ENV['BASE_URI'] %>/u/<%= event_feedback.account.username %>"><%= event_feedback.account.name %></a><% end %>
+    <% if event_feedback.anonymous? %><%= t('emails.event_feedback_destroyed.feedback_from_anonymous') %><% else %><%= t('emails.event_feedback_destroyed.feedback_from_html', url: "#{ENV['BASE_URI']}/u/#{event_feedback.account.username}", name: event_feedback.account.name) %><% end %>
   </p>
   <p class="stars">
     <%= event_feedback.rating.times.each.map { '★' }.join if event_feedback.rating %>
