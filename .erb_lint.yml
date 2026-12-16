@@ -93,7 +93,6 @@ linters:
       - app/views/docs/*
       - app/views/emails/*
       - app/views/event_boosts/*
-      - app/views/event_feedbacks/*
       - app/views/event_stats_row/*
       - app/views/events/*
       - app/views/events_build/*

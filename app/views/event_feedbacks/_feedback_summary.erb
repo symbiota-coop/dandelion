@@ -20,31 +20,31 @@
       <% end %>
     </div>
   <% elsif summarisable.feedback_summary %>
-    <div class="ai-well my-3 readable" data-bs-toggle="tooltip" title="AI-generated summary ✨">
+    <div class="ai-well my-3 readable" data-bs-toggle="tooltip" title="<%= t('event_feedbacks._feedback_summary.ai_generated_summary') %>">
       <%= summarisable.feedback_summary_html %>
     </div>
   <% end %>
   <% if manager %>
     <div class="mt-1">
       <% if generating %>
-        <span class="text-body-secondary" data-feedback-summary-generating>Generating feedback summary…</span>
+        <span class="text-body-secondary" data-feedback-summary-generating><%= t('event_feedbacks._feedback_summary.generating') %></span>
       <% else %>
         <% if summarisable.feedback_summary_failed_at %>
-          <span class="text-danger">Couldn't generate a feedback summary ·</span>
+          <span class="text-danger"><%= t('event_feedbacks._feedback_summary.failed') %></span>
         <% end %>
         <% if admin? || (summarisable.feedback_summary_last_refreshed_at.nil? || summarisable.feedback_summary_last_refreshed_at <= 24.hours.ago) %>
           <% if summarisable.feedback_summary_failed_at %>
-            <a class="pagelet-trigger" data-method="post" href="<%= path %>">Try again</a>
+            <a class="pagelet-trigger" data-method="post" href="<%= path %>"><%= t('event_feedbacks._feedback_summary.try_again') %></a>
           <% elsif summarisable.feedback_summary_last_refreshed_at.nil? %>
-            <a class="pagelet-trigger" data-method="post" href="<%= path %>">Refresh feedback summary</a>
+            <a class="pagelet-trigger" data-method="post" href="<%= path %>"><%= t('event_feedbacks._feedback_summary.refresh_summary') %></a>
           <% else %>
-            <span class="text-body-secondary">Last updated <%= timeago summarisable.feedback_summary_last_refreshed_at %> ·</span> <a class="pagelet-trigger" data-method="post" href="<%= path %>">Refresh</a>
+            <span class="text-body-secondary"><%= t('event_feedbacks._feedback_summary.last_updated_html', time: timeago(summarisable.feedback_summary_last_refreshed_at)) %></span> <a class="pagelet-trigger" data-method="post" href="<%= path %>"><%= t('event_feedbacks._feedback_summary.refresh') %></a>
           <% end %>
         <% else %>
-          <span class="text-body-secondary">Refresh again in <%= distance_of_time_in_words(Time.now, summarisable.feedback_summary_last_refreshed_at + 24.hours) %></span>
+          <span class="text-body-secondary"><%= t('event_feedbacks._feedback_summary.refresh_again', time: distance_of_time_in_words(Time.now, summarisable.feedback_summary_last_refreshed_at + 24.hours)) %></span>
         <% end %>
         <% if summarisable.feedback_summary %>
-          <span class="text-body-secondary"> · </span><a data-method="post" href="<%= path %>/delete" data-confirm="Are you sure you want to remove this feedback summary?">Remove</a>
+          <span class="text-body-secondary"> · </span><a data-method="post" href="<%= path %>/delete" data-confirm="<%= t('event_feedbacks._feedback_summary.remove_confirm') %>"><%= t('event_feedbacks._feedback_summary.remove') %></a>
         <% end %>
       <% end %>
     </div>

@@ -1,1 +1,1 @@
-<span class="feedback-stars-shown" title="<%= rating %> out of 5"><% 5.times do |i| %><i class="bi bi-star-fill<% if i >= rating %> star-off<% end %>"></i><% end %></span>
+<span class="feedback-stars-shown" title="<%= t('event_feedbacks._stars.out_of_5', rating: rating) %>"><% 5.times do |i| %><i class="bi bi-star-fill<% if i >= rating %> star-off<% end %>"></i><% end %></span>

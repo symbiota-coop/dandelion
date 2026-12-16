@@ -6,11 +6,11 @@
     <div class="text-center">
       <div class="rating-breakdown-average"><%= average %></div>
       <%= partial :'event_feedbacks/stars', locals: { rating: average.round } %>
-      <div class="small text-body-secondary"><%= pluralize total, 'rating' %></div>
+      <div class="small text-body-secondary"><%= t('event_feedbacks._rating_breakdown.ratings', count: total) %></div>
     </div>
     <div class="rating-breakdown-bars">
       <% 5.downto(1) do |stars| count = counts[stars] || 0 %>
-        <div class="rating-breakdown-row" title="<%= pluralize count, "#{stars}-star rating" %>">
+        <div class="rating-breakdown-row" title="<%= t('event_feedbacks._rating_breakdown.star_ratings', count: count, stars: stars) %>">
           <span><%= stars %><i class="bi bi-star-fill"></i></span>
           <div class="progress" role="presentation"><div class="progress-bar" style="width: <%= (100.0 * count / total).round %>%"></div></div>
           <span class="text-body-secondary text-end"><%= count %></span>
