@@ -1,3 +1,17 @@
+// UI text for scripts (AGENTS.md, Translation), from the js keys in app/locale/en, which the layout puts in
+// window.translations: t('events.copied'), or t('tickets.left', { count: 3 }). %{name} in the text becomes vars.name, and
+// a text with one: and other: forms takes the one vars.count needs. A template's inline script, which runs before this
+// file, puts its text in with ERB instead: <%== t('...').to_json %>
+function t (key, vars = {}) {
+  let text = key.split('.').reduce((node, part) => node && node[part], window.translations)
+  if (text && typeof text === 'object') text = vars.count === 1 ? text.one : text.other
+  if (typeof text !== 'string') {
+    console.error(`Missing translation: js.${key}`)
+    return key
+  }
+  return text.replace(/%\{(\w+)\}/g, (match, name) => (name in vars ? vars[name] : match))
+}
+
 // Resolves a CSS colour expression such as 'var(--theme-500)' to a plain colour, for canvas, charts and maps,
 // which can't read custom properties themselves. Call it once the page has loaded
 // Returns rgb() or rgba(), as some libraries can't parse oklch() or color()

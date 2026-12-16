@@ -17,6 +17,8 @@
     <% end %>
   <% end %>
 <% end %>
+<%# The text scripts show, for t in utils.js (AGENTS.md, Translation) %>
+<script>window.translations = <%== I18n.t('js', default: {}).to_json %>;</script>
 <% FRONTEND_LOCAL_FILES.each do |path, files| %>
   <% files.split.each do |f| %>
     <% url = cachebust("/#{path}/#{f}") %>
