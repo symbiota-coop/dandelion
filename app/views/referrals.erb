@@ -1,28 +1,26 @@
-<h2 class="mb-3">Referral rewards</h2>
+<h2 class="mb-3"><%= t('root.referrals.title') %></h2>
 
 <div class="readable">
   <p>
-    We'll reward you for getting organisations to start using Dandelion!
+    <%= t('root.referrals.intro') %>
   </p>
   <p>
     <% reward = m(Organisation::REFERRAL_REWARD_THRESHOLD, Organisation::REFERRAL_REWARD_THRESHOLD.currency.iso_code) %>
-    Once an organisation has generated <%= reward %> in donations to Dandelion, you can claim a <%= reward %> reward.
-    You'll see organisations that have listed you as their referrer below, along with a progress bar towards the reward.
+    <%= t('root.referrals.reward_explainer', reward: reward) %>
   </p>
   <p>
-    Share your referral link below and you'll be automatically credited as the referrer (the reason an organisation joined Dandelion).
-    Alternatively, new organisations can manually select you as their referrer in organisation settings under 'Everything else'.
+    <%= t('root.referrals.share') %>
   </p>
 </div>
 
 <% referral_link = "#{ENV['BASE_URI']}/invite/#{current_account.username}" %>
 <div class="card mb-4">
   <div class="card-body">
-    <h5 class="card-title">Your referral link</h5>
+    <h5 class="card-title"><%= t('root.referrals.your_link') %></h5>
     <div class="input-group">
       <input type="text" class="form-control" id="organisation-referrer-link" value="<%= referral_link %>" readonly>
       <button class="btn btn-outline-secondary copy-referrer-link" type="button" data-url="<%= referral_link %>">
-        <i class="bi bi-clipboard"></i> Copy
+        <i class="bi bi-clipboard"></i> <%= t('root.referrals.copy') %>
       </button>
     </div>
     <div class="mt-3">

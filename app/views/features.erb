@@ -3,14 +3,13 @@
 <div class="lavender-wash content-padding-x marketing-section marketing-hero text-lg-center">
   <div class="row justify-content-center mx-0 py-5">
     <div class="col-lg-9 col-xl-8">
-      <p class="strapline mb-3">The platform for <strong class="gradient-text">events that matter</strong></p>
-      <p class="readable mb-3">Run by a not-for-profit worker co-op.<br class="d-lg-none">
-        No platform fees.</p>
+      <p class="strapline mb-3"><%= t('root.features.strapline_html') %></p>
+      <p class="readable mb-3"><%= t('root.features.hero_intro_html') %></p>
       <div class="d-flex flex-wrap gap-2 justify-content-lg-center">
-        <a class="btn btn-primary btn-lg" href="/events/new">List an event</a>
-        <a class="btn btn-outline-primary btn-lg" href="/events">Explore events</a>
+        <a class="btn btn-primary btn-lg" href="/events/new"><%= t('root.features.list_an_event') %></a>
+        <a class="btn btn-outline-primary btn-lg" href="/events"><%= t('root.features.explore_events') %></a>
       </div>
-      <p class="readable mb-0 mt-3"><a href="/dandelion-vs-luma">Compare Dandelion vs Luma</a></p>
+      <p class="readable mb-0 mt-3"><a href="/dandelion-vs-luma"><%= t('root.features.compare') %></a></p>
     </div>
   </div>
 </div>
@@ -18,18 +17,18 @@
 <div class="marketing-section events-section content-padding-x">
   <div class="container">
     <div class="text-center mb-5">
-      <h2 class="section-heading">Events &amp; Ticketing</h2>
+      <h2 class="section-heading"><%= t('root.features.events_heading') %></h2>
       <div class="section-divider mx-auto"></div>
-      <p class="text-body-secondary">Everything you need to list, manage and sell tickets for your events.</p>
+      <p class="text-body-secondary"><%= t('root.features.events_sub') %></p>
     </div>
     <div class="row">
       <% [
-        ['bi-calendar-event', 'Event listings', 'Create beautiful event pages with images, descriptions, locations and all the details attendees need.'],
-        ['bi-ticket-detailed', 'Flexible ticketing', 'Offer free, paid, donation-based or pay-what-you-feel tickets with capacity limits, waitlists and discount codes.'],
-        ['bi-credit-card', 'Multiple payment options', 'Accept payments via Stripe, Mollie, PayPal, GoCardless, Open Collective or crypto.'],
-        ['bi-qr-code-scan', 'Check-in scanner', 'Check people in with a mobile scanner. Share a check-in link with assistants without giving them full admin access.'],
-        ['bi-star', 'Feedback & ratings', 'Collect post-event feedback with AI-powered summaries to build your reputation and improve future events.'],
-        ['bi-people', 'Smart recommendations', 'Get personalised suggestions for events and people based on your attendance history and community connections.'],
+        ['bi-calendar-event', t('root.features.item_1_title'), t('root.features.item_1_desc')],
+        ['bi-ticket-detailed', t('root.features.item_2_title'), t('root.features.item_2_desc')],
+        ['bi-credit-card', t('root.features.item_3_title'), t('root.features.item_3_desc')],
+        ['bi-qr-code-scan', t('root.features.item_4_title'), t('root.features.item_4_desc')],
+        ['bi-star', t('root.features.item_5_title'), t('root.features.item_5_desc')],
+        ['bi-people', t('root.features.item_6_title'), t('root.features.item_6_desc')],
       ].each do |icon, title, desc| %>
         <div class="col-md-6 col-lg-4 mb-4">
           <div class="marketing-card">
@@ -46,18 +45,18 @@
 <div class="marketing-section gatherings-section content-padding-x">
   <div class="container">
     <div class="text-center mb-5">
-      <h2 class="section-heading">Co-created Gatherings</h2>
+      <h2 class="section-heading"><%= t('root.features.gatherings_heading') %></h2>
       <div class="section-divider mx-auto"></div>
-      <p class="text-body-secondary">Tools for participatory events where everyone contributes.</p>
+      <p class="text-body-secondary"><%= t('root.features.gatherings_sub') %></p>
     </div>
     <div class="row">
       <% [
-        ['bi-moon', 'Gathering spaces', 'Create dedicated spaces with open, application-based or invitation-only access modes.'],
-        ['bi-calendar3', 'Timetables', 'Co-create unconference-style timetables that participants can contribute sessions to.'],
-        ['bi-clock-history', 'Shift rotas', 'Organise volunteer shifts so the work of running your gathering is shared fairly.'],
-        ['bi-people', 'Teams', 'Create channels to organise different aspects of the gathering, from logistics to programming.'],
-        ['bi-wallet2', 'Choose & Pay', 'Set up contribution tiers so participants can choose their level and pay towards shared costs.'],
-        ['bi-box-seam', 'Inventory & budget', 'Track shared resources, equipment and budgets transparently with all organisers.'],
+        ['bi-moon', t('root.features.item_7_title'), t('root.features.item_7_desc')],
+        ['bi-calendar3', t('root.features.item_8_title'), t('root.features.item_8_desc')],
+        ['bi-clock-history', t('root.features.item_9_title'), t('root.features.item_9_desc')],
+        ['bi-people', t('root.features.item_10_title'), t('root.features.item_10_desc')],
+        ['bi-wallet2', t('root.features.item_11_title'), t('root.features.item_11_desc')],
+        ['bi-box-seam', t('root.features.item_12_title'), t('root.features.item_12_desc')],
       ].each do |icon, title, desc| %>
         <div class="col-md-6 col-lg-4 mb-4">
           <div class="marketing-card">
@@ -74,18 +73,18 @@
 <div class="marketing-section orgs-section content-padding-x">
   <div class="container">
     <div class="text-center mb-5">
-      <h2 class="section-heading">Organisations &amp; Community</h2>
+      <h2 class="section-heading"><%= t('root.features.orgs_heading') %></h2>
       <div class="section-divider mx-auto"></div>
-      <p class="text-body-secondary">Grow your community and keep everyone in the loop.</p>
+      <p class="text-body-secondary"><%= t('root.features.orgs_sub') %></p>
     </div>
     <div class="row">
       <% [
-        ['bi-flag', 'Organisation profiles', 'Create a public profile for your organisation with events, members and a custom landing page.'],
-        ['bi-collection', 'Activities', 'Bundle families of similar events together. Gate access with application forms to curate your audience.'],
-        ['bi-map', 'Local groups', 'Tap into local community groups to reach attendees near your events.'],
-        ['bi-envelope-paper', 'Email campaigns', 'Send targeted emails to your attendees and community members directly from the platform.'],
-        ['bi-graph-up', 'Analytics & stats', 'Track ticket sales, revenue, attendance and other key metrics at a glance.'],
-        ['bi-code-square', 'Embeddable widgets', 'Embed event listings or ticket forms on your own website with auto-resizing iframes.'],
+        ['bi-flag', t('root.features.item_13_title'), t('root.features.item_13_desc')],
+        ['bi-collection', t('root.features.item_14_title'), t('root.features.item_14_desc')],
+        ['bi-map', t('root.features.item_15_title'), t('root.features.item_15_desc')],
+        ['bi-envelope-paper', t('root.features.item_16_title'), t('root.features.item_16_desc')],
+        ['bi-graph-up', t('root.features.item_17_title'), t('root.features.item_17_desc')],
+        ['bi-code-square', t('root.features.item_18_title'), t('root.features.item_18_desc')],
       ].each do |icon, title, desc| %>
         <div class="col-md-6 col-lg-4 mb-4">
           <div class="marketing-card">
@@ -102,14 +101,14 @@
 <div class="marketing-section values-section content-padding-x">
   <div class="container">
     <div class="text-center mb-5">
-      <h2 class="section-heading">Built on values, not venture capital</h2>
+      <h2 class="section-heading"><%= t('root.features.values_heading') %></h2>
       <div class="section-divider mx-auto"></div>
     </div>
     <div class="row justify-content-center mb-5">
       <% [
-        ['/images/gift.png', '339/385', 'No platform fees', 'We don\'t take a cut from ticket sales. You only pay the payment processor.'],
-        ['/images/coop.png', '115/116', 'Run by a worker co-op', 'We\'re owned and run by the people who build and maintain the platform.'],
-        ['/images/opendata.png', '570/569', 'Fair source & open data', 'Our code is fair source, and events are cross-posted to ATProto.'],
+        ['/images/gift.png', '339/385', t('root.features.item_19_title'), t('root.features.item_19_desc')],
+        ['/images/coop.png', '115/116', t('root.features.item_20_title'), t('root.features.item_20_desc')],
+        ['/images/opendata.png', '570/569', t('root.features.item_21_title'), t('root.features.item_21_desc')],
       ].each do |img, aspect, title, desc| %>
         <div class="col-md-6 col-lg-4 mb-4">
           <div class="marketing-card text-center">
@@ -126,13 +125,13 @@
 <div class="marketing-section cta-section content-padding-x text-lg-center pb-3">
   <div class="row justify-content-center mx-0">
     <div class="col-lg-9 col-xl-8">
-      <p class="strapline strapline-closing mb-3">What will you bring people together for?</p>
-      <p class="readable mb-4 opacity-75">Join a growing community of organisers creating soulful, participatory and regenerative events.</p>
+      <p class="strapline strapline-closing mb-3"><%= t('root.features.cta_heading') %></p>
+      <p class="readable mb-4 opacity-75"><%= t('root.features.cta_body') %></p>
       <div class="d-flex flex-wrap gap-2 justify-content-lg-center">
-        <a class="btn btn-light btn-lg" href="/events/new">List an event</a>
-        <a class="btn btn-outline-light btn-lg" href="/events">Explore events</a>
+        <a class="btn btn-light btn-lg" href="/events/new"><%= t('root.features.list_an_event') %></a>
+        <a class="btn btn-outline-light btn-lg" href="/events"><%= t('root.features.explore_events') %></a>
       </div>
-      <video src="/videos/how_to_create_an_event.mp4" poster="/videos/how_to_create_an_event.jpg" controls preload="none" playsinline class="w-100 rounded mt-4 mb-3" title="How to create an event on Dandelion"></video>
+      <video src="/videos/how_to_create_an_event.mp4" poster="/videos/how_to_create_an_event.jpg" controls preload="none" playsinline class="w-100 rounded mt-4 mb-3" title="<%= t('root.features.video_title') %>"></video>
     </div>
   </div>
 </div>
