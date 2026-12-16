@@ -1,15 +1,15 @@
-<h2>Caches</h2>
+<h2><%= t('stats.caches.title') %></h2>
 <p class="text-body-secondary">
-  Fields that copy what other collections say, so pages and mailings can query them by index, checked against those collections. Code keeps them in step as the collections change; anything listed here has drifted from them. Repair rebuilds what's listed from the collections, and dedupes duplicate organisationships.
+  <%= t('stats.caches.description') %>
 </p>
 
 <% list = ->(ids) { ids.empty? ? '[]' : ids.join(', ') } %>
 <% out_of_sync = @checks.sum { |check| check[:out_of_sync].size } %>
 <div class="d-flex align-items-center gap-2 mb-3">
-  <span class="badge <%= out_of_sync.zero? ? 'text-bg-primary' : 'text-bg-danger' %>"><%= out_of_sync.zero? ? 'All in sync' : "#{pluralize(out_of_sync, 'record')} out of sync" %></span>
+  <span class="badge <%= out_of_sync.zero? ? 'text-bg-primary' : 'text-bg-danger' %>"><%= out_of_sync.zero? ? t('stats.caches.all_in_sync') : t('stats.caches.records_out_of_sync', count: out_of_sync) %></span>
   <% unless out_of_sync.zero? %>
     <form method="post" action="/stats/caches/repair" class="d-inline">
-      <button type="submit" class="btn btn-primary btn-sm" data-confirm="Rebuild the caches of the <%= pluralize(out_of_sync, 'record') %> listed, and dedupe any duplicate organisationships?" data-confirm-label="Repair">Repair</button>
+      <button type="submit" class="btn btn-primary btn-sm" data-confirm="<%= t('stats.caches.confirm_repair', count: out_of_sync) %>" data-confirm-label="<%= t('stats.caches.repair') %>"><%= t('stats.caches.repair') %></button>
     </form>
   <% end %>
 </div>
@@ -19,11 +19,11 @@
     <h3 class="d-flex align-items-center gap-2">
       <%= check[:name] %>
       <% if check[:out_of_sync].empty? %>
-        <span class="badge text-bg-primary"><i class="bi bi-check-lg"></i> In sync</span>
+        <span class="badge text-bg-primary"><i class="bi bi-check-lg"></i> <%= t('stats.caches.in_sync') %></span>
       <% else %>
-        <span class="badge text-bg-danger"><%= check[:out_of_sync].size %> out of sync</span>
+        <span class="badge text-bg-danger"><%= t('stats.caches.out_of_sync', count: check[:out_of_sync].size) %></span>
       <% end %>
-      <span class="text-body-secondary small fw-normal"><%= check[:ms] %> ms</span>
+      <span class="text-body-secondary small fw-normal"><%= t('stats.caches.ms', ms: check[:ms]) %></span>
     </h3>
     <p class="text-body-secondary small"><%= check[:description] %></p>
 
@@ -31,10 +31,10 @@
       <table class="table table-hr small">
         <thead>
           <tr>
-            <th><%= check[:out_of_sync].first[:account] ? 'Account' : 'Event' %></th>
-            <th>Field</th>
-            <th>Current</th>
-            <th>Expected</th>
+            <th><%= check[:out_of_sync].first[:account] ? t('stats.caches.account') : t('stats.caches.event') %></th>
+            <th><%= t('stats.caches.field') %></th>
+            <th><%= t('stats.caches.current') %></th>
+            <th><%= t('stats.caches.expected') %></th>
           </tr>
         </thead>
         <tbody>
@@ -61,7 +61,7 @@
               <tr>
                 <td>
                   <a href="/e/<%= entry[:event].slug || entry[:event].id %>"><%= entry[:event].name || entry[:event].id %></a>
-                  <% if entry[:event].deleted? %><span class="badge text-bg-secondary">Deleted</span><% end %>
+                  <% if entry[:event].deleted? %><span class="badge text-bg-secondary"><%= t('stats.caches.deleted') %></span><% end %>
                 </td>
                 <td><code><%= check[:field] %></code></td>
                 <td><code><%= list.(entry[:current]) %></code></td>
@@ -72,7 +72,7 @@
         </tbody>
       </table>
       <% if check[:out_of_sync].size > 100 %>
-        <p class="text-body-secondary small">and <%= check[:out_of_sync].size - 100 %> more</p>
+        <p class="text-body-secondary small"><%= t('stats.caches.and_more', count: check[:out_of_sync].size - 100) %></p>
       <% end %>
     <% end %>
   </div>

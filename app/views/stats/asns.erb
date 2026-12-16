@@ -13,15 +13,15 @@
   tr.asn-window-start td { border-top: 2px solid var(--bs-border-color); }
 </style>
 
-<h4 class="text-center">Suspicious ASNs</h4>
+<h4 class="text-center"><%= t('stats.asns.title') %></h4>
 <p class="text-body-secondary text-center mb-3">
-  Last <%= pluralize(@hours, 'hour') %> &middot;
+  <%= t('stats.asns.last_hours', count: @hours) %> &middot;
   <% Asn::DETECTION_CONFIGS.each_with_index do |config, i| %>
     <%== i.zero? ? '' : ' &middot; ' %>
-    <%= config[:window_length] %>h window, listed from <%= config[:listed_from] %>&times;, threshold <%= config[:threshold] %>&times; baseline (AS<%= Asn::BASELINE_ASN %>)
+    <%= t('stats.asns.detection_html', window_length: config[:window_length], listed_from: config[:listed_from], threshold: config[:threshold], baseline_asn: Asn::BASELINE_ASN) %>
   <% end %>
   <br>
-  Blocked when bot % beats the country's bot % divided by &times; threshold (at least <%= Asn::AUTOBLOCK_BOT_PCT_FLOOR %>%)
+  <%= t('stats.asns.blocked_when_html', floor: Asn::AUTOBLOCK_BOT_PCT_FLOOR) %>
 </p>
 
 <% if @windows.any? %>
@@ -29,17 +29,17 @@
     <table class="table table-hover table-sm asn-table">
       <thead>
         <tr>
-          <th class="col-window">Window (CET)</th>
-          <th class="col-rule">Rule</th>
-          <th class="col-baseline">Baseline</th>
-          <th class="col-asn">ASN</th>
-          <th class="col-name">Description</th>
-          <th class="col-country">Country</th>
-          <th class="col-bot">Bot %</th>
-          <th class="col-count">Count</th>
-          <th class="col-mult">&times; baseline</th>
-          <th class="col-mult">&times; threshold</th>
-          <th class="col-bot">Blocked over</th>
+          <th class="col-window"><%= t('stats.asns.window_cet') %></th>
+          <th class="col-rule"><%= t('stats.asns.rule') %></th>
+          <th class="col-baseline"><%= t('stats.asns.baseline') %></th>
+          <th class="col-asn"><%= t('stats.asns.asn') %></th>
+          <th class="col-name"><%= t('stats.asns.description') %></th>
+          <th class="col-country"><%= t('stats.asns.country') %></th>
+          <th class="col-bot"><%= t('stats.asns.bot_pct') %></th>
+          <th class="col-count"><%= t('stats.asns.count') %></th>
+          <th class="col-mult"><%= t('stats.asns.times_baseline_html') %></th>
+          <th class="col-mult"><%= t('stats.asns.times_threshold_html') %></th>
+          <th class="col-bot"><%= t('stats.asns.blocked_over') %></th>
           <th class="col-actions"></th>
         </tr>
       </thead>
@@ -54,7 +54,7 @@
               <td><%== i.zero? ? "#{window[:start].strftime('%a %d %b %H:%M')} &ndash; #{window[:end].strftime('%H:%M')}" : '' %></td>
               <td>
                 <% if i.zero? %>
-                  <span class="badge text-bg-secondary" title="<%= window[:window_length] %>-hour window, listed from <%= window[:listed_from] %>&times;, threshold <%= window[:threshold] %>&times; baseline">
+                  <span class="badge text-bg-secondary" title="<%= t('stats.asns.window_title_html', window_length: window[:window_length], listed_from: window[:listed_from], threshold: window[:threshold]) %>">
                     <%= window[:window_length] %>h
                   </span>
                 <% end %>
@@ -68,19 +68,19 @@
               <td><%= row['count'] %></td>
               <td><%== mult ? "#{mult}&times;" : '&ndash;' %></td>
               <td><%== "#{row['ratio'].round(2)}&times;" %></td>
-              <td><%= bar < 100 ? "#{bar}%" : 'never' %></td>
+              <td><%= bar < 100 ? "#{bar}%" : t('stats.asns.never') %></td>
                 <td class="text-nowrap">
                   <% if blocked %>
                     <form method="post" action="/stats/asns/unblock/<%= row['asn'] %>" class="d-inline">
-                      <button type="submit" class="btn btn-outline-primary btn-sm" title="Unblock"><i class="bi bi-shield-x"></i></button>
+                      <button type="submit" class="btn btn-outline-primary btn-sm" title="<%= t('stats.asns.unblock') %>"><i class="bi bi-shield-x"></i></button>
                     </form>
                   <% else %>
                     <form method="post" action="/stats/asns/block/<%= row['asn'] %>" class="d-inline">
-                      <button type="submit" class="btn btn-outline-danger btn-sm" title="Block"><i class="bi bi-shield-check"></i></button>
+                      <button type="submit" class="btn btn-outline-danger btn-sm" title="<%= t('stats.asns.block') %>"><i class="bi bi-shield-check"></i></button>
                     </form>
                   <% end %>
                   <form method="post" action="/stats/asns/legit/<%= row['asn'] %>" class="d-inline">
-                    <button type="submit" class="btn btn-outline-primary btn-sm" title="Mark as legit"><i class="bi bi-check-lg"></i></button>
+                    <button type="submit" class="btn btn-outline-primary btn-sm" title="<%= t('stats.asns.mark_legit') %>"><i class="bi bi-check-lg"></i></button>
                   </form>
                 </td>
               </tr>
@@ -90,20 +90,20 @@
       </table>
     </div>
   <% else %>
-    <p class="text-body-secondary">No ASNs above threshold in the last <%= pluralize(@hours, 'hour') %></p>
+    <p class="text-body-secondary"><%= t('stats.asns.none_above_threshold', count: @hours) %></p>
   <% end %>
 
   <% if @rule %>
-    <h4 class="mt-4 text-center">Blocked ASNs</h4>
+    <h4 class="mt-4 text-center"><%= t('stats.asns.blocked_asns') %></h4>
     <% if @blocked_asns.any? %>
       <div class="table-responsive">
         <table class="table table-hover table-sm">
           <thead>
             <tr>
-              <th style="width: 7em">ASN</th>
-              <th>Name</th>
-              <th style="width: 8em">Country</th>
-              <th style="width: 5em">Bot %</th>
+              <th style="width: 7em"><%= t('stats.asns.asn') %></th>
+              <th><%= t('stats.asns.name') %></th>
+              <th style="width: 8em"><%= t('stats.asns.country') %></th>
+              <th style="width: 5em"><%= t('stats.asns.bot_pct') %></th>
               <th style="width: 4em"></th>
             </tr>
           </thead>
@@ -117,7 +117,7 @@
               <td<%== bp ? " style=\"color: #{bp[:bot] >= 60 ? 'var(--color-red-500)' : bp[:bot] >= 30 ? 'var(--color-orange-500)' : 'var(--theme-500)'}\"" : '' %>><%== bp ? "#{bp[:bot]}%" : '&ndash;' %></td>
                   <td>
                     <form method="post" action="/stats/asns/unblock/<%= asn %>" class="d-inline">
-                      <button type="submit" class="btn btn-outline-primary btn-sm" title="Unblock"><i class="bi bi-shield-x"></i></button>
+                      <button type="submit" class="btn btn-outline-primary btn-sm" title="<%= t('stats.asns.unblock') %>"><i class="bi bi-shield-x"></i></button>
                     </form>
                   </td>
                 </tr>
@@ -126,21 +126,21 @@
           </table>
         </div>
       <% else %>
-        <p class="text-body-secondary">No blocked ASNs</p>
+        <p class="text-body-secondary"><%= t('stats.asns.no_blocked') %></p>
       <% end %>
     <% else %>
-      <div class="alert alert-danger">Could not fetch rule from Cloudflare API.</div>
+      <div class="alert alert-danger"><%= t('stats.asns.rule_fetch_failed') %></div>
     <% end %>
 
     <% if @legit_asns.any? %>
-      <h4 class="mt-4 text-center">Legit ASNs</h4>
+      <h4 class="mt-4 text-center"><%= t('stats.asns.legit_asns') %></h4>
       <div class="table-responsive">
         <table class="table table-hover table-sm">
           <thead>
             <tr>
-              <th style="width: 7em">ASN</th>
-              <th>Name</th>
-              <th style="width: 8em">Country</th>
+              <th style="width: 7em"><%= t('stats.asns.asn') %></th>
+              <th><%= t('stats.asns.name') %></th>
+              <th style="width: 8em"><%= t('stats.asns.country') %></th>
               <th style="width: 4em"></th>
             </tr>
           </thead>
@@ -152,7 +152,7 @@
                 <td><%= @asn_countries[asn] %></td>
                 <td>
                   <form method="post" action="/stats/asns/legit/<%= asn %>" class="d-inline">
-                    <button type="submit" class="btn btn-outline-danger btn-sm" title="Remove from legit"><i class="bi bi-x-lg"></i></button>
+                    <button type="submit" class="btn btn-outline-danger btn-sm" title="<%= t('stats.asns.remove_from_legit') %>"><i class="bi bi-x-lg"></i></button>
                   </form>
                 </td>
               </tr>
