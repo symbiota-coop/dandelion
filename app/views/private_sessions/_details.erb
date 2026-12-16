@@ -4,7 +4,7 @@
 </div>
 <%# Below 576px, Edit is here, under the badges, rather than beside the title (on its page and in #modal) %>
 <% if private_session_admin?(private_session) %>
-  <a class="btn btn-sm btn-outline-primary d-sm-none mb-3" href="<%= private_session.path %>/edit" data-open-in-modal data-modal-size="lg"><i class="bi bi-pencil"></i> Edit</a>
+  <a class="btn btn-sm btn-outline-primary d-sm-none mb-3" href="<%= private_session.path %>/edit" data-open-in-modal data-modal-size="lg"><i class="bi bi-pencil"></i> <%= t('private_sessions._details.edit') %></a>
 <% end %>
 
 <% if private_session.description.present? %>
@@ -15,7 +15,7 @@
 
 <% if private_session.how_to_book.present? %>
   <div id="how-to-book" class="mt-4">
-    <h3 class="heading-rule">How to book</h3>
+    <h3 class="heading-rule"><%= t('private_sessions._details.how_to_book') %></h3>
     <div class="wysiwyg readable"><%== Sanitize.fragment(Rinku.auto_link(private_session.how_to_book), Sanitize::Config::DANDELION) %></div>
   </div>
 <% end %>

@@ -1,16 +1,16 @@
 <% if private_session.secret %>
-  <span class="badge text-bg-warning">Secret</span>
+  <span class="badge text-bg-warning"><%= t('private_sessions._badges.secret') %></span>
 <% end %>
 <% if private_session.group_size_label %>
   <span class="badge text-bg-secondary"><%= private_session.group_size_label %></span>
 <% end %>
 <%# Where it's offered says it's in person, so In person shows only without a location; offered both ways, one badge %>
 <% if private_session.location.present? %>
-  <span class="badge text-bg-secondary"><i class="bi bi-geo-alt-fill"></i> <%= private_session.location %><% if private_session.online? %> &amp; Online<% end %></span>
+  <span class="badge text-bg-secondary"><i class="bi bi-geo-alt-fill"></i> <% if private_session.online? %><%= t('private_sessions._badges.location_and_online', location: private_session.location) %><% else %><%= private_session.location %><% end %></span>
 <% elsif private_session.in_person? %>
-  <span class="badge text-bg-secondary">In person<% if private_session.online? %> &amp; Online<% end %></span>
+  <span class="badge text-bg-secondary"><%= private_session.online? ? t('private_sessions._badges.in_person_and_online') : t('private_sessions._badges.in_person') %></span>
 <% elsif private_session.online? %>
-  <span class="badge text-bg-secondary">Online</span>
+  <span class="badge text-bg-secondary"><%= t('private_sessions._badges.online') %></span>
 <% end %>
 <% if private_session.duration_min %>
   <span class="badge text-bg-secondary"><%= private_session.duration_label %></span>
@@ -19,7 +19,7 @@
   <span class="badge text-bg-secondary"><%= price_label %></span>
 <% end %>
 <% if private_session.vouches_count.to_i > 0 %>
-  <span class="badge text-bg-secondary" data-bs-toggle="tooltip" title="Vouched for by <%= pluralize(private_session.vouches_count, 'person') %>"><i class="bi bi-patch-check-fill"></i> <%= private_session.vouches_count %></span>
+  <span class="badge text-bg-secondary" data-bs-toggle="tooltip" title="<%= t('private_sessions._badges.vouched_by', count: private_session.vouches_count) %>"><i class="bi bi-patch-check-fill"></i> <%= private_session.vouches_count %></span>
 <% end %>
 <% private_session.tags.each do |tag_name| %>
   <a class="badge text-bg-primary text-decoration-none"<% if defined?(target) && target %> target="<%= target %>"<% end %> href="/private_sessions?<%= Rack::Utils.build_query(tag: tag_name) %>"><%= tag_name %></a>
