@@ -1,7 +1,7 @@
 <table class="table table-hr">
   <% if @organisation.website %>
     <tr>
-      <td>Website</td>
+      <td><%= t('organisations._table.website') %></td>
       <td>
         <a target="_blank" href="<%= @organisation.website %>"><%= @organisation.website %></a>
       </td>
@@ -9,7 +9,7 @@
   <% end %>
   <% if @organisation.location %>
     <tr>
-      <td>Location</td>
+      <td><%= t('organisations._table.location') %></td>
       <td>
         <a target="_blank" href="https://www.google.com/maps?q=<%= @organisation.location %>"><%= @organisation.location %></a>
       </td>
@@ -17,7 +17,7 @@
   <% end %>
   <% if organisation_admin? || @organisation.admins.exists? %>
     <tr>
-      <td>Admins</td>
+      <td><%= t('organisations._table.admins') %></td>
       <td>
         <div data-pagelet-url="/o/<%= @organisation.slug %>/organisationships/admins">
           <%= partial :'organisations/admins_box' %>

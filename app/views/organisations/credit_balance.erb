@@ -1,7 +1,6 @@
 <%= partial :'organisations/nav', locals: { organisation: @organisation } %>
 <h1 class="mb-3">
-  <a href="/u/<%= @organisationship.account.username %>"><%= @organisationship.account.name %></a>'s credit balance
-  at <%= @organisation.name %>
+  <%= t('organisations.credit_balance.heading_html', username: @organisationship.account.username, name: @organisationship.account.name, organisation: @organisation.name) %>
 </h1>
 <p class="lead">
   <span class="badge text-bg-primary"><%= m @organisationship.credit_balance, @organisation.currency %></span>

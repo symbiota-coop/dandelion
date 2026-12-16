@@ -1,8 +1,7 @@
 <%= partial :'organisations/nav', locals: { organisation: @organisation } %>
 
 <p class="readable">
-  Add one iCal URL per line from Luma, Google Calendar, Outlook, or iCloud. After you save, Dandelion imports upcoming events and keeps them in sync.
-  <a target="_blank" href="/docs/organisations#ical-sync">Read more</a>
+  <%= t('organisations.calendar_import.intro_html') %>
 </p>
 
 <% if @organisation.errors.exists? %>
@@ -19,7 +18,7 @@
   <%= f.text_area_block :calendar_import_urls %>
   <% if @organisation.calendar_import_last_synced_at %>
     <div class="field-note mb-3">
-      Last synced on <%= @organisation.calendar_import_last_synced_at.strftime('%d %b %Y %H:%M %Z') %>
+      <%= t('organisations.calendar_import.last_synced', time: @organisation.calendar_import_last_synced_at.strftime('%d %b %Y %H:%M %Z')) %>
       <% feeds = @organisation.calendar_import_feeds_in_url_order %>
       <% if feeds.any? %>
         <ul class="mb-0 mt-1">
@@ -47,5 +46,5 @@
       <% end %>
     </div>
   <% end %>
-  <%= f.submit_block button_text: 'Save and sync' %>
+  <%= f.submit_block button_text: t('organisations.calendar_import.save_and_sync') %>
 <% end %>

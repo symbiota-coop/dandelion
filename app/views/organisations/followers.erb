@@ -5,19 +5,19 @@
   <% form_tag '', method: 'get', class: 'submitOnChange searchForm mb-0 mb-lg-3' do %>
     <div class="row gx-2 align-items-end">
       <div class="form-group col-12 col-sm-auto">
-        <label>Search people</label>
+        <label><%= t('organisations.followers.search_people') %></label>
         <%= text_field_tag :q, class: 'form-control', value: params[:q] %>
       </div>
       <div class="form-group col-12 col-sm-auto">
-        <label for="monthly_donor">Monthly donor</label>
-        <%= select_tag :monthly_donor, options: [['', ''], %w[All All]] + Organisationship.monthly_donation_methods.compact_blank.map { |m| [m, m] } + [%w[None None]], selected: params[:monthly_donor], id: 'monthly_donor', class: 'form-select' %>
+        <label for="monthly_donor"><%= t('organisations.followers.monthly_donor') %></label>
+        <%= select_tag :monthly_donor, options: [['', ''], [t('organisations.followers.all'), 'All']] + Organisationship.monthly_donation_methods.compact_blank.map { |m| [m, m] } + [[t('organisations.followers.none'), 'None']], selected: params[:monthly_donor], id: 'monthly_donor', class: 'form-select' %>
       </div>
-      <%= checkbox 'Connected to Stripe', form_group_class: 'col-12 col-sm-auto' %>
-      <%= checkbox 'Subscribed to mailer', form_group_class: 'col-12 col-sm-auto' %>
-      <%= checkbox 'Admin', form_group_class: 'col-12 col-sm-auto' %>
-      <%= checkbox 'Event manager', form_group_class: 'col-12 col-sm-auto' %>
+      <%= checkbox t('organisations.followers.connected_to_stripe'), slug: 'connected_to_stripe', form_group_class: 'col-12 col-sm-auto' %>
+      <%= checkbox t('organisations.followers.subscribed_to_mailer'), slug: 'subscribed_to_mailer', form_group_class: 'col-12 col-sm-auto' %>
+      <%= checkbox t('organisations.followers.admin'), slug: 'admin', form_group_class: 'col-12 col-sm-auto' %>
+      <%= checkbox t('organisations.followers.event_manager'), slug: 'event_manager', form_group_class: 'col-12 col-sm-auto' %>
       <div class="form-group col-12 col-sm-auto">
-        <%= submit_tag 'Search', class: 'btn btn-primary mb-0' %>
+        <%= submit_tag t('organisations.followers.search'), class: 'btn btn-primary mb-0' %>
       </div>
     </div>
   <% end %>
@@ -28,16 +28,16 @@
   <a class="btn btn-primary" href="javascript:;" onclick="
           alert('CSV, two columns, with headers: name, email');
           $('#member-upload').show().find('input').click()
-         ">Upload CSV</a>
-  <a class="btn btn-primary" data-method="post" href="/o/<%= @organisation.slug %>/followers/csv">Download CSV</a>
-  <a class="btn btn-primary" href="javascript:;" onclick="$(this).hide();$('#add-follower-form').show().find('input[name=email]').focus()"><i class="bi bi-plus-lg"></i> Add a follower</a>
+         "><%= t('organisations.followers.upload_csv') %></a>
+  <a class="btn btn-primary" data-method="post" href="/o/<%= @organisation.slug %>/followers/csv"><%= t('organisations.followers.download_csv') %></a>
+  <a class="btn btn-primary" href="javascript:;" onclick="$(this).hide();$('#add-follower-form').show().find('input[name=email]').focus()"><i class="bi bi-plus-lg"></i> <%= t('organisations.followers.add_a_follower') %></a>
 </div>
 
 <div class="mb-3">
   <% form_tag "/o/#{@organisation.slug}/add_follower", style: 'display: none', id: 'add-follower-form' do %>
     <div class="input-group d-inline-flex w-auto">
-      <%= email_field_tag :email, class: 'form-control', placeholder: 'Email', 'aria-label': 'Email' %>
-      <%= submit_tag 'Add follower', class: 'btn btn-primary' %>
+      <%= email_field_tag :email, class: 'form-control', placeholder: t('organisations.followers.email'), 'aria-label': t('organisations.followers.email') %>
+      <%= submit_tag t('organisations.followers.add_follower'), class: 'btn btn-primary' %>
     </div>
   <% end %>
 
@@ -56,15 +56,15 @@
   <table class="table">
     <thead>
       <tr>
-        <th>Name</th>
-        <th style="min-width: 8em">Monthly donation</th>
-        <th>Activities</th>
-        <th>Local groups</th>
-        <th>Subscribed</th>
-        <th>Event manager</th>
-        <th>Credit balance</th>
-        <th>Following since</th>
-        <th>Notes</th>
+        <th><%= t('organisations.followers.name') %></th>
+        <th style="min-width: 8em"><%= t('organisations.followers.monthly_donation') %></th>
+        <th><%= t('organisations.followers.activities') %></th>
+        <th><%= t('organisations.followers.local_groups') %></th>
+        <th><%= t('organisations.followers.subscribed') %></th>
+        <th><%= t('organisations.followers.event_manager') %></th>
+        <th><%= t('organisations.followers.credit_balance') %></th>
+        <th><%= t('organisations.followers.following_since') %></th>
+        <th><%= t('organisations.followers.notes') %></th>
         <th></th>
       </tr>
     </thead>
@@ -110,7 +110,7 @@
         </div>
       </td>
       <td>
-        <a data-method="post" data-confirm="Are you sure you want to remove this person from this organisation?" class="btn btn-danger btn-sm" href="/organisationships/<%= organisationship.id %>/destroy"><i class="bi bi-x-lg"></i></a>
+        <a data-method="post" data-confirm="<%= t('organisations.followers.remove_confirm') %>" class="btn btn-danger btn-sm" href="/organisationships/<%= organisationship.id %>/destroy"><i class="bi bi-x-lg"></i></a>
       </td>
     </tr>
     <% } %>

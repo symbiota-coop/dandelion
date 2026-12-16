@@ -28,7 +28,7 @@
   <p>
     <a target="_blank" href="/docs/organisations">
       <i class="bi bi-question-circle-fill"></i>
-      Need support? Check out the docs
+      <%= t('organisations.build.need_support') %>
     </a>
   </p>
 <% end %>
@@ -68,14 +68,14 @@
   <% if @organisation.persisted? %>
     <div class="nav-wrapper">
       <ul id="organisation-build-nav" class="nav nav-tabs" role="tablist">
-        <li role="presentation" class="nav-item"><a class="nav-link <%= 'active' unless params[:created] %>" href="#tab-basics" role="tab" data-bs-toggle="tab">Basics</a></li>
-        <li role="presentation" class="nav-item"><a class="nav-link <%= 'active' if params[:created] %>" href="#tab-payments" role="tab" data-bs-toggle="tab">Payments</a></li>
-        <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-emails" role="tab" data-bs-toggle="tab">Emails</a></li>
-        <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-mailgun" role="tab" data-bs-toggle="tab">Mailgun</a></li>
-        <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-analytics" role="tab" data-bs-toggle="tab">Analytics</a></li>
-        <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-everything-else" role="tab" data-bs-toggle="tab">Everything else</a></li>
+        <li role="presentation" class="nav-item"><a class="nav-link <%= 'active' unless params[:created] %>" href="#tab-basics" role="tab" data-bs-toggle="tab"><%= t('organisations.build.tab_basics') %></a></li>
+        <li role="presentation" class="nav-item"><a class="nav-link <%= 'active' if params[:created] %>" href="#tab-payments" role="tab" data-bs-toggle="tab"><%= t('organisations.build.tab_payments') %></a></li>
+        <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-emails" role="tab" data-bs-toggle="tab"><%= t('organisations.build.tab_emails') %></a></li>
+        <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-mailgun" role="tab" data-bs-toggle="tab"><%= t('organisations.build.tab_mailgun') %></a></li>
+        <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-analytics" role="tab" data-bs-toggle="tab"><%= t('organisations.build.tab_analytics') %></a></li>
+        <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-everything-else" role="tab" data-bs-toggle="tab"><%= t('organisations.build.tab_everything_else') %></a></li>
         <% if Padrino.env == :development || @organisation.experimental? %>
-          <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-experimental" role="tab" data-bs-toggle="tab">Experimental</a></li>
+          <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-experimental" role="tab" data-bs-toggle="tab"><%= t('organisations.build.tab_experimental') %></a></li>
         <% end %>
       </ul>
     </div>
@@ -83,7 +83,7 @@
   <div class="container">
 
     <% if @organisation.new_record? && current_account.organisations(true).empty? %>
-      <%= partial :onboarding_callout, locals: { step: 1, organisation: nil, title: "Let's create your first organisation", text: 'All events on Dandelion exist under an organisation. Enter the organisation name and customise the URL.' } %>
+      <%= partial :onboarding_callout, locals: { step: 1, organisation: nil, title: t('organisations.build.onboarding_create_title'), text: t('organisations.build.onboarding_create_text') } %>
     <% end %>
 
     <div class="tab-content <%= 'mt-3' if @organisation.persisted? %>">
@@ -102,11 +102,11 @@
       <% if @organisation.persisted? %>
         <div role="tabpanel" class="tab-pane <%= 'active' if params[:created] %>" id="tab-payments">
           <% if params[:created] %>
-            <%= partial :onboarding_callout, locals: { step: 2, organisation: @organisation, title: 'Set up payments', text: 'To accept payments, add details for Stripe or another payment processor.' } %>
+            <%= partial :onboarding_callout, locals: { step: 2, organisation: @organisation, title: t('organisations.build.onboarding_payments_title'), text: t('organisations.build.onboarding_payments_text') } %>
           <% else %>
             <% if !@organisation.payment_method? %>
               <div class="alert alert-warning">
-                <p class="m-0"><i class="bi bi-exclamation-triangle-fill"></i> To accept payments, you must add details for at least one payment processor.</p>
+                <p class="m-0"><i class="bi bi-exclamation-triangle-fill"></i> <%= t('organisations.build.payment_required') %></p>
               </div>
             <% end %>
           <% end %>
@@ -146,7 +146,7 @@
               $('label[for$="_email_greeting"], label[for$="_email_body"]').hide()
             })
           </script>
-          <p>Magic tags: <%== EmailFields::MAGIC_TAGS.map { |t| "<code>[#{t}]</code>" }.join(', ') %></p>
+          <p><%= t('organisations.build.magic_tags') %> <%== EmailFields::MAGIC_TAGS.map { |t| "<code>[#{t}]</code>" }.join(', ') %></p>
           <%= f.text_block :ticket_email_title %>
           <%= f.wysiwyg_block :ticket_email_greeting %>
           <%= f.text_block :recording_email_title %>
@@ -166,13 +166,10 @@
           <% if !@organisation.mailgun_enabled? %>
             <div class="alert alert-warning">
               <p>
-                If you'd like to use Dandelion's mailer to email everyone following your organisation,
-                or people following your organisation's activities and local groups,
-                you'll need to link a <a href="https://www.mailgun.com/pricing/">paid Mailgun account</a>
-                (from $15/month for 10,000 emails).
+                <%= t('organisations.build.mailgun_link_html') %>
               </p>
               <p class="m-0">
-                (We offer a free gift of 1 email per month for up to <%= ENV['MAILGUN_FREE_SUBSCRIBER_LIMIT'].to_i %> subscribers, and you can always email event attendees even without providing these details.)
+                <%= t('organisations.build.mailgun_free_gift', limit: ENV['MAILGUN_FREE_SUBSCRIBER_LIMIT'].to_i) %>
               </p>
             </div>
           <% end %>
@@ -216,7 +213,7 @@
           <%= f.check_box_block :allow_event_submissions %>
           <%= f.check_box_block :hide_ticket_revenue %>
           <% unless @organisation.no_referrer %>
-            <%= f.lookup_block :referrer_id, lookup_url: '/accounts.json', placeholder: 'Search accounts', selected_link: (%(<a class="d-inline-block mt-1" target="_blank" href="/u/#{@organisation.referrer.username}">View account</a>) if @organisation.referrer) %>
+            <%= f.lookup_block :referrer_id, lookup_url: '/accounts.json', placeholder: t('organisations.build.search_accounts'), selected_link: (%(<a class="d-inline-block mt-1" target="_blank" href="/u/#{@organisation.referrer.username}">#{t('organisations.build.view_account')}</a>) if @organisation.referrer) %>
           <% end %>
         </div>
         <% if Padrino.env == :development || @organisation.experimental? %>
@@ -231,7 +228,7 @@
       <% end %>
     </div>
     <div class="ms-3">
-      <%= f.submit_block button_text: (@organisation.persisted? ? 'Update organisation' : 'Save and continue') %>
+      <%= f.submit_block button_text: (@organisation.persisted? ? t('organisations.build.update') : t('organisations.build.save_and_continue')) %>
     </div>
   </div>
 <% end %>

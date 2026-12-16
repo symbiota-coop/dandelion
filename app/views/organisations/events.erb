@@ -5,7 +5,7 @@
 <% unless params[:minimal] %>
   <%= partial :'organisations/nav', locals: { organisation: @organisation } %>
   <h1>
-    <a href="/o/<%= @organisation.slug %>"><%= @organisation.name %></a>'s events
+    <%= t('organisations.events.heading_html', slug: @organisation.slug, name: @organisation.name) %>
   </h1>
   <% if current_account %>
     <div class="d-inline-block" data-pagelet-url="/o/<%= @organisation.slug %>/organisationship?membership_toggle=1&create_event=1">

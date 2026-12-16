@@ -1,0 +1,91 @@
+en:
+  organisations:
+    _subscribed:
+      subscribed: Subscribed
+    _table:
+      website: Website
+      location: Location
+      admins: Admins
+    activities:
+      title: Activities
+    atproto_connect:
+      intro_html: By default, Dandelion publishes events to ATProto under <a href="https://www.atproto-browser.dev/at/did:plc:l4fwwgqgc5gdvtebisdumf4x" target="_blank">@dandelion.events</a>.
+      connect_own: Here you can connect your organisation's Bluesky/ATProto account to publish events to ATProto under your own identity.
+      connected_as_html: Connected as <a href="%{url}" target="_blank">@%{handle}</a>
+      disconnect: Disconnect
+      handle_placeholder: yourhandle.bsky.social
+      password_placeholder: xxxx-xxxx-xxxx-xxxx
+      not_login_password_html: This is not your Bluesky login password. <a href="https://bsky.app/settings/app-passwords" target="_blank">Create an App Password</a> (the password name is unimportant)
+      connect: Connect
+    banned_emails:
+      intro: Prevent the following email addresses from purchasing tickets to your events. One email address per line.
+    build:
+      need_support: Need support? Check out the docs
+      tab_basics: Basics
+      tab_payments: Payments
+      tab_emails: Emails
+      tab_mailgun: Mailgun
+      tab_analytics: Analytics
+      tab_everything_else: Everything else
+      tab_experimental: Experimental
+      onboarding_create_title: Let's create your first organisation
+      onboarding_create_text: All events on Dandelion exist under an organisation. Enter the organisation name and customise the URL.
+      onboarding_payments_title: Set up payments
+      onboarding_payments_text: To accept payments, add details for Stripe or another payment processor.
+      payment_required: To accept payments, you must add details for at least one payment processor.
+      magic_tags: "Magic tags:"
+      mailgun_link_html: If you'd like to use Dandelion's mailer to email everyone following your organisation, or people following your organisation's activities and local groups, you'll need to link a <a href="https://www.mailgun.com/pricing/">paid Mailgun account</a> (from $15/month for 10,000 emails).
+      mailgun_free_gift: "(We offer a free gift of 1 email per month for up to %{limit} subscribers, and you can always email event attendees even without providing these details.)"
+      search_accounts: Search accounts
+      view_account: View account
+      update: Update organisation
+      save_and_continue: Save and continue
+    calendar_import:
+      intro_html: Add one iCal URL per line from Luma, Google Calendar, Outlook, or iCloud. After you save, Dandelion imports upcoming events and keeps them in sync. <a target="_blank" href="/docs/organisations#ical-sync">Read more</a>
+      last_synced: Last synced on %{time}
+      save_and_sync: Save and sync
+    contribute:
+      suggested_contributions: Suggested contributions
+      event: Event
+      suggested_contribution: Suggested contribution
+      promotion_fee: Promotion fee
+      capped: Capped
+      contributions: Contributions
+      date: Date
+      amount: Amount
+    credit_balance:
+      heading_html: <a href="/u/%{username}">%{name}</a>'s credit balance at %{organisation}
+    delete:
+      instructions: To delete the organisation, type the organisation's name (%{name}) into the box below and click 'Delete organisation'.
+      name_label: Organisation name
+      submit: Delete organisation
+    emails:
+      link_mailgun_html: <a href="/o/%{slug}/edit#tab-mailgun">Link a Mailgun account</a> to enable welcome emails.
+      welcome_followers: Welcome for followers
+      welcome_monthly: Welcome for monthly donors
+    events:
+      heading_html: <a href="/o/%{slug}">%{name}</a>'s events
+    followers:
+      search_people: Search people
+      monthly_donor: Monthly donor
+      all: All
+      none: None
+      connected_to_stripe: Connected to Stripe
+      subscribed_to_mailer: Subscribed to mailer
+      admin: Admin
+      event_manager: Event manager
+      search: Search
+      upload_csv: Upload CSV
+      download_csv: Download CSV
+      add_a_follower: Add a follower
+      email: Email
+      add_follower: Add follower
+      name: Name
+      monthly_donation: Monthly donation
+      activities: Activities
+      local_groups: Local groups
+      subscribed: Subscribed
+      credit_balance: Credit balance
+      following_since: Following since
+      notes: Notes
+      remove_confirm: Are you sure you want to remove this person from this organisation?

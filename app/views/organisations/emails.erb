@@ -2,7 +2,7 @@
 
 <% if !@organisation.mailgun_api_key %>
   <div class="alert alert-warning">
-    <a href="/o/<%= @organisation.slug %>/edit#tab-mailgun">Link a Mailgun account</a> to enable welcome emails.
+    <%= t('organisations.emails.link_mailgun_html', slug: @organisation.slug) %>
   </div>
 <% end %>
 
@@ -11,12 +11,12 @@
     <ul class="nav nav-tabs" role="tablist">
       <li class="nav-item">
         <a class="nav-link active" id="follower-tab" data-bs-toggle="tab" href="#follower" role="tab">
-          Welcome for followers
+          <%= t('organisations.emails.welcome_followers') %>
         </a>
       </li>
       <li class="nav-item">
         <a class="nav-link" id="monthly-tab" data-bs-toggle="tab" href="#monthly" role="tab">
-          Welcome for monthly donors
+          <%= t('organisations.emails.welcome_monthly') %>
         </a>
       </li>
     </ul>
