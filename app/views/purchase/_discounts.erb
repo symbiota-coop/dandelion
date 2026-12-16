@@ -64,15 +64,15 @@
     <td></td>
     <td></td>
     <td>
-      <strong>Apply a code</strong>
+      <strong><%= t('purchase._discounts.apply_a_code') %></strong>
       <% if discount_code %>
         <div class="input-group my-1">
           <%= text_field_tag :discount_code_display, id: 'discount_code_display', class: 'form-control', style: 'width: 5em', disabled: true, value: params[:discount_code].upcase %>
           <%= hidden_field_tag :applied_discount_code, id: 'applied_discount_code', value: discount_code.code %>
-          <button class="btn btn-outline-secondary" type="button" onclick="applyDiscountCode(null)">Remove</button>
+          <button class="btn btn-outline-secondary" type="button" onclick="applyDiscountCode(null)"><%= t('purchase._discounts.remove') %></button>
         </div>
         <% if discount_code.percentage_discount %>
-          <strong>Discount applied</strong>
+          <strong><%= t('purchase._discounts.discount_applied') %></strong>
           <div class="input-group my-1">
             <%= number_field_tag :percentage_discount, id: 'percentage_discount', class: 'form-control', style: 'width: 5em', disabled: true, value: discount_code.percentage_discount %>
             <span class="py-0 input-group-text">%</span>
@@ -82,15 +82,15 @@
         <% if params[:discount_code] %>
           <div class="alert alert-danger my-1">
             <% if discount_code_used_up %>
-              <p class="mb-0">The code you entered has been used up</p>
+              <p class="mb-0"><%= t('purchase._discounts.code_used_up') %></p>
             <% else %>
-              <p class="mb-0">The code you entered is not valid</p>
+              <p class="mb-0"><%= t('purchase._discounts.code_not_valid') %></p>
             <% end %>
           </div>
         <% end %>
         <div class="input-group my-1">
           <%= text_field_tag :discount_code, id: 'discount_code', class: 'form-control', style: 'width: 5em' %>
-          <button class="btn btn-outline-secondary" type="button" onclick="applyDiscountCode($('#discount_code').val())">Apply</button>
+          <button class="btn btn-outline-secondary" type="button" onclick="applyDiscountCode($('#discount_code').val())"><%= t('purchase._discounts.apply') %></button>
         </div>
       <% end %>
     </td>
@@ -101,7 +101,7 @@
   <% if @event.no_discounts %>
     <tr>
       <td colspan="3" class="text-body-secondary">
-        Membership discounts do not apply to this event.
+        <%= t('purchase._discounts.no_membership_discounts') %>
       </td>
     </tr>
   <% else %>
@@ -109,7 +109,7 @@
       <td></td>
       <td></td>
       <td>
-        <strong><%= organisationship_for_discount.organisation_tier.name %> discount</strong>
+        <strong><%= t('purchase._discounts.tier_discount', name: organisationship_for_discount.organisation_tier.name) %></strong>
         <div class="input-group my-1">
           <%= number_field_tag :discount, id: 'discount', class: 'form-control', style: 'width: 5em', disabled: true, value: organisationship_for_discount.monthly_donor_discount %>
           <span class="py-0 input-group-text">%</span>

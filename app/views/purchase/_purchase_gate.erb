@@ -1,35 +1,35 @@
 <% restriction = @event.booking_restriction(current_account) { event_admin? } %>
 <% if restriction == :monthly_donors_only %>
   <div class="card">
-    <h3 class="card-header text-bg-primary"><%= @event.select_tickets_title || 'Select tickets' %></h3>
+    <h3 class="card-header text-bg-primary"><%= @event.select_tickets_title || t('purchase._purchase_gate.select_tickets') %></h3>
     <div class="card-body">
       <p class="lead mb-0">
+        <% organisation_link = link_to(@event.organisation.name, "/o/#{@event.organisation.slug}") %>
         <% if current_account %>
-          You must be a monthly donor to
+          <%= t('purchase._purchase_gate.monthly_donors_html', link: organisation_link) %>
         <% else %>
-          You must be signed in and a monthly donor to
+          <%= t('purchase._purchase_gate.monthly_donors_signed_out_html', link: organisation_link) %>
         <% end %>
-        <a href="/o/<%= @event.organisation.slug %>"><%= @event.organisation.name %></a> to book tickets to this event.
-        <% if !current_account %><a href="/accounts/sign_in">Sign in</a> &middot;<% end %>
+        <% if !current_account %><a href="/accounts/sign_in"><%= t('purchase._purchase_gate.sign_in') %></a> &middot;<% end %>
         <% if @event.organisation.become_a_member_url %>
-          <a href="<%= @event.organisation.become_a_member_url %>">Become a Member</a>
+          <a href="<%= @event.organisation.become_a_member_url %>"><%= t('purchase._purchase_gate.become_a_member') %></a>
         <% end %>
       </p>
     </div>
   </div>
 <% elsif restriction == :members_only %>
   <div class="card">
-    <h3 class="card-header text-bg-primary"><%= @event.select_tickets_title || 'Select tickets' %></h3>
+    <h3 class="card-header text-bg-primary"><%= @event.select_tickets_title || t('purchase._purchase_gate.select_tickets') %></h3>
     <div class="card-body">
       <p class="lead mb-0">
+        <% activity_link = link_to(@event.activity.name, @event.activity.path) %>
         <% if current_account %>
-          You must be a member of the
+          <%= t('purchase._purchase_gate.members_only_html', link: activity_link) %>
         <% else %>
-          You must be signed in and a member of the
+          <%= t('purchase._purchase_gate.members_only_signed_out_html', link: activity_link) %>
         <% end %>
-        <a href="<%= @event.activity.path %>"><%= @event.activity.name %></a> activity to book tickets to this event.
-        <% if !current_account %><a href="/accounts/sign_in">Sign in</a> &middot; <% end %>
-        <a href="<%= @event.activity.path %>/apply">Apply</a>
+        <% if !current_account %><a href="/accounts/sign_in"><%= t('purchase._purchase_gate.sign_in') %></a> &middot; <% end %>
+        <a href="<%= @event.activity.path %>/apply"><%= t('purchase._purchase_gate.apply') %></a>
       </p>
     </div>
   </div>
