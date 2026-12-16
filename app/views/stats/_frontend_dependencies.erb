@@ -2,18 +2,18 @@
   <table id="frontend-deps-table" class="table table-hover">
     <thead>
       <tr>
-        <th>Package</th>
-        <th>Version</th>
-        <th>Major</th>
-        <th>Minor</th>
-        <th>Patch</th>
-        <th>Release date</th>
-        <th>Latest release date</th>
-        <th class="text-end"><span data-bs-toggle="tooltip" title="npm downloads in the last week">Weekly downloads</span></th>
-        <th>Size</th>
-        <th>Description</th>
-        <th>Links</th>
-        <th>Loaded on</th>
+        <th><%= t('stats._frontend_dependencies.package') %></th>
+        <th><%= t('stats._frontend_dependencies.version') %></th>
+        <th><%= t('stats._frontend_dependencies.major') %></th>
+        <th><%= t('stats._frontend_dependencies.minor') %></th>
+        <th><%= t('stats._frontend_dependencies.patch') %></th>
+        <th><%= t('stats._frontend_dependencies.release_date') %></th>
+        <th><%= t('stats._frontend_dependencies.latest_release_date') %></th>
+        <th class="text-end"><span data-bs-toggle="tooltip" title="<%= t('stats._frontend_dependencies.weekly_downloads_tooltip') %>"><%= t('stats._frontend_dependencies.weekly_downloads') %></span></th>
+        <th><%= t('stats._frontend_dependencies.size') %></th>
+        <th><%= t('stats._frontend_dependencies.description') %></th>
+        <th><%= t('stats._frontend_dependencies.links') %></th>
+        <th><%= t('stats._frontend_dependencies.loaded_on') %></th>
       </tr>
     </thead>
     <tbody>
@@ -38,7 +38,7 @@
           <%= partial 'stats/package_info_cells', locals: { package: dep } %>
           <td class="small" data-order="<%= dep[:loaded_on].empty? ? '' : dep[:loaded_on].first %>">
             <% if dep[:loaded_on].empty? %>
-              Every page
+              <%= t('stats._frontend_dependencies.every_page') %>
             <% else %>
               <% dep[:loaded_on].each do |template| %>
                 <code class="d-block"><%= template %></code>

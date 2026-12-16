@@ -2,17 +2,17 @@
   <table id="github-actions-table" class="table table-hover">
     <thead>
       <tr>
-        <th>Action</th>
-        <th>Version</th>
-        <th>Major</th>
-        <th>Minor</th>
-        <th>Patch</th>
-        <th>Release date</th>
-        <th>Latest release date</th>
-        <th class="text-end">Stars</th>
-        <th>Description</th>
-        <th>Links</th>
-        <th>Used in</th>
+        <th><%= t('stats._github_actions.action') %></th>
+        <th><%= t('stats._github_actions.version') %></th>
+        <th><%= t('stats._github_actions.major') %></th>
+        <th><%= t('stats._github_actions.minor') %></th>
+        <th><%= t('stats._github_actions.patch') %></th>
+        <th><%= t('stats._github_actions.release_date') %></th>
+        <th><%= t('stats._github_actions.latest_release_date') %></th>
+        <th class="text-end"><%= t('stats._github_actions.stars') %></th>
+        <th><%= t('stats._github_actions.description') %></th>
+        <th><%= t('stats._github_actions.links') %></th>
+        <th><%= t('stats._github_actions.used_in') %></th>
       </tr>
     </thead>
     <tbody>
@@ -24,7 +24,7 @@
           <td>
             <code><%= action[:version] %></code>
             <% if action[:versions].size > 1 %>
-              <span class="badge text-bg-danger ms-1" data-bs-toggle="tooltip" title="Pinned to <%= action[:versions].join(', ') %> in different files"><%= action[:versions].size %> versions</span>
+              <span class="badge text-bg-danger ms-1" data-bs-toggle="tooltip" title="<%= t('stats._github_actions.versions_tooltip', versions: action[:versions].join(', ')) %>"><%= t('stats._github_actions.versions_badge', count: action[:versions].size) %></span>
             <% end %>
           </td>
           <%= partial 'stats/version_bump_cells', locals: { cells: action[:version_bump_cells] } %>
