@@ -1,6 +1,6 @@
 <div class="mb-3">
   <p>
-    <%= t('stats.sentry_spans.showing_html', spans: tag.strong(@spans.count), files: tag.strong(@span_files_count)) %>
+    <%= t('stats.sentry_spans.showing_html', spans: content_tag(:strong, @spans.count), files: content_tag(:strong, @span_files_count)) %>
   </p>
 </div>
 
