@@ -111,7 +111,6 @@ linters:
       - app/views/organisation_tiers/*
       - app/views/organisations/*
       - app/views/photos/*
-      - app/views/pmails/*
       - app/views/points/*
       - app/views/private_sessions/*
       - app/views/purchase/*

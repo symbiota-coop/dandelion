@@ -1,0 +1,106 @@
+en:
+  pmails:
+    _attachments:
+      copy_url: Copy URL
+      confirm_delete: Are you sure?
+      delete: Delete
+    _block:
+      ago: "%{time} ago"
+    _clicks:
+      link: Link
+      clicks: Clicks
+      desktop: Desktop
+      mobile: Mobile
+      tablet: Tablet
+    _exclude:
+      exclude_event: Exclude people attending an event
+      search_events: Search events
+      exclude_activity: Exclude people attending upcoming events in an activity
+      search_activities: Search activities
+      exclude_local_group: Exclude people in a local group
+      search_local_groups: Search local groups
+    _files:
+      search_files: Search files
+      upload: Upload
+      files_title: "%{name}'s files"
+    _header:
+      sending_completed: Sending completed at %{time}.
+      view_analytics: View analytics on Mailgun
+      delivered_rate: Percentage of sent emails that were delivered.
+      opened_rate: Raw open events over delivered events.
+      unique_opened_rate: Percentage of delivered emails that received a unique open event.
+      clicked_rate: Raw click events over delivered events.
+      unique_clicked_rate: Percentage of delivered emails that received a unique click event.
+      view: View
+      duplicate: Duplicate
+      queued_for_sending: Queued for sending at %{time}
+      will_be_sent: Will be sent at %{time}
+      preview: Preview
+      send_test: Send test to %{email}
+      send: Send
+      confirm_send:
+        one: Are you sure you want to send this mail to %{count} person?
+        other: Are you sure you want to send this mail to %{count} people?
+      send_later: Send later
+    _to:
+      everyone: Everyone in %{name}
+      monthly_donors: Monthly donors
+      not_monthly_donors: People who aren't monthly donors
+      facilitators: Facilitators
+      activity_html: 'Activity: <a href="%{path}">%{name}</a>'
+      activity_tag: An activity tag (no longer available)
+      local_group_html: 'Local group: <a href="%{path}">%{name}</a>'
+      ticket_group_html: 'Ticket group %{group} for <a href="%{path}">%{name}</a>'
+      deleted_group: "[deleted group]"
+      ticket_type_waitlist_html: 'Ticket type waitlist %{ticket_type} for <a href="%{path}">%{name}</a>'
+      deleted_ticket_type: "[deleted ticket type]"
+      all_ticket_type_waitlists_html: 'Ticket type waitlists: <a href="%{path}">%{name}</a>'
+      waitlist_html: 'Waitlist: <a href="%{path}">%{name}</a>'
+      event_html: 'Event: <a href="%{path}">%{name}</a>'
+    _to_options:
+      event: "%{event} (%{when})"
+      waitlist: "Waitlist for %{event} (%{when})"
+      all_ticket_type_waitlists: "Ticket type waitlists for %{event} (%{when})"
+      ticket_type_waitlist: "Ticket type waitlist %{ticket_type} for %{event} (%{when})"
+      ticket_group: "Ticket group %{group} for %{event} (%{when})"
+      deleted_group: "Ticket group [deleted group] for %{event} (%{when})"
+      deleted_ticket_type: "Ticket type waitlist [deleted ticket type] for %{event} (%{when})"
+      everyone: Everyone in %{name}
+      monthly_donors: Monthly donors
+      not_monthly_donors: People who aren't monthly donors
+      facilitators: Facilitators
+      activity: "Activity: %{name}"
+      local_group: "Local group: %{name}"
+    build:
+      people:
+        one: "%{count} person"
+        other: "%{count} people"
+      save_and_continue: Save and continue
+      save: Save
+    pmails:
+      new_message: New message
+      free_gift: You've used your free gift of 1 email per month for up to %{limit} subscribers.
+      link_mailgun: Link a Mailgun account to continue
+      being_sent: Your message is being sent. This may take a few moments.
+      to: To
+      everyone: Everyone in %{name}
+      monthly_donors: Monthly donors
+      not_monthly_donors: People who aren't monthly donors
+      facilitators: Facilitators
+      activities: Activities
+      local_groups: Local groups
+      events: Events
+      waitlists: Waitlists
+      subject: Subject
+      search: Search
+      from: From
+      created_by: Created by
+      status: Status
+      sent: Sent
+      sending: Sending
+      edit: Edit
+      created_at: Created at %{time}
+      last_saved_at: Last saved at %{time}
+      queued_for_sending_at: Queued for sending at %{time}
+      sent_at: Sent at %{time}
+      will_be_sent_at: Will be sent at %{time}

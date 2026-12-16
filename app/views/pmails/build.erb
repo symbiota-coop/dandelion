@@ -36,7 +36,7 @@
     <%= partial :'pmails/exclude', locals: { f: f, organisation: organisation } %>
 
     <% if @pmail.persisted? %>
-      <span class="mb-3 badge text-bg-primary"><%= pluralize(pmail_send_count, 'person') %></span>
+      <span class="mb-3 badge text-bg-primary"><%= t('pmails.build.people', count: pmail_send_count) %></span>
     <% end %>
 
     <%= f.text_block :from %>
@@ -52,7 +52,7 @@
 
     <%= f.text_block :link_params %>
     <% if !@pmail.sent_at %>
-      <%= f.submit_block destroy_url: "/pmails/#{@pmail.id}/destroy?#{@scope}", button_text: @pmail.new_record? ? 'Save and continue' : 'Save' %>
+      <%= f.submit_block destroy_url: "/pmails/#{@pmail.id}/destroy?#{@scope}", button_text: @pmail.new_record? ? t('pmails.build.save_and_continue') : t('pmails.build.save') %>
     <% end %>
 
     <% if organisation %>
