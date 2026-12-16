@@ -30,7 +30,7 @@
     </script>
   <% end %>
   <% unscheduled = timetable.tactivities.includes(:account, attendances: :account).and(space_id: nil); if unscheduled.exists? %>
-  <h3>Unscheduled</h3>
+  <h3><%= t('timetables._timetable.unscheduled') %></h3>
   <div class="row mt-3">
     <% unscheduled.sort_by { |tactivity| -tactivity.attendances.size }.each { |tactivity| %>
     <div class="col-6 col-lg-3 mb-3">
@@ -38,7 +38,7 @@
     </div>
     <% } %>
   </div>
-  <h3>Scheduled</h3>
+  <h3><%= t('timetables._timetable.scheduled') %></h3>
 <% end %>
 <% tactivities_by_tslot_space = timetable.tactivities.includes(:account, attendances: :account).index_by { |t| [t.tslot_id, t.space_id] } %>
 <table class="table table-striped">
@@ -48,7 +48,7 @@
     <td>
       <strong>
         <% if gathering_admin? %>
-          <a data-method="post" class="pagelet-trigger" data-confirm="Delete this space?" href="/g/<%= @gathering.slug %>/spaces/<%= space.id %>/destroy">
+          <a data-method="post" class="pagelet-trigger" data-confirm="<%= t('timetables._timetable.delete_space') %>" href="/g/<%= @gathering.slug %>/spaces/<%= space.id %>/destroy">
             <%= space.name %>
           </a>
         <% else %>
@@ -60,7 +60,7 @@
     <% if gathering_admin? %>
       <td style="width: 1px">
         <% form_tag "/g/#{@gathering.slug}/spaces/create?timetable_id=#{timetable.id}", class: 'form-inline', style: 'display: inline' do %>
-          <%= text_field_tag :name, class: 'form-control', style: 'width: 10em', placeholder: 'New space' %>
+          <%= text_field_tag :name, class: 'form-control', style: 'width: 10em', placeholder: t('timetables._timetable.new_space') %>
         <% end %>
       </td>
     <% end %>
@@ -70,7 +70,7 @@
     <td style="width: 1px">
       <strong>
         <% if gathering_admin? %>
-          <a data-method="post" class="pagelet-trigger" data-confirm="Delete this slot?" href="/g/<%= @gathering.slug %>/tslots/<%= tslot.id %>/destroy">
+          <a data-method="post" class="pagelet-trigger" data-confirm="<%= t('timetables._timetable.delete_slot') %>" href="/g/<%= @gathering.slug %>/tslots/<%= tslot.id %>/destroy">
             <%= tslot.name %>
           </a>
         <% else %>
@@ -96,7 +96,7 @@
     <tr>
       <td>
         <% form_tag "/g/#{@gathering.slug}/tslots/create?timetable_id=#{timetable.id}", class: 'form-inline', style: 'display: inline' do %>
-          <%= text_field_tag :name, class: 'form-control', style: 'width: 10em', placeholder: 'New slot' %>
+          <%= text_field_tag :name, class: 'form-control', style: 'width: 10em', placeholder: t('timetables._timetable.new_slot') %>
         <% end %>
       </td>
       <%# The rest of the row, its spaces' columns and New space's, so the stripe runs the width of the table %>
