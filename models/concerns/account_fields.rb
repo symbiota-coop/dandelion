@@ -68,30 +68,30 @@ module AccountFields
   class_methods do
     def human_attribute_name(attr, options = {})
       {
-        name: 'Full name',
-        image: 'Photo',
-        phone: 'Phone number',
-        unsubscribed: 'Opt out of all emails from Dandelion',
-        unsubscribed_messages: 'Opt out of email notifications of direct messages',
-        unsubscribed_feedback: 'Opt out of requests for feedback',
-        unsubscribed_reminders: 'Opt out of event reminders',
-        hidden: 'Make my profile private and visible only to me',
-        hear_about: 'How did you hear about this event?'
+        name: I18n.t('models.account_fields.attribute_names.name'),
+        image: I18n.t('models.account_fields.attribute_names.image'),
+        phone: I18n.t('models.account_fields.attribute_names.phone'),
+        unsubscribed: I18n.t('models.account_fields.attribute_names.unsubscribed'),
+        unsubscribed_messages: I18n.t('models.account_fields.attribute_names.unsubscribed_messages'),
+        unsubscribed_feedback: I18n.t('models.account_fields.attribute_names.unsubscribed_feedback'),
+        unsubscribed_reminders: I18n.t('models.account_fields.attribute_names.unsubscribed_reminders'),
+        hidden: I18n.t('models.account_fields.attribute_names.hidden'),
+        hear_about: I18n.t('models.account_fields.attribute_names.hear_about')
       }[attr.to_sym] || super
     end
 
     def new_hints
       {
-        location: 'Used for connecting you with events near you. Never displayed publicly without your consent.',
-        date_of_birth: 'Never displayed publicly, though you can choose to show your age.',
-        username: 'Letters, numbers, underscores and periods',
-        phone: 'Enter your phone number with +country code to receive your order confirmation via Signal'
+        location: I18n.t('models.account_fields.hints.location'),
+        date_of_birth: I18n.t('models.account_fields.hints.date_of_birth'),
+        username: I18n.t('models.account_fields.hints.username'),
+        phone: I18n.t('models.account_fields.hints.phone')
       }
     end
 
     def edit_hints
       {
-        password: 'Leave blank to keep existing password'
+        password: I18n.t('models.account_fields.edit_hints.password')
       }.merge(new_hints)
     end
 

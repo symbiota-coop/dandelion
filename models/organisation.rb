@@ -258,45 +258,35 @@ class Organisation
   end
 
   def ticket_email_title_default
-    '[ticket_or_tickets] to [event_name]'
+    I18n.t('models.organisation.ticket_email_title_default')
   end
 
   def ticket_email_greeting_default
-    '<p>Hi [firstname],</p>
-<p>Thanks for booking onto [event_name], [event_when] [at_event_location_if_not_online]. Your [tickets_are] attached.</p>'
+    I18n.t('models.organisation.ticket_email_greeting_default')
   end
 
   def recording_email_title_default
-    'Recording of [event_name]'
+    I18n.t('models.organisation.recording_email_title_default')
   end
 
   def recording_email_greeting_default
-    '<p>Hi [firstname],</p>
-<p>Thanks for purchasing the recording of [event_name], [event_when] [at_event_location_if_not_online].</p>'
+    I18n.t('models.organisation.recording_email_greeting_default')
   end
 
   def reminder_email_title_default
-    'Reminder about [event_name]'
+    I18n.t('models.organisation.reminder_email_title_default')
   end
 
   def reminder_email_body_default
-    %{<p>Hi [firstname],</p>
-  <p>Just a reminder that [event_name] is coming up soon.</p>
-  <p>
-    You should have received a confirmation email with your ticket(s) shortly after purchase. (If you don't see anything in your inbox, please look in your spam folder.)
-  </p>
-  [key_information_again]}
+    I18n.t('models.organisation.reminder_email_body_default')
   end
 
   def feedback_email_title_default
-    'Feedback on [event_name]'
+    I18n.t('models.organisation.feedback_email_title_default')
   end
 
   def feedback_email_body_default
-    '<p>Hi [firstname],</p>
-<p>Thanks for attending [event_name].</p>
-<p>Would you take a minute to <a href="[feedback_url]">visit this page and give us feedback on the event</a>, so that we can keep improving?</p>
-<p>With thanks,<br>[organisation_name]</p>'
+    I18n.t('models.organisation.feedback_email_body_default')
   end
 
   def payment_method?
@@ -365,7 +355,7 @@ class Organisation
       end
     end
 
-    Mailer.deliver(:csv, to: account, subject: 'Dandelion CSV export', attachments: { 'followers.csv' => csv })
+    Mailer.deliver(:csv, to: account, subject: I18n.t('models.organisation.csv_export_subject'), attachments: { 'followers.csv' => csv })
   end
   handle_asynchronously :send_followers_csv
 end

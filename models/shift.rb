@@ -24,7 +24,7 @@ class Shift
       self.membership = nil
     end
 
-    errors.add(:account, 'must be a member of the same gathering') if account && gathering && membership&.gathering_id != gathering_id
+    errors.add(:account, I18n.t('models.shift.account_must_be_a_member_of_the_same')) if account && gathering && membership&.gathering_id != gathering_id
   end
 
   validates_same_parent :role, via: :rota
@@ -62,7 +62,7 @@ class Shift
 
   def self.human_attribute_name(attr, options = {})
     {
-      rslot_id: 'Slot'
+      rslot_id: I18n.t('models.shift.label_rslot_id')
     }[attr.to_sym] || super
   end
 end

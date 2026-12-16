@@ -28,7 +28,7 @@ class Timetable
 
   def self.new_hints
     {
-      scheduling_by_all: 'By default, only admins can schedule activities'
+      scheduling_by_all: I18n.t('models.timetable.new_hint_scheduling_by_all')
     }
   end
 
@@ -38,7 +38,7 @@ class Timetable
 
   def self.human_attribute_name(attr, options = {})
     {
-      scheduling_by_all: 'Allow all members to schedule activities'
+      scheduling_by_all: I18n.t('models.timetable.label_scheduling_by_all')
     }[attr.to_sym] || super
   end
 end

@@ -112,13 +112,13 @@ class Pmail
 
     assign_recipients_from_to_option if to_option
 
-    errors.add(:to_option, 'is not permitted') if (changed & Pmail.recipient_fields).any? && !recipients_admin?(editor || account)
-    errors.add(:event, 'must belong to the same organisation') if event && organisation && event.organisation_id != organisation_id && !Array(event.cohosts_ids_cache).include?(organisation_id)
-    errors.add(:link_params, 'cannot contain spaces') if link_params && link_params.include?(' ')
+    errors.add(:to_option, I18n.t('models.pmail.to_option_is_not_permitted')) if (changed & Pmail.recipient_fields).any? && !recipients_admin?(editor || account)
+    errors.add(:event, I18n.t('models.pmail.event_must_belong_to_the_same_organisation')) if event && organisation && event.organisation_id != organisation_id && !Array(event.cohosts_ids_cache).include?(organisation_id)
+    errors.add(:link_params, I18n.t('models.pmail.link_params_cannot_contain_spaces')) if link_params && link_params.include?(' ')
     # Mails give recipients no token of their own, so a link token in one (pasted from a link in someone's email) signs
     # every recipient in as that person
     %i[body link_params].each do |f|
-      errors.add(f, 'cannot contain a link token (link_token= or sign_in_token=)') if send(f)&.match?(PmailLink::LINK_TOKEN)
+      errors.add(f, I18n.t('models.pmail.cannot_contain_a_link_token_link_token')) if send(f)&.match?(PmailLink::LINK_TOKEN)
     end
   end
 
@@ -149,7 +149,7 @@ class Pmail
       self.mailable = organisation&.events&.find(ticket_type.event_id) if ticket_type
     end
 
-    errors.add(:to_option, 'is invalid') unless mailable
+    errors.add(:to_option, I18n.t('models.pmail.to_option_is_invalid')) unless mailable
   end
 
   def to_selected
@@ -375,10 +375,10 @@ class Pmail
       next if check_already_sent && recipients.include?(account.email)
 
       batch_message.add_recipient(:to, account.email, {
-                                    'firstname' => account.firstname || 'there',
+                                    'firstname' => account.firstname || I18n.t('models.pmail.firstname_fallback'),
                                     'id' => account.id.to_s,
                                     'username' => account.username,
-                                    'view_or_activate' => (account.has_signed_in? ? 'View your profile' : 'Activate your account'),
+                                    'view_or_activate' => (account.has_signed_in? ? I18n.t('models.pmail.view_your_profile') : I18n.t('models.pmail.activate_your_account')),
                                     'org_unsubscribe_token' => account.organisation_unsubscribe_token_for(organisation)
                                   })
     end
@@ -402,7 +402,7 @@ class Pmail
     # Everyone gets the same message, so it's one request to the Signal API rather than one per recipient
     phones = Account.and(:id.in => account_ids, :phone.ne => nil).pluck(:phone)
     pmail_url = "#{ENV['BASE_URI']}/pmails/#{public_id}"
-    message = "New message about #{mailable.name}\n\nView the message '#{subject}' at #{pmail_url}"
+    message = I18n.t('models.pmail.signal_message', name: mailable.name, subject: subject, url: pmail_url)
 
     send_signal_message(phones, message)
   end
@@ -411,11 +411,11 @@ class Pmail
   def duplicate!(account)
     duplicate_to_option = to_option || to_selected
     if duplicate_to_option&.starts_with?('ticket_group:') && !valid_ticket_group_to_option?(duplicate_to_option)
-      errors.add(:base, 'This mail cannot be duplicated because its ticket group no longer exists.')
+      errors.add(:base, I18n.t('models.pmail.base_this_mail_cannot_be_duplicated_because_its'))
       return nil
     end
     if duplicate_to_option&.starts_with?('ticket_type_waitlist:') && !valid_ticket_type_waitlist_to_option?(duplicate_to_option)
-      errors.add(:base, 'This mail cannot be duplicated because its ticket type no longer exists.')
+      errors.add(:base, I18n.t('models.pmail.base_this_mail_cannot_be_duplicated_because_its_x'))
       return nil
     end
 
@@ -454,8 +454,8 @@ class Pmail
   def self.new_hints
     {
       from: "In the form <em>Maria Sabina &lt;maria.sabina@#{ENV['DOMAIN']}&gt;</em>",
-      link_params: 'For example: utm_source=newsletter&utm_medium=email&utm_campaign=launch',
-      preview_text: 'Appears alongside the subject line in some email clients'
+      link_params: I18n.t('models.pmail.new_hint_link_params'),
+      preview_text: I18n.t('models.pmail.new_hint_preview_text')
     }
   end
 
@@ -465,11 +465,11 @@ class Pmail
 
   def self.human_attribute_name(attr, options = {})
     {
-      to_option: 'To',
-      event_id: 'Exclude people attending this event',
-      activity_id: 'Exclude people attending upcoming events in this activity',
-      local_group_id: 'Exclude people in this local group',
-      link_params: 'Parameters to add to links'
+      to_option: I18n.t('models.pmail.label_to_option'),
+      event_id: I18n.t('models.pmail.label_event_id'),
+      activity_id: I18n.t('models.pmail.label_activity_id'),
+      local_group_id: I18n.t('models.pmail.label_local_group_id'),
+      link_params: I18n.t('models.pmail.label_link_params')
     }[attr.to_sym] || super
   end
 end

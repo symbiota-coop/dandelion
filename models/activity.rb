@@ -59,10 +59,10 @@ class Activity
 
   def self.new_hints
     {
-      locked: 'Make the activity visible to admins only',
-      thank_you_message: 'Shown to applicants after they apply',
-      extra_info_for_application_form: 'Shown at the top of the application form',
-      extra_info_for_acceptance_email: 'Included in the email to accepted applicants'
+      locked: I18n.t('models.activity.new_hint_locked'),
+      thank_you_message: I18n.t('models.activity.new_hint_thank_you_message'),
+      extra_info_for_application_form: I18n.t('models.activity.new_hint_extra_info_for_application_form'),
+      extra_info_for_acceptance_email: I18n.t('models.activity.new_hint_extra_info_for_acceptance_email')
     }
   end
 
@@ -141,18 +141,18 @@ class Activity
   handle_asynchronously :sync_activityships
 
   def self.privacies
-    { 'Anyone can join' => 'open', 'People must apply to join' => 'closed', 'Invitation-only' => 'secret' }
+    { I18n.t('models.activity.privacy_open') => 'open', I18n.t('models.activity.privacy_closed') => 'closed', I18n.t('models.activity.privacy_secret') => 'secret' }
   end
 
   def self.human_attribute_name(attr, options = {})
     {
-      privacy: 'Access',
-      email: 'Contact email',
-      slug: 'URL',
-      hide_image: "Don't ask for photo",
-      hide_location: "Don't ask for location",
-      hide_date_of_birth: "Don't ask for date of birth",
-      hide_gender: "Don't ask for gender"
+      privacy: I18n.t('models.activity.label_privacy'),
+      email: I18n.t('models.activity.label_email'),
+      slug: I18n.t('models.activity.label_slug'),
+      hide_image: I18n.t('models.activity.label_hide_image'),
+      hide_location: I18n.t('models.activity.label_hide_location'),
+      hide_date_of_birth: I18n.t('models.activity.label_hide_date_of_birth'),
+      hide_gender: I18n.t('models.activity.label_hide_gender')
     }[attr.to_sym] || super
   end
 
@@ -177,7 +177,7 @@ class Activity
       end
     end
 
-    Mailer.deliver(:csv, to: account, subject: 'Dandelion CSV export', attachments: { 'applications.csv' => csv })
+    Mailer.deliver(:csv, to: account, subject: I18n.t('models.activity.csv_export_subject'), attachments: { 'applications.csv' => csv })
   end
   handle_asynchronously :send_applications_csv
 end

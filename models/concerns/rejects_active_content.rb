@@ -12,6 +12,6 @@ module RejectsActiveContent
   def file_must_not_be_active_content
     return unless file
 
-    errors.add(:file, 'type is not allowed') if EXTENSIONS.include?(File.extname(file.name.to_s).downcase)
+    errors.add(:file, I18n.t('models.rejects_active_content.errors.file_type_is_not_allowed')) if EXTENSIONS.include?(File.extname(file.name.to_s).downcase)
   end
 end

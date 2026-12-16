@@ -50,7 +50,7 @@ class LocalGroup
       self.geometry = g.to_json
     end
     unless %w[Polygon MultiPolygon].include?(g['type'])
-      errors.add(:geometry, 'must be a GeoJSON Polygon or MultiPolygon')
+      errors.add(:geometry, I18n.t('models.local_group.geometry_must_be_a_geojson_polygon_or_multipolygon'))
       next
     end
 
@@ -68,14 +68,14 @@ class LocalGroup
     # validation later rejects the local group update.
     assign_attributes(polygons: polygon_attributes)
 
-    errors.add(:geometry, 'is invalid - unable to create valid polygons') if geometry.present? && (polygons.empty? || polygons.any? { |p| !p.valid? })
+    errors.add(:geometry, I18n.t('models.local_group.geometry_is_invalid_unable_to_create_valid_polygons')) if geometry.present? && (polygons.empty? || polygons.any? { |p| !p.valid? })
 
     # The 2dsphere index rejects shapes MongoDB considers invalid (crossing edges, unclosed rings),
     # so check the shape with a query that parses it the same way but matches nothing
     begin
       LocalGroup.and(_id: nil, area: { '$geoIntersects' => { '$geometry' => area } }).first
     rescue Mongo::Error::OperationFailure
-      errors.add(:geometry, 'is not a valid shape (check for crossing edges and unclosed rings)')
+      errors.add(:geometry, I18n.t('models.local_group.geometry_is_not_a_valid_shape_check_for'))
     end
   rescue StandardError => e
     errors.add(:geometry, e)
@@ -104,14 +104,14 @@ class LocalGroup
 
   def self.human_attribute_name(attr, options = {})
     {
-      slug: 'URL',
-      hide_members: 'Hide member map'
+      slug: I18n.t('models.local_group.label_slug'),
+      hide_members: I18n.t('models.local_group.label_hide_members')
     }[attr.to_sym] || super
   end
 
   def self.new_hints
     {
-      geometry: 'Accepts a GeoJSON Polygon or MultiPolygon created via https://geojson.io/ (copy and paste the contents of the box on the right)'
+      geometry: I18n.t('models.local_group.new_hint_geometry')
     }
   end
 

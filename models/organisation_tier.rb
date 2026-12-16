@@ -15,7 +15,7 @@ class OrganisationTier
 
   def self.human_attribute_name(attr, options = {})
     {
-      gc_plan_id: 'GoCardless plan ID'
+      gc_plan_id: I18n.t('models.organisation_tier.label_gc_plan_id')
     }[attr.to_sym] || super
   end
 end

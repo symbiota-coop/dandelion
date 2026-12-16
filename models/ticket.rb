@@ -44,7 +44,7 @@ class Ticket
     if email
       self.email = email.downcase.strip
       e = EmailAddress.error(email)
-      errors.add(:email, "- #{e}") if e
+      errors.add(:email, I18n.t('models.ticket.email_error', error: e)) if e
     end
 
     self.id_string = id.to_s if id && !id_string
@@ -57,11 +57,11 @@ class Ticket
     variable_price_ticket = ticket_type && (ticket_type.range || ticket_type.price.nil?)
     if reprice && variable_price_ticket && !complimentary
       if !price&.finite?
-        errors.add(:price, 'must be a number')
+        errors.add(:price, I18n.t('models.ticket.price_must_be_a_number'))
       elsif ticket_type.range
         self.price = price.clamp(*ticket_type.range)
       elsif price < 0
-        errors.add(:price, 'is too low')
+        errors.add(:price, I18n.t('models.ticket.price_is_too_low'))
       end
     end
 
@@ -76,9 +76,9 @@ class Ticket
     self.discounted_price = calculate_discounted_price if reprice || percentage_discount_changed? || percentage_discount_monthly_donor_changed?
 
     if new_record? && !complimentary
-      errors.add(:ticket_type, 'is full') if ticket_type && (ticket_type.number_of_tickets_available_in_single_purchase < 1)
-      errors.add(:ticket_type, 'is not available as sales have ended') if (ticket_type && ticket_type.sales_ended?) || (event && event.sales_closed_due_to_event_end?)
-      errors.add(:ticket_type, 'is not available to someone donating this amount') if ticket_type&.monthly_donation_too_low?(account)
+      errors.add(:ticket_type, I18n.t('models.ticket.ticket_type_is_full')) if ticket_type && (ticket_type.number_of_tickets_available_in_single_purchase < 1)
+      errors.add(:ticket_type, I18n.t('models.ticket.ticket_type_is_not_available_as_sales_have_ended')) if (ticket_type && ticket_type.sales_ended?) || (event && event.sales_closed_due_to_event_end?)
+      errors.add(:ticket_type, I18n.t('models.ticket.ticket_type_is_not_available_to_someone_donating_this')) if ticket_type&.monthly_donation_too_low?(account)
     end
   end
 

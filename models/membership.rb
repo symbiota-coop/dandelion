@@ -52,7 +52,7 @@ class Membership
   validates :shift_points_required, numericality: { greater_than_or_equal_to: 0, less_than: Float::INFINITY, allow_nil: true }
 
   before_validation do
-    errors.add(:gathering, 'is full') if new_record? && gathering.member_limit && (gathering.memberships(true).count >= gathering.member_limit)
+    errors.add(:gathering, I18n.t('models.membership.gathering_is_full')) if new_record? && gathering.member_limit && (gathering.memberships(true).count >= gathering.member_limit)
     self.desired_threshold = 0 if desired_threshold && (desired_threshold < 0)
     # Only when nothing was given: a value that isn't a number (also nil once cast) is left for the validation to refuse
     self.paid = 0 if paid_before_type_cast.nil? # rubocop:disable Dandelion/CallbackDefault -- a form can blank it, which means the default
@@ -114,7 +114,7 @@ class Membership
                         %(<a href="#{ENV['BASE_URI']}/accounts/edit?link_token=%recipient.token%&slug=#{gathering.slug}">Click here to finish setting up your account and get involved with the co-creation!</a>)
                       end
 
-    Mailer.deliver(to: account, subject: "You're now a member of #{gathering.name}", html: gathering.welcome_email_html(sign_in_details))
+    Mailer.deliver(to: account, subject: I18n.t('models.membership.welcome_subject', gathering_name: gathering.name), html: gathering.welcome_email_html(sign_in_details))
   end
   handle_asynchronously :send_email
 

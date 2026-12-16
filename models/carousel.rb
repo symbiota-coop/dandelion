@@ -18,7 +18,7 @@ class Carousel
 
   def self.new_hints
     {
-      weeks: 'Show events up to this many weeks from now'
+      weeks: I18n.t('models.carousel.new_hint_weeks')
     }
   end
 
@@ -28,8 +28,8 @@ class Carousel
 
   def self.human_attribute_name(attr, options = {})
     {
-      button: 'Show button',
-      hidden: 'Hide carousel'
+      button: I18n.t('models.carousel.label_button'),
+      hidden: I18n.t('models.carousel.label_hidden')
     }[attr] || super
   end
 

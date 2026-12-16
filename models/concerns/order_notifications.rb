@@ -19,12 +19,12 @@ module OrderNotifications
       Mailer.deliver(
         :rsvp_cancelled,
         to: recipients.map do |recipient|
-          vars = { 'firstname' => recipient['firstname'] || 'there' }
+          vars = { 'firstname' => recipient['firstname'] || I18n.t('models.order_notifications.default_firstname') }
           vars['token'] = recipient['token'] if recipient['token']
           vars['id'] = recipient['id'] if recipient['id']
           [recipient['email'], vars]
         end,
-        subject: "Your RSVP to #{event.name} has been cancelled",
+        subject: I18n.t('models.order_notifications.rsvp_cancelled_subject', name: event.name),
         locals: { event: event, header_image_url: header_image_url },
         stream: :tickets,
         microsoft_workaround: true,
@@ -37,7 +37,7 @@ module OrderNotifications
   def send_notification
     order = self
     event = order.event
-    Mailer.deliver(:order, to: event.event_facilitators, subject: "New order for #{event.name}", locals: { account: order.account, order: order, event: event })
+    Mailer.deliver(:order, to: event.event_facilitators, subject: I18n.t('models.order_notifications.new_order_subject', name: event.name), locals: { account: order.account, order: order, event: event })
   end
 
   def send_tickets
@@ -116,7 +116,7 @@ module OrderNotifications
 
         recipients << {
           'email' => email,
-          'firstname' => ticket.firstname || 'there'
+          'firstname' => ticket.firstname || I18n.t('models.order_notifications.default_firstname')
         }
       end
     end
@@ -131,7 +131,7 @@ module OrderNotifications
     order_url = "#{ENV['BASE_URI']}/orders/#{public_id}"
     wd = event.when_details(account.try(:time_zone))
     when_text = wd ? ", #{wd.split(' (UTC')[0]}" : ''
-    message = "Thanks for booking onto #{event.name}#{when_text}!\n\nView your order confirmation at #{order_url}"
+    message = I18n.t('models.order_notifications.signal_order_link', name: event.name, when_text: when_text, order_url: order_url)
 
     send_signal_message(account.phone, message)
   end
@@ -141,7 +141,7 @@ module OrderNotifications
     Mailer.deliver(
       :purchase_failed,
       to: (event.organisation.admins_receiving_feedback + Account.and(admin: true)).uniq,
-      subject: "#{provider || 'Payment'} error on #{event.name}",
+      subject: I18n.t('models.order_notifications.failed_purchase_subject', provider: provider || I18n.t('models.order_notifications.default_provider'), name: event.name),
       locals: { account: account, event: event, error: error, provider: provider, help: help }
     )
   end
@@ -151,7 +151,7 @@ module OrderNotifications
     Mailer.deliver(
       :refund_failed_order,
       to: ((refund_contacts || event.contacts) + Account.and(admin: true)).uniq,
-      subject: "Refund failed: #{account.name} in #{event.name}",
+      subject: I18n.t('models.order_notifications.failed_refund_subject', account: account.name, name: event.name),
       locals: { account: account, event: event, error: error, provider: refund_provider }
     )
   end

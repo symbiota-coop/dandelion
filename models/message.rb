@@ -14,7 +14,7 @@ class Message
   field :body, type: String
 
   before_validation do
-    errors.add(:messenger, 'is not able to message') unless messenger && messenger.able_to_message
+    errors.add(:messenger, I18n.t('models.message.messenger_is_not_able_to_message')) unless messenger && messenger.able_to_message
   end
 
   validates_presence_of :body
@@ -57,7 +57,7 @@ class Message
     Mailer.deliver(
       :message,
       to: messengee,
-      subject: "[Dandelion] Message from #{messenger.name}",
+      subject: I18n.t('models.message.email_subject', name: messenger.name),
       locals: { messenger: messenger, message: self },
       from: "#{messenger.name} <#{ENV['NOTIFICATIONS_EMAIL']}>",
       reply_to: "#{messenger.name} <#{messenger.email}>"
@@ -68,13 +68,13 @@ class Message
   private
 
   def messengee_not_messenger
-    errors.add(:messengee, "can't be yourself") if messenger_id && messenger_id == messengee_id
+    errors.add(:messengee, I18n.t('models.message.messengee_cant_be_yourself')) if messenger_id && messenger_id == messengee_id
   end
 
   def messenger_send_rate_limit
     return unless new_record? && messenger_id
 
-    rate_limit_message = "You're sending messages too quickly. Please wait before sending more; if you need to reach many people, use your event or organisation's tools instead."
+    rate_limit_message = I18n.t('models.message.rate_limit')
 
     mid = messenger_id
     scope = self.class.and(messenger_id: mid)

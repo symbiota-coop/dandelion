@@ -19,10 +19,10 @@ class Verdict
     self.gathering = mapplication.gathering if mapplication
     self.membership = gathering.memberships.find_by(account: account) if gathering && account && !membership
 
-    errors.add(:type, 'is restricted by gathering.proposing_delay') if (type == 'proposer') && gathering && gathering.proposing_delay && ((Time.now - mapplication.created_at) < gathering.proposing_delay.hours)
+    errors.add(:type, I18n.t('models.verdict.type_is_restricted_by_gathering_proposing_delay')) if (type == 'proposer') && gathering && gathering.proposing_delay && ((Time.now - mapplication.created_at) < gathering.proposing_delay.hours)
 
-    errors.add(:type, 'requires a reason') if (type == 'proposer') && gathering && gathering.require_reason_proposer && !reason
-    errors.add(:type, 'requires a reason') if (type == 'supporter') && gathering && gathering.require_reason_supporter && !reason
+    errors.add(:type, I18n.t('models.verdict.type_requires_a_reason')) if (type == 'proposer') && gathering && gathering.require_reason_proposer && !reason
+    errors.add(:type, I18n.t('models.verdict.type_requires_a_reason')) if (type == 'supporter') && gathering && gathering.require_reason_supporter && !reason
   end
 
   after_create do

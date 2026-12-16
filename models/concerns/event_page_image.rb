@@ -38,15 +38,15 @@ module EventPageImage
   private
 
   def validate_page_image
-    errors.add(:page_image, 'must be smaller than 20 MB') if @page_image_too_large
-    errors.add(:page_image, "must be a #{ImageSignature::FORMATS} image") if @page_image_format_not_allowed
+    errors.add(:page_image, I18n.t('models.event_page_image.errors.page_image_must_be_smaller_than_20_mb')) if @page_image_too_large
+    errors.add(:page_image, I18n.t('models.event_page_image.errors.page_image_format_not_allowed', formats: ImageSignature::FORMATS)) if @page_image_format_not_allowed
     return unless page_image
 
     new_image = page_image_changed? || page_image_uid_changed?
     image_span('validate') do
       if new_image || !page_image_width_unmagic || !page_image_height_unmagic
         unless page_image.image?
-          errors.add(:page_image, 'must be an image')
+          errors.add(:page_image, I18n.t('models.event_page_image.errors.page_image_must_be_an_image'))
           next
         end
 
@@ -54,10 +54,10 @@ module EventPageImage
         self.page_image_width_unmagic = page_image.width
         self.page_image_height_unmagic = page_image.height
       end
-      errors.add(:page_image, 'must be at least 992px wide') if page_image_width_unmagic < 992
-      errors.add(:page_image, 'must be more wide than high') if page_image_height_unmagic > page_image_width_unmagic
+      errors.add(:page_image, I18n.t('models.event_page_image.errors.page_image_must_be_at_least_992px_wide')) if page_image_width_unmagic < 992
+      errors.add(:page_image, I18n.t('models.event_page_image.errors.page_image_must_be_more_wide_than_high')) if page_image_height_unmagic > page_image_width_unmagic
     rescue StandardError, Dragonfly::Shell::CommandFailed
-      errors.add(:page_image, 'is not supported or corrupted')
+      errors.add(:page_image, I18n.t('models.event_page_image.errors.page_image_is_not_supported_or_corrupted'))
     end
   end
 end

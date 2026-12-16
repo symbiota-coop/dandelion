@@ -77,12 +77,12 @@ class Gathering
   validates_format_of :slug, with: /\A[a-z0-9-]+\z/
 
   before_validation do
-    errors.add(:fixed_threshold, 'cannot be negative') if fixed_threshold && fixed_threshold.negative?
-    errors.add(:member_limit, 'must be positive') if member_limit && !member_limit.positive?
+    errors.add(:fixed_threshold, I18n.t('models.gathering.fixed_threshold_cannot_be_negative')) if fixed_threshold && fixed_threshold.negative?
+    errors.add(:member_limit, I18n.t('models.gathering.member_limit_must_be_positive')) if member_limit && !member_limit.positive?
 
-    errors.add(:stripe_sk, 'must start with sk_') if stripe_sk && !stripe_sk.starts_with?('sk_')
-    errors.add(:stripe_pk, 'must start with pk_') if stripe_pk && !stripe_pk.starts_with?('pk_')
-    errors.add(:stripe_sk, 'must be present if Stripe public key is present') if stripe_pk && !stripe_sk
+    errors.add(:stripe_sk, I18n.t('models.gathering.stripe_sk_must_start_with_sk')) if stripe_sk && !stripe_sk.starts_with?('sk_')
+    errors.add(:stripe_pk, I18n.t('models.gathering.stripe_pk_must_start_with_pk')) if stripe_pk && !stripe_pk.starts_with?('pk_')
+    errors.add(:stripe_sk, I18n.t('models.gathering.stripe_sk_must_be_present_if_stripe_public_key')) if stripe_pk && !stripe_sk
 
     self.currency = currency_was if persisted? && currency_changed?
 
@@ -98,7 +98,7 @@ class Gathering
         self.image_width_unmagic = image.width
         self.image_height_unmagic = image.height
       rescue StandardError, Dragonfly::Shell::CommandFailed
-        errors.add(:image, 'is not supported or corrupted')
+        errors.add(:image, I18n.t('models.gathering.image_is_not_supported_or_corrupted'))
       end
     end
 
@@ -147,13 +147,7 @@ class Gathering
   end
 
   def welcome_email_default
-    %(<p>Hi %recipient.firstname%,</p>
-
-<p>You're now a member of [gathering_name] on Dandelion.</p>
-
-<p>
-  [sign_in_details]
-</p>)
+    I18n.t('models.gathering.welcome_email_default')
   end
 
   # Filled in after rich_text: sign_in_details is Dandelion's own %recipient.token% link. It goes first so a name
@@ -295,35 +289,35 @@ class Gathering
     selects = []
     checkboxes = []
 
-    selects << [:paid, 'Payment', [
-      [:paid_something, 'Paid something', memberships.and(:paid.gt => 0)],
-      [:paid_nothing, 'Paid nothing', memberships.and(paid: 0)]
+    selects << [:paid, I18n.t('models.gathering.filter_payment'), [
+      [:paid_something, I18n.t('models.gathering.filter_paid_something'), memberships.and(:paid.gt => 0)],
+      [:paid_nothing, I18n.t('models.gathering.filter_paid_nothing'), memberships.and(paid: 0)]
     ]]
-    selects << [:balance, 'Balance', [
-      [:more_to_pay, 'More to pay', memberships.and('$expr' => { '$lt' => ['$paid', '$requested_contribution'] })],
-      [:no_more_to_pay, 'No more to pay', memberships.and('$expr' => { '$eq' => ['$paid', '$requested_contribution'] })],
-      [:overpaid, 'Overpaid', memberships.and('$expr' => { '$gt' => ['$paid', '$requested_contribution'] })]
+    selects << [:balance, I18n.t('models.gathering.filter_balance'), [
+      [:more_to_pay, I18n.t('models.gathering.filter_more_to_pay'), memberships.and('$expr' => { '$lt' => ['$paid', '$requested_contribution'] })],
+      [:no_more_to_pay, I18n.t('models.gathering.filter_no_more_to_pay'), memberships.and('$expr' => { '$eq' => ['$paid', '$requested_contribution'] })],
+      [:overpaid, I18n.t('models.gathering.filter_overpaid'), memberships.and('$expr' => { '$gt' => ['$paid', '$requested_contribution'] })]
     ]]
 
     if enable_rotas
       shift_account_ids = shifts.pluck(:account_id)
-      selects << [:shifts, 'Shifts', [
-        [:with_shifts, 'With shifts', memberships.and(:account_id.in => shift_account_ids)],
-        [:without_shifts, 'Without shifts', memberships.and(:account_id.nin => shift_account_ids)]
+      selects << [:shifts, I18n.t('models.gathering.filter_shifts'), [
+        [:with_shifts, I18n.t('models.gathering.filter_with_shifts'), memberships.and(:account_id.in => shift_account_ids)],
+        [:without_shifts, I18n.t('models.gathering.filter_without_shifts'), memberships.and(:account_id.nin => shift_account_ids)]
       ]]
       if enable_shift_worth
-        selects << [:shift_points, 'Shift points', [
-          [:sufficient_points, 'Sufficient shift points', memberships.and(:id.in => memberships.select { |m| m.shift_points >= (m.shift_points_required || 0) }.pluck(:id))],
-          [:insufficient_points, 'Insufficient shift points', memberships.and(:id.in => memberships.select { |m| m.shift_points < (m.shift_points_required || 0) }.pluck(:id))]
+        selects << [:shift_points, I18n.t('models.gathering.filter_shift_points'), [
+          [:sufficient_points, I18n.t('models.gathering.filter_sufficient_points'), memberships.and(:id.in => memberships.select { |m| m.shift_points >= (m.shift_points_required || 0) }.pluck(:id))],
+          [:insufficient_points, I18n.t('models.gathering.filter_insufficient_points'), memberships.and(:id.in => memberships.select { |m| m.shift_points < (m.shift_points_required || 0) }.pluck(:id))]
         ]]
       end
     end
 
     if enable_teams
       team_account_ids = teamships.and(:team_id.nin => teams.and(name: 'General').pluck(:id)).pluck(:account_id)
-      selects << [:teams, 'Teams', [
-        [:with_teams, 'With teams', memberships.and(:account_id.in => team_account_ids)],
-        [:without_teams, 'Without teams', memberships.and(:account_id.nin => team_account_ids)]
+      selects << [:teams, I18n.t('models.gathering.filter_teams'), [
+        [:with_teams, I18n.t('models.gathering.filter_with_teams'), memberships.and(:account_id.in => team_account_ids)],
+        [:without_teams, I18n.t('models.gathering.filter_without_teams'), memberships.and(:account_id.nin => team_account_ids)]
       ]]
     end
 
@@ -333,21 +327,21 @@ class Gathering
         next if option_account_ids.empty?
 
         selects << [:"#{o.downcase}", o, [
-          [:"with_#{o.downcase}", "With #{o.downcase}", memberships.and(:account_id.in => option_account_ids)],
-          [:"without_#{o.downcase}", "Without #{o.downcase}", memberships.and(:account_id.nin => option_account_ids)]
+          [:"with_#{o.downcase}", I18n.t('models.gathering.filter_with_option', option: o.downcase), memberships.and(:account_id.in => option_account_ids)],
+          [:"without_#{o.downcase}", I18n.t('models.gathering.filter_without_option', option: o.downcase), memberships.and(:account_id.nin => option_account_ids)]
         ]]
       end
     end
 
-    selects << [:gender, 'Gender', [
-      [:women, 'Women', memberships.and(:account_id.in => members.and(:gender.in => ['Woman', 'Cis Woman']).pluck(:id))],
-      [:men, 'Men', memberships.and(:account_id.in => members.and(:gender.in => ['Man', 'Cis Man']).pluck(:id))],
-      [:other_genders, 'Other genders', memberships.and(:account_id.in => members.and(:gender.nin => ['Woman', 'Cis Woman', 'Man', 'Cis Man', nil]).pluck(:id))],
-      [:unknown_gender, 'Gender not listed', memberships.and(:account_id.in => members.and(gender: nil).pluck(:id))]
+    selects << [:gender, I18n.t('models.gathering.filter_gender'), [
+      [:women, I18n.t('models.gathering.filter_women'), memberships.and(:account_id.in => members.and(:gender.in => ['Woman', 'Cis Woman']).pluck(:id))],
+      [:men, I18n.t('models.gathering.filter_men'), memberships.and(:account_id.in => members.and(:gender.in => ['Man', 'Cis Man']).pluck(:id))],
+      [:other_genders, I18n.t('models.gathering.filter_other_genders'), memberships.and(:account_id.in => members.and(:gender.nin => ['Woman', 'Cis Woman', 'Man', 'Cis Man', nil]).pluck(:id))],
+      [:unknown_gender, I18n.t('models.gathering.filter_unknown_gender'), memberships.and(:account_id.in => members.and(gender: nil).pluck(:id))]
     ]]
 
-    checkboxes << [:admin, 'Admins', memberships.and(admin: true)]
-    checkboxes << [:threshold, 'Suggesting magic number', memberships.and(:desired_threshold.ne => nil)] if democratic_threshold
+    checkboxes << [:admin, I18n.t('models.gathering.filter_admins'), memberships.and(admin: true)]
+    checkboxes << [:threshold, I18n.t('models.gathering.filter_threshold'), memberships.and(:desired_threshold.ne => nil)] if democratic_threshold
 
     { selects: selects, checkboxes: checkboxes }
   end

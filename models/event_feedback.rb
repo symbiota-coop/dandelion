@@ -26,12 +26,12 @@ class EventFeedback
   end
 
   validates_inclusion_of :rating, in: 1..5, allow_nil: true
-  validates_uniqueness_of :event, scope: :account, allow_nil: true, conditions: -> { self.and(deleted_at: nil) }, message: 'already has your feedback'
+  validates_uniqueness_of :event, scope: :account, allow_nil: true, conditions: -> { self.and(deleted_at: nil) }, message: ->(*) { I18n.t('models.event_feedback.already_has_your_feedback') }
 
   before_validation do
     self.has_public_answers = public_answers.present?
     self.answers = nil unless answers&.any? { |_q, a| a.present? }
-    errors.add(:response, 'cannot be set when feedback is anonymous and not publicly visible') if response_changed? && response.present? && !respondable?
+    errors.add(:response, I18n.t('models.event_feedback.response_cannot_be_set_when_feedback_is_anonymous')) if response_changed? && response.present? && !respondable?
   end
 
   after_save do
@@ -109,7 +109,7 @@ class EventFeedback
     Mailer.deliver(
       :event_feedback,
       to: event.accounts_receiving_feedback,
-      subject: "#{rating.times.each.map { '★' }.join if rating} #{event.name}/#{anonymous? ? 'Anonymous' : account.name}",
+      subject: "#{rating.times.each.map { '★' }.join if rating} #{event.name}/#{anonymous? ? I18n.t('models.event_feedback.anonymous') : account.name}",
       locals: { event_feedback: self, event: event }
     )
   end
@@ -122,7 +122,7 @@ class EventFeedback
     Mailer.deliver(
       :event_feedback_response,
       to: account,
-      subject: "#{event.organisation.name} responded to your feedback on #{event.name}",
+      subject: I18n.t('models.event_feedback.response_subject', organisation_name: event.organisation.name, event_name: event.name),
       locals: { event_feedback: self, event: event },
       reply_to: event.email || event.organisation.try(:reply_to)
     )
@@ -133,7 +133,7 @@ class EventFeedback
     Mailer.deliver(
       :event_feedback_destroyed,
       to: event.accounts_receiving_feedback,
-      subject: "#{destroyed_by.name} deleted feedback for #{event.name}",
+      subject: I18n.t('models.event_feedback.destroyed_subject', name: destroyed_by.name, event_name: event.name),
       locals: { event_feedback: self, event: event, destroyed_by: destroyed_by }
     )
   end

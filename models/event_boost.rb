@@ -175,11 +175,11 @@ class EventBoost
   end
 
   def status(time = Time.current)
-    return { 'Pending payment' => 'text-bg-secondary' } unless complete?
-    return { 'Active now' => 'text-bg-primary' } if active?(time)
-    return { 'Upcoming' => 'text-bg-primary' } if start_time && start_time > time
+    return { I18n.t('models.event_boost.status_pending_payment') => 'text-bg-secondary' } unless complete?
+    return { I18n.t('models.event_boost.status_active_now') => 'text-bg-primary' } if active?(time)
+    return { I18n.t('models.event_boost.status_upcoming') => 'text-bg-primary' } if start_time && start_time > time
 
-    { 'Ended' => 'text-bg-secondary' }
+    { I18n.t('models.event_boost.status_ended') => 'text-bg-secondary' }
   end
 
   def send_admin_notification
@@ -223,25 +223,25 @@ class EventBoost
     return unless min && hourly_amount < min
 
     formatted = Money.new((min * 100).round, currency).format(no_cents_if_whole: true)
-    errors.add(:hourly_amount, "must be at least #{formatted}")
+    errors.add(:hourly_amount, I18n.t('models.event_boost.hourly_amount_must_be_at_least', amount: formatted))
   end
 
   def event_can_be_boosted
     return unless event
 
-    errors.add(:event, 'must be live') unless event.live?
-    errors.add(:event, 'must be publicly visible') unless event.publicly_visible?
+    errors.add(:event, I18n.t('models.event_boost.event_must_be_live')) unless event.live?
+    errors.add(:event, I18n.t('models.event_boost.event_must_be_publicly_visible')) unless event.publicly_visible?
   end
 
   def start_time_on_the_hour
     return unless start_time
 
-    errors.add(:start_time, 'must be on the hour') unless start_time.min.zero? && start_time.sec.zero?
+    errors.add(:start_time, I18n.t('models.event_boost.start_time_must_be_on_the_hour')) unless start_time.min.zero? && start_time.sec.zero?
   end
 
   def start_time_in_the_future
     return unless start_time
 
-    errors.add(:start_time, 'must be this hour or later') unless start_time >= Time.current.beginning_of_hour
+    errors.add(:start_time, I18n.t('models.event_boost.start_time_must_be_this_hour_or_later')) unless start_time >= Time.current.beginning_of_hour
   end
 end

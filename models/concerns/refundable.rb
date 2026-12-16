@@ -58,7 +58,7 @@ module Refundable
     Mailer.deliver(
       :refund,
       to: account,
-      subject: "Your refund for #{event.name}",
+      subject: I18n.t('models.refundable.refund_subject', name: event.name),
       locals: { event: event, amount: Money.new(amount * 100, currency).format(no_cents_if_whole: true), provider: refund_provider, header_image_url: header_image_url },
       stream: :tickets,
       microsoft_workaround: true,

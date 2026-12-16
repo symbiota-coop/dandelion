@@ -44,7 +44,7 @@ module GatheringFields
 
   class_methods do
     def privacies
-      { 'Anyone with the link can join' => 'open', 'People must apply to join' => 'closed', 'Invitation-only' => 'secret' }
+      { I18n.t('models.gathering_fields.privacy_open') => 'open', I18n.t('models.gathering_fields.privacy_closed') => 'closed', I18n.t('models.gathering_fields.privacy_secret') => 'secret' }
     end
 
     def enablable
@@ -53,51 +53,51 @@ module GatheringFields
 
     def human_attribute_name(attr, options = {})
       {
-        slug: 'URL',
-        intro_for_non_members: 'Intro for non-members',
-        paypal_email: 'PayPal email',
-        fixed_threshold: 'Magic number',
-        democratic_threshold: 'Allow all gathering members to suggest a magic number, and use the median',
-        require_reason_proposer: 'Proposers must provide a reason',
-        require_reason_supporter: 'Supporters must provide a reason',
-        hide_members_on_application_form: "Don't show existing members on the application form",
-        invitations_granted: 'People may invite this many others by default',
-        hide_invitations: 'Make the number of invitations granted visible to admins only',
-        clear_up_optionships: 'Periodically remove people from unpaid options',
-        enable_contributions: 'Enable Choose & Pay',
-        stripe_endpoint_secret: 'Stripe endpoint secret',
-        stripe_pk: 'Stripe public key',
-        stripe_sk: 'Stripe secret key',
-        evm_address: 'EVM address',
-        privacy: 'Access',
-        listed: 'List this gathering publicly',
-        enable_rotas: 'Enable shifts',
-        hide_paid: 'Hide financial columns in member list'
+        slug: I18n.t('models.gathering_fields.attribute_names.slug'),
+        intro_for_non_members: I18n.t('models.gathering_fields.attribute_names.intro_for_non_members'),
+        paypal_email: I18n.t('models.gathering_fields.attribute_names.paypal_email'),
+        fixed_threshold: I18n.t('models.gathering_fields.attribute_names.fixed_threshold'),
+        democratic_threshold: I18n.t('models.gathering_fields.attribute_names.democratic_threshold'),
+        require_reason_proposer: I18n.t('models.gathering_fields.attribute_names.require_reason_proposer'),
+        require_reason_supporter: I18n.t('models.gathering_fields.attribute_names.require_reason_supporter'),
+        hide_members_on_application_form: I18n.t('models.gathering_fields.attribute_names.hide_members_on_application_form'),
+        invitations_granted: I18n.t('models.gathering_fields.attribute_names.invitations_granted'),
+        hide_invitations: I18n.t('models.gathering_fields.attribute_names.hide_invitations'),
+        clear_up_optionships: I18n.t('models.gathering_fields.attribute_names.clear_up_optionships'),
+        enable_contributions: I18n.t('models.gathering_fields.attribute_names.enable_contributions'),
+        stripe_endpoint_secret: I18n.t('models.gathering_fields.attribute_names.stripe_endpoint_secret'),
+        stripe_pk: I18n.t('models.gathering_fields.attribute_names.stripe_pk'),
+        stripe_sk: I18n.t('models.gathering_fields.attribute_names.stripe_sk'),
+        evm_address: I18n.t('models.gathering_fields.attribute_names.evm_address'),
+        privacy: I18n.t('models.gathering_fields.attribute_names.privacy'),
+        listed: I18n.t('models.gathering_fields.attribute_names.listed'),
+        enable_rotas: I18n.t('models.gathering_fields.attribute_names.enable_rotas'),
+        hide_paid: I18n.t('models.gathering_fields.attribute_names.hide_paid')
       }[attr.to_sym] || super
     end
 
     def new_hints
       {
-        slug: 'Lowercase letters, numbers and dashes only (no spaces)',
-        application_questions: 'Questions to ask applicants. One question per line.',
-        joining_questions: 'Questions to ask people joining the gathering. One question per line.',
-        currency: 'This cannot be changed, choose wisely',
-        fixed_threshold: 'Automatically accept applications with this number of proposers + supporters (with at least one proposer)',
-        proposing_delay: 'Accept proposers on applications only once the application is this many hours old',
-        stripe_pk: '<code>Developers</code> > <code>API keys</code> > <code>Publishable key</code>. Starts <code>pk_live_</code>',
-        stripe_sk: '<code>Developers</code> > <code>API keys</code> > <code>Secret key</code>. Starts <code>sk_live_</code>',
-        stripe_endpoint_secret: '<code>Developers</code> > <code>Webhooks</code> > <code>Signing secret</code>. Starts <code>whsec_</code>',
-        redirect_on_acceptance: 'Experimental',
-        enable_teams: 'Create Slack/Facebook-like channels to organise different aspects of the gathering',
-        enable_timetables: 'Co-create unconference-style timetables of workshops and activities',
-        enable_rotas: 'Allow people to sign up for shifts, for example cooking, washing or community care',
-        enable_contributions: 'Allow people to select and pay for core costs, accommodation and transport',
-        enable_inventory: 'Allow people to list useful items and take responsibility for bringing them',
-        enable_budget: "Show a live and transparent budget of the gathering's finances",
-        enable_partial_payments: 'Allow people to pay just a part of any outstanding payment requests',
-        enable_shift_worth: 'Show the points value of shifts',
-        clear_up_optionships: 'Remove people from any unpaid tiers, accommodation and transport options every hour',
-        hide_paid: 'Hides the Requested contribution/Paid columns in the member list from non-admins'
+        slug: I18n.t('models.gathering_fields.hints.slug'),
+        application_questions: I18n.t('models.gathering_fields.hints.application_questions'),
+        joining_questions: I18n.t('models.gathering_fields.hints.joining_questions'),
+        currency: I18n.t('models.gathering_fields.hints.currency'),
+        fixed_threshold: I18n.t('models.gathering_fields.hints.fixed_threshold'),
+        proposing_delay: I18n.t('models.gathering_fields.hints.proposing_delay'),
+        stripe_pk: I18n.t('models.gathering_fields.hints.stripe_pk'),
+        stripe_sk: I18n.t('models.gathering_fields.hints.stripe_sk'),
+        stripe_endpoint_secret: I18n.t('models.gathering_fields.hints.stripe_endpoint_secret'),
+        redirect_on_acceptance: I18n.t('models.gathering_fields.hints.redirect_on_acceptance'),
+        enable_teams: I18n.t('models.gathering_fields.hints.enable_teams'),
+        enable_timetables: I18n.t('models.gathering_fields.hints.enable_timetables'),
+        enable_rotas: I18n.t('models.gathering_fields.hints.enable_rotas'),
+        enable_contributions: I18n.t('models.gathering_fields.hints.enable_contributions'),
+        enable_inventory: I18n.t('models.gathering_fields.hints.enable_inventory'),
+        enable_budget: I18n.t('models.gathering_fields.hints.enable_budget'),
+        enable_partial_payments: I18n.t('models.gathering_fields.hints.enable_partial_payments'),
+        enable_shift_worth: I18n.t('models.gathering_fields.hints.enable_shift_worth'),
+        clear_up_optionships: I18n.t('models.gathering_fields.hints.clear_up_optionships'),
+        hide_paid: I18n.t('models.gathering_fields.hints.hide_paid')
       }
     end
 

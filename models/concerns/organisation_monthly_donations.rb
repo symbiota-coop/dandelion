@@ -64,7 +64,7 @@ module OrganisationMonthlyDonations
 
   def sync_with_gocardless
     sync_monthly_donors('GoCardless', errors: [GoCardlessPro::Error, Faraday::Error], rejected: [GoCardlessPro::AuthenticationError],
-                                      rejected_message: 'GoCardless rejected the access token: paste a new one') do
+                                      rejected_message: I18n.t('models.organisation_monthly_donations.gocardless_rejected')) do
       gocardless_donations
     end
   end
@@ -177,7 +177,7 @@ module OrganisationMonthlyDonations
 
   def sync_with_patreon
     sync_monthly_donors('Patreon', errors: [Faraday::Error], rejected: [Faraday::UnauthorizedError, Faraday::BadRequestError],
-                                   rejected_message: 'Patreon rejected the client or refresh token: paste a new Creator\'s Refresh Token') do
+                                   rejected_message: I18n.t('models.organisation_monthly_donations.patreon_rejected')) do
       patreon_donations
     end
   end
@@ -186,7 +186,7 @@ module OrganisationMonthlyDonations
     Mailer.deliver(
       :new_monthly_donor,
       to: admins_receiving_feedback,
-      subject: "New monthly donor for #{name}: #{organisationship.account.name}",
+      subject: I18n.t('models.organisation_monthly_donations.new_monthly_donor_subject', name: name, donor: organisationship.account.name),
       locals: { organisationship: organisationship, organisation: self }
     )
   end
@@ -198,7 +198,7 @@ module OrganisationMonthlyDonations
     Mailer.deliver(
       :finished_monthly_donor,
       to: admins_receiving_feedback,
-      subject: "Monthly donation ended for #{name}: #{account.name}",
+      subject: I18n.t('models.organisation_monthly_donations.finished_monthly_donor_subject', name: name, donor: account.name),
       locals: { organisationship: organisationship, organisation: self }
     )
   end

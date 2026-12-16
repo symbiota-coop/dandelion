@@ -20,7 +20,7 @@ class TicketTypeWaitship
     Mailer.deliver(
       :waitlist,
       to: event.event_facilitators,
-      subject: "New waitlist registration for #{event.name}",
+      subject: I18n.t('models.ticket_type_waitship.waitlist_subject', event_name: event.name),
       locals: { account: account, event: event, ticket_type: ticket_type }
     )
   end
@@ -35,22 +35,22 @@ class TicketTypeWaitship
     event = ticket_type.event
 
     unless event&.allow_ticket_type_waitlists?
-      errors.add(:base, 'Ticket type waitlists are not enabled for this event.')
+      errors.add(:base, I18n.t('models.ticket_type_waitship.base_ticket_type_waitlists_are_not_enabled_for'))
       return
     end
 
     if ticket_type.sales_ended?
-      errors.add(:base, 'Sales are closed for this ticket.')
+      errors.add(:base, I18n.t('models.ticket_type_waitship.base_sales_are_closed_for_this_ticket'))
       return
     end
 
     if event&.sales_closed_due_to_event_end?
-      errors.add(:base, 'Sales are closed for this ticket.')
+      errors.add(:base, I18n.t('models.ticket_type_waitship.base_sales_are_closed_for_this_ticket'))
       return
     end
 
     if ticket_type.number_of_tickets_available_in_single_purchase.to_i.positive?
-      errors.add(:base, 'This ticket type is not sold out.')
+      errors.add(:base, I18n.t('models.ticket_type_waitship.base_this_ticket_type_is_not_sold_out'))
       return
     end
   end

@@ -18,13 +18,13 @@ class DiscountCode
   validates_uniqueness_of :code, scope: :codeable
 
   before_validation do
-    errors.add(:percentage_discount, 'or fixed discount must be present') if !percentage_discount && !fixed_discount_amount
-    errors.add(:percentage_discount, 'cannot be present if there is a fixed discount') if percentage_discount && fixed_discount_amount
-    errors.add(:percentage_discount, 'must be positive') if percentage_discount && percentage_discount <= 0
-    errors.add(:percentage_discount, 'must be less or equal to 100%') if percentage_discount && percentage_discount > 100
-    errors.add(:fixed_discount_currency, 'must be present if there is a fixed discount amount') if fixed_discount_amount && !fixed_discount_currency
-    errors.add(:fixed_discount_amount, 'must be positive') if fixed_discount_amount && fixed_discount_amount <= 0
-    errors.add(:maximum_uses, 'must be at least 1, or blank for unlimited uses') if maximum_uses && maximum_uses < 1
+    errors.add(:percentage_discount, I18n.t('models.discount_code.percentage_discount_or_fixed_discount_must_be_present')) if !percentage_discount && !fixed_discount_amount
+    errors.add(:percentage_discount, I18n.t('models.discount_code.percentage_discount_cannot_be_present_if_there_is_a')) if percentage_discount && fixed_discount_amount
+    errors.add(:percentage_discount, I18n.t('models.discount_code.percentage_discount_must_be_positive')) if percentage_discount && percentage_discount <= 0
+    errors.add(:percentage_discount, I18n.t('models.discount_code.percentage_discount_must_be_less_or_equal_to_100')) if percentage_discount && percentage_discount > 100
+    errors.add(:fixed_discount_currency, I18n.t('models.discount_code.fixed_discount_currency_must_be_present_if_there_is_a')) if fixed_discount_amount && !fixed_discount_currency
+    errors.add(:fixed_discount_amount, I18n.t('models.discount_code.fixed_discount_amount_must_be_positive')) if fixed_discount_amount && fixed_discount_amount <= 0
+    errors.add(:maximum_uses, I18n.t('models.discount_code.maximum_uses_must_be_at_least_1_or_blank')) if maximum_uses && maximum_uses < 1
   end
 
 
@@ -69,11 +69,11 @@ class DiscountCode
 
   def self.new_hints
     {
-      description: 'Private description, visible only to admins',
-      maximum_uses: 'The maximum number of times this code can be used. Leave blank for unlimited uses',
-      percentage_discount: 'The percentage discount to apply to the order e.g. 50 for 50%',
-      fixed_discount_amount: 'The fixed discount to apply to the order e.g. 10 for £10',
-      filter: 'Only apply the discount to ticket types where the name contains this term/these terms. Use commas to separate multiple terms'
+      description: I18n.t('models.discount_code.new_hint_description'),
+      maximum_uses: I18n.t('models.discount_code.new_hint_maximum_uses'),
+      percentage_discount: I18n.t('models.discount_code.new_hint_percentage_discount'),
+      fixed_discount_amount: I18n.t('models.discount_code.new_hint_fixed_discount_amount'),
+      filter: I18n.t('models.discount_code.new_hint_filter')
     }
   end
 
