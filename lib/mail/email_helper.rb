@@ -136,6 +136,10 @@ module EmailHelper
       EmailHelper.h(text)
     end
 
+    def t(key, **options)
+      Translation.t(key, **options)
+    end
+
     def nl2br(text)
       h(text).gsub("\n", '<br />').html_safe
     end

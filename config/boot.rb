@@ -78,8 +78,10 @@ Delayed::Worker.destroy_failed_jobs = false
 # The cost is stored in each hash, so hashes made here still verify anywhere
 BCrypt::Engine.cost = BCrypt::Engine::MIN_COST if %i[test development].include?(Padrino.env)
 
-# UI text is in app/locale/en (AGENTS.md, Translation), which Padrino loads. English is the only language so far;
+# UI text is in app/locale/en (AGENTS.md, Translation). Padrino loads it when the app is set up, but the worker,
+# rake tasks and scripts send emails without that, so it's loaded here too. English is the only language so far;
 # padrino-helpers' own locale files are for others, so they're not available
+I18n.load_path |= Dir[File.expand_path('../app/locale/**/*.{rb,yml}', __dir__)]
 I18n.available_locales = [:en]
 I18n.default_locale = :en
 
