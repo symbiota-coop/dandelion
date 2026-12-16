@@ -1,12 +1,12 @@
 <%= partial :'gatherings/nav', locals: { gathering: @gathering, membership: @membership } %>
 
 <p class="lead">
-  What do you want to share with <%= @gathering.name %>?
+  <%= t('gatherings.sharing.lead', name: @gathering.name) %>
 </p>
 <p>
-  Your profile's privacy settings always apply. Here you can share more with this gathering only.
+  <%= t('gatherings.sharing.privacy') %>
   <% if @gathering.privacy == 'open' %>
-    Anyone with the link can join this gathering, so everyone in it may include people you don't know.
+    <%= t('gatherings.sharing.open') %>
   <% end %>
 </p>
 
@@ -14,20 +14,20 @@
   <% Membership::SHARED_DETAILS.each do |detail| %>
     <% field = "#{detail}_shared_with" %>
     <% value = current_account.send(detail) %>
-    <% profile_option = detail == 'dietary_requirements' ? 'No one else' : "Only who your profile shows it to (#{current_account.privacy_level(detail)})" %>
+    <% profile_option = detail == 'dietary_requirements' ? t('gatherings.sharing.no_one_else') : t('gatherings.sharing.profile_option', level: current_account.privacy_level(detail)) %>
     <div class="mb-3">
       <label class="form-label fw-semibold" for="membership_<%= field %>"><%= Account.human_attribute_name(detail) %></label>
       <%= select_tag "membership[#{field}]", id: "membership_#{field}", class: 'form-select w-auto', selected: @membership.send(field), options: [[profile_option, '']] + Membership::SHARED_WITH.map { |level, label| [label, level] } %>
       <div class="form-text">
         <% if value.blank? %>
-          You haven't added one: <a href="/accounts/edit">edit your profile</a>
+          <%= t('gatherings.sharing.not_added_html') %>
         <% elsif detail == 'location' %>
-          Shown as an area on the members map, not your address
+          <%= t('gatherings.sharing.location_note') %>
         <% elsif detail == 'phone' %>
           <%= value %>
         <% end %>
       </div>
     </div>
   <% end %>
-  <%= submit_tag 'Save', class: 'btn btn-primary' %>
+  <%= submit_tag t('gatherings.sharing.save'), class: 'btn btn-primary' %>
 <% end %>
