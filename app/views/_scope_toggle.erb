@@ -5,7 +5,7 @@
 <% if shown.any? %>
   <div class="form-group">
     <div class="btn-group segmented" role="group">
-      <a class="btn btn-outline-primary text-nowrap <%= 'active' if scopes.none? { |_, param, _| params[:"#{param}"] } %>" href="<%= path %>?<%= base.merge('search' => 1).to_query %>">All</a>
+      <a class="btn btn-outline-primary text-nowrap <%= 'active' if scopes.none? { |_, param, _| params[:"#{param}"] } %>" href="<%= path %>?<%= base.merge('search' => 1).to_query %>"><%= t('root._scope_toggle.all') %></a>
       <% shown.each do |label, param, count| %>
         <a class="btn btn-outline-primary text-nowrap <%= 'active' if params[:"#{param}"] %>" href="<%= path %>?<%= base.merge('search' => 1, param.to_s => 1).to_query %>"><%= label %> · <%= count %></a>
       <% end %>

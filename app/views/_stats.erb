@@ -1,5 +1,5 @@
 <% if defined?(memberships) %>
-  <h2>Followers</h2>
+  <h2><%= t('root._stats.followers') %></h2>
   <%= partial :chart, locals: { countable: memberships } %>
 <% end %>
 
@@ -7,7 +7,7 @@
 oldest = accounts.and(:date_of_birth.ne => nil, :date_of_birth.gte => 99.years.ago).order('date_of_birth asc').first
 if youngest && oldest %>
 
-  <h2<% if defined?(memberships) %> class="mt-5"<% end %>>Ages</h2>
+  <h2<% if defined?(memberships) %> class="mt-5"<% end %>><%= t('root._stats.ages') %></h2>
 
   <div class="row">
     <div class="col-lg-4">
@@ -16,20 +16,20 @@ if youngest && oldest %>
       <table class="table">
         <thead>
           <tr>
-            <th>Age</th>
+            <th><%= t('root._stats.age') %></th>
             <th>#</th>
             <th>%</th>
           </tr>
         </thead>
         <% data = {}; (youngest.age.to_s[0].to_i).upto(oldest.age.to_s[0].to_i) { |p|; p = "#{p}0".to_i %>
         <tr>
-          <td>People in their <%= p %>s</td>
+          <td><%= t('root._stats.people_in_their', decade: p) %></td>
           <td><%= n = accounts.and(:date_of_birth.lte => (Date.current - p.years)).and(:date_of_birth.gt => (Date.current - (p + 10).years)).count %></td>
           <td><%= number_to_percentage 100 * (n.to_f / sum), precision: 1 %></td>
         </tr>
         <% data[p] = n } %>
         <tr>
-          <td>Unknown</td>
+          <td><%= t('root._stats.unknown') %></td>
           <td><%= accounts.and(date_of_birth: nil).count %></td>
           <td></td>
         </tr>
@@ -47,7 +47,7 @@ if youngest && oldest %>
           var config = {
             type: 'doughnut',
             data: {
-              labels: <%== data.keys.map { |p| "People in their #{p}s" }.to_json %>,
+              labels: <%== data.keys.map { |p| t('root._stats.people_in_their_chart', decade: p) }.to_json %>,
               datasets: [{
               data: <%== data.values.to_json %>,
               backgroundColor: <%== chart_colors(data.values.length).to_json %>.map(cssColor)
@@ -66,7 +66,7 @@ if youngest && oldest %>
 
 <% end %>
 
-<h2<% if defined?(memberships) || (youngest && oldest) %> class="mt-5"<% end %>>Genders</h2>
+<h2<% if defined?(memberships) || (youngest && oldest) %> class="mt-5"<% end %>><%= t('root._stats.genders') %></h2>
 
 <div class="row">
   <div class="col-lg-4">
@@ -76,21 +76,21 @@ if youngest && oldest %>
        other = accounts.and(:gender.nin => ['Woman', 'Cis Woman', 'Man', 'Cis Man', nil]).count
        unknown = accounts.and(gender: nil).count
        sum = [women, men, other].sum
-       genders = { 'Women' => women, 'Men' => men, 'Other' => other, 'Unknown' => unknown } %>
+       genders = { women: women, men: men, other: other, unknown: unknown } %>
     <table class="table">
       <thead>
         <tr>
-          <th>Gender</th>
+          <th><%= t('root._stats.gender') %></th>
           <th>#</th>
           <th>%</th>
         </tr>
       </thead>
       <% genders.each { |gender, count| %>
       <tr>
-        <td><%= gender %></td>
+        <td><%= t("root._stats.#{gender}") %></td>
         <td><%= count %></td>
         <td>
-          <% unless gender == 'Unknown' %>
+          <% unless gender == :unknown %>
             <%= number_to_percentage 100 * (count.to_f / sum), precision: 1 %>
           <% end %>
         </td>
@@ -110,7 +110,7 @@ if youngest && oldest %>
         var config = {
           type: 'doughnut',
           data: {
-            labels: ['Women', 'Men', 'Other'],
+            labels: <%== [t('root._stats.women'), t('root._stats.men'), t('root._stats.other')].to_json %>,
             datasets: [{
             data: <%== [women, men, other].to_json %>,
             backgroundColor: <%== chart_colors(3).to_json %>.map(cssColor)

@@ -127,11 +127,11 @@
 </style>
 
 <div class="stats-band-container">
-<section class="stats-band" style="--cells: <%= cells %>" aria-label="Dandelion in numbers">
+<section class="stats-band" style="--cells: <%= cells %>" aria-label="<%= t('root._stats_band.in_numbers') %>">
   <% if ticket_count.positive? %>
     <div class="stats-band-cell">
       <div class="stats-band-value"><span data-count-up="<%= ticket_count %>"><%= ticket_count.to_fs(:delimited) %></span></div>
-      <div class="stats-band-label">tickets sold</div>
+      <div class="stats-band-label"><%= t('root._stats_band.tickets_sold') %></div>
       <div class="stats-band-visual" data-sparkline="<%= ticket_sparkline.join(',') %>" aria-hidden="true"></div>
     </div>
   <% end %>
@@ -139,15 +139,15 @@
   <% if worth_value.positive? %>
     <div class="stats-band-cell">
       <div class="stats-band-value"><%= symbol %><span data-count-up="<%= worth_value %>" data-decimals="<%= worth_decimals %>"><%= worth_decimals.zero? ? worth_value.to_fs(:delimited) : format("%.#{worth_decimals}f", worth_value) %></span><%= worth_suffix %>+</div>
-      <div class="stats-band-label">in ticket sales</div>
-      <div class="stats-band-visual"><span class="zero">0% platform fees</span></div>
+      <div class="stats-band-label"><%= t('root._stats_band.in_ticket_sales') %></div>
+      <div class="stats-band-visual"><span class="zero"><%= t('root._stats_band.zero_fees') %></span></div>
     </div>
   <% end %>
 
   <% if rating && s[:rating_count].positive? %>
     <div class="stats-band-cell stats-band-cell-wide">
-      <div class="stats-band-value"><span data-count-up="<%= rating %>" data-decimals="1"><%= rating %></span><span class="fs-6 text-body-secondary fw-normal"> / 5</span></div>
-      <div class="stats-band-label">average attendee review</div>
+      <div class="stats-band-value"><span data-count-up="<%= rating %>" data-decimals="1"><%= rating %></span><span class="fs-6 text-body-secondary fw-normal"><%= t('root._stats_band.out_of_five') %></span></div>
+      <div class="stats-band-label"><%= t('root._stats_band.average_review') %></div>
       <div class="stats-band-visual">
         <span class="stars" aria-hidden="true"><% stars.each do |star| %><i class="bi <%= star %>"></i><% end %></span>
       </div>
