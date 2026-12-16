@@ -3,7 +3,7 @@
   <%= partial :'accounts/account', locals: { account: ticket.account, show_email: ticket_email_viewer?(ticket) } %>
   <% if ticket.name || (ticket.email && ticket_email_viewer?(ticket)) %>
     <div class="mt-1">
-      ordered for
+      <%= t('events._ticket_holder.ordered_for') %>
       <% if ticket.name %>
         <br>
         <strong><%= ticket.name %></strong>
@@ -15,5 +15,5 @@
     </div>
   <% end %>
 <% else %>
-  <em class="text-body-secondary">(deleted account)</em>
+  <em class="text-body-secondary"><%= t('events._ticket_holder.deleted_account') %></em>
 <% end %>

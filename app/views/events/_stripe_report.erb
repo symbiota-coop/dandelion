@@ -1,7 +1,7 @@
 <% if @stripe_error %>
-  <div class="alert alert-danger">Stripe returned an error: <%= @stripe_error %></div>
+  <div class="alert alert-danger"><%= t('events._stripe_report.stripe_error', error: @stripe_error) %></div>
 <% elsif @stripe_report[:charges].empty? %>
-  <p>No Stripe charges for this event.</p>
+  <p><%= t('events._stripe_report.no_charges') %></p>
 <% else %>
   <% totals = @stripe_report[:totals] %>
   <% application_fees = totals.any? { |total| total[:application_fees].positive? } %>
@@ -10,17 +10,17 @@
       <thead>
         <tr>
           <% if totals.length > 1 %>
-            <th>Currency</th>
+            <th><%= t('events._stripe_report.currency') %></th>
           <% end %>
-          <th class="text-end">Charges</th>
-          <th class="text-end">Gross</th>
-          <th class="text-end">Refunded</th>
+          <th class="text-end"><%= t('events._stripe_report.charges') %></th>
+          <th class="text-end"><%= t('events._stripe_report.gross') %></th>
+          <th class="text-end"><%= t('events._stripe_report.refunded') %></th>
           <% if application_fees %>
-            <th class="text-end">Donations to Dandelion</th>
+            <th class="text-end"><%= t('events._stripe_report.donations_to_dandelion') %></th>
           <% end %>
-          <th class="text-end">Revenue</th>
-          <th class="text-end">Stripe fees</th>
-          <th class="text-end">Net</th>
+          <th class="text-end"><%= t('events._stripe_report.revenue') %></th>
+          <th class="text-end"><%= t('events._stripe_report.stripe_fees') %></th>
+          <th class="text-end"><%= t('events._stripe_report.net') %></th>
         </tr>
       </thead>
       <tbody>
@@ -32,7 +32,7 @@
             <td class="text-end">
               <%= total[:charges] %>
               <% if total[:disputed].positive? %>
-                <span class="badge text-bg-danger"><%= total[:disputed] %> disputed</span>
+                <span class="badge text-bg-danger"><%= t('events._stripe_report.n_disputed', count: total[:disputed]) %></span>
               <% end %>
             </td>
             <td class="text-end"><%= m total[:gross], total[:currency] %></td>
@@ -49,7 +49,7 @@
     </table>
   </div>
 
-  <h2 class="mt-4">Charges</h2>
+  <h2 class="mt-4"><%= t('events._stripe_report.charges_heading') %></h2>
   <script>
     $(function () {
       $('#stripe-report-charges').DataTable({info: false, paging: false, searching: false, order: [[0, "desc"]]});
@@ -59,16 +59,16 @@
     <table class="table table-sm table-striped" id="stripe-report-charges">
       <thead>
         <tr>
-          <th>Date</th>
-          <th>Customer</th>
-          <th class="text-end">Gross</th>
-          <th class="text-end">Refunded</th>
+          <th><%= t('events._stripe_report.date') %></th>
+          <th><%= t('events._stripe_report.customer') %></th>
+          <th class="text-end"><%= t('events._stripe_report.gross') %></th>
+          <th class="text-end"><%= t('events._stripe_report.refunded') %></th>
           <% if application_fees %>
-            <th class="text-end">Donation to Dandelion</th>
+            <th class="text-end"><%= t('events._stripe_report.donation_to_dandelion') %></th>
           <% end %>
-          <th class="text-end">Revenue</th>
-          <th class="text-end">Stripe fees</th>
-          <th class="text-end">Net</th>
+          <th class="text-end"><%= t('events._stripe_report.revenue') %></th>
+          <th class="text-end"><%= t('events._stripe_report.stripe_fees') %></th>
+          <th class="text-end"><%= t('events._stripe_report.net') %></th>
           <th data-orderable="false"></th>
         </tr>
       </thead>
@@ -87,7 +87,7 @@
                 <br><span class="text-body-secondary"><%= charge[:email] %></span>
               <% end %>
               <% if charge[:disputed] %>
-                <span class="badge text-bg-danger">Disputed</span>
+                <span class="badge text-bg-danger"><%= t('events._stripe_report.disputed') %></span>
               <% end %>
             </td>
             <td class="text-end" data-sort="<%= charge[:gross].to_f %>"><%= m charge[:gross], charge[:currency] %></td>
@@ -99,7 +99,7 @@
             <td class="text-end" data-sort="<%= charge[:fees].to_f %>"><%= m charge[:fees], charge[:currency] %></td>
             <td class="text-end fw-bold" data-sort="<%= charge[:net].to_f %>"><%= m charge[:net], charge[:currency] %></td>
             <td class="text-end">
-              <a target="_blank" href="https://dashboard.stripe.com/<%= 'test/' unless charge[:livemode] %>payments/<%= charge[:payment_intent] %>" data-bs-toggle="tooltip" title="View in Stripe"><i class="bi bi-box-arrow-up-right"></i></a>
+              <a target="_blank" href="https://dashboard.stripe.com/<%= 'test/' unless charge[:livemode] %>payments/<%= charge[:payment_intent] %>" data-bs-toggle="tooltip" title="<%= t('events._stripe_report.view_in_stripe') %>"><i class="bi bi-box-arrow-up-right"></i></a>
             </td>
           </tr>
         <% end %>
