@@ -13,8 +13,12 @@ module OrganisationMonthlyDonations
 
   # Fetches every donor before changing any, so a rejected token or a lookup that fails partway leaves donors as
   # they were. Then records each and clears the donors of this method it didn't record (lapsed, left out by a filter,
-  # or not saved), so a sync that stops while writing leaves those it hadn't reached as they were too
+  # or not saved), so a sync that stops while writing leaves those it hadn't reached as they were too. It clears only
+  # donors it saw before fetching, and only if nothing has recorded their donation since (their revision is the
+  # same), as GoCardless's webhook can record a donor while the sync waits on GoCardless
   def sync_monthly_donors(method, errors:, rejected:, rejected_message:)
+    donors_before = organisationships.and(monthly_donation_method: method).pluck(:id, :monthly_donation_revision)
+
     begin
       donations = yield
     rescue *errors => e
@@ -25,15 +29,15 @@ module OrganisationMonthlyDonations
 
     recorded_ids = donations.filter_map { |donation| record_monthly_donor(method: method, **donation)&.id }
 
-    organisationships.and(monthly_donation_method: method, :id.nin => recorded_ids).each do |organisationship|
-      send_finished_monthly_donor_notification(organisationship)
-      organisationship.set(
-        monthly_donation_method: nil,
-        monthly_donation_amount: nil,
-        monthly_donation_currency: nil,
-        monthly_donation_start_date: nil,
-        monthly_donation_annual: nil
+    donors_before.each do |organisationship_id, revision|
+      next if recorded_ids.include?(organisationship_id)
+
+      lapsed = organisationships.and(_id: organisationship_id, monthly_donation_method: method, monthly_donation_revision: revision).find_one_and_update(
+        { '$set' => { monthly_donation_method: nil, monthly_donation_amount: nil, monthly_donation_currency: nil,
+                      monthly_donation_start_date: nil, monthly_donation_annual: nil } },
+        return_document: :before
       )
+      send_finished_monthly_donor_notification(lapsed) if lapsed
     end
     set("#{method.downcase}_sync_error": nil)
   end
@@ -51,6 +55,7 @@ module OrganisationMonthlyDonations
     organisationship = organisationships.find_by(account: account) || organisationships.create(account: account)
     send_notification = organisationship.monthly_donation_method.nil?
     organisationship.assign_attributes(donation.transform_keys { |key| :"monthly_donation_#{key}" })
+    organisationship.monthly_donation_revision = organisationship.monthly_donation_revision.to_i + 1
     return unless organisationship.save
 
     send_new_monthly_donor_notification(organisationship) if send_notification

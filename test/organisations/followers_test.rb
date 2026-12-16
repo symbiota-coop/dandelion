@@ -168,14 +168,16 @@ class OrganisationFollowersTest < ActiveSupport::TestCase
     assert_equal "The CSV couldn't be read (there's a problem on line 2)", ImportFromCsv.error("Name,Email\nBob,\"bob\"@example.com\n")
   end
 
-  # GoCardless's API client, answering with these active subscriptions, each [subscription, customer]
-  def gocardless_client(subscriptions)
+  # GoCardless's API client, answering with these active subscriptions, each [subscription, customer], and with
+  # started ones, which it gives by id but doesn't list, as they began after the sync listed subscriptions
+  def gocardless_client(subscriptions, started: [])
     records = subscriptions.map(&:first)
-    customers = subscriptions.to_h { |subscription, customer| [subscription.links.mandate, customer] }
+    customers = (subscriptions + started).to_h { |subscription, customer| [subscription.links.mandate, customer] }
+    by_id = (subscriptions + started).to_h { |subscription, _| [subscription.id, subscription] }
     list = api_object(records: records, after: nil)
     subscriptions_service = Object.new
     subscriptions_service.define_singleton_method(:list) { |params:| params[:status] == 'active' ? list : raise }
-    subscriptions_service.define_singleton_method(:get) { |id| records.find { |subscription| subscription.links.mandate == "MD#{id}" } || raise }
+    subscriptions_service.define_singleton_method(:get) { |id| by_id.fetch(id) }
     mandates = customers.keys.to_h { |id| [id, api_object(links: api_object(customer: id))] }
     mandates_service = Object.new
     mandates_service.define_singleton_method(:get) { |id| mandates.fetch(id) }
@@ -185,7 +187,40 @@ class OrganisationFollowersTest < ActiveSupport::TestCase
   end
 
   def gocardless_subscription(id, amount:, currency:, name: 'Monthly donation')
-    api_object(status: 'active', name: name, amount: amount, currency: currency, start_date: '2026-09-01', links: api_object(mandate: "MD#{id}"))
+    api_object(id: "SB#{id}", status: 'active', name: name, amount: amount, currency: currency, start_date: '2026-09-01', links: api_object(mandate: "MD#{id}"))
+  end
+
+  test "a GoCardless sync doesn't clear donors GoCardless's webhook records while it runs" do
+    covers 'organisations/gocardless-subscribed-during-sync@84fa1e'
+    create_organisation(currency: 'GBP', gocardless_access_token: 'token', gocardless_subscriptions: true)
+    lapsed, = %w[lapsed returning].map do |name|
+      @organisation.organisationships.create!(account: FactoryBot.create(:account, name: name.capitalize, email: "#{name}@example.com"), monthly_donation_method: 'GoCardless',
+                                              monthly_donation_amount: 5, monthly_donation_currency: 'GBP', sent_monthly_donation_welcome: true)
+    end
+    customer = ->(name) { api_object(given_name: name.capitalize, family_name: 'Donor', email: "#{name}@example.com", postal_code: nil) }
+    # Someone new, and the returning donor, whose old subscription ended, start subscriptions after the sync lists them
+    client = gocardless_client([[gocardless_subscription(1, amount: 1000, currency: 'GBP'), customer.call('listed')]],
+                               started: [[gocardless_subscription(2, amount: 1500, currency: 'GBP'), customer.call('new')],
+                                         [gocardless_subscription(3, amount: 2000, currency: 'GBP'), customer.call('returning')]])
+    # GoCardless's webhook for each arrives while the sync looks up the first customer
+    get = client.customers.method(:get)
+    webhooks = %w[SB2 SB3]
+    organisation_id = @organisation.id
+    client.customers.define_singleton_method(:get) do |id|
+      webhooks.shift(2).each { |subscription_id| Organisation.find(organisation_id).gocardless_subscribe(subscription_id: subscription_id) } if id == 'MD1'
+      get.call(id)
+    end
+
+    emails = recorded_emails { GoCardlessPro::Client.stub(:new, client) { @organisation.sync_with_gocardless } }
+
+    assert_empty webhooks
+    donation = ->(email) { @organisation.organisationships.find_by(account: Account.find_by(email: email)).then { |o| [o.monthly_donation_method, o.monthly_donation_amount] } }
+    assert_equal ['GoCardless', 10.0], donation.call('listed@example.com')
+    assert_equal ['GoCardless', 15.0], donation.call('new@example.com')
+    assert_equal ['GoCardless', 20.0], donation.call('returning@example.com')
+    assert_nil lapsed.reload.monthly_donation_method
+    assert_nil lapsed.monthly_donation_amount
+    assert_equal ["Monthly donation ended for #{@organisation.name}: Lapsed"], emails.map(&:subject_line).grep(/ended/)
   end
 
   test 'syncing GoCardless records active subscribers as monthly donors and clears those who stopped' do
@@ -233,7 +268,7 @@ class OrganisationFollowersTest < ActiveSupport::TestCase
     assert_equal ['GoCardless', 10.0, false], donation.call('unnamed@example.com')
     assert_equal ['GoCardless', 10.0, true], donation.call('annual@example.com')
 
-    GoCardlessPro::Client.stub(:new, gocardless_client(subscriptions)) { @organisation.gocardless_subscribe(subscription_id: 3) }
+    GoCardlessPro::Client.stub(:new, gocardless_client(subscriptions)) { @organisation.gocardless_subscribe(subscription_id: 'SB3') }
 
     assert_equal ['GoCardless', 15.0, false], donation.call('webhook@example.com')
 
@@ -242,7 +277,7 @@ class OrganisationFollowersTest < ActiveSupport::TestCase
     donor.call('webhook@example.com').set(monthly_donation_method: nil, monthly_donation_amount: nil)
     GoCardlessPro::Client.stub(:new, gocardless_client(subscriptions)) do
       @organisation.sync_with_gocardless
-      @organisation.gocardless_subscribe(subscription_id: 3)
+      @organisation.gocardless_subscribe(subscription_id: 'SB3')
     end
 
     assert_nil @organisation.reload.gocardless_sync_error
