@@ -1,16 +1,16 @@
 <div class="card">
-  <h3 class="card-header text-bg-primary">Thanks for booking onto <%= @event.name %>!</h3>
+  <h3 class="card-header text-bg-primary"><%= t('events._success.thanks', name: @event.name) %></h3>
   <div class="card-body readable">
 
     <p>
       <a target="_blank" href="/orders/<%= @order.public_id %>" class="btn btn-outline-primary">
         <i class="bi bi-qr-code"></i>
-        View confirmation <% unless @event.no_tickets_pdf? %>and <%= @order.tickets.count == 1 ? 'ticket' : 'tickets' %><% end %>
+        <%= @event.no_tickets_pdf? ? t('events._success.view_confirmation') : t('events._success.view_confirmation_and_tickets', count: @order.tickets.count) %>
       </a>
     </p>
 
     <p>
-      We've also sent the confirmation via email. If you don't see anything in your inbox, please check your spam folder.
+      <%= t('events._success.sent_via_email') %>
     </p>
 
     <% if @event.thank_you_text %>
@@ -20,7 +20,7 @@
     <% end %>
 
     <% if (redirect_url = @event.safe_redirect_url) %>
-      <p>Redirecting you to <a href="<%= redirect_url %>"><%= redirect_url %></a>&hellip; <i class="bi bi-spin bi-slash-lg"></i></p>
+      <p><%= t('events._success.redirecting_html', link: link_to(redirect_url, redirect_url)) %> <i class="bi bi-spin bi-slash-lg"></i></p>
       <script>
         $(function () {
           setTimeout(function () {
@@ -51,13 +51,8 @@
         </script>
         <p class="mb-3">
           <strong>
-            If you booked
-            <%= @order.tickets.count == 1 ? 'the ticket' : 'tickets' %>
-            for someone else, you're welcome to let us know the
-            <%= @order.tickets.count == 1 ? 'name and email address of the ticketholder' : 'names and email addresses of ticketholders' %>
-            so they
-            <%= @event.send_ticketholder_confirmation ? 'receive the order confirmation and hear about any important updates' : 'hear about any important updates' %>
-            to the event (we won't use these details for anything else):</strong></p>
+            <%= @event.send_ticketholder_confirmation ? t('events._success.for_someone_else_with_confirmation', count: @order.tickets.count) : t('events._success.for_someone_else', count: @order.tickets.count) %>
+          </strong></p>
         <div class="mb-3">
           <% @order.tickets.each_with_index { |ticket,i| %>
           <div class="alert alert-primary ticket">
@@ -85,21 +80,19 @@
       <% if @event.organisation&.affiliate_credit_percentage %>
         <% affiliate_link = "#{ENV['BASE_URI']}/e/#{@event.slug}?affiliate_type=Account&affiliate_id=#{@order.account_id}" %>
         <p>
-          <a href="<%= affiliate_link %>">Here's your affiliate link for this event.</a>
-          For each order made via this link,
-          you receive credit towards future events equal to <%= @event.organisation.affiliate_credit_percentage %>% of the order value.
+          <%= t('events._success.affiliate_html', link: affiliate_link, percentage: @event.organisation.affiliate_credit_percentage) %>
         </p>
         <div class="mb-3">
-          <h5>Share your link</h5>
+          <h5><%= t('events._success.share_your_link') %></h5>
           <%= partial :share, locals: { share_url: affiliate_link } %>
         </div>
       <% end %>
 
       <% if (@event.start_time && @event.end_time) || @event.event_sessions.exists? %>
-        <p class="mb-1"><strong>Add to calendar</strong></p>
-        <p class="mb-1"><% if @event.event_sessions.exists? %>Full event: <% end %><%= partial :'events/add_to_calendar', locals: { event: @event } %></p>
+        <p class="mb-1"><strong><%= t('events._success.add_to_calendar') %></strong></p>
+        <p class="mb-1"><% if @event.event_sessions.exists? %><%= t('events._success.full_event') %> <% end %><%= partial :'events/add_to_calendar', locals: { event: @event } %></p>
         <% @event.event_sessions.each do |event_session| %>
-          <p class="mb-1">Session <%= event_session.session_number %>: <%= partial :'events/add_to_calendar', locals: { event_session: event_session } %></p>
+          <p class="mb-1"><%= t('events._success.session', number: event_session.session_number) %> <%= partial :'events/add_to_calendar', locals: { event_session: event_session } %></p>
         <% end %>
       <% end %>
 

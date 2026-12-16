@@ -9,14 +9,14 @@
 <% end %>
 <% if ticket.order %>
   <% if ticket.order.transferred? %>
-    <span class="badge text-bg-secondary">Transferred</span>
+    <span class="badge text-bg-secondary"><%= t('events._ticket_price.transferred') %></span>
   <% end %>
   <% if ticket.order.percentage_discount %>
-    <span class="badge text-bg-secondary me-1"><%= ticket.order.discount_code ? ticket.order.discount_code.code : 'Discount' %>: <%= "#{ticket.order.percentage_discount}%" %></span>
+    <span class="badge text-bg-secondary me-1"><%= t('events._ticket_price.discount', code: ticket.order.discount_code ? ticket.order.discount_code.code : t('events._ticket_price.discount_default'), percentage: ticket.order.percentage_discount) %></span>
   <% end %>
   <% if ticket.order.percentage_discount_monthly_donor %>
-    <span class="badge text-bg-secondary me-1">Monthly donor: <%= "#{ticket.order.percentage_discount_monthly_donor}%" %></span>
+    <span class="badge text-bg-secondary me-1"><%= t('events._ticket_price.monthly_donor', percentage: ticket.order.percentage_discount_monthly_donor) %></span>
   <% end %>
   <%= partial :'events/payment_badge', locals: { record: ticket.order } %>
-  <% if ticket.incomplete? %><i data-bs-toggle="tooltip" title="This person is in the process of completing the order. If they don't complete it soon, the order will be removed." class="bi bi-spin bi-arrow-repeat"></i><% end %>
+  <% if ticket.incomplete? %><i data-bs-toggle="tooltip" title="<%= t('events._ticket_price.incomplete') %>" class="bi bi-spin bi-arrow-repeat"></i><% end %>
 <% end %>
