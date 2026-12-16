@@ -39,7 +39,7 @@
     <div class="preview">
       <% unless defined?(viewing_on_web) && viewing_on_web %>
         <small>
-          <a href="<%= ENV['BASE_URI'] %>/pmails/<%= pmail.public_id %>">Read and share this email in your browser</a>
+          <a href="<%= ENV['BASE_URI'] %>/pmails/<%= pmail.public_id %>"><%= t('layouts.pmail.read_in_browser') %></a>
         </small>
       <% end %>
     </div>
@@ -55,18 +55,18 @@
       </div>
     </div>
     <div class="footer">
-      <a href="<%= ENV['BASE_URI'] %>">Sent with Dandelion</a>
+      <a href="<%= ENV['BASE_URI'] %>"><%= t('layouts.pmail.sent_with') %></a>
       <span class="%recipient.footer_class%">
         &middot;
-        <a href="<%= ENV['BASE_URI'] %>/accounts/edit?account_id=%recipient.id%">%recipient.view_or_activate%</a>
+        <a href="<%= ENV['BASE_URI'] %>/accounts/edit?account_id=%recipient.id%"><%= '%recipient.view_or_activate%' %></a>
       </span>
       <br>
-      You're receiving this email because you're <%= pmail.reason %>
+      <%= t('layouts.pmail.receiving_because', reason: pmail.reason) %>
       <span class="%recipient.footer_class%">
         <br>
-        <a href="<%= ENV['BASE_URI'] %>/accounts/subscriptions?account_id=%recipient.id%">Manage your notifications</a>
+        <a href="<%= ENV['BASE_URI'] %>/accounts/subscriptions?account_id=%recipient.id%"><%= t('layouts.pmail.manage_notifications') %></a>
         &middot;
-        <a href="<%= ENV['BASE_URI'] %>/o/<%= pmail.organisation.slug %>/unsubscribe?token=%recipient.org_unsubscribe_token%">Unsubscribe from <%= pmail.organisation.name %></a>
+        <a href="<%= ENV['BASE_URI'] %>/o/<%= pmail.organisation.slug %>/unsubscribe?token=%recipient.org_unsubscribe_token%"><%= t('layouts.pmail.unsubscribe_from', name: pmail.organisation.name) %></a>
       </span>
     </div>
   </body>

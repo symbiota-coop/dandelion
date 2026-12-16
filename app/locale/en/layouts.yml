@@ -1,0 +1,35 @@
+en:
+  layouts:
+    _cookie_consent:
+      cookie_preferences: Cookie preferences
+      title: Cookies on Dandelion
+      intro: Dandelion requires a few necessary cookies. We only use other cookies if you allow them.
+      cookie_policy: Cookie policy
+      privacy_policy: Privacy policy
+      necessary: Necessary
+      analytics: Analytics
+      marketing: Marketing
+      necessary_only: Necessary only
+      customise: Customise
+      save_choices: Save choices
+      accept_all: Accept all
+    _opengraph:
+      site_name: Dandelion
+    application:
+      dandelion: Dandelion
+      menu: Menu
+      search: Search
+      close: Close
+      collapse_sidebar: Collapse or expand the sidebar
+    pmail:
+      read_in_browser: Read and share this email in your browser
+      sent_with: Sent with Dandelion
+      receiving_because: You're receiving this email because you're %{reason}
+      manage_notifications: Manage your notifications
+      unsubscribe_from: Unsubscribe from %{name}
+    teams:
+      team_members: Team members
+      active_ago: Active %{time} ago
+      leave_team: Leave team
+      join: Join
+      edit_team: Edit team
