@@ -1,7 +1,7 @@
 <%= partial :'organisations/nav', locals: { organisation: @organisation } %>
 
 <p class="readable">
-  Prevent the following email addresses from purchasing tickets to your events. One email address per line.
+  <%= t('organisations.banned_emails.intro') %>
 </p>
 
 <% form_for @organisation, "/o/#{@organisation.slug}/banned_emails" do  |f| %>

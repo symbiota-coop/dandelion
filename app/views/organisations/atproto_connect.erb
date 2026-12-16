@@ -1,34 +1,32 @@
 <%= partial :'organisations/nav', locals: { organisation: @organisation } %>
 
 <p class="readable">
-  By default, Dandelion publishes events to ATProto under <a href="https://www.atproto-browser.dev/at/did:plc:l4fwwgqgc5gdvtebisdumf4x" target="_blank">@dandelion.events</a>.
+  <%= t('organisations.atproto_connect.intro_html') %>
   <br>
-  Here you can connect your organisation's Bluesky/ATProto account to publish events to ATProto under your own identity.
+  <%= t('organisations.atproto_connect.connect_own') %>
 </p>
 
 <% if @organisation.atproto_connected? %>
   <div class="mb-2 fs-5">
     <i class="bi bi-bluesky"></i>
-    Connected as
-    <a href="<%= @organisation.atproto_profile_url %>" target="_blank">@<%= @organisation.atproto_handle %></a>
+    <%= t('organisations.atproto_connect.connected_as_html', url: @organisation.atproto_profile_url, handle: @organisation.atproto_handle) %>
   </div>
-  <a class="btn btn-secondary btn-sm mb-3" data-method="post" href="/o/<%= @organisation.slug %>/atproto/disconnect">Disconnect</a>
+  <a class="btn btn-secondary btn-sm mb-3" data-method="post" href="/o/<%= @organisation.slug %>/atproto/disconnect"><%= t('organisations.atproto_connect.disconnect') %></a>
 <% end %>
 
 <% unless @organisation.atproto_connected? %>
   <% form_tag "/o/#{@organisation.slug}/atproto/connect", method: 'post' do %>
     <div class="mb-3">
       <label for="atproto_handle"><%= Organisation.human_attribute_name(:atproto_handle) %></label>
-      <%= text_field_tag :atproto_handle, value: @organisation.atproto_handle, class: 'form-control', placeholder: 'yourhandle.bsky.social', required: true %>
+      <%= text_field_tag :atproto_handle, value: @organisation.atproto_handle, class: 'form-control', placeholder: t('organisations.atproto_connect.handle_placeholder'), required: true %>
     </div>
     <div class="mb-3">
       <label for="atproto_app_password"><%= Organisation.human_attribute_name(:atproto_app_password) %></label>
-      <%= password_field_tag :atproto_app_password, class: 'form-control', placeholder: 'xxxx-xxxx-xxxx-xxxx', required: true %>
+      <%= password_field_tag :atproto_app_password, class: 'form-control', placeholder: t('organisations.atproto_connect.password_placeholder'), required: true %>
       <small class="form-text">
-        This is not your Bluesky login password.
-        <a href="https://bsky.app/settings/app-passwords" target="_blank">Create an App Password</a> (the password name is unimportant)
+        <%= t('organisations.atproto_connect.not_login_password_html') %>
       </small>
     </div>
-    <%= submit_tag 'Connect', class: 'btn btn-primary' %>
+    <%= submit_tag t('organisations.atproto_connect.connect'), class: 'btn btn-primary' %>
   <% end %>
 <% end %>
