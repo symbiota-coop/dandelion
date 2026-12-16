@@ -1,6 +1,6 @@
 <div class="nav-wrapper">
   <ul class="nav nav-tabs">
-    <% { 'gems' => 'Gems', 'frontend' => 'Frontend', 'npm' => 'Linters and MCP servers', 'actions' => 'GitHub Actions' }.each do |tab, title| %>
+    <% { 'gems' => t('stats.packages.gems'), 'frontend' => t('stats.packages.frontend'), 'npm' => t('stats.packages.npm'), 'actions' => t('stats.packages.actions') }.each do |tab, title| %>
       <li class="nav-item">
         <a class="nav-link <%= 'active' if @tab == tab %>" href="/stats/packages?tab=<%= tab %>"><%= title %></a>
       </li>

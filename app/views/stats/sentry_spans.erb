@@ -1,7 +1,6 @@
 <div class="mb-3">
   <p>
-    Showing <strong><%= @spans.count %></strong> Sentry spans
-    across <strong><%= @span_files_count %></strong> files.
+    <%= t('stats.sentry_spans.showing_html', spans: tag.strong(@spans.count), files: tag.strong(@span_files_count)) %>
   </p>
 </div>
 
@@ -9,10 +8,10 @@
   <table id="sentry-spans-table" class="table table-hover">
     <thead>
       <tr>
-        <th>Op</th>
-        <th>Description</th>
-        <th>File</th>
-        <th class="text-end">Line</th>
+        <th><%= t('stats.sentry_spans.op') %></th>
+        <th><%= t('stats.sentry_spans.description') %></th>
+        <th><%= t('stats.sentry_spans.file') %></th>
+        <th class="text-end"><%= t('stats.sentry_spans.line') %></th>
       </tr>
     </thead>
     <tbody>

@@ -1,13 +1,13 @@
-<h2 class="mb-3">Referrals</h2>
+<h2 class="mb-3"><%= t('stats.referrals.title') %></h2>
 
 <table class="table">
   <thead>
     <tr>
-      <th>Organisation</th>
-      <th>Referrer</th>
-      <th>Referred</th>
-      <th>Revenue</th>
-      <th>Reward</th>
+      <th><%= t('stats.referrals.organisation') %></th>
+      <th><%= t('stats.referrals.referrer') %></th>
+      <th><%= t('stats.referrals.referred') %></th>
+      <th><%= t('stats.referrals.revenue') %></th>
+      <th><%= t('stats.referrals.reward') %></th>
     </tr>
   </thead>
   <tbody>
@@ -22,9 +22,9 @@
         <td><%= m(revenue, revenue.currency.iso_code) %></td>
         <td>
           <% if organisation.reward_claimer_id.present? %>
-            Claimed by <a href="/u/<%= organisation.reward_claimer.username %>"><%= organisation.reward_claimer.name %></a>
+            <%= t('stats.referrals.claimed_by_html', link: link_to(organisation.reward_claimer.name, "/u/#{organisation.reward_claimer.username}")) %>
           <% elsif revenue >= organisation.referral_reward_threshold %>
-            <span class="badge text-bg-secondary">Claimable</span>
+            <span class="badge text-bg-secondary"><%= t('stats.referrals.claimable') %></span>
           <% end %>
         </td>
       </tr>

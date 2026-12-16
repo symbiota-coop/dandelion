@@ -1,34 +1,34 @@
 <link rel="stylesheet" href="<%= cachebust('/stylesheets/traces.css') %>">
 
-<h2>Traces</h2>
-<p class="text-body-secondary">Transactions and their spans, saved by Sentry's <code>before_send_transaction</code>.</p>
+<h2><%= t('stats.traces.title') %></h2>
+<p class="text-body-secondary"><%= t('stats.traces.intro_html') %></p>
 
 <% form_tag '', method: 'get', class: 'submitOnChange searchForm form-inline mb-3' do %>
   <div class="form-group">
-    <label>Transaction</label>
-    <%= select_tag :name, options: [['All', '']] + Trace.distinct(:name).sort, selected: params[:name], class: 'form-select', id: 'trace-name' %>
+    <label><%= t('stats.traces.transaction') %></label>
+    <%= select_tag :name, options: [[t('stats.traces.all'), '']] + Trace.distinct(:name).sort, selected: params[:name], class: 'form-select', id: 'trace-name' %>
   </div>
   <div class="form-group">
-    <label>XHR</label>
-    <%= select_tag :xhr, options: [['All', ''], ['Yes', '1'], ['No', '0']], selected: params[:xhr], class: 'form-select' %>
+    <label><%= t('stats.traces.xhr') %></label>
+    <%= select_tag :xhr, options: [[t('stats.traces.all'), ''], [t('stats.traces.yes_option'), '1'], [t('stats.traces.no_option'), '0']], selected: params[:xhr], class: 'form-select' %>
   </div>
   <div class="form-group">
-    <label>At least (ms)</label>
+    <label><%= t('stats.traces.at_least') %></label>
     <%= number_field_tag :min_ms, class: 'form-control', value: params[:min_ms], autocomplete: 'off' %>
   </div>
   <%= hidden_field_tag :sort, value: @sort %>
   <%= hidden_field_tag :dir, value: @sort_dir %>
-  <%= submit_tag 'Search', class: 'btn btn-primary' %>
+  <%= submit_tag t('stats.traces.search'), class: 'btn btn-primary' %>
 <% end %>
 
 <%# Every release but the oldest has traces before it to delete %>
 <% if @releases.size > 1 || Padrino.env == :development %>
-  <p class="small mb-3"><a href="javascript:;" id="delete-traces-toggle">Delete old traces</a></p>
+  <p class="small mb-3"><a href="javascript:;" id="delete-traces-toggle"><%= t('stats.traces.delete_old') %></a></p>
   <div id="delete-traces" class="mb-3" style="display: none">
     <% form_tag '/stats/traces/delete_before', method: 'post', class: 'd-flex flex-wrap align-items-center gap-2' do %>
-      <label for="delete-traces-release" class="mb-0">Delete traces from commits before</label>
+      <label for="delete-traces-release" class="mb-0"><%= t('stats.traces.delete_before') %></label>
       <%= select_tag :release, options: @releases[0..-2].map { |release, time| ["#{release[0..6]} (#{time.in_time_zone.to_fs(:short_no_year)})", release] }, class: 'form-select w-auto', id: 'delete-traces-release' %>
-      <%= submit_tag 'Delete', class: 'btn btn-danger', 'data-confirm' => 'Delete every trace saved by an earlier commit?' %>
+      <%= submit_tag t('stats.traces.delete'), class: 'btn btn-danger', 'data-confirm' => t('stats.traces.delete_confirm') %>
     <% end %>
   </div>
 <% end %>
@@ -45,14 +45,14 @@
 </script>
 
 <% if @traces.empty? %>
-  <p class="text-body-secondary">No traces saved yet</p>
+  <p class="text-body-secondary"><%= t('stats.traces.none') %></p>
 <% else %>
   <div class="table-responsive">
     <%# Sortable headers have DataTables' markup and classes, for its sort icons; clicking one reloads the page sorted by it %>
     <table id="traces-table" class="dataTable table table-hover">
       <thead>
         <tr>
-          <% [[:time, 'Time', nil], [nil, 'Transaction', nil], [:duration, 'Duration', 'text-end'], [:spans, 'Spans', 'text-end d-none d-md-table-cell']].each do |key, title, th_class| %>
+          <% [[:time, t('stats.traces.time'), nil], [nil, t('stats.traces.transaction'), nil], [:duration, t('stats.traces.duration'), 'text-end'], [:spans, t('stats.traces.spans'), 'text-end d-none d-md-table-cell']].each do |key, title, th_class| %>
             <% if key %>
               <% sorted = @sort == key.to_s %>
               <th class="<%= th_class %> dt-orderable-asc dt-orderable-desc <%= "dt-ordering-#{@sort_dir}" if sorted %>" data-href="?<%= Rack::Utils.build_query(params.slice('name', 'xhr', 'min_ms').merge('sort' => key.to_s, 'dir' => sorted && @sort_dir == 'desc' ? 'asc' : 'desc')) %>">
@@ -65,7 +65,7 @@
               <th><%= title %></th>
             <% end %>
           <% end %>
-          <th class="d-none d-md-table-cell">Commit</th>
+          <th class="d-none d-md-table-cell"><%= t('stats.traces.commit') %></th>
         </tr>
       </thead>
       <tbody>
@@ -75,11 +75,11 @@
             <td>
               <a href="/stats/traces/<%= trace.id %>"><code><%= wrap_at_separators(trace.name) %></code></a>
               <% if trace.xhr %>
-                <span class="badge text-bg-secondary ms-1">XHR</span>
+                <span class="badge text-bg-secondary ms-1"><%= t('stats.traces.xhr') %></span>
               <% end %>
               <%= partial :'stats/trace_status', locals: { trace: trace } %>
             </td>
-            <td class="text-end text-nowrap"><%= trace.duration_ms.round %> ms</td>
+            <td class="text-end text-nowrap"><%= t('stats.traces.ms', ms: trace.duration_ms.round) %></td>
             <td class="text-end d-none d-md-table-cell"><%= trace.span_count %></td>
             <td class="d-none d-md-table-cell">
               <%= commit_link(trace.release) if trace.release %>
