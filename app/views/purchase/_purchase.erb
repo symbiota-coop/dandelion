@@ -18,7 +18,7 @@ discount_code_used_up = discount_code_problem == :used_up
 <div class="card <% if @event.no_discounts %>no-discounts<% end %>" id="select-tickets">
 
   <% unless @concise_ticket_form %>
-    <h3 class="card-header text-bg-primary"><%= @event.select_tickets_title || 'Select tickets' %></h3>
+    <h3 class="card-header text-bg-primary"><%= @event.select_tickets_title || t('purchase._purchase.select_tickets') %></h3>
   <% end %>
 
   <div class="<% unless @concise_ticket_form %>card-body<% end %>">
@@ -70,20 +70,20 @@ discount_code_used_up = discount_code_problem == :used_up
 
             <%= partial :'purchase/suggested_donation' %>
 
-            <%== currency_input_row(label: 'Total', field_name: 'totalDisplay', field_id: 'totalDisplay', value: '0.00') %>
+            <%== currency_input_row(label: t('purchase._purchase.total'), field_name: 'totalDisplay', field_id: 'totalDisplay', value: '0.00') %>
 
             <% if current_account && (organisationship = @event.organisation.organisationships.find_by(account: current_account)) && organisationship.credit_balance > 0 && FIAT_CURRENCIES.include?(@event.currency) %>
               <% show_balance = true %>
-              <%== currency_input_row(label: 'Credit', field_name: 'credit', field_id: 'credit', value: format('%.2f', (organisationship.credit_balance.exchange_to(@event.currency).cents.to_f / 100))) %>
+              <%== currency_input_row(label: t('purchase._purchase.credit'), field_name: 'credit', field_id: 'credit', value: format('%.2f', (organisationship.credit_balance.exchange_to(@event.currency).cents.to_f / 100))) %>
             <% end %>
 
             <% if discount_code && discount_code.fixed_discount %>
               <% show_balance = true %>
-              <%== currency_input_row(label: 'Discount', field_name: 'fixed_discount', field_id: 'fixed-discount', value: format('%.2f', (discount_code.fixed_discount.exchange_to(@event.currency).cents.to_f / 100))) %>
+              <%== currency_input_row(label: t('purchase._purchase.discount'), field_name: 'fixed_discount', field_id: 'fixed-discount', value: format('%.2f', (discount_code.fixed_discount.exchange_to(@event.currency).cents.to_f / 100))) %>
             <% end %>
 
             <% if show_balance %>
-              <%== currency_input_row(label: 'Balance', field_name: 'balance', field_id: 'balance') %>
+              <%== currency_input_row(label: t('purchase._purchase.balance'), field_name: 'balance', field_id: 'balance') %>
             <% end %>
 
           </table>
@@ -107,9 +107,9 @@ discount_code_used_up = discount_code_problem == :used_up
 
   <h3 class="card-header text-bg-primary <% if @concise_ticket_form %>rounded-top<% end %>">
     <% if @concise_ticket_form %>
-      Register for free
+      <%= t('purchase._purchase.register_for_free') %>
     <% else %>
-      Your details
+      <%= t('purchase._purchase.your_details') %>
     <% end %>
   </h3>
   <div class="card-body" id="details">
@@ -124,7 +124,7 @@ discount_code_used_up = discount_code_problem == :used_up
     </script>
     <% form_for (@account = current_account || Account.new(country: visitor_country_name)), '' do |f| %>
       <% if current_account %>
-        <p class="lead">Signed in as <%= current_account.name %> (<%= current_account.email %>)</p>
+        <p class="lead"><%= t('purchase._purchase.signed_in_as', name: current_account.name, email: current_account.email) %></p>
       <% end %>
       <%# Event#checkout_buyer_fields, which agents read too. Signed in, the account has its name, email and location, and
           a phone number unless it lacks its country code %>
@@ -172,7 +172,7 @@ discount_code_used_up = discount_code_problem == :used_up
       <div id="quote-error" class="alert alert-danger mb-3" style="display: none" role="alert"></div>
       <div id="purchase-alert" class="alert alert-danger mb-3" style="display: none" role="alert"></div>
       <div id="payment-link" class="alert alert-primary mb-3" style="display: none" role="status">
-        Payment continues in a new tab. If it didn't open, <a target="_blank" rel="noopener">continue to payment</a>.
+        <%= t('purchase._purchase.payment_continues_html') %>
       </div>
 
       <% EventPaymentMethod.all.each do |pm| %>
@@ -189,10 +189,10 @@ discount_code_used_up = discount_code_problem == :used_up
 <%= partial :'purchase/ticket_type_waitlist_modal' if @event.allow_ticket_type_waitlists? %>
 
 <div class="card" id="card-error" style="display: none">
-  <h3 class="card-header text-bg-danger">There was an error processing the transaction</h3>
+  <h3 class="card-header text-bg-danger"><%= t('purchase._purchase.card_error_title') %></h3>
   <div class="card-body">
     <p>
-      You have not be charged. Please refresh the page to try again.
+      <%= t('purchase._purchase.not_charged') %>
     </p>
   </div>
 </div>

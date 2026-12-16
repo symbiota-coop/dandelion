@@ -1,17 +1,17 @@
 <div class="card" id="pay-with-evm" style="display: none">
   <h3 class="card-header text-bg-primary">
-    Pay with <%= @event.chain.name %>
+    <%= t('purchase._pay_with_evm.pay_with', name: @event.chain.name) %>
   </h3>
   <div class="card-body">
     <p class="lead please"></p>
     <p class="web3wallet"></p>
     <% if @event.organisation.evm_address && @event.chain.name == 'Celo' %>
       <div class="qr mb-3">
-        <p class="mb-1">or use this QR code with Valora:</p>
-        <img src="/qr.png?url=<%= CGI.escape("celo://wallet/pay?address=#{@event.organisation.evm_address}") %>" alt="QR code" style="width: 16rem">
+        <p class="mb-1"><%= t('purchase._pay_with_evm.qr_valora') %></p>
+        <img src="/qr.png?url=<%= CGI.escape("celo://wallet/pay?address=#{@event.organisation.evm_address}") %>" alt="<%= t('purchase._pay_with_evm.qr_alt') %>" style="width: 16rem">
       </div>
     <% end %>
-    <p>Making a manual transaction? You will find pasting these details easier if you 'Expand view' first.</p>
-    <p>Looking for your transaction... <i class="bi bi-spin bi-slash-lg"></i></p>
+    <p><%= t('purchase._pay_with_evm.manual_transaction') %></p>
+    <p><%= t('purchase._pay_with_evm.looking') %> <i class="bi bi-spin bi-slash-lg"></i></p>
   </div>
 </div>
