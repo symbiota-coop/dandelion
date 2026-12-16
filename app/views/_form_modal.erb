@@ -7,7 +7,7 @@
     <div class="modal-content">
       <div class="modal-header">
         <h3 class="modal-title" id="<%= id %>-title"><%= title %></h3>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t('root._form_modal.close') %>"></button>
       </div>
       <div class="modal-body">
         <%= partial form, locals: (defined?(form_locals) && form_locals) || {} %>

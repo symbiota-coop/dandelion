@@ -3,7 +3,7 @@
   <div class="alert fade show <%= v %><%= ' alert-dismissible' unless @hide_alert %>">
     <%== Sanitize.fragment(flash[k], Sanitize::Config::DANDELION) %>
     <% unless @hide_alert %>
-      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="<%= t('root._flash.close') %>"></button>
     <% end %>
   </div>
 <% end %>
