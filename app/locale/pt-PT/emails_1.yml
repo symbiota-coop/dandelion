@@ -33,7 +33,7 @@ pt-PT:
       unsubscribe_gathering: Cancelar a subscrição deste encontro
     confirm_email:
       greeting: "Olá %recipient.firstname%,"
-      welcome: "Bem-vindo ao Dandelion! %recipient.confirm_or_activate%"
+      welcome: Bem-vindo ao Dandelion!
     csv:
       attached: Segue em anexo o seu CSV.
     event_destroyed:
