@@ -2,20 +2,20 @@
   <div class="col col-lg-4">
     <div class="card" id="sign_in">
       <div class="card-header text-bg-primary">
-        <h2 class="text-center my-0">Sign in</h2>
+        <h2 class="text-center my-0"><%= t('accounts.requested_sign_in_code.title') %></h2>
       </div>
       <div class="card-body">
-        <p>A sign in code was sent to <%= @show_email ? @account.email : 'your email address' %>. Please check your email app and paste the code below ✨</p>
+        <p><%= t('accounts.requested_sign_in_code.sent_to_html', email: @show_email ? @account.email : t('accounts.requested_sign_in_code.your_email_address')) %></p>
 
         <p>
-          (If you don't receive a code within 2 minutes, please email <a href="mailto:<%= ENV['CONTACT_EMAIL'] %>"><%= ENV['CONTACT_EMAIL'] %></a>.)
+          <%= t('accounts.requested_sign_in_code.no_code_html', email: ENV['CONTACT_EMAIL']) %>
         </p>
 
         <% form_tag '/accounts/sign_in_code', class: 'my-3' do %>
 
           <div class="input-group">
-            <%= text_field_tag :code, class: 'form-control', placeholder: 'Code', id: 'code', autocomplete: 'one-time-code' %>
-            <button class="btn btn-primary" type="submit">Submit</button>
+            <%= text_field_tag :code, class: 'form-control', placeholder: t('accounts.requested_sign_in_code.code'), id: 'code', autocomplete: 'one-time-code' %>
+            <button class="btn btn-primary" type="submit"><%= t('accounts.requested_sign_in_code.submit') %></button>
           </div>
 
         <% end %>

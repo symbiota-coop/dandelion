@@ -3,7 +3,7 @@
     <%= @hide_alert = true; partial :flash %>
     <div class="card" id="sign_in">
       <div class="card-header text-bg-primary">
-        <h2 class="text-center my-0">Sign in</h2>
+        <h2 class="text-center my-0"><%= t('accounts.sign_in.title') %></h2>
       </div>
       <div class="card-body">
         <div id="t1">
@@ -11,37 +11,37 @@
             <% if !Provider.all.empty? %>
               <% Provider.all.each { |provider| %>
                 <% if provider.omniauth_name == 'atproto' %>
-                  <div class="col"><a class="btn btn-outline-primary w-100 h-100" id="atproto-btn" href="javascript:;" onclick="$('#atproto-form').show().find('input[type=text]').focus();$(this).parent().hide()"><i class="<%= provider.icon %>"></i> <span class="visually-hidden">Sign in with </span><span class="provider-name"><%= provider.display_name %></span></a></div>
+                  <div class="col"><a class="btn btn-outline-primary w-100 h-100" id="atproto-btn" href="javascript:;" onclick="$('#atproto-form').show().find('input[type=text]').focus();$(this).parent().hide()"><i class="<%= provider.icon %>"></i> <span class="visually-hidden"><%= t('accounts.sign_in.sign_in_with') %></span><span class="provider-name"><%= provider.display_name %></span></a></div>
                 <% else %>
-                  <div class="col"><a class="btn btn-outline-primary w-100 h-100" href="/auth/<%= provider.omniauth_name %>"><i class="<%= provider.icon %>"></i> <span class="visually-hidden">Sign in with </span><span class="provider-name"><%= provider.display_name %></span></a></div>
+                  <div class="col"><a class="btn btn-outline-primary w-100 h-100" href="/auth/<%= provider.omniauth_name %>"><i class="<%= provider.icon %>"></i> <span class="visually-hidden"><%= t('accounts.sign_in.sign_in_with') %></span><span class="provider-name"><%= provider.display_name %></span></a></div>
                 <% end %>
               <% } %>
             <% end %>
-            <%= partial :'accounts/atproto_form', locals: { id: 'atproto-form', wrapper_class: 'col-12', form_class: 'd-flex justify-content-center', button_text: 'Sign in' } %>
+            <%= partial :'accounts/atproto_form', locals: { id: 'atproto-form', wrapper_class: 'col-12', form_class: 'd-flex justify-content-center', button_text: t('accounts.sign_in.sign_in') } %>
           </div>
 
           <% form_tag '/auth/account/callback', class: 'mb-3' do %>
             <div class="mb-1">
-              <label class="visually-hidden" for="email">Email</label>
-              <%= email_field_tag :email, id: 'email', class: 'form-control', placeholder: 'Email', autocomplete: 'username' %>
+              <label class="visually-hidden" for="email"><%= t('accounts.sign_in.email') %></label>
+              <%= email_field_tag :email, id: 'email', class: 'form-control', placeholder: t('accounts.sign_in.email'), autocomplete: 'username' %>
             </div>
             <div class="mb-3">
-              <label class="visually-hidden" for="password">Password</label>
-              <%= password_field_tag :password, id: 'password', class: 'form-control', placeholder: 'Password', autocomplete: 'current-password' %>
+              <label class="visually-hidden" for="password"><%= t('accounts.sign_in.password') %></label>
+              <%= password_field_tag :password, id: 'password', class: 'form-control', placeholder: t('accounts.sign_in.password'), autocomplete: 'current-password' %>
             </div>
             <div class="d-grid">
-              <button class="btn btn-primary" type="submit">Sign in</button>
+              <button class="btn btn-primary" type="submit"><%= t('accounts.sign_in.sign_in') %></button>
             </div>
           <% end %>
 
           <p class="mb-0">
-            Forgot your password, or no password?
+            <%= t('accounts.sign_in.forgot_password') %>
             <br class="d-block d-lg-none">
-            <a href="javascript:;" onclick="$('#t1').hide();$('#t2').show().find('input').focus()">Get a sign in code to your email</a>
+            <a href="javascript:;" onclick="$('#t1').hide();$('#t2').show().find('input').focus()"><%= t('accounts.sign_in.get_code') %></a>
             <br class="d-block d-lg-none">
             <br>
             <a href="/accounts/new">
-              Not yet registered? Sign up here
+              <%= t('accounts.sign_in.sign_up') %>
             </a>
           </p>
 
@@ -49,8 +49,8 @@
         <div id="t2" style="display: none">
           <% form_tag '/accounts/sign_in_code' do %>
             <div class="input-group">
-              <%= email_field_tag :email, id: 'sign-in-code-email', class: 'form-control', placeholder: 'Email', 'aria-label': 'Email', autocomplete: 'username' %>
-              <button class="btn btn-primary" type="submit">Get code</button>
+              <%= email_field_tag :email, id: 'sign-in-code-email', class: 'form-control', placeholder: t('accounts.sign_in.email'), 'aria-label': t('accounts.sign_in.email'), autocomplete: 'username' %>
+              <button class="btn btn-primary" type="submit"><%= t('accounts.sign_in.get_code_button') %></button>
             </div>
           <% end %>
         </div>
