@@ -6,14 +6,14 @@ ALMANAC_LUNAR_MONTH = 29.530588853
 ALMANAC_KNOWN_NEW_MOON = Time.utc(2000, 1, 6, 6, 14, 0)
 
 ALMANAC_MOON_PHASES = {
-  0..1 => { name: 'New moon', icon: '🌑' },
-  1..6.38 => { name: 'Waxing crescent', icon: '🌒' },
-  6.38..8.38 => { name: 'First quarter', icon: '🌓' },
-  8.38..13.76 => { name: 'Waxing gibbous', icon: '🌔' },
-  13.76..15.76 => { name: 'Full moon', icon: '🌕' },
-  15.76..21.14 => { name: 'Waning gibbous', icon: '🌖' },
-  21.14..23.14 => { name: 'Last quarter', icon: '🌗' },
-  23.14..ALMANAC_LUNAR_MONTH => { name: 'Waning crescent', icon: '🌘' }
+  0..1 => { key: 'new_moon', icon: '🌑' },
+  1..6.38 => { key: 'waxing_crescent', icon: '🌒' },
+  6.38..8.38 => { key: 'first_quarter', icon: '🌓' },
+  8.38..13.76 => { key: 'waxing_gibbous', icon: '🌔' },
+  13.76..15.76 => { key: 'full_moon', icon: '🌕' },
+  15.76..21.14 => { key: 'waning_gibbous', icon: '🌖' },
+  21.14..23.14 => { key: 'last_quarter', icon: '🌗' },
+  23.14..ALMANAC_LUNAR_MONTH => { key: 'waning_crescent', icon: '🌘' }
 }.freeze
 
 ALMANAC_SOLAR_EVENTS = {
@@ -46,8 +46,10 @@ Dandelion::App.helpers do
     ALMANAC_MOON_PHASES.find { |range, _| range.cover?(lunar_age) }&.last
   end
 
+  # The moon phase's name, from helpers.almanac_helper.moon.<key> (one for each key in ALMANAC_MOON_PHASES)
   def moon_name(time = Time.now)
-    moon_phase(time)&.dig(:name)
+    key = moon_phase(time)&.dig(:key)
+    t("helpers.almanac_helper.moon.#{key}") if key
   end
 
   def moon_icon(time = Time.now)

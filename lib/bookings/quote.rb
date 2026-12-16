@@ -273,13 +273,13 @@ class Quote
       next unless price.nil? || (ticket_type.range ? !price.between?(*ticket_type.range) : price.negative?)
 
       bounds = if ticket_type.range
-                 "from #{format_money(ticket_type.range_min)} to #{format_money(ticket_type.range_max)}"
+                 I18n.t('lib.quote.price_range', min: format_money(ticket_type.range_min), max: format_money(ticket_type.range_max))
                else
-                 "#{format_money(0)} or more"
+                 I18n.t('lib.quote.price_or_more', price: format_money(0))
                end
       "#{ticket_type.name} (#{bounds})"
     end.uniq
-    raise OrderBuilder::PriceInvalid, "Choose a price per ticket for #{problems.join('; ')}." if problems.any?
+    raise OrderBuilder::PriceInvalid, I18n.t('lib.quote.choose_a_price', problems: problems.join('; ')) if problems.any?
   end
 
   # The code must be the event's and not used up, and apply to each ticket chosen: the checkout form only shows the
@@ -289,11 +289,11 @@ class Quote
 
     discount_code, problem = discount_code_and_problem
     code = @discount_code_text.upcase
-    raise OrderBuilder::DiscountCodeInvalid, "The discount code #{code} has been used up." if problem == :used_up
-    raise OrderBuilder::DiscountCodeInvalid, "The discount code #{code} is not valid for this event." unless discount_code
+    raise OrderBuilder::DiscountCodeInvalid, I18n.t('lib.quote.discount_code_used_up', code: code) if problem == :used_up
+    raise OrderBuilder::DiscountCodeInvalid, I18n.t('lib.quote.discount_code_not_valid', code: code) unless discount_code
     return if lines.all? { |line| discount_code.applies_to_ticket_type?(line.ticket_type) }
 
-    raise OrderBuilder::DiscountCodeInvalid, "The discount code #{code} only applies to ticket types whose names include #{discount_code.filters.join(' or ')}."
+    raise OrderBuilder::DiscountCodeInvalid, I18n.t('lib.quote.discount_code_only_applies', code: code, filters: discount_code.filters.join(I18n.t('lib.quote.or')))
   end
 
   def check_donation

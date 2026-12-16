@@ -105,7 +105,7 @@ module EmailHelper
       if (title = youtube_title(video_id))
         %(<div><a href="https://www.youtube.com/watch?v=#{video_id}"><img src="#{ENV['BASE_URI']}/youtube_thumb/#{video_id}"></a><span>#{h(title)}</span></div>)
       else
-        %(<div><a href="https://www.youtube.com/watch?v=#{video_id}">link to private YouTube video</a></div>)
+        %(<div><a href="https://www.youtube.com/watch?v=#{video_id}">#{I18n.t('lib.email_helper.private_youtube_video')}</a></div>)
       end
     end
   end

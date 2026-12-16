@@ -4,7 +4,7 @@ class GatheringPaymentMethod
       stripe_session_hash = {
         line_items: [{
           name: 'Dandelion',
-          description: "Payment for #{gathering.name}",
+          description: I18n.t('lib.gathering_payment_method_stripe.payment_for', name: gathering.name),
           images: [gathering.image.try(:url)].compact,
           amount: params[:amount].to_i * 100,
           currency: gathering.currency,

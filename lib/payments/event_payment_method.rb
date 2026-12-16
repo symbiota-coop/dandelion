@@ -17,7 +17,12 @@ class EventPaymentMethod
   attr_accessor :name, :label, :outline, :visible, :event_condition, :org_condition, :process, :partial,
                 :provider_name, :badge_text, :identity_fields,
                 :payment_id_field, :refund, :purchase_errors, :card, :complimentary, :platform_donations,
-                :dashboard_help, :contribution_reminder, :redirect
+                :contribution_reminder, :redirect
+
+  # The advice for a provider's errors that lock an event: set as a lambda, so it's translated when it's read
+  def dashboard_help
+    @dashboard_help&.call
+  end
 
   def initialize(name, options = {})
     @name = name
@@ -214,7 +219,7 @@ class EventPaymentMethod
 end
 
 EventPaymentMethod.new('rsvp',
-                       label: ->(event) { event.rsvp_button_text || 'RSVP' },
+                       label: ->(event) { event.rsvp_button_text || I18n.t('lib.event_payment_method.rsvp') },
                        outline: false,
                        visible: true,
                        complimentary: true,
@@ -228,7 +233,7 @@ EventPaymentMethod.new('coinbase',
 
 EventPaymentMethod.new('stripe',
                        redirect: true,
-                       label: 'Pay',
+                       label: ->(_event) { I18n.t('lib.event_payment_method.pay') },
                        badge: false,
                        outline: false,
                        card: true,
@@ -251,7 +256,7 @@ EventPaymentMethod.new('stripe',
 
 EventPaymentMethod.new('mollie',
                        redirect: true,
-                       label: 'Pay with Mollie',
+                       label: ->(_event) { I18n.t('lib.event_payment_method.pay_with_mollie') },
                        provider_name: 'Mollie',
                        payment_id_field: :mollie_payment_id,
                        org_condition: ->(org) { org.mollie_api_key },
@@ -266,7 +271,7 @@ EventPaymentMethod.new('mollie',
 
 EventPaymentMethod.new('paypal',
                        redirect: true,
-                       label: 'Pay with PayPal',
+                       label: ->(_event) { I18n.t('lib.event_payment_method.pay_with_paypal') },
                        provider_name: 'PayPal',
                        identity_fields: %i[paypal_order_id paypal_capture_id],
                        payment_id_field: :paypal_capture_id,
@@ -282,14 +287,14 @@ EventPaymentMethod.new('paypal',
 
 EventPaymentMethod.new('gocardless_instant',
                        redirect: true,
-                       label: 'Pay with GoCardless',
+                       label: ->(_event) { I18n.t('lib.event_payment_method.pay_with_gocardless') },
                        provider_name: 'GoCardless',
                        contribution_reminder_label: 'GoCardless Instant Bank Pay',
                        identity_fields: %i[gocardless_payment_request_id gocardless_payment_id],
                        payment_id_field: :gocardless_payment_id,
                        org_condition: ->(org) { org.gocardless_instant_bank_pay && org.gocardless_access_token },
                        event_condition: ->(event) { GOCARDLESS_CURRENCIES.include?(event.currency) },
-                       dashboard_help: 'Also, make sure your access token has read-write access.',
+                       dashboard_help: -> { I18n.t('lib.event_payment_method.dashboard_help') },
                        process: ->(**kwargs) { EventPaymentMethod::GoCardlessInstantBankPay.call(**kwargs) },
                        refund: ->(record, **kwargs) { EventPaymentMethod::GoCardlessInstantBankPay.refund(record, **kwargs) },
                        minimum_amount: ->(_event, currency) { EventPaymentMethod::GOCARDLESS_MINIMUM_PAYMENTS[currency] },
@@ -299,7 +304,7 @@ EventPaymentMethod.new('gocardless_instant',
                        })
 
 EventPaymentMethod.new('gocardless_instalment',
-                       label: ->(event) { "Pay in #{event.gocardless_instalment_count} monthly instalments" },
+                       label: ->(event) { I18n.t('lib.event_payment_method.pay_in_instalments', n: event.gocardless_instalment_count) },
                        provider_name: 'GoCardless',
                        contribution_reminder_label: 'GoCardless instalments',
                        badge_text: 'GoCardless instalments',
@@ -308,7 +313,7 @@ EventPaymentMethod.new('gocardless_instalment',
                        event_condition: ->(event) {
                          event.gocardless_instalment_count.to_i >= 2 && GOCARDLESS_CURRENCIES.include?(event.currency)
                        },
-                       dashboard_help: 'Also, make sure your access token has read-write access.',
+                       dashboard_help: -> { I18n.t('lib.event_payment_method.dashboard_help') },
                        process: ->(**kwargs) { EventPaymentMethod::GoCardlessInstalment.call(**kwargs) },
                        # Each instalment is a payment of its own, taken once the schedule is set up after checkout
                        minimum_amount: lambda { |event, currency|
@@ -320,7 +325,7 @@ EventPaymentMethod.new('gocardless_instalment',
                        })
 
 EventPaymentMethod.new('opencollective',
-                       label: 'Pay with Open Collective',
+                       label: ->(_event) { I18n.t('lib.event_payment_method.pay_with_open_collective') },
                        provider_name: 'Open Collective',
                        badge_text: ->(record) { "OC: #{record.oc_secret.split('dandelion:').last}" },
                        identity_fields: %i[oc_secret],
@@ -331,7 +336,7 @@ EventPaymentMethod.new('opencollective',
 
 EventPaymentMethod.new('evm',
                        label: lambda { |event|
-                         event.currency.in?(%w[BREAD USD]) ? 'Pay with BREAD on Gnosis Chain' : "Pay with #{event.chain.try(:name)}"
+                         event.currency.in?(%w[BREAD USD]) ? I18n.t('lib.event_payment_method.pay_with_bread') : I18n.t('lib.event_payment_method.pay_with_chain', chain: event.chain.try(:name))
                        },
                        badge_text: ->(record) { "EVM: #{record.evm_secret}" },
                        identity_fields: %i[evm_secret],

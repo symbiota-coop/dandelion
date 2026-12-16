@@ -33,11 +33,11 @@ class GatheringPaymentMethod
 end
 
 GatheringPaymentMethod.new('stripe',
-                           label: 'Pay with card',
+                           label: ->(_gathering) { I18n.t('lib.gathering_payment_method.pay_with_card') },
                            gathering_condition: ->(g) { g.stripe_sk && FIAT_CURRENCIES.include?(g.currency) },
                            process: ->(**kwargs) { GatheringPaymentMethod::Stripe.call(**kwargs) })
 
 GatheringPaymentMethod.new('evm',
-                           label: lambda { |g| "Pay with #{g.chain.name}" },
+                           label: ->(g) { I18n.t('lib.gathering_payment_method.pay_with_chain', chain: g.chain.name) },
                            gathering_condition: ->(g) { g.evm_address && g.chain && EVM_CURRENCIES.include?(g.currency) },
                            process: ->(**kwargs) { GatheringPaymentMethod::Evm.call(**kwargs) })

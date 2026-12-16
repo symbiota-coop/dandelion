@@ -14,11 +14,23 @@ class OrderBuilder
   UTM_MAX_LENGTH = 200
 
   # Each error's message says what went wrong, for whoever is booking. The details of an unexpected error or a payment
-  # provider's go to Sentry or the failed purchase email instead
+  # provider's go to Sentry or the failed purchase email instead. A class's message is its message_key's text in
+  # app/locale, which is also its MESSAGE constant (a lookup of a constant a class doesn't have, so it's translated when
+  # it's read, never when the file loads)
   class Error < StandardError
-    MESSAGE = 'Booking failed. Please try again.'.freeze
+    def self.message_key
+      'lib.order_builder.error'
+    end
 
-    def initialize(message = self.class::MESSAGE)
+    def self.message
+      I18n.t(message_key)
+    end
+
+    def self.const_missing(name)
+      name == :MESSAGE ? message : super
+    end
+
+    def initialize(message = self.class.message)
       super
     end
 
@@ -28,15 +40,21 @@ class OrderBuilder
   end
 
   class AccountInvalid < Error
-    MESSAGE = 'The name or email address is not valid.'.freeze
+    def self.message_key
+      'lib.order_builder.account_invalid'
+    end
   end
 
   class PaymentFailed < Error
-    MESSAGE = "The payment provider couldn't set up this payment. Please try again later.".freeze
+    def self.message_key
+      'lib.order_builder.payment_failed'
+    end
   end
 
   class BannedEmail < Error
-    MESSAGE = 'This account cannot book this event.'.freeze
+    def self.message_key
+      'lib.order_builder.banned_email'
+    end
 
     def status
       403
@@ -44,7 +62,9 @@ class OrderBuilder
   end
 
   class TicketTypeNotFound < Error
-    MESSAGE = 'Ticket type not found.'.freeze
+    def self.message_key
+      'lib.order_builder.ticket_type_not_found'
+    end
 
     def status
       404
@@ -52,23 +72,33 @@ class OrderBuilder
   end
 
   class NotEnoughTickets < Error
-    MESSAGE = 'Not enough tickets left of that type.'.freeze
+    def self.message_key
+      'lib.order_builder.not_enough_tickets'
+    end
   end
 
   class SalesEnded < Error
-    MESSAGE = 'Sales of that ticket type have ended.'.freeze
+    def self.message_key
+      'lib.order_builder.sales_ended'
+    end
   end
 
   class MonthlyDonationRequired < Error
-    MESSAGE = 'That ticket type is only for monthly donors giving at least its minimum.'.freeze
+    def self.message_key
+      'lib.order_builder.monthly_donation_required'
+    end
   end
 
   class NoTickets < Error
-    MESSAGE = 'Choose at least one ticket.'.freeze
+    def self.message_key
+      'lib.order_builder.no_tickets'
+    end
   end
 
   class TermsNotAccepted < Error
-    MESSAGE = 'You must agree to the terms and conditions.'.freeze
+    def self.message_key
+      'lib.order_builder.terms_not_accepted'
+    end
   end
 
   # Says which questions: an unknown one, an option that isn't offered or a required one left unanswered
@@ -81,20 +111,22 @@ class OrderBuilder
   class DiscountCodeInvalid < Error; end
 
   class DonationInvalid < Error
-    MESSAGE = "This event doesn't take donations at checkout.".freeze
+    def self.message_key
+      'lib.order_builder.donation_invalid'
+    end
   end
 
   # A donation to Dandelion below the currency's smallest unit (Event#checkout_donation's minimum)
   class DonationTooSmall < Error
     def initialize(minimum, currency)
-      super("A donation to Dandelion must be at least #{Money.new((minimum * 100).round, currency).format(no_cents_if_whole: true)}, or nothing.")
+      super(I18n.t('lib.order_builder.donation_too_small', minimum: Money.new((minimum * 100).round, currency).format(no_cents_if_whole: true)))
     end
   end
 
   # The event asks for a donation to the organisation of at least its minimum_donation
   class DonationRequired < Error
     def initialize(minimum, currency)
-      super("A donation of at least #{Money.new((minimum * 100).round, currency).format(no_cents_if_whole: true)} is required.")
+      super(I18n.t('lib.order_builder.donation_required', minimum: Money.new((minimum * 100).round, currency).format(no_cents_if_whole: true)))
     end
   end
 
@@ -102,13 +134,15 @@ class OrderBuilder
   class PaymentTooSmall < Error
     def initialize(provider, minimum, currency)
       minimum = Money.new((minimum * 100).round, currency).format(no_cents_if_whole: true)
-      super("Payments with #{provider} must be at least #{minimum}. Choose another way to pay, or a higher price or donation.")
+      super(I18n.t('lib.order_builder.payment_too_small', provider: provider, minimum: minimum))
     end
   end
 
   # Other bookings held the event, its discount code or the buyer's credit for longer than RecordLock waits
   class Busy < Error
-    MESSAGE = 'Lots of people are booking at once. Please try again.'.freeze
+    def self.message_key
+      'lib.order_builder.busy'
+    end
 
     def status
       503
@@ -116,7 +150,9 @@ class OrderBuilder
   end
 
   class PaymentMethodUnavailable < Error
-    MESSAGE = "That payment method isn't available for this event.".freeze
+    def self.message_key
+      'lib.order_builder.payment_method_unavailable'
+    end
   end
 
   # Another request with the same idempotency key created its order first
@@ -124,19 +160,17 @@ class OrderBuilder
   class IdempotencyKeyTaken < Error; end
 
   class NotAllowed < Error
-    MESSAGES = {
-      no_organisation: 'This event is not taking bookings right now.',
-      locked: 'This event is not taking bookings right now.',
-      monthly_donors_only: 'Only monthly donors to this organisation can book this event.',
-      members_only: 'Only members can book this event.'
-    }.freeze
-
     # What Event#booking_restriction gave: :no_organisation, :locked, :monthly_donors_only or :members_only
     attr_reader :restriction
 
     def initialize(restriction)
       @restriction = restriction
-      super(MESSAGES.fetch(restriction))
+      super(case restriction
+            when :no_organisation, :locked then I18n.t('lib.order_builder.not_taking_bookings')
+            when :monthly_donors_only then I18n.t('lib.order_builder.monthly_donors_only')
+            when :members_only then I18n.t('lib.order_builder.members_only')
+            else raise KeyError, "key not found: #{restriction.inspect}"
+            end)
     end
 
     def status
@@ -151,7 +185,9 @@ class OrderBuilder
   # (RecipientLimit), as each can email them tickets. Signing up signs in before the email is confirmed, so being signed
   # in alone doesn't show the address is theirs
   class TooManyBookings < Error
-    MESSAGE = "There have been several bookings for this email address in the last hour. Please sign in to book, or try again later.".freeze
+    def self.message_key
+      'lib.order_builder.too_many_bookings'
+    end
 
     def status
       429
@@ -171,7 +207,7 @@ class OrderBuilder
 
     def initialize(email)
       @email = email
-      super("You entered your email address as #{email}, which looks mistyped.")
+      super(I18n.t('lib.order_builder.email_looks_mistyped', email: email))
     end
 
     def status
@@ -347,7 +383,7 @@ class OrderBuilder
       ]
     ).exists?
 
-    raise Duplicate, "A ticket to #{@event.name} has already been booked for #{@account.email}."
+    raise Duplicate, I18n.t('lib.order_builder.duplicate', event: @event.name, email: @account.email)
   end
 
   def payment_method_object
@@ -461,7 +497,7 @@ class OrderBuilder
     # quote would refuse it now, as a fixed discount would otherwise still be applied
     if @quote.discount_code && @order.discount_code_id != @quote.discount_code.id
       @order.destroy
-      raise DiscountCodeInvalid, "The discount code #{@quote.discount_code.code} has been used up."
+      raise DiscountCodeInvalid, I18n.t('lib.order_builder.discount_code_used_up', code: @quote.discount_code.code)
     end
 
     return if @order.discounted_ticket_revenue == @quote.discounted_ticket_revenue &&

@@ -24,8 +24,10 @@ class ListingConcurrencyLimit
   ORGANISATION_PATH = %r{\A/o/([^/]+)/events}
   # Padrino serves each with a trailing slash and as .html too, so those count
   PATHS = [%r{\A/events(\.(html|ics|json))?/?\z}, %r{\A/o/[^/]+/events(\.(html|ics|json))?/?\z}].freeze
+  # The English of lib.listing_concurrency_limit.busy, for the tests that still read the constant: the middleware says
+  # busy_message, which is translated
   BUSY_MESSAGE = 'Event listings are busy right now. Please try again in a few seconds.'.freeze
-  # Only pages: feeds, JSON and XHR get BUSY_MESSAGE as text
+  # Only pages: feeds, JSON and XHR get the busy message as text
   PAGE_EXTENSIONS = [nil, 'html'].freeze
 
   def initialize(app, limit: LIMIT, organisation_limit: ORGANISATION_LIMIT)
@@ -88,8 +90,12 @@ class ListingConcurrencyLimit
     if page?(env)
       [503, headers.merge('content-type' => 'text/html; charset=utf-8'), [busy_page]]
     else
-      [503, headers.merge('content-type' => 'text/plain'), [BUSY_MESSAGE]]
+      [503, headers.merge('content-type' => 'text/plain'), [busy_message]]
     end
+  end
+
+  def busy_message
+    I18n.t('lib.listing_concurrency_limit.busy')
   end
 
   # A page the browser opened, rather than a request a script or calendar app made
@@ -107,10 +113,10 @@ class ListingConcurrencyLimit
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width, initial-scale=1">
       <meta http-equiv="refresh" content="#{RETRY_AFTER_SECONDS}">
-      <title>Busy</title>
+      <title>#{I18n.t('lib.listing_concurrency_limit.title')}</title>
       </head>
       <body style="font-family: system-ui, sans-serif; margin: 2rem">
-      <p>#{BUSY_MESSAGE} This page will reload by itself.</p>
+      <p>#{I18n.t('lib.listing_concurrency_limit.busy_page', message: busy_message)}</p>
       </body>
       </html>
     HTML

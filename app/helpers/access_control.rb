@@ -25,7 +25,7 @@ Dandelion::App.helpers do
     current_account && current_account.id == account.id
   end
 
-  def kick!(notice: "You don't have access to that page", redirect_url: nil, notice_type: :error)
+  def kick!(notice: t('helpers.access_control.no_access'), redirect_url: nil, notice_type: :error)
     if request.xhr?
       halt 403
     else
@@ -358,7 +358,7 @@ Dandelion::App.helpers do
     end
   end
 
-  def sign_in_required!(notice: 'Please sign up or sign in to continue', redirect_url: '/accounts/new', notice_type: :notice)
+  def sign_in_required!(notice: t('helpers.access_control.sign_in_required'), redirect_url: '/accounts/new', notice_type: :notice)
     kick!(notice: notice, redirect_url: redirect_url, notice_type: notice_type) unless current_account
   end
 
@@ -367,7 +367,7 @@ Dandelion::App.helpers do
 
     if params[:account_id] && (@account = Account.find(params[:account_id]))
       sent = @account.send_sign_in_code
-      kick!(notice: (RecipientLimit::SIGN_IN_CODE_WITHHELD unless sent), notice_type: :notice, redirect_url: "/accounts/sign_in_code?account_id=#{params[:account_id]}")
+      kick!(notice: (RecipientLimit.sign_in_code_withheld_message unless sent), notice_type: :notice, redirect_url: "/accounts/sign_in_code?account_id=#{params[:account_id]}")
     else
       sign_in_required!
     end
@@ -393,7 +393,7 @@ Dandelion::App.helpers do
     return if site_admin_browsing_gathering?(gathering, account, site_admins: site_admins)
 
     kick!(
-      notice: 'You must be a member of that gathering to access that page',
+      notice: t('helpers.access_control.membership_required'),
       redirect_url: ("/g/#{gathering.slug}" if %w[open closed].include?(gathering.privacy))
     )
   end

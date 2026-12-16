@@ -53,15 +53,15 @@ class WaitlistJoiner
       eligibility.valid?
       raise Error.new(eligibility.errors[:base].first, :ticket_type_closed) if eligibility.errors[:base].any?
     elsif !@event.event_waitlist_open?
-      raise Error.new('This event has a waitlist for each sold-out ticket type.', :ticket_type_waitlists) if @event.ticket_type_waitlists_available?
-      raise Error.new("This event isn't sold out.", :not_sold_out) unless @event.sold_out?
+      raise Error.new(I18n.t('lib.waitlist_joiner.ticket_type_waitlists'), :ticket_type_waitlists) if @event.ticket_type_waitlists_available?
+      raise Error.new(I18n.t('lib.waitlist_joiner.not_sold_out'), :not_sold_out) unless @event.sold_out?
 
-      raise Error.new("This event doesn't have a waitlist.", :no_waitlist)
+      raise Error.new(I18n.t('lib.waitlist_joiner.no_waitlist'), :no_waitlist)
     end
   end
 
   def find_or_create_account
-    raise Error.new('Give a name and email address.', :no_name_or_email) if @name.empty? || @email.empty?
+    raise Error.new(I18n.t('lib.waitlist_joiner.no_name_or_email'), :no_name_or_email) if @name.empty? || @email.empty?
 
     @account = Account.find_by(email: @email.downcase) || Account.new(name: @name, email: @email, password: Account.generate_password)
     saved = if !@account.persisted?

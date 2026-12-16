@@ -16,14 +16,15 @@ Time::DATE_FORMATS.merge!(
   }
 )
 
+# Month and day names come from the locale (I18n.l), as strftime's are always English
 Date::DATE_FORMATS.merge!(
-  default: ->(date) { date.strftime("%a #{date.day.ordinalize} %b %Y") },
+  default: ->(date) { I18n.l(date, format: "%a #{date.day.ordinalize} %b %Y") },
   db_local: ->(date) { date.strftime('%Y-%m-%d') },
-  no_year: ->(date) { date.strftime("%a #{date.day.ordinalize} %B") },
-  short_no_year: ->(date) { date.strftime("%a #{date.day.ordinalize} %b") },
-  birthday: ->(date) { date.strftime("#{date.day.ordinalize} %b") },
-  month_year: ->(date) { date.strftime('%b %Y') },
-  post: ->(date) { date.strftime("#{date.day} %b#{" #{date.year}" unless date.year == Time.zone.today.year}") }
+  no_year: ->(date) { I18n.l(date, format: "%a #{date.day.ordinalize} %B") },
+  short_no_year: ->(date) { I18n.l(date, format: "%a #{date.day.ordinalize} %b") },
+  birthday: ->(date) { I18n.l(date, format: "#{date.day.ordinalize} %b") },
+  month_year: ->(date) { I18n.l(date, format: :month_year) },
+  post: ->(date) { I18n.l(date, format: "#{date.day} %b#{" #{date.year}" unless date.year == Time.zone.today.year}") }
 )
 
 # Ruby's and ActiveSupport's own to_s (Rails 7.1 removed its to_default_s alias), for formats DATE_FORMATS lacks.

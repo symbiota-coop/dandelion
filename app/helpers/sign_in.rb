@@ -7,7 +7,7 @@ Dandelion::App.helpers do
     if account && !Account.link_token_expired?(token)
       account.admin? ? refuse_link_sign_in_for_site_admin : sign_in_from_email(account)
     elsif !current_account
-      kick! notice: "That sign in link isn't valid any longer. Please sign in again."
+      kick! notice: t('helpers.sign_in.link_invalid')
     end
   end
 
@@ -18,7 +18,7 @@ Dandelion::App.helpers do
     return if current_account
 
     halt 403 if request.xhr?
-    flash[:notice] = 'Site admins sign in with a password or a sign in code rather than a link in an email. Sign in to continue.'
+    flash[:notice] = t('helpers.sign_in.site_admin_no_link')
     session[:return_to] = path_without_link_token
     redirect '/accounts/sign_in'
   end
@@ -31,9 +31,9 @@ Dandelion::App.helpers do
     if (account = Account.with_sign_in_code(code))
       sign_in_from_email(account, sign_in_code: code)
     elsif current_account
-      flash.now[:error] = "That sign in code isn't valid any longer. Please request a new one."
+      flash.now[:error] = t('helpers.sign_in.code_invalid')
     else
-      kick! notice: "That sign in code isn't valid any longer. Please request a new one."
+      kick! notice: t('helpers.sign_in.code_invalid')
     end
   end
 
@@ -43,7 +43,7 @@ Dandelion::App.helpers do
     session_owner = session_account
     return if session_owner && session_owner != account
 
-    kick! notice: "That sign in code isn't valid any longer. Please request a new one." if sign_in_code && !account.redeem_sign_in_code!(sign_in_code)
+    kick! notice: t('helpers.sign_in.code_invalid') if sign_in_code && !account.redeem_sign_in_code!(sign_in_code)
 
     account.clear_failed_sign_ins!
     account.sign_ins.create(request: request, skip_increment: %w[unsubscribe give_feedback subscriptions].any? { |p| request.path.include?(p) })
@@ -61,7 +61,7 @@ Dandelion::App.helpers do
     # it only shows the button that confirms
     account.generate_link_token! unless request.path.start_with?('/confirm_email/')
     account.send_activation_notification if account.sign_ins_count == 1
-    notice = [sign_in_code ? 'Signed in with a sign in code' : 'Signed in via a link', undone].compact.join('. ')
+    notice = [sign_in_code ? t('helpers.sign_in.signed_in_with_code') : t('helpers.sign_in.signed_in_via_link'), undone].compact.join('. ')
     # Whoever signed up can still sign back in with their password or providers until the email is confirmed, which
     # replaces them (confirm_email_of), so ask now. The session vouches for the link, as at /confirm_email/:link_token
     if ask_to_confirm
@@ -115,12 +115,9 @@ Dandelion::App.helpers do
     removed_providers = account.confirm_email!(same_browser: same_browser)
     return if same_browser
 
-    notice = 'Your email address was confirmed. It was confirmed in a different browser from the one that set this account up, so we signed out other browsers and replaced its password, API key and calendar key'
-    if removed_providers.any?
-      them = removed_providers.one? ? 'it' : 'them'
-      notice += ". #{removed_providers.to_sentence} had been connected to this account before its email address was confirmed, so we disconnected #{them}. If that was you, connect #{them} again from your account settings"
-    end
-    "#{notice}."
+    return t('helpers.sign_in.confirmed_elsewhere') if removed_providers.none?
+
+    t('helpers.sign_in.confirmed_elsewhere_providers', count: removed_providers.size, providers: removed_providers.to_sentence)
   end
 
   # The session's account, while the session carries the account's session_token (revoke_sessions! changes it).
@@ -156,7 +153,7 @@ Dandelion::App.helpers do
 
     sent = current_account.send_sign_in_code
     session[:return_to] = return_to
-    flash[:notice] = sent ? "We've emailed you a sign in code to confirm it's you. #{notice}" : RecipientLimit::SIGN_IN_CODE_WITHHELD
+    flash[:notice] = sent ? t('helpers.sign_in.code_emailed', notice: notice) : RecipientLimit.sign_in_code_withheld_message
     redirect "/accounts/sign_in_code?account_id=#{current_account.id}"
   end
 

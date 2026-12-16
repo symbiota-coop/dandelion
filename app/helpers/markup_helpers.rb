@@ -43,7 +43,7 @@ Dandelion::App.helpers do
       details = Nokogiri::XML::Node.new('details', embed.document)
       details['class'] = 'doc-transcript'
       summary = Nokogiri::XML::Node.new('summary', embed.document)
-      summary.content = 'Show transcript'
+      summary.content = t('helpers.markup_helpers.show_transcript')
       details.add_child(summary)
       quotes.first.add_previous_sibling(details)
       quotes.each { |quote| details.add_child(quote) }
