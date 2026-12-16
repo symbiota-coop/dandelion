@@ -19,6 +19,7 @@ fr:
       title_html: <a href="/u/%{username}">%{name}</a> dans %{gathering}
       close: Fermer
     _names_toggle:
+      show_pictures: "Afficher les photos"
       show_names: Afficher les noms
     _nav:
       choose_and_pay: Choisir et payer

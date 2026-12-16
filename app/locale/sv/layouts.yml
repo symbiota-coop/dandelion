@@ -24,7 +24,19 @@ sv:
     pmail:
       read_in_browser: Läs och dela det här e-postmeddelandet i din webbläsare
       sent_with: Skickat med Dandelion
-      receiving_because: Du får det här e-postmeddelandet eftersom du är %{reason}
+      receiving_because:
+        everyone: "Du får det här e-postmeddelandet eftersom du följer %{organisation}"
+        monthly_donors: "Du får det här e-postmeddelandet eftersom du är månadsgivare till %{organisation}"
+        not_monthly_donors: "Du får det här e-postmeddelandet eftersom du inte är månadsgivare till %{organisation}"
+        facilitators: "Du får det här e-postmeddelandet eftersom du är facilitator hos %{organisation}"
+        activity: "Du får det här e-postmeddelandet eftersom du följer aktiviteten %{name} hos %{organisation}"
+        local_group: "Du får det här e-postmeddelandet eftersom du följer lokalgruppen %{name} hos %{organisation}"
+        ticket_group: "Du får det här e-postmeddelandet eftersom du är med i biljettgruppen %{name} för evenemanget %{event} hos %{organisation}"
+        any_ticket_group: "Du får det här e-postmeddelandet eftersom du är med i en biljettgrupp för evenemanget %{event} hos %{organisation}"
+        ticket_type_waitlist: "Du får det här e-postmeddelandet eftersom du står på väntelistan %{name} för evenemanget %{event} hos %{organisation}"
+        any_ticket_type_waitlist: "Du får det här e-postmeddelandet eftersom du står på en väntelista för en biljettyp till evenemanget %{event} hos %{organisation}"
+        waitlist: "Du får det här e-postmeddelandet eftersom du står på väntelistan för evenemanget %{event} hos %{organisation}"
+        event: "Du får det här e-postmeddelandet eftersom du deltar i evenemanget %{event} hos %{organisation}"
       manage_notifications: Hantera dina aviseringar
       unsubscribe_from: Avsluta prenumerationen på %{name}
     teams:

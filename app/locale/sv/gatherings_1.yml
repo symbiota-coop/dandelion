@@ -19,6 +19,7 @@ sv:
       title_html: <a href="/u/%{username}">%{name}</a> i %{gathering}
       close: Stäng
     _names_toggle:
+      show_pictures: "Visa bilder"
       show_names: Visa namn
     _nav:
       choose_and_pay: Välj och betala

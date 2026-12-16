@@ -24,7 +24,19 @@ en:
     pmail:
       read_in_browser: Read and share this email in your browser
       sent_with: Sent with Dandelion
-      receiving_because: You're receiving this email because you're %{reason}
+      receiving_because:
+        everyone: "You're receiving this email because you're following %{organisation}"
+        monthly_donors: "You're receiving this email because you're a monthly donor of %{organisation}"
+        not_monthly_donors: "You're receiving this email because you're not a monthly donor of %{organisation}"
+        facilitators: "You're receiving this email because you're a facilitator at %{organisation}"
+        activity: "You're receiving this email because you're following %{organisation}'s activity %{name}"
+        local_group: "You're receiving this email because you're following %{organisation}'s local group %{name}"
+        ticket_group: "You're receiving this email because you're in the %{name} ticket group for %{organisation}'s event %{event}"
+        any_ticket_group: "You're receiving this email because you're in a ticket group for %{organisation}'s event %{event}"
+        ticket_type_waitlist: "You're receiving this email because you're on the %{name} waitlist for %{organisation}'s event %{event}"
+        any_ticket_type_waitlist: "You're receiving this email because you're on a ticket type waitlist for %{organisation}'s event %{event}"
+        waitlist: "You're receiving this email because you're on the waitlist for %{organisation}'s event %{event}"
+        event: "You're receiving this email because you're attending %{organisation}'s event %{event}"
       manage_notifications: Manage your notifications
       unsubscribe_from: Unsubscribe from %{name}
     teams:

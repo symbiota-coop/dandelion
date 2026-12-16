@@ -4,6 +4,34 @@
 // Date pickers start the week on Monday. Set outside the ready handler so it's in place before any page's own
 // flatpickr calls
 flatpickr.l10ns.default.firstDayOfWeek = 1
+// and in the page's language: names from Ruby's date keys (_dependencies.erb), the rest from js.forms.date_picker. The
+// English ordinals (1st, 2nd) stay only in English
+flatpickr.localize({
+  weekdays: { shorthand: window.translations.date.abbr_day_names, longhand: window.translations.date.day_names },
+  months: { shorthand: window.translations.date.abbr_month_names.slice(1), longhand: window.translations.date.month_names.slice(1) },
+  hourAriaLabel: t('forms.date_picker.hour'),
+  minuteAriaLabel: t('forms.date_picker.minute'),
+  yearAriaLabel: t('forms.date_picker.year'),
+  monthAriaLabel: t('forms.date_picker.month'),
+  toggleTitle: t('forms.date_picker.toggle_title'),
+  scrollTitle: t('forms.date_picker.scroll_title'),
+  weekAbbreviation: t('forms.date_picker.week'),
+  ...(document.documentElement.lang === 'en' ? {} : { ordinal: function () { return '' } })
+})
+
+// Select2's messages in the page's language (js.forms.select)
+$.fn.select2.defaults.set('language', {
+  inputTooShort: function (args) { return t('forms.select.input_too_short', { count: args.minimum - args.input.length }) },
+  inputTooLong: function (args) { return t('forms.select.input_too_long', { count: args.input.length - args.maximum }) },
+  maximumSelected: function (args) { return t('forms.select.maximum_selected', { count: args.maximum }) },
+  noResults: function () { return t('forms.select.no_results') },
+  searching: function () { return t('forms.select.searching') },
+  loadingMore: function () { return t('forms.select.loading_more') },
+  errorLoading: function () { return t('forms.select.error_loading') },
+  removeAllItems: function () { return t('forms.select.remove_all_items') },
+  removeItem: function () { return t('forms.select.remove_item') },
+  search: function () { return t('forms.select.search') }
+})
 
 $(function () {
   // A form in a modal (_form_modal.erb) starts at its first field, as one shown in place did
@@ -140,7 +168,23 @@ $(function () {
   })
 
   // Coloris opens on any [data-coloris] field, including ones loaded later, so it only needs configuring once
-  Coloris({ alpha: false })
+  Coloris({
+    alpha: false,
+    clearLabel: t('forms.colour_picker.clear_label'),
+    closeLabel: t('forms.colour_picker.close_label'),
+    a11y: {
+      open: t('forms.colour_picker.open'),
+      close: t('forms.colour_picker.close'),
+      clear: t('forms.colour_picker.clear'),
+      marker: t('forms.colour_picker.marker'),
+      hueSlider: t('forms.colour_picker.hue_slider'),
+      alphaSlider: t('forms.colour_picker.alpha_slider'),
+      input: t('forms.colour_picker.input'),
+      format: t('forms.colour_picker.format'),
+      swatch: t('forms.colour_picker.swatch'),
+      instruction: t('forms.colour_picker.instruction')
+    }
+  })
 
   // Mark an input while its autocomplete menu is open, so app.css can square its bottom corners onto the menu
   $(document).on('autocompleteopen autocompleteclose', function (e) {

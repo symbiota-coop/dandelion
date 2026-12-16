@@ -6,8 +6,6 @@ MAP_POINTS_LIMIT = 1000
 DEFAULT_THEME_COLOR = '#00af5e'.freeze
 CACHEBUST_DIGESTS = {} # rubocop:disable Style/MutableConstant -- a per-process cache, filled as it goes; a race only works a value out twice
 LIBRARY_CACHE = {} # rubocop:disable Style/MutableConstant -- a per-process cache, filled as it goes; a race only works a value out twice
-ADJECTIVES = %w[soulful regenerative metamodern participatory conscious transformative holistic ethical].freeze
-
 # Our files are UTF-8, whatever the host's locale: Ruby otherwise reads them in the locale's encoding, US-ASCII where
 # LANG isn't set, and Padrino no longer sets this. Email templates with a ✓ or £ would then fail to render
 Encoding.default_external = Encoding::UTF_8
@@ -88,6 +86,8 @@ I18n.default_locale = :en
 require 'i18n/backend/fallbacks'
 I18n::Backend::Simple.include(I18n::Backend::Fallbacks)
 I18n.fallbacks = I18n::Locale::Fallbacks.new(:en)
+# Country names in each language (Account.countries). The countries gem names Portuguese pt, and has no pt-PT
+ISO3166.configure { |config| config.locales = %i[en de es fr pt sv] }
 
 Money.default_currency = ENV['DEFAULT_CURRENCY']
 Money.default_bank = DandelionBank.new

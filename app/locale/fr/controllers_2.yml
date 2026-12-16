@@ -1,6 +1,15 @@
 fr:
   controllers:
     app:
+      adjectives:
+        - "inspirants"
+        - "régénératifs"
+        - "métamodernes"
+        - "participatifs"
+        - "conscients"
+        - "transformateurs"
+        - "holistiques"
+        - "éthiques"
       og_desc: Trouvez et organisez des événements %{adjectives} et des rassemblements co-créés
       upload_images_only: Seules les images peuvent être importées
       upload_failed: Échec de l'importation

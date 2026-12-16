@@ -6,7 +6,7 @@
     <%# next_birthday is nil for a February 29 birthday in a year without one, as on the birthdays page %>
     <% show_birthday = viewable?(account, :date_of_birth, viewer_in_network: viewer_in_network) && account.next_birthday %>
     <% if show_birthday %>
-      <div class="text-body-secondary small"><%= account.next_birthday.strftime('%a') %> <%= account.next_birthday.to_fs(:birthday) %></div>
+      <div class="text-body-secondary small"><%= I18n.l(account.next_birthday, format: '%a') %> <%= account.next_birthday.to_fs(:birthday) %></div>
     <% end %>
   </div>
   <% if show_birthday %>

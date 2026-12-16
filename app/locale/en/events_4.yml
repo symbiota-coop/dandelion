@@ -63,6 +63,7 @@ en:
       title: This event has been cancelled
       see_other_html: <a href="%{path}">See other events by %{name}</a>
     check_in:
+      loading_video: "Loading video..."
       no_video: 🎥 Unable to access video stream (please make sure you have a webcam enabled)
       no_qr: No QR code detected.
       ticket_id: 'Ticket ID:'

@@ -1,6 +1,6 @@
 <%# An event's facilitators and the forms to add and remove them, a pagelet (/e/:slug/event_facilitations) that reloads after either %>
 <%= partial :'accounts/add', locals: {
-      role: 'event facilitator',
+      role: t('events._facilitators_box.role'),
       accounts: @event.event_facilitators.order('name asc'),
       add_and_remove: event_admin?,
       new_object: EventFacilitation.new,

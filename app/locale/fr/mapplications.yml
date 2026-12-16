@@ -52,8 +52,10 @@ fr:
       apply: Candidater
       confirm_not_robot: "Veuillez confirmer que vous n'êtes pas un robot"
     mapplication:
+      return_to: "candidatures"
       title_html: "Candidature de %{link}"
     paused:
+      return_to: "candidatures"
       title: Candidatures en pause
     pending:
       search_applicants: Rechercher des candidats

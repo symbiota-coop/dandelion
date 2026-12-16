@@ -1,6 +1,29 @@
 sv:
   models:
     account_fields:
+      genders:
+        woman: "Kvinna"
+        man: "Man"
+        agender: "Agender"
+        androgynous: "Androgyn"
+        bigender: "Bigender"
+        cis_man: "Cisman"
+        cis_woman: "Ciskvinna"
+        genderfluid: "Genderfluid"
+        genderqueer: "Genderqueer"
+        gender_nonconforming: "Icke-normativ könsidentitet"
+        hijra: "Hijra"
+        intersex: "Intersex"
+        non_binary: "Icke-binär"
+        other: "Annat"
+        pangender: "Pangender"
+        transfeminine: "Transfeminin"
+        transgender: "Transperson"
+        transmasculine: "Transmaskulin"
+        transsexual: "Transsexuell"
+        trans_man: "Transman"
+        trans_woman: "Transkvinna"
+        two_spirit: "Two-spirit"
       attribute_names:
         name: "Fullständigt namn"
         image: "Foto"

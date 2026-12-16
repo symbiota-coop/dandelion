@@ -20,6 +20,7 @@ en:
     banned_emails:
       intro: Prevent the following email addresses from purchasing tickets to your events. One email address per line.
     build:
+      set_up: "Set up %{name}"
       need_support: Need support? Check out the docs
       tab_basics: Basics
       tab_payments: Payments
@@ -70,6 +71,7 @@ en:
     events:
       heading_html: <a href="/o/%{slug}">%{name}</a>'s events
     followers:
+      other: "Other"
       search_people: Search people
       monthly_donor: Monthly donor
       all: All

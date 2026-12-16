@@ -1,5 +1,9 @@
 sv:
   events:
+    _cohosts_box:
+      role: "medarrangör"
+    _facilitators_box:
+      role: "facilitator för evenemanget"
     _add_event_session:
       session: Session %{number}
       add_to_calendar: Lägg till session %{number} i kalendern

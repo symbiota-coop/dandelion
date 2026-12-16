@@ -1,6 +1,18 @@
 fr:
   helpers:
     gatherings_helper:
+      columns:
+        name: "Nom"
+        following: "Suit"
+        proposed_by: "Proposé par"
+        accepted_at: "Accepté le"
+        suggested_magic_number: "Nombre magique suggéré"
+        tickets: "Billets"
+        choices: "Choix"
+        requested_contribution: "Contribution demandée"
+        paid: "Payé"
+        shifts: "Créneaux"
+        invitations: "Invitations"
       processed_via_dandelion: "(%{amount} traités via Dandelion)"
     access_control:
       no_access: Vous n'avez pas accès à cette page

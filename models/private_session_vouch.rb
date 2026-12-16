@@ -18,7 +18,7 @@ class PrivateSessionVouch
   before_validation do
     self.testimonial = testimonial&.strip
     self.testimonial = nil if testimonial.blank?
-    errors.add(:account, "can't vouch for their own session") if private_session && account_id == private_session.account_id
+    errors.add(:account, I18n.t('models.private_session_vouch.own_session')) if private_session && account_id == private_session.account_id
   end
 
   after_create { private_session&.refresh_vouches_count }

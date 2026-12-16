@@ -20,6 +20,7 @@ sv:
     banned_emails:
       intro: Hindra följande e-postadresser från att köpa biljetter till dina evenemang. En e-postadress per rad.
     build:
+      set_up: "Konfigurera %{name}"
       need_support: Behöver du hjälp? Läs dokumentationen
       tab_basics: Grunder
       tab_payments: Betalningar
@@ -70,6 +71,7 @@ sv:
     events:
       heading_html: <a href="/o/%{slug}">%{name}s</a> evenemang
     followers:
+      other: "Annat"
       search_people: Sök personer
       monthly_donor: Månatlig givare
       all: Alla

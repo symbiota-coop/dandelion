@@ -1,6 +1,7 @@
 en:
   accounts:
     edit:
+      dietary_requirements_shown: "Shown in a gathering only if you choose to share it there"
       signal_phone_hint: Enter your phone number with +country code to receive order confirmations via Signal
       locale_hint: Leave blank to use your browser's language
       thanks_for_interest: Thanks for your interest in %{name}!

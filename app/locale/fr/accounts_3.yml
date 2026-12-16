@@ -1,6 +1,7 @@
 fr:
   accounts:
     edit:
+      dietary_requirements_shown: "Affiché dans un rassemblement uniquement si vous choisissez de l'y partager"
       signal_phone_hint: Saisissez votre numéro de téléphone avec l'indicatif du pays (+) pour recevoir les confirmations de commande via Signal
       locale_hint: Laissez vide pour utiliser la langue de votre navigateur
       thanks_for_interest: Merci de l'intérêt que vous portez à %{name} !

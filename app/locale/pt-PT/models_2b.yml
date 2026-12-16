@@ -1,6 +1,29 @@
 pt-PT:
   models:
     account_fields:
+      genders:
+        woman: "Mulher"
+        man: "Homem"
+        agender: "Agénero"
+        androgynous: "Andrógino"
+        bigender: "Bigénero"
+        cis_man: "Homem cis"
+        cis_woman: "Mulher cis"
+        genderfluid: "Género fluido"
+        genderqueer: "Genderqueer"
+        gender_nonconforming: "Género não conforme"
+        hijra: "Hijra"
+        intersex: "Intersexo"
+        non_binary: "Não binário"
+        other: "Outro"
+        pangender: "Pangénero"
+        transfeminine: "Transfeminino"
+        transgender: "Transgénero"
+        transmasculine: "Transmasculino"
+        transsexual: "Transexual"
+        trans_man: "Homem trans"
+        trans_woman: "Mulher trans"
+        two_spirit: "Dois espíritos"
       attribute_names:
         name: Nome completo
         image: Fotografia

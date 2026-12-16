@@ -52,8 +52,10 @@ de:
       apply: Bewerben
       confirm_not_robot: "Bitte bestätigen Sie, dass Sie kein Roboter sind"
     mapplication:
+      return_to: "Bewerbungen"
       title_html: "Bewerbung von %{link}"
     paused:
+      return_to: "Bewerbungen"
       title: Pausierte Bewerbungen
     pending:
       search_applicants: Bewerbende suchen

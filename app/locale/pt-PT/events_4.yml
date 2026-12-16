@@ -63,6 +63,7 @@ pt-PT:
       title: Este evento foi cancelado
       see_other_html: <a href="%{path}">Ver outros eventos de %{name}</a>
     check_in:
+      loading_video: "A carregar vídeo…"
       no_video: 🎥 Não foi possível aceder à transmissão de vídeo (verifique se tem uma webcam ativada)
       no_qr: Nenhum código QR detetado.
       ticket_id: 'ID do bilhete:'

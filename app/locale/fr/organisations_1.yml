@@ -1,5 +1,7 @@
 fr:
   organisations:
+    _admins_box:
+      role: "administrateur ou administratrice"
     _activities:
       create: Créer une activité
       show_inactive:
@@ -51,6 +53,7 @@ fr:
     _local_groups:
       create: Créer un groupe local
     _monthly_donation:
+      other: "Autre"
       per_month: "%{amount}/mois"
       via: via %{method}
       since: depuis le %{date}

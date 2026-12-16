@@ -97,6 +97,11 @@ class Mapplication
     %w[pending accepted paused]
   end
 
+  # A status in the page's language
+  def self.status_name(status)
+    I18n.t("models.mapplication.statuses.#{status}", default: status.to_s.capitalize)
+  end
+
   def label
     case status
     when 'pending', 'accepted' then 'primary'

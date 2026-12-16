@@ -28,14 +28,15 @@
       $(function () {
         const $word = $('.typewriter')
         const $cursor = $('.typewriter-cursor')
+        // The page's language's adjectives (controllers.app.adjectives)
+        const words = <%== @adjectives.to_json %>
         // A fixed word, with no cursor, for the how-to video and under prefers-reduced-motion
         if (<%== (ENV['CREATE_VIDEO'] ? true : false).to_json %> || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          $word.text('regenerative')
+          $word.text(words[1])
           return
         }
         $cursor.show()
         // Types each adjective, pauses, then deletes back to what it shares with the next, and loops
-        const words = <%== ADJECTIVES.to_json %>
         let i = 0
         let text = ''
         let deleting = false
@@ -63,11 +64,9 @@
     </script>
     <div class="col-12 col-lg-7">
       <p id="strapline" class="mb-3 strapline">
-        <%= t('root.home_not_signed_in.find_and_host') %>
-        <span class="visually-hidden"><%= t('root.home_not_signed_in.regenerative') %></span>
-        <strong class="gradient-text typewriter" aria-hidden="true"></strong><span class="typewriter-cursor" aria-hidden="true" style="display: none">|</span>
-        <br>
-        <%= t('root.home_not_signed_in.events_and_gatherings') %>
+        <%# The typewriter types the adjectives in place of the word, which screen readers read instead %>
+        <% word = content_tag(:span, @adjectives[1], class: 'visually-hidden') + content_tag(:strong, '', class: 'gradient-text typewriter', 'aria-hidden': 'true') + content_tag(:span, '|', class: 'typewriter-cursor', 'aria-hidden': 'true', style: 'display: none') %>
+        <%= t('root.home_not_signed_in.strapline_html', word: word) %>
       </p>
       <p class="text-lg-center readable">
         <%= t('root.home_not_signed_in.learn_html') %>

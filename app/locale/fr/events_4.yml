@@ -63,6 +63,7 @@ fr:
       title: Cet événement a été annulé
       see_other_html: <a href="%{path}">Voir les autres événements de %{name}</a>
     check_in:
+      loading_video: "Chargement de la vidéo…"
       no_video: 🎥 Impossible d'accéder au flux vidéo (assurez-vous qu'une webcam est activée)
       no_qr: Aucun code QR détecté.
       ticket_id: 'ID du billet :'

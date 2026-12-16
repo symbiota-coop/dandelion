@@ -39,6 +39,23 @@ class Option
     %w[Tier Accommodation Transport Food Extra]
   end
 
+  # A type (stored in English) in the page's language, as a select's options, and as a heading over its options
+  def self.type_options
+    types.map { |type| [type_name(type), type] }
+  end
+
+  def self.type_name(type)
+    I18n.t("models.option.types.#{type.to_s.downcase}", default: type.to_s)
+  end
+
+  def self.type_in_sentence(type)
+    I18n.t("models.option.types_in_sentence.#{type.to_s.downcase}", default: type.to_s.downcase)
+  end
+
+  def self.type_heading(type)
+    I18n.t("models.option.type_headings.#{type.to_s.downcase}", default: type.to_s)
+  end
+
   def self.icon(type)
     case type
     when 'Tier'

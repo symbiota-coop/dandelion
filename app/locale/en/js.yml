@@ -2,6 +2,22 @@
 en:
   js:
     app:
+      tables:
+        orderable: "Activate to sort"
+        orderable_reverse: "Activate to invert sorting"
+        orderable_remove: "Activate to remove sorting"
+        empty_table: "No data available in table"
+        zero_records: "No matching records found"
+        search: "Search:"
+        info: "Showing _START_ to _END_ of _TOTAL_ entries"
+        info_empty: "Showing 0 to 0 of 0 entries"
+        info_filtered: "(filtered from _MAX_ total entries)"
+        length_menu: "_MENU_ entries per page"
+        loading: "Loading..."
+        first: "First"
+        last: "Last"
+        next: "Next"
+        previous: "Previous"
       starts: "Starts %{day}"
       copied: "Copied!"
     calendar:
@@ -46,6 +62,44 @@ en:
       switch_network: "Please switch your web3 wallet's network to %{network}"
       connect_wallet: "Connect your web3 wallet"
     forms:
+      select:
+        input_too_short:
+          one: "Please enter %{count} more character"
+          other: "Please enter %{count} more characters"
+        input_too_long:
+          one: "Please delete %{count} character"
+          other: "Please delete %{count} characters"
+        maximum_selected:
+          one: "You can only select %{count} item"
+          other: "You can only select %{count} items"
+        no_results: "No results found"
+        searching: "Searching…"
+        loading_more: "Loading more results…"
+        error_loading: "The results could not be loaded."
+        remove_all_items: "Remove all items"
+        remove_item: "Remove item"
+        search: "Search"
+      date_picker:
+        hour: "Hour"
+        minute: "Minute"
+        year: "Year"
+        month: "Month"
+        toggle_title: "Click to toggle"
+        scroll_title: "Scroll to increment"
+        week: "Wk"
+      colour_picker:
+        open: "Open color picker"
+        close: "Close color picker"
+        clear: "Clear the selected color"
+        marker: "Saturation: {s}. Brightness: {v}."
+        hue_slider: "Hue slider"
+        alpha_slider: "Opacity slider"
+        input: "Color value field"
+        format: "Color format"
+        swatch: "Color swatch"
+        instruction: "Saturation and brightness selector. Use up, down, left and right arrow keys to select."
+        clear_label: "Clear"
+        close_label: "Close"
       file_too_large: "That file is too large, the maximum file size is 10MB. Please resize it before uploading."
       copied: "Copied!"
     map:

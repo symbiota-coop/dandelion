@@ -1,6 +1,7 @@
 sv:
   accounts:
     edit:
+      dietary_requirements_shown: "Visas i en sammankomst bara om du väljer att dela det där"
       signal_phone_hint: Ange ditt telefonnummer med +landskod för att få orderbekräftelser via Signal
       locale_hint: Lämna tomt för att använda webbläsarens språk
       thanks_for_interest: Tack för ditt intresse för %{name}!

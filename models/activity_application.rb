@@ -66,6 +66,11 @@ class ActivityApplication
     ['Pending', 'To interview', 'On hold', 'Accepted', 'Rejected, to contact', 'Rejected, contacted']
   end
 
+  # A status (stored in English) in the page's language
+  def self.status_name(status)
+    I18n.t("models.activity_application.statuses.#{status.to_s.downcase.gsub(/\W+/, '_')}", default: status.to_s)
+  end
+
   def self.outstanding
     self.and(:status.nin => ['Rejected, to contact', 'Rejected, contacted'])
   end

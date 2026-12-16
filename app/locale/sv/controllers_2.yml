@@ -1,6 +1,15 @@
 sv:
   controllers:
     app:
+      adjectives:
+        - "själfulla"
+        - "regenerativa"
+        - "metamoderna"
+        - "deltagande"
+        - "medvetna"
+        - "transformativa"
+        - "holistiska"
+        - "etiska"
       og_desc: Hitta och arrangera %{adjectives} evenemang och samskapade sammankomster
       upload_images_only: Bara bilder kan laddas upp
       upload_failed: Uppladdningen misslyckades

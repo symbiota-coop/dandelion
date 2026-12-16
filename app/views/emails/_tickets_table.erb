@@ -3,7 +3,7 @@
     <% unless event.evergreen? %>
       <tr>
         <td>
-          <img alt="" src="<%= ENV['BASE_URI'] %>/images/icons/calendar/png/<%= event.theme_color_or_organisation_theme_color ? 'greyscale' : 'green' %>/<%= event.start_time.strftime('%b').downcase %>_<%= event.start_time.strftime('%d') %>.png">
+          <img alt="" src="<%= ENV['BASE_URI'] %>/images/icons/calendar/png/<%= event.theme_color_or_organisation_theme_color ? 'greyscale' : 'green' %>/<%= Date::ABBR_MONTHNAMES[event.start_time.month].downcase %>_<%= event.start_time.strftime('%d') %>.png">
         </td>
         <td>
           <% if defined?(account) %>

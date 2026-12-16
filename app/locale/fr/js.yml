@@ -2,6 +2,22 @@
 fr:
   js:
     app:
+      tables:
+        orderable: "Activer pour trier"
+        orderable_reverse: "Activer pour inverser le tri"
+        orderable_remove: "Activer pour supprimer le tri"
+        empty_table: "Aucune donnée dans le tableau"
+        zero_records: "Aucun élément correspondant"
+        search: "Rechercher :"
+        info: "Affichage de _START_ à _END_ sur _TOTAL_ éléments"
+        info_empty: "Affichage de 0 à 0 sur 0 élément"
+        info_filtered: "(filtré parmi _MAX_ éléments au total)"
+        length_menu: "_MENU_ éléments par page"
+        loading: "Chargement..."
+        first: "Première"
+        last: "Dernière"
+        next: "Suivante"
+        previous: "Précédente"
       starts: "Commence %{day}"
       copied: "Copié  !"
     calendar:
@@ -46,6 +62,44 @@ fr:
       switch_network: "Veuillez basculer le réseau de votre portefeuille web3 sur %{network}"
       connect_wallet: "Connectez votre portefeuille web3"
     forms:
+      select:
+        input_too_short:
+          one: "Saisissez encore %{count} caractère"
+          other: "Saisissez encore %{count} caractères"
+        input_too_long:
+          one: "Supprimez %{count} caractère"
+          other: "Supprimez %{count} caractères"
+        maximum_selected:
+          one: "Vous ne pouvez choisir que %{count} élément"
+          other: "Vous ne pouvez choisir que %{count} éléments"
+        no_results: "Aucun résultat"
+        searching: "Recherche…"
+        loading_more: "Chargement de résultats supplémentaires…"
+        error_loading: "Les résultats n'ont pas pu être chargés."
+        remove_all_items: "Retirer tous les éléments"
+        remove_item: "Retirer l'élément"
+        search: "Rechercher"
+      date_picker:
+        hour: "Heure"
+        minute: "Minute"
+        year: "Année"
+        month: "Mois"
+        toggle_title: "Cliquer pour basculer"
+        scroll_title: "Faire défiler pour augmenter"
+        week: "Sem"
+      colour_picker:
+        open: "Ouvrir le sélecteur de couleur"
+        close: "Fermer le sélecteur de couleur"
+        clear: "Effacer la couleur choisie"
+        marker: "Saturation : {s}. Luminosité : {v}."
+        hue_slider: "Curseur de teinte"
+        alpha_slider: "Curseur d'opacité"
+        input: "Champ de la valeur de couleur"
+        format: "Format de couleur"
+        swatch: "Échantillon de couleur"
+        instruction: "Sélecteur de saturation et de luminosité. Utilisez les flèches haut, bas, gauche et droite pour choisir."
+        clear_label: "Effacer"
+        close_label: "Fermer"
       file_too_large: "Ce fichier est trop volumineux, la taille maximale est de 10 Mo. Veuillez le redimensionner avant de l'importer."
       copied: "Copié  !"
     map:

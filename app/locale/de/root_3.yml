@@ -92,9 +92,7 @@ de:
       item_21_title: Fair Source & offene Daten
       item_21_desc: Unser Code ist Fair Source, und Veranstaltungen werden auch auf ATProto veröffentlicht.
     home_not_signed_in:
-      find_and_host: Finden und veranstalten Sie
-      regenerative: regenerative
-      events_and_gatherings: Veranstaltungen und gemeinsam gestaltete Zusammenkünfte
+      strapline_html: "Finden und veranstalten Sie %{word}<br>Veranstaltungen und gemeinsam gestaltete Zusammenkünfte"
       learn_html: <a href="/docs/events#creating-an-event">Sehen Sie sich das einminütige Anleitungsvideo an</a> oder <a href="/docs/gatherings">erfahren Sie mehr über Zusammenkünfte</a>
       list_an_event: Veranstaltung eintragen
       features: Funktionen
@@ -104,6 +102,7 @@ de:
       all_birthdays_html: <a href="/birthdays">Alle Geburtstage &rarr;</a>
       ical_feed: iCal-Feed
     referrals:
+      copied: "Kopiert!"
       title: Empfehlungsprämien
       intro: Wir belohnen Sie dafür, dass Organisationen mit Dandelion beginnen!
       share: Teilen Sie unten Ihren Empfehlungslink, und Sie werden automatisch als Empfehler eingetragen (als der Grund, warum eine Organisation zu Dandelion gekommen ist). Alternativ können neue Organisationen Sie in den Organisationseinstellungen unter „Alles andere“ manuell als Empfehler auswählen.

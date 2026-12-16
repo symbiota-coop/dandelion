@@ -10,7 +10,7 @@
       </div>
       <div class="form-group col-12 col-sm-auto">
         <label for="monthly_donor"><%= t('organisations.followers.monthly_donor') %></label>
-        <%= select_tag :monthly_donor, options: [['', ''], [t('organisations.followers.all'), 'All']] + Organisationship.monthly_donation_methods.compact_blank.map { |m| [m, m] } + [[t('organisations.followers.none'), 'None']], selected: params[:monthly_donor], id: 'monthly_donor', class: 'form-select' %>
+        <%= select_tag :monthly_donor, options: [['', ''], [t('organisations.followers.all'), 'All']] + Organisationship.monthly_donation_methods.compact_blank.map { |m| [m == 'Other' ? t('organisations.followers.other') : m, m] } + [[t('organisations.followers.none'), 'None']], selected: params[:monthly_donor], id: 'monthly_donor', class: 'form-select' %>
       </div>
       <%= checkbox t('organisations.followers.connected_to_stripe'), slug: 'connected_to_stripe', form_group_class: 'col-12 col-sm-auto' %>
       <%= checkbox t('organisations.followers.subscribed_to_mailer'), slug: 'subscribed_to_mailer', form_group_class: 'col-12 col-sm-auto' %>

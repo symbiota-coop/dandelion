@@ -21,6 +21,13 @@ en:
       privacy_secret: Invitation-only
       csv_export_subject: Dandelion CSV export
     activity_application:
+      statuses:
+        pending: "Pending"
+        to_interview: "To interview"
+        on_hold: "On hold"
+        accepted: "Accepted"
+        rejected_to_contact: "Rejected, to contact"
+        rejected_contacted: "Rejected, contacted"
       application_subject: Application to %{activity_name}
       accepted_subject: You've been accepted to %{activity_name}
     carousel:
@@ -185,7 +192,31 @@ en:
       updated_event: '%{organisation_name} updated the event %{event_name}'
       updated_event_with_when: '%{organisation_name} updated the event %{event_name}, %{when}'
       updated_profile: '%{account_name} updated %{account_pronoun} profile'
+    mapplication:
+      statuses:
+        pending: "Pending"
+        accepted: "Accepted"
+        paused: "Paused"
     option:
+      # Each type within a sentence ("With %{option}")
+      types_in_sentence:
+        tier: "tier"
+        accommodation: "accommodation"
+        transport: "transport"
+        food: "food"
+        extra: "extra"
+      types:
+        tier: "Tier"
+        accommodation: "Accommodation"
+        transport: "Transport"
+        food: "Food"
+        extra: "Extra"
+      type_headings:
+        tier: "Tiers"
+        accommodation: "Accommodation"
+        transport: "Transport"
+        food: "Food"
+        extra: "Extras"
       label_split_cost: Split cost between participants
     optionship:
       option_is_full: is full
@@ -225,6 +256,7 @@ en:
     organisation_tier:
       label_gc_plan_id: GoCardless plan ID
     pmail:
+      new_hint_from_html: "In the form <em>Maria Sabina &lt;maria.sabina@%{domain}&gt;</em>"
       to_option_is_not_permitted: is not permitted
       event_must_belong_to_the_same_organisation: must belong to the same organisation
       link_params_cannot_contain_spaces: cannot contain spaces
@@ -249,6 +281,8 @@ en:
     pmail_link:
       url_is_invalid: is invalid
       url_cannot_contain_a_link_token: cannot contain a link token
+    private_session_vouch:
+      own_session: "can't vouch for their own session"
     private_session:
       duration_or_range_must_be_more_than_0_minutes: must be more than 0 minutes
       price_or_range_must_not_be_below_0: must not be below 0
@@ -281,6 +315,8 @@ en:
       duration_label: '%{duration} min'
       group_size_label: Up to %{max} people
     shift:
+      title: "%{name}'s %{rota} shift"
+      title_not_needed: "%{rota} shift (not needed)"
       account_must_be_a_member_of_the_same: must be a member of the same gathering
       label_rslot_id: Slot
     spend:

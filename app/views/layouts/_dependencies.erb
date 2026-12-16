@@ -18,7 +18,7 @@
   <% end %>
 <% end %>
 <%# The text scripts show, for t in utils.js (AGENTS.md, Translation) %>
-<script>window.translations = <%== I18n.t('js', default: {}).to_json %>;</script>
+<script>window.translations = <%== I18n.t('js', default: {}).merge(date: I18n.t('date').slice(:day_names, :abbr_day_names, :month_names, :abbr_month_names, :formats), dandelion_dates: I18n.t('dandelion_dates')).to_json %>;</script>
 <% FRONTEND_LOCAL_FILES.each do |path, files| %>
   <% files.split.each do |f| %>
     <% url = cachebust("/#{path}/#{f}") %>

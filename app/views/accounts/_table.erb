@@ -75,7 +75,7 @@
         <td>
           <div class="row justify-content-between g-0">
             <div class="col">
-              <%= account.next_birthday.strftime('%a') %> <%= account.next_birthday.to_fs(:birthday) %>
+              <%= I18n.l(account.next_birthday, format: '%a') %> <%= account.next_birthday.to_fs(:birthday) %>
               <%= partial :'accounts/birthday_when', locals: { account: account } %>
             </div>
           </div>
@@ -89,7 +89,7 @@
       <td>
         <div class="row justify-content-between g-0">
           <div class="col">
-            <%= account.gender %>
+            <%= Account.gender_name(account.gender) %>
           </div>
           <% if current_account && current_account.id == account.id %>
             <div class="<%= privacy_col_class %>">

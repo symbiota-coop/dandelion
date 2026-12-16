@@ -21,6 +21,13 @@ fr:
       privacy_secret: Sur invitation uniquement
       csv_export_subject: Export CSV Dandelion
     activity_application:
+      statuses:
+        pending: "En cours"
+        to_interview: "À interviewer"
+        on_hold: "En attente"
+        accepted: "Acceptée"
+        rejected_to_contact: "Refusée, à contacter"
+        rejected_contacted: "Refusée, contactée"
       application_subject: Candidature à %{activity_name}
       accepted_subject: Vous avez été accepté à %{activity_name}
     carousel:
@@ -185,7 +192,31 @@ fr:
       updated_event: "%{organisation_name} a mis à jour l'événement %{event_name}"
       updated_event_with_when: "%{organisation_name} a mis à jour l'événement %{event_name}, %{when}"
       updated_profile: "%{account_name} a mis à jour %{account_pronoun} profil"
+    mapplication:
+      statuses:
+        pending: "En attente"
+        accepted: "Acceptée"
+        paused: "En pause"
     option:
+      # Each type within a sentence ("With %{option}")
+      types_in_sentence:
+        tier: "palier"
+        accommodation: "hébergement"
+        transport: "transport"
+        food: "repas"
+        extra: "extra"
+      types:
+        tier: "Palier"
+        accommodation: "Hébergement"
+        transport: "Transport"
+        food: "Repas"
+        extra: "Extra"
+      type_headings:
+        tier: "Paliers"
+        accommodation: "Hébergement"
+        transport: "Transport"
+        food: "Repas"
+        extra: "Extras"
       label_split_cost: Répartir le coût entre les participants
     optionship:
       option_is_full: est complète
@@ -213,6 +244,7 @@ fr:
     organisation_tier:
       label_gc_plan_id: ID de plan GoCardless
     pmail:
+      new_hint_from_html: "Sous la forme <em>Maria Sabina &lt;maria.sabina@%{domain}&gt;</em>"
       to_option_is_not_permitted: n'est pas autorisé
       event_must_belong_to_the_same_organisation: doit appartenir à la même organisation
       link_params_cannot_contain_spaces: ne peuvent pas contenir d'espaces
@@ -234,6 +266,8 @@ fr:
     pmail_link:
       url_is_invalid: est invalide
       url_cannot_contain_a_link_token: ne peut pas contenir de jeton de lien
+    private_session_vouch:
+      own_session: "ne peut pas recommander sa propre séance privée"
     private_session:
       duration_or_range_must_be_more_than_0_minutes: doit être supérieure à 0 minute
       price_or_range_must_not_be_below_0: ne doit pas être inférieur à 0
@@ -266,6 +300,8 @@ fr:
       duration_label: "%{duration} min"
       group_size_label: Jusqu'à %{max} personnes
     shift:
+      title: "Créneau de %{name} (%{rota})"
+      title_not_needed: "Créneau %{rota} (pas nécessaire)"
       account_must_be_a_member_of_the_same: doit être membre du même rassemblement
       label_rslot_id: Créneau
     spend:

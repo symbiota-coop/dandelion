@@ -71,7 +71,7 @@
       // Resolved on first use, as cssColor comes from utils.js, which is deferred and so not loaded while this runs
       var scanLineColor;
       function tick() {
-        loadingMessage.innerText = "⌛ Loading video..."
+        loadingMessage.innerText = '⌛ ' + <%== t('events.check_in.loading_video').to_json %>
         if (video.readyState === video.HAVE_ENOUGH_DATA) {
           loadingMessage.hidden = true;
           canvasElement.hidden = false;

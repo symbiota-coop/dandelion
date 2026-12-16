@@ -66,6 +66,8 @@ module AccountFields
     end
   end
 
+  GENDERS = ['Woman', 'Man', 'Agender', 'Androgynous', 'Bigender', 'Cis Man', 'Cis Woman', 'Genderfluid', 'Genderqueer', 'Gender Nonconforming', 'Hijra', 'Intersex', 'Non-binary', 'Other', 'Pangender', 'Transfeminine', 'Transgender', 'Transmasculine', 'Transsexual', 'Trans Man', 'Trans Woman', 'Two Spirit'].freeze
+
   class_methods do
     def human_attribute_name(attr, options = {})
       {
@@ -97,8 +99,10 @@ module AccountFields
       }.merge(new_hints)
     end
 
+    # Each country's English name (which is stored, and geocoded), named in the page's language
     def countries
-      [''] + ISO3166::Country.all.sort
+      locale = I18n.locale.to_s.split('-').first
+      [''] + ISO3166::Country.all.map { |country| [country.translation(locale) || country.to_s, country.to_s] }.sort_by { |name, _| I18n.transliterate(name) }
     end
 
     def privacyables
@@ -139,29 +143,15 @@ module AccountFields
       any_of({ :location_privacy.in => ['Public', nil], :has_signed_in => true, :hidden => false }, { :id.in => [viewer&.id, *also].compact })
     end
 
+    # The English name is stored; each is shown in the page's language
     def genders
-      [''] + %(Woman
-  Man
-  Agender
-  Androgynous
-  Bigender
-  Cis Man
-  Cis Woman
-  Genderfluid
-  Genderqueer
-  Gender Nonconforming
-  Hijra
-  Intersex
-  Non-binary
-  Other
-  Pangender
-  Transfeminine
-  Transgender
-  Transmasculine
-  Transsexual
-  Trans Man
-  Trans Woman
-  Two Spirit).split("\n").map(&:strip)
+      [''] + GENDERS.map { |gender| [gender_name(gender), gender] }
+    end
+
+    def gender_name(gender)
+      return gender unless GENDERS.include?(gender)
+
+      I18n.t("models.account_fields.genders.#{gender.downcase.gsub(/\W+/, '_')}")
     end
   end
 

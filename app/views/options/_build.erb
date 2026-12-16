@@ -1,7 +1,7 @@
 <% form_for @option ||= Option.new, @option.new_record? ? "/g/#{@gathering.slug}/options/new" : "/g/#{@gathering.slug}/options/#{@option.id}/edit" do |f| %>
   <%= f.text_block :name %>
   <%= f.text_area_block :description, rows: 3, autosize: true %>
-  <%= f.select_block :type %>
+  <%= f.select_block :type, options: Option.type_options %>
   <%= f.number_block :capacity %>
   <%= f.currency_block :cost, money_symbol: money_symbol(@gathering.currency), disabled: !gathering_admin?, hint: (t('options._build.admin_only_paid') if !gathering_admin?) %>
   <%= f.check_box_block :split_cost, disabled: !gathering_admin? %>

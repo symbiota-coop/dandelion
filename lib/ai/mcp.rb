@@ -504,7 +504,7 @@ module Dandelion
       @server ||= begin
         s = ::MCP::Server.new(
           name: 'dandelion',
-          title: 'Dandelion',
+          title: 'Dandelion', # rubocop:disable Dandelion/UntranslatedString -- the product's name, which MCP clients show
           version: '1.0.0',
           instructions: 'Tools for querying Dandelion accounts, events, organisations and gatherings, and for booking events. To book: get_event_checkout_requirements_tool, confirm the details with the buyer, create_checkout_tool (as the authenticated account, or for the buyer given without an API key), then send the buyer to the checkout_url to pay. For a sold-out event or ticket type, join_waitlist_tool. Authenticated tools such as get_me_tool, get_organisation_events_tool, get_organisation_followers_tool, get_organisation_orders_tool, get_event_orders_tool and get_event_tickets_tool require a Bearer API key.',
           tools: tools

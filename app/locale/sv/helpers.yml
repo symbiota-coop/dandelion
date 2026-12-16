@@ -1,6 +1,18 @@
 sv:
   helpers:
     gatherings_helper:
+      columns:
+        name: "Namn"
+        following: "Följer"
+        proposed_by: "Föreslagen av"
+        accepted_at: "Godkänd"
+        suggested_magic_number: "Föreslaget magiskt tal"
+        tickets: "Biljetter"
+        choices: "Val"
+        requested_contribution: "Begärt bidrag"
+        paid: "Betalt"
+        shifts: "Pass"
+        invitations: "Inbjudningar"
       processed_via_dandelion: "(%{amount} hanterades via Dandelion)"
     access_control:
       no_access: Du har inte åtkomst till den sidan

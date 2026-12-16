@@ -83,6 +83,12 @@ class LintTest < Minitest::Test
       },
       'Dandelion/MongoidWhere' => { "where('this.a < this.b')" => 1, 'where(a: 1)' => 1, 'x&.where(a: 1)' => 1 },
       'Dandelion/MongoidOr' => { 'x.or(a: 1)' => 1, 'a or b' => 0 },
+      'Dandelion/UntranslatedString' => {
+        'flash.now[:error] = "Oops"' => 1, %(flash[:notice] = "Deleted \#{n} things") => 1, %(flash[:notice] = "<i></i> \#{t('x.y')}") => 0,
+        "link_to 'Edit', path, data: { confirm: 'Sure?' }" => 2, "button_to 'Go', path" => 1, "f.text_block :name, placeholder: 'Your name'" => 1,
+        "link_to path, 'aria-label': 'Close' do\nend" => 1, "errors.add(:base, 'Too long')" => 1, 'errors.add(:base, :too_long)' => 0,
+        "link_to '×', path" => 0, "x[:notice] = 'Hi'" => 0
+      },
       'Dandelion/ErrorReporting' => { 'Sentry.capture_message("x")' => 1, '::Sentry.capture_exception(e)' => 1, 'ErrorReporting.capture_exception(e)' => 0 },
       'Dandelion/ValidateBlock' => { 'validate :name_is_short' => 0, 'validate { errors.add(:name, "x") }' => 1 },
       'Dandelion/DateToday' => {
@@ -1011,9 +1017,25 @@ class LintTest < Minitest::Test
       %($('#x').addClass('mr-3')) => /ms-\*/,
       %($('#x').attr('data-toggle', 'tooltip')) => /data-bs-\*/,
       %($('#x').html('<select name="y">')) => /form-select/,
-      %(fetch('/x').then(function (response) { return response.text() })) => /jQuery/
+      %(fetch('/x').then(function (response) { return response.text() })) => /jQuery/,
+      # Text people read, from app/locale
+      %($('#x').text('Loading...')) => /app\/locale/,
+      %($('#x').html('<i class="bi bi-x"></i> Copied!')) => /app\/locale/,
+      %(/* global ok */\n$('#x').text(ok ? 'Show names' : t('x'))) => /app\/locale/,
+      %($('#x').append('<span class="y">' + t('x') + ' more</span>')) => /app\/locale/,
+      %(/* global el */\nel.textContent = `${1} left`) => /app\/locale/,
+      %($('#x').attr('title', 'Edit')) => /app\/locale/,
+      %(alert('Done')) => /app\/locale/
     }
-    good = %($('#x').html('<label class="form-label ms-2 media" data-bs-toggle="x"><select class="form-select">').addClass('text-end').removeClass('with-label'))
+    good = <<~JS
+      /* global data, el, url */
+      $('#x').html('<label class="form-label ms-2 media" data-bs-toggle="x"><select class="form-select">').addClass('text-end').removeClass('with-label')
+      $('#x').text(t('loading')).attr('title', t('edit')).attr('data-x', 'Data').html('<i class="bi bi-x"></i> ').append(document.createTextNode(t('copied')))
+      $('#x').html('<a href="' + url + '" class="btn">' + t('go') + '</a>').text(t('set_up').replace('%{name}', $('.card-header').text()))
+      $('#x').append('<div class="col-auto"></div>').append('<img src="' + url + '" alt="">')
+      data.append('audio', 'voice-note.webm')
+      el.textContent = '⌛ ' + t('loading') + ' ×'
+    JS
     *results, good_result = node_lint('eslint', [*bad.keys, good].map { |source| [source, 'app/assets/javascripts/x.js'] })
     bad.each_with_index do |(source, message), index|
       assert_equal 1, results[index].size, "ESLint on #{source}: #{results[index].inspect}"

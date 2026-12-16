@@ -18,7 +18,7 @@
   <%= f.text_area_block :calendar_import_urls %>
   <% if @organisation.calendar_import_last_synced_at %>
     <div class="field-note mb-3">
-      <%= t('organisations.calendar_import.last_synced', time: @organisation.calendar_import_last_synced_at.strftime('%d %b %Y %H:%M %Z')) %>
+      <%= t('organisations.calendar_import.last_synced', time: I18n.l(@organisation.calendar_import_last_synced_at, format: '%d %b %Y %H:%M %Z')) %>
       <% feeds = @organisation.calendar_import_feeds_in_url_order %>
       <% if feeds.any? %>
         <ul class="mb-0 mt-1">

@@ -326,9 +326,9 @@ class Gathering
         option_account_ids = optionships.and(:option_id.in => options.and(type: o).pluck(:id)).pluck(:account_id)
         next if option_account_ids.empty?
 
-        selects << [:"#{o.downcase}", o, [
-          [:"with_#{o.downcase}", I18n.t('models.gathering.filter_with_option', option: o.downcase), memberships.and(:account_id.in => option_account_ids)],
-          [:"without_#{o.downcase}", I18n.t('models.gathering.filter_without_option', option: o.downcase), memberships.and(:account_id.nin => option_account_ids)]
+        selects << [:"#{o.downcase}", Option.type_name(o), [
+          [:"with_#{o.downcase}", I18n.t('models.gathering.filter_with_option', option: Option.type_in_sentence(o)), memberships.and(:account_id.in => option_account_ids)],
+          [:"without_#{o.downcase}", I18n.t('models.gathering.filter_without_option', option: Option.type_in_sentence(o)), memberships.and(:account_id.nin => option_account_ids)]
         ]]
       end
     end

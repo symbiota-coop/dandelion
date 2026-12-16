@@ -92,9 +92,7 @@ sv:
       item_21_title: Fair source och öppna data
       item_21_desc: Vår kod är fair source, och evenemang korspostas till ATProto.
     home_not_signed_in:
-      find_and_host: Hitta och arrangera
-      regenerative: regenerativa
-      events_and_gatherings: evenemang och gemensamt skapade sammankomster
+      strapline_html: "Hitta och arrangera %{word}<br>evenemang och gemensamt skapade sammankomster"
       learn_html: <a href="/docs/events#creating-an-event">Se instruktionsvideon på 1 minut</a> eller <a href="/docs/gatherings">läs mer om sammankomster</a>
       list_an_event: Lägg upp ett evenemang
       features: Funktioner
@@ -104,6 +102,7 @@ sv:
       all_birthdays_html: <a href="/birthdays">Alla födelsedagar &rarr;</a>
       ical_feed: iCal-flöde
     referrals:
+      copied: "Kopierat!"
       title: Belöningar för värvning
       intro: Vi belönar dig när du får organisationer att börja använda Dandelion!
       share: Dela din värvningslänk nedan så krediteras du automatiskt som värvare (anledningen till att en organisation gick med i Dandelion). Nya organisationer kan också välja dig som värvare manuellt i organisationens inställningar under "Allt annat".

@@ -24,7 +24,19 @@ pt-PT:
     pmail:
       read_in_browser: Leia e partilhe este email no navegador
       sent_with: Enviado com o Dandelion
-      receiving_because: Está a receber este email porque é %{reason}
+      receiving_because:
+        everyone: "Está a receber este email porque segue %{organisation}"
+        monthly_donors: "Está a receber este email porque é doador(a) mensal de %{organisation}"
+        not_monthly_donors: "Está a receber este email porque não é doador(a) mensal de %{organisation}"
+        facilitators: "Está a receber este email porque é facilitador(a) em %{organisation}"
+        activity: "Está a receber este email porque segue a atividade %{name} de %{organisation}"
+        local_group: "Está a receber este email porque segue o grupo local %{name} de %{organisation}"
+        ticket_group: "Está a receber este email porque está no grupo de bilhetes %{name} do evento %{event} de %{organisation}"
+        any_ticket_group: "Está a receber este email porque está num grupo de bilhetes do evento %{event} de %{organisation}"
+        ticket_type_waitlist: "Está a receber este email porque está na lista de espera %{name} do evento %{event} de %{organisation}"
+        any_ticket_type_waitlist: "Está a receber este email porque está numa lista de espera de um tipo de bilhete do evento %{event} de %{organisation}"
+        waitlist: "Está a receber este email porque está na lista de espera do evento %{event} de %{organisation}"
+        event: "Está a receber este email porque vai participar no evento %{event} de %{organisation}"
       manage_notifications: Gerir as suas notificações
       unsubscribe_from: Cancelar a subscrição de %{name}
     teams:

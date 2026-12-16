@@ -1,6 +1,15 @@
 en:
   controllers:
     app:
+      adjectives:
+        - "soulful"
+        - "regenerative"
+        - "metamodern"
+        - "participatory"
+        - "conscious"
+        - "transformative"
+        - "holistic"
+        - "ethical"
       og_desc: Find and host %{adjectives} events and co-created gatherings
       upload_images_only: Only images can be uploaded
       upload_failed: Upload failed

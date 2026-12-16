@@ -1,5 +1,7 @@
 en:
   activities_and_local_groups:
+    _admins_box:
+      role: "admin"
     _followers:
       search_people: Search people
       subscribed_to_mailer: Subscribed to mailer

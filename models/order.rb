@@ -355,7 +355,7 @@ class Order
       pdf.move_down 16
       pdf.table([
                   [I18n.t('models.order.receipt_no'), order.id.to_s],
-                  [I18n.t('models.order.receipt_date_of_payment'), order.created_at.strftime('%-d %B %Y')],
+                  [I18n.t('models.order.receipt_date_of_payment'), I18n.l(order.created_at, format: '%-d %B %Y')],
                   [I18n.t('models.order.receipt_received_from'), "#{order.account.name}\n#{order.account.email}"],
                   [I18n.t('models.order.receipt_payment_reference'), order.payment_intent || order.id.to_s]
                 ], cell_style: { borders: [], size: 10, padding: [3, 12, 3, 0] }, column_widths: [130]) { column(0).font_style = :bold }

@@ -80,7 +80,8 @@ module Dandelion
       end
       set_locale
       PageView.create(request: request) if !request.head? && File.extname(request.path).blank? && !request.xhr? && !request.is_crawler? && !request.path.match?(%r{\A/z(/|\.|\z)})
-      @og_desc = t('controllers.app.og_desc', adjectives: ADJECTIVES.join(' · '))
+      @adjectives = t('controllers.app.adjectives')
+      @og_desc = t('controllers.app.og_desc', adjectives: @adjectives.join(' · '))
       @og_image = "#{ENV['BASE_URI']}/images/link.png"
       if current_account
         # Pagelets and polls are XHR, so skipping them saves a write on most requests; page loads keep it current

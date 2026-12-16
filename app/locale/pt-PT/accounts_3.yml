@@ -1,6 +1,7 @@
 pt-PT:
   accounts:
     edit:
+      dietary_requirements_shown: "Só é mostrado num encontro se optar por partilhá-lo lá"
       signal_phone_hint: Introduza o seu número de telemóvel com o indicativo do país (+351) para receber confirmações de encomendas através do Signal
       locale_hint: Deixe em branco para usar o idioma do seu navegador
       thanks_for_interest: Obrigado pelo seu interesse em %{name}!

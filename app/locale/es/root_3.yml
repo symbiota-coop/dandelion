@@ -92,9 +92,7 @@ es:
       item_21_title: Fuente justa y datos abiertos
       item_21_desc: Nuestro código es de fuente justa y los eventos se publican también en ATProto.
     home_not_signed_in:
-      find_and_host: Encuentra y organiza
-      regenerative: regenerativos
-      events_and_gatherings: eventos y encuentros cocreados
+      strapline_html: "Encuentra y organiza eventos %{word}<br>y encuentros cocreados"
       learn_html: <a href="/docs/events#creating-an-event">Mira el vídeo tutorial de 1 minuto</a> o <a href="/docs/gatherings">descubre más sobre los encuentros</a>
       list_an_event: Publicar un evento
       features: Funciones
@@ -104,6 +102,7 @@ es:
       all_birthdays_html: <a href="/birthdays">Todos los cumpleaños &rarr;</a>
       ical_feed: Feed de iCal
     referrals:
+      copied: "¡Copiado!"
       title: Recompensas por recomendación
       intro: ¡Te recompensaremos por conseguir que organizaciones empiecen a usar Dandelion!
       share: Comparte tu enlace de recomendación a continuación y se te acreditará automáticamente como quien recomienda (el motivo por el que una organización se unió a Dandelion). También puedes pedir a las nuevas organizaciones que te seleccionen manualmente como su recomendador en los ajustes de la organización, en «Todo lo demás».

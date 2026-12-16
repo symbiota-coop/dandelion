@@ -22,7 +22,7 @@
       </div>
       <div class="form-group col-12 col-sm-auto">
         <label><%= t('activity_applications.activity_applications.status') %></label>
-        <%= select_tag :status, class: 'form-select', selected: @status, options: ActivityApplication.statuses.map { |s| [t('activity_applications.activity_applications.name_with_count', name: s, number: @activity.activity_applications.and(status: s).count), s] } + [[t('activity_applications.activity_applications.name_with_count', name: t('activity_applications.activity_applications.all'), number: @activity.activity_applications.count), 'All']] %>
+        <%= select_tag :status, class: 'form-select', selected: @status, options: ActivityApplication.statuses.map { |s| [t('activity_applications.activity_applications.name_with_count', name: ActivityApplication.status_name(s), number: @activity.activity_applications.and(status: s).count), s] } + [[t('activity_applications.activity_applications.name_with_count', name: t('activity_applications.activity_applications.all'), number: @activity.activity_applications.count), 'All']] %>
       </div>
       <% if @activity.activity_applications.and(:statused_by.ne => nil).exists? %>
         <div class="form-group col-12 col-sm-auto">
@@ -106,7 +106,7 @@
       <%= account.location %>
     </td>
     <td>
-      <%= account.gender %>
+      <%= Account.gender_name(account.gender) %>
     </td>
     <td>
       <a href="<%= @activity.path %>/activity_applications/<%= activity_application.id %>"><%= activity_application.created_at %></a>
