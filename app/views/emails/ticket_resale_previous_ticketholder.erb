@@ -1,14 +1,14 @@
 <div class="main">
-  <p>Hi %recipient.firstname%,</p>
+  <p><%= t('emails.ticket_resale_previous_ticketholder.greeting') %></p>
   <p>
-    Your ticket to <a href="<%= ENV['BASE_URI'] %>/e/<%= event.slug %>"><%= event.name %></a> was resold.
+    <%= t('emails.ticket_resale_previous_ticketholder.resold_html', event_url: "#{ENV['BASE_URI']}/e/#{event.slug}", event_name: event.name) %>
     <% if defined?(requires_manual_refund) && requires_manual_refund %>
-      The organiser has been notified and will process your refund.
+      <%= t('emails.ticket_resale_previous_ticketholder.organiser_notified') %>
       <% if defined?(gocardless_instalment) && gocardless_instalment %>
-        Because you paid by GoCardless instalments, they will also need to refund any payments already collected and cancel remaining instalments.
+        <%= t('emails.ticket_resale_previous_ticketholder.gocardless') %>
       <% end %>
     <% else %>
-      You should receive a refund shortly.
+      <%= t('emails.ticket_resale_previous_ticketholder.refund_shortly') %>
     <% end %>
   </p>
 </div>

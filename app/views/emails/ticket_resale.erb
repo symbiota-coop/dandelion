@@ -1,25 +1,19 @@
 <div class="main">
-  <p>Hi %recipient.firstname%,</p>
+  <p><%= t('emails.ticket_resale.greeting') %></p>
   <p>
-    FYI, <%= account.name %> (<a href="mailto:<%= account.email %>"><%= account.email %></a>)
-    purchased a resale ticket for the event <a href="<%= ENV['BASE_URI'] %>/e/<%= event.slug %>"><%= event.name %></a>
-    from <%= previous_account.name %> (<a href="mailto:<%= previous_account.email %>"><%= previous_account.email %></a>).
+    <%= t('emails.ticket_resale.body_html', name: account.name, email: account.email, event_url: "#{ENV['BASE_URI']}/e/#{event.slug}", event_name: event.name, previous_name: previous_account.name, previous_email: previous_account.email) %>
   </p>
   <% if defined?(order_total) && order_total && currency %>
     <p>
-      Dandelion did not refund this ticket automatically. It was bought in an order that used credit or a fixed discount,
-      so its price<% if refund_amount %> (<%= Money.new(refund_amount * 100, currency).format(no_cents_if_whole: true) %>)<% end %>
-      may be more than was paid for it: the order paid <%= Money.new(order_total * 100, currency).format(no_cents_if_whole: true) %> in all.
-      Please refund the original ticketholder what they paid for this ticket.
+      <%= t('emails.ticket_resale.credit_refund', price: (refund_amount ? t('emails.ticket_resale.credit_refund_price', amount: Money.new(refund_amount * 100, currency).format(no_cents_if_whole: true)) : ''), total: Money.new(order_total * 100, currency).format(no_cents_if_whole: true)) %>
     </p>
   <% elsif defined?(requires_manual_refund) && requires_manual_refund %>
     <p>
-      Dandelion could not refund this ticket automatically<% if refund_amount && currency %> (<%= Money.new(refund_amount * 100, currency).format(no_cents_if_whole: true) %>)<% end %>.
+      <%= t('emails.ticket_resale.manual_refund_intro', amount: (refund_amount && currency ? t('emails.ticket_resale.manual_refund_amount', amount: Money.new(refund_amount * 100, currency).format(no_cents_if_whole: true)) : '')) %>
       <% if gocardless_instalment %>
-        It was paid by GoCardless instalments, so please refund any collected payments and cancel remaining instalments from the
-        <a href="https://manage.gocardless.com/">GoCardless dashboard</a>.
+        <%= t('emails.ticket_resale.gocardless_html') %>
       <% else %>
-        Please refund the original ticketholder separately.
+        <%= t('emails.ticket_resale.refund_separately') %>
       <% end %>
     </p>
   <% end %>
