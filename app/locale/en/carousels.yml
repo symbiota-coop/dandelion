@@ -1,0 +1,11 @@
+en:
+  carousels:
+    carousels:
+      create_a_carousel: Create a carousel
+      name: Name
+      duration: Duration
+      tags: Tags
+      button: Button
+      weeks:
+        one: "%{count} week"
+        other: "%{count} weeks"

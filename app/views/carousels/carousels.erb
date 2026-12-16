@@ -1,15 +1,15 @@
 <%= partial :'organisations/nav', locals: { organisation: @organisation } %>
 
 <div class="my-2">
-  <a class="btn btn-primary" href="/o/<%= @organisation.slug %>/carousels/new?<%= @scope %>"><i class="bi bi-plus-lg"></i> Create a carousel</a>
+  <a class="btn btn-primary" href="/o/<%= @organisation.slug %>/carousels/new?<%= @scope %>"><i class="bi bi-plus-lg"></i> <%= t('carousels.carousels.create_a_carousel') %></a>
 </div>
 <table class="table">
   <thead>
     <tr>
-      <th>Name</th>
-      <th>Duration</th>
-      <th>Tags</th>
-      <th>Button</th>
+      <th><%= t('carousels.carousels.name') %></th>
+      <th><%= t('carousels.carousels.duration') %></th>
+      <th><%= t('carousels.carousels.tags') %></th>
+      <th><%= t('carousels.carousels.button') %></th>
     </tr>
   </thead>
   <tbody class="carousels">
@@ -21,7 +21,7 @@
         </a>
       </td>
       <td>
-        <%= pluralize carousel.weeks, 'week' %>
+        <%= t('carousels.carousels.weeks', count: carousel.weeks) %>
       </td>
       <td>
         <%= partial :'carousels/tag_labels', locals: {carousel: carousel} %>
