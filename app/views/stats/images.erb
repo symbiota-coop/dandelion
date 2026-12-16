@@ -1,6 +1,6 @@
-<h2>Images</h2>
+<h2><%= t('stats.images.title') %></h2>
 <p class="text-body-secondary">
-  Checks that libvips, as installed on this server, reads, draws and writes images the way uploads and pages need it to: each format, an upload stored as a JPEG, the thumbnails pages ask for, and an avatar's initials. They work in memory and store nothing. The production checks look at what's been stored in the last <%= ImageChecks::DEFAULT_HOURS %> hours.
+  <%= t('stats.images.description', hours: ImageChecks::DEFAULT_HOURS) %>
 </p>
 
 <%= partial :'stats/checks', locals: { checks: @checks } %>

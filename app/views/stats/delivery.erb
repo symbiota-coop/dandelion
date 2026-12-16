@@ -1,10 +1,10 @@
 <% form_tag '/stats/delivery', method: 'get', class: 'form-inline justify-content-start mb-3' do %>
   <%= select_tag :period,
         options: {
-          'Last 24 hours' => '24',
-          'Last 7 days' => '7',
-          'Last 30 days' => '30',
-          'Last 90 days' => '90'
+          t('stats.delivery.last_24_hours') => '24',
+          t('stats.delivery.last_7_days') => '7',
+          t('stats.delivery.last_30_days') => '30',
+          t('stats.delivery.last_90_days') => '90'
         },
         selected: @period,
         class: 'form-select form-select-sm',
@@ -20,10 +20,10 @@
     <table class="table table-hover table-sm">
       <thead>
         <tr>
-          <th>Provider</th>
-          <th class="text-end">Delivered</th>
-          <th class="text-end">Bounce</th>
-          <th class="text-end">Delivered %</th>
+          <th><%= t('stats.delivery.provider') %></th>
+          <th class="text-end"><%= t('stats.delivery.delivered') %></th>
+          <th class="text-end"><%= t('stats.delivery.bounce') %></th>
+          <th class="text-end"><%= t('stats.delivery.delivered_percent') %></th>
         </tr>
       </thead>
       <tbody>

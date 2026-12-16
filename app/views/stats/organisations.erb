@@ -1,24 +1,21 @@
 <% form_tag '', method: 'get', class: 'searchForm form-inline' do %>
   <div class="form-group">
-    <label>Events between</label>
+    <label><%= t('stats.organisations.events_between') %></label>
     <%= text_field_tag :from, class: 'form-control datepicker mx-1', value: (@from.to_fs(:db_local) if @from) %>
   </div>
   <div class="form-group">
-    <label>and</label>
+    <label><%= t('stats.organisations.and') %></label>
     <%= text_field_tag :to, class: 'form-control datepicker mx-1', value: (@to.to_fs(:db_local) if @to) %>
   </div>
   <%= hidden_field_tag :search, value: 1 %>
-  <%= submit_tag 'Search', class: 'btn btn-primary' %>
+  <%= submit_tag t('stats.organisations.search'), class: 'btn btn-primary' %>
 <% end %>
 
 <p class="lead mt-3">
-  <%= pluralize(@rows.count, 'organisation') %> sold
-  <%= pluralize(@tickets_count, 'ticket') %>
-  worth
-  <%= @total_value.format(no_cents: true) %>
+  <%= t('stats.organisations.sold', organisations: t('stats.organisations.organisations_count', count: @rows.count), tickets: t('stats.organisations.tickets_count', count: @tickets_count), total: @total_value.format(no_cents: true)) %>
 </p>
 <% if @rows.count > @listed %>
-  <p class="text-muted">The top <%= @listed %> organisations are listed</p>
+  <p class="text-muted"><%= t('stats.organisations.top_listed', count: @listed) %></p>
 <% end %>
 
 <div class="mt-3">
@@ -32,12 +29,12 @@
   <table class="table" id="summary">
     <thead>
       <tr>
-        <th>Organisation</th>
-        <th data-col-name="events">Events</th>
-        <th data-col-name="tickets">Tickets</th>
-        <th data-col-name="value">Value</th>
-        <th data-col-name="created_at">Created at</th>
-        <th data-col-name="contribution">Suggested contribution</th>
+        <th><%= t('stats.organisations.organisation') %></th>
+        <th data-col-name="events"><%= t('stats.organisations.events') %></th>
+        <th data-col-name="tickets"><%= t('stats.organisations.tickets') %></th>
+        <th data-col-name="value"><%= t('stats.organisations.value') %></th>
+        <th data-col-name="created_at"><%= t('stats.organisations.created_at') %></th>
+        <th data-col-name="contribution"><%= t('stats.organisations.suggested_contribution') %></th>
       </tr>
     </thead>
     <% @organisations.each do |organisation| %>
@@ -63,7 +60,7 @@
         <% p = organisation.contribution_paid_gbp_cache %>
         <% if r && p %><% if p.round > 0 %><%= m p.round, 'GBP' %>/<% end %><%= m r.round, 'GBP' %><% end %>
         <% if organisation.stripe_customer_id %>
-          <span class="badge text-bg-primary">Auto top-up</span>
+          <span class="badge text-bg-primary"><%= t('stats.organisations.auto_top_up') %></span>
         <% end %>
         <% w = organisation.fraction_paid*100 if organisation.fraction_paid %>
         <% if w %>

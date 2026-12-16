@@ -1,33 +1,33 @@
 <% human_size = ->(bytes) { ActiveSupport::NumberHelper.number_to_human_size(bytes) } %>
-<h2>Indexes</h2>
+<h2><%= t('stats.indexes.title') %></h2>
 <p class="text-body-secondary">
-  Every index, with how many times queries have used it since the server last restarted (<code>$indexStats</code>, counted on the node that answers). An index no query has used costs space and slows writes, but check it over a long enough time before dropping it, from the console. Only indexes that could be dropped count as unused: not TTL indexes, which MongoDB's TTL monitor uses rather than queries, nor unique ones, which refuse duplicates on write (which doesn't count as a use), nor those marked to keep, which queries would break without.
+  <%= t('stats.indexes.description_html') %>
 </p>
 
 <% form_tag '', method: 'get', class: 'submitOnChange searchForm form-inline mb-3' do %>
   <% if params[:collection] %><%= hidden_field_tag :collection, value: params[:collection] %><% end %>
-  <%= checkbox 'Unused only', slug: 'unused' %>
-  <%= checkbox 'TTL only', slug: 'ttl' %>
+  <%= checkbox t('stats.indexes.unused_only'), slug: 'unused' %>
+  <%= checkbox t('stats.indexes.ttl_only'), slug: 'ttl' %>
 <% end %>
 
 <% unused = @indexes.select { |index| index[:unused] } %>
 <p>
   <% if params[:collection] %><span class="badge text-bg-dark"><code class="text-reset"><%= params[:collection] %></code> <a class="text-reset" href="/stats/indexes">×</a></span><% end %>
-  <span class="badge text-bg-dark"><%= pluralize(@indexes.size, 'index') %></span>
-  <span class="badge <%= unused.empty? ? 'text-bg-primary' : 'text-bg-danger' %>"><%= unused.empty? ? 'None unused' : "#{pluralize(unused.size, 'unused index')}, #{human_size.(unused.sum { |index| index[:size] })}" %></span>
+  <span class="badge text-bg-dark"><%= t('stats.indexes.count', count: @indexes.size) %></span>
+  <span class="badge <%= unused.empty? ? 'text-bg-primary' : 'text-bg-danger' %>"><%= unused.empty? ? t('stats.indexes.none_unused') : t('stats.indexes.unused_summary', count: unused.size, size: human_size.(unused.sum { |index| index[:size] })) %></span>
 </p>
 
 <table id="indexes-table" class="table table-hr small">
   <thead>
     <tr>
-      <th>Collection</th>
-      <th>Index</th>
-      <th>Key</th>
-      <th>Options</th>
-      <th class="text-end">Size</th>
-      <th class="text-end">Uses</th>
-      <th>Since</th>
-      <th>Keep</th>
+      <th><%= t('stats.indexes.collection') %></th>
+      <th><%= t('stats.indexes.index') %></th>
+      <th><%= t('stats.indexes.key') %></th>
+      <th><%= t('stats.indexes.options') %></th>
+      <th class="text-end"><%= t('stats.indexes.size') %></th>
+      <th class="text-end"><%= t('stats.indexes.uses') %></th>
+      <th><%= t('stats.indexes.since') %></th>
+      <th><%= t('stats.indexes.keep') %></th>
     </tr>
   </thead>
   <tbody>
@@ -36,12 +36,12 @@
         <td><code><%= index[:collection] %></code></td>
         <td>
           <code><%= index[:name] %></code>
-          <% if index[:unused] %><span class="badge text-bg-danger">Unused</span><% end %>
+          <% if index[:unused] %><span class="badge text-bg-danger"><%= t('stats.indexes.unused') %></span><% end %>
         </td>
         <td><code><%= index[:key].to_json %></code></td>
         <td>
-          <% if index[:unique] %><span class="badge text-bg-secondary">Unique</span><% end %>
-          <% if index[:ttl] %><span class="badge text-bg-secondary">TTL: <%= ttl_duration(index[:ttl]) %></span><% end %>
+          <% if index[:unique] %><span class="badge text-bg-secondary"><%= t('stats.indexes.unique') %></span><% end %>
+          <% if index[:ttl] %><span class="badge text-bg-secondary"><%= t('stats.indexes.ttl', duration: ttl_duration(index[:ttl])) %></span><% end %>
           <% if index[:partial] %><code><%= index[:partial].to_json %></code><% end %>
         </td>
         <td class="text-end" data-order="<%= index[:size] %>"><%= human_size.(index[:size]) %></td>
