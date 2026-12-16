@@ -6,7 +6,7 @@
   <div class="card-body">
     <h5 class="card-title">
       <% if example %>
-        Example Organisation
+        <%= t('referrals._referral_card.example_organisation') %>
       <% else %>
         <a href="/o/<%= organisation.slug %>"><%= organisation.name %></a>
       <% end %>
@@ -15,13 +15,13 @@
     <div class="d-flex justify-content-between align-items-center">
       <span><%= m([revenue, threshold].min, currency) %> / <%= m(threshold, currency) %></span>
       <% if example %>
-        <button class="btn btn-primary btn-sm" disabled type="button">Claim reward</button>
+        <button class="btn btn-primary btn-sm" disabled type="button"><%= t('referrals._referral_card.claim_reward') %></button>
       <% elsif organisation.reward_claimer_id.present? %>
-        <button class="btn btn-primary btn-sm" disabled>Claimed</button>
+        <button class="btn btn-primary btn-sm" disabled><%= t('referrals._referral_card.claimed') %></button>
       <% elsif revenue >= threshold %>
-        <a data-method="post" href="/referrals/<%= organisation.id %>/claim" class="btn btn-primary btn-sm">Claim reward</a>
+        <a data-method="post" href="/referrals/<%= organisation.id %>/claim" class="btn btn-primary btn-sm"><%= t('referrals._referral_card.claim_reward') %></a>
       <% else %>
-        <button class="btn btn-primary btn-sm" disabled>Claim reward</button>
+        <button class="btn btn-primary btn-sm" disabled><%= t('referrals._referral_card.claim_reward') %></button>
       <% end %>
     </div>
   </div>

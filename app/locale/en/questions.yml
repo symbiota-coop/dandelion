@@ -1,0 +1,15 @@
+en:
+  questions:
+    _questions_help:
+      one_per_line: One question per line
+      text_fields: "Text fields like: question?"
+      checkboxes: "Checkboxes like: [question?]"
+      multiple_checkboxes: "Multiple checkboxes like: question? [option1, option2, option3]"
+      select_fields: "Select fields like: question? <option1, option2, option3>"
+      date_fields: "Date fields like: {question?}"
+      headers: "Headers like: # header"
+      standard_text: "Standard text like: - text"
+      required: End a line with a star * to make the question required
+      view_answers_html: View answers on the <a target="_blank" href="%{url}">Orders</a> page
+    _questions_with_preview:
+      preview: Preview

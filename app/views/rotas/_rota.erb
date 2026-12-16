@@ -22,7 +22,7 @@
         <% end %>
         <% if @gathering.enable_shift_worth %>
           <br>
-          <span data-bs-toggle="tooltip" title="<%= pluralize sprintf('%g', role.worth), 'point' %>" class="badge text-bg-secondary mb-1"><%= sprintf('%g', role.worth) %></span>
+          <span data-bs-toggle="tooltip" title="<%= t('rotas._rota.points', count: role.worth, number: sprintf('%g', role.worth)) %>" class="badge text-bg-secondary mb-1"><%= sprintf('%g', role.worth) %></span>
         <% end %>
       </strong>
     </td>
@@ -30,7 +30,7 @@
     <% if gathering_admin? %>
       <td>
         <% form_tag "/g/#{@gathering.slug}/roles/create?rota_id=#{rota.id}", class: 'form-inline', style: 'display: inline' do %>
-          <%= text_field_tag :name, class: 'form-control', style: 'width: 10em', placeholder: 'New role' %>
+          <%= text_field_tag :name, class: 'form-control', style: 'width: 10em', placeholder: t('rotas._rota.new_role') %>
         <% end %>
       </td>
     <% end %>
@@ -48,7 +48,7 @@
         <% end %>
         <% if @gathering.enable_shift_worth %>
           <br>
-          <span data-bs-toggle="tooltip" title="<%= pluralize sprintf('%g', rslot.worth), 'point' %>" class="badge text-bg-secondary mb-1"><%= sprintf('%g', rslot.worth) %></span>
+          <span data-bs-toggle="tooltip" title="<%= t('rotas._rota.points', count: rslot.worth, number: sprintf('%g', rslot.worth)) %>" class="badge text-bg-secondary mb-1"><%= sprintf('%g', rslot.worth) %></span>
         <% end %>
       </strong>
     </td>
@@ -66,7 +66,7 @@
     <tr>
       <td>
         <% form_tag "/g/#{@gathering.slug}/rslots/create?rota_id=#{rota.id}", class: 'form-inline', style: 'display: inline' do %>
-          <%= text_field_tag :name, class: 'form-control', style: 'width: 10em', placeholder: 'New slot' %>
+          <%= text_field_tag :name, class: 'form-control', style: 'width: 10em', placeholder: t('rotas._rota.new_slot') %>
         <% end %>
       </td>
       <%# The rest of the row, its roles' columns and New role's, so the stripe runs the width of the table %>

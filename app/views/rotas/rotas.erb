@@ -1,16 +1,16 @@
 <%= partial :'gatherings/nav', locals: { gathering: @gathering, membership: @membership } %>
 <% if gathering_admin? %>
   <div class="my-2">
-    <a class="btn btn-sm btn-primary" href="/g/<%= @gathering.slug %>/rotas/new"><i class="bi bi-plus-lg"></i> Create a rota</a>
+    <a class="btn btn-sm btn-primary" href="/g/<%= @gathering.slug %>/rotas/new"><i class="bi bi-plus-lg"></i> <%= t('rotas.rotas.create') %></a>
   </div>
 <% end %>
 
 <% if @membership %>
   <div class="mb-3">
     <h2>
-      Your shifts
+      <%= t('rotas.rotas.your_shifts') %>
       <% if @gathering.enable_shift_worth %>
-        <span class="badge <% if @membership.shift_points >= (@membership.shift_points_required || 0) %>text-bg-primary<% else %>text-bg-danger<% end %>" data-bs-toggle="tooltip" title="<%= sprintf('%g', @membership.shift_points) %>/<%= pluralize(@membership.shift_points_required ? sprintf('%g', @membership.shift_points_required) : '?', 'shift point') %>">
+        <span class="badge <% if @membership.shift_points >= (@membership.shift_points_required || 0) %>text-bg-primary<% else %>text-bg-danger<% end %>" data-bs-toggle="tooltip" title="<%= sprintf('%g', @membership.shift_points) %>/<%= t('rotas.rotas.shift_points', count: @membership.shift_points_required || 0, number: (@membership.shift_points_required ? sprintf('%g', @membership.shift_points_required) : '?')) %>">
           <%= sprintf('%g', @membership.shift_points) %>/<%= @membership.shift_points_required ? sprintf('%g', @membership.shift_points_required) : '?' %>
         </span>
       <% end %>
@@ -18,12 +18,12 @@
     <% if @membership.shifts.exists? %>
       <%= partial :'rotas/shift_summary', locals: {membership: @membership} %>
     <% else %>
-      Sign up below!
+      <%= t('rotas.rotas.sign_up_below') %>
     <% end %>
   </div>
 <% end %>
 
-<h2>Sign up to shifts</h2>
+<h2><%= t('rotas.rotas.sign_up_to_shifts') %></h2>
 <% @gathering.rotas.each { |rota| %>
 <div class="row">
   <div class="col-lg-6">
