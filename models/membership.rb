@@ -113,13 +113,16 @@ class Membership
     account = self.account
     gathering = self.gathering
 
-    sign_in_details = if account.has_signed_in?
-                        %(<a href="#{ENV['BASE_URI']}/g/#{gathering.slug}?link_token=%recipient.token%">Sign in to get involved with the co-creation!</a>)
-                      else
-                        %(<a href="#{ENV['BASE_URI']}/accounts/edit?link_token=%recipient.token%&slug=#{gathering.slug}">Click here to finish setting up your account and get involved with the co-creation!</a>)
-                      end
+    sign_in_details = lambda do
+      if account.has_signed_in?
+        I18n.t('models.membership.sign_in_html', url: "#{ENV['BASE_URI']}/g/#{gathering.slug}?link_token=%recipient.token%")
+      else
+        I18n.t('models.membership.finish_setting_up_html', url: "#{ENV['BASE_URI']}/accounts/edit?link_token=%recipient.token%&slug=#{gathering.slug}")
+      end
+    end
 
-    Mailer.deliver(to: account, subject: -> { I18n.t('models.membership.welcome_subject', gathering_name: gathering.name) }, html: gathering.welcome_email_html(sign_in_details))
+    Mailer.deliver(to: account, subject: -> { I18n.t('models.membership.welcome_subject', gathering_name: gathering.name) },
+                   html: -> { gathering.welcome_email_html(sign_in_details.call) })
   end
   handle_asynchronously :send_email
 

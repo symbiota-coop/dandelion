@@ -40,6 +40,11 @@ sv:
       image_must_be_more_wide_than_high: måste vara bredare än den är hög
       image_is_not_supported_or_corrupted: stöds inte eller är skadad
     comment:
+      description:
+        commented_on_application_html: "<strong>%{name}</strong> kommenterade <strong>%{owner}</strong>s ansökan"
+        started_thread_html: "<strong>%{name}</strong> startade en tråd"
+        commented_html: "<strong>%{name}</strong> kommenterade"
+        replied_html: "<strong>%{name}</strong> svarade"
       body_cannot_be_a_duplicate: får inte vara en dubblett
       label_force: Skicka till personer som har avregistrerat sig från e-post från Dandelion (använd med försiktighet!)
       mapplication_subject: "%{name}s ansökan"
@@ -125,6 +130,8 @@ sv:
       label_hide_members: Dölj medlemskarta
       new_hint_geometry: Godtar en GeoJSON-polygon eller multipolygon skapad via https://geojson.io/ (kopiera och klistra in innehållet i rutan till höger)
     membership:
+      sign_in_html: "<a href=\"%{url}\">Logga in för att vara med i samskapandet!</a>"
+      finish_setting_up_html: "<a href=\"%{url}\">Klicka här för att göra klart ditt konto och vara med i samskapandet!</a>"
       shared_with_admins: Sammankomstens administratörer
       shared_with_members: Alla i sammankomsten
       gathering_is_full: är full

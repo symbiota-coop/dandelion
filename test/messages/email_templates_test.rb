@@ -1,10 +1,12 @@
 require_relative '../test_config'
+require_relative '../helpers/pseudo_language_helpers'
 
 # Every email the app can send renders: each template in app/views/emails, and each Mailer.deliver that gives its body
 # as content:, html: or text:, sent by the code that sends it. Emails are rendered in background jobs, where a broken
 # template fails quietly, so a new template, or a new Mailer.deliver without one, needs a case here
 class MessagesEmailTemplatesTest < ActiveSupport::TestCase
   include Rack::Test::Methods
+  include PseudoLanguageHelpers
 
   TEMPLATES_DIR = Padrino.root('app/views/emails')
 
@@ -27,7 +29,8 @@ class MessagesEmailTemplatesTest < ActiveSupport::TestCase
 
   # Records the emails the block sends, and the templates rendered as it does, sending them once in each language
   # (Translation::LOCALES), so a translation that breaks an email (a disabled %recipient.x% variable, a tag shown as
-  # text, a magic tag left in) fails here and not in someone's inbox
+  # text, a magic tag left in) fails here and not in someone's inbox; and once more in the pseudo-language
+  # (PseudoLanguageHelpers), so text that isn't from app/locale shows up in plain letters
   def sent(&)
     render = EmailHelper.method(:render)
     spy = lambda do |template_name, **locals|
@@ -38,12 +41,14 @@ class MessagesEmailTemplatesTest < ActiveSupport::TestCase
       emails = I18n.with_locale(locale) { EmailHelper.stub(:render, spy) { recorded_emails(&) } }
       @sent_emails += emails.map { |email| [locale, email] }
     end
+    @pseudo_emails += in_pseudo_language { I18n.with_locale(PSEUDO) { EmailHelper.stub(:render, spy) { recorded_emails(&) } } }
     @sent_emails.filter_map { |locale, email| email if locale == 'en' }
   end
 
   def check_case(name, &block)
     @rendered = []
     @sent_emails = []
+    @pseudo_emails = []
     instance_exec(&block)
     kase = self.class.cases[name]
     emails = @sent_emails.select { |_, email| email.recipients.any? }
@@ -51,7 +56,32 @@ class MessagesEmailTemplatesTest < ActiveSupport::TestCase
     missing = kase[:renders] - @rendered
     assert_empty missing, "#{name}: didn't render #{missing.join(', ')}"
     emails.each { |locale, email| assert_email_built(email, "#{name} (#{locale})", unsubscribe: kase[:unsubscribe]) }
+    assert_translated(name, @pseudo_emails.select { |email| email.recipients.any? }) unless ENGLISH_ONLY.include?(name)
   end
+
+  # The emails, sent in the pseudo-language, have no text in plain letters but the records' data
+  def assert_translated(name, emails)
+    assert emails.any?, "#{name}: no email sent in the pseudo-language"
+    texts = emails.flat_map do |email|
+      document = Nokogiri::HTML(email.html.to_s)
+      document.css('style, head, script, [translate=no]').each(&:remove)
+      [email.subject_line, *document.xpath('//body//text()').map(&:text), *document.css('[alt], [title]').flat_map { |node| [node['alt'], node['title']] },
+       *email.text.to_s.lines].compact
+    end
+    data.push(*FROM_OUTSIDE)
+    untranslated = untranslated(texts)
+    assert_empty untranslated, "#{name}: text that isn't from app/locale:\n#{untranslated.join("\n")}"
+  end
+
+  # Cases whose emails are in English whatever the language, and why
+  ENGLISH_ONLY = {
+    'Only the founder and site admins read them, like the staff pages' => [
+      'question to the founder', 'feedback to the founder', 'account contribution', 'organisation contribution', 'stripe subscription created',
+      'stripe subscription deleted', 'event boost', 'referral reward claim', 'mailgun delivery stats', 'ASN blocked'
+    ]
+  }.values.flatten.freeze
+  # Text in emails that comes from outside, in English: Stripe's error messages
+  FROM_OUTSIDE = ['Your card was declined.', 'No such charge'].freeze
 
   PLACEHOLDERS = [
     /translation missing/i, /#\{/, /\{\{/, /\}\}/, /<%/, /%>/, /\bnil\b/, /#<[A-Z]\w*/, /\bundefined method\b/i,
@@ -297,7 +327,7 @@ class MessagesEmailTemplatesTest < ActiveSupport::TestCase
 
   email 'order', renders: %i[order] do
     event_with_admin
-    order = free_order(answers: [['Dietary requirements', "None\nreally"], ['[checkbox] Photos OK?', true]])
+    order = free_order(answers: [['Dietary requirements', "None\nreally"], ['[Photos OK?]', true]])
     sent { order.send_notification_without_delay }
   end
 
@@ -333,7 +363,7 @@ class MessagesEmailTemplatesTest < ActiveSupport::TestCase
   email 'purchase_failed', renders: %i[purchase_failed _purchase_error] do
     event_with_admin
     order = paid_order
-    sent { order.notify_of_failed_purchase(Stripe::CardError.new('Your card was declined.', 'card_declined'), provider: 'Stripe', help: 'Check your Stripe dashboard.') }
+    sent { order.notify_of_failed_purchase(Stripe::CardError.new('Your card was declined.', 'card_declined'), provider: 'Stripe', help: EventPaymentMethod.dashboard_help_for('Stripe')) }
   end
 
   email 'refund', renders: %i[refund] do

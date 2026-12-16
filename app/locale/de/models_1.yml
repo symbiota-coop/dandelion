@@ -40,6 +40,11 @@ de:
       image_must_be_more_wide_than_high: muss breiter als hoch sein
       image_is_not_supported_or_corrupted: wird nicht unterstützt oder ist beschädigt
     comment:
+      description:
+        commented_on_application_html: "<strong>%{name}</strong> hat die Bewerbung von <strong>%{owner}</strong> kommentiert"
+        started_thread_html: "<strong>%{name}</strong> hat einen Thread begonnen"
+        commented_html: "<strong>%{name}</strong> hat kommentiert"
+        replied_html: "<strong>%{name}</strong> hat geantwortet"
       body_cannot_be_a_duplicate: darf kein Duplikat sein
       label_force: An Personen senden, die Dandelion-E-Mails abbestellt haben (mit Vorsicht verwenden!)
       mapplication_subject: 'Bewerbung von %{name}'
@@ -125,6 +130,8 @@ de:
       label_hide_members: Mitgliederkarte ausblenden
       new_hint_geometry: Akzeptiert ein GeoJSON-Polygon oder -MultiPolygon, das über https://geojson.io/ erstellt wurde (den Inhalt des Feldes rechts kopieren und einfügen)
     membership:
+      sign_in_html: "<a href=\"%{url}\">Melden Sie sich an, um bei der Ko-Kreation mitzumachen!</a>"
+      finish_setting_up_html: "<a href=\"%{url}\">Klicken Sie hier, um Ihr Konto fertig einzurichten und bei der Ko-Kreation mitzumachen!</a>"
       shared_with_admins: Die Administratoren der Zusammenkunft
       shared_with_members: Alle in der Zusammenkunft
       gathering_is_full: ist voll

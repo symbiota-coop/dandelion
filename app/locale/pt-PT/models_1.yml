@@ -40,6 +40,11 @@ pt-PT:
       image_must_be_more_wide_than_high: tem de ser mais larga do que alta
       image_is_not_supported_or_corrupted: não é suportada ou está corrompida
     comment:
+      description:
+        commented_on_application_html: "<strong>%{name}</strong> comentou a candidatura de <strong>%{owner}</strong>"
+        started_thread_html: "<strong>%{name}</strong> iniciou uma conversa"
+        commented_html: "<strong>%{name}</strong> comentou"
+        replied_html: "<strong>%{name}</strong> respondeu"
       body_cannot_be_a_duplicate: não pode ser duplicado
       label_force: Enviar a pessoas que cancelaram a subscrição dos emails do Dandelion (usar com cuidado!)
       mapplication_subject: 'Candidatura de %{name}'
@@ -125,6 +130,8 @@ pt-PT:
       label_hide_members: Ocultar mapa de membros
       new_hint_geometry: Aceita um Polygon ou MultiPolygon GeoJSON criado através de https://geojson.io/ (copie e cole o conteúdo da caixa à direita)
     membership:
+      sign_in_html: "<a href=\"%{url}\">Inicie sessão para participar na cocriação!</a>"
+      finish_setting_up_html: "<a href=\"%{url}\">Clique aqui para terminar de configurar a sua conta e participar na cocriação!</a>"
       shared_with_admins: Os administradores do encontro
       shared_with_members: Todos os participantes no encontro
       gathering_is_full: está cheio
