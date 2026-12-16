@@ -293,6 +293,48 @@ class OrganisationFollowersTest < ActiveSupport::TestCase
     refute_equal total, @organisation.monthly_donations_count
   end
 
+  test 'a GoCardless or Patreon sync that stops while recording donors leaves those it had not reached as they were' do
+    covers 'organisations/monthly-donors-sync-stopped@83767e'
+    create_organisation(currency: 'GBP', gocardless_access_token: 'token', gocardless_subscriptions: true,
+                        patreon_client_id: 'client', patreon_client_secret: 'secret', patreon_refresh_token: 'refresh')
+    syncs = {
+      'GoCardless' => lambda do
+        subscriptions = [1, 2].map do |i|
+          [gocardless_subscription(i, amount: 1500, currency: 'GBP'), api_object(given_name: 'Donor', family_name: i.to_s, email: "gocardless#{i}@example.com", postal_code: nil)]
+        end
+        GoCardlessPro::Client.stub(:new, gocardless_client(subscriptions)) { @organisation.sync_with_gocardless }
+      end,
+      'Patreon' => lambda do
+        members = [1, 2].map do |i|
+          [{ email: "patreon#{i}@example.com", full_name: "Patron #{i}", patron_status: 'active_patron', pledge_cadence: 1, currently_entitled_amount_cents: 1500 }, []]
+        end
+        @organisation.stub(:patreon_connection, patreon_connection(members: members)) { @organisation.sync_with_patreon }
+      end
+    }
+
+    syncs.each do |method, sync|
+      donors = [1, 2].map do |i|
+        @organisation.organisationships.create!(account: FactoryBot.create(:account, email: "#{method.downcase}#{i}@example.com"), monthly_donation_method: method,
+                                                monthly_donation_amount: 10, monthly_donation_currency: 'GBP', sent_monthly_donation_welcome: true)
+      end
+      # Writing the second donor fails, as when the database stops answering
+      record = @organisation.method(:record_monthly_donor)
+      failing = lambda do |**donation|
+        raise Mongo::Error::SocketError, 'connection lost' if donation[:email] == "#{method.downcase}2@example.com"
+
+        record.call(**donation)
+      end
+
+      @organisation.stub(:record_monthly_donor, failing) { assert_raises(Mongo::Error::SocketError) { sync.call } }
+
+      assert_equal [[method, 15.0], [method, 10.0]], (donors.map { |donor| [donor.reload.monthly_donation_method, donor.monthly_donation_amount] }), method
+      sync.call
+      assert_equal [15.0, 15.0], (donors.map { |donor| donor.reload.monthly_donation_amount }), method
+    end
+    Organisation.set_counts
+    assert_equal 4, @organisation.reload.monthly_donors_count
+  end
+
   test 'admins add a follower by email, making an account for an email that has none, and are told if they already follow' do
     covers_route 'POST /o/:slug/add_follower'
     create_organisation
