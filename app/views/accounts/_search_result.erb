@@ -27,7 +27,7 @@
 
       <% if account.feedback_summary %>
         <div class="mt-2">
-          <div class="mb-1 readable" data-bs-toggle="tooltip" title="AI-generated summary ✨">
+          <div class="mb-1 readable" data-bs-toggle="tooltip" title="<%= t('accounts._search_result.ai_summary') %>">
             <%= account.feedback_summary_html %>
           </div>
         </div>
