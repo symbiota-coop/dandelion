@@ -11,8 +11,9 @@ module OrganisationMonthlyDonations
     (gocardless_subscriptions && gocardless_access_token) || patreon_refresh_token || monthly_donors_count.to_i.positive?
   end
 
-  # Active subscriptions, read in full before anything is changed, so a rejected token leaves donors as they were
-  def gocardless_active_subscriptions
+  # Active subscriptions and who gives each, as [subscription, customer], all read before anything is changed, so a
+  # rejected token or a lookup that fails partway leaves donors as they were
+  def gocardless_active_donors
     client = GoCardlessPro::Client.new(access_token: gocardless_access_token)
 
     list = client.subscriptions.list(params: { status: 'active' })
@@ -23,58 +24,65 @@ module OrganisationMonthlyDonations
       subscriptions += list.records
       after = list.after
     end
-    subscriptions
+    subscriptions.filter_map { |subscription| gocardless_donor(client, subscription) }
+  end
+
+  # [subscription, customer] for an active subscription, or nil for one that isn't, or that the filter leaves out
+  def gocardless_donor(client, subscription)
+    return unless subscription.status == 'active'
+    return if gocardless_filter && !subscription.name.include?(gocardless_filter)
+
+    mandate = client.mandates.get(subscription.links.mandate)
+    [subscription, client.customers.get(mandate.links.customer)]
   end
 
   def sync_with_gocardless
     begin
-      subscriptions = gocardless_active_subscriptions
+      donors = gocardless_active_donors
     rescue GoCardlessPro::Error, Faraday::Error => e
       set(gocardless_sync_error: e.is_a?(GoCardlessPro::AuthenticationError) ? 'GoCardless rejected the access token: paste a new one' : e.message)
       ErrorReporting.capture_exception(e, context: { organisation_id: id.to_s, source: 'gocardless' })
       return
     end
-    set(gocardless_sync_error: nil)
 
-    organisationships.and(monthly_donation_method: 'GoCardless').update_all(
-      monthly_donation_amount: nil,
-      monthly_donation_currency: nil,
-      monthly_donation_start_date: nil,
-      monthly_donation_annual: nil
-    )
+    recorded_ids = donors.filter_map { |subscription, customer| gocardless_record_donor(subscription, customer)&.id }
 
-    subscriptions.each do |subscription|
-      gocardless_subscribe(subscription: subscription)
-    end
-
-    organisationships.and(monthly_donation_method: 'GoCardless', monthly_donation_amount: nil).each do |organisationship|
+    # Only those GoCardless no longer has an active subscription for
+    organisationships.and(monthly_donation_method: 'GoCardless', :id.nin => recorded_ids).each do |organisationship|
       send_finished_monthly_donor_notification(organisationship)
-      organisationship.set(monthly_donation_method: nil)
+      organisationship.set(
+        monthly_donation_method: nil,
+        monthly_donation_amount: nil,
+        monthly_donation_currency: nil,
+        monthly_donation_start_date: nil,
+        monthly_donation_annual: nil
+      )
     end
+    set(gocardless_sync_error: nil)
   end
 
-  def gocardless_subscribe(subscription: nil, subscription_id: nil)
+  # From GoCardless's webhook, when a subscription is created
+  def gocardless_subscribe(subscription_id:)
     client = GoCardlessPro::Client.new(access_token: gocardless_access_token)
 
     begin
-      subscription = client.subscriptions.get(subscription_id) if subscription_id
+      subscription = client.subscriptions.get(subscription_id)
     rescue GoCardlessPro::InvalidApiUsageError # to handle test webhooks
       return
     end
-    return unless subscription.status == 'active'
 
-    return if gocardless_filter && !subscription.name.include?(gocardless_filter)
+    donor = gocardless_donor(client, subscription)
+    gocardless_record_donor(*donor) if donor
+  end
 
-    mandate = client.mandates.get(subscription.links.mandate)
-    customer = client.customers.get(mandate.links.customer)
-
+  # Records the subscription's customer as a monthly donor, returning their organisationship, or nil if it wasn't saved
+  def gocardless_record_donor(subscription, customer)
     name = "#{customer.given_name} #{customer.family_name}"
     email = customer.email
     postcode = customer.postal_code
     amount = subscription.amount
     currency = subscription.currency
     start_date = subscription.start_date
-    # puts "#{name} #{email} #{amount} #{currency} #{start_date}"
 
     begin
       account = Account.find_by(email: email.downcase.strip) || Account.create!(name: name, email: email)
@@ -95,9 +103,10 @@ module OrganisationMonthlyDonations
     organisationship.monthly_donation_annual = subscription.name =~ /\bannual\b/i ? true : false
     organisationship.monthly_donation_amount = (organisationship.monthly_donation_amount.to_f / 12).round(2) if organisationship.monthly_donation_annual
 
-    organisationship.save
+    return unless organisationship.save
 
     send_new_monthly_donor_notification(organisationship) if send_notification
+    organisationship
   end
 
   def patreon_connection
