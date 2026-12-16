@@ -1,0 +1,7 @@
+en:
+  models:
+    core_extensions:
+      same_parent: must belong to the same %{parent}
+      http_url: must be a valid http or https URL
+      not_a_class: is not a valid class
+      does_not_exist: does not exist

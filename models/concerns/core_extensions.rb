@@ -67,7 +67,7 @@ module CoreExtensions
 
     def validates_same_parent(child, via:)
       before_validation do
-        errors.add(child, "must belong to the same #{via}") if send(child) && send(via) && send(child).send("#{via}_id") != send("#{via}_id")
+        errors.add(child, I18n.t('models.core_extensions.same_parent', parent: via)) if send(child) && send(via) && send(child).send("#{via}_id") != send("#{via}_id")
       end
     end
 
@@ -77,7 +77,7 @@ module CoreExtensions
         fields.each do |f|
           url = HttpUrl.normalize(send(f))
           send("#{f}=", url)
-          errors.add(f, 'must be a valid http or https URL') if url && !HttpUrl.valid?(url)
+          errors.add(f, I18n.t('models.core_extensions.http_url')) if url && !HttpUrl.valid?(url)
         end
       end
     end
@@ -244,14 +244,14 @@ module CoreExtensions
           rescue StandardError
             nil
           end
-          return errors.add(:"#{name}_type", 'is not a valid class') unless klass
+          return errors.add(:"#{name}_type", I18n.t('models.core_extensions.not_a_class')) unless klass
 
           # Check if the parent exists in memory first (for nested attributes)
           return if send(name).present?
 
           return if klass.and(id: send("#{name}_id")).exists?
 
-          errors.add(:"#{name}", 'does not exist')
+          errors.add(:"#{name}", I18n.t('models.core_extensions.does_not_exist'))
         end
       else
         validate :"validate_#{name}_exists"
@@ -265,7 +265,7 @@ module CoreExtensions
           association_class = self.class.reflect_on_association(name.to_sym).klass
           return if association_class.and(id: send("#{name}_id")).exists?
 
-          errors.add(:"#{name}", 'does not exist')
+          errors.add(:"#{name}", I18n.t('models.core_extensions.does_not_exist'))
         end
       end
     end
