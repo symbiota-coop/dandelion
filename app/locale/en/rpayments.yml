@@ -1,0 +1,17 @@
+en:
+  rpayments:
+    _build:
+      create: Create payment
+      save: Save payment
+    build:
+      return_to: payments
+      add: Add payment
+      edit: Edit payment
+    rpayments:
+      add: Add payment
+      add_title: Add payment
+      role: Role
+      amount: Amount
+      notes: Notes
+      logged: Logged
+      by_html: by %{link}

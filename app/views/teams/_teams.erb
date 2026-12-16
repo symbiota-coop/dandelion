@@ -1,8 +1,8 @@
 <table class="table table-striped">
   <thead>
     <tr>
-      <th>Team</th>
-      <th>Members</th>
+      <th><%= t('teams._teams.team') %></th>
+      <th><%= t('teams._teams.members') %></th>
     </tr>
   </thead>
   <% @gathering.teams.includes(teamships: :account).order('name asc').each { |team| %>
@@ -24,7 +24,7 @@
           <%= partial :'gatherings/avatar_menu', locals: {
                 account: account, names: params[:view] == 'names',
                 remove_url: ("/g/#{@gathering.slug}/teamships/#{teamship.id}/destroy" if mine || gathering_admin?),
-                remove_confirm: (mine ? "Leave #{team.name}?" : "Remove this person from #{team.name}?")
+                remove_confirm: (mine ? t('teams._teams.leave', name: team.name) : t('teams._teams.remove', name: team.name))
               } %>
         <% end %>
         <% } %>
@@ -36,7 +36,7 @@
           </div>
         <% end %>
       <% else %>
-        n/a
+        <%= t('teams._teams.none') %>
       <% end %>
     </td>
   </tr>

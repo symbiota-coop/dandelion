@@ -3,5 +3,5 @@
   <%= f.number_block :amount %> <%# erb_lint:disable MoneyFields: its currency is chosen in the select below %>
   <%= f.select_block :currency %>
   <%= f.text_area_block :notes %>
-  <%= f.submit_block button_text: @rpayment.new_record? ? 'Create payment' : 'Save payment' %>
+  <%= f.submit_block button_text: @rpayment.new_record? ? t('rpayments._build.create') : t('rpayments._build.save') %>
 <% end %>
