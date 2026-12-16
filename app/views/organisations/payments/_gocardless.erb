@@ -1,16 +1,15 @@
 <div class="card mb-3" id="payment-gocardless">
-  <h3 class="card-header text-bg-primary">GoCardless</h3>
+  <h3 class="card-header text-bg-primary"><%= t('organisations.payments._gocardless.title') %></h3>
   <div class="card-body">
     <p>
-      Go to <code>Developers</code> > <code>Create</code> > <code>Access token</code> and create an access token with <code>Read-write access</code>
+      <%= t('organisations.payments._gocardless.access_token_html') %>
       <br>
-      Go to <code>Developers</code> > <code>Create</code> > <code>Webhook endpoint</code> and add
-      <span class="underline-dotted"><%= ENV['BASE_URI'] %>/o/<%= @organisation.slug %>/gocardless_webhook</span>
+      <%= t('organisations.payments._gocardless.webhook_html', url: "#{ENV['BASE_URI']}/o/#{@organisation.slug}/gocardless_webhook") %>
       <br>
-      (We recommending leaving <code>Secret (optional)</code> blank then copying the auto-generated secret on the next screen)
+      <%= t('organisations.payments._gocardless.secret_html') %>
     </p>
     <% if @organisation.gocardless_sync_error %>
-      <div class="alert alert-danger"><i class="bi bi-exclamation-triangle-fill"></i> The last GoCardless sync failed: <%= @organisation.gocardless_sync_error %></div>
+      <div class="alert alert-danger"><i class="bi bi-exclamation-triangle-fill"></i> <%= t('organisations.payments._gocardless.sync_failed', error: @organisation.gocardless_sync_error) %></div>
     <% end %>
     <%= f.secret_block :gocardless_access_token %>
     <%= f.secret_block :gocardless_endpoint_secret %>
