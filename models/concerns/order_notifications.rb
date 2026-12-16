@@ -24,7 +24,7 @@ module OrderNotifications
           vars['id'] = recipient['id'] if recipient['id']
           [recipient['email'], vars]
         end,
-        subject: I18n.t('models.order_notifications.rsvp_cancelled_subject', name: event.name),
+        subject: -> { I18n.t('models.order_notifications.rsvp_cancelled_subject', name: event.name) },
         locals: { event: event, header_image_url: header_image_url },
         stream: :tickets,
         microsoft_workaround: true,
@@ -37,7 +37,7 @@ module OrderNotifications
   def send_notification
     order = self
     event = order.event
-    Mailer.deliver(:order, to: event.event_facilitators, subject: I18n.t('models.order_notifications.new_order_subject', name: event.name), locals: { account: order.account, order: order, event: event })
+    Mailer.deliver(:order, to: event.event_facilitators, subject: -> { I18n.t('models.order_notifications.new_order_subject', name: event.name) }, locals: { account: order.account, order: order, event: event })
   end
 
   def send_tickets
@@ -141,7 +141,7 @@ module OrderNotifications
     Mailer.deliver(
       :purchase_failed,
       to: (event.organisation.admins_receiving_feedback + Account.and(admin: true)).uniq,
-      subject: I18n.t('models.order_notifications.failed_purchase_subject', provider: provider || I18n.t('models.order_notifications.default_provider'), name: event.name),
+      subject: -> { I18n.t('models.order_notifications.failed_purchase_subject', provider: provider || I18n.t('models.order_notifications.default_provider'), name: event.name) },
       locals: { account: account, event: event, error: error, provider: provider, help: help }
     )
   end
@@ -151,7 +151,7 @@ module OrderNotifications
     Mailer.deliver(
       :refund_failed_order,
       to: ((refund_contacts || event.contacts) + Account.and(admin: true)).uniq,
-      subject: I18n.t('models.order_notifications.failed_refund_subject', account: account.name, name: event.name),
+      subject: -> { I18n.t('models.order_notifications.failed_refund_subject', account: account.name, name: event.name) },
       locals: { account: account, event: event, error: error, provider: refund_provider }
     )
   end

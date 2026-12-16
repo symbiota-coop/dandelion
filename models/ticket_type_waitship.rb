@@ -20,7 +20,7 @@ class TicketTypeWaitship
     Mailer.deliver(
       :waitlist,
       to: event.event_facilitators,
-      subject: I18n.t('models.ticket_type_waitship.waitlist_subject', event_name: event.name),
+      subject: -> { I18n.t('models.ticket_type_waitship.waitlist_subject', event_name: event.name) },
       locals: { account: account, event: event, ticket_type: ticket_type }
     )
   end

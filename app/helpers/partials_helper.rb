@@ -9,6 +9,7 @@ Dandelion::App.helpers do
   # Caches a partial, or with a block, whatever the block returns (e.g. cp(key: '/events.ics') { build_events_ical(...) })
   def cp(slug = nil, locals: {}, event: nil, key: slug, expires: 1.hour.from_now)
     render = -> { block_given? ? yield : partial(slug, locals: locals) }
+    key = Fragment.localized_key(key)
     if Padrino.env == :development
       render.call
     else
@@ -28,6 +29,7 @@ Dandelion::App.helpers do
 
   # Loads the fragments for keys in one query, for cp to use rather than querying each key itself
   def prefetch_fragments(keys)
+    keys = keys.map { |key| Fragment.localized_key(key) }
     @fragments = keys.index_with(nil).merge(Fragment.and(:key.in => keys).index_by(&:key))
   end
 
@@ -35,6 +37,7 @@ Dandelion::App.helpers do
     # if Padrino.env == :development
     #   partial(slug, locals: locals)
     # else
+    key = Fragment.localized_key(key)
     if (stash = Stash.find_by(key: key))
       stash.value
     else

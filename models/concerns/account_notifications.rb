@@ -13,7 +13,7 @@ module AccountNotifications
 
   # The recipient variables most emails send: %recipient.firstname%, the token their links sign in with, and the id
   def mail_variables
-    { 'firstname' => greeting_name, 'token' => link_token_for_email, 'id' => id.to_s }
+    { 'firstname' => greeting_name, 'token' => link_token_for_email, 'id' => id.to_s }.merge(locale.present? ? { 'locale' => locale } : {})
   end
 
   # This account as Mailer.deliver's to:, with any variables of the email's own
@@ -27,7 +27,7 @@ module AccountNotifications
       to: [account.email, { 'firstname' => account.greeting_name }],
       from: ENV['FOUNDER_EMAIL_FULL'],
       reply_to: ENV['FOUNDER_EMAIL'],
-      subject: I18n.t('models.account_notifications.first_event_subject'),
+      subject: -> { I18n.t('models.account_notifications.first_event_subject') },
       text: EmailHelper.render(:first_event)
     )
     account.set(sent_first_event_email: Time.now)
@@ -42,7 +42,7 @@ module AccountNotifications
     Mailer.deliver(
       :sign_in_code,
       to: [account.email, { 'firstname' => account.greeting_name, 'token' => account.issue_sign_in_code!, 'id' => account.id.to_s }],
-      subject: I18n.t('models.account_notifications.sign_in_code_subject'),
+      subject: -> { I18n.t('models.account_notifications.sign_in_code_subject') },
       microsoft_workaround: true
     )
     true
@@ -55,13 +55,13 @@ module AccountNotifications
     Mailer.deliver(
       :confirm_email,
       to: account.mail_recipient('confirm_or_activate' => (account.has_signed_in? ? I18n.t('models.account_notifications.confirm_email_prompt') : I18n.t('models.account_notifications.activate_account_prompt'))),
-      subject: I18n.t('models.account_notifications.confirm_email_subject'),
+      subject: -> { I18n.t('models.account_notifications.confirm_email_subject') },
       microsoft_workaround: true
     )
   end
 
   def send_activation_notification
-    Mailer.deliver(:activation_notification, to: self, subject: I18n.t('models.account_notifications.activation_subject'))
+    Mailer.deliver(:activation_notification, to: self, subject: -> { I18n.t('models.account_notifications.activation_subject') })
   end
 
   def send_stripe_subscription_created_notification(subscription)

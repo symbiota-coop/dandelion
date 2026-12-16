@@ -1,0 +1,39 @@
+pt-PT:
+  activities:
+    _nav:
+      view_activity: Ver atividade
+      settings: Definições
+      preview_application_form: Pré-visualizar formulário de candidatura
+      applications_html: Candidaturas <span class="badge text-bg-primary">%{number}</span>
+      followers_html: Seguidores <span class="badge text-bg-primary">%{number}</span>
+      discount_codes: Códigos de desconto
+      discount_codes_with_count_html: Códigos de desconto <span class='badge text-bg-primary'>%{number}</span>
+      event_stats: Estatísticas de eventos
+      audience_stats: Estatísticas do público
+      feedback: Feedback
+      mailer: Newsletter
+    activity:
+      preview_application_form: Pré-visualizar formulário de candidatura
+      organisation: Organização
+      admins: Administradores
+      contact_email: Email de contacto
+      website: Website
+      qr_code: Código QR
+      qr_code_alt: Código QR
+      apply: Candidatar-se
+      events: Eventos
+      all_events: Todos os eventos
+      create_an_event: Criar um evento
+      upcoming_events: Próximos eventos
+      no_upcoming_events: Sem próximos eventos
+      past_events: Eventos passados
+      feedback_on_events: Feedback sobre os eventos de %{name}
+    build:
+      questions_help: Perguntas a fazer aos candidatos.
+      questions_placeholder: "ex.: Porque quer juntar-se?\n[Li e concordo com o código de conduta]"
+    event_feedbacks:
+      from_ratings:
+        one: "/5 de %{count} avaliação"
+        other: "/5 de %{count} avaliações"
+    stats:
+      locations: Localizações

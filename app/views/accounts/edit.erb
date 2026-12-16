@@ -85,7 +85,7 @@
     <%= f.text_block :phone %>
     <script>
       $(function () {
-        $('#account_phone').next().text('Enter your phone number with +country code to receive order confirmations via Signal')
+        $('#account_phone').next().text(<%== t('accounts.edit.signal_phone_hint').to_json %>)
       })
     </script>
     <%= f.url_block :website %>
@@ -93,6 +93,7 @@
     <%= f.select_block :gender %>
     <%= f.wysiwyg_block :bio %>
     <%= f.select_block :default_currency %>
+    <%= f.select_block :locale, hint: t('accounts.edit.locale_hint') %>
 
     <% if @account.memberships.exists? %>
       <script>

@@ -1,0 +1,88 @@
+# Texto dos scripts em app/assets/javascripts, lido pelo seu t
+pt-PT:
+  js:
+    app:
+      starts: "Começa %{day}"
+      copied: "Copiado!"
+    calendar:
+      today: "Hoje"
+      month: "Mês"
+      list: "Lista"
+      all_day: "Dia inteiro"
+    carousels:
+      previous: "Anterior"
+      next: "Seguinte"
+      page: "Página %{number}"
+    comments:
+      keep_typing: "Continue a escrever um nome ou nome de utilizador"
+      no_one_found: "Ninguém encontrado"
+    confirm:
+      confirm: "Confirmar"
+      are_you_sure: "Tem a certeza?"
+      cancel: "Cancelar"
+    docs:
+      no_results_html: "Nenhum documento corresponde a &ldquo;%{query}&rdquo;."
+      result_count_html:
+        one: "%{count} resultado para &ldquo;%{query}&rdquo;"
+        other: "%{count} resultados para &ldquo;%{query}&rdquo;"
+      keep_typing: "Continue a escrever para pesquisar."
+    docs_ask:
+      failed_html: "O DeepWiki não conseguiu concluir esta resposta. <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"%{href}\">Experimente no DeepWiki</a>."
+    events_build:
+      great_job: "Excelente trabalho!"
+      create_first_event: "Vamos agora criar um evento na sua nova organização."
+      image_too_narrow: "Utilize uma imagem com pelo menos 992px de largura"
+      image_too_wide: "Utilize uma imagem com menos de 7680px de largura"
+      image_not_landscape: "Utilize uma imagem mais larga do que alta"
+      image_required_width: "Utilize uma imagem com %{width}px de largura"
+      image_required_height: "Utilize uma imagem com %{height}px de altura"
+      required_dimensions: "Dimensões de imagem necessárias: %{width}px x %{height}px"
+      must_be_wide: "A imagem deve ter %{width}px de largura"
+      must_be_high: "A imagem deve ter %{height}px de altura"
+      next: "Seguinte"
+      mark_evergreen: "Marcar como permanente/a pedido, sem datas nem local"
+    evm_payment:
+      send_html: "Envie EXATAMENTE %{amount} para %{address}"
+      switch_network: "Mude a rede da sua carteira web3 para %{network}"
+      connect_wallet: "Ligue a sua carteira web3"
+    forms:
+      file_too_large: "Esse ficheiro é demasiado grande, o tamanho máximo é 10MB. Redimensione-o antes de o carregar."
+      copied: "Copiado!"
+    map:
+      enable_cookies: "Ative os cookies e atualize a página para ver o mapa"
+      nothing_to_show: "Nada para mostrar"
+    purchase:
+      updating_price: "A atualizar o preço…"
+      price_update_failed: "Não foi possível atualizar o preço. Verifique a sua ligação e altere as suas escolhas, ou recarregue a página, para tentar novamente."
+      use_credit: "Usar crédito"
+      pay_via_card: "Pagar %{amount} com cartão"
+      confirm_not_robot: "Confirme que não é um robô."
+      joined_waitlist: "Entrou na lista de espera!"
+      something_went_wrong: "Algo correu mal. Tente novamente."
+      phone_country_code: "Comece com o indicativo do país (+351 para Portugal)"
+      press_again_duplicate: "%{error} Prima o botão novamente para obter outro bilhete mesmo assim."
+      press_again_email: "%{error} Prima o botão novamente para reservar com este endereço de email."
+      press_ok_duplicate: "%{error} Prima OK para obter outro bilhete mesmo assim, ou Cancelar para voltar."
+      press_ok_email: "%{error} Prima OK para reservar com este endereço de email, ou Cancelar para voltar."
+    rich_text:
+      read_more: "Ler mais"
+    sheets:
+      stats: "Estatísticas"
+    sign_in_with_ethereum:
+      no_wallet_html: "Nenhuma carteira encontrada.<br /><a href=\"https://zerion.io/download\">Instalar Zerion Wallet</a>"
+      cancelled_html: "O pedido de assinatura foi cancelado.<br /><a href=\"javascript:;\" onclick=\"$('#siwe-form button').click()\">Tentar novamente</a>"
+    tabs:
+      scroll_left: "Deslocar para a esquerda"
+      scroll_right: "Deslocar para a direita"
+    utils:
+      loading: "A carregar..."
+    voice_note:
+      record: "Gravar uma nota de voz"
+      stop_recording: "Parar a gravação"
+      recording: "A gravar %{time}"
+      transcribing_label: "A transcrever"
+      transcribing: "A transcrever…"
+      waiting_for_microphone: "A aguardar o seu microfone…"
+      nothing_heard: "Não conseguimos ouvir nada nessa gravação. Tente novamente."
+      transcription_failed: "Lamentamos, não conseguimos transcrever essa gravação. Tente novamente ou escreva."
+      microphone_needed: "Precisamos de acesso ao seu microfone para gravar uma nota de voz."

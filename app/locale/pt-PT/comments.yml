@@ -1,0 +1,39 @@
+pt-PT:
+  comments:
+    _body:
+      save: Guardar
+      delete_confirm: Tem a certeza de que quer eliminar este comentário?
+      delete: Eliminar
+    _chat:
+      notifications_on: Notificações por email ativadas
+      notifications_off: Notificações por email desativadas
+      subscribed:
+        one: "%{count} pessoa subscreveu"
+        other: "%{count} pessoas subscreveram"
+    _comment:
+      send_comment: Enviar comentário
+    _comment_form:
+      write_comment: Escreva um comentário...
+      write_comment_optional: Escreva um comentário... (opcional)
+      add_later: Adicione ficheiros, fotografias e sondagens depois de publicar
+      post: Publicar
+    _comment_reactions:
+      react: Reagir
+      word_or_emoji: ou palavra/emoji
+    _file:
+      attached_image: Imagem anexada
+      remove_file: Remover ficheiro
+      remove_file_confirm: Tem a certeza de que quer remover este ficheiro?
+      attach_file: Anexar um ficheiro
+    _post:
+      notifications_on: Notificações por email ativadas; clique para desativar
+      notifications_off: Notificações por email desativadas; clique para ativar
+      send_comment: Enviar comentário
+    _read_receipts:
+      read_this:
+        one: "%{count} pessoa leu isto"
+        other: "%{count} pessoas leram isto"
+    _voptions:
+      confirm: Tem a certeza?
+      add_poll: Adicionar uma sondagem
+      add_option: Adicionar uma opção...

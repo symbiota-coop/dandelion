@@ -43,7 +43,7 @@ Dandelion::App.helpers do
       gathering = @gathering
       paid_shown = gathering_admin? || !gathering.hide_paid
       paid_total = lambda do
-        "#{m gathering.memberships.pluck(:paid).compact.sum, gathering.currency} (#{m gathering.processed_via_dandelion, gathering.currency} processed via Dandelion)"
+        "#{m gathering.memberships.pluck(:paid).compact.sum, gathering.currency} #{t('helpers.gatherings_helper.processed_via_dandelion', amount: m(gathering.processed_via_dandelion, gathering.currency))}"
       end
       columns = [
         { name: 'name', th: { style: 'width: 1px' } },

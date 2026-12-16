@@ -18,7 +18,7 @@
   </thead>
     <% @rpayments.each { |rpayment| %>
     <tr>
-      <td><%= rpayment.role.gsub('_',' ') %></td>
+      <td><%= Rpayment.role_name(rpayment.role) %></td>
       <td><%= m rpayment.amount, rpayment.currency %></td>
       <td>
         <% if rpayment.notes %>

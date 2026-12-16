@@ -37,13 +37,13 @@ module TicketNotifications
     Mailer.deliver(
       :tickets,
       to: email || [account.email, { 'token' => account.link_token_for_email, 'id' => account.id.to_s }],
-      subject: EmailFields.replace_magic_tags(
+      subject: -> { EmailFields.replace_magic_tags(
         event.ticket_email_title || I18n.t('models.ticket_notifications.default_subject', name: event.name),
         event: event,
         account: account,
         orders: [order],
         plain_text: true
-      ),
+      ) },
       locals: { event: event, order: order, ticket: ticket, account: account, tickets_table: EmailHelper.render(:_tickets_table, event: event, account: account), header_image_url: header_image_url },
       stream: :tickets,
       microsoft_workaround: true,
@@ -58,7 +58,7 @@ module TicketNotifications
     Mailer.deliver(
       :refund_failed_ticket,
       to: (event.contacts + Account.and(admin: true)).uniq,
-      subject: I18n.t('models.ticket_notifications.failed_refund_subject', account: account.name, name: event.name),
+      subject: -> { I18n.t('models.ticket_notifications.failed_refund_subject', account: account.name, name: event.name) },
       locals: { account: account, event: event, error: error, provider: refund_provider }
     )
   end
@@ -67,7 +67,7 @@ module TicketNotifications
     Mailer.deliver(
       :ticket_resale_previous_ticketholder,
       to: previous_account,
-      subject: I18n.t('models.ticket_notifications.resold_subject', name: event.name),
+      subject: -> { I18n.t('models.ticket_notifications.resold_subject', name: event.name) },
       locals: { event: event, requires_manual_refund: requires_manual_refund, gocardless_instalment: gocardless_instalment }
     )
   end
@@ -77,11 +77,10 @@ module TicketNotifications
     Mailer.deliver(
       :ticket_resale,
       to: requires_manual_refund ? (event.contacts + Account.and(admin: true)).uniq : event.event_facilitators,
-      subject: if requires_manual_refund
-                 I18n.t('models.ticket_notifications.resale_refund_required_subject', account: account.name, name: event.name)
-               else
-                 I18n.t('models.ticket_notifications.resale_subject', account: account.name, name: event.name)
-               end,
+      subject: lambda {
+        key = requires_manual_refund ? 'models.ticket_notifications.resale_refund_required_subject' : 'models.ticket_notifications.resale_subject'
+        I18n.t(key, account: account.name, name: event.name)
+      },
       locals: {
         account: account,
         event: event,
@@ -101,7 +100,7 @@ module TicketNotifications
     Mailer.deliver(
       :ticket_email_update,
       to: event.event_facilitators,
-      subject: I18n.t('models.ticket_notifications.email_update_subject', account: account.name, name: event.name),
+      subject: -> { I18n.t('models.ticket_notifications.email_update_subject', account: account.name, name: event.name) },
       locals: { account: account, event: event, ticket: self }
     )
   end

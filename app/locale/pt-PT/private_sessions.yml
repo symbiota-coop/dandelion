@@ -1,0 +1,59 @@
+pt-PT:
+  private_sessions:
+    _badges:
+      secret: Secreta
+      location_and_online: "%{location} e online"
+      in_person: Presencial
+      in_person_and_online: Presencial e online
+      online: Online
+      vouched_by:
+        one: Recomendada por %{count} pessoa
+        other: Recomendada por %{count} pessoas
+    _details:
+      edit: Editar
+      how_to_book: Como reservar
+    _form:
+      change_currency: Alterar moeda
+    _modal:
+      with_html: com <a class="text-reset" href="%{path}">%{name}</a>
+      edit: Editar
+      close: Fechar
+    _search_result:
+      with_html: com <a class="text-reset" href="%{path}">%{name}</a>
+    _vouch_form:
+      testimonial: Testemunho (opcional)
+      name_and_picture: O seu nome e fotografia aparecem com a sua recomendação
+      save: Guardar
+      vouch: Recomendar
+      remove_confirm: Remover a sua recomendação deste serviço?
+      remove: Remover a minha recomendação
+    _vouches:
+      vouches: Recomendações
+      none: Ainda ninguém recomendou este serviço
+      edit: Editar
+      vouch_for_this_service: Recomendar este serviço
+      vouch: Recomendar
+    build:
+      private_sessions: sessões privadas
+      offer: Oferecer uma sessão privada
+    private_session:
+      private_sessions: sessões privadas
+      with_html: com <a class="text-reset" href="%{path}">%{name}</a>
+      edit: Editar
+    private_sessions:
+      title: Sessões privadas
+      intro: "Sessões individuais e em pequeno grupo que as pessoas oferecem por marcação: trabalho corporal, meditação, coaching e mais."
+      offer: Oferecer uma sessão privada
+      my_private_sessions: As minhas sessões privadas
+      search: Pesquisar sessões privadas
+      near: perto de
+      tagged: com a etiqueta
+      online: Online
+      in_person: Presencial
+      search_button: Pesquisar
+      list: Lista
+      map: Mapa
+      sort_by: Ordenar por
+      most_vouches: Mais recomendações
+      most_recent: Criadas mais recentemente
+      none_found: Nenhuma sessão privada encontrada.

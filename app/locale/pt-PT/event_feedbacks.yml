@@ -1,0 +1,87 @@
+pt-PT:
+  event_feedbacks:
+    report:
+      download_html: <a target="_blank" href="/event_feedbacks/feedback.txt">Transfira o feedback do seu evento como ficheiro Markdown</a> (para colar na sua IA preferida)
+      areas_for_improvement: Possíveis áreas a melhorar
+      ai_generated: Gerado por IA ✨
+      no_feedback: Não recebeu qualquer feedback no último ano.
+    _average_rating:
+      from_ratings:
+        one: de %{count} avaliação
+        other: de %{count} avaliações
+      across_events:
+        one: em %{count} evento
+        other: em %{count} eventos
+    _event_feedback:
+      replied: "%{name} respondeu"
+    _event_feedbacks:
+      removed: Removido
+      anonymous: Anónimo
+      on_event: "em"
+      replied: "%{name} respondeu"
+    _feedback_summary:
+      ai_generated_summary: Resumo gerado por IA ✨
+      generating: A gerar o resumo do feedback…
+      failed: Não foi possível gerar um resumo do feedback ·
+      try_again: Tentar novamente
+      refresh_summary: Atualizar o resumo do feedback
+      last_updated_html: Última atualização %{time} ·
+      refresh: Atualizar
+      refresh_again: Atualizar novamente dentro de %{time}
+      remove_confirm: Tem a certeza de que quer remover este resumo do feedback?
+      remove: Remover
+    _public:
+      show_extract: Mostrar um excerto
+      public_extract: Excerto público
+      placeholder: Cole aqui um excerto para o mostrar publicamente
+      save_extract: Guardar excerto
+    _rating_breakdown:
+      ratings:
+        one: "%{count} avaliação"
+        other: "%{count} avaliações"
+      star_ratings:
+        one: "%{count} avaliação de %{stars} estrelas"
+        other: "%{count} avaliações de %{stars} estrelas"
+    _report:
+      nothing_to_improve: O feedback não aponta para nada a melhorar.
+    _response:
+      respond: Responder
+      placeholder: "Resposta pública de %{name} a este feedback"
+      organiser: O organizador
+      send: Enviar
+      save: Guardar
+    _stars:
+      out_of_5: "%{rating} em 5"
+    build:
+      feedback_on: Feedback sobre %{event}
+      preview: Esta é uma pré-visualização do formulário de feedback. O envio está desativado.
+      your_star_rating: A sua avaliação por estrelas
+      rating_public: A sua avaliação por estrelas é sempre pública e contribui para a média do anfitrião.
+      stars_out_of_5: "%{rating} em 5 estrelas"
+      privacy: Privacidade
+      allow_quotes: Permitir que as respostas escritas sejam citadas publicamente
+      anonymise: Tornar este feedback anónimo
+      submit: Enviar feedback
+      provide_rating: "Indique uma avaliação por estrelas"
+    event_feedback:
+      event: Evento
+      attendee: Participante
+      anonymous: Anónimo
+      rating: Avaliação
+      your_response: A sua resposta
+      delete: Eliminar
+      delete_confirm: Tem a certeza de que quer eliminar permanentemente este feedback? Esta ação não pode ser anulada.
+    _event_feedbacks_table:
+      csv: CSV
+      name: Nome
+      event: Evento
+      activity: Atividade
+      rating: Avaliação
+      answers: Respostas
+      response: Resposta
+      date: Data
+      show_details: Mostrar detalhes
+      anonymous: Anónimo
+      delete_confirm: Tem a certeza de que quer eliminar este feedback? Deixará de aparecer nas páginas de administração, mas continuará visível como Removido nas páginas públicas.
+    _home:
+      account_on_event_html: <a href="/u/%{username}">%{account}</a> em <a href="/e/%{slug}">%{event}</a>

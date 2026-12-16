@@ -11,6 +11,7 @@ en:
         unsubscribed_reminders: "Opt out of event reminders"
         hidden: "Make my profile private and visible only to me"
         hear_about: "How did you hear about this event?"
+        locale: "Language"
       hints:
         location: "Used for connecting you with events near you. Never displayed publicly without your consent."
         date_of_birth: "Never displayed publicly, though you can choose to show your age."

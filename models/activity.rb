@@ -177,7 +177,7 @@ class Activity
       end
     end
 
-    Mailer.deliver(:csv, to: account, subject: I18n.t('models.activity.csv_export_subject'), attachments: { 'applications.csv' => csv })
+    Mailer.deliver(:csv, to: account, subject: -> { I18n.t('models.activity.csv_export_subject') }, attachments: { 'applications.csv' => csv })
   end
   handle_asynchronously :send_applications_csv
 end

@@ -216,7 +216,7 @@ class Comment
     Mailer.deliver(
       :comment,
       to: accounts.map { |account| account.mail_recipient(unsubscribe_tokens_for(account)) },
-      subject: email_subject,
+      subject: -> { email_subject },
       locals: { comment: self },
       stream: :posts,
       from: "Dandelion <#{post_id}@#{ENV['MAILGUN_POSTS_HOST']}>"

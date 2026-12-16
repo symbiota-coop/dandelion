@@ -1,6 +1,8 @@
 en:
   accounts:
     edit:
+      signal_phone_hint: Enter your phone number with +country code to receive order confirmations via Signal
+      locale_hint: Leave blank to use your browser's language
       thanks_for_interest: Thanks for your interest in %{name}!
       complete_profile: 'Complete your profile to get the most out of Dandelion:'
       welcome_first_sign_in: Welcome! You've just signed in for the first time and activated your Dandelion account.

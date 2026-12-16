@@ -155,7 +155,11 @@ A test is worth what it would catch, and a test that passes with its feature bro
 
 ## Translation
 
-UI text is moving out of templates into `app/locale/en`, so the app can be translated later. English is the only language for now, and pages must read exactly as they did.
+UI text is in `app/locale/en`, and translated into European Portuguese in `app/locale/pt-PT` (`Translation::LOCALES` in `lib/translation.rb` lists the languages).
+
+- Languages: a page is in the signed in account's language (`Account#locale`, on the profile form), or the one picked with the sidebar's switcher (`POST /locale`, kept in the session and on the account), or the first the browser asks for (Accept-Language), or English (`set_locale`). Emails are in each recipient's account language, or the current one: `Mailer.deliver` sends a batch per language, so give a translated subject as a lambda (`subject: -> { I18n.t('...') }`), which it calls in each. `cp` keeps a fragment per language (`Fragment.localized_key`), so clear a fragment with `Fragment.in_every_locale(key)`
+- Every key must be in every language: when you add or change an English key, add or change it in `app/locale/pt-PT` too (the file of the same name), following `app/locale/pt-PT/README.md` (style and glossary). `test_translations_complete` in `test/lint_test.rb` fails on a key missing from a language, or whose placeholders, tags or plural forms differ from English
+- Dates and times: `to_s(:format)` (`lib/patches/date_formats.rb`) builds them from `dandelion_dates` in `app/locale/*/dates.yml` (ordinal days and 12-hour times in English, neither in Portuguese) and the month and day names from each language's `date` keys
 
 - Files: one per folder of `app/views`, named for it (`app/locale/en/event_feedbacks.yml` for `app/views/event_feedbacks`), and `app/locale/en/root.yml` for the templates directly in `app/views`. A big folder can be split into numbered files (`events_1.yml`, `events_2.yml`), each holding some of its templates' keys, all under `events`. Padrino loads them all
 - Keys: the template's path, then a short snake_case name for the text: `event_feedbacks.report.no_feedback` in `event_feedbacks/report.erb`, `events._ticket_type.change` in the partial `events/_ticket_type.erb`, `root.contact.title` in `contact.erb`. Write the full key: `t` has no relative keys. Don't share a key between templates

@@ -1,0 +1,21 @@
+pt-PT:
+  messages:
+    _bubble:
+      read_html: <b>Lida</b> %{time}
+    _dropdown:
+      all_messages_html: Todas as mensagens <i class="bi bi-arrow-right"></i>
+    _index:
+      more: Mais
+    _preview:
+      active: Ativo há %{time}
+      never_logged_in: Nunca iniciou sessão
+    _send:
+      blocked_html: Não pode enviar mensagens. Se acha que se trata de um engano, <a href="mailto:%{email}">contacte-nos</a>.
+      unable_html: Tem de <a href="/accounts/edit">confirmar o seu endereço de email</a> e <a href="/donate">fazer um donativo ao Dandelion</a>, juntar-se a um encontro ou participar num evento antes de enviar mensagens.
+      type_a_message: Escreva uma mensagem
+      placeholder: Escreva uma mensagem...
+      send: Enviar
+    messages:
+      search_for_someone: Procurar alguém
+      messages: Mensagens
+      no_messages: As suas mensagens aparecerão aqui.

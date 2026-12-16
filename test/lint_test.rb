@@ -14,6 +14,7 @@ require 'rubocop'
 require 'erb_lint/all'
 require_relative '../lib/doc_claims'
 require_relative '../lib/route_marks'
+require_relative '../lib/translation'
 require_relative 'test_shares'
 
 class LintTest < Minitest::Test
@@ -487,6 +488,53 @@ class LintTest < Minitest::Test
       end
     end
     assert_empty missing, 'Add these keys to app/locale/en, or fix the key'
+  end
+
+  # Every language in app/locale has every English key (Translation::LOCALES), with the same %{values}, %recipient.x%
+  # variables, HTML tags and plural forms, and no keys English lacks but the frameworks' own (dates, numbers, errors,
+  # Mongoid's field labels, will_paginate's), which English takes from the gems
+  def test_translations_complete
+    plural = ->(value) { value.is_a?(Hash) && value.key?('other') && (value.keys - %w[zero one two few many other]).empty? }
+    flatten = lambda do |hash, prefix, out|
+      hash.each do |key, value|
+        full = prefix ? "#{prefix}.#{key}" : key.to_s
+        value.is_a?(Hash) && !plural.(value) ? flatten.(value, full, out) : out[full] = value
+      end
+      out
+    end
+    load_locale = lambda do |locale|
+      Dir[File.join(ROOT, "app/locale/#{locale}/**/*.yml")].each_with_object({}) do |file, all|
+        data = YAML.safe_load_file(file)
+        assert_equal [locale], data.keys, "#{file.delete_prefix("#{ROOT}/")} must have #{locale} as its one top key"
+        flatten.(data.fetch(locale), nil, all)
+      end
+    end
+    tokens = lambda do |text|
+      text = text.to_s
+      [text.scan(/%\{\w+\}/).sort, text.scan(/%recipient\.\w+%/).sort, text.scan(%r{</?([a-z][a-z0-9]*)}i).flatten.map(&:downcase).sort]
+    end
+    framework = /\A(date|time|datetime|number|errors|support|mongoid|will_paginate|models\.errors\.template)(\.|\z)/
+    english = load_locale.('en')
+    locales = Dir[File.join(ROOT, 'app/locale/*/')].map { |dir| File.basename(dir) } - ['en']
+    assert_equal Translation::LOCALES.keys.sort, (locales + ['en']).sort, 'app/locale has a folder for each of Translation::LOCALES'
+    locales.each do |locale|
+      theirs = load_locale.(locale)
+      problems = []
+      english.each do |key, value|
+        translation = theirs[key]
+        if translation.nil? || translation.to_s.strip.empty?
+          problems << "#{key}: missing"
+        elsif plural.(value) != plural.(translation) || (plural.(value) && value.keys.sort != translation.keys.sort)
+          problems << "#{key}: plural forms must be #{plural.(value) ? value.keys.sort.join('/') : 'none'}"
+        elsif plural.(value)
+          value.each { |form, text| problems << "#{key}.#{form}: #{tokens.(text)} differ" if tokens.(text) != tokens.(translation[form]) }
+        elsif tokens.(value) != tokens.(translation)
+          problems << "#{key}: #{tokens.(value)} differ from #{tokens.(translation)}"
+        end
+      end
+      (theirs.keys - english.keys).grep_v(framework).each { |key| problems << "#{key}: not in English" }
+      assert_empty problems, "app/locale/#{locale} must have every key of app/locale/en, with the same values, tags and plural forms"
+    end
   end
 
   def test_untranslated_text

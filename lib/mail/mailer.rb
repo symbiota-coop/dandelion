@@ -1,7 +1,9 @@
 # Every email Dandelion sends goes through Mailer.deliver (Dandelion/MailgunDirect), which builds the one
 # Mailgun::BatchMessage, so EmailHelper::RecipientVariables makes every subject, From, Reply-To and recipient variable safe:
 #
-#   Mailer.deliver(:order, to: event.event_facilitators, subject: "New order for #{event.name}", locals: { order:, event:, account: })
+#   Mailer.deliver(:order, to: event.event_facilitators, subject: -> { I18n.t('...', name: event.name) }, locals: { order:, event:, account: })
+#
+# - subject: a string, or a lambda when it's translated, called in each recipient's language (Translation)
 #
 # - The body is a template in app/views/emails rendered in the email layout (with locals:), or content: (HTML put in
 #   the layout), html: (a finished body) or text: (a plain text body). text: is made untrusted (EmailHelper.untrusted),
@@ -41,25 +43,34 @@ module Mailer
       api_key, api_host, host = mailgun_account(via, ENV[host_env])
       host = EmailHelper.mailgun_host(recipients.first&.first, host) if microsoft_workaround
 
-      batch_message = Mailgun::BatchMessage.new(Mailgun::Client.new(api_key, api_host), host)
-      batch_message.from from
-      batch_message.reply_to reply_to unless reply_to.equal?(NOT_GIVEN)
-      batch_message.subject subject
-      body = if template
-               EmailHelper.html(template, **locals)
-             elsif content
-               EmailHelper.html(content: content, **locals)
-             else
-               html
-             end
-      batch_message.body_html body if body
-      batch_message.body_text EmailHelper.untrusted(text) if text
+      # Each recipient reads it in their account's language (Account#mail_variables' locale), or else the current one,
+      # so each language is a batch of its own, with its subject and body rendered in it
+      batches = recipients.group_by { |_email, variables| recipient_locale(variables) }
+      batches = { I18n.locale.to_s => [] } if batches.empty?
+      results = batches.map do |locale, locale_recipients|
+        I18n.with_locale(locale) do
+          batch_message = Mailgun::BatchMessage.new(Mailgun::Client.new(api_key, api_host), host)
+          batch_message.from from
+          batch_message.reply_to reply_to unless reply_to.equal?(NOT_GIVEN)
+          batch_message.subject(subject.respond_to?(:call) ? subject.call : subject)
+          body = if template
+                   EmailHelper.html(template, **locals)
+                 elsif content
+                   EmailHelper.html(content: content, **locals)
+                 else
+                   html
+                 end
+          batch_message.body_html body if body
+          batch_message.body_text EmailHelper.untrusted(text) if text
 
-      with_attachments(batch_message, attachments) do
-        recipients.each { |email, variables| batch_message.add_recipient(:to, email, variables) }
-        # Mailgun sends nothing to no one, so neither does this
-        batch_message.finalize if recipients.any? && sending?(send_when, via, api_key)
+          with_attachments(batch_message, attachments) do
+            locale_recipients.each { |email, variables| batch_message.add_recipient(:to, email, variables) }
+            # Mailgun sends nothing to no one, so neither does this
+            batch_message.finalize if locale_recipients.any? && sending?(send_when, via, api_key)
+          end
+        end
       end
+      results.length == 1 ? results.first : results.compact.reduce { |a, b| a.is_a?(Hash) && b.is_a?(Hash) ? a.merge(b) : b }
     end
 
     # [email, variables or nil] for each recipient
@@ -80,6 +91,11 @@ module Mailer
     end
 
     private
+
+    def recipient_locale(variables)
+      locale = variables && variables['locale']
+      Translation.locale?(locale) ? locale : I18n.locale.to_s
+    end
 
     # [API key, API host, domain]
     def mailgun_account(via, default_host)

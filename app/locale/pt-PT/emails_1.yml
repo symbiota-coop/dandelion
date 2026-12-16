@@ -1,0 +1,64 @@
+pt-PT:
+  emails:
+    _design_preview:
+      title: Os seus bilhetes para o encontro de lua cheia
+      body: Obrigado pela reserva, Maya. Os seus bilhetes seguem em anexo.
+    _purchase_error:
+      account_error_from_html: 'Recebemos um erro de %{provider} quando %{name} (<a href="mailto:%{email}">%{email}</a>) tentou comprar bilhete(s) para o evento <a href="%{event_url}">%{event_name}</a>:'
+      account_error_html: 'Recebemos um erro quando %{name} (<a href="mailto:%{email}">%{email}</a>) tentou comprar bilhete(s) para o evento <a href="%{event_url}">%{event_name}</a>:'
+      someone_error_from: "Recebemos um erro de %{provider} quando alguém tentou comprar bilhetes:"
+      someone_error: "Recebemos um erro quando alguém tentou comprar bilhetes:"
+      locked_on_dandelion: Bloqueámos o evento no Dandelion para evitar mais erros, pelo que só é visível para os administradores do evento.
+      locked: Bloqueámos o evento para evitar mais erros, pelo que só é visível para os administradores do evento.
+      log_in: Inicie sessão na sua conta %{provider} e resolva quaisquer avisos ou notificações que aí encontre.
+      unlock_html: Depois disso, pode <a href="%{url}">editar o evento</a>, desmarcar a caixa Bloqueado e guardar para voltar a permitir compras.
+    accepted:
+      greeting: "Olá %recipient.firstname%,"
+      body_html: Foi aceite na atividade %{activity} e já pode <a href="%{url}">reservar bilhetes para eventos de %{activity}</a>.
+    activation_notification:
+      greeting: "Olá %recipient.firstname%,"
+      welcome: Bem-vindo ao Dandelion! Esta mensagem confirma que acabou de ativar a sua conta.
+      privacy_html: <strong>A sua privacidade é importante para nós.</strong> Pode <a href="%{url}">visitar a página de edição do perfil</a> para escolher o que partilha, tornar o seu perfil privado e visível apenas para si, ou eliminar a sua conta.
+      best_wishes_html: Cumprimentos,<br> Dandelion
+    activity_application:
+      greeting: "Olá %recipient.firstname%,"
+      applied_html: '%{name} candidatou-se a %{activity}. <a href="%{url}">Ver a candidatura</a>'
+    comment:
+      reply_above: Responda acima desta linha
+      attached_image: Imagem anexada
+      wrote: "Em %{date}, %{name} escreveu:"
+      continue_html: Para continuar a conversa, <a href="%{url}">veja a publicação</a> ou responda a este email.
+      unsubscribe_post: Cancelar a subscrição desta publicação
+      unsubscribe_team: Cancelar a subscrição desta equipa
+      unsubscribe_gathering: Cancelar a subscrição deste encontro
+    confirm_email:
+      greeting: "Olá %recipient.firstname%,"
+      welcome: "Bem-vindo ao Dandelion! %recipient.confirm_or_activate%"
+    csv:
+      attached: Segue em anexo o seu CSV.
+    event_destroyed:
+      deleted: "%{name} eliminou o evento %{event}, %{when}."
+    event_feedback:
+      star_feedback: "Feedback de %{rating} estrelas"
+      feedback_from_anonymous: Feedback de Anónimo
+      feedback_from_html: Feedback de <a href="%{url}">%{name}</a>
+      see_all: Ver todo o feedback deste evento
+    event_feedback_destroyed:
+      deleted_html: '<strong>%{name}</strong> eliminou o feedback do evento <strong><a href="%{url}">%{event}</a></strong>:'
+      feedback_from_anonymous: Feedback de Anónimo
+      feedback_from_html: Feedback de <a href="%{url}">%{name}</a>
+    event_feedback_response:
+      responded_html: '%{organisation} respondeu ao seu feedback sobre <a href="%{url}">%{event}</a>:'
+      replied: "%{organisation} respondeu"
+    event_submission:
+      greeting: "Olá %recipient.firstname%,"
+      submitted: '%{name} submeteu um novo evento "%{event}" a %{organisation}.'
+      review_html: O evento está atualmente bloqueado e precisa da sua revisão. <a href="%{url}">Rever o evento</a>
+    feedback:
+      opt_out: Deixar de receber pedidos de feedback
+    feedback_summary:
+      greeting: "Olá %recipient.firstname%,"
+      intro: "Há um novo resumo gerado por IA do feedback sobre os eventos que facilitou:"
+      visible_html: 'Está visível no seu <a href="%{profile_url}">perfil</a> e no <a href="%{directory_url}">diretório de facilitadores</a>. Pode atualizá-lo ou removê-lo através das ligações na página do seu perfil.'
+      questions: Se tiver alguma questão, responda a este email.
+      best_wishes_html: Cumprimentos,<br> Dandelion

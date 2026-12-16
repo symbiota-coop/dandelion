@@ -1,0 +1,71 @@
+pt-PT:
+  accounts:
+    edit:
+      signal_phone_hint: Introduza o seu número de telemóvel com o indicativo do país (+351) para receber confirmações de encomendas através do Signal
+      locale_hint: Deixe em branco para usar o idioma do seu navegador
+      thanks_for_interest: Obrigado pelo seu interesse em %{name}!
+      complete_profile: 'Complete o seu perfil para tirar o máximo partido do Dandelion:'
+      welcome_first_sign_in: Bem-vindo! Acabou de iniciar sessão pela primeira vez e ativou a sua conta Dandelion.
+      privacy_toggles_html: A sua privacidade é importante para nós. Escolha o que partilha através dos interruptores à direita.<br> Nesta página também pode tornar o seu perfil privado e visível apenas para si, ou eliminar a sua conta.
+      welcome: Bem-vindo ao Dandelion!
+      privacy_toggles: A sua privacidade é importante para nós. Escolha o que partilha através dos interruptores à direita.
+      change_email: Alterar email
+      resend_confirmation: Reenviar email de confirmação
+      time_zone: 'O seu fuso horário: %{zone} (UTC %{offset})'
+      save_profile: Guardar perfil
+    email:
+      email_confirmed_html: O seu email é <strong>%{email}</strong>, e está confirmado.
+      email_unconfirmed_html: O seu email é <strong>%{email}</strong>.
+      not_confirmed_html: 'Ainda não está confirmado: <a data-method="post" href="/confirm_email">reenviar o email de confirmação</a>.'
+      new_email: Novo email
+      confirm_note: Enviaremos para o novo endereço uma ligação para o confirmar.
+      change_email: Alterar email
+    ethereum:
+      title: Iniciar sessão com Ethereum
+      sign_in: Iniciar sessão
+    new:
+      title: Junte-se a nós
+    password:
+      new_password: Nova palavra-passe
+      confirm_new_password: Confirmar nova palavra-passe
+      change_password: Alterar palavra-passe
+      other_browsers: Outros navegadores
+      other_browsers_note: Se tem sessão iniciada num sítio que já não utiliza, ou que outra pessoa possa utilizar, termine a sessão em todo o lado exceto aqui. As ligações e os códigos de início de sessão já enviados também deixam de funcionar.
+      confirm_sign_out: Terminar sessão em todos os navegadores exceto este?
+      confirm_label: Terminar sessão nos outros navegadores
+      sign_out_others: Terminar a minha sessão nos outros navegadores
+    providers:
+      disconnect: Desligar
+      connect: Ligar
+    requested_sign_in_code:
+      title: Iniciar sessão
+      sent_to_html: Foi enviado um código de início de sessão para %{email}. Verifique a sua aplicação de email e cole o código abaixo ✨
+      your_email_address: o seu endereço de email
+      no_code_html: (Se não receber um código no prazo de 2 minutos, envie um email para <a href="mailto:%{email}">%{email}</a>.)
+      code: Código
+      submit: Submeter
+    sign_in:
+      title: Iniciar sessão
+      sign_in_with: 'Iniciar sessão com '
+      sign_in: Iniciar sessão
+      email: Email
+      password: Palavra-passe
+      forgot_password: Esqueceu-se da palavra-passe, ou não tem palavra-passe?
+      get_code: Receber um código de início de sessão no seu email
+      sign_up: Ainda não está registado? Registe-se aqui
+      get_code_button: Receber código
+    subscriptions:
+      save_preferences: Guardar preferências
+      following: A seguir
+      filter_by_name: Filtrar por nome
+      activities:
+        one: "%{count} atividade"
+        other: "%{count} atividades"
+      local_groups:
+        one: "%{count} grupo local"
+        other: "%{count} grupos locais"
+      teams:
+        one: "%{count} equipa"
+        other: "%{count} equipas"
+      organisations: Organizações
+      gatherings: Encontros

@@ -1,0 +1,65 @@
+pt-PT:
+  mapplications:
+    _mapplication:
+      proposers: Proponentes
+      supporters: Apoiantes
+      discussion: Discussão (visível apenas para membros)
+    _mapplication_modal:
+      title_html: "Candidatura de %{link} a %{gathering}"
+      close: Fechar
+    _mapplication_row:
+      accepted: Aceite!
+      paused_by: Em pausa por %{name}
+      accept: Aceitar
+      unpause: Retomar
+      pause: Pausar
+      confirm_delete: Tem a certeza de que quer eliminar esta candidatura?
+      delete: Eliminar
+    _mapplications:
+      name: Nome
+      applied_on: Candidatou-se em
+      proposers_and_supporters: Proponentes e apoiantes
+    _threshold:
+      places_remaining:
+        one: "%{count} vaga restante"
+        other: "%{count} vagas restantes"
+      automatically_accepting: A aceitar automaticamente candidaturas com %{threshold} %{vouchers}
+      magic_number: Qual acha que deve ser o número mágico?
+    _threshold_info:
+      accepted_upon: As candidaturas são visíveis para todos os membros atuais e são aceites ao receber %{threshold} %{vouchers}.
+      democratic: Este número é decidido democraticamente por todos os membros do encontro.
+      visible: As candidaturas são visíveis para todos os membros atuais.
+    _verdicts:
+      propose: Propor
+      unpropose: Retirar proposta
+      support: Apoiar
+      unsupport: Retirar apoio
+      proposers_count:
+        one: "%{count} proponente"
+        other: "%{count} proponentes"
+      supporters_count:
+        one: "%{count} apoiante"
+        other: "%{count} apoiantes"
+      proposers_accepted_in: Proponentes aceites em %{time}
+      explain_required: Explique a sua decisão (obrigatório)
+      explain_optional: Explique a sua decisão (opcional)
+      submit: Enviar
+    apply:
+      preview: Pré-visualização do formulário de candidatura (já é membro de %{gathering})
+      accepted_title: Foi aceite em %{gathering}
+      check_email: Verifique a sua aplicação de email para encontrar uma ligação de início de sessão.
+      thanks: Obrigado pela candidatura
+      apply: Candidatar-se
+      confirm_not_robot: "Confirme que não é um robô"
+    mapplication:
+      title_html: "Candidatura de %{link}"
+    paused:
+      title: Candidaturas em pausa
+    pending:
+      search_applicants: Pesquisar candidatos
+      search: Pesquisar
+      details: Detalhes
+      pictures: Fotografias
+      view_paused:
+        one: Ver %{count} candidatura em pausa
+        other: Ver %{count} candidaturas em pausa

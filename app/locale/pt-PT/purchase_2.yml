@@ -1,0 +1,29 @@
+pt-PT:
+  purchase:
+    _terms_and_conditions:
+      title: Termos e condições
+      agree: Aceito os termos e condições
+      by_proceeding_html: "Ao prosseguir, aceita também os <a target=\"_blank\" href=\"/terms\">termos e condições</a> da Dandelion e compreende que este evento é organizado por %{responsible}, que assume a responsabilidade financeira e legal pelo evento."
+      by_proceeding_with_url_html: "Ao prosseguir, aceita os termos e condições da <a target=\"_blank\" href=\"/terms\">Dandelion</a> e de <a href=\"%{url}\" target=\"_blank\">%{organisation}</a> e compreende que este evento é organizado por %{responsible}, que assume a responsabilidade financeira e legal pelo evento."
+      by_proceeding_default_html: "Ao prosseguir, aceita os <a target=\"_blank\" href=\"/terms\">termos e condições</a> da Dandelion e compreende que este evento é organizado por %{responsible}, que assume a responsabilidade financeira e legal pelo evento."
+    _ticket_type:
+      other_tickets: Outros bilhetes
+      secret_link: Disponível para si por ter usado uma ligação secreta
+      monthly_donors_tooltip: "Disponível para quem doa %{amount}+/mês"
+      left: "Restam %{number}"
+      drag_html: Arraste<span class="d-sm-none">-me</span><span class="d-none d-sm-inline"> o cursor</span>
+      drag_the_slider: Arraste o cursor
+      set_a_price_html: Defina um preço<span class="d-none d-sm-inline"> primeiro</span>
+      sales_closed: Vendas encerradas
+      become_a_member: Tornar-se membro
+      monthly_donors_only: "Disponível para quem doa %{amount}+/mês"
+      sign_in: Iniciar sessão
+      join_waitlist: Entrar na lista de espera
+      sold_out: Esgotado
+    _ticket_type_waitlist_modal:
+      title: Entrar na lista de espera
+      close: Fechar
+      name: Nome
+      email: Email
+      cancel: Cancelar
+      join_waitlist: Entrar na lista de espera

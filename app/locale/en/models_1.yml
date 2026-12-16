@@ -302,6 +302,9 @@ en:
       event_cannot_be_changed: cannot be changed
       capacity_must_not_be_0: must not be < 0
     ticket_type:
+      slots_add_on: 0 places (add-on, not counted towards capacity)
+      slots_standard: 1 place (standard)
+      slots_couple: 2 places (couple)
       event_cannot_be_changed: cannot be changed
       range_min_must_not_be_0: must not be < 0
       range_max_must_not_be_0: must not be < 0

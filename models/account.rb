@@ -79,7 +79,7 @@ class Account
       name username email image remove_image location phone website
       postcode country
       date_of_birth gender bio dietary_requirements
-      default_currency
+      default_currency locale
       hidden
       unsubscribed unsubscribed_messages unsubscribed_feedback unsubscribed_reminders
       updated_profile
@@ -88,6 +88,11 @@ class Account
 
   def self.subscription_attributes
     %w[unsubscribed unsubscribed_messages unsubscribed_feedback unsubscribed_reminders]
+  end
+
+  # Blank follows the browser's language
+  def self.locales
+    [['', '']] + Translation::LOCALES.map { |locale, name| [name, locale] }
   end
 
   def self.default_currencies

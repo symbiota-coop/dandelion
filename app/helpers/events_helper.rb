@@ -242,7 +242,7 @@ Dandelion::App.helpers do
       columns << { name: 'remaining_to_be_paid', th: money, revenue_admin: true }
     end
     columns << { name: 'feedback' }
-    columns.map { |column| { header: column[:name].humanize, partial: column[:name], locals: {}, th: {}, table: true, csv: true }.merge(column) }
+    columns.map { |column| { header: t("helpers.events_helper.columns.#{column[:name]}"), partial: column[:name], locals: {}, th: {}, table: true, csv: true }.merge(column) }
   end
 
   def event_stats_table_columns(organisation)

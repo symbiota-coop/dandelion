@@ -17,6 +17,11 @@ class Rpayment
     Event.profit_share_roles
   end
 
+  # A role's name, in the viewer's language
+  def self.role_name(role)
+    I18n.t("models.rpayment.roles.#{role}", default: role.to_s.tr("_", " "))
+  end
+
 
   def self.currencies
     CURRENCY_OPTIONS

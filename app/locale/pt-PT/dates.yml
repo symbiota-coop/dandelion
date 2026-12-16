@@ -1,0 +1,14 @@
+pt-PT:
+  date:
+    formats:
+      month_year: "%b %Y"
+  dandelion_dates:
+    ordinal_days: false
+    twelve_hour: false
+    on_the_hour: "%{hour}h"
+    default: "%a, %{day} de %b de %Y"
+    no_year: "%a, %{day} de %B"
+    short_no_year: "%a, %{day} de %b"
+    birthday: "%{day} de %b"
+    post: "%{plain_day} de %b"
+    post_with_year: "%{plain_day} de %b de %Y"

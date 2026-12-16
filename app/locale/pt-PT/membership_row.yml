@@ -1,0 +1,17 @@
+pt-PT:
+  membership_row:
+    _accepted_at:
+      accepted_at: Aceite em %{number} %{vouchers}
+    _actions:
+      only_admin_hint: Torne outra pessoa administradora antes de remover os direitos de administrador ou de a remover
+      only_admin: Único administrador
+      unadmin: Remover administrador
+      make_admin: Tornar administrador
+      confirm_remove: Tem a certeza de que quer remover esta pessoa do encontro?
+      remove: Remover
+    _proposed_by:
+      and: " e "
+    _shifts:
+      shift_points:
+        one: "%{points}/%{required} ponto de turno"
+        other: "%{points}/%{required} pontos de turno"

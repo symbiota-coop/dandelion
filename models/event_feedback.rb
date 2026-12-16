@@ -109,7 +109,7 @@ class EventFeedback
     Mailer.deliver(
       :event_feedback,
       to: event.accounts_receiving_feedback,
-      subject: "#{rating.times.each.map { '★' }.join if rating} #{event.name}/#{anonymous? ? I18n.t('models.event_feedback.anonymous') : account.name}",
+      subject: -> { "#{rating.times.each.map { '★' }.join if rating} #{event.name}/#{anonymous? ? I18n.t('models.event_feedback.anonymous') : account.name}" },
       locals: { event_feedback: self, event: event }
     )
   end
@@ -122,7 +122,7 @@ class EventFeedback
     Mailer.deliver(
       :event_feedback_response,
       to: account,
-      subject: I18n.t('models.event_feedback.response_subject', organisation_name: event.organisation.name, event_name: event.name),
+      subject: -> { I18n.t('models.event_feedback.response_subject', organisation_name: event.organisation.name, event_name: event.name) },
       locals: { event_feedback: self, event: event },
       reply_to: event.email || event.organisation.try(:reply_to)
     )
@@ -133,7 +133,7 @@ class EventFeedback
     Mailer.deliver(
       :event_feedback_destroyed,
       to: event.accounts_receiving_feedback,
-      subject: I18n.t('models.event_feedback.destroyed_subject', name: destroyed_by.name, event_name: event.name),
+      subject: -> { I18n.t('models.event_feedback.destroyed_subject', name: destroyed_by.name, event_name: event.name) },
       locals: { event_feedback: self, event: event, destroyed_by: destroyed_by }
     )
   end
@@ -142,7 +142,7 @@ class EventFeedback
   def clear_event_feedback_report_stash
     return unless event
 
-    Stash.find_by(key: "/e/#{event.slug}/feedback_report")&.destroy
+    Stash.and(:key.in => Translation::LOCALES.keys.map { |locale| Fragment.localized_key("/e/#{event.slug}/feedback_report", locale) }).destroy_all
   end
 
   def generate_public_answers

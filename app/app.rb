@@ -56,6 +56,8 @@ module Dandelion
     set :protection, except: :frame_options, allow_if: ->(env) { env['HTTP_SEC_FETCH_SITE'] == 'same-origin' }
 
     before do
+      # Each request starts in English: the thread may have served another viewer's language
+      I18n.locale = I18n.default_locale
       # Health checks hit the instance directly, so they must skip the BASE_URI redirect (and page views)
       next if ['/mcp', '/health'].include?(request.path)
 
@@ -68,7 +70,7 @@ module Dandelion
       cache_control :no_store if request.xhr?
       # ...and the other way round, a stored full page mustn't answer a pagelet's request for the same URL (the page
       # loaded into its own newsfeed on back navigation), so the browser keys its cache by whether a request is XHR
-      response['Vary'] = 'X-Requested-With'
+      response['Vary'] = 'X-Requested-With, Accept-Language'
       if link_token_param
         sign_in_via_link_token
       elsif params[:sign_in_code]
@@ -76,6 +78,7 @@ module Dandelion
       elsif params[:api_key] && request.path.match?(%r{\A/z(/|\.|\z)})
         sign_in_via_api_key
       end
+      set_locale
       PageView.create(request: request) if !request.head? && File.extname(request.path).blank? && !request.xhr? && !request.is_crawler? && !request.path.match?(%r{\A/z(/|\.|\z)})
       @og_desc = t('controllers.app.og_desc', adjectives: ADJECTIVES.join(' · '))
       @og_image = "#{ENV['BASE_URI']}/images/link.png"
@@ -182,7 +185,7 @@ module Dandelion
 
     post '/checked_notifications' do
       sign_in_required!
-      Fragment.find_by(key: "/notifications?account_id=#{current_account.id}").try(:destroy)
+      Fragment.in_every_locale("/notifications?account_id=#{current_account.id}").destroy_all
       current_account.set(last_checked_notifications: Time.now)
       200
     end
@@ -348,6 +351,15 @@ module Dandelion
 
     get '/terms' do
       erb :terms
+    end
+
+    # The sidebar's language switcher: the session keeps the choice, and a signed in account too, so their emails follow
+    post '/locale' do
+      halt 400 unless Translation.locale?(params[:locale])
+      session[:locale] = params[:locale]
+      current_account&.set(locale: params[:locale])
+      return_to = params[:return_to].to_s
+      redirect(return_to.start_with?('/') && !return_to.start_with?('//') && !return_to.include?('\\') ? return_to : '/')
     end
 
     get '/contact' do

@@ -1,0 +1,121 @@
+pt-PT:
+  organisations:
+    _activities:
+      create: Criar uma atividade
+      show_inactive:
+        one: Mostrar %{count} atividade inativa
+        other: Mostrar %{count} atividades inativas
+      inactive: Atividades inativas
+      show_locked:
+        one: Mostrar %{count} atividade bloqueada
+        other: Mostrar %{count} atividades bloqueadas
+      locked: Atividades bloqueadas
+    _add:
+      search: Pesquisar organizações
+      add: Adicionar %{role}
+      remove: Remover %{role}
+    _buttons:
+      credit: "%{amount} de crédito"
+      connected_to_account: "Ligado à conta Stripe de %{name} (id: %{id})"
+      connected_to_stripe: "Ligado ao Stripe (id: %{id})"
+      disconnect: Desligar
+      connect: Ligar o Stripe
+    _carousel_buttons:
+      location: Localização
+      anywhere: Qualquer lugar
+      online: Online
+    _event_manager:
+      admin: Administrador
+      event_manager: Gestor de eventos
+    _events:
+      none: Nenhum evento
+      see_all: Ver todos os eventos
+    _events_block:
+      all_events: Todos os eventos
+      create: Criar um evento
+      submit: Submeter um evento para revisão
+    _events_block_placeholder:
+      all_events: Todos os eventos
+      create: Criar um evento
+      submit: Submeter um evento para revisão
+    _events_search_form:
+      between: Eventos entre
+      and: e
+      containing: que contenham a palavra
+      near: perto de
+      event_type: Tipo de evento
+      search: Pesquisar
+      online: Online
+      in_person: Presencial
+      members_events: Eventos de membros
+    _local_groups:
+      create: Criar um grupo local
+    _monthly_donation:
+      per_month: "%{amount}/mês"
+      via: através de %{method}
+      since: desde %{date}
+      annual: Pago anualmente
+    _nav:
+      view_html: <i class="bi bi-flag-fill"></i> Ver organização
+      settings_html: <i class="bi bi-gear-fill"></i> Definições
+      followers_html: <i class="bi bi-people-fill"></i> Seguidores <span class="badge text-bg-primary">%{count}</span>
+      events_html: <i class="bi bi-calendar-event"></i> Eventos
+      event_stats_html: <i class="bi bi-bar-chart-line-fill"></i> Estatísticas de eventos
+      create_event_html: <i class="bi bi-plus-square-fill"></i> Criar um evento
+      orders_html: <i class="bi bi-cart-fill"></i> Encomendas
+      discount_codes_html: <i class="bi bi-terminal"></i> Códigos de desconto
+      feedback_html: <i class="bi bi-chat-left-quote"></i> Feedback
+      ical_html: <i class="bi bi-calendar-plus"></i> Sincronização iCal
+      bluesky_html: <i class="bi bi-bluesky"></i> Bluesky/ATProto
+      mailer_html: <i class="bi bi-envelope-fill"></i> Newsletter
+      activities: Atividades
+      local_groups: Grupos locais
+      carousels: Carrosséis
+      tiers: Níveis
+      welcome_emails: Emails de boas-vindas
+      bans: Banimentos
+      audience_stats: Estatísticas do público
+      contribute: Contribuir
+      delete: Eliminar organização
+    _notes:
+      notes: Notas
+      save: Guardar notas
+    _organisationship:
+      follow: Seguir
+      following: A seguir
+      following_email_html: A seguir com atualizações por email <i class="bi bi-envelope-fill"></i>
+      unfollow: Deixar de seguir
+      follow_email_html: Seguir com atualizações por email <i class="bi bi-envelope-fill"></i>
+      tooltip_following: Segue esta organização mas não recebe os seus emails. Clique para alterar
+      tooltip_following_email: Segue esta organização e recebe os seus emails. Clique para alterar
+      tooltip_follow: Seguir esta organização e receber os seus emails
+      submit: Submeter um evento para revisão
+      create: Criar um evento
+      receiving_feedback: A receber feedback
+      not_receiving_feedback: Sem receber feedback
+      showing: Visível no seu perfil
+      not_showing: Não visível no seu perfil
+      tooltip_receiving: Como administrador, recebe por email o feedback e as notificações. Clique para parar
+      tooltip_not_receiving: Como administrador, não recebe por email o feedback e as notificações. Clique para começar
+      tooltip_showing: Esta organização aparece no seu perfil público. Clique para a ocultar
+      tooltip_not_showing: Esta organização não aparece no seu perfil público. Clique para a mostrar
+    _pay:
+      reminder: "Está a utilizar %{label}, o que significa que não podemos recolher donativos para o Dandelion no pagamento. Pode, por favor, doar em nome da sua organização, para nos ajudar a manter-nos baseados em donativos e sem publicidade?"
+      special_feature: uma funcionalidade especial de pagamento
+      help: Ajude-nos a manter-nos baseados em donativos e sem publicidade.
+      suggested: A contribuição sugerida é de %{percent}% das vendas de bilhetes por evento.
+      suggested_amount: sugerido %{amount}
+      listed_html:
+        one: "%{name} listou %{count} evento e contribuiu com %{paid} de %{suggested}."
+        other: "%{name} listou %{count} eventos e contribuiu com %{paid} de %{suggested}."
+      listed_balance_html:
+        one: "%{name} listou %{count} evento e contribuiu com %{paid} de %{suggested}, ficando um saldo de %{balance}."
+        other: "%{name} listou %{count} eventos e contribuiu com %{paid} de %{suggested}, ficando um saldo de %{balance}."
+      card: Contribuir por cartão
+      not_now: Agora não
+      auto_topup_card_html: Carregamento automático ativado com o cartão terminado em %{last4}. <a data-method="post" href="%{url}">Clique para desativar</a>
+      auto_topup_html: Carregamento automático ativado. <a data-method="post" href="%{url}">Clique para desativar</a>
+      enable_topup: Poupe tempo ativando os carregamentos automáticos
+      topup_explanation: Quando a contribuição sugerida exceder %{amount} ou ficar abaixo de %{percent}% do valor sugerido, completaremos até 100%, e os donativos irão sempre para a sua organização.
+    _search_event_tags:
+      tagged: com a etiqueta

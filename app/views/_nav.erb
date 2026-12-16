@@ -150,6 +150,15 @@
       <span><%= t('root._nav.donate') %></span>
     </a>
   </li>
+  <%# Each other language, by its own name (Translation::LOCALES) %>
+  <% Translation::LOCALES.except(I18n.locale.to_s).each do |locale, name| %>
+    <li class="nav-item">
+      <a class="nav-link d-flex align-items-center gap-2" href="/locale?<%= Rack::Utils.build_query(locale: locale, return_to: request.fullpath) %>" data-method="post" lang="<%= locale %>" hreflang="<%= locale %>" data-bs-toggle="tooltip" title="<%= name %>" data-bs-placement="right">
+        <i class="bi bi-translate"></i>
+        <span><%= name %></span>
+      </a>
+    </li>
+  <% end %>
   <% if admin? %>
     <%= partial :'stats/nav' %>
   <% end %>

@@ -119,7 +119,7 @@ class Membership
                         %(<a href="#{ENV['BASE_URI']}/accounts/edit?link_token=%recipient.token%&slug=#{gathering.slug}">Click here to finish setting up your account and get involved with the co-creation!</a>)
                       end
 
-    Mailer.deliver(to: account, subject: I18n.t('models.membership.welcome_subject', gathering_name: gathering.name), html: gathering.welcome_email_html(sign_in_details))
+    Mailer.deliver(to: account, subject: -> { I18n.t('models.membership.welcome_subject', gathering_name: gathering.name) }, html: gathering.welcome_email_html(sign_in_details))
   end
   handle_asynchronously :send_email
 

@@ -1,0 +1,120 @@
+pt-PT:
+  stats:
+    comments:
+      title: Comentários
+      subject: Assunto
+      account: Conta
+      comment: Comentário
+      created_at: Criado em
+    messages:
+      title: Mensagens
+      from: De
+      to: Para
+      message: Mensagem
+      sent_at: Enviada em
+    contributions:
+      legacy_total: Total anterior
+      total: Total
+      this_month: Este mês
+      projected: Previsão de %{amount}
+      three_month_average: Média de 3 meses
+      complete_months_only: Apenas meses completos
+      best_month: Melhor mês
+      last_refreshed_html: Última atualização %{time}
+      no_data: Ainda não foram calculados dados mensais de contribuições
+    delivery:
+      last_24_hours: Últimas 24 horas
+      last_7_days: Últimos 7 dias
+      last_30_days: Últimos 30 dias
+      last_90_days: Últimos 90 dias
+      provider: Fornecedor
+      delivered: Entregues
+      bounce: Devolvidos
+      delivered_percent: Entregues %
+    donations:
+      donations_between: Donativos entre
+      and: e
+      search: Pesquisar
+      raised: "%{events} angariaram %{total} em %{donations} para a Dandelion no checkout"
+      events:
+        one: "%{count} evento"
+        other: "%{count} eventos"
+      donations_count:
+        one: "%{count} donativo"
+        other: "%{count} donativos"
+      top_listed: São listados os %{count} principais eventos
+      event: Evento
+      organisation: Organização
+      start_time: Hora de início
+      donations: Donativos
+      amount: Montante
+      deleted: Eliminados
+    feedback:
+      search_feedback: Pesquisar feedback
+      hide_5_stars: Ocultar 5 estrelas
+      search: Pesquisar
+    files:
+      showing_html: A mostrar <strong>%{files}</strong> ficheiros
+      totaling_html: num total de <strong>%{size}</strong>
+      file: Ficheiro
+      size: Tamanho
+      modified: Modificado
+      bytes: "%{size} B"
+      kilobytes: "%{size} KB"
+    icons:
+      pattern: Padrão
+      icon: Ícone
+      count: Contagem
+    images:
+      title: Imagens
+      description: "Verifica se a libvips, tal como está instalada neste servidor, lê, desenha e escreve imagens como os carregamentos e as páginas necessitam: cada formato, um carregamento guardado como JPEG, as miniaturas pedidas pelas páginas e as iniciais de um avatar. Funcionam em memória e não guardam nada. As verificações de produção analisam o que foi guardado nas últimas %{hours} horas."
+    indexes:
+      title: Índices
+      description_html: "Todos os índices, com o número de vezes que foram usados em consultas desde a última reinicialização do servidor (<code>$indexStats</code>, contado no nó que responde). Um índice que nenhuma consulta usou ocupa espaço e torna as escritas mais lentas, mas verifique durante um período suficientemente longo antes de o eliminar, a partir da consola. Só contam como não usados os índices que podem ser eliminados: não os índices TTL, que são usados pelo monitor de TTL do MongoDB e não por consultas, nem os únicos, que recusam duplicados na escrita (o que não conta como uso), nem os marcados para manter, sem os quais as consultas falhariam."
+      unused_only: Apenas não usados
+      ttl_only: Apenas TTL
+      count:
+        one: "%{count} índice"
+        other: "%{count} índices"
+      none_unused: Nenhum não usado
+      unused_summary:
+        one: "%{count} índice não usado, %{size}"
+        other: "%{count} índices não usados, %{size}"
+      collection: Coleção
+      index: Índice
+      key: Chave
+      options: Opções
+      size: Tamanho
+      uses: Utilizações
+      since: Desde
+      keep: Manter
+      unused: Não usado
+      unique: "Único"
+      ttl: "TTL: %{duration}"
+    openrouter:
+      title: OpenRouter
+      intro_html: Textos gerados por <code>OpenRouter.chat</code>, os mais recentes primeiro.
+      none: Ainda não há gerações registadas
+      unknown: desconhecido
+      prompt: Prompt
+    orders:
+      donation_to_dandelion: Donativo para a Dandelion
+    organisations:
+      events_between: Eventos entre
+      and: e
+      search: Pesquisar
+      sold: "%{organisations} venderam %{tickets} no valor de %{total}"
+      organisations_count:
+        one: "%{count} organização"
+        other: "%{count} organizações"
+      tickets_count:
+        one: "%{count} bilhete"
+        other: "%{count} bilhetes"
+      top_listed: São listadas as %{count} principais organizações
+      organisation: Organização
+      events: Eventos
+      tickets: Bilhetes
+      value: Valor
+      created_at: Criada em
+      suggested_contribution: Contribuição sugerida
+      auto_top_up: Carregamento automático

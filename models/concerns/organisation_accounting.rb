@@ -109,7 +109,7 @@ module OrganisationAccounting
   end
 
   def send_insufficient_funds_topup_notification
-    Mailer.deliver(:insufficient_funds_topup, to: admins, subject: I18n.t('models.organisation_accounting.insufficient_funds_subject', name: name), locals: { organisation: self })
+    Mailer.deliver(:insufficient_funds_topup, to: admins, subject: -> { I18n.t('models.organisation_accounting.insufficient_funds_subject', name: name) }, locals: { organisation: self })
   end
   handle_asynchronously :send_insufficient_funds_topup_notification
 end

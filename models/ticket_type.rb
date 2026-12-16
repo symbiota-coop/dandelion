@@ -23,7 +23,12 @@ class TicketType
 
   # The event form offers these, with Other for any other number. Each one says what it does to capacity, and they
   # start with a word, so a stray keystroke on the select can't land on 0 or 2
-  SLOTS_CHOICES = [['0 places (add-on, not counted towards capacity)', 0], ['1 place (standard)', 1], ['2 places (couple)', 2]].freeze
+  SLOTS = { add_on: 0, standard: 1, couple: 2 }.freeze
+
+  # The places a ticket of this type takes up, in the viewer's language
+  def self.slots_choices
+    SLOTS.map { |name, slots| [I18n.t("models.ticket_type.slots_#{name}"), slots] }
+  end
 
   # e.g. "For followers only [=Leader*1.1:15]"
   QUANTITY_FORMULA = /

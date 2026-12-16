@@ -1,0 +1,10 @@
+pt-PT:
+  photos:
+    _photo:
+      photo: Fotografia
+      close: Fechar
+      delete_confirm: Tem a certeza de que quer eliminar esta imagem?
+      delete: Eliminar
+    _photos:
+      add_photo: Adicionar fotografia
+      add_a_photo: Adicionar uma fotografia

@@ -8,6 +8,7 @@ module AccountValidation
     validates_length_of :password, minimum: 8, if: :password_required
 
     validates_format_of :username, with: /\A[a-z0-9_]+\z/
+    validates_inclusion_of :locale, in: Translation::LOCALES.keys, allow_blank: true
     validates_uniqueness_of :username
     validates_http_url :website
 

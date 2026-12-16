@@ -1,0 +1,58 @@
+pt-PT:
+  rotas:
+    _create_shift:
+      assign: Atribuir ao turno
+    _progress:
+      filled:
+        one: "%{done}/%{count} turno preenchido"
+        other: "%{done}/%{count} turnos preenchidos"
+    _rota:
+      points:
+        one: "%{number} ponto"
+        other: "%{number} pontos"
+      new_role: Nova função
+      new_slot: Novo horário
+    _rota_rslot_role:
+      reopen: "Não necessário: clique para reabrir"
+      not_needed: Não necessário
+      sign_up: Inscrever-se
+      mark_not_needed: Marcar como não necessário
+    _rslot_form:
+      update: Atualizar horário
+    _shift_form:
+      update: Atualizar turno
+    _shift_summary:
+      your_shifts: Os seus turnos
+      points:
+        one: "%{number} ponto"
+        other: "%{number} pontos"
+      resign_confirm: Desistir deste turno?
+      remove_confirm: Remover esta pessoa deste turno?
+    build:
+      return_to_shifts: turnos
+      return_to_rota: escala
+      create: Criar uma escala
+    create_shift:
+      return_to: escala
+      title: Adicionar alguém a um turno
+    role:
+      return_to: escala
+    rslot:
+      return_to: escala
+    shift:
+      return_to: escala
+    rota:
+      add_someone: Adicionar alguém a um turno
+      edit: Editar escala
+      reorder: Reordenar
+      export_csv: Exportar como CSV
+      roles: Funções
+      slots: Horários
+    rotas:
+      create: Criar uma escala
+      your_shifts: Os seus turnos
+      shift_points:
+        one: "%{number} ponto de turno"
+        other: "%{number} pontos de turno"
+      sign_up_below: Inscreva-se abaixo!
+      sign_up_to_shifts: Inscrever-se em turnos

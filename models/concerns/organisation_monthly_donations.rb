@@ -186,7 +186,7 @@ module OrganisationMonthlyDonations
     Mailer.deliver(
       :new_monthly_donor,
       to: admins_receiving_feedback,
-      subject: I18n.t('models.organisation_monthly_donations.new_monthly_donor_subject', name: name, donor: organisationship.account.name),
+      subject: -> { I18n.t('models.organisation_monthly_donations.new_monthly_donor_subject', name: name, donor: organisationship.account.name) },
       locals: { organisationship: organisationship, organisation: self }
     )
   end
@@ -198,7 +198,7 @@ module OrganisationMonthlyDonations
     Mailer.deliver(
       :finished_monthly_donor,
       to: admins_receiving_feedback,
-      subject: I18n.t('models.organisation_monthly_donations.finished_monthly_donor_subject', name: name, donor: account.name),
+      subject: -> { I18n.t('models.organisation_monthly_donations.finished_monthly_donor_subject', name: name, donor: account.name) },
       locals: { organisationship: organisationship, organisation: self }
     )
   end

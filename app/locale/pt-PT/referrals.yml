@@ -1,0 +1,6 @@
+pt-PT:
+  referrals:
+    _referral_card:
+      example_organisation: Organização de exemplo
+      claim_reward: Reclamar recompensa
+      claimed: Reclamada

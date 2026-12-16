@@ -1,0 +1,27 @@
+pt-PT:
+  teams:
+    _subscribe:
+      notifications_off: Notificações por email desativadas
+      notifications_on: Notificações por email ativadas
+    _team:
+      budget: Esta equipa gastou %{spent} de um orçamento de %{budget}
+    _teams:
+      team: Equipa
+      members: Membros
+      leave: Sair de %{name}?
+      remove: Remover esta pessoa de %{name}?
+      none: n/d
+    _teamship:
+      add: Adicionar esta pessoa
+      save: Guardar pertença à equipa
+    build:
+      return_to_teams: equipas
+      return_to_team: equipa
+      create: Criar uma equipa
+    teams:
+      create: Criar uma equipa
+      add: Adicionar alguém a uma equipa
+    teamship:
+      return_to: equipas
+      add: Adicionar alguém a uma equipa
+      edit: Editar membro da equipa

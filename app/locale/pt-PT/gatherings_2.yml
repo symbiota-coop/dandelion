@@ -1,0 +1,59 @@
+pt-PT:
+  gatherings:
+    copy:
+      lead: Copie os horários, escalas e opções de um encontro para outro.
+      select: "Selecione o encontro para o qual quer copiar:"
+      gathering: Encontro
+      copy: Copiar
+    gathering:
+      welcome: Bem-vindo a %{name}!
+      online_now: Online agora
+      ago: "há %{time}"
+      hidden_from_sidebar: Oculto na barra lateral
+      showing_in_sidebar: Visível na barra lateral
+      copy: Copiar
+      only_admin: "É o único administrador: torne outra pessoa administradora antes de sair"
+      leave: Sair do encontro
+      leave_confirm: Tem a certeza de que quer sair do encontro?
+    gatherings:
+      title: Encontros
+      create: Criar um encontro
+      my_gatherings: Os meus encontros
+      search_gatherings: Pesquisar encontros
+      search: Pesquisar
+      blocks: Blocos
+      map: Mapa
+      sort_by: Ordenar por
+      most_recent: Criados mais recentemente
+      most_members: Mais membros
+      none_yet_html: Ainda não está em nenhum encontro. <a href="/gatherings">Explorar todos os encontros</a>
+    join:
+      preview: Pré-visualização do formulário de adesão (já é membro de %{name})
+      full: "%{name} está agora cheio, com todas as %{limit} vagas preenchidas"
+      join: Aderir
+      confirm_not_robot: "Confirme que não é um robô"
+    members:
+      search_members: Pesquisar membros
+      any: Qualquer %{label}
+      search: Pesquisar
+      details: Detalhes
+      pictures: Fotografias
+      dietary_requirements: Restrições alimentares
+      map: Mapa
+      add_member: Adicionar membro
+      invitations_remaining:
+        one: "%{count} convite restante"
+        other: "%{count} convites restantes"
+      email: Email
+      csv: CSV
+      name: Nome
+      no_dietary_requirements: Sem restrições alimentares
+    sharing:
+      lead: O que quer partilhar com %{name}?
+      privacy: As definições de privacidade do seu perfil aplicam-se sempre. Aqui pode partilhar mais apenas com este encontro.
+      open: Qualquer pessoa com a ligação pode aderir a este encontro, pelo que todos os membros podem incluir pessoas que não conhece.
+      no_one_else: Mais ninguém
+      profile_option: Apenas quem o seu perfil permite (%{level})
+      not_added_html: 'Ainda não adicionou: <a href="/accounts/edit">edite o seu perfil</a>'
+      location_note: Mostrada como uma área no mapa de membros, não a sua morada
+      save: Guardar

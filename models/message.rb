@@ -57,7 +57,7 @@ class Message
     Mailer.deliver(
       :message,
       to: messengee,
-      subject: I18n.t('models.message.email_subject', name: messenger.name),
+      subject: -> { I18n.t('models.message.email_subject', name: messenger.name) },
       locals: { messenger: messenger, message: self },
       from: "#{messenger.name} <#{ENV['NOTIFICATIONS_EMAIL']}>",
       reply_to: "#{messenger.name} <#{messenger.email}>"

@@ -33,6 +33,7 @@ module AccountFields
     # The smallest map hexagon coordinates is in (MapHexagons.key), for maps of many accounts to count by
     field :map_hex, type: String
     field :default_currency, type: String
+    field :locale, type: String # the UI's language (Translation::LOCALES), blank for the browser's
     field :organisation_ids_cache, type: Array
     field :organisation_ids_public_cache, type: Array
     field :subscribed_organisation_ids_cache, type: Array
@@ -76,7 +77,8 @@ module AccountFields
         unsubscribed_feedback: I18n.t('models.account_fields.attribute_names.unsubscribed_feedback'),
         unsubscribed_reminders: I18n.t('models.account_fields.attribute_names.unsubscribed_reminders'),
         hidden: I18n.t('models.account_fields.attribute_names.hidden'),
-        hear_about: I18n.t('models.account_fields.attribute_names.hear_about')
+        hear_about: I18n.t('models.account_fields.attribute_names.hear_about'),
+        locale: I18n.t('models.account_fields.attribute_names.locale')
       }[attr.to_sym] || super
     end
 

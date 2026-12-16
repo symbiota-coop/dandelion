@@ -1,0 +1,55 @@
+pt-PT:
+  purchase:
+    _discounts:
+      apply_a_code: Aplicar um código
+      remove: Remover
+      discount_applied: Desconto aplicado
+      code_used_up: O código que introduziu já foi totalmente utilizado
+      code_not_valid: O código que introduziu não é válido
+      apply: Aplicar
+      no_membership_discounts: Os descontos de adesão não se aplicam a este evento.
+      tier_discount: "Desconto %{name}"
+    _pay_with_evm:
+      pay_with: Pagar com %{name}
+      qr_valora: "ou utilize este código QR com a Valora:"
+      qr_alt: Código QR
+      manual_transaction: Vai fazer uma transação manual? Será mais fácil colar estes detalhes se primeiro clicar em 'Expand view'.
+      looking: A procurar a sua transação...
+    _pay_with_opencollective:
+      title: Pagar com Open Collective
+      looking: A procurar a sua transação...
+    _purchase:
+      select_tickets: Selecionar bilhetes
+      total: Total
+      credit: Crédito
+      discount: Desconto
+      balance: Saldo
+      register_for_free: Registar-se gratuitamente
+      your_details: Os seus dados
+      signed_in_as: Sessão iniciada como %{name} (%{email})
+      payment_continues_html: O pagamento continua num novo separador. Se não abriu, <a target="_blank" rel="noopener">continue para o pagamento</a>.
+      card_error_title: Ocorreu um erro ao processar a transação
+      not_charged: Não lhe foi cobrado qualquer valor. Atualize a página para tentar novamente.
+    _purchase_gate:
+      select_tickets: Selecionar bilhetes
+      monthly_donors_html: Tem de ser doador mensal de %{link} para reservar bilhetes para este evento.
+      monthly_donors_signed_out_html: Tem de ter sessão iniciada e ser doador mensal de %{link} para reservar bilhetes para este evento.
+      members_only_html: Tem de ser membro da atividade %{link} para reservar bilhetes para este evento.
+      members_only_signed_out_html: Tem de ter sessão iniciada e ser membro da atividade %{link} para reservar bilhetes para este evento.
+      sign_in: Iniciar sessão
+      become_a_member: Tornar-se membro
+      apply: Candidatar-se
+    _started:
+      recording: Aceda a uma gravação deste evento, que começou em %{date} 🍿
+      started_ago: Este evento começou há %{time}
+    _suggested_donation:
+      add_to_dandelion: Adicionar um donativo ao Dandelion
+      modal_title: Pode incluir um donativo de %{amount}?
+      close: Fechar
+      about_dandelion: O Dandelion faz parte de uma cooperativa de trabalhadores sem fins lucrativos. Não cobramos taxas de plataforma e contamos, em vez disso, com a generosidade de pessoas como si.
+      small_donation: Pode incluir um pequeno donativo para nos ajudar a manter a plataforma a funcionar?
+      donate_nothing: Não doar nada
+      donate_another: Doar outro valor
+      donate_amount: Doar %{amount}
+      add_to: Adicionar um donativo a %{name}
+      minimum: "(mínimo %{amount})"

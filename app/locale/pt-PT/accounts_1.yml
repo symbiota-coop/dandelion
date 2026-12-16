@@ -1,0 +1,89 @@
+pt-PT:
+  accounts:
+    _account:
+      admin: Administrador
+    _add:
+      search_accounts: Pesquisar contas
+      add: Adicionar %{role}
+      remove: Remover %{role}
+      confirm_remove: Tem a certeza de que quer remover este %{role}?
+    _atproto_form:
+      placeholder: handle.bsky.social
+      aria_label: Identificador Bluesky
+    _birthday_when:
+      today: Hoje
+      tomorrow: Amanhã
+      in_days:
+        one: dentro de %{count} dia
+        other: dentro de %{count} dias
+    _buttons:
+      view_full_profile: Ver perfil completo
+      message: Mensagem
+    _follow:
+      following: A seguir
+      unfollow: Deixar de seguir
+      follow: Seguir
+    _following:
+      starred: Favoritos
+      everyone: Todos
+    _info_tags:
+      attended:
+        one: Participou em %{count} evento
+        other: Participou em %{count} eventos
+      facilitated:
+        one: Facilitou %{count} evento
+        other: Facilitou %{count} eventos
+      follows_you: Segue-o
+    _minimal_subscribe:
+      name: Nome
+      email: Email
+      location: Localização (o código postal funciona melhor)
+      subscribe: Subscrever
+      confirm_not_robot: "Confirme que não é um robô"
+    _modal:
+      close: Fechar
+    _nav:
+      edit_profile: Editar perfil
+      notifications: Notificações
+      providers: Iniciar sessão com outros serviços
+      change_email: Alterar email
+      change_password: Alterar palavra-passe
+      api_keys: Chaves de API
+      delete_account: Eliminar conta
+    _new:
+      sign_in: Já é membro? Inicie sessão
+      sign_up_with: Registar-se com
+      sign_up: Registar-se
+      confirm_not_robot: "Confirme que não é um robô"
+    _new_compact:
+      subscribe: Subscrever
+      get_updates_from: Receba atualizações por email de %{name}
+      get_updates_from_and_organisation: Receba atualizações por email de %{name} e %{organisation}
+      name: Nome
+      email: Email
+      postcode: Código postal
+      country: País
+      confirm_not_robot: "Confirme que não é um robô"
+    _pay:
+      intro_html: A Dandelion funciona com base numa economia de donativos/dádivas.<br><span class="highlight">Contamos com a sua generosidade.</span>
+      thanks_html: Obrigado por contribuir há %{time}.<br>Quer voltar a ajudar para continuarmos sem publicidade?
+      chip_in: Quer ajudar para continuarmos sem publicidade?
+      monthly: "Faça uma contribuição mensal:"
+      seed: Semente 🌱
+      butterfly: Borboleta 🦋
+      bee: Abelha 🐝
+      or_one_off: "ou faça um donativo único:"
+      one_off: "Faça um donativo único:"
+      contribute_via_card: Contribuir por cartão
+    _pay_progress:
+      raised: "%{raised} angariados de um objetivo mensal de %{target}"
+      projected: (projetado %{amount})
+    _privacyable:
+      only_me: Só eu
+      people_i_follow: Pessoas que sigo
+      public: Público
+    _private:
+      title: Este perfil é privado
+      close: Fechar
+    _search_result:
+      ai_summary: Resumo gerado por IA ✨

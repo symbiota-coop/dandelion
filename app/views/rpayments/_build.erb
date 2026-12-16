@@ -1,5 +1,5 @@
 <% form_for :rpayment, @rpayment.new_record? ? "/e/#{@event.slug}/rpayments/new" : "/e/#{@event.slug}/rpayments/#{@rpayment.id}/edit" do |f| %>
-  <%= f.select_block :role, options: Rpayment.roles.map { |role| [role.gsub('_',' '), role] } %>
+  <%= f.select_block :role, options: Rpayment.roles.map { |role| [Rpayment.role_name(role), role] } %>
   <%= f.number_block :amount %> <%# erb_lint:disable MoneyFields: its currency is chosen in the select below %>
   <%= f.select_block :currency %>
   <%= f.text_area_block :notes %>

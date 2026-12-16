@@ -1,0 +1,84 @@
+pt-PT:
+  events:
+    _add_event_session:
+      session: Sessão %{number}
+      add_to_calendar: Adicionar a sessão %{number} ao calendário
+      more: '+%{number}'
+      add_session_tooltip: Adicionar uma sessão
+      remove_session_tooltip: Remover uma sessão
+      add_session: Adicionar sessão
+      remove_session: Remover sessão
+    _add_to_calendar:
+      add_to_google_calendar: Adicionar ao Google Calendar
+      google: Google
+      add_as_ics: Adicionar como ICS
+      ics: ICS
+    _awesome:
+      upcoming: Os seus próximos eventos
+      recommended: Recomendado para si
+      more_recommendations_html: Mais recomendações &rarr;
+      view_recommendations_html: Ver as suas recomendações personalizadas &rarr;
+      trending: Em destaque
+    _block_carousel:
+      on_demand: A pedido
+      recording_from_html: Gravação de %{month} 🍿
+      sales_ended: Vendas terminadas
+      sold_out: Esgotado
+    _block_main:
+      host_facilitators: Anfitrião/facilitadores
+      dates_times: Datas/horas
+      location: Localização
+    _blocks:
+      boosted_by_html: Destacado por <a class="text-body-secondary" href="%{path}">%{name}</a>
+    _check_in_list_table:
+      name: Nome
+      ticket_type: Tipo de bilhete
+      ticket_id: ID do bilhete
+      created_at: Criado em
+      checked_in: Check-in feito
+    _check_in_nav:
+      scanner: Leitor de check-in
+      list: Lista de check-in
+    _check_in_toggle:
+      checked_in: Check-in feito
+    _details:
+      in_distance: dentro de %{distance}
+      distance_ago: 'há %{distance}'
+      online: Online
+      location: Localização
+      event_url: URL do evento (clique para copiar)
+      click_to_copy: Clique para copiar
+    _discussion:
+      title: Debate
+      subtitle: Apenas os participantes e os facilitadores podem ver isto
+    _event_labels:
+      featured: Em destaque
+      sales_ended: Vendas terminadas
+      sold_out: Esgotado
+      locked: Bloqueado
+    _facilitators:
+      and: ' e '
+      in_collaboration_with: em colaboração com
+    _feedback:
+      events_of: Feedback sobre os eventos de %{name}
+      facilitator_events: Feedback sobre os eventos de %{name}
+    _feedback_cell:
+      unsubscribed: Cancelou a subscrição dos emails de feedback
+      resend: Reenviar email de feedback
+      send: Enviar email de feedback
+    _grid:
+      all_events: Todos os eventos
+      no_events: Sem eventos
+      show_more: Mostrar mais
+      see_all_html: Ver todos os eventos <i class="bi bi-arrow-right"></i>
+    _info_table:
+      promoted_by: Promovido por
+      hosted_by: Organizado por
+      revenue_sharer_not_connected: O parceiro de partilha de receitas não está ligado a esta organização
+      activity: Atividade
+      local_group: Grupo local
+      facilitators: Facilitadores
+      facebook_event: Evento do Facebook
+      enquiries_to: Contactos para informações
+      add_to_calendar: Adicionar ao calendário
+      qr_code: Código QR

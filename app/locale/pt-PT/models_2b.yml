@@ -1,0 +1,285 @@
+pt-PT:
+  models:
+    account_fields:
+      attribute_names:
+        name: Nome completo
+        image: Fotografia
+        phone: Número de telemóvel
+        unsubscribed: Não receber qualquer email do Dandelion
+        unsubscribed_messages: Não receber notificações por email de mensagens diretas
+        unsubscribed_feedback: Não receber pedidos de feedback
+        unsubscribed_reminders: Não receber lembretes de eventos
+        hidden: Tornar o meu perfil privado e visível apenas para mim
+        hear_about: Como teve conhecimento deste evento?
+        locale: Idioma
+      hints:
+        location: Usada para o ligar a eventos perto de si. Nunca é apresentada publicamente sem o seu consentimento.
+        date_of_birth: Nunca é apresentada publicamente, embora possa optar por mostrar a sua idade.
+        username: Letras, números, sublinhados e pontos
+        phone: Introduza o seu número de telemóvel com o indicativo do país (+) para receber a confirmação da encomenda via Signal
+      edit_hints:
+        password: Deixe em branco para manter a palavra-passe atual
+    account_validation:
+      errors:
+        name_must_not_contain: não pode conter %{word}
+        username_can_t_look_like_an_account: não pode parecer um identificador de conta
+        phone_must_start_with_the_country_code: tem de começar com o indicativo do país, com + (+351 para Portugal)
+        bio_cannot_contain_links_yet_as_an: ainda não pode conter ligações, como medida antispam. Utilize primeiro o Dandelion durante algum tempo!
+        name_must_not_contain_digits: não pode conter algarismos
+        date_of_birth_is_invalid: é inválida
+    analytics_providers:
+      attribute_names:
+        facebook_pixel_id: ID do Facebook Pixel
+        google_ads_conversion_id: ID de conversão do Google Ads
+        google_ads_conversion_label: Etiqueta de conversão do Google Ads
+        google_ads_enhanced_conversions: Conversões otimizadas do Google Ads
+      hints:
+        facebook_pixel_id: O seu ID do Facebook Pixel para acompanhar as vendas
+        google_ads_conversion_id: Da configuração da etiqueta do Google Ads (apenas algarismos, ou AW-1234567890). Obrigatório com a etiqueta de conversão.
+        google_ads_conversion_label: Da configuração da etiqueta do Google Ads (nem sempre é igual ao nome da conversão). Obrigatória com o ID de conversão.
+        google_ads_enhanced_conversions: Enviar o email e o telemóvel com hash juntamente com a compra, para que o Google possa associar as conversões com maior precisão
+    email_fields:
+      attribute_names:
+        ticket_email_title: Assunto do email de confirmação da encomenda
+        ticket_email_greeting: Saudação do email de confirmação da encomenda
+        recording_email_title: Assunto do email de confirmação da encomenda para gravações de eventos passados
+        recording_email_greeting: Saudação do email de confirmação da encomenda para gravações de eventos passados
+        reminder_email_title: Assunto do email de lembrete
+        reminder_email_body: Corpo do email de lembrete
+        feedback_email_title: Assunto do email de pedido de feedback
+        feedback_email_body: Corpo do email de pedido de feedback
+      hints:
+        ticket_email_title: Assunto personalizado para o email de confirmação da encomenda.
+        ticket_email_greeting: Saudação personalizada para o email de confirmação da encomenda.
+        recording_email_title: Assunto personalizado para o email de confirmação da encomenda para gravações de eventos passados.
+        recording_email_greeting: Saudação personalizada para o email de confirmação da encomenda para gravações de eventos passados.
+        reminder_email_title: Assunto personalizado para o email de lembrete.
+        reminder_email_body: Corpo personalizado para o email de lembrete.
+        feedback_email_title: Assunto personalizado para o email de pedido de feedback.
+        feedback_email_body: Corpo personalizado para o email de pedido de feedback. Se quiser que os participantes possam deixar feedback no Dandelion, inclua a etiqueta mágica <code>[feedback_url]</code>, que substituímos por um URL real, único para cada participante.
+    gathering_fields:
+      privacy_secret: Apenas por convite
+      privacy_closed: As pessoas têm de se candidatar para participar
+      privacy_open: Qualquer pessoa com a ligação pode participar
+      attribute_names:
+        slug: URL
+        intro_for_non_members: Introdução para não membros
+        paypal_email: Email do PayPal
+        fixed_threshold: Número mágico
+        democratic_threshold: Permitir que todos os membros do encontro sugiram um número mágico, e usar a mediana
+        require_reason_proposer: Os proponentes têm de indicar um motivo
+        require_reason_supporter: Os apoiantes têm de indicar um motivo
+        hide_members_on_application_form: Não mostrar os membros atuais no formulário de candidatura
+        invitations_granted: As pessoas podem convidar este número de pessoas por predefinição
+        hide_invitations: Tornar o número de convites concedidos visível apenas para os administradores
+        clear_up_optionships: Remover periodicamente pessoas das opções por pagar
+        enable_contributions: Ativar Escolher e Pagar
+        stripe_endpoint_secret: Segredo do endpoint do Stripe
+        stripe_pk: Chave pública do Stripe
+        stripe_sk: Chave secreta do Stripe
+        evm_address: Endereço EVM
+        privacy: Acesso
+        listed: Listar este encontro publicamente
+        enable_rotas: Ativar turnos
+        hide_paid: Ocultar colunas financeiras na lista de membros
+      hints:
+        slug: Apenas letras minúsculas, números e hífenes (sem espaços)
+        application_questions: Perguntas a fazer aos candidatos. Uma pergunta por linha.
+        joining_questions: Perguntas a fazer às pessoas que participam no encontro. Uma pergunta por linha.
+        currency: Não pode ser alterada, escolha com cuidado
+        fixed_threshold: Aceitar automaticamente candidaturas com este número de proponentes + apoiantes (com pelo menos um proponente)
+        proposing_delay: Aceitar proponentes nas candidaturas só depois de a candidatura ter este número de horas
+        stripe_pk: "<code>Developers</code> > <code>API keys</code> > <code>Publishable key</code>. Começa por <code>pk_live_</code>"
+        stripe_sk: "<code>Developers</code> > <code>API keys</code> > <code>Secret key</code>. Começa por <code>sk_live_</code>"
+        stripe_endpoint_secret: "<code>Developers</code> > <code>Webhooks</code> > <code>Signing secret</code>. Começa por <code>whsec_</code>"
+        redirect_on_acceptance: Experimental
+        enable_teams: Criar canais ao estilo do Slack/Facebook para organizar os diferentes aspetos do encontro
+        enable_timetables: Criar em conjunto horários ao estilo unconference de workshops e atividades
+        enable_rotas: Permitir que as pessoas se inscrevam em turnos, por exemplo cozinhar, lavar a loiça ou cuidar da comunidade
+        enable_contributions: Permitir que as pessoas escolham e paguem os custos essenciais, o alojamento e o transporte
+        enable_inventory: Permitir que as pessoas listem itens úteis e assumam a responsabilidade de os levar
+        enable_budget: Mostrar um orçamento em tempo real e transparente das finanças do encontro
+        enable_partial_payments: Permitir que as pessoas paguem apenas uma parte de qualquer pedido de pagamento pendente
+        enable_shift_worth: Mostrar o valor em pontos dos turnos
+        clear_up_optionships: Remover todas as horas as pessoas de escalões, alojamento e opções de transporte por pagar
+        hide_paid: Oculta as colunas Contribuição pedida/Pago da lista de membros para quem não é administrador
+    organisation_fields:
+      attribute_names:
+        name: Nome da organização
+        slug: URL
+        intro_text: Texto de introdução para a página inicial da organização
+        extra_info_for_ticket_email: Informações adicionais para o email de confirmação da encomenda
+        plausible_analytics_domain: Domínio do Plausible Analytics
+        simple_analytics_domain: Domínio do Simple Analytics
+        mailgun_api_key: Chave de API do Mailgun
+        mailgun_webhook_signing_key: Chave de assinatura do webhook do Mailgun
+        calendar_import_urls: URLs de iCal
+        collect_location: Pedir a localização dos compradores de bilhetes
+        collect_phone: Pedir o número de telemóvel dos compradores de bilhetes
+        reply_to: Endereço de resposta para os emails de bilhetes
+        minimal_head: Conteúdo adicional para &lt;head&gt; ao incorporar a página de eventos
+        theme_color: Cor do tema
+        welcome_from: Remetente do email de boas-vindas
+        welcome_subject: Assunto do email de boas-vindas
+        welcome_body: Corpo do email de boas-vindas
+        monthly_donation_welcome_from: Remetente do email de boas-vindas para novos doadores mensais
+        monthly_donation_welcome_subject: Assunto do email de boas-vindas para novos doadores mensais
+        monthly_donation_welcome_body: Corpo do email de boas-vindas para novos doadores mensais
+        become_a_member_url: URL para se tornar membro
+        terms_and_conditions_url: URL dos termos e condições
+        add_a_donation_to: Texto junto ao campo de donativo
+        donation_text: Texto abaixo do campo de donativo
+        show_details_table_in_ticket_emails: Mostrar cabeçalho com ícones de data e local nos emails de bilhetes
+        show_ticketholder_link_in_ticket_emails: Mostrar nos emails de bilhetes uma ligação para as pessoas indicarem os dados dos titulares dos bilhetes
+        event_image_required_width: Largura da imagem do evento
+        event_image_required_height: Altura da imagem do evento
+        restrict_cohosting: Restringir a coanfitrião a administradores e gestores de eventos
+        atproto_handle: Identificador Bluesky/ATProto
+        atproto_app_password: Palavra-passe de aplicação Bluesky/ATProto
+        affiliate_credit_percentage: Recompensa por encomenda %
+        allow_event_submissions: Permitir que qualquer pessoa submeta eventos para revisão
+      hints:
+        slug: Apenas letras minúsculas, números e hífenes (sem espaços)
+        image: As imagens quadradas ficam melhor
+        mailgun_api_key: "<code>Settings</code> > <code>API security</code> > <code>Mailgun API keys</code>"
+        mailgun_domain: "<code>Sending</code> > <code>Domains</code> > <code>Add new domain</code>"
+        mailgun_webhook_signing_key: "<code>Settings</code> > <code>API security</code> > <code>HTTP webhook signing key</code>"
+        calendar_import_urls: Um URL de iCal por linha, do Luma, Google Calendar, Outlook ou iCloud. O Dandelion importa os próximos eventos quando guarda e mantém-nos sincronizados.
+        affiliate_credit_percentage: Quando definida, os participantes recebem uma ligação de afiliado pessoal no email de confirmação da encomenda. Por cada encomenda feita através da ligação, a origem recebe crédito para eventos futuros igual a esta % do valor da encomenda.
+        add_a_donation_to: Texto a mostrar junto ao campo "Adicionar um donativo"
+        donation_text: Texto a mostrar abaixo do campo "Adicionar um donativo"
+        become_a_member_url: Ligação para onde encaminhar os não membros quando tentam comprar bilhetes para um evento exclusivo para membros
+        terms_and_conditions_url: Ligação para os termos e condições de venda da organização
+        terms_and_conditions: Termos e condições a apresentar na página de compra de bilhetes
+        terms_and_conditions_check_box: Exigir que os participantes assinalem uma caixa para confirmar que leram e aceitam os termos e condições
+        event_footer: Incluído no fim de todas as descrições públicas de eventos
+        banned_emails: Um por linha
+        event_image_required_width: Largura obrigatória das imagens de eventos, em px
+        event_image_required_height: Altura obrigatória das imagens de eventos, em px
+        restrict_cohosting: Quando assinalado, apenas os administradores e gestores de eventos desta organização podem adicioná-la como coanfitriã de eventos
+        hide_ticket_revenue: Ocultar a receita de bilhetes nas estatísticas do evento
+        collect_location: Pedir a localização dos compradores de bilhetes no checkout
+        collect_phone: Pedir o número de telemóvel dos compradores de bilhetes no checkout
+        referrer_id: Dar crédito a quem o recomendou ao Dandelion
+        minimal_head: CSS/JS personalizado a incluir em &lt;head&gt; ao incorporar a sua página de eventos
+        allow_event_submissions: Quando ativado, qualquer utilizador com sessão iniciada pode submeter um evento. As submissões ficam inicialmente visíveis apenas para os administradores, que recebem uma notificação por email.
+    organisation_payment_methods:
+      attribute_names:
+        stripe_client_id: ID de cliente do Stripe
+        stripe_endpoint_secret: Segredo do endpoint do Stripe
+        stripe_pk: Chave pública do Stripe
+        stripe_sk: Chave secreta do Stripe
+        mollie_api_key: Chave de API do Mollie
+        paypal_client_id: ID de cliente do PayPal
+        paypal_secret: Segredo do PayPal
+        paypal_sandbox: Usar a sandbox do PayPal
+        gocardless_access_token: Token de acesso do GoCardless
+        gocardless_endpoint_secret: Segredo do webhook do GoCardless
+        gocardless_instant_bank_pay: Ativar GoCardless Instant Bank Pay
+        gocardless_instalments: Ativar prestações do GoCardless
+        gocardless_subscriptions: Registar pessoas com subscrições GoCardless ativas como doadores mensais
+        patreon_client_id: ID de cliente do Patreon
+        patreon_client_secret: Segredo de cliente do Patreon
+        patreon_refresh_token: Token de atualização do criador do Patreon
+        evm_address: Endereço EVM
+        oc_slug: Slug do Open Collective
+        tax_rate_id: ID da taxa de imposto do Stripe
+      hints:
+        stripe_pk: "<code>Developers</code> > <code>API keys</code> > <code>Publishable key</code>. Começa por <code>pk_live_</code>"
+        stripe_sk: "<code>Developers</code> > <code>API keys</code> > <code>Secret key</code>. Começa por <code>sk_live_</code>"
+        stripe_endpoint_secret: "<code>Developers</code> > <code>Webhooks</code> > <code>Signing secret</code>. Começa por <code>whsec_</code>"
+        stripe_client_id: Usado para a partilha automática de receitas. <code>Settings</code> > <code>Connect</code> > <code>Live mode client ID</code>. Começa por <code>ca_</code>
+        mollie_api_key: "<code>Developers</code> > <code>API keys</code>. Começa por <code>live_</code>. O Dandelion envia um URL de webhook com cada pagamento, pelo que não precisa de adicionar um webhook no painel do Mollie."
+        paypal_client_id: "<code>Apps & Credentials</code> > a sua aplicação > <code>Client ID</code>. O Dandelion regista o webhook quando guarda."
+        paypal_secret: "<code>Apps & Credentials</code> > a sua aplicação > <code>Secret</code>"
+        paypal_sandbox: Usar a API sandbox. Tem de colar o ID de cliente e o segredo da sandbox, do separador Sandbox de Apps & Credentials — as credenciais reais falharão.
+        gocardless_instant_bank_pay: Mostrado no checkout apenas para eventos em GBP e EUR (Reino Unido e países da zona euro suportados)
+        gocardless_instalments: Mostrado no checkout apenas para eventos em GBP e EUR. Defina o número de prestações em cada evento.
+        patreon_refresh_token: O Dandelion renova-o todas as noites, pelo que não coincidirá com o que o Patreon mostra após a primeira sincronização
+        evm_address: Endereço de carteira compatível com Ethereum para receber tokens através de Gnosis, Celo ou Base
+        oc_slug: Slug da organização no Open Collective
+        tax_rate_id: ID da taxa de imposto do Stripe a aplicar às compras de bilhetes
+      errors:
+        tax_rate_id_must_start_with_txr: tem de começar por txr_
+        stripe_sk_must_start_with_sk_live: tem de começar por sk_live_
+        stripe_pk_must_start_with_pk_live: tem de começar por pk_live_
+        stripe_sk_must_be_present_if_stripe_public: tem de estar preenchida se a chave pública do Stripe estiver preenchida
+        mollie_api_key_must_start_with_live_or_test: tem de começar por live_ ou test_
+        mollie_api_key_must_start_with_live: tem de começar por live_
+        paypal_secret_must_be_present_if_paypal_client: tem de estar preenchido se o ID de cliente do PayPal estiver preenchido
+        paypal_client_id_must_be_present_if_paypal_secret: tem de estar preenchido se o segredo do PayPal estiver preenchido
+        paypal_sandbox_cannot_be_used_in_production: não pode ser usada em produção
+        gocardless_instant_bank_pay_requires_gocardless_webhook_secret: requer o segredo do webhook do GoCardless
+        gocardless_instalments_requires_gocardless_webhook_secret: requer o segredo do webhook do GoCardless
+        f_must_be_provided_if_other_patreon: tem de ser indicado se os outros dados do Patreon tiverem sido indicados
+    organisation_validation:
+      errors:
+        affiliate_credit_percentage_must_be_between_1_and_100: tem de estar entre 1 e 100
+        mailgun_domain_must_be_a_domain_like_mg: tem de ser um domínio como mg.example.com
+        mailgun_domain_must_be_your_sending_domain_from: tem de ser o seu domínio de envio, da página Domains do Mailgun, e não o endereço da API do Mailgun
+        mailgun_domain_must_not_be_a_sandbox_domain: não pode ser um domínio sandbox
+        mailgun_domain_must_be_provided_if_other_mailgun: tem de ser indicado se os outros dados do Mailgun tiverem sido indicados
+        mailgun_api_key_must_be_provided_if_other_mailgun: tem de ser indicada se os outros dados do Mailgun tiverem sido indicados
+        mailgun_region_must_be_provided_if_other_mailgun: tem de ser indicada se os outros dados do Mailgun tiverem sido indicados
+        event_image_required_width_must_be_greater_than_0: tem de ser superior a 0
+        event_image_required_height_must_be_greater_than_0: tem de ser superior a 0
+        theme_color_must_be_a_valid_hex_color: "tem de ser uma cor hexadecimal válida (por exemplo, #ABCDEF)"
+        image_is_not_supported_or_corrupted: não é suportada ou está corrompida
+    account_notifications:
+      activation_subject: Ativou a sua conta do Dandelion
+      confirm_email_subject: Confirme o seu endereço de email
+      activate_account_prompt: "Se quiser ativar a sua conta, clique na ligação abaixo:"
+      confirm_email_prompt: "Clique aqui para confirmar o seu endereço de email:"
+      sign_in_code_subject: Código de início de sessão do Dandelion
+      first_event_subject: Parabéns por listar o seu primeiro evento no Dandelion!
+    event_notifications:
+      ticket_type_waitlist_tickets_available_subject: "Já há bilhetes disponíveis para %{ticket_type} em %{name}"
+      waitlist_tickets_available_subject: "Já há bilhetes disponíveis para %{name}"
+      star_reminder_subject: "%{name} é na próxima semana"
+      event_destroyed_subject: "%{destroyed_by} eliminou o evento %{name}"
+      event_submission_subject: "Nova submissão de evento: %{name}"
+    order_notifications:
+      failed_refund_subject: "Reembolso falhado: %{account} em %{name}"
+      default_provider: Pagamento
+      failed_purchase_subject: "Erro de %{provider} em %{name}"
+      signal_order_link: |-
+        Obrigado por reservar para %{name}%{when_text}!
+
+        Veja a confirmação da sua encomenda em %{order_url}
+      new_order_subject: "Nova encomenda para %{name}"
+      default_firstname: participante
+      rsvp_cancelled_subject: "A sua confirmação de presença em %{name} foi cancelada"
+    ticket_notifications:
+      default_subject: "Bilhete para %{name}"
+      email_update_subject: "Atualização do email do bilhete: %{account} em %{name}"
+      resale_subject: "Revenda de bilhete: %{account} em %{name}"
+      resale_refund_required_subject: "Revenda de bilhete (reembolso necessário): %{account} em %{name}"
+      resold_subject: "O seu bilhete para %{name} foi revendido"
+      failed_refund_subject: "Reembolso falhado: %{account} em %{name}"
+    organisation_accounting:
+      insufficient_funds_subject: "%{name}: carregamento falhado por saldo insuficiente"
+    organisation_monthly_donations:
+      patreon_rejected: "O Patreon rejeitou o cliente ou o token de atualização: cole um novo token de atualização do criador"
+      gocardless_rejected: "O GoCardless rejeitou o token de acesso: cole um novo"
+      finished_monthly_donor_subject: "Donativo mensal terminado para %{name}: %{donor}"
+      new_monthly_donor_subject: "Novo doador mensal para %{name}: %{donor}"
+    refundable:
+      refund_subject: "O seu reembolso para %{name}"
+    send_followers_csv:
+      csv_subject: Exportação CSV do Dandelion
+    event_serialization:
+      and_connector: " e "
+      opt_in_facilitator_label: "Receber atualizações por email de %{names}"
+      opt_in_organisation_label: "Receber atualizações por email de %{names}"
+    organisation_calendar_imports:
+      event_error: "%{name} não foi importado: %{errors}"
+      event_error_with_start: "%{name} em %{start} não foi importado: %{errors}"
+      unexpected_redirect_host: Anfitrião de redirecionamento inesperado
+      feed_unreadable: Não foi possível ler o feed iCal
+      feed_not_vcalendar: O feed iCal não devolveu um conteúdo VCALENDAR
+      feed_status: "O feed iCal devolveu %{status}"
+      url_invalid: O URL de iCal tem de ser um URL válido
+      host_not_allowed: "O anfitrião do iCal não é permitido (suportados: %{hosts})"
+      url_bad_scheme: O URL de iCal tem de começar por http, https ou webcal
+      url_needs_host: O URL de iCal tem de incluir um anfitrião
+      add_url_first: Adicione primeiro um URL de iCal

@@ -1,0 +1,52 @@
+pt-PT:
+  event_stats_row:
+    _allocated_to_role:
+      paid: "%{amount} pagos"
+      overpaid: "%{amount} pagos a mais"
+      remaining: "%{amount} em falta"
+    _buttons:
+      edit_event: Editar evento
+      copy_linked_image: Copiar imagem com ligação
+      image_copied: "Imagem com ligação copiada"
+      image_not_copied: "Não foi possível copiar a imagem com ligação"
+    _checked_in:
+      tickets_sold: "%{checked_in}/%{total} bilhetes vendidos"
+    _donations:
+      reported_by_dandelion: Segundo o Dandelion
+      reported_by_stripe: Segundo o Stripe
+    _feedback:
+      responses:
+        one: "%{count} resposta"
+        other: "%{count} respostas"
+      average_rating: Avaliação média %{rating}
+    _name:
+      locked: Bloqueado
+      secret: Secreto
+      monthly_donors_only: Apenas para doadores mensais
+      co_host: Coanfitrião
+    _revenue_reported_by_dandelion:
+      from_orders_html: '%{amount} de <a href="%{path}">%{orders}</a>'
+      orders:
+        one: "%{count} encomenda"
+        other: "%{count} encomendas"
+    _revenue_reported_by_stripe:
+      from_charges_html: '%{amount} de <a href="%{path}">%{charges}</a>'
+      from_charges_highlighted_html: '%{amount} de <a class="text-white fw-bold" href="%{path}">%{charges}</a>'
+      charges:
+        one: "%{count} cobrança"
+        other: "%{count} cobranças"
+      transferred_charges:
+        one: "%{count} cobrança transferida"
+        other: "%{count} cobranças transferidas"
+      adjustment: "%{amount} de ajuste"
+    _ticket_revenue:
+      reported_by_dandelion: Segundo o Dandelion
+      reported_by_stripe: Segundo o Stripe
+      credit_applied: "%{amount} de crédito aplicado"
+      discounts: "%{amount} de descontos"
+    _ticket_revenue_to_organisation:
+      reported_by_dandelion: Segundo o Dandelion
+      reported_by_stripe: Segundo o Stripe
+    _ticket_revenue_to_revenue_sharer:
+      reported_by_dandelion: Segundo o Dandelion
+      reported_by_stripe: Segundo o Stripe

@@ -78,12 +78,16 @@ Delayed::Worker.destroy_failed_jobs = false
 # The cost is stored in each hash, so hashes made here still verify anywhere
 BCrypt::Engine.cost = BCrypt::Engine::MIN_COST if %i[test development].include?(Padrino.env)
 
-# UI text is in app/locale/en (AGENTS.md, Translation). Padrino loads it when the app is set up, but the worker,
-# rake tasks and scripts send emails without that, so it's loaded here too. English is the only language so far;
-# padrino-helpers' own locale files are for others, so they're not available
+# UI text is in app/locale/<locale> (AGENTS.md, Translation). Padrino loads it when the app is set up, but the worker,
+# rake tasks and scripts send emails without that, so it's loaded here too. padrino-helpers' own locale files are for
+# other languages than ours, so they're not available; app/locale/pt-PT/framework.yml has Portuguese for the gems
 I18n.load_path |= Dir[File.expand_path('../app/locale/**/*.{rb,yml}', __dir__)]
-I18n.available_locales = [:en]
+I18n.available_locales = %i[en pt-PT]
 I18n.default_locale = :en
+# A key a translation lacks shows its English rather than failing (test_translations_complete keeps them complete)
+require 'i18n/backend/fallbacks'
+I18n::Backend::Simple.include(I18n::Backend::Fallbacks)
+I18n.fallbacks = I18n::Locale::Fallbacks.new(:en)
 
 Money.default_currency = ENV['DEFAULT_CURRENCY']
 Money.default_bank = DandelionBank.new

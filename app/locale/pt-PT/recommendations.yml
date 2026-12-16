@@ -1,0 +1,24 @@
+pt-PT:
+  recommendations:
+    _nav:
+      events: Eventos recomendados
+      people: Pessoas recomendadas
+    events:
+      none: Sem eventos recomendados
+      people: Pessoas
+      in_common:
+        one: "%{count} evento em comum"
+        other: "%{count} eventos em comum"
+      other_people:
+        one: "%{count} outra pessoa"
+        other: "%{count} outras pessoas"
+      persons:
+        one: "%{count} pessoa"
+        other: "%{count} pessoas"
+      events:
+        one: "%{count} evento"
+        other: "%{count} eventos"
+      and_others_in_common: e %{people} com %{events} em comum
+      people_in_common: "%{people} com %{events} em comum"
+    people:
+      none: Sem pessoas recomendadas

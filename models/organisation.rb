@@ -355,7 +355,7 @@ class Organisation
       end
     end
 
-    Mailer.deliver(:csv, to: account, subject: I18n.t('models.organisation.csv_export_subject'), attachments: { 'followers.csv' => csv })
+    Mailer.deliver(:csv, to: account, subject: -> { I18n.t('models.organisation.csv_export_subject') }, attachments: { 'followers.csv' => csv })
   end
   handle_asynchronously :send_followers_csv
 end

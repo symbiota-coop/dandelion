@@ -29,7 +29,7 @@ class Organisationship
   after_save :clear_cache
   after_destroy :clear_cache
   def clear_cache
-    Fragment.and(key: "/organisations/carousel/#{account_id}").destroy_all
+    Fragment.in_every_locale("/organisations/carousel/#{account_id}").destroy_all
   end
 
   def api_hash

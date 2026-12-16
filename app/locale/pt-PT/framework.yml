@@ -1,0 +1,188 @@
+pt-PT:
+  date:
+    formats:
+      default: "%d/%m/%Y"
+      short: "%-d %b"
+      long: "%-d de %B de %Y"
+      month_year: "%b %Y"
+    day_names: [domingo, segunda-feira, terça-feira, quarta-feira, quinta-feira, sexta-feira, sábado]
+    abbr_day_names: [dom, seg, ter, qua, qui, sex, sáb]
+    month_names: [~, janeiro, fevereiro, março, abril, maio, junho, julho, agosto, setembro, outubro, novembro, dezembro]
+    abbr_month_names: [~, jan, fev, mar, abr, mai, jun, jul, ago, set, out, nov, dez]
+    order:
+      - day
+      - month
+      - year
+
+  time:
+    formats:
+      default: "%a, %d %b %Y %H:%M:%S %z"
+      short: "%d %b %H:%M"
+      long: "%-d de %B de %Y %H:%M"
+    am: "am"
+    pm: "pm"
+
+  support:
+    array:
+      words_connector: ", "
+      two_words_connector: " e "
+      last_word_connector: " e "
+
+  number:
+    format:
+      separator: ","
+      delimiter: " "
+      precision: 3
+      round_mode: default
+      significant: false
+      strip_insignificant_zeros: false
+    currency:
+      format:
+        format: "%n %u"
+        negative_format: "-%n %u"
+        unit: "€"
+        separator: ","
+        delimiter: " "
+        precision: 2
+        significant: false
+        strip_insignificant_zeros: false
+    percentage:
+      format:
+        delimiter: ""
+        format: "%n%"
+    precision:
+      format:
+        delimiter: ""
+    human:
+      format:
+        delimiter: ""
+        precision: 3
+        significant: true
+        strip_insignificant_zeros: true
+      storage_units:
+        format: "%n %u"
+        units:
+          byte:
+            one: "Byte"
+            other: "Bytes"
+          kb: "KB"
+          mb: "MB"
+          gb: "GB"
+          tb: "TB"
+          pb: "PB"
+          eb: "EB"
+          zb: "ZB"
+      decimal_units:
+        format: "%n %u"
+        units:
+          unit: ""
+          thousand: "mil"
+          million: "milhões"
+          billion: "mil milhões"
+          trillion: "biliões"
+          quadrillion: "mil biliões"
+
+  errors:
+    format: "%{attribute} %{message}"
+    messages:
+      model_invalid: "A validação falhou: %{errors}"
+      inclusion: "não está incluído na lista"
+      exclusion: "está reservado"
+      invalid: "é inválido"
+      confirmation: "não coincide com %{attribute}"
+      accepted: "tem de ser aceite"
+      empty: "não pode estar vazio"
+      blank: "não pode estar em branco"
+      present: "tem de estar em branco"
+      too_long:
+        one: "é demasiado longo (máximo: 1 carácter)"
+        other: "é demasiado longo (máximo: %{count} caracteres)"
+      password_too_long: "é demasiado longo"
+      too_short:
+        one: "é demasiado curto (mínimo: 1 carácter)"
+        other: "é demasiado curto (mínimo: %{count} caracteres)"
+      wrong_length:
+        one: "tem o comprimento errado (deve ter 1 carácter)"
+        other: "tem o comprimento errado (deve ter %{count} caracteres)"
+      not_a_number: "não é um número"
+      not_an_integer: "tem de ser um número inteiro"
+      greater_than: "tem de ser superior a %{count}"
+      greater_than_or_equal_to: "tem de ser superior ou igual a %{count}"
+      equal_to: "tem de ser igual a %{count}"
+      less_than: "tem de ser inferior a %{count}"
+      less_than_or_equal_to: "tem de ser inferior ou igual a %{count}"
+      other_than: "tem de ser diferente de %{count}"
+      in: "tem de estar em %{count}"
+      odd: "tem de ser ímpar"
+      even: "tem de ser par"
+      taken: "já foi utilizado"
+
+  mongoid:
+    errors:
+      messages:
+        blank_in_locale: "não pode estar em branco em %{location}"
+
+  datetime:
+    distance_in_words:
+      half_a_minute: "meio minuto"
+      less_than_x_seconds:
+        one: "menos de 1 segundo"
+        other: "menos de %{count} segundos"
+      x_seconds:
+        one: "1 segundo"
+        other: "%{count} segundos"
+      less_than_x_minutes:
+        one: "menos de um minuto"
+        other: "menos de %{count} minutos"
+      x_minutes:
+        one: "1 minuto"
+        other: "%{count} minutos"
+      about_x_hours:
+        one: "cerca de 1 hora"
+        other: "cerca de %{count} horas"
+      x_days:
+        one: "1 dia"
+        other: "%{count} dias"
+      about_x_months:
+        one: "cerca de 1 mês"
+        other: "cerca de %{count} meses"
+      x_months:
+        one: "1 mês"
+        other: "%{count} meses"
+      about_x_years:
+        one: "cerca de 1 ano"
+        other: "cerca de %{count} anos"
+      over_x_years:
+        one: "mais de 1 ano"
+        other: "mais de %{count} anos"
+      almost_x_years:
+        one: "quase 1 ano"
+        other: "quase %{count} anos"
+
+  models:
+    errors:
+      template:
+        header:
+          one: "1 erro impediu que este(a) %{model} fosse guardado(a)"
+          other: "%{count} erros impediram que este(a) %{model} fosse guardado(a)"
+        body: "Ocorreram problemas nos seguintes campos:"
+
+  will_paginate:
+    previous_label: "&#8592; Anterior"
+    previous_aria_label: "Página anterior"
+    next_label: "Seguinte &#8594;"
+    next_aria_label: "Página seguinte"
+    page_gap: "&hellip;"
+    container_aria_label: "Paginação"
+    page_aria_label: "Página %{page}"
+    page_entries_info:
+      single_page:
+        zero: "Nenhum(a) %{model} encontrado(a)"
+        one: "A mostrar 1 %{model}"
+        other: "A mostrar todos os %{count} %{model}"
+      single_page_html:
+        zero: "Nenhum(a) %{model} encontrado(a)"
+        one: "A mostrar <b>1</b> %{model}"
+        other: "A mostrar <b>todos&nbsp;os&nbsp;%{count}</b> %{model}"
+      multi_page: "A mostrar %{model} %{from} - %{to} de %{count} no total"
+      multi_page_html: "A mostrar %{model} <b>%{from}&nbsp;-&nbsp;%{to}</b> de <b>%{count}</b> no total"

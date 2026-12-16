@@ -1,0 +1,81 @@
+pt-PT:
+  events_build:
+    _drafts:
+      title: Rascunhos
+      saved_ago: guardado há %{time}
+      delete_draft: Eliminar rascunho
+    _ticket_group_fields:
+      name: Nome
+      capacity: Capacidade
+      capacity_tooltip: Lugares neste grupo. Cada tipo de bilhete pode ocupar um número diferente de lugares
+    _ticket_groups:
+      ticket_groups: Grupos de bilhetes
+      add: Adicionar grupo de bilhetes
+      save_first: Guarde o evento para adicionar bilhetes a estes grupos de bilhetes.
+    _ticket_types:
+      drag_to_reorder: Arraste para reordenar
+      ticket_types: Tipos de bilhete
+      add: Adicionar tipo de bilhete
+    _ticket_type_fields:
+      name: Nome
+      description: Descrição
+      price_tooltip: Introduza um preço, um intervalo de preços (dois números separados por um traço) ou deixe em branco para que o participante pague o que entender
+      quantity: Quantidade
+      quantity_tooltip: Número total de bilhetes deste tipo que pretende emitir
+      takes_up: Ocupa
+      slots_tooltip: Quantos lugares cada um destes bilhetes ocupa na capacidade do evento e do grupo de bilhetes
+      other: Outro…
+      number_of_places: Número de lugares
+      min_monthly_donation: Donativo mensal mín.
+      group: Grupo
+      sales_end: Fim das vendas
+      limit_per_order: Limite por encomenda
+      max_quantity_tooltip: Número máximo de bilhetes deste tipo que uma pessoa pode comprar numa única encomenda. (Se introduzir 0, o tipo de bilhete aparece como esgotado)
+      secret: Secreto?
+      secret_tooltip: Permitir a compra apenas a quem tiver a ligação para este tipo de bilhete
+      secret_link: Ligação para o tipo de bilhete secreto
+    build:
+      onboarding_title: Vamos agora criar um evento na sua nova organização
+      onboarding_text: Percorra os separadores e clique em "Criar evento".
+      deleted: Este evento foi eliminado e não pode ser guardado.
+      synced_html: Este evento está sincronizado a partir de um feed iCal externo%{source}. As alterações serão substituídas na próxima vez que a organização sincronizar.
+      synced_source_html: ' com <a target="_blank" href="%{url}">o evento de origem</a>'
+      support: Precisa de ajuda? Consulte a documentação
+      time_zone_suffix: em %{zone} (UTC %{offset}) (o fuso horário do seu perfil)
+      tab_basics: Essencial
+      tab_description: Descrição e confirmação
+      tab_tickets: Bilhetes
+      tab_questions: Perguntas
+      tab_donations: Donativos
+      tab_appearance: Aspeto
+      tab_emails: Emails
+      tab_integrations: Integrações
+      tab_everything_else: Tudo o resto
+      tab_recording: Gravação
+      tab_revenue: Receitas
+      alternative_image: Mostrar uma imagem alternativa na página do evento
+      search_accounts: Pesquisar contas
+      search_activities: Pesquisar atividades
+      search_local_groups: Pesquisar grupos locais
+      view_account: Ver conta
+      view_activity: Ver atividade
+      view_local_group: Ver grupo local
+      organisation: Organização
+      questions_placeholder: "p. ex. Tem restrições alimentares?\n[Marque esta caixa para aceitar os termos e condições]"
+      questions_help: Perguntas a fazer aos participantes no momento da reserva.
+      feedback_questions_help: Perguntas a fazer aos participantes no formulário de feedback pós-evento.
+      one_per_line: Uma pergunta por linha
+      text_only: 'Apenas campos de texto, como: pergunta?'
+      leave_blank: Deixe em branco para desativar o feedback
+      view_answers_html: Ver as respostas na página de <a target="_blank" href="/e/%{slug}/feedback">Feedback</a>
+      preview: Pré-visualizar
+      donations_pending_html: As definições abaixo só entram em vigor quando tiver cumprido a <a target="_blank" href="/o/%{slug}/contribute">contribuição sugerida</a>.
+      donations_connect_html: Enquanto a sua organização cumprir a <strong><a target="_blank" href="/o/%{slug}/contribute">contribuição sugerida</a></strong> de 1% das vendas de bilhetes, aplicamos as definições abaixo e entregamos os donativos à sua organização. <strong><a target="_blank" href="/docs/events#donations-and-the-suggested-contribution">Saber mais</a></strong>
+      blank_field_html: Se deixar um campo em branco, o email usa o valor das <a target="_blank" href="/o/%{slug}/edit#tab-emails">definições de email da organização</a>.
+      magic_tags_html: 'Etiquetas mágicas: %{tags}'
+      no_need_to_repeat_html: Não precisa de repetir a informação que já introduziu no separador <a href="#tab-description">Descrição e confirmação</a>; será incluída a seguir a esta saudação.
+      preview_order_email_html: <a target="_blank" href="/e/%{slug}/ticket_email">Pré-visualizar email de confirmação da encomenda &rarr;</a>
+      preview_reminder_email_html: <a target="_blank" href="/e/%{slug}/reminder_email">Pré-visualizar email de lembrete &rarr;</a>
+      preview_feedback_email_html: <a target="_blank" href="/e/%{slug}/feedback_request_email">Pré-visualizar email de pedido de feedback &rarr;</a>
+      reminder_sent: Lembrete enviado %{time}
+      feedback_request_sent: Pedido de feedback enviado %{time}

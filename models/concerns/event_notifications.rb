@@ -13,11 +13,11 @@ module EventNotifications
   def send_public_submission_notification
     return unless organisation
 
-    Mailer.deliver(:event_submission, to: organisation.admins, subject: I18n.t('models.event_notifications.event_submission_subject', name: name), locals: { event: self, account: account })
+    Mailer.deliver(:event_submission, to: organisation.admins, subject: -> { I18n.t('models.event_notifications.event_submission_subject', name: name) }, locals: { event: self, account: account })
   end
 
   def send_destroy_notification(destroyed_by)
-    Mailer.deliver(:event_destroyed, to: accounts_receiving_feedback, subject: I18n.t('models.event_notifications.event_destroyed_subject', destroyed_by: destroyed_by.name, name: name), locals: { destroyed_by: destroyed_by, event: self })
+    Mailer.deliver(:event_destroyed, to: accounts_receiving_feedback, subject: -> { I18n.t('models.event_notifications.event_destroyed_subject', destroyed_by: destroyed_by.name, name: name) }, locals: { destroyed_by: destroyed_by, event: self })
   end
 
   def send_reminders(account_id)
@@ -108,7 +108,7 @@ module EventNotifications
         when_parts = event.when_details(account.try(:time_zone), with_zone: true).split(', ')
         account.mail_recipient('when_parts_0' => when_parts[0], 'when_parts_1' => when_parts[1..].join(', '))
       end,
-      subject: I18n.t('models.event_notifications.star_reminder_subject', name: event.name),
+      subject: -> { I18n.t('models.event_notifications.star_reminder_subject', name: event.name) },
       locals: { event: event, tickets_table: EmailHelper.render(:_tickets_table, event: event) },
       from: ENV['REMINDERS_EMAIL_FULL'],
       reply_to: event.email || event.organisation.try(:reply_to)
@@ -167,7 +167,7 @@ module EventNotifications
     Mailer.deliver(
       :waitlist_tickets_available,
       to: waiters.and(unsubscribed: false),
-      subject: I18n.t('models.event_notifications.waitlist_tickets_available_subject', name: name),
+      subject: -> { I18n.t('models.event_notifications.waitlist_tickets_available_subject', name: name) },
       locals: { event: self },
       reply_to: email || organisation.try(:reply_to)
     )
@@ -185,7 +185,7 @@ module EventNotifications
     Mailer.deliver(
       :waitlist_tickets_available,
       to: Account.and(:id.in => ticket_type.ticket_type_waitships.pluck(:account_id).compact, unsubscribed: false),
-      subject: I18n.t('models.event_notifications.ticket_type_waitlist_tickets_available_subject', ticket_type: ticket_type.name, name: name),
+      subject: -> { I18n.t('models.event_notifications.ticket_type_waitlist_tickets_available_subject', ticket_type: ticket_type.name, name: name) },
       locals: { event: self, ticket_type: ticket_type },
       reply_to: email || organisation.try(:reply_to)
     )
