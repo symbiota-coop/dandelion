@@ -22,19 +22,19 @@
       <%= hidden_field_tag :minimal, value: params[:minimal] %>
       <div class="row gx-2 align-items-end">
         <div class="form-group col-12 col-sm-auto">
-          <label>Events between</label>
+          <label><%= t('organisations._events_search_form.between') %></label>
           <%= text_field_tag :from, class: 'form-control datepicker', placeholder: (@organisation.start_date_placeholder if params[:minimal]), value: (@from.to_fs(:db_local) if @from && !@past) %>
         </div>
         <div class="form-group col-12 col-sm-auto">
-          <label>and</label>
+          <label><%= t('organisations._events_search_form.and') %></label>
           <%= text_field_tag :to, class: 'form-control datepicker', placeholder: (@organisation.end_date_placeholder if params[:minimal]), value: (@to.to_fs(:db_local) if @to) %>
         </div>
         <div class="form-group col-12 col-sm-auto">
-          <label>containing the word</label>
+          <label><%= t('organisations._events_search_form.containing') %></label>
           <%= text_field_tag :q, class: 'form-control', value: params[:q] %>
         </div>
         <div class="form-group col-12 col-sm-auto">
-          <label>near</label>
+          <label><%= t('organisations._events_search_form.near') %></label>
           <%= text_field_tag :near, class: 'form-control', value: params[:near], id: 'events-search-near', placeholder: '' %>
         </div>
         <% if @carousel_buttons %>
@@ -48,12 +48,12 @@
           <% end %>
           <% if @organisation.event_types %>
             <div class="form-group col-12 col-sm-auto">
-              <label>Event type</label>
+              <label><%= t('organisations._events_search_form.event_type') %></label>
               <%= select_tag :event_type, options: [[(@organisation.event_types_placeholder if params[:minimal]), '', {disabled: true, selected: !params[:event_type]}]] + @organisation.event_types.split(',').map { |type| [type, type.parameterize] }, selected: params[:event_type], class: 'form-select select-placeholder' %>
             </div>
           <% end %>
           <div class="form-group col-12 col-sm-auto">
-            <%= submit_tag 'Search', class: 'btn btn-primary' %>
+            <%= submit_tag t('organisations._events_search_form.search'), class: 'btn btn-primary' %>
           </div>
         <% else %>
           <%= partial :'organisations/search_event_tags' %>
@@ -61,13 +61,13 @@
       </div>
       <% if !@carousel_buttons %>
         <div class="row gx-2 align-items-end mt-1">
-          <%= checkbox 'Online', form_group_class: 'col-auto col-sm-auto either-or' %>
-          <%= checkbox 'In person', form_group_class: 'col-auto col-sm-auto either-or' %>
+          <%= checkbox t('organisations._events_search_form.online'), slug: 'online', form_group_class: 'col-auto col-sm-auto either-or' %>
+          <%= checkbox t('organisations._events_search_form.in_person'), slug: 'in_person', form_group_class: 'col-auto col-sm-auto either-or' %>
           <% if @organisation.organisation_tiers.exists? %>
-            <%= checkbox "Members' events", form_group_class: 'col-auto col-sm-auto' %>
+            <%= checkbox t('organisations._events_search_form.members_events'), slug: 'members_events', form_group_class: 'col-auto col-sm-auto' %>
           <% end %>
           <div class="form-group col-12 col-sm-auto">
-            <%= submit_tag 'Search', class: 'btn btn-primary' %>
+            <%= submit_tag t('organisations._events_search_form.search'), class: 'btn btn-primary' %>
           </div>
         </div>
       <% end %>

@@ -1,6 +1,6 @@
 <% if @events.empty? %>
   <div class="mt-3">
-    <span class="text-body-secondary">No events</span>
+    <span class="text-body-secondary"><%= t('organisations._events.none') %></span>
   </div>
 <% else %>
   <% unless params[:no_listings] %>
@@ -15,7 +15,7 @@
       <%= partial :'events/blocks', locals: { events: events } %>
       <% if more_events %>
         <div class="mt-3">
-          <a href="<%= all_events_url(@organisation) %>" target="<%= params[:minimal] ? '_blank' : '_self' %>">See all events <i class="bi bi-arrow-right"></i></a>
+          <a href="<%= all_events_url(@organisation) %>" target="<%= params[:minimal] ? '_blank' : '_self' %>"><%= t('organisations._events.see_all') %> <i class="bi bi-arrow-right"></i></a>
         </div>
       <% end %>
     <% end %>
