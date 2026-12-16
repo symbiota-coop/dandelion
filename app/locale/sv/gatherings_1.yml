@@ -60,6 +60,7 @@ sv:
       your_shifts: Dina pass
       sign_up_to_shifts: Anmäl dig till pass
     build:
+      next: Nästa
       support: Behöver du hjälp? Läs dokumentationen
       tab_basics: Grunder
       tab_joining: Att gå med

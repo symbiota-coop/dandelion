@@ -40,6 +40,11 @@ en:
       image_must_be_more_wide_than_high: must be more wide than high
       image_is_not_supported_or_corrupted: is not supported or corrupted
     comment:
+      description:
+        commented_on_application_html: "<strong>%{name}</strong> commented on <strong>%{owner}</strong>'s application"
+        started_thread_html: "<strong>%{name}</strong> started a thread"
+        commented_html: "<strong>%{name}</strong> commented"
+        replied_html: "<strong>%{name}</strong> replied"
       body_cannot_be_a_duplicate: cannot be a duplicate
       label_force: Send to people that have unsubscribed from Dandelion emails (use with care!)
       mapplication_subject: '%{name}''s application'
@@ -125,6 +130,8 @@ en:
       label_hide_members: Hide member map
       new_hint_geometry: Accepts a GeoJSON Polygon or MultiPolygon created via https://geojson.io/ (copy and paste the contents of the box on the right)
     membership:
+      sign_in_html: "<a href=\"%{url}\">Sign in to get involved with the co-creation!</a>"
+      finish_setting_up_html: "<a href=\"%{url}\">Click here to finish setting up your account and get involved with the co-creation!</a>"
       shared_with_admins: The gathering's admins
       shared_with_members: Everyone in the gathering
       gathering_is_full: is full

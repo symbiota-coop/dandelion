@@ -40,6 +40,11 @@ es:
       image_must_be_more_wide_than_high: debe ser más ancha que alta
       image_is_not_supported_or_corrupted: no es compatible o está dañada
     comment:
+      description:
+        commented_on_application_html: "<strong>%{name}</strong> comentó la solicitud de <strong>%{owner}</strong>"
+        started_thread_html: "<strong>%{name}</strong> inició un hilo"
+        commented_html: "<strong>%{name}</strong> comentó"
+        replied_html: "<strong>%{name}</strong> respondió"
       body_cannot_be_a_duplicate: no puede estar duplicado
       label_force: Enviar a las personas que se han dado de baja de los correos de Dandelion (¡úsalo con cuidado!)
       mapplication_subject: 'Solicitud de %{name}'
@@ -125,6 +130,8 @@ es:
       label_hide_members: Ocultar el mapa de miembros
       new_hint_geometry: Admite un Polygon o MultiPolygon de GeoJSON creado en https://geojson.io/ (copia y pega el contenido del recuadro de la derecha)
     membership:
+      sign_in_html: "<a href=\"%{url}\">¡Inicia sesión para participar en la cocreación!</a>"
+      finish_setting_up_html: "<a href=\"%{url}\">¡Haz clic aquí para terminar de configurar tu cuenta y participar en la cocreación!</a>"
       shared_with_admins: Los administradores del encuentro
       shared_with_members: Todas las personas del encuentro
       gathering_is_full: está lleno

@@ -135,13 +135,13 @@ class Comment
   def description
     name = ERB::Util.html_escape(account.name)
     if commentable.is_a?(Mapplication)
-      "<strong>#{name}</strong> commented on <strong>#{ERB::Util.html_escape(commentable.account.name)}</strong>'s application"
+      I18n.t('models.comment.description.commented_on_application_html', name: name, owner: ERB::Util.html_escape(commentable.account.name))
     elsif !chat? && post.comments.count == 1
-      "<strong>#{name}</strong> started a thread"
+      I18n.t('models.comment.description.started_thread_html', name: name)
     elsif first_real_comment?
-      "<strong>#{name}</strong> commented"
+      I18n.t('models.comment.description.commented_html', name: name)
     else
-      "<strong>#{name}</strong> replied"
+      I18n.t('models.comment.description.replied_html', name: name)
     end.html_safe
   end
 

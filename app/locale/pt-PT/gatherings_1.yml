@@ -60,6 +60,7 @@ pt-PT:
       your_shifts: Os seus turnos
       sign_up_to_shifts: Inscrever-se em turnos
     build:
+      next: Seguinte
       support: Precisa de ajuda? Consulte a documentação
       tab_basics: Básico
       tab_joining: Adesão

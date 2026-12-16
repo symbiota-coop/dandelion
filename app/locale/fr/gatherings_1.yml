@@ -60,6 +60,7 @@ fr:
       your_shifts: Vos créneaux
       sign_up_to_shifts: S'inscrire à des créneaux
     build:
+      next: Suivant
       support: "Besoin d'aide ? Consultez la documentation"
       tab_basics: Informations de base
       tab_joining: Adhésion

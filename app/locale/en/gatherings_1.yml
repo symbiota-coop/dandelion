@@ -60,6 +60,7 @@ en:
       your_shifts: Your shifts
       sign_up_to_shifts: Sign up to shifts
     build:
+      next: Next
       support: Need support? Check out the docs
       tab_basics: Basics
       tab_joining: Joining

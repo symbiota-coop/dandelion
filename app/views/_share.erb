@@ -5,5 +5,10 @@
   <a class="a2a_button_facebook_messenger"></a>
   <a class="a2a_dd" href="https://www.addtoany.com/share"></a>
 </div>
+<%# AddToAny's buttons' titles and menu in the page's language %>
+<script>
+  window.a2a_config = window.a2a_config || {};
+  window.a2a_config.locale = <%== I18n.locale.to_s.to_json %>;
+</script>
 <script async src="https://static.addtoany.com/menu/page.js"></script>
 <!-- AddToAny END -->

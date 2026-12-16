@@ -3,7 +3,8 @@
 #
 #   Mailer.deliver(:order, to: event.event_facilitators, subject: -> { I18n.t('...', name: event.name) }, locals: { order:, event:, account: })
 #
-# - subject: a string, or a lambda when it's translated, called in each recipient's language (Translation)
+# - subject: a string, or a lambda when it's translated, called in each recipient's language (Translation); likewise
+#   html:
 #
 # - The body is a template in app/views/emails rendered in the email layout (with locals:), or content: (HTML put in
 #   the layout), html: (a finished body) or text: (a plain text body). text: is made untrusted (EmailHelper.untrusted),
@@ -60,7 +61,7 @@ module Mailer
                  elsif content
                    EmailHelper.html(content: content, **locals)
                  else
-                   html
+                   html.respond_to?(:call) ? html.call : html
                  end
           batch_message.body_html body if body
           batch_message.body_text EmailHelper.untrusted(text) if text

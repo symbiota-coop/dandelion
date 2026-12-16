@@ -34,7 +34,7 @@
     if (<%== @gathering.new_record?.to_json %>) {
       $('.tab-pane').each(function () {
         var tabPane = this
-        $('<a href="javascript:;" class="next btn btn-primary">Next</a>').appendTo(tabPane)
+        $('<a href="javascript:;" class="next btn btn-primary"></a>').text(<%== t('gatherings.build.next').to_json %>).appendTo(tabPane)
         $(this).find('a.next').click(function () {
           var nextTab = $(tabPane).next().attr('id')
           $('#gathering-build-nav a[href="#' + nextTab + '"]').tab('show')
