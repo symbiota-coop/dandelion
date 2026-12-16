@@ -1,17 +1,19 @@
 <%= partial :'accounts/nav' %>
 <div class="container">
   <p>
-    Your email is <strong><%= @account.email %></strong><%= ', and confirmed' if @account.email_confirmed? %>.
-    <% unless @account.email_confirmed? %>
-      It isn't confirmed yet: <a data-method="post" href="/confirm_email">resend the confirmation email</a>.
+    <% if @account.email_confirmed? %>
+      <%= t('accounts.email.email_confirmed_html', email: @account.email) %>
+    <% else %>
+      <%= t('accounts.email.email_unconfirmed_html', email: @account.email) %>
+      <%= t('accounts.email.not_confirmed_html') %>
     <% end %>
   </p>
   <% form_tag '/accounts/email' do %>
     <div class="mb-3">
-      <label class="form-label" for="email">New email</label>
+      <label class="form-label" for="email"><%= t('accounts.email.new_email') %></label>
       <%= email_field_tag :email, id: 'email', class: 'form-control', autocomplete: 'email', required: true, value: @new_email %>
-      <div class="form-text">We'll email the new address a link to confirm it.</div>
+      <div class="form-text"><%= t('accounts.email.confirm_note') %></div>
     </div>
-    <button type="submit" class="btn btn-primary">Change email</button>
+    <button type="submit" class="btn btn-primary"><%= t('accounts.email.change_email') %></button>
   <% end %>
 </div>

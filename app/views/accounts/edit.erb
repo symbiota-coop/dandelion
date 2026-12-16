@@ -9,8 +9,8 @@
       <div class="onboarding-callout mb-3">
         <i class="bi bi-stars onboarding-callout-icon"></i>
         <div>
-          <h2 class="onboarding-callout-title">Thanks for your interest in <%= instance_variable_get("@#{r}").name %>!</h2>
-          <p class="text-body-secondary">Complete your profile to get the most out of Dandelion:</p>
+          <h2 class="onboarding-callout-title"><%= t('accounts.edit.thanks_for_interest', name: instance_variable_get("@#{r}").name) %></h2>
+          <p class="text-body-secondary"><%= t('accounts.edit.complete_profile') %></p>
         </div>
       </div>
       <% end %>
@@ -20,15 +20,14 @@
         <i class="bi bi-stars onboarding-callout-icon"></i>
         <div>
           <% if link_token_param %>
-            <h2 class="onboarding-callout-title">Welcome! You've just signed in for the first time and activated your Dandelion account.</h2>
+            <h2 class="onboarding-callout-title"><%= t('accounts.edit.welcome_first_sign_in') %></h2>
             <p class="text-body-secondary">
-              Your privacy is important to us. Choose what you share using the toggles on the right.<br>
-              On this page you can also make your profile private and visible only to you, or delete your account.
+              <%= t('accounts.edit.privacy_toggles_html') %>
             </p>
           <% else %>
-            <h2 class="onboarding-callout-title">Welcome to Dandelion!</h2>
+            <h2 class="onboarding-callout-title"><%= t('accounts.edit.welcome') %></h2>
             <p class="text-body-secondary">
-              Your privacy is important to us. Choose what you share using the toggles on the right.
+              <%= t('accounts.edit.privacy_toggles') %>
             </p>
           <% end %>
         </div>
@@ -52,9 +51,9 @@
     <%# Not sent with the form: the email is changed on its own tab, which asks for a sign in code %>
     <%= f.email_block :email, disabled: true %>
     <p class="field-note">
-      <a href="/accounts/email">Change email</a>
+      <a href="/accounts/email"><%= t('accounts.edit.change_email') %></a>
       <% if !@account.email_confirmed? %>
-        <span aria-hidden="true">&middot;</span> <a data-method="post" href="/confirm_email">Resend confirmation email</a>
+        <span aria-hidden="true">&middot;</span> <a data-method="post" href="/confirm_email"><%= t('accounts.edit.resend_confirmation') %></a>
       <% end %>
     </p>
     <div class="my-3">
@@ -72,7 +71,7 @@
     <%= f.text_block :location %>
     <% if @account.time_zone %>
       <p class="field-note">
-        Your time zone: <%= Time.zone.now.strftime('%Z') %> (UTC <%= Time.zone.now.formatted_offset %>)
+        <%= t('accounts.edit.time_zone', zone: Time.zone.now.strftime('%Z'), offset: Time.zone.now.formatted_offset) %>
       </p>
     <% end %>
     <% if @account.coordinates %>
@@ -108,7 +107,7 @@
     <% end %>
 
     <div class="mt-3">
-      <button class="btn btn-primary" type="submit">Save profile</button>
+      <button class="btn btn-primary" type="submit"><%= t('accounts.edit.save_profile') %></button>
     </div>
 
   <% end %>
