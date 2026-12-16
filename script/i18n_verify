@@ -101,7 +101,7 @@ CALL = /(?<![\w.:@$])t\(\s*(['"])([\w.]+)\1/
 
 # The template with each t(...) replaced by its English, in ERB (<%= t(...) %>) or in Ruby (link_to t(...), ...)
 def inline(source, problems)
-  source.gsub(/<%(=+)?(.*?)-?%>/m) do |tag|
+  source.gsub(/<%(=+)?(.*?)-?%>/m) do
     output = Regexp.last_match(1)
     ruby = Regexp.last_match(2)
     whole = ruby.strip.match?(/\At\(.*\)\z/m) && closing(ruby.strip, 1) == ruby.strip.length
