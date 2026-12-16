@@ -25,6 +25,8 @@ $(function () {
       // why, so nothing happens: the server says it's needed instead (a private session's How to book)
       textarea.removeAttribute('required')
       ClassicEditor.create(textarea, {
+        // The toolbar in the page's language (rake ckeditor:build). CKEditor calls European Portuguese pt
+        language: document.documentElement.lang === 'pt-PT' ? 'pt' : document.documentElement.lang,
         ui: {
           viewportOffset: { top: fixedHeaderHeight() }
         },
