@@ -20,6 +20,29 @@ const strings = (regex, parent) => {
   return parent ? `${parent} > ${literal}, ${parent} > ${template}` : `${literal}, ${template}`
 }
 
+// Text people read, handed to the page as a literal: a run of two letters in a row between tags (or the string's ends),
+// with no = " or / in it (so not a piece of a tag's attributes, a URL or a path), in a string given to what puts text
+// or HTML on the page, asks the viewer something or sets an attribute they read: on its own, or joined, chosen or
+// interpolated (TemplateElements), but not a call's argument there, like a t('key') call's key. append and its kin also
+// take FormData's and URLSearchParams' names, so only HTML with text in it counts there
+const readable = '/(^|>)[^<>="/]*[A-Za-z]{2}[^<>="/]*(<|$)/'
+const readableHtml = '/>[^<>="/]*[A-Za-z]{2}[^<>="/]*(<|$)|^[^<>="/]*[A-Za-z]{2}[^<>="/]*</'
+const literals = (regex, parent) => [
+  strings(regex, parent),
+  ...['BinaryExpression', 'ConditionalExpression', 'LogicalExpression'].map((expression) =>
+    `${parent} > ${expression} Literal[value=${regex}]:not(CallExpression > Literal), ${parent} > ${expression} TemplateElement[value.cooked=${regex}]`)
+]
+const untranslated = [
+  ...literals(readable, 'CallExpression[callee.property.name=/^(text|html|replaceWith)$/]'),
+  ...literals(readableHtml, 'CallExpression[callee.property.name=/^(append|prepend|before|after)$/]'),
+  ...literals(readable, 'CallExpression[callee.name=/^(alert|confirm|prompt)$/]'),
+  ...literals(readable, 'AssignmentExpression[left.property.name=/^(textContent|innerText|innerHTML|outerHTML|title|placeholder)$/]'),
+  // The value .attr('title', 'x') sets, not the attribute's name
+  ...['Literal', 'TemplateLiteral', 'BinaryExpression', 'ConditionalExpression', 'LogicalExpression'].map((value) =>
+    `CallExpression[callee.property.name='attr'][arguments.0.value=/^(title|placeholder|alt|aria-label|data-bs-title)$/] > ${value}.arguments:nth-child(2)`)
+    .flatMap((attrValue) => [`${attrValue}[value=${readable}]`, `${attrValue} Literal[value=${readable}]:not(CallExpression > Literal)`, `${attrValue} TemplateElement[value.cooked=${readable}]`])
+].join(', ')
+
 // Bootstrap 4 classes and attributes that Bootstrap 5 renamed or dropped, shared with DesignClasses
 const classCalls = 'CallExpression[callee.property.name=/^(addClass|removeClass|toggleClass)$/]'
 const bootstrap4 = [
@@ -109,6 +132,11 @@ const javascript = {
   }
 }
 
+const untranslatedText = {
+  selector: untranslated,
+  message: "Text people read comes from app/locale (AGENTS.md, Translation): t('key') for js.key in app/locale/en/js.yml, or <%== t('...').to_json %> in a template."
+}
+
 const rules = {
   // Top-level functions are shared with other scripts and inline <script>s, so only flag unused locals
   'no-unused-vars': ['error', { vars: 'local' }],
@@ -152,7 +180,8 @@ const rules = {
       selector: strings('/<select(?![^>]*(?<![\\w-])form-select(?![\\w-]))[^>]*>/'),
       message: 'Selects take form-select.'
     },
-    ...bootstrap4
+    ...bootstrap4,
+    untranslatedText
   ]
 }
 
@@ -192,5 +221,10 @@ export default [
     files: ['app/views/**/*.erb/*.js'],
     languageOptions: { ...javascript, globals: { ...javascript.globals, __erb: 'readonly' } },
     rules
+  },
+  {
+    // Only staff see these, so they stay in English (AGENTS.md, Translation), as erb_lint's UntranslatedText leaves them
+    files: ['app/views/dadmin/**/*.erb/*.js', 'app/views/design.erb/*.js'],
+    rules: { 'no-restricted-syntax': rules['no-restricted-syntax'].filter((rule) => rule !== untranslatedText) }
   }
 ]

@@ -52,8 +52,10 @@ es:
       apply: Solicitar
       confirm_not_robot: "Confirma que no eres un robot"
     mapplication:
+      return_to: "solicitudes"
       title_html: "Solicitud de %{link}"
     paused:
+      return_to: "solicitudes"
       title: Solicitudes pausadas
     pending:
       search_applicants: Buscar solicitantes

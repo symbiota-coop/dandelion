@@ -5,5 +5,5 @@
   <% end %>
 </span>
 <% form_tag "#{@activity.path}/activity_applications/#{@activity_application.id}/set_status", class: 'form-inline mt-1', style: 'display: inline' do %>
-  <%= select_tag :status, class: 'form-select mt-1 mt-lg-0', options: [''] + ActivityApplication.statuses, onchange: '$(this.form).submit()' %>
+  <%= select_tag :status, class: 'form-select mt-1 mt-lg-0', options: [''] + ActivityApplication.statuses.map { |status| [ActivityApplication.status_name(status), status] }, onchange: '$(this.form).submit()' %>
 <% end %>

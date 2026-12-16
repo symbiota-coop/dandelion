@@ -52,8 +52,10 @@ pt-PT:
       apply: Candidatar-se
       confirm_not_robot: "Confirme que não é um robô"
     mapplication:
+      return_to: "candidaturas"
       title_html: "Candidatura de %{link}"
     paused:
+      return_to: "candidaturas"
       title: Candidaturas em pausa
     pending:
       search_applicants: Pesquisar candidatos

@@ -1,6 +1,7 @@
 de:
   accounts:
     edit:
+      dietary_requirements_shown: "Wird in einer Zusammenkunft nur angezeigt, wenn Sie es dort teilen"
       signal_phone_hint: Geben Sie Ihre Telefonnummer mit Ländervorwahl (+) ein, um Bestellbestätigungen über Signal zu erhalten
       locale_hint: Leer lassen, um die Sprache Ihres Browsers zu verwenden
       thanks_for_interest: Vielen Dank für Ihr Interesse an %{name}!

@@ -92,9 +92,7 @@ fr:
       item_21_title: Fair source et données ouvertes
       item_21_desc: Notre code est fair source, et les événements sont publiés aussi sur ATProto.
     home_not_signed_in:
-      find_and_host: Trouvez et organisez des
-      regenerative: régénératifs
-      events_and_gatherings: événements et des rassemblements co-créés
+      strapline_html: "Trouvez et organisez des événements %{word}<br>et des rassemblements co-créés"
       learn_html: <a href="/docs/events#creating-an-event">Regardez la vidéo explicative d'une minute</a> ou <a href="/docs/gatherings">en savoir plus sur les rassemblements</a>
       list_an_event: Publier un événement
       features: Fonctionnalités
@@ -104,6 +102,7 @@ fr:
       all_birthdays_html: <a href="/birthdays">Tous les anniversaires &rarr;</a>
       ical_feed: Flux iCal
     referrals:
+      copied: "Copié  !"
       title: Récompenses de parrainage
       intro: Nous vous récompensons lorsque vous faites adopter Dandelion à des organisations !
       share: Partagez votre lien de parrainage ci-dessous et vous serez automatiquement crédité comme parrain (la raison pour laquelle une organisation a rejoint Dandelion). Les nouvelles organisations peuvent aussi vous sélectionner manuellement comme parrain dans les paramètres de l'organisation, sous « Tout le reste ».

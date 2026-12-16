@@ -20,6 +20,7 @@ de:
     banned_emails:
       intro: Verhindern Sie, dass die folgenden E-Mail-Adressen Tickets für Ihre Veranstaltungen kaufen. Eine E-Mail-Adresse pro Zeile.
     build:
+      set_up: "%{name} einrichten"
       need_support: Brauchen Sie Hilfe? Lesen Sie die Dokumentation
       tab_basics: Grundlagen
       tab_payments: Zahlungen
@@ -70,6 +71,7 @@ de:
     events:
       heading_html: Veranstaltungen von <a href="/o/%{slug}">%{name}</a>
     followers:
+      other: "Andere"
       search_people: Personen suchen
       monthly_donor: Monatliche Spende
       all: Alle

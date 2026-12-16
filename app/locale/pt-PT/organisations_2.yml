@@ -20,6 +20,7 @@ pt-PT:
     banned_emails:
       intro: Impeça os seguintes endereços de email de comprar bilhetes para os seus eventos. Um endereço de email por linha.
     build:
+      set_up: "Configurar %{name}"
       need_support: Precisa de ajuda? Consulte a documentação
       tab_basics: Básico
       tab_payments: Pagamentos
@@ -70,6 +71,7 @@ pt-PT:
     events:
       heading_html: Eventos de <a href="/o/%{slug}">%{name}</a>
     followers:
+      other: "Outro"
       search_people: Pesquisar pessoas
       monthly_donor: Doador mensal
       all: Todos

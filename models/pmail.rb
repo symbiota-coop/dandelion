@@ -167,21 +167,23 @@ class Pmail
     end
   end
 
+  # Why its recipients get it, for the footer (layouts/pmail.erb): a key of layouts.pmail.receiving_because and its values
   def reason
-    event_name = "#{organisation.name}'s event #{mailable.name}" if event_recipients?
+    event = { organisation: organisation.name, event: mailable.name } if event_recipients?
     case recipient_kind
-    when 'everyone' then "following #{organisation.name}"
-    when 'monthly_donors' then "a monthly donor of #{organisation.name}"
-    when 'not_monthly_donors' then "not a monthly donor of #{organisation.name}"
-    when 'facilitators' then "a facilitator at #{organisation.name}"
-    when 'activity' then "following #{organisation.name}'s activity #{mailable.name}"
-    when 'local_group' then "following #{organisation.name}'s local group #{mailable.name}"
-    when 'ticket_group' then ticket_group ? "in the #{ticket_group.name} ticket group for #{event_name}" : "in a ticket group for #{event_name}"
-    when 'ticket_type_waitlist' then ticket_type ? "on the #{ticket_type.name} waitlist for #{event_name}" : "on a ticket type waitlist for #{event_name}"
-    when 'all_ticket_type_waitlists' then "on a ticket type waitlist for #{event_name}"
-    when 'waitlist' then "on the waitlist for #{event_name}"
-    when 'event' then "attending #{event_name}"
+    when 'everyone', 'monthly_donors', 'not_monthly_donors', 'facilitators' then [recipient_kind, { organisation: organisation.name }]
+    when 'activity', 'local_group' then [recipient_kind, { organisation: organisation.name, name: mailable.name }]
+    when 'ticket_group' then ticket_group ? ['ticket_group', event.merge(name: ticket_group.name)] : ['any_ticket_group', event]
+    when 'ticket_type_waitlist' then ticket_type ? ['ticket_type_waitlist', event.merge(name: ticket_type.name)] : ['any_ticket_type_waitlist', event]
+    when 'all_ticket_type_waitlists' then ['any_ticket_type_waitlist', event]
+    when 'waitlist', 'event' then [recipient_kind, event]
     end
+  end
+
+  # The footer's sentence saying why, in the current language
+  def reason_text
+    key, values = reason
+    I18n.t("layouts.pmail.receiving_because.#{key}", **values) if key
   end
 
   def to
@@ -453,7 +455,7 @@ class Pmail
 
   def self.new_hints
     {
-      from: "In the form <em>Maria Sabina &lt;maria.sabina@#{ENV['DOMAIN']}&gt;</em>",
+      from: I18n.t('models.pmail.new_hint_from_html', domain: ENV['DOMAIN']),
       link_params: I18n.t('models.pmail.new_hint_link_params'),
       preview_text: I18n.t('models.pmail.new_hint_preview_text')
     }

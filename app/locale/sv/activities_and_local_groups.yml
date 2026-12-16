@@ -1,5 +1,7 @@
 sv:
   activities_and_local_groups:
+    _admins_box:
+      role: "administratör"
     _followers:
       search_people: Sök personer
       subscribed_to_mailer: Prenumererar på nyhetsbrev

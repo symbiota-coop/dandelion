@@ -63,6 +63,7 @@ de:
       title: Diese Veranstaltung wurde abgesagt
       see_other_html: <a href="%{path}">Weitere Veranstaltungen von %{name} ansehen</a>
     check_in:
+      loading_video: "Video wird geladen…"
       no_video: 🎥 Kein Zugriff auf den Videostream (bitte stellen Sie sicher, dass eine Webcam aktiviert ist)
       no_qr: Kein QR-Code erkannt.
       ticket_id: 'Ticket-ID:'

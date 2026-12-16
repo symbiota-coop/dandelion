@@ -2,6 +2,22 @@
 sv:
   js:
     app:
+      tables:
+        orderable: "Aktivera för att sortera"
+        orderable_reverse: "Aktivera för att vända sorteringen"
+        orderable_remove: "Aktivera för att ta bort sorteringen"
+        empty_table: "Det finns inga data i tabellen"
+        zero_records: "Inga matchande poster hittades"
+        search: "Sök:"
+        info: "Visar _START_ till _END_ av _TOTAL_ poster"
+        info_empty: "Visar 0 till 0 av 0 poster"
+        info_filtered: "(filtrerat från _MAX_ poster totalt)"
+        length_menu: "_MENU_ poster per sida"
+        loading: "Laddar..."
+        first: "Första"
+        last: "Sista"
+        next: "Nästa"
+        previous: "Föregående"
       starts: "Börjar %{day}"
       copied: "Kopierat!"
     calendar:
@@ -46,6 +62,44 @@ sv:
       switch_network: "Byt nätverk i din web3-plånbok till %{network}"
       connect_wallet: "Anslut din web3-plånbok"
     forms:
+      select:
+        input_too_short:
+          one: "Skriv %{count} tecken till"
+          other: "Skriv %{count} tecken till"
+        input_too_long:
+          one: "Ta bort %{count} tecken"
+          other: "Ta bort %{count} tecken"
+        maximum_selected:
+          one: "Du kan bara välja %{count} objekt"
+          other: "Du kan bara välja %{count} objekt"
+        no_results: "Inga resultat hittades"
+        searching: "Söker…"
+        loading_more: "Laddar fler resultat…"
+        error_loading: "Resultaten kunde inte laddas."
+        remove_all_items: "Ta bort alla objekt"
+        remove_item: "Ta bort objekt"
+        search: "Sök"
+      date_picker:
+        hour: "Timme"
+        minute: "Minut"
+        year: "År"
+        month: "Månad"
+        toggle_title: "Klicka för att växla"
+        scroll_title: "Scrolla för att öka"
+        week: "V"
+      colour_picker:
+        open: "Öppna färgväljaren"
+        close: "Stäng färgväljaren"
+        clear: "Rensa den valda färgen"
+        marker: "Mättnad: {s}. Ljusstyrka: {v}."
+        hue_slider: "Nyansreglage"
+        alpha_slider: "Opacitetsreglage"
+        input: "Fält för färgvärde"
+        format: "Färgformat"
+        swatch: "Färgprov"
+        instruction: "Väljare för mättnad och ljusstyrka. Använd piltangenterna upp, ned, vänster och höger för att välja."
+        clear_label: "Rensa"
+        close_label: "Stäng"
       file_too_large: "Filen är för stor, den största tillåtna filstorleken är 10 MB. Ändra storlek på den innan du laddar upp."
       copied: "Kopierat!"
     map:

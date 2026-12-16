@@ -1,6 +1,7 @@
 es:
   accounts:
     edit:
+      dietary_requirements_shown: "Solo se muestra en un encuentro si decides compartirlo allí"
       signal_phone_hint: Introduce tu número de teléfono con el prefijo +país para recibir las confirmaciones de pedido por Signal
       locale_hint: Déjalo en blanco para usar el idioma de tu navegador
       thanks_for_interest: ¡Gracias por tu interés en %{name}!

@@ -21,6 +21,13 @@ pt-PT:
       privacy_secret: Apenas por convite
       csv_export_subject: Exportação CSV do Dandelion
     activity_application:
+      statuses:
+        pending: "Pendente"
+        to_interview: "Para entrevista"
+        on_hold: "Em espera"
+        accepted: "Aceite"
+        rejected_to_contact: "Rejeitada, a contactar"
+        rejected_contacted: "Rejeitada, contactado"
       application_subject: Candidatura a %{activity_name}
       accepted_subject: Foi aceite em %{activity_name}
     carousel:
@@ -185,7 +192,31 @@ pt-PT:
       updated_event: '%{organisation_name} atualizou o evento %{event_name}'
       updated_event_with_when: '%{organisation_name} atualizou o evento %{event_name}, %{when}'
       updated_profile: '%{account_name} atualizou %{account_pronoun} perfil'
+    mapplication:
+      statuses:
+        pending: "Pendente"
+        accepted: "Aceite"
+        paused: "Em pausa"
     option:
+      # Each type within a sentence ("With %{option}")
+      types_in_sentence:
+        tier: "nível"
+        accommodation: "alojamento"
+        transport: "transporte"
+        food: "alimentação"
+        extra: "extra"
+      types:
+        tier: "Nível"
+        accommodation: "Alojamento"
+        transport: "Transporte"
+        food: "Alimentação"
+        extra: "Extra"
+      type_headings:
+        tier: "Níveis"
+        accommodation: "Alojamento"
+        transport: "Transporte"
+        food: "Alimentação"
+        extra: "Extras"
       label_split_cost: Dividir o custo entre os participantes
     optionship:
       option_is_full: está cheia
@@ -225,6 +256,7 @@ pt-PT:
     organisation_tier:
       label_gc_plan_id: ID do plano GoCardless
     pmail:
+      new_hint_from_html: "No formato <em>Maria Sabina &lt;maria.sabina@%{domain}&gt;</em>"
       to_option_is_not_permitted: não é permitida
       event_must_belong_to_the_same_organisation: tem de pertencer à mesma organização
       link_params_cannot_contain_spaces: não pode conter espaços
@@ -249,6 +281,8 @@ pt-PT:
     pmail_link:
       url_is_invalid: é inválido
       url_cannot_contain_a_link_token: não pode conter um token de ligação
+    private_session_vouch:
+      own_session: "não pode recomendar a sua própria sessão privada"
     private_session:
       duration_or_range_must_be_more_than_0_minutes: tem de ser superior a 0 minutos
       price_or_range_must_not_be_below_0: não pode ser inferior a 0
@@ -281,6 +315,8 @@ pt-PT:
       duration_label: '%{duration} min'
       group_size_label: Até %{max} pessoas
     shift:
+      title: "Turno de %{name} (%{rota})"
+      title_not_needed: "Turno de %{rota} (não necessário)"
       account_must_be_a_member_of_the_same: tem de ser membro do mesmo encontro
       label_rslot_id: Vaga
     spend:

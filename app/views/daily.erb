@@ -44,7 +44,7 @@
             <i class="bi bi-arrow-left"></i>
           </span>
         <% end %>
-        <span><%= @date.strftime('%A, %B %-d, %Y') %></span>
+        <span><%= I18n.l(@date, format: '%A, %B %-d, %Y') %></span>
         <% if (next_date = Daily.next_date(@date, location: @location)) %>
           <a href="<%= @daily_path %>?date=<%= next_date.strftime('%Y-%m-%d') %>" class="nav-arrow" title="<%= t('root.daily.next_edition') %>" data-bs-toggle="tooltip">
             <i class="bi bi-arrow-right"></i>

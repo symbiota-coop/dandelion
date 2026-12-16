@@ -1,5 +1,9 @@
 es:
   events:
+    _cohosts_box:
+      role: "coorganizador"
+    _facilitators_box:
+      role: "facilitador/a del evento"
     _add_event_session:
       session: Sesión %{number}
       add_to_calendar: Añadir la sesión %{number} al calendario

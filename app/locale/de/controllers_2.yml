@@ -1,6 +1,15 @@
 de:
   controllers:
     app:
+      adjectives:
+        - "beseelte"
+        - "regenerative"
+        - "metamoderne"
+        - "partizipative"
+        - "bewusste"
+        - "transformative"
+        - "ganzheitliche"
+        - "ethische"
       og_desc: Finden und veranstalten Sie %{adjectives} Veranstaltungen und gemeinsam gestaltete Zusammenkünfte
       upload_images_only: Es können nur Bilder hochgeladen werden
       upload_failed: Hochladen fehlgeschlagen

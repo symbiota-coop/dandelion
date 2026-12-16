@@ -19,7 +19,7 @@ end
 
 <% if commits.any? %>
   <% commits.group_by { |c| Time.iso8601(c['commit']['author']['date']).to_date }.each do |date, day_commits| %>
-    <h5 class="mt-4"><%= t('code.code.commits_on', date: date.strftime('%b %d, %Y')) %></h5>
+    <h5 class="mt-4"><%= t('code.code.commits_on', date: I18n.l(date, format: '%b %d, %Y')) %></h5>
     <div class="table-responsive">
       <table class="table table-sm">
         <tbody>

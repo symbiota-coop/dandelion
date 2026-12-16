@@ -59,7 +59,7 @@ Dandelion::App.helpers do
         ({ name: 'invitations' } if gathering_admin? || !gathering.hide_invitations),
         ({ name: 'actions', header: '' } if gathering_admin?)
       ]
-      columns.compact.map { |column| { header: column[:name].humanize, th: {} }.merge(column) }
+      columns.compact.map { |column| { header: column[:header] || t("helpers.gatherings_helper.columns.#{column[:name]}"), th: {} }.merge(column) }
     end
   end
 end

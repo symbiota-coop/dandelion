@@ -20,6 +20,7 @@ es:
     banned_emails:
       intro: Impide que las siguientes direcciones de email compren entradas para tus eventos. Una dirección de email por línea.
     build:
+      set_up: "Configurar %{name}"
       need_support: "¿Necesitas ayuda? Consulta la documentación"
       tab_basics: Básicos
       tab_payments: Pagos
@@ -70,6 +71,7 @@ es:
     events:
       heading_html: Eventos de <a href="/o/%{slug}">%{name}</a>
     followers:
+      other: "Otro"
       search_people: Buscar personas
       monthly_donor: Donante mensual
       all: Todos

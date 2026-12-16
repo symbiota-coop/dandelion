@@ -3,6 +3,21 @@ if (window.DataTable) {
   ['num', 'num-fmt', 'html-num', 'html-num-fmt', 'date'].forEach(function (type) {
     DataTable.type(type, 'className', '')
   })
+  // in the page's language (js.app.tables)
+  $.extend(true, DataTable.defaults, {
+    language: {
+      aria: { orderable: t('app.tables.orderable'), orderableReverse: t('app.tables.orderable_reverse'), orderableRemove: t('app.tables.orderable_remove') },
+      emptyTable: t('app.tables.empty_table'),
+      zeroRecords: t('app.tables.zero_records'),
+      search: t('app.tables.search'),
+      info: t('app.tables.info'),
+      infoEmpty: t('app.tables.info_empty'),
+      infoFiltered: t('app.tables.info_filtered'),
+      lengthMenu: t('app.tables.length_menu'),
+      loadingRecords: t('app.tables.loading'),
+      paginate: { first: t('app.tables.first'), last: t('app.tables.last'), next: t('app.tables.next'), previous: t('app.tables.previous') }
+    }
+  })
 }
 
 // Generated avatars (.avatar-initials, app.css) take the theme behind them once their stencil has loaded, so they start
@@ -28,22 +43,40 @@ function localTimeFormat (options) {
   }
 }
 const localTimeParts = localTimeFormat({
-  weekday: 'short', day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true, timeZoneName: 'longOffset'
+  weekday: 'short', day: 'numeric', month: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', hourCycle: 'h23', timeZoneName: 'longOffset'
 })
 const localTimeZoneName = localTimeFormat({ timeZoneName: 'short' })
+const localWeekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+
+// A date in one of the page's language's formats (dandelion_dates and date in its dates.yml), as LocaleDates.date does
+function localDate (format, parts) {
+  const names = window.translations.date
+  const formats = window.translations.dandelion_dates
+  const suffix = [11, 12, 13].includes(parts.day % 100) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[parts.day % 10] || 'th')
+  const pattern = format === 'month_year' ? names.formats.month_year : formats[format]
+  return pattern.replace('%{day}', formats.ordinal_days ? parts.day + suffix : parts.day).replace(/%([abBY])/g, function (_, code) {
+    return { a: names.abbr_day_names[parts.weekday], b: names.abbr_month_names[parts.month], B: names.month_names[parts.month], Y: parts.year }[code]
+  })
+}
+
+// 2pm, 2:30pm, or 14 Uhr, 14:30, as LocaleDates.clock does without zero minutes
+function localClock (parts) {
+  const minutes = parts.minute === '00' ? '' : ':' + parts.minute
+  if (window.translations.dandelion_dates.twelve_hour) return `${parts.hour % 12 || 12}${minutes}${parts.hour < 12 ? 'am' : 'pm'}`
+  return minutes ? `${parts.hour}${minutes}` : window.translations.dandelion_dates.on_the_hour.replace('%{hour}', parts.hour)
+}
 
 function localTimeOf (iso) {
   const date = new Date(iso)
-  const parts = Object.fromEntries(localTimeParts.formatToParts(date).map(part => [part.type, part.value]))
-  const day = Number(parts.day)
-  const suffix = [11, 12, 13].includes(day % 100) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[day % 10] || 'th')
-  const offset = parts.timeZoneName.replace('GMT', '') || '+00:00'
+  const raw = Object.fromEntries(localTimeParts.formatToParts(date).map(part => [part.type, part.value]))
+  const parts = { weekday: localWeekdays.indexOf(raw.weekday), day: Number(raw.day), month: Number(raw.month), year: raw.year, hour: Number(raw.hour), minute: raw.minute }
+  const offset = raw.timeZoneName.replace('GMT', '') || '+00:00'
   const name = localTimeZoneName.formatToParts(date).find(part => part.type === 'timeZoneName').value
   return {
-    date: `${parts.weekday} ${day}${suffix} ${parts.month.slice(0, 3)} ${parts.year}`,
-    day: `${parts.weekday} ${day}${suffix} ${parts.month}`,
-    month: `${parts.month.slice(0, 3)} ${parts.year}`,
-    time: `${parts.hour}${parts.minute === '00' ? '' : ':' + parts.minute}${parts.dayPeriod.toLowerCase()}`,
+    date: localDate('default', parts),
+    day: localDate('no_year', parts),
+    month: localDate('month_year', parts),
+    time: localClock(parts),
     // Ruby's %Z, where the browser has a name for the zone rather than an offset
     zone: `${/^[A-Z]+$/.test(name) ? name + ' ' : ''}(UTC ${offset})`
   }

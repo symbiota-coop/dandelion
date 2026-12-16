@@ -2,6 +2,22 @@
 de:
   js:
     app:
+      tables:
+        orderable: "Zum Sortieren aktivieren"
+        orderable_reverse: "Zum Umkehren der Sortierung aktivieren"
+        orderable_remove: "Zum Aufheben der Sortierung aktivieren"
+        empty_table: "Keine Daten in der Tabelle"
+        zero_records: "Keine passenden Einträge gefunden"
+        search: "Suchen:"
+        info: "_START_ bis _END_ von _TOTAL_ Einträgen"
+        info_empty: "0 bis 0 von 0 Einträgen"
+        info_filtered: "(gefiltert aus _MAX_ Einträgen)"
+        length_menu: "_MENU_ Einträge pro Seite"
+        loading: "Wird geladen..."
+        first: "Erste"
+        last: "Letzte"
+        next: "Weiter"
+        previous: "Zurück"
       starts: "Beginnt %{day}"
       copied: "Kopiert!"
     calendar:
@@ -46,6 +62,44 @@ de:
       switch_network: "Bitte wechseln Sie das Netzwerk Ihrer Web3-Wallet zu %{network}"
       connect_wallet: "Verbinden Sie Ihre Web3-Wallet"
     forms:
+      select:
+        input_too_short:
+          one: "Bitte geben Sie %{count} weiteres Zeichen ein"
+          other: "Bitte geben Sie %{count} weitere Zeichen ein"
+        input_too_long:
+          one: "Bitte löschen Sie %{count} Zeichen"
+          other: "Bitte löschen Sie %{count} Zeichen"
+        maximum_selected:
+          one: "Sie können nur %{count} Element auswählen"
+          other: "Sie können nur %{count} Elemente auswählen"
+        no_results: "Keine Ergebnisse gefunden"
+        searching: "Suche läuft…"
+        loading_more: "Weitere Ergebnisse werden geladen…"
+        error_loading: "Die Ergebnisse konnten nicht geladen werden."
+        remove_all_items: "Alle Elemente entfernen"
+        remove_item: "Element entfernen"
+        search: "Suchen"
+      date_picker:
+        hour: "Stunde"
+        minute: "Minute"
+        year: "Jahr"
+        month: "Monat"
+        toggle_title: "Zum Umschalten klicken"
+        scroll_title: "Zum Erhöhen scrollen"
+        week: "KW"
+      colour_picker:
+        open: "Farbauswahl öffnen"
+        close: "Farbauswahl schließen"
+        clear: "Ausgewählte Farbe entfernen"
+        marker: "Sättigung: {s}. Helligkeit: {v}."
+        hue_slider: "Farbton-Regler"
+        alpha_slider: "Deckkraft-Regler"
+        input: "Farbwert-Feld"
+        format: "Farbformat"
+        swatch: "Farbfeld"
+        instruction: "Auswahl von Sättigung und Helligkeit. Mit den Pfeiltasten nach oben, unten, links und rechts auswählen."
+        clear_label: "Entfernen"
+        close_label: "Schließen"
       file_too_large: "Diese Datei ist zu groß, die maximale Dateigröße beträgt 10 MB. Bitte verkleinern Sie sie vor dem Hochladen."
       copied: "Kopiert!"
     map:

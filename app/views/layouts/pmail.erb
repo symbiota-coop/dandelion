@@ -61,7 +61,7 @@
         <a href="<%= ENV['BASE_URI'] %>/accounts/edit?account_id=%recipient.id%">%recipient.view_or_activate%</a>
       </span>
       <br>
-      <%= t('layouts.pmail.receiving_because', reason: pmail.reason) %>
+      <%= pmail.reason_text %>
       <span class="%recipient.footer_class%">
         <br>
         <a href="<%= ENV['BASE_URI'] %>/accounts/subscriptions?account_id=%recipient.id%"><%= t('layouts.pmail.manage_notifications') %></a>

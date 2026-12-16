@@ -1,6 +1,15 @@
 es:
   controllers:
     app:
+      adjectives:
+        - "con alma"
+        - "regenerativos"
+        - "metamodernos"
+        - "participativos"
+        - "conscientes"
+        - "transformadores"
+        - "holísticos"
+        - "éticos"
       og_desc: Encuentra y organiza eventos %{adjectives} y encuentros cocreados
       upload_images_only: Solo se pueden subir imágenes
       upload_failed: Error al subir el archivo

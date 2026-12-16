@@ -21,6 +21,13 @@ de:
       privacy_secret: Nur auf Einladung
       csv_export_subject: Dandelion-CSV-Export
     activity_application:
+      statuses:
+        pending: "Ausstehend"
+        to_interview: "Zum Gespräch einladen"
+        on_hold: "Zurückgestellt"
+        accepted: "Angenommen"
+        rejected_to_contact: "Abgelehnt, zu benachrichtigen"
+        rejected_contacted: "Abgelehnt, benachrichtigt"
       application_subject: Bewerbung für %{activity_name}
       accepted_subject: Sie wurden für %{activity_name} angenommen
     carousel:
@@ -185,7 +192,31 @@ de:
       updated_event: '%{organisation_name} hat die Veranstaltung %{event_name} aktualisiert'
       updated_event_with_when: '%{organisation_name} hat die Veranstaltung %{event_name} aktualisiert, %{when}'
       updated_profile: '%{account_name} hat %{account_pronoun} Profil aktualisiert'
+    mapplication:
+      statuses:
+        pending: "Ausstehend"
+        accepted: "Angenommen"
+        paused: "Pausiert"
     option:
+      # Each type within a sentence ("With %{option}")
+      types_in_sentence:
+        tier: "Stufe"
+        accommodation: "Unterkunft"
+        transport: "Transport"
+        food: "Verpflegung"
+        extra: "Extra"
+      types:
+        tier: "Stufe"
+        accommodation: "Unterkunft"
+        transport: "Transport"
+        food: "Verpflegung"
+        extra: "Extra"
+      type_headings:
+        tier: "Stufen"
+        accommodation: "Unterkunft"
+        transport: "Transport"
+        food: "Verpflegung"
+        extra: "Extras"
       label_split_cost: Kosten auf die Teilnehmenden aufteilen
     optionship:
       option_is_full: ist voll
@@ -225,6 +256,7 @@ de:
     organisation_tier:
       label_gc_plan_id: GoCardless-Plan-ID
     pmail:
+      new_hint_from_html: "In der Form <em>Maria Sabina &lt;maria.sabina@%{domain}&gt;</em>"
       to_option_is_not_permitted: ist nicht zulässig
       event_must_belong_to_the_same_organisation: muss zur selben Organisation gehören
       link_params_cannot_contain_spaces: darf keine Leerzeichen enthalten
@@ -249,6 +281,8 @@ de:
     pmail_link:
       url_is_invalid: ist ungültig
       url_cannot_contain_a_link_token: darf kein Link-Token enthalten
+    private_session_vouch:
+      own_session: "kann die eigene Einzelsitzung nicht empfehlen"
     private_session:
       duration_or_range_must_be_more_than_0_minutes: muss mehr als 0 Minuten betragen
       price_or_range_must_not_be_below_0: darf nicht unter 0 liegen
@@ -281,6 +315,8 @@ de:
       duration_label: '%{duration} Min.'
       group_size_label: Bis zu %{max} Personen
     shift:
+      title: "Schicht von %{name} (%{rota})"
+      title_not_needed: "Schicht (%{rota}, nicht benötigt)"
       account_must_be_a_member_of_the_same: muss Mitglied derselben Zusammenkunft sein
       label_rslot_id: Slot
     spend:

@@ -178,7 +178,7 @@ class PmailsTest < ActiveSupport::TestCase
     pmail.reload
 
     assert_equal "ticket_group:#{ticket_group_id}", pmail.to_selected
-    assert_equal "in a ticket group for #{@organisation.name}'s event #{@event.name}", pmail.reason
+    assert_equal "You're receiving this email because you're in a ticket group for #{@organisation.name}'s event #{@event.name}", pmail.reason_text
     assert_empty pmail.to.pluck(:id)
     assert_empty pmail.event_emails
     assert_equal 0, pmail.send_count
@@ -241,12 +241,12 @@ class PmailsTest < ActiveSupport::TestCase
     weekend_pmail = FactoryBot.create(:pmail, organisation: @organisation, account: @account, to_option: "ticket_type_waitlist:#{weekend.id}")
     assert_equal [weekend_waiter.id, both_waiter.id].sort, weekend_pmail.to.pluck(:id).sort
     assert_equal 2, weekend_pmail.send_count
-    assert_equal "on the Weekend waitlist for #{@organisation.name}'s event #{@event.name}", weekend_pmail.reason
+    assert_equal "You're receiving this email because you're on the Weekend waitlist for #{@organisation.name}'s event #{@event.name}", weekend_pmail.reason_text
 
     all_pmail = FactoryBot.create(:pmail, organisation: @organisation, account: @account, to_option: "all_ticket_type_waitlists:#{@event.id}")
     assert_equal [weekend_waiter.id, day_waiter.id, both_waiter.id].sort, all_pmail.to.pluck(:id).sort
     assert_equal 3, all_pmail.send_count
-    assert_equal "on a ticket type waitlist for #{@organisation.name}'s event #{@event.name}", all_pmail.reason
+    assert_equal "You're receiving this email because you're on a ticket type waitlist for #{@organisation.name}'s event #{@event.name}", all_pmail.reason_text
   end
 
   test 'ticket type waitlist pmail does not fall back to event recipients when ticket type is deleted' do
@@ -267,7 +267,7 @@ class PmailsTest < ActiveSupport::TestCase
     pmail.reload
 
     assert_equal "ticket_type_waitlist:#{ticket_type_id}", pmail.to_selected
-    assert_equal "on a ticket type waitlist for #{@organisation.name}'s event #{@event.name}", pmail.reason
+    assert_equal "You're receiving this email because you're on a ticket type waitlist for #{@organisation.name}'s event #{@event.name}", pmail.reason_text
     assert_empty pmail.to.pluck(:id)
     assert_equal 0, pmail.send_count
 

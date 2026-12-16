@@ -14,7 +14,7 @@
   <% Option.types.each { |type| next unless (options = @gathering.options.includes(optionships: :account).and(type: type)).exists? %>
   <tr class="bg-white">
     <td colspan="5">
-      <h3 class="mb-0"><i class="bi <%= Option.icon(type) %>"></i> <%= %w[Tier Extra].include?(type) ? type.pluralize : type %></h3>
+      <h3 class="mb-0"><i class="bi <%= Option.icon(type) %>"></i> <%= Option.type_heading(type) %></h3>
     </td>
   </tr>
   <% options.order('order asc, cost asc, name asc').each { |option| %>

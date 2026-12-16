@@ -21,6 +21,13 @@ sv:
       privacy_secret: Endast med inbjudan
       csv_export_subject: CSV-export från Dandelion
     activity_application:
+      statuses:
+        pending: "Väntar"
+        to_interview: "Ska intervjuas"
+        on_hold: "Pausad"
+        accepted: "Godkänd"
+        rejected_to_contact: "Avslagen, ska kontaktas"
+        rejected_contacted: "Avslagen, kontaktad"
       application_subject: Ansökan till %{activity_name}
       accepted_subject: Du har blivit antagen till %{activity_name}
     carousel:
@@ -185,7 +192,31 @@ sv:
       updated_event: '%{organisation_name} uppdaterade evenemanget %{event_name}'
       updated_event_with_when: '%{organisation_name} uppdaterade evenemanget %{event_name}, %{when}'
       updated_profile: '%{account_name} uppdaterade %{account_pronoun} profil'
+    mapplication:
+      statuses:
+        pending: "Väntar"
+        accepted: "Godkänd"
+        paused: "Pausad"
     option:
+      # Each type within a sentence ("With %{option}")
+      types_in_sentence:
+        tier: "nivå"
+        accommodation: "boende"
+        transport: "transport"
+        food: "mat"
+        extra: "extra"
+      types:
+        tier: "Nivå"
+        accommodation: "Boende"
+        transport: "Transport"
+        food: "Mat"
+        extra: "Extra"
+      type_headings:
+        tier: "Nivåer"
+        accommodation: "Boende"
+        transport: "Transport"
+        food: "Mat"
+        extra: "Extra"
       label_split_cost: Dela kostnaden mellan deltagarna
     optionship:
       option_is_full: är full
@@ -213,6 +244,7 @@ sv:
     organisation_tier:
       label_gc_plan_id: GoCardless-plan-ID
     pmail:
+      new_hint_from_html: "I formatet <em>Maria Sabina &lt;maria.sabina@%{domain}&gt;</em>"
       to_option_is_not_permitted: är inte tillåtet
       event_must_belong_to_the_same_organisation: måste tillhöra samma organisation
       link_params_cannot_contain_spaces: får inte innehålla mellanslag
@@ -234,6 +266,8 @@ sv:
     pmail_link:
       url_is_invalid: är ogiltig
       url_cannot_contain_a_link_token: får inte innehålla en länktoken
+    private_session_vouch:
+      own_session: "kan inte rekommendera sin egen privata session"
     private_session:
       duration_or_range_must_be_more_than_0_minutes: måste vara mer än 0 minuter
       price_or_range_must_not_be_below_0: får inte vara under 0
@@ -266,6 +300,8 @@ sv:
       duration_label: '%{duration} min'
       group_size_label: Upp till %{max} personer
     shift:
+      title: "%{name}s pass (%{rota})"
+      title_not_needed: "Pass i %{rota} (behövs inte)"
       account_must_be_a_member_of_the_same: måste vara medlem i samma sammankomst
       label_rslot_id: Tidslucka
     spend:

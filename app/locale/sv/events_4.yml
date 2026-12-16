@@ -63,6 +63,7 @@ sv:
       title: Det här evenemanget har ställts in
       see_other_html: <a href="%{path}">Se andra evenemang från %{name}</a>
     check_in:
+      loading_video: "Laddar video…"
       no_video: 🎥 Det går inte att komma åt videoströmmen (kontrollera att du har en webbkamera aktiverad)
       no_qr: Ingen QR-kod hittades.
       ticket_id: 'Biljett-ID:'

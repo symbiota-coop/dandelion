@@ -1,6 +1,18 @@
 pt-PT:
   helpers:
     gatherings_helper:
+      columns:
+        name: "Nome"
+        following: "Segue"
+        proposed_by: "Proposto por"
+        accepted_at: "Aceite em"
+        suggested_magic_number: "Número mágico sugerido"
+        tickets: "Bilhetes"
+        choices: "Escolhas"
+        requested_contribution: "Contribuição pedida"
+        paid: "Pago"
+        shifts: "Turnos"
+        invitations: "Convites"
       processed_via_dandelion: "(%{amount} processados através do Dandelion)"
     access_control:
       no_access: Não tem acesso a essa página

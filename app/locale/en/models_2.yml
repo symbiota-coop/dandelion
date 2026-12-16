@@ -1,6 +1,29 @@
 en:
   models:
     account_fields:
+      genders:
+        woman: "Woman"
+        man: "Man"
+        agender: "Agender"
+        androgynous: "Androgynous"
+        bigender: "Bigender"
+        cis_man: "Cis Man"
+        cis_woman: "Cis Woman"
+        genderfluid: "Genderfluid"
+        genderqueer: "Genderqueer"
+        gender_nonconforming: "Gender Nonconforming"
+        hijra: "Hijra"
+        intersex: "Intersex"
+        non_binary: "Non-binary"
+        other: "Other"
+        pangender: "Pangender"
+        transfeminine: "Transfeminine"
+        transgender: "Transgender"
+        transmasculine: "Transmasculine"
+        transsexual: "Transsexual"
+        trans_man: "Trans Man"
+        trans_woman: "Trans Woman"
+        two_spirit: "Two Spirit"
       attribute_names:
         name: "Full name"
         image: "Photo"

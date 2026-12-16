@@ -52,8 +52,10 @@ en:
       apply: Apply
       confirm_not_robot: "Please confirm you are not a robot"
     mapplication:
+      return_to: "applications"
       title_html: "%{link}'s application"
     paused:
+      return_to: "applications"
       title: Paused applications
     pending:
       search_applicants: Search applicants

@@ -2,6 +2,22 @@
 es:
   js:
     app:
+      tables:
+        orderable: "Activar para ordenar"
+        orderable_reverse: "Activar para invertir el orden"
+        orderable_remove: "Activar para quitar el orden"
+        empty_table: "No hay datos en la tabla"
+        zero_records: "No se encontraron registros"
+        search: "Buscar:"
+        info: "Mostrando _START_ a _END_ de _TOTAL_ registros"
+        info_empty: "Mostrando 0 a 0 de 0 registros"
+        info_filtered: "(filtrado de _MAX_ registros en total)"
+        length_menu: "_MENU_ registros por página"
+        loading: "Cargando..."
+        first: "Primera"
+        last: "Última"
+        next: "Siguiente"
+        previous: "Anterior"
       starts: "Empieza %{day}"
       copied: "¡Copiado!"
     calendar:
@@ -46,6 +62,44 @@ es:
       switch_network: "Cambia la red de tu monedero web3 a %{network}"
       connect_wallet: "Conecta tu monedero web3"
     forms:
+      select:
+        input_too_short:
+          one: "Escribe %{count} carácter más"
+          other: "Escribe %{count} caracteres más"
+        input_too_long:
+          one: "Borra %{count} carácter"
+          other: "Borra %{count} caracteres"
+        maximum_selected:
+          one: "Solo puedes seleccionar %{count} elemento"
+          other: "Solo puedes seleccionar %{count} elementos"
+        no_results: "No se encontraron resultados"
+        searching: "Buscando…"
+        loading_more: "Cargando más resultados…"
+        error_loading: "No se pudieron cargar los resultados."
+        remove_all_items: "Quitar todos los elementos"
+        remove_item: "Quitar elemento"
+        search: "Buscar"
+      date_picker:
+        hour: "Hora"
+        minute: "Minuto"
+        year: "Año"
+        month: "Mes"
+        toggle_title: "Haz clic para cambiar"
+        scroll_title: "Desplázate para aumentar"
+        week: "Sem"
+      colour_picker:
+        open: "Abrir selector de color"
+        close: "Cerrar selector de color"
+        clear: "Borrar el color seleccionado"
+        marker: "Saturación: {s}. Brillo: {v}."
+        hue_slider: "Control de tono"
+        alpha_slider: "Control de opacidad"
+        input: "Campo del valor del color"
+        format: "Formato de color"
+        swatch: "Muestra de color"
+        instruction: "Selector de saturación y brillo. Usa las flechas arriba, abajo, izquierda y derecha para seleccionar."
+        clear_label: "Borrar"
+        close_label: "Cerrar"
       file_too_large: "Ese archivo es demasiado grande: el tamaño máximo es de 10 MB. Redúcelo antes de subirlo."
       copied: "¡Copiado!"
     map:

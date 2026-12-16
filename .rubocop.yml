@@ -248,3 +248,16 @@ Dandelion/Redcarpet:
 Dandelion/EscapedLineBreaks:
   Exclude:
     - lib/mail/email_helper.rb
+# UI text comes from app/locale; tests, tasks and pages only staff see stay in English
+Dandelion/UntranslatedString:
+  Include:
+    - app/**/*.rb
+    - app/**/*.erb
+    - models/**/*.rb
+    - lib/**/*.rb
+  Exclude:
+    - app/controllers/dadmin.rb
+    - app/controllers/stats.rb
+    - app/views/dadmin/**/*
+    - app/views/stats/**/*
+    - app/views/design.erb

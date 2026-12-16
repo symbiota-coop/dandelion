@@ -92,9 +92,7 @@ en:
       item_21_title: Fair source & open data
       item_21_desc: Our code is fair source, and events are cross-posted to ATProto.
     home_not_signed_in:
-      find_and_host: Find and host
-      regenerative: regenerative
-      events_and_gatherings: events and co-created gatherings
+      strapline_html: "Find and host %{word}<br>events and co-created gatherings"
       learn_html: <a href="/docs/events#creating-an-event">Watch the 1-minute how-to video</a> or <a href="/docs/gatherings">learn more about Gatherings</a>
       list_an_event: List an event
       features: Features
@@ -104,6 +102,7 @@ en:
       all_birthdays_html: <a href="/birthdays">All birthdays &rarr;</a>
       ical_feed: iCal feed
     referrals:
+      copied: "Copied!"
       title: Referral rewards
       intro: We'll reward you for getting organisations to start using Dandelion!
       share: Share your referral link below and you'll be automatically credited as the referrer (the reason an organisation joined Dandelion). Alternatively, new organisations can manually select you as their referrer in organisation settings under 'Everything else'.

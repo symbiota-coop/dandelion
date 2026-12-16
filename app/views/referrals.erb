@@ -34,7 +34,7 @@
       navigator.clipboard.writeText($(this).data('url')).then(() => {
         const btn = $(this);
         const original = btn.html();
-        btn.html('<i class="bi bi-clipboard-check"></i> Copied!');
+        btn.html('<i class="bi bi-clipboard-check"></i> ').append(document.createTextNode(<%== t('root.referrals.copied').to_json %>));
         setTimeout(() => btn.html(original), 2000);
       });
     });

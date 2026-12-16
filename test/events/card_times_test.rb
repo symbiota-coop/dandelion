@@ -57,6 +57,21 @@ class EventCardTimesTest < ActiveSupport::TestCase
     assert page.has_no_content?(when_text(@event, 'America/New_York'))
   end
 
+  test "an online event's card shows its times in the page's language, written in the browser from the cached fragment" do
+    start = Time.utc(Time.now.year + 1, 1, 15, 18)
+    create_event(location: 'Online', start_time: start, end_time: start + 2.hours)
+    account = account_in('Asia/Tokyo')
+    account.set(locale: 'de')
+    german = I18n.with_locale(:de) { when_text(@event, 'Asia/Tokyo') }
+    # Day and month names, and a 24-hour clock with "Uhr" on the hour, where English has ordinals and pm
+    assert_match(/\A[A-Z][a-z]+, \d+\. [A-Z][a-zä]+\.? \d{4}, 3 Uhr – 5 Uhr\z/, german)
+
+    sign_in(account)
+    visit "/o/#{@organisation.slug}/events"
+    assert page.has_content?(german)
+    assert page.has_no_css?('[data-local-time]')
+  end
+
   test "an online event's carousel card shows its date and tooltip in the browser's zone" do
     start = Time.utc(Time.now.year + 1, 1, 15, 23, 30)
     create_event_with_image(location: 'Online', start_time: start, end_time: start + 1.hour)

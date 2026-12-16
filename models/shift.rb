@@ -45,7 +45,7 @@ class Shift
 
   # A shift marked not needed has no one in it
   def title
-    account ? "#{account.name}'s #{rota.name} shift" : "#{rota.name} shift (not needed)"
+    account ? I18n.t('models.shift.title', name: account.name, rota: rota.name) : I18n.t('models.shift.title_not_needed', rota: rota.name)
   end
 
   def circle

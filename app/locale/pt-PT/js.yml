@@ -2,6 +2,22 @@
 pt-PT:
   js:
     app:
+      tables:
+        orderable: "Ativar para ordenar"
+        orderable_reverse: "Ativar para inverter a ordem"
+        orderable_remove: "Ativar para remover a ordem"
+        empty_table: "Não há dados na tabela"
+        zero_records: "Não foram encontrados registos"
+        search: "Pesquisar:"
+        info: "A mostrar _START_ a _END_ de _TOTAL_ registos"
+        info_empty: "A mostrar 0 a 0 de 0 registos"
+        info_filtered: "(filtrado de _MAX_ registos no total)"
+        length_menu: "_MENU_ registos por página"
+        loading: "A carregar..."
+        first: "Primeira"
+        last: "Última"
+        next: "Seguinte"
+        previous: "Anterior"
       starts: "Começa %{day}"
       copied: "Copiado!"
     calendar:
@@ -46,6 +62,44 @@ pt-PT:
       switch_network: "Mude a rede da sua carteira web3 para %{network}"
       connect_wallet: "Ligue a sua carteira web3"
     forms:
+      select:
+        input_too_short:
+          one: "Escreva mais %{count} carácter"
+          other: "Escreva mais %{count} caracteres"
+        input_too_long:
+          one: "Apague %{count} carácter"
+          other: "Apague %{count} caracteres"
+        maximum_selected:
+          one: "Só pode selecionar %{count} item"
+          other: "Só pode selecionar %{count} itens"
+        no_results: "Sem resultados"
+        searching: "A pesquisar…"
+        loading_more: "A carregar mais resultados…"
+        error_loading: "Não foi possível carregar os resultados."
+        remove_all_items: "Remover todos os itens"
+        remove_item: "Remover item"
+        search: "Pesquisar"
+      date_picker:
+        hour: "Hora"
+        minute: "Minuto"
+        year: "Ano"
+        month: "Mês"
+        toggle_title: "Clique para alternar"
+        scroll_title: "Deslize para aumentar"
+        week: "Sem"
+      colour_picker:
+        open: "Abrir seletor de cor"
+        close: "Fechar seletor de cor"
+        clear: "Limpar a cor selecionada"
+        marker: "Saturação: {s}. Brilho: {v}."
+        hue_slider: "Controlo de matiz"
+        alpha_slider: "Controlo de opacidade"
+        input: "Campo do valor da cor"
+        format: "Formato da cor"
+        swatch: "Amostra de cor"
+        instruction: "Seletor de saturação e brilho. Use as setas para cima, baixo, esquerda e direita para selecionar."
+        clear_label: "Limpar"
+        close_label: "Fechar"
       file_too_large: "Esse ficheiro é demasiado grande, o tamanho máximo é 10MB. Redimensione-o antes de o carregar."
       copied: "Copiado!"
     map:

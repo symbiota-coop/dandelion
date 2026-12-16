@@ -52,8 +52,10 @@ sv:
       apply: Ansök
       confirm_not_robot: "Bekräfta att du inte är en robot"
     mapplication:
+      return_to: "ansökningar"
       title_html: "%{link}s ansökan"
     paused:
+      return_to: "ansökningar"
       title: Pausade ansökningar
     pending:
       search_applicants: Sök sökande

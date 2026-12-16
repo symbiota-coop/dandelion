@@ -215,7 +215,7 @@ module Padrino
         # Buttons
 
         def submit_block(button_text: nil, destroy_url: nil, container_class: nil, div_class: nil, disabled: false)
-          button_text ||= (object.new_record? ? I18n.t('lib.form_builder.create', thing: model.to_s.underscore.humanize.downcase) : I18n.t('lib.form_builder.update', thing: model.to_s.underscore.humanize.downcase))
+          button_text ||= (object.new_record? ? I18n.t('lib.form_builder.create', thing: thing) : I18n.t('lib.form_builder.update', thing: thing))
           disabled_attr = disabled ? ' disabled="disabled"' : ''
           disabled_class = disabled ? ' disabled' : ''
           content = %(
@@ -223,7 +223,7 @@ module Padrino
               <div class="#{div_class}">
                 <button class="btn btn-primary" type="submit"#{disabled_attr}>#{button_text}</button> )
           if !object.new_record? && destroy_url
-            content << %(<a class="btn btn-danger#{disabled_class}" data-method="post" data-confirm="#{I18n.t('lib.form_builder.confirm_delete', thing: model.to_s.underscore.humanize.downcase)}" href="#{destroy_url}"#{disabled_attr}>#{I18n.t('lib.form_builder.delete')}</a>)
+            content << %(<a class="btn btn-danger#{disabled_class}" data-method="post" data-confirm="#{I18n.t('lib.form_builder.confirm_delete', thing: thing)}" href="#{destroy_url}"#{disabled_attr}>#{I18n.t('lib.form_builder.delete')}</a>)
           end
           content << %(
               </div>
@@ -305,6 +305,11 @@ module Padrino
 
         def model
           object.class
+        end
+
+        # The model's name in the page's language, for its form's buttons
+        def thing
+          I18n.t(model.to_s.underscore, scope: 'lib.form_builder.things', default: model.to_s.underscore.humanize.downcase)
         end
 
         def model_required(fieldname)

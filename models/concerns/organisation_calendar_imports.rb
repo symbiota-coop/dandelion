@@ -356,7 +356,7 @@ module OrganisationCalendarImports
   end
 
   def calendar_import_event_error(event)
-    start = event.start_time&.in_time_zone(time_zone || ENV['DEFAULT_TIME_ZONE'])&.strftime('%-d %b %Y %H:%M')
+    start = event.start_time&.in_time_zone(time_zone || ENV['DEFAULT_TIME_ZONE'])&.then { |time| I18n.l(time, format: '%-d %b %Y %H:%M') }
     errors = event.errors.full_messages.to_sentence
     if start && event.name
       I18n.t('models.organisation_calendar_imports.event_error_with_start', name: event.name, start: start, errors: errors)
