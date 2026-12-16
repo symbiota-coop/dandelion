@@ -8,7 +8,7 @@
     <tr>
       <td class="pe-2" style="width: 1px">
 
-        <a href="/e/<%= event.slug %>" class="event-detail calendar-date mt-1 fs-4" data-bs-toggle="tooltip" title="in <%= distance_of_time_in_words event.start_time - Time.now %>">
+        <a href="/e/<%= event.slug %>" class="event-detail calendar-date mt-1 fs-4" data-bs-toggle="tooltip" title="<%= t('events._my_upcoming.in_time', time: distance_of_time_in_words(event.start_time - Time.now)) %>">
           <span class="month">
             <span class="month-text">
               <%= event.start_time.strftime('%b') %>
@@ -35,12 +35,13 @@
     </tr>
     <% } %>
   </table>
-  <p class="mb-0"><a href="/events/my">See all your events &rarr;</a></p>
+  <p class="mb-0"><a href="/events/my"><%= t('events._my_upcoming.see_all') %></a></p>
 <% else %>
   <p class="mb-0">
-    Nothing upcoming. <a class="browse-events" href="/events">Browse events</a>
     <% if current_account.previous_events_without_stars.exists? %>
-      or <a href="/events/my?tab=past">see your past events &rarr;</a>
+      <%= t('events._my_upcoming.nothing_upcoming_past_html') %>
+    <% else %>
+      <%= t('events._my_upcoming.nothing_upcoming_html') %>
     <% end %>
   </p>
 <% end %>
