@@ -82,7 +82,6 @@ linters:
       - app/views/accounts/*
       - app/views/activities/*
       - app/views/activities_and_local_groups/*
-      - app/views/activity_applications/*
       - app/views/books/*
       - app/views/budget/*
       - app/views/carousels/*

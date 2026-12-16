@@ -1,32 +1,32 @@
 <div class="mb-3">
-  <label>Full name</label>
+  <label><%= t('activity_applications._application_form_preview.full_name') %></label>
   <%= text_field_tag 'account[name]', class: 'form-control', disabled: true %>
 </div>
 <div class="mb-3">
-  <label>Email</label>
+  <label><%= t('activity_applications._application_form_preview.email') %></label>
   <%= email_field_tag 'account[email]', class: 'form-control', disabled: true %>
 </div>
 <% unless activity.hide_image %>
   <div class="mb-3">
-    <label>Photo</label>
+    <label><%= t('activity_applications._application_form_preview.photo') %></label>
     <%= file_field_tag 'account[image]', class: 'form-control', disabled: true %>
   </div>
 <% end %>
 <% unless activity.hide_location %>
   <div class="mb-3">
-    <label>Location</label>
+    <label><%= t('activity_applications._application_form_preview.location') %></label>
     <%= text_field_tag 'account[location]', class: 'form-control', disabled: true %>
   </div>
 <% end %>
 <% unless activity.hide_date_of_birth %>
   <div class="mb-3">
-    <label>Date of birth</label>
+    <label><%= t('activity_applications._application_form_preview.date_of_birth') %></label>
     <%= text_field_tag 'account[date_of_birth]', class: 'form-control', disabled: true %>
   </div>
 <% end %>
 <% unless activity.hide_gender %>
   <div class="mb-3">
-    <label>Gender</label>
+    <label><%= t('activity_applications._application_form_preview.gender') %></label>
     <%= select_tag 'account[gender]', options: Account.genders, class: 'form-select', disabled: true %>
   </div>
 <% end %>

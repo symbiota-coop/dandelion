@@ -5,8 +5,7 @@
   <div class="col-12 col-sm">
     <div class="mb-3">
       <h1 class="my-0">
-        <a class="text-body" href="/u/<%= @account.username %>"><%= @account.name %></a>'s application to
-        <a class="text-body" href="<%= @activity.path %>"><%= @activity.name %></a>
+        <%= t('activity_applications.view.title_html', account_path: "/u/#{@account.username}", account_name: @account.name, activity_path: @activity.path, activity_name: @activity.name) %>
       </h1>
     </div>
     <div class="mt-2">

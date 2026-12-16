@@ -1,0 +1,59 @@
+en:
+  activity_applications:
+    _application_form_preview:
+      full_name: Full name
+      email: Email
+      photo: Photo
+      location: Location
+      date_of_birth: Date of birth
+      gender: Gender
+    _set_status:
+      statused: by %{name} on %{date}
+    _status:
+      accepted: Accepted
+      rejected_contacted: Rejected, contacted
+      rejected_to_contact: Rejected, to contact
+      to_interview: To interview
+      on_hold: On hold
+      pending: Pending
+    activity_application:
+      back: "%{activity} applications"
+      title_html: <a class="text-body" href="%{account_path}">%{account_name}</a>'s application to <a class="text-body" href="%{activity_path}">%{activity_name}</a>
+      discussion: Discussion
+    view:
+      title_html: <a class="text-body" href="%{account_path}">%{account_name}</a>'s application to <a class="text-body" href="%{activity_path}">%{activity_name}</a>
+    apply:
+      preview: Preview of application form (you are already a member of %{activity})
+      thanks_html: Thanks for applying to <a href="%{path}">%{name}</a>
+      get_back: We'll get back to you as soon as possible!
+      title_html: Apply to <a href="%{path}">%{name}</a>
+      apply: Apply
+    activity_applications:
+      applications_between: Applications between
+      and: and
+      name_email: Name/email
+      gender: Gender
+      genders:
+        all: All
+        woman: Woman
+        man: Man
+        other: Other
+      status: Status
+      all: All
+      name_with_count: "%{name} (%{number})"
+      processed_by: Processed by
+      min_word_count: Min word count
+      max_word_count: Max word count
+      photo: Photo
+      location: Location
+      search: Search
+      sort_by: Sort by
+      application_date: Application date
+      word_count: Word count
+      download_csv: Download CSV
+      show_map: Show map
+      name: Name
+      email: Email
+      tickets: Tickets
+      via: via %{via}
+      statused: by %{name} on %{date}
