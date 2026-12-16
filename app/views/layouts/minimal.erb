@@ -3,7 +3,7 @@
 <% @skip_theme_background_color = true if params[:skip_theme_background_color] %>
 <% @theme_color = params[:theme_color] || @theme_color || (@event && resolved_event_theme_color(@event)) || @organisation&.theme_color || @account&.theme_color %>
 <!doctype html>
-<html lang="en">
+<html lang="<%= I18n.locale %>">
   <%= partial :'layouts/head' %>
   <body <% if @organisation && @organisation.theme_background_color && !@skip_theme_background_color %> style="background-color: <%= @organisation.theme_background_color %>"<% end %>>
   <% if @organisation && @organisation.unsanitized_ok? && @organisation.minimal_head && !@skip_minimal_head %>

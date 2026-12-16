@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<!--[if IE 8]> <html lang="en" class="ie8"> <![endif]-->
+<!--[if IE 8]> <html lang="<%= I18n.locale %>" class="ie8"> <![endif]-->
 <!--[if !IE]><!-->
-<html lang="en">
+<html lang="<%= I18n.locale %>">
   <!--<![endif]-->
   <%= partial :'layouts/head' %>
   <body class="<%= @body_class %>">
