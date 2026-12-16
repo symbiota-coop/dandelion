@@ -61,6 +61,7 @@ class AccountLanguagesTest < ActiveSupport::TestCase
   test 'each recipient gets an email in their own language, with its subject and body rendered in it' do
     english = FactoryBot.create(:account)
     portuguese = FactoryBot.create(:account, locale: 'pt-PT')
+    assert_equal :en, I18n.locale
     emails = recorded_emails do
       Mailer.deliver(to: [english, portuguese], subject: -> { I18n.t('models.account_notifications.sign_in_code_subject') },
                      content: '<p>x</p>')

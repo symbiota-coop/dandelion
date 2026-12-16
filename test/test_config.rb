@@ -53,6 +53,8 @@ module ActiveSupport
       GetWrites.start(self)
       @covered_routes = []
       reset!
+      # Rack tests run the app in this thread, and set_locale leaves the last request's language here
+      I18n.locale = I18n.default_locale
       if ENV['CREATE_VIDEO']
         FileUtils.rm_f(Dir.glob("#{Capybara.save_path}/*.{png,mp4}"))
         @video_steps = []
