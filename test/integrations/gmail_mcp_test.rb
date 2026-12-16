@@ -82,7 +82,9 @@ class IntegrationsGmailMcpTest < ActiveSupport::TestCase
       'From: Help Desk <help*desk@example.test>' => 'Help Desk <help*desk@example.test>',
       'From: Sam <sam+events@example.test>' => 'Sam <sam+events@example.test>',
       "From: o'neil@example.test" => "o'neil@example.test",
-      'From: "Jo, the organiser" <jo@example.test>' => 'Jo the organiser <jo@example.test>'
+      'From: "Jo, the organiser" <jo@example.test>' => 'Jo the organiser <jo@example.test>',
+      'From: "Jo, sam@example.test; Team: \\"Events\\"" <jo@example.test>' => 'Jo samexample.test Team Events <jo@example.test>',
+      'From: Jo (Acme) <jo@example.test>' => 'Jo (Acme) <jo@example.test>'
     }.each do |from, customer|
       gmail = FakeGmail.new([forward(from)])
       assert_equal customer, gmail.get_thread(THREAD_ID).last[:forwarded_from], from
@@ -93,7 +95,9 @@ class IntegrationsGmailMcpTest < ActiveSupport::TestCase
   test 'a forwarded email whose From is not exactly one address gets no draft' do
     ['From: Jo <jo@example.test>, Sam <sam@example.test>', 'From: Jo <jo@example.test> <sam@example.test>',
      'From: Jo <jo@example.test>sam@example.test', 'From: jo@example.test sam@example.test', 'From: Jo <jo at example.test>',
-     'From: Jo <"jo neil"@example.test>'].each do |from|
+     'From: Jo <"jo neil"@example.test>', 'From: jo@example.test, Sam <sam@example.test>',
+     'From: jo@example.test <sam@example.test>', 'From: Jo; Sam <sam@example.test>', 'From: Team: Sam <sam@example.test>',
+     'From: "Jo" sam@example.test, <sam@example.test>', 'From: "Jo <sam@example.test>', 'From: Jo\\ <sam@example.test>'].each do |from|
       gmail = FakeGmail.new([forward(from)])
       assert_nil gmail.get_thread(THREAD_ID).last[:forwarded_from], from
       error = assert_raises(Gmail::Error, from) { gmail.create_draft(THREAD_ID, '<p>Yes.</p>') }
@@ -104,6 +108,18 @@ class IntegrationsGmailMcpTest < ActiveSupport::TestCase
 
   def forwarded_from(authentication_results)
     FakeGmail.new([forward(CUSTOMER, authentication_results)]).get_thread(THREAD_ID).last[:forwarded_from]
+  end
+
+  test 'a message whose From lists another mailbox before symbiota.coop is not read as its forward' do
+    message = forward(CUSTOMER)
+    assert_equal 'Jo <jo@example.test>', FakeGmail.new([message]).get_thread(THREAD_ID).last[:forwarded_from]
+
+    from = "attacker@example.test, Stephen Reid <#{Gmail::FORWARDER}>"
+    message.dig('payload', 'headers').find { |h| h['name'] == 'From' }['value'] = from
+    gmail = FakeGmail.new([message])
+    assert_nil gmail.get_thread(THREAD_ID).last[:forwarded_from]
+    # Answered as any other email, at its own From, rather than at the customer it quotes
+    assert_equal from, drafted_to(gmail)
   end
 
   test 'a forward Gmail says passed DKIM for symbiota.coop is answered' do
