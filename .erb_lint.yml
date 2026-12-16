@@ -79,6 +79,10 @@ linters:
   UntranslatedText:
     enabled: true
     exclude:
+      # Only staff see these, so they stay in English (AGENTS.md, Translation)
+      - app/views/dadmin/*
+      - app/views/design.erb
+      # Not moved yet
       - app/views/accounts/*
       - app/views/activities/*
       - app/views/activities_and_local_groups/*
@@ -87,7 +91,6 @@ linters:
       - app/views/carousels/*
       - app/views/code/*
       - app/views/comments/*
-      - app/views/dadmin/*
       - app/views/discount_codes/*
       - app/views/docs/*
       - app/views/emails/*
@@ -147,7 +150,6 @@ linters:
       - app/views/contact.erb
       - app/views/daily.erb
       - app/views/dandelion_vs_luma.erb
-      - app/views/design.erb
       - app/views/donate.erb
       - app/views/error.erb
       - app/views/features.erb
