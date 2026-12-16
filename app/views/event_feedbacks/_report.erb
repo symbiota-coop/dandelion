@@ -11,7 +11,7 @@ The feedback:\n\n#{feedback}}
   content = OpenRouter.chat(prompt).strip # nil (no answer) raises, as before, so nothing is cached
 %>
 <% if content.start_with?('NONE') || !content.include?('1.') %>
-  <p>The feedback doesn't point to anything to improve.</p>
+  <p><%= t('event_feedbacks._report.nothing_to_improve') %></p>
 <% else %>
   <%== md(%(#{intro}:\n\n1. #{content.split('1.', 2).last.strip})) %>
 <% end %>

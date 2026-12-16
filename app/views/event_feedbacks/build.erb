@@ -3,10 +3,10 @@
 <div class="row justify-content-center">
   <div class="col-12 col-lg-8">
     <div class="card my-4">
-      <h3 class="card-header chill">Feedback on <%= @event.summary %></h3>
+      <h3 class="card-header chill"><%= t('event_feedbacks.build.feedback_on', event: @event.summary) %></h3>
       <div class="card-body p-4">
         <% if @preview %>
-          <div class="alert alert-warning">This is a preview of the feedback form. Submission is disabled.</div>
+          <div class="alert alert-warning"><%= t('event_feedbacks.build.preview') %></div>
         <% end %>
 
         <% form_for @event_feedback, "/e/#{@event.slug}/give_feedback" do |f| %>
@@ -17,12 +17,12 @@
           <% end %>
           <%# A radio per star, visually hidden, so the rating can be chosen with a click, a tap or the keyboard (Tab, then the arrow keys) %>
           <fieldset class="feedback-rating-panel text-center py-4 px-3 mb-4">
-            <legend class="feedback-question-label mb-1">Your star rating</legend>
-            <p class="small text-body-secondary mb-3">Your star rating is always public and contributes towards the host's average.</p>
+            <legend class="feedback-question-label mb-1"><%= t('event_feedbacks.build.your_star_rating') %></legend>
+            <p class="small text-body-secondary mb-3"><%= t('event_feedbacks.build.rating_public') %></p>
             <div class="feedback-stars">
               <% 1.upto(5) do |i| %>
                 <input type="radio" class="visually-hidden" name="event_feedback[rating]" id="event_feedback_rating_<%= i %>" value="<%= i %>" <%= "checked" if @event_feedback.rating == i %>>
-                <label for="event_feedback_rating_<%= i %>" class="bi bi-star-fill" data-rating="<%= i %>"><span class="visually-hidden"><%= i %> out of 5 stars</span></label>
+                <label for="event_feedback_rating_<%= i %>" class="bi bi-star-fill" data-rating="<%= i %>"><span class="visually-hidden"><%= t('event_feedbacks.build.stars_out_of_5', rating: i) %></span></label>
               <% end %>
             </div>
           </fieldset>
@@ -30,12 +30,12 @@
           <%= partial :'events/feedback_questions' %>
 
           <div class="border-top pt-4 mt-2">
-            <p class="text-body-secondary small fw-bold text-uppercase mb-3" style="letter-spacing: 0.04em;">Privacy</p>
-            <%= checkbox 'Allow written answers to be quoted publicly', slug: :publicly_visible, checked: true, form_group_class: 'mb-3' %>
-            <%= checkbox 'Anonymise this feedback', slug: :anonymous, form_group_class: 'mb-3' %>
+            <p class="text-body-secondary small fw-bold text-uppercase mb-3" style="letter-spacing: 0.04em;"><%= t('event_feedbacks.build.privacy') %></p>
+            <%= checkbox t('event_feedbacks.build.allow_quotes'), slug: :publicly_visible, checked: true, form_group_class: 'mb-3' %>
+            <%= checkbox t('event_feedbacks.build.anonymise'), slug: :anonymous, form_group_class: 'mb-3' %>
           </div>
 
-          <%= f.submit_block button_text: 'Submit feedback', disabled: @preview %>
+          <%= f.submit_block button_text: t('event_feedbacks.build.submit'), disabled: @preview %>
         <% end %>
       </div>
     </div>
