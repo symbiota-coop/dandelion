@@ -1,28 +1,28 @@
 <%= partial :'accounts/nav' %>
 <div class="container">
-  <h2 class="h5"><label for="api_key">API key</label></h2>
-  <p>Your API key connects Dandelion to <a href="/docs/integrations">Zapier and AI assistants</a>. Anyone with it can act as you, so keep it secret. If someone else might have it, replace it: anything using the old one stops working until you give it the new one.</p>
+  <h2 class="h5"><label for="api_key"><%= t('accounts.api_key.api_key') %></label></h2>
+  <p><%= t('accounts.api_key.api_key_intro_html') %></p>
   <input type="text" id="api_key" class="form-control mb-3" value="<%= @account.api_key %>" readonly onclick="this.select()">
   <% form_tag '/accounts/api_key' do %>
-    <button type="submit" class="btn btn-outline-primary" data-confirm="Replace your API key? Anything using the old one stops working." data-confirm-label="Replace API key">Replace API key</button>
+    <button type="submit" class="btn btn-outline-primary" data-confirm="<%= t('accounts.api_key.replace_api_key_confirm') %>" data-confirm-label="<%= t('accounts.api_key.replace_api_key') %>"><%= t('accounts.api_key.replace_api_key') %></button>
   <% end %>
 
-  <h2 class="h5 mt-5"><label for="ics_key">Calendar key</label></h2>
-  <p>Your calendar key is in the links to your calendar feeds, like <a href="/events/my">your events</a> and <a href="/birthdays">birthdays</a>, so calendar apps can show them. Anyone with it can see those feeds. If someone else might have it, replace it: calendars subscribed to your feeds need subscribing to again.</p>
+  <h2 class="h5 mt-5"><label for="ics_key"><%= t('accounts.api_key.calendar_key') %></label></h2>
+  <p><%= t('accounts.api_key.calendar_key_intro_html') %></p>
   <% ics_key = @account.ensure_ics_key! %>
   <input type="text" id="ics_key" class="form-control mb-3" value="<%= ics_key %>" readonly onclick="this.select()">
   <div id="calendar-feeds">
-    <p>To subscribe in a calendar app, add one of these links:</p>
+    <p><%= t('accounts.api_key.subscribe') %></p>
     <div class="mb-3">
-      <label for="events_feed" class="form-label">Your events</label>
+      <label for="events_feed" class="form-label"><%= t('accounts.api_key.your_events') %></label>
       <input type="text" id="events_feed" class="form-control" value="<%= ENV['BASE_URI'] %>/events/my.ics?ics_key=<%= ics_key %>" readonly onclick="this.select()">
     </div>
     <div class="mb-3">
-      <label for="birthdays_feed" class="form-label">Birthdays</label>
+      <label for="birthdays_feed" class="form-label"><%= t('accounts.api_key.birthdays') %></label>
       <input type="text" id="birthdays_feed" class="form-control" value="<%= ENV['BASE_URI'] %>/birthdays.ics?ics_key=<%= ics_key %>" readonly onclick="this.select()">
     </div>
   </div>
   <% form_tag '/accounts/ics_key' do %>
-    <button type="submit" class="btn btn-outline-primary" data-confirm="Replace your calendar key? Calendars subscribed to your feeds need subscribing to again." data-confirm-label="Replace calendar key">Replace calendar key</button>
+    <button type="submit" class="btn btn-outline-primary" data-confirm="<%= t('accounts.api_key.replace_calendar_key_confirm') %>" data-confirm-label="<%= t('accounts.api_key.replace_calendar_key') %>"><%= t('accounts.api_key.replace_calendar_key') %></button>
   <% end %>
 </div>

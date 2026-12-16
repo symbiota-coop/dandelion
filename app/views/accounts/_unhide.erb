@@ -1,8 +1,7 @@
 <% if account.private? %>
   <div class="alert alert-warning mt-2">
     <p class="mb-0">
-      Your profile is currently private and visible only to you.
-      <a data-method="post" href="/accounts/unhide">Make my profile public</a>
+      <%= t('accounts._unhide.private_html') %>
     </p>
   </div>
 <% end %>
