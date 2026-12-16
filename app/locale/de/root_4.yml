@@ -1,0 +1,107 @@
+de:
+  root:
+    wheel_of_the_year:
+      title: Jahreskreis
+      subtitle: Acht Jahreszeitenfeste, die den Lauf des Jahres begleiten
+      hemisphere: Halbkugel
+      northern: Nord
+      southern: Süd
+      wheel_label: Die acht Feste, im Uhrzeigersinn ab Yule
+      prompt: Klicken Sie auf einen Abschnitt des Rades, um die acht Feste des Jahres zu entdecken. Der goldene Zeiger zeigt, wo wir heute stehen
+      today_title: Heute
+      today: heute
+      tomorrow: morgen
+      yesterday: gestern
+      in_days:
+        one: in %{count} Tag
+        other: in %{count} Tagen
+      days_ago:
+        one: "vor %{count} Tag"
+        other: "vor %{count} Tagen"
+      happy: Frohes %{name}!
+      days_to:
+        one: "%{count} Tag bis %{name}"
+        other: "%{count} Tage bis %{name}"
+      traditionally: Traditionell %{dates} · astronomische Mitte %{midpoint}
+      solar_festival: Sonnenfest
+      cross_quarter_day: Quartalstag
+      themes: Themen
+      traditions: Bräuche
+      seasons:
+        winter: Winter
+        spring: Frühling
+        summer: Sommer
+        autumn: Herbst
+      festivals:
+        yule:
+          alt: Wintersonnenwende
+          desc: Yule markiert die längste Nacht und die Wiedergeburt der Sonne. Wenn sich das Rad dreht und das Licht langsam zurückkehrt, entzündeten die Alten große Feuer, um den heimkehrenden König des Lichts zu begrüßen. Die Welt hält den Atem an und atmet dann aus in die wachsende Morgendämmerung.
+          traditions:
+            - Stechpalmen- und Eichenkönig
+            - Julklotz
+            - Immergrüne Zweige
+            - Kerzenwachen
+          themes: Wiedergeburt, Rückkehr des Lichts, Hoffnung
+        imbolc:
+          alt: Brigids Tag · Lichtmess
+          desc: Imbolc bedeutet „im Bauch“ und ehrt das erste Sichregen des Frühlings in der gefrorenen Erde. Das Fest ist Brigid geweiht, der Göttin des Feuers, der Heilkunst und der Dichtung, und feiert die Rückkehr der Fruchtbarkeit und das Erwachen des Landes unter dem Schnee.
+          traditions:
+            - Brigid-Kreuze
+            - Kerzenweihe
+            - Feuerdeutung
+            - Frühjahrsputz
+          themes: Erwachen, Reinigung, Neubeginn
+        ostara:
+          alt: Frühlings-Tagundnachtgleiche
+          desc: An Ostara stehen Tag und Nacht in vollkommenem Gleichgewicht, bevor das Licht triumphiert. Das Fest ist nach der germanischen Morgenröte-Göttin Ēostre benannt und gehört der Fruchtbarkeit, den Samen und dem neuen Leben. Hasen springen umher, Eier werden versteckt, und die Welt erblüht in Farben.
+          traditions:
+            - Eier bemalen
+            - Samen aussäen
+            - Rituale des Gleichgewichts
+            - Morgenwache
+          themes: Gleichgewicht, Fruchtbarkeit, Neues Wachstum
+        beltane:
+          alt: Maifeiertag
+          desc: Beltane lodert im vollen Feuer des Frühlings, der zum Sommer wird. Auf jedem Hügel brannten Feuer, und das Vieh wurde zum Schutz zwischen ihnen hindurchgetrieben. Maibäume erhoben sich als Zeichen der heiligen Vereinigung, und der Schleier zwischen den Welten wurde dünn, sodass die Feen unter uns wandeln konnten.
+          traditions:
+            - Beltane-Feuer
+            - Maibaumtanz
+            - Grüner Mann
+            - Handfasting
+          themes: Leidenschaft, Vereinigung, Fruchtbarkeit auf dem Höhepunkt
+        litha:
+          alt: Mittsommer · Sommersonnenwende
+          desc: Litha ist der Zenit, der längste Tag, an dem die Sonne auf dem Gipfel ihrer Kraft innehält, bevor sie langsam hinabsteigt. Mittsommerfeuer brannten die ganze Nacht, und die Feen sollen frei umhergezogen sein. Es ist ein Augenblick strahlender Fülle, bevor die Tage wieder kürzer werden.
+          traditions:
+            - Mittsommerfeuer
+            - Blumenkränze
+            - Brunnenschmuck
+            - Sonnenräder
+          themes: Fülle, Kraft, Feiern vor dem Schwinden
+        lughnasadh:
+          alt: Lammas · Erste Ernte
+          desc: "Lughnasadh, benannt nach dem Gott Lugh, markiert die erste Ernte - das Korn ist geschnitten, das Brot aus neuem Weizen gebacken. Es ist eine Zeit des Überflusses und zugleich eines wehmütigen Bewusstseins, denn der Sonnenkönig wird schwächer, während die Ernte wächst. Spiele, Festmähler und Opfergaben ehrten das sich wendende Jahr."
+          traditions:
+            - Brotbacken
+            - Kornpuppen
+            - Erntespiele
+            - Gaben für Lugh
+          themes: Erste Ernte, Opfer, Überfluss
+        mabon:
+          alt: Herbst-Tagundnachtgleiche
+          desc: Mabon bringt den zweiten Ausgleichspunkt des Jahres, während die Dunkelheit zunimmt. Die zweite Ernte wird eingebracht, und das Laub fängt Feuer in Bernstein und Karmesin. Diese Tagundnachtgleiche ist nach dem walisischen göttlichen Kind benannt und lädt zur Dankbarkeit für das Geerntete ein und dazu, loszulassen, was fallen muss.
+          traditions:
+            - Apfelernte
+            - Dankbarkeitsaltäre
+            - Ehrung der Ahnen
+            - Weinbereitung
+          themes: Gleichgewicht, Dankbarkeit, Einkehr vor der Dunkelheit
+        samhain:
+          alt: Allerheiligen · Nacht der Ahnen
+          desc: Samhain ist die große Angel des Jahres, Ende und Anfang zugleich, wenn der Schleier zwischen den Lebenden und den Toten hauchdünn wird. Die letzte Ernte wird eingeholt, die letzten Feuer werden gelöscht und an der heiligen Flamme neu entzündet. Die Ahnen werden daheim willkommen geheißen.
+          traditions:
+            - Stilles Mahl
+            - Kürbislaternen
+            - Ahnenaltäre
+            - Orakel
+          themes: Tod, Übergang, Gemeinschaft mit den Ahnen

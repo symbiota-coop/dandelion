@@ -374,6 +374,15 @@ module Dandelion
       erb :design
     end
 
+    get '/wheel-of-the-year' do
+      erb :wheel_of_the_year, layout: false
+    end
+
+    # Where the page was when it was a static file
+    get '/wheel-of-the-year.html' do
+      redirect '/wheel-of-the-year', 301
+    end
+
     get '/wheel-of-the-year.json', provides: :json do
       wheel_of_the_year.to_json
     end
