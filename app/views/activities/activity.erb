@@ -17,7 +17,7 @@
           </div>
           <% if activity_admin? && @activity.privacy == 'closed' %>
             <div class="d-inline-block">
-              <a class="btn btn-outline-primary mb-1" href="<%= @activity.path %>/apply">Preview application form</a>
+              <a class="btn btn-outline-primary mb-1" href="<%= @activity.path %>/apply"><%= t('activities.activity.preview_application_form') %></a>
             </div>
           <% end %>
         </div>
@@ -29,7 +29,7 @@
     </div>
     <table class="table table-hr">
       <tr>
-        <td>Organisation</td>
+        <td><%= t('activities.activity.organisation') %></td>
         <td>
           <% if @activity.organisation.image %>
             <a href="/o/<%= @activity.organisation.slug %>"><img alt="<%= @activity.organisation.name %>" src="<%= u @activity.organisation.image.thumb('500x500#').url %>" style="width: 3.125rem"></a>
@@ -39,7 +39,7 @@
       </tr>
       <% if activity_admin? || @activity.admins.exists? %>
         <tr>
-          <td>Admins</td>
+          <td><%= t('activities.activity.admins') %></td>
           <td>
             <div data-pagelet-url="<%= @activity.path %>/activityships/admins">
               <%= partial :'activities_and_local_groups/admins_box', locals: { resource: @activity } %>
@@ -49,7 +49,7 @@
       <% end %>
       <% if @activity.email %>
         <tr>
-          <td>Contact email</td>
+          <td><%= t('activities.activity.contact_email') %></td>
           <td>
             <a target="_blank" href="mailto:<%= @activity.email %>"><%= @activity.email %></a>
           </td>
@@ -57,7 +57,7 @@
       <% end %>
       <% if @activity.website %>
         <tr>
-          <td>Website</td>
+          <td><%= t('activities.activity.website') %></td>
           <td>
             <a target="_blank" href="<%= @activity.website %>"><%= @activity.website %></a>
           </td>
@@ -65,9 +65,9 @@
       <% end %>
       <% unless @activity.privacy == 'secret' %>
         <tr>
-          <td>QR code</td>
+          <td><%= t('activities.activity.qr_code') %></td>
           <td>
-            <a target="_blank" href="/qr.png?url=<%= "#{ENV['BASE_URI']}#{@activity.path}" %>"><img alt="QR code" src="/qr.png?url=<%= "#{ENV['BASE_URI']}#{@activity.path}" %>" style="width: 3.125rem"></a>
+            <a target="_blank" href="/qr.png?url=<%= "#{ENV['BASE_URI']}#{@activity.path}" %>"><img alt="<%= t('activities.activity.qr_code_alt') %>" src="/qr.png?url=<%= "#{ENV['BASE_URI']}#{@activity.path}" %>" style="width: 3.125rem"></a>
           </td>
         </tr>
       <% end %>
@@ -80,21 +80,21 @@
 
 <% if !current_account && @activity.privacy == 'closed' %>
   <div class="text-center">
-    <a class="btn-lg btn btn-primary" href="<%= @activity.path %>/apply">Apply</a>
+    <a class="btn-lg btn btn-primary" href="<%= @activity.path %>/apply"><%= t('activities.activity.apply') %></a>
   </div>
 <% end %>
 
-<h2 class="mt-5">Events</h2>
-<a class="btn btn-primary mb-3" href="/o/<%= @activity.organisation.slug %>/events?search=1&activity_id=<%= @activity.id %>">All events</a>
+<h2 class="mt-5"><%= t('activities.activity.events') %></h2>
+<a class="btn btn-primary mb-3" href="/o/<%= @activity.organisation.slug %>/events?search=1&activity_id=<%= @activity.id %>"><%= t('activities.activity.all_events') %></a>
 <% if activity_admin? %>
-  <a class="btn btn-primary mb-3" href="/events/new?activity_id=<%= @activity.id %>">Create an event</a>
+  <a class="btn btn-primary mb-3" href="/events/new?activity_id=<%= @activity.id %>"><%= t('activities.activity.create_an_event') %></a>
 <% end %>
 
 <% upcoming_events = @activity.events.live.publicly_visible.future_current_evergreen.with_key_includes.paginate(page: params[:upcoming_events_page], per_page: 5) %>
 <% past_events = @activity.events.live.publicly_visible.past.with_key_includes.paginate(page: params[:past_events_page], per_page: 3) %>
 
 <% if past_events.exists? %>
-  <h3 class="mb-3">Upcoming events</h3>
+  <h3 class="mb-3"><%= t('activities.activity.upcoming_events') %></h3>
 <% end %>
 
 <% if upcoming_events.exists? %>
@@ -104,12 +104,12 @@
   </div>
 <% else %>
   <div class="mb-3">
-    <span class="text-body-secondary">No upcoming events</span>
+    <span class="text-body-secondary"><%= t('activities.activity.no_upcoming_events') %></span>
   </div>
 <% end %>
 
 <% if past_events.exists? %>
-  <h3 class="mb-3">Past events</h3>
+  <h3 class="mb-3"><%= t('activities.activity.past_events') %></h3>
   <%= partial :'events/blocks', locals: { events: past_events } %>
   <div class="mt-3">
     <%= will_paginate past_events, param_name: 'past_events_page', page_links: false, renderer: WillPaginate::ViewHelpers::BootstrapRenderer %>
@@ -117,6 +117,6 @@
 <% end %>
 
 <% if @activity.public_event_feedbacks.exists? %>
-  <h2 id="feedback" class="mt-5">Feedback on <%= @activity.name %> events</h2>
+  <h2 id="feedback" class="mt-5"><%= t('activities.activity.feedback_on_events', name: @activity.name) %></h2>
   <div class="mt-3" data-pagelet-url="<%= @activity.path %>/show_feedback"></div>
 <% end %>

@@ -1,17 +1,17 @@
 <div class="row gx-lg-5">
   <div class="col-lg-6">
-    <h2>Projected incomings</h2>
+    <h2><%= t('budget._budget.projected_incomings') %></h2>
     <table class="table">
       <tr>
-        <th class="w-50">Item</th>
-        <th>Amount</th>
+        <th class="w-50"><%= t('budget._budget.item') %></th>
+        <th><%= t('budget._budget.amount') %></th>
       </tr>
       <% Option.types.each { |type| %>
       <% options = @gathering.options.and(type: type).select { |option| option.optionships.exists? } %>
       <% if options.exists? %>
         <tr>
           <td colspan="2">
-            <em><%= type == 'Ticket' ? 'Tickets' : type %></em>
+            <em><%= type == 'Ticket' ? t('budget._budget.tickets') : type %></em>
           </td>
         </tr>
       <% end %>
@@ -21,7 +21,7 @@
           <% if option.split_cost %>
             <%= option.name %>
           <% else %>
-            <%= option.name %> x <%= option.optionships.count %>
+            <%= t('budget._budget.option_times_count', name: option.name, number: option.optionships.count) %>
           <% end %>
         </td>
         <td>
@@ -41,24 +41,24 @@
         </th>
       </tr>
     </table>
-    <h2>Actual incomings</h2>
+    <h2><%= t('budget._budget.actual_incomings') %></h2>
     <table class="table">
       <tr>
         <th class="w-50"></th>
         <th>
           <%= m @gathering.memberships.pluck(:paid).compact.sum, @gathering.currency %>
-          <a href="/g/<%= @gathering.slug %>/payments">(<%= m @gathering.processed_via_dandelion, @gathering.currency %> processed via Dandelion)</a>
+          <a href="/g/<%= @gathering.slug %>/payments"><%= t('budget._budget.processed_via_dandelion', amount: m(@gathering.processed_via_dandelion, @gathering.currency)) %></a>
         </th>
       </tr>
     </table>
   </div>
   <div class="col-lg-6 col-lg-divider">
-    <h2>Projected outgoings</h2>
+    <h2><%= t('budget._budget.projected_outgoings') %></h2>
     <table class="table">
       <tr>
-        <th class="w-50">Team</th>
-        <th>Budget</th>
-        <th>Spent</th>
+        <th class="w-50"><%= t('budget._budget.team') %></th>
+        <th><%= t('budget._budget.budget') %></th>
+        <th><%= t('budget._budget.spent') %></th>
       </tr>
       <% @gathering.teams.order('name asc').each { |team| %>
       <tr <% if team.budget && team.spent > team.budget %> class="danger"<% end %>>
@@ -93,18 +93,18 @@
         </th>
       </tr>
     </table>
-    <h2>Actual outgoings</h2>
+    <h2><%= t('budget._budget.actual_outgoings') %></h2>
     <div class="d-flex flex-wrap gap-2 mb-3">
-      <a class="btn btn-sm btn-primary" href="javascript:;" data-bs-toggle="modal" data-bs-target="#add-spend"><i class="bi bi-plus-lg"></i> List expense</a>
+      <a class="btn btn-sm btn-primary" href="javascript:;" data-bs-toggle="modal" data-bs-target="#add-spend"><i class="bi bi-plus-lg"></i> <%= t('budget._budget.list_expense') %></a>
     </div>
-    <%= partial :form_modal, locals: { id: 'add-spend', title: 'List an expense', form: :'budget/build' } %>
+    <%= partial :form_modal, locals: { id: 'add-spend', title: t('budget._budget.list_an_expense'), form: :'budget/build' } %>
     <table class="table">
       <tr>
-        <th class="w-50">Item</th>
-        <th>Cost</th>
-        <th>Team</th>
-        <th>Paid by</th>
-        <th>Reimbursed?</th>
+        <th class="w-50"><%= t('budget._budget.item') %></th>
+        <th><%= t('budget._budget.cost') %></th>
+        <th><%= t('budget._budget.team') %></th>
+        <th><%= t('budget._budget.paid_by') %></th>
+        <th><%= t('budget._budget.reimbursed') %></th>
       </tr>
       <% @gathering.spends.sort_by { |spend| [spend.reimbursed ? 1 : 0, spend.team.try(:name) || '', -spend.amount] }.each { |spend| %>
       <tr>
@@ -125,7 +125,7 @@
         <td>
           <% form_tag "/g/#{@gathering.slug}/spends/#{spend.id}/reimbursed" do %>
             <div class="form-check form-switch mb-0">
-              <%= check_box_tag :reimbursed, value: true, checked: spend.reimbursed, id: "spend-#{spend.id}-reimbursed", class: 'form-check-input', role: 'switch', 'aria-label': 'Reimbursed', onclick: '$(this.form).submit()' %>
+              <%= check_box_tag :reimbursed, value: true, checked: spend.reimbursed, id: "spend-#{spend.id}-reimbursed", class: 'form-check-input', role: 'switch', 'aria-label': t('budget._budget.reimbursed_aria'), onclick: '$(this.form).submit()' %>
             </div>
           <% end %>
         </td>

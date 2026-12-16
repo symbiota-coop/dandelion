@@ -1,4 +1,4 @@
-<p class="lead">Dandelion is a <a href="https://fair.io/">fair source</a> project. <a target="_blank" href="https://github.com/symbiota-coop/dandelion">View the code on Github</a> · <a href="/design">See the design guide</a></p>
+<p class="lead"><%== t('code.code.lead_html') %></p>
 
 <%
 page = [(params[:page] || 1).to_i, 1].max
@@ -19,7 +19,7 @@ end
 
 <% if commits.any? %>
   <% commits.group_by { |c| Time.iso8601(c['commit']['author']['date']).to_date }.each do |date, day_commits| %>
-    <h5 class="mt-4">Commits on <%= date.strftime('%b %d, %Y') %></h5>
+    <h5 class="mt-4"><%= t('code.code.commits_on', date: date.strftime('%b %d, %Y')) %></h5>
     <div class="table-responsive">
       <table class="table table-sm">
         <tbody>
@@ -47,7 +47,7 @@ end
     </div>
   <% end %>
 <% else %>
-  <p class="mb-0 text-body-secondary">No commits found</p>
+  <p class="mb-0 text-body-secondary"><%= t('code.code.no_commits') %></p>
 <% end %>
 
 <div class="text-center mb-5">

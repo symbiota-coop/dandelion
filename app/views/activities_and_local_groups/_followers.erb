@@ -3,11 +3,11 @@
     <div class="col">
       <% form_tag '', method: 'get', class: 'submitOnChange searchForm form-inline' do %>
         <div class="form-group">
-          <label>Search people</label>
+          <label><%= t('activities_and_local_groups._followers.search_people') %></label>
           <%= text_field_tag :q, class: 'form-control', value: params[:q] %>
         </div>
-        <%= checkbox 'Subscribed to mailer' %>
-        <%= submit_tag 'Search', class: 'btn btn-primary' %>
+        <%= checkbox t('activities_and_local_groups._followers.subscribed_to_mailer'), slug: 'subscribed_to_mailer' %>
+        <%= submit_tag t('activities_and_local_groups._followers.search'), class: 'btn btn-primary' %>
       <% end %>
     </div>
     <div class="col-12 col-sm-auto">
@@ -15,8 +15,8 @@
           alert('CSV, two columns, with headers: name, email');
           $(this).hide();
           $('#member-upload').show().find('input').click()
-         ">Upload CSV</a>
-      <a class="btn btn-primary" data-method="post" href="<%= resource_path %>/followers/csv">Download CSV</a>
+         "><%= t('activities_and_local_groups._followers.upload_csv') %></a>
+      <a class="btn btn-primary" data-method="post" href="<%= resource_path %>/followers/csv"><%= t('activities_and_local_groups._followers.download_csv') %></a>
     </div>
   </div>
   <% form_tag '', class: 'mt-3', style: 'display: none', id: 'member-upload', multipart: true do %>
@@ -24,12 +24,12 @@
   <% end %>
 </div>
 
-<a class="btn btn-primary mb-3" href="javascript:;" onclick="$(this).hide().next().show().find('input[name=email]').focus()"><i class="bi bi-plus-lg"></i> Add a follower</a>
+<a class="btn btn-primary mb-3" href="javascript:;" onclick="$(this).hide().next().show().find('input[name=email]').focus()"><i class="bi bi-plus-lg"></i> <%= t('activities_and_local_groups._followers.add_a_follower') %></a>
 <div style="display: none" class="mb-3">
   <% form_tag "#{resource_path}/add_follower" do %>
     <div class="input-group d-inline-flex w-auto">
-      <%= email_field_tag :email, class: 'form-control', placeholder: 'Email', 'aria-label': 'Email' %>
-      <%= submit_tag 'Add follower', class: 'btn btn-primary' %>
+      <%= email_field_tag :email, class: 'form-control', placeholder: t('activities_and_local_groups._followers.email'), 'aria-label': t('activities_and_local_groups._followers.email') %>
+      <%= submit_tag t('activities_and_local_groups._followers.add_follower'), class: 'btn btn-primary' %>
     </div>
   <% end %>
 </div>
@@ -39,9 +39,9 @@
 <table class="table">
   <thead>
     <tr>
-      <th>Name</th>
-      <th>Subscribed</th>
-      <th>Following since</th>
+      <th><%= t('activities_and_local_groups._followers.name') %></th>
+      <th><%= t('activities_and_local_groups._followers.subscribed') %></th>
+      <th><%= t('activities_and_local_groups._followers.following_since') %></th>
       <th></th>
     </tr>
   </thead>
@@ -59,7 +59,7 @@
       <%= resourceship.created_at %>
     </td>
     <td>
-      <a data-method="post" data-confirm="Are you sure you want to remove this person?" class="btn btn-danger btn-sm" href="/<%= resourceship_name.pluralize %>/<%= resourceship.id %>/destroy"><i class="bi bi-x-lg"></i></a>
+      <a data-method="post" data-confirm="<%= t('activities_and_local_groups._followers.remove_confirm') %>" class="btn btn-danger btn-sm" href="/<%= resourceship_name.pluralize %>/<%= resourceship.id %>/destroy"><i class="bi bi-x-lg"></i></a>
     </td>
   </tr>
   <% } %>
