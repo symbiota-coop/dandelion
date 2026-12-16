@@ -20,42 +20,42 @@
     </li>
   <% end %>
   <li class="nav-item">
-    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path == '/' %>" href="/" data-bs-toggle="tooltip" title="Home" data-bs-placement="right">
+    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path == '/' %>" href="/" data-bs-toggle="tooltip" title="<%= t('root._nav.home') %>" data-bs-placement="right">
       <i class="bi bi-house"></i>
-      <span>Home</span>
+      <span><%= t('root._nav.home') %></span>
     </a>
   </li>
   <li class="nav-item">
-    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path == '/daily' || request.path.start_with?('/daily/') %>" href="/daily" data-bs-toggle="tooltip" title="Dandelion Daily" data-bs-placement="right">
+    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path == '/daily' || request.path.start_with?('/daily/') %>" href="/daily" data-bs-toggle="tooltip" title="<%= t('root._nav.daily') %>" data-bs-placement="right">
       <i class="bi bi-newspaper"></i>
-      <span>Dandelion Daily</span>
+      <span><%= t('root._nav.daily') %></span>
     </a>
   </li>
   <% if !current_account %>
     <li class="nav-item d-lg-none">
-      <a class="nav-link d-flex align-items-center gap-2" href="/accounts/new" data-bs-toggle="tooltip" title="Sign up" data-bs-placement="right">
+      <a class="nav-link d-flex align-items-center gap-2" href="/accounts/new" data-bs-toggle="tooltip" title="<%= t('root._nav.sign_up') %>" data-bs-placement="right">
         <i class="bi bi-person-fill-add"></i>
-        <span>Sign up</span>
+        <span><%= t('root._nav.sign_up') %></span>
       </a>
     </li>
     <li class="nav-item d-lg-none">
-      <a class="nav-link d-flex align-items-center gap-2" href="/accounts/sign_in" data-bs-toggle="tooltip" title="Sign in" data-bs-placement="right">
+      <a class="nav-link d-flex align-items-center gap-2" href="/accounts/sign_in" data-bs-toggle="tooltip" title="<%= t('root._nav.sign_in') %>" data-bs-placement="right">
         <i class="bi bi-box-arrow-in-right"></i>
-        <span>Sign in</span>
+        <span><%= t('root._nav.sign_in') %></span>
       </a>
     </li>
   <% end %>
   <li class="nav-item">
-    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if ['/events', '/e/'].any? { |path| request.path.starts_with?(path) } %>" href="/events" data-bs-toggle="tooltip" title="Events" data-bs-placement="right">
+    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if ['/events', '/e/'].any? { |path| request.path.starts_with?(path) } %>" href="/events" data-bs-toggle="tooltip" title="<%= t('root._nav.events') %>" data-bs-placement="right">
       <i class="bi bi-calendar-event"></i>
-      <span>Events</span>
+      <span><%= t('root._nav.events') %></span>
     </a>
   </li>
   <% if !current_account || current_account.organisationships.count > 20 %>
     <li class="nav-item">
-      <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path == '/organisations' %>" href="/organisations" data-bs-toggle="tooltip" title="Organisations" data-bs-placement="right">
+      <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path == '/organisations' %>" href="/organisations" data-bs-toggle="tooltip" title="<%= t('root._nav.organisations') %>" data-bs-placement="right">
         <i class="bi bi-flag-fill"></i>
-        <span>Organisations</span>
+        <span><%= t('root._nav.organisations') %></span>
       </a>
     </li>
   <% else %>
@@ -63,12 +63,12 @@
     <li class="nav-item has-sub">
       <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if active %>" href="#sidebar-organisations" role="button" aria-expanded="<%= active %>">
         <i class="bi bi-flag-fill"></i>
-        <span class="flex-grow-1">Organisations</span>
+        <span class="flex-grow-1"><%= t('root._nav.organisations') %></span>
         <i class="bi bi-chevron-down caret"></i>
       </a>
       <%= ul_nav ([
-            ['Create an organisation', '/o/new'],
-            ['All organisations', '/organisations']
+            [t('root._nav.create_organisation'), '/o/new'],
+            [t('root._nav.all_organisations'), '/organisations']
           ] +
         Organisation.and(:id.in => current_account.organisationships.pluck(:organisation_id) + (@organisation && @organisation.persisted? ? [@organisation.id] : [])).sort_by(&:name).map { |organisation| [organisation.name, "/o/#{organisation.slug}"] }
                  ),
@@ -81,22 +81,22 @@
     </li>
   <% end %>
   <li class="nav-item">
-    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path == '/facilitators' %>" href="/facilitators" data-bs-toggle="tooltip" title="Facilitators" data-bs-placement="right">
+    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path == '/facilitators' %>" href="/facilitators" data-bs-toggle="tooltip" title="<%= t('root._nav.facilitators') %>" data-bs-placement="right">
       <i class="bi bi-person-circle"></i>
-      <span>Facilitators</span>
+      <span><%= t('root._nav.facilitators') %></span>
     </a>
   </li>
   <li class="nav-item">
-    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if ['/private_sessions', '/ps/'].any? { |path| request.path.starts_with?(path) } %>" href="/private_sessions" data-bs-toggle="tooltip" title="Private sessions" data-bs-placement="right">
+    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if ['/private_sessions', '/ps/'].any? { |path| request.path.starts_with?(path) } %>" href="/private_sessions" data-bs-toggle="tooltip" title="<%= t('root._nav.private_sessions') %>" data-bs-placement="right">
       <i class="bi bi-person-hearts"></i>
-      <span>Private sessions</span>
+      <span><%= t('root._nav.private_sessions') %></span>
     </a>
   </li>
   <% if !current_account %>
     <li class="nav-item">
-      <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if ['/gatherings', '/g/'].any? { |path| request.path.starts_with?(path) } %>" href="/gatherings" data-bs-toggle="tooltip" title="Gatherings" data-bs-placement="right">
+      <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if ['/gatherings', '/g/'].any? { |path| request.path.starts_with?(path) } %>" href="/gatherings" data-bs-toggle="tooltip" title="<%= t('root._nav.gatherings') %>" data-bs-placement="right">
         <i class="bi bi-moon-fill"></i>
-        <span>Gatherings</span>
+        <span><%= t('root._nav.gatherings') %></span>
       </a>
     </li>
   <% else %>
@@ -104,12 +104,12 @@
     <li class="nav-item has-sub">
       <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if active %>" href="#sidebar-gatherings" role="button" aria-expanded="<%= active %>">
         <i class="bi bi-moon-fill"></i>
-        <span class="flex-grow-1">Gatherings</span>
+        <span class="flex-grow-1"><%= t('root._nav.gatherings') %></span>
         <i class="bi bi-chevron-down caret"></i>
       </a>
       <%= ul_nav ([
-            ['Create a gathering', '/g/new'],
-            ['All gatherings', '/gatherings']
+            [t('root._nav.create_gathering'), '/g/new'],
+            [t('root._nav.all_gatherings'), '/gatherings']
           ] +
         current_account.memberships.includes(:gathering).select { |membership| membership.gathering == @gathering || !membership.hide_from_sidebar }.sort_by { |membership| membership.gathering.name }.map { |membership| [membership.gathering.name, "/g/#{membership.gathering.slug}"] }),
                  ul_class: "sub-menu list-unstyled collapse #{'show' if active}",
@@ -121,33 +121,33 @@
     </li>
   <% end %>
   <li class="nav-item">
-    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path == '/books' || request.path == '/films' %>" href="/books" data-bs-toggle="tooltip" title="Library" data-bs-placement="right">
+    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path == '/books' || request.path == '/films' %>" href="/books" data-bs-toggle="tooltip" title="<%= t('root._nav.library') %>" data-bs-placement="right">
       <i class="bi bi-book"></i>
-      <span>Library</span>
+      <span><%= t('root._nav.library') %></span>
     </a>
   </li>
   <li class="nav-item">
-    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path.starts_with?('/docs') %>" href="/docs" data-bs-toggle="tooltip" title="How to use Dandelion" data-bs-placement="right">
+    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path.starts_with?('/docs') %>" href="/docs" data-bs-toggle="tooltip" title="<%= t('root._nav.docs') %>" data-bs-placement="right">
       <i class="bi bi-question-circle-fill"></i>
-      <span>How to use Dandelion</span>
+      <span><%= t('root._nav.docs') %></span>
     </a>
   </li>
   <li class="nav-item">
-    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path == '/contact' %>" href="/contact" data-bs-toggle="tooltip" title="Contact us" data-bs-placement="right">
+    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path == '/contact' %>" href="/contact" data-bs-toggle="tooltip" title="<%= t('root._nav.contact') %>" data-bs-placement="right">
       <i class="bi bi-envelope-fill"></i>
-      <span>Contact us</span>
+      <span><%= t('root._nav.contact') %></span>
     </a>
   </li>
   <li class="nav-item">
-    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path == '/code' %>" href="/code" data-bs-toggle="tooltip" title="Updates" data-bs-placement="right">
+    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path == '/code' %>" href="/code" data-bs-toggle="tooltip" title="<%= t('root._nav.updates') %>" data-bs-placement="right">
       <i class="bi bi-code-slash"></i>
-      <span>Updates</span>
+      <span><%= t('root._nav.updates') %></span>
     </a>
   </li>
   <li class="nav-item">
-    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path == '/donate' %>" href="/donate" data-bs-toggle="tooltip" title="Donate" data-bs-placement="right">
+    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path == '/donate' %>" href="/donate" data-bs-toggle="tooltip" title="<%= t('root._nav.donate') %>" data-bs-placement="right">
       <i class="bi bi-cash-coin"></i>
-      <span>Donate</span>
+      <span><%= t('root._nav.donate') %></span>
     </a>
   </li>
   <% if admin? %>

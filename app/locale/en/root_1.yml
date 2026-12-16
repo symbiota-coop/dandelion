@@ -1,0 +1,66 @@
+en:
+  root:
+    _alert:
+      close: Close
+    _back:
+      return_html: '<i class="bi bi-arrow-left"></i> Return to %{to}'
+    _badges:
+      no_fees_html: '<a target="_blank" href="/docs/events#fees-and-payouts">No platform fees</a>: we seek to inspire a culture of gifting'
+      coop_alt: Co-operatives UK certified member
+      coop_html: 'Run by a <a target="_blank" href="https://symbiota.coop/">not-for-profit<br class="principle-break"> worker&nbsp;co-operative</a>'
+      open_html: '<a target="_blank" href="https://github.com/symbiota-coop/dandelion">Fair&nbsp;source</a> and <a target="_blank" href="https://overreacted.io/open-social/">open&nbsp;data</a> on&nbsp;ATProto'
+    _daily:
+      book_of_the_day: Book of the day
+      film_of_the_day: Film of the day
+      facilitator_of_the_day: Facilitator of the day
+    _feedback:
+      title: Give us feedback on Dandelion
+      thanks: Thank you for your feedback!
+      placeholder: Send your thoughts, praise, suggestions or report an issue
+      record_voice_note: Record a voice note
+      send: Send feedback
+    _flash:
+      close: Close
+    _form_modal:
+      close: Close
+    _modal_content:
+      close: Close
+    _nav:
+      home: Home
+      daily: Dandelion Daily
+      sign_up: Sign up
+      sign_in: Sign in
+      events: Events
+      organisations: Organisations
+      create_organisation: Create an organisation
+      all_organisations: All organisations
+      facilitators: Facilitators
+      private_sessions: Private sessions
+      gatherings: Gatherings
+      create_gathering: Create a gathering
+      all_gatherings: All gatherings
+      library: Library
+      docs: How to use Dandelion
+      contact: Contact us
+      updates: Updates
+      donate: Donate
+    _nav_library:
+      books: Books
+      films: Films
+    _nav_profile:
+      view_profile: View profile
+      edit_profile: Edit profile
+      facilitator_feedback: Facilitator feedback
+      referrals: Referrals
+      notifications: Notifications
+      monthly_contribution: Monthly contribution
+      sign_out: Sign out
+    _nav_top:
+      happy_sabbat: Happy %{name}!
+      until_sabbat: "%{distance} until %{name}"
+      referrals_tooltip: Rewards for getting organisations to start using Dandelion
+      search: Search
+      notifications: Notifications
+      messages: Messages
+      sign_up: Sign up
+      sign_in: Sign in

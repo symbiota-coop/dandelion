@@ -1,10 +1,10 @@
 <div class="nav-wrapper mb-3">
   <ul class="nav nav-tabs">
     <li class="nav-item">
-      <a class="nav-link <%= 'active' if request.path.start_with?('/books') %>" href="/books">Books</a>
+      <a class="nav-link <%= 'active' if request.path.start_with?('/books') %>" href="/books"><%= t('root._nav_library.books') %></a>
     </li>
     <li class="nav-item">
-      <a class="nav-link <%= 'active' if request.path.start_with?('/films') %>" href="/films">Films</a>
+      <a class="nav-link <%= 'active' if request.path.start_with?('/films') %>" href="/films"><%= t('root._nav_library.films') %></a>
     </li>
   </ul>
 </div>
