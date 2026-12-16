@@ -1,17 +1,17 @@
 <div class="main">
-  <p>Hi %recipient.firstname%,</p>
+  <p><%= t('emails.rsvp_cancelled.greeting') %></p>
   <p>
-    Your RSVP to <a href="<%= ENV['BASE_URI'] %>/e/<%= event.slug %>"><%= event.name %></a> has been cancelled.
+    <%= t('emails.rsvp_cancelled.cancelled_html', url: "#{ENV['BASE_URI']}/e/#{event.slug}", event: event.name) %>
   </p>
   <p>
-    If this was a mistake, you can RSVP again from the event page.
+    <%= t('emails.rsvp_cancelled.mistake') %>
   </p>
   <p class="action">
-    <a href="<%= ENV['BASE_URI'] %>/e/<%= event.slug %>">View event</a>
+    <a href="<%= ENV['BASE_URI'] %>/e/<%= event.slug %>"><%= t('emails.rsvp_cancelled.view_event') %></a>
   </p>
 </div>
 <div class="footer">
   <a href="<%= ENV['BASE_URI'] %>">
-    <img alt="Dandelion" class="footer-logo" src="<%= ENV['BASE_URI'] %>/images/logos/logo-text.png">
+    <img alt="<%= t('emails.rsvp_cancelled.logo_alt') %>" class="footer-logo" src="<%= ENV['BASE_URI'] %>/images/logos/logo-text.png">
   </a>
 </div>

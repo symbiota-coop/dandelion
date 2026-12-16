@@ -1,9 +1,9 @@
 <div class="main">
-  <p>Hi %recipient.firstname%,</p>
-  <p>Someone (hopefully you) requested a sign in code for Dandelion:</p>
+  <p><%= t('emails.sign_in_code.greeting') %></p>
+  <p><%= t('emails.sign_in_code.requested') %></p>
   <p>
-    %recipient.token%
+    <%= '%recipient.token%' %>
   </p>
-  <p>Best wishes,<br>
-    The Dandelion team</p>
+  <p><%= t('emails.sign_in_code.best_wishes') %><br>
+    <%= t('emails.sign_in_code.signature') %></p>
 </div>

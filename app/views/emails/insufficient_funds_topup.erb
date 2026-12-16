@@ -1,12 +1,12 @@
 <div class="main">
-  <p>Hi %recipient.firstname%,</p>
+  <p><%= t('emails.insufficient_funds_topup.greeting') %></p>
   <p>
-    We tried to automatically top-up the contribution for <%= organisation.name %> using your saved card, but the payment was declined because the card had insufficient funds.
+    <%= t('emails.insufficient_funds_topup.declined', organisation: organisation.name) %>
   </p>
   <p>
-    We'll try again tomorrow in case it's a temporary issue. You can also <a href="<%= ENV['BASE_URI'] %>/o/<%= organisation.slug %>/contribute">visit your contribution page</a> to update your payment method.
+    <%= t('emails.insufficient_funds_topup.retry_html', url: "#{ENV['BASE_URI']}/o/#{organisation.slug}/contribute") %>
   </p>
   <p>
-    Thanks for supporting Dandelion!
+    <%= t('emails.insufficient_funds_topup.thanks') %>
   </p>
 </div>

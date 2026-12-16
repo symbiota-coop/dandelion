@@ -1,0 +1,69 @@
+en:
+  emails:
+    finished_monthly_donor:
+      stopped_html: "%{name} (<a href=\"mailto:%{email}\">%{email}</a>) is no longer donating to %{organisation}."
+    first_event:
+      body: |-
+        Hi %recipient.firstname%,
+
+        Congratulations on listing your first event on Dandelion! 🎉
+
+        If you have any questions about the platform, please don't hesitate to reply to this email ☺️
+
+        Best wishes,
+        Stephen and the Dandelion team
+    insufficient_funds_topup:
+      greeting: Hi %recipient.firstname%,
+      declined: We tried to automatically top-up the contribution for %{organisation} using your saved card, but the payment was declined because the card had insufficient funds.
+      retry_html: We'll try again tomorrow in case it's a temporary issue. You can also <a href="%{url}">visit your contribution page</a> to update your payment method.
+      thanks: Thanks for supporting Dandelion!
+    message:
+      sent_html: "<strong>%{name}</strong> sent you a message via Dandelion."
+      view_history: View message history
+      opt_out: Opt out of email notifications of messages
+    new_monthly_donor:
+      donating_html: "%{name} (<a href=\"mailto:%{email}\">%{email}</a>) is now donating %{amount} per month to %{organisation} via %{method}."
+      donating_annual_html: "%{name} (<a href=\"mailto:%{email}\">%{email}</a>) is now donating %{amount} per month to %{organisation} via %{method}, paid annually."
+    notification:
+      unsubscribe: Unsubscribe from this gathering
+    order:
+      greeting: Hi %recipient.firstname%,
+      booked: "%{name} booked onto %{description}"
+      view_all: View all orders
+    purchase_failed:
+      greeting: Hi %recipient.firstname%,
+    refund:
+      logo_alt: Dandelion
+      greeting: Hi %recipient.firstname%,
+      issued_html: A refund of %{amount} has been issued for <a href="%{url}">%{event}</a> via %{provider}. It can take a few days to appear on your statement.
+      view_event: View event
+    refund_failed_order:
+      greeting: Hi %recipient.firstname%,
+      tried_html: "We tried to refund the order of %{name} (<a href=\"mailto:%{email}\">%{email}</a>) for the event <a href=\"%{url}\">%{event}</a> via %{provider}, but we received an error:"
+      retry: You can attempt the refund again via your %{provider} dashboard.
+    refund_failed_ticket:
+      greeting: Hi %recipient.firstname%,
+      tried_html: "We tried to refund the ticket of %{name} (<a href=\"mailto:%{email}\">%{email}</a>) for the event <a href=\"%{url}\">%{event}</a> via %{provider}, but we received an error:"
+      retry: You can attempt the refund again via your %{provider} dashboard.
+    reminder:
+      reminder_about: Reminder about
+      cancel_rsvp_html: <a href="%recipient.cancel_rsvp_url%">Cancel your RSVP</a> if you can no longer make it (you may need to request a sign in link).
+      opt_out: Opt out of reminders
+    reminder_starred:
+      reminder_about: Reminder about
+      greeting: Hi %recipient.firstname%,
+      starred_html: Just a reminder that your starred event <a href="%{url}">%{event}</a> takes place a week from now.
+      best_wishes: Best wishes,
+      signature: Dandelion
+      opt_out: Opt out of reminders
+    rsvp_cancelled:
+      logo_alt: Dandelion
+      greeting: Hi %recipient.firstname%,
+      cancelled_html: Your RSVP to <a href="%{url}">%{event}</a> has been cancelled.
+      mistake: If this was a mistake, you can RSVP again from the event page.
+      view_event: View event
+    sign_in_code:
+      greeting: Hi %recipient.firstname%,
+      requested: "Someone (hopefully you) requested a sign in code for Dandelion:"
+      best_wishes: Best wishes,
+      signature: The Dandelion team
