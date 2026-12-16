@@ -1,18 +1,18 @@
 <div class="main">
-  <p>Hi %recipient.firstname%,</p>
+  <p><%= t('emails.waitlist_tickets_available.greeting') %></p>
 
   <p>
     <% ticket_type_waitlist = defined?(ticket_type) && ticket_type %>
-    You previously joined the waitlist for
+    <% event_url = "#{ENV['BASE_URI']}/e/#{event.slug}?link_token=%recipient.token%" %>
     <% if ticket_type_waitlist %>
-      <%= ticket_type.name %> tickets to <a href="<%= ENV['BASE_URI'] %>/e/<%= event.slug %>?link_token=%recipient.token%"><%= event.name %></a>.
+      <%= t('emails.waitlist_tickets_available.previously_ticket_type_html', ticket_type: ticket_type.name, url: event_url, event: event.name) %>
     <% else %>
-      <a href="<%= ENV['BASE_URI'] %>/e/<%= event.slug %>?link_token=%recipient.token%"><%= event.name %></a>.
+      <%= t('emails.waitlist_tickets_available.previously_event_html', url: event_url, event: event.name) %>
     <% end %>
-    Well, good news! Tickets are now available. <a href="<%= ENV['BASE_URI'] %>/e/<%= event.slug %>?link_token=%recipient.token%">Book now before it sells out again</a>.
+    <%= t('emails.waitlist_tickets_available.good_news_html', url: event_url) %>
   </p>
 
   <p class="action">
-    <a href="<%= ENV['BASE_URI'] %>/e/<%= event.slug %>?link_token=%recipient.token%">Get tickets</a>
+    <%= t('emails.waitlist_tickets_available.get_tickets_html', url: event_url) %>
   </p>
 </div>

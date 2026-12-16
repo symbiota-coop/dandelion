@@ -1,7 +1,6 @@
 <div class="main">
-  <p>Hi %recipient.firstname%,</p>
+  <p><%= t('emails.ticket_email_update.greeting') %></p>
   <p>
-    FYI, <%= account.name %> (<a href="mailto:<%= account.email %>"><%= account.email %></a>) updated the email address for a ticket to the event <a href="<%= ENV['BASE_URI'] %>/e/<%= event.slug %>"><%= event.name %></a>.
-    The new email address is <a href="mailto:<%= ticket.email %>"><%= ticket.email %></a>.
+    <%= t('emails.ticket_email_update.body_html', name: account.name, email: account.email, event_url: "#{ENV['BASE_URI']}/e/#{event.slug}", event_name: event.name, new_email: ticket.email) %>
   </p>
 </div>

@@ -3,7 +3,7 @@
   <% if event.organisation.show_details_table_in_ticket_emails %>
     <h2>
       <span class="text-body-secondary fw-normal">
-        Your <%= event.evergreen? ? 'link' : (order.tickets.length == 1 ? 'ticket' : 'tickets') %> to
+        <%= t(event.evergreen? ? 'emails.tickets.heading_link' : (order.tickets.length == 1 ? 'emails.tickets.heading_one' : 'emails.tickets.heading_many')) %>
       </span>
       <br>
       <%= event.name %>
@@ -44,15 +44,13 @@
     <% end %>
     <% if !event.evergreen? && !event.recording? && event.organisation.show_ticketholder_link_in_ticket_emails %>
       <p>
-        <a href="<%= ENV['BASE_URI'] %>/e/<%= event.slug %>?order_id=<%= order.public_id %>">Visit this page to add details of ticketholders.</a>
+        <%= t('emails.tickets.add_details_html', url: "#{ENV['BASE_URI']}/e/#{event.slug}?order_id=#{order.public_id}") %>
       </p>
     <% end %>
     <% if event.organisation&.affiliate_credit_percentage && account.persisted? %>
       <% affiliate_link = "#{ENV['BASE_URI']}/e/#{event.slug}?affiliate_type=Account&affiliate_id=#{account.id}" %>
       <p>
-        <a href="<%= affiliate_link %>">Here's your affiliate link for this event.</a>
-        For each order made via this link,
-        you receive credit towards future events equal to <%= event.organisation.affiliate_credit_percentage %>% of the order value.
+        <%= t('emails.tickets.affiliate_html', link: affiliate_link, percentage: event.organisation.affiliate_credit_percentage) %>
       </p>
     <% end %>
   <% end %>
@@ -60,32 +58,32 @@
   <% if event.organisation.show_sign_in_link_in_ticket_emails && !event.evergreen? && account.persisted? %>
     <p>
       <% if !account.has_signed_in? %>
-        <a href="<%= ENV['BASE_URI'] %>/accounts/edit?link_token=%recipient.token%&event_id=<%= event.id %>">Click here to create a profile on Dandelion and connect with others <%= event.recording? ? 'who attended' : 'attending' %> the event.</a>
+        <%= t(event.recording? ? 'emails.tickets.create_profile_attended_html' : 'emails.tickets.create_profile_attending_html', url: "#{ENV['BASE_URI']}/accounts/edit?link_token=%recipient.token%&event_id=#{event.id}") %>
       <% else %>
-        <a href="<%= ENV['BASE_URI'] %>/e/<%= event.slug %>?link_token=%recipient.token%">Sign in to Dandelion</a> to show or hide your attendance and connect with others <%= event.recording? ? 'who attended' : 'attending' %> the event.
+        <%= t(event.recording? ? 'emails.tickets.sign_in_attended_html' : 'emails.tickets.sign_in_attending_html', url: "#{ENV['BASE_URI']}/e/#{event.slug}?link_token=%recipient.token%") %>
       <% end %>
     </p>
   <% end %>
   <% if order.persisted? && (order.value.nil? || order.value.zero?) %>
     <p>
-      <a href="<%= ENV['BASE_URI'] %>/orders/<%= order.id %>/confirm_cancel?link_token=%recipient.token%">Cancel your RSVP</a> if your plans change (you may need to request a sign in link).
+      <%= t('emails.tickets.cancel_rsvp_html', url: "#{ENV['BASE_URI']}/orders/#{order.id}/confirm_cancel?link_token=%recipient.token%") %>
     </p>
   <% end %>
   <% if defined?(ticket) && ticket.cancellable? %>
     <p>
-      <a href="<%= ENV['BASE_URI'] %>/tickets/<%= ticket.id %>/confirm_cancel?link_token=%recipient.token%">Cancel your RSVP</a> if your plans change (you may need to request a sign in link).
+      <%= t('emails.tickets.cancel_rsvp_html', url: "#{ENV['BASE_URI']}/tickets/#{ticket.id}/confirm_cancel?link_token=%recipient.token%") %>
     </p>
   <% end %>
 </div>
 <div class="footer">
   <a href="<%= ENV['BASE_URI'] %>">
-    <img alt="Dandelion" class="footer-logo" src="<%= ENV['BASE_URI'] %>/images/logos/logo-text.png">
+    <img alt="<%= t('emails.tickets.logo_alt') %>" class="footer-logo" src="<%= ENV['BASE_URI'] %>/images/logos/logo-text.png">
   </a>
 </div>
 
 <% if !event.no_tickets_pdf && defined?(viewing_on_web) && viewing_on_web %>
   <a href="/orders/<%= order.public_id %>.pdf" class="attachment">
     <img alt="" class="qr-code" src="<%= ENV['BASE_URI'] %>/images/icons/_qr-code.png">
-    Download <%= order.tickets.count == 1 ? 'ticket' : 'tickets' %> PDF
+    <%= t(order.tickets.count == 1 ? 'emails.tickets.download_pdf_one' : 'emails.tickets.download_pdf_many') %>
   </a>
 <% end %>

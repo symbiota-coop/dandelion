@@ -1,18 +1,17 @@
 <div class="main">
-  <p>Hi %recipient.firstname%,</p>
+  <p><%= t('emails.waitlist.greeting') %></p>
   <p>
-    <%= account.name %> joined the waitlist for
     <% if defined?(ticket_type) && ticket_type %>
-      <%= ticket_type.name %> tickets for <%= event.name %>
+      <%= t('emails.waitlist.joined_ticket_type', name: account.name, ticket_type: ticket_type.name, event: event.name) %>
     <% else %>
-      <%= event.name %>
+      <%= t('emails.waitlist.joined_event', name: account.name, event: event.name) %>
     <% end %>
   </p>
   <p>
     <% if defined?(ticket_type) && ticket_type %>
-      <a href="<%= ENV['BASE_URI'] %>/e/<%= event.slug %>/ticket_type_waitlists?link_token=%recipient.token%">View waitlist</a>
+      <%= t('emails.waitlist.view_waitlist_html', url: "#{ENV['BASE_URI']}/e/#{event.slug}/ticket_type_waitlists?link_token=%recipient.token%") %>
     <% else %>
-      <a href="<%= ENV['BASE_URI'] %>/e/<%= event.slug %>/waitlist?link_token=%recipient.token%">View waitlist</a>
+      <%= t('emails.waitlist.view_waitlist_html', url: "#{ENV['BASE_URI']}/e/#{event.slug}/waitlist?link_token=%recipient.token%") %>
     <% end %>
   </p>
 </div>
