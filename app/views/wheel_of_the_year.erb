@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<%= I18n.locale %>">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wheel of the Year</title>
+  <title><%= t('root.wheel_of_the_year.title') %></title>
   <link
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Uncial+Antiqua&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
     rel="stylesheet">
-  <!-- The site's Bootstrap and jQuery: the jQuery version and hash as frontend/package.json and integrity.json give them -->
+  <!-- The site's Bootstrap and jQuery -->
   <link href="/stylesheets/bootstrap5.css" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/jquery@4.0.0/dist/jquery.min.js" integrity="sha384-fgGyf7Mo7DURSOMnOy7ed+dkq5Job205Gnzu6QIg0BOHKaqt4D76Dt8VlDCzcMHV" crossorigin="anonymous"></script>
+  <%= cdn_tag 'jquery', 'dist/jquery.min.js' %>
   <style>
     :root {
       --bg: #0d0a06;
@@ -490,12 +490,12 @@
 
   <header class="container-fluid px-3 py-3 py-sm-4 mb-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
     <div>
-      <h1 class="mb-1">Wheel of the Year</h1>
-      <p class="mb-0">Eight seasonal festivals marking the turning of the year</p>
+      <h1 class="mb-1"><%= t('root.wheel_of_the_year.title') %></h1>
+      <p class="mb-0"><%= t('root.wheel_of_the_year.subtitle') %></p>
     </div>
-    <div class="btn-group" role="group" aria-label="Hemisphere">
-      <button type="button" class="btn btn-hemi" data-hemisphere="north" aria-pressed="true">&#8679; Northern</button>
-      <button type="button" class="btn btn-hemi" data-hemisphere="south" aria-pressed="false">&#8681; Southern</button>
+    <div class="btn-group" role="group" aria-label="<%= t('root.wheel_of_the_year.hemisphere') %>">
+      <button type="button" class="btn btn-hemi" data-hemisphere="north" aria-pressed="true">&#8679; <%= t('root.wheel_of_the_year.northern') %></button>
+      <button type="button" class="btn btn-hemi" data-hemisphere="south" aria-pressed="false">&#8681; <%= t('root.wheel_of_the_year.southern') %></button>
     </div>
   </header>
 
@@ -503,7 +503,7 @@
     <div class="row g-4">
       <!-- At the top of its column, so a longer description beside it doesn't push it down -->
       <div class="col-lg-auto d-flex justify-content-center align-items-start">
-        <svg id="wheel-svg" viewBox="-254 -254 508 508" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="The eight festivals, clockwise from Yule"></svg>
+        <svg id="wheel-svg" viewBox="-254 -254 508 508" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="<%= t('root.wheel_of_the_year.wheel_label') %>"></svg>
       </div>
 
       <div class="col-lg">
@@ -511,7 +511,7 @@
           <div id="panel-prompt">
             <div class="panel-prompt d-flex flex-column align-items-center justify-content-center gap-3 text-center">
               <div class="prompt-symbol">☽ ✦ ☾</div>
-              <p class="mb-0">Click any segment of the Wheel to explore the eight festivals of the year. The gold hand shows where we are today</p>
+              <p class="mb-0"><%= t('root.wheel_of_the_year.prompt') %></p>
             </div>
           </div>
           <div class="panel-content" id="panel-content" style="display: none"></div>
@@ -521,82 +521,70 @@
   </main>
 
   <script>
-    // Each festival's text, colours and icon. Their names, order (clockwise from Yule at the top, 45° apart), kinds
-    // and traditional dates come from lib/almanac.rb
-    const FESTIVAL_TEXT = {
+    // Each festival's colours and icon. Their names, order (clockwise from Yule at the top, 45° apart), kinds and
+    // traditional dates come from almanac_helper.rb, and their text from the locale (root.wheel_of_the_year.festivals)
+    const FESTIVAL_STYLE = {
       yule: {
-        alt: 'Winter Solstice',
         icon: '❄️',
         color: '#6ab4c8',
         colorDark: '#2a6a88',
-        desc: 'Yule marks the longest night and the rebirth of the Sun. As the wheel turns and light begins its slow return, ancients lit great bonfires to welcome the returning king of light. The world holds its breath, then exhales into the growing dawn.',
-        traditions: ['Holly & Oak Kings', 'Yule Log', 'Evergreens', 'Candle Vigils'],
-        themes: 'Rebirth, Light returning, Hope',
       },
       imbolc: {
-        alt: "Brigid's Day · Candlemas",
         icon: '🕯️',
         color: '#c8a0d8',
         colorDark: '#6a3a88',
-        desc: 'Imbolc means "in the belly," honoring the first stirrings of spring within the frozen earth. Sacred to Brigid, goddess of fire, healing, and poetry, this festival celebrates the return of fertility and the quickening of the land under snow.',
-        traditions: ['Brigid Crosses', 'Candle Blessing', 'Fire Divination', 'Spring Cleaning'],
-        themes: 'Awakening, Purification, New beginnings',
       },
       ostara: {
-        alt: 'Spring Equinox',
         icon: '🌸',
         color: '#c06080',
         colorDark: '#803050',
-        desc: 'At Ostara, day and night stand in perfect balance before light triumphs. Named for the Germanic dawn goddess Ēostre, this is a festival of fertility, seeds, and new life. Hares run wild, eggs are hidden, and the world blooms into color.',
-        traditions: ['Egg Decoration', 'Seed Planting', 'Balance Rituals', 'Dawn Vigil'],
-        themes: 'Balance, Fertility, New growth',
       },
       beltane: {
-        alt: 'May Day',
         icon: '🔥',
         color: '#e07020',
         colorDark: '#904010',
-        desc: 'Beltane blazes with the full fire of spring becoming summer. Fires were lit on every hill; cattle driven between them for protection. Maypoles rose as symbols of sacred union, and the veil between worlds thinned, inviting the fae to walk among us.',
-        traditions: ['Beltane Fires', 'Maypole Dance', 'Green Man', 'Handfasting'],
-        themes: 'Passion, Union, Fertility at peak',
       },
       litha: {
-        alt: 'Midsummer · Summer Solstice',
         icon: '☀️',
         color: '#d4a020',
         colorDark: '#8a6010',
-        desc: 'Litha is the zenith — the longest day, when the Sun pauses at the height of its power before beginning its slow descent. Midsummer bonfires burned through the night; faeries were said to roam freely. It is a moment of radiant fullness before the waning begins.',
-        traditions: ['Midsummer Bonfires', 'Flower Crowns', 'Well Dressing', 'Sun Wheels'],
-        themes: 'Fullness, Power, Celebration before waning',
       },
       lughnasadh: {
-        alt: 'Lammas · First Harvest',
         icon: '🌾',
         color: '#a0b030',
         colorDark: '#507010',
-        desc: 'Lughnasadh, named for the god Lugh, marks the first harvest — grain cut, bread baked from new wheat. It is a time of both abundance and bittersweet awareness: the Sun King weakens as the harvest grows. Games, feasting, and sacrifice honored the turning year.',
-        traditions: ['Bread Baking', 'Grain Dollies', 'Harvest Games', 'Offerings to Lugh'],
-        themes: 'First harvest, Sacrifice, Abundance',
       },
       mabon: {
-        alt: 'Autumn Equinox',
         icon: '🍂',
         color: '#b05820',
         colorDark: '#703010',
-        desc: 'Mabon brings the second balance point of the year as darkness begins to gain. The second harvest is gathered; leaves catch flame in amber and crimson. Named for the Welsh divine child, this equinox invites gratitude for what has been reaped and release of what must fall.',
-        traditions: ['Apple Harvest', 'Gratitude Altars', 'Ancestor Honoring', 'Wine Making'],
-        themes: 'Balance, Gratitude, Preparation for darkness',
       },
       samhain: {
-        alt: 'All Hallows · Ancestor Night',
         icon: '🌑',
         color: '#7040b0',
         colorDark: '#3a1870',
-        desc: 'Samhain is the great hinge of the year — the end and the beginning, when the veil between the living and the dead grows thin as gossamer. The final harvest is brought in, the last fires extinguished and relit from the sacred flame. Ancestors are welcomed home.',
-        traditions: ['Dumb Supper', 'Jack-o-Lanterns', 'Ancestor Altars', 'Divination'],
-        themes: 'Death, Transition, Ancestral communion',
       },
     };
+
+    // The page's text, in its language
+    const TEXT = <%== t('root.wheel_of_the_year').to_json %>;
+    // The page's language, for plurals and capitals
+    const LOCALE = document.documentElement.lang;
+    // Month and day names and the app's date formats in the page's language (app/locale/*/dates.yml), rather than Intl's,
+    // which knows only the languages the browser does
+    const DATE_NAMES = <%== I18n.t('date').slice(:day_names, :abbr_day_names, :month_names, :abbr_month_names).to_json %>;
+    const DATE_FORMATS = <%== I18n.t('dandelion_dates').to_json %>;
+    const pluralRules = new Intl.PluralRules(LOCALE);
+
+    // TEXT's %{name}s filled in
+    function fill (text, values) {
+      return text.replace(/%\{(\w+)\}/g, (match, name) => values[name]);
+    }
+
+    // A text with one and other forms, for count
+    function plural (forms, count, values = {}) {
+      return fill(forms[pluralRules.select(count)] || forms.other, { count, ...values });
+    }
 
     const SVG_NS = 'http://www.w3.org/2000/svg';
     const DAY = 1000 * 60 * 60 * 24;
@@ -608,10 +596,10 @@
       try {
         const stored = localStorage.getItem('wheel-of-the-year-hemisphere');
         if (stored === 'north' || stored === 'south') return stored;
-      } catch (e) { /* storage unavailable */ }
+      } catch { /* storage unavailable */ }
       try {
         if (SOUTHERN_TIMEZONES.test(Intl.DateTimeFormat().resolvedOptions().timeZone)) return 'south';
-      } catch (e) { /* no Intl */ }
+      } catch { /* no Intl */ }
       return 'north';
     }
 
@@ -652,7 +640,7 @@
 
     // === DATES ===
 
-    // Every festival from two years back to two years on, in order, from lib/almanac.rb
+    // Every festival from two years back to two years on, in order, from almanac_helper.rb
     // A cross-quarter day falls on its traditional date, in the viewer's timezone, with its astronomical midpoint beside it
     function festivalTimeline (hemi) {
       return almanac.timeline[hemi].map(o => ({
@@ -672,15 +660,12 @@
     }
 
     function relativeDays (days) {
-      if (days === 0) return 'today';
-      if (days === 1) return 'tomorrow';
-      if (days === -1) return 'yesterday';
-      return days > 0 ? `in ${days} days` : `${-days} days ago`;
+      if (days === 0) return TEXT.today;
+      if (days === 1) return TEXT.tomorrow;
+      if (days === -1) return TEXT.yesterday;
+      return days > 0 ? plural(TEXT.in_days, days) : plural(TEXT.days_ago, -days);
     }
 
-    const shortWeekdayFormat = new Intl.DateTimeFormat('en-GB', { weekday: 'short' });
-    const shortDateFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' });
-    const monthFormat = new Intl.DateTimeFormat('en-GB', { month: 'long' });
     const ordinalRules = new Intl.PluralRules('en-GB', { type: 'ordinal' });
     const ORDINAL_SUFFIXES = { one: 'st', two: 'nd', few: 'rd', other: 'th' };
 
@@ -689,11 +674,28 @@
       return ORDINAL_SUFFIXES[ordinalRules.select(day)];
     }
 
-    // Long dates have ordinal days: Sat, 31st October 2026
-    function longDate (date) {
-      return `${shortWeekdayFormat.format(date)}, ${date.getDate()}${ordinalSuffix(date.getDate())} ${monthFormat.format(date)} ${date.getFullYear()}`;
+    // A date in one of DATE_FORMATS, as lib/patches/date_formats.rb writes it: %{day} is an ordinal (31st) in English
+    function formatDate (format, date) {
+      const day = DATE_FORMATS.ordinal_days ? `${date.getDate()}${ordinalSuffix(date.getDate())}` : date.getDate();
+      const codes = {
+        a: DATE_NAMES.abbr_day_names[date.getDay()],
+        A: DATE_NAMES.day_names[date.getDay()],
+        b: DATE_NAMES.abbr_month_names[date.getMonth() + 1],
+        B: DATE_NAMES.month_names[date.getMonth() + 1],
+        Y: date.getFullYear(),
+      };
+      return fill(format, { day, plain_day: date.getDate() }).replace(/%([aAbBY])/g, (match, code) => codes[code]);
     }
-    const weekdayFormat = new Intl.DateTimeFormat('en-GB', { weekday: 'long' });
+
+    // Sat 31st October 2026
+    function longDate (date) {
+      return `${formatDate(DATE_FORMATS.no_year, date)} ${date.getFullYear()}`;
+    }
+
+    // 31 Oct
+    function shortDate (date) {
+      return formatDate(DATE_FORMATS.post, date);
+    }
 
     // The festival's next date, counting today
     function nextOccurrence (index) {
@@ -710,8 +712,6 @@
       return 45 * (prev.index + fraction);
     }
 
-    let almanac;
-    let sabbats;
     let timeline;
 
     // === WHEEL ===
@@ -761,7 +761,7 @@
       const [lx, ly] = polarToXY(angle, (R_RING + R_OUTER) / 2 - 12);
       const upright = angle > 90 && angle < 270 ? angle + 180 : angle;
       const textG = draw(g, 'g', { transform: `translate(${lx}, ${ly}) rotate(${upright})` });
-      draw(textG, 'text', { class: 'sabbat-label', y: -8 }, sabbat.name.toUpperCase());
+      draw(textG, 'text', { class: 'sabbat-label', y: -8 }, sabbat.name.toLocaleUpperCase(LOCALE));
       draw(textG, 'text', { class: 'sabbat-label sabbat-date', y: 11 });
 
       $(g).on('click', () => {
@@ -808,9 +808,9 @@
       sabbats.forEach((s, i) => svg.appendChild(createSegment(s, i)));
 
       // Season names halfway across the inner ring, along it like the festivals' names
-      [[0, 'WINTER'], [90, 'SPRING'], [180, 'SUMMER'], [270, 'AUTUMN']].forEach(([angle, season]) => {
+      [[0, 'winter'], [90, 'spring'], [180, 'summer'], [270, 'autumn']].forEach(([angle, season]) => {
         const [sx, sy] = polarToXY(angle, (R_INNER + R_RING) / 2);
-        draw(svg, 'text', { class: 'season-label', transform: `translate(${sx}, ${sy}) rotate(${angle === 180 ? 0 : angle})` }, season);
+        draw(svg, 'text', { class: 'season-label', transform: `translate(${sx}, ${sy}) rotate(${angle === 180 ? 0 : angle})` }, TEXT.seasons[season].toLocaleUpperCase(LOCALE));
       });
 
       // Solstice ticks, just inside the festivals
@@ -824,15 +824,20 @@
       const marker = draw(svg, 'g', { class: 'today-marker', id: 'today-marker' });
       draw(marker, 'line', { y1: -R_INNER, y2: -(R_OUTER + 6) });
       draw(marker, 'circle', { cy: -(R_OUTER + 6), r: 4.5 });
-      draw(marker, 'title', {}, 'Today');
+      draw(marker, 'title', {}, TEXT.today_title);
 
       // Centre, with today: what the hand points at
       const now = new Date();
       draw(svg, 'circle', { r: R_INNER, class: 'centre' });
-      draw(svg, 'text', { y: -24, class: 'today-weekday' }, weekdayFormat.format(now));
-      const date = draw(svg, 'text', { class: 'today-date' }, now.getDate());
-      draw(date, 'tspan', { class: 'ordinal' }, ordinalSuffix(now.getDate()));
-      date.append(` ${monthFormat.format(now)}`);
+      draw(svg, 'text', { y: -24, class: 'today-weekday' }, DATE_NAMES.day_names[now.getDay()]);
+      if (DATE_FORMATS.ordinal_days) {
+        const date = draw(svg, 'text', { class: 'today-date' }, now.getDate());
+        // English's alone, as only it has ordinal days
+        draw(date, 'tspan', { class: 'ordinal', translate: 'no' }, ordinalSuffix(now.getDate()));
+        date.append(` ${DATE_NAMES.month_names[now.getMonth() + 1]}`);
+      } else {
+        draw(svg, 'text', { class: 'today-date' }, formatDate(DATE_FORMATS.day_month, now));
+      }
       draw(svg, 'text', { y: 25, class: 'today-next', id: 'today-next' });
     }
 
@@ -842,7 +847,7 @@
       timeline = festivalTimeline(hemisphere);
 
       segments().each((i, g) => {
-        $(g).find('.sabbat-date').text(shortDateFormat.format(nextOccurrence(i).date));
+        $(g).find('.sabbat-date').text(shortDate(nextOccurrence(i).date));
       });
 
       $('#today-marker').attr('transform', `rotate(${todayAngle()})`);
@@ -850,7 +855,7 @@
       const next = timeline.find(o => daysFromToday(o.date) >= 0);
       const days = daysFromToday(next.date);
       const name = sabbats[next.index].name;
-      $('#today-next').text(days === 0 ? `Happy ${name}!` : `${days === 1 ? '1 day' : `${days} days`} to ${name}`);
+      $('#today-next').text(days === 0 ? fill(TEXT.happy, { name }) : plural(TEXT.days_to, days, { name }));
     }
 
     let activeIndex = null;
@@ -882,41 +887,42 @@
       const whenLines = s.type === 'solar'
         ? `<div class="panel-when">${when}</div>`
         : `<div class="panel-when">${when}</div>
-           <div class="panel-when">Traditionally ${s.traditional[hemisphere]} · astronomical midpoint ${shortDateFormat.format(next.midpoint)}</div>`;
+           <div class="panel-when">${fill(TEXT.traditionally, { dates: s.traditional[hemisphere], midpoint: shortDate(next.midpoint) })}</div>`;
 
       $infoPanel.addClass('has-selection');
       $panelPrompt.hide();
 
-      // The festivals' text is the page's own, above
+      // The festivals' text is the page's own, from the locale
       $panelContent.html(`
         <div class="d-flex flex-column gap-3">
           <div class="panel-header d-flex align-items-start gap-3 pb-3">
-            <div class="panel-icon flex-shrink-0" style="color:${s.color}">${s.icon}</div>
+            <div class="panel-icon flex-shrink-0">${s.icon}</div>
             <div>
               <div class="panel-name">${s.name}</div>
               <div class="panel-alt">${s.alt}</div>
-              <span class="badge festival-type ${s.type} mt-2">${s.type === 'solar' ? '◈ Solar Festival' : '● Cross-Quarter Day'}</span>
+              <span class="badge festival-type ${s.type} mt-2">${s.type === 'solar' ? `◈ ${TEXT.solar_festival}` : `● ${TEXT.cross_quarter_day}`}</span>
             </div>
           </div>
           <div>${whenLines}</div>
           <div class="panel-body">${s.desc}</div>
           <div class="detail-item">
-            <div class="detail-label">Themes</div>
+            <div class="detail-label">${TEXT.themes}</div>
             <div class="detail-value">${s.themes}</div>
           </div>
           <div>
-            <div class="detail-label">Traditions</div>
+            <div class="detail-label">${TEXT.traditions}</div>
             <div class="d-flex flex-wrap gap-2 mt-2">${s.traditions.map(t => `<span class="tradition-tag">${t}</span>`).join('')}</div>
           </div>
         </div>
       `).show();
+      $panelContent.find('.panel-icon').css('color', s.color);
       history.replaceState(null, '', `#${s.id}`);
     }
 
     function setHemisphere (hemi) {
       if (hemisphere === hemi) return;
       hemisphere = hemi;
-      try { localStorage.setItem('wheel-of-the-year-hemisphere', hemi); } catch (e) { /* storage unavailable */ }
+      try { localStorage.setItem('wheel-of-the-year-hemisphere', hemi); } catch { /* storage unavailable */ }
       showHemisphere();
     }
 
@@ -933,17 +939,15 @@
       setHemisphere($(this).data('hemisphere'));
     });
 
-    // The festivals and their dates, from lib/almanac.rb
-    $.getJSON('/wheel-of-the-year.json', data => {
-      almanac = data;
-      sabbats = data.festivals.map(f => ({ ...f, type: f.traditional ? 'cross' : 'solar', ...FESTIVAL_TEXT[f.id] }));
-      buildWheel();
-      showHemisphere();
+    // The festivals and their dates, from almanac_helper.rb
+    const almanac = <%== wheel_of_the_year.to_json %>;
+    const sabbats = almanac.festivals.map(f => ({ ...f, type: f.traditional ? 'cross' : 'solar', ...FESTIVAL_STYLE[f.id], ...TEXT.festivals[f.id] }));
+    buildWheel();
+    showHemisphere();
 
-      // Open the festival in the URL (#samhain), or else the next one
-      const linked = sabbats.findIndex(s => `#${s.id}` === location.hash);
-      selectSabbat(linked >= 0 ? linked : timeline.find(o => daysFromToday(o.date) >= 0).index);
-    });
+    // Open the festival in the URL (#samhain), or else the next one
+    const linked = sabbats.findIndex(s => `#${s.id}` === location.hash);
+    selectSabbat(linked >= 0 ? linked : timeline.find(o => daysFromToday(o.date) >= 0).index);
   </script>
 </body>
 

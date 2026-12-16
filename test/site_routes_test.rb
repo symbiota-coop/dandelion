@@ -126,6 +126,13 @@ class SiteRoutesTest < ActiveSupport::TestCase
     end
   end
 
+  test 'the wheel of the year\'s old address, from when it was a static file, takes you to the page' do
+    covers_route 'GET /wheel-of-the-year.html'
+    get '/wheel-of-the-year.html'
+    assert_equal 301, last_response.status
+    assert_equal '/wheel-of-the-year', URI(last_response.location).path
+  end
+
   # QR codes
 
   test 'a QR code is a PNG or a PDF of the url given, and a 400 without one' do

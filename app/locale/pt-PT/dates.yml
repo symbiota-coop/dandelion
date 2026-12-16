@@ -10,5 +10,7 @@ pt-PT:
     no_year: "%a, %{day} de %B"
     short_no_year: "%a, %{day} de %b"
     birthday: "%{day} de %b"
+    day_month: "%{day} de %B"
+    day_alone: "%{day}"
     post: "%{plain_day} de %b"
     post_with_year: "%{plain_day} de %b de %Y"

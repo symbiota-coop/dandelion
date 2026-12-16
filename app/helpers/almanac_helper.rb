@@ -1,5 +1,5 @@
 # Moon phase and Wheel of the Year (no external gems), for the header's moon and the Wheel of the Year page
-# (app/assets/wheel-of-the-year.html, which loads wheel_of_the_year from /wheel-of-the-year.json).
+# (app/views/wheel_of_the_year.erb, which shows wheel_of_the_year).
 # Moon: based on known new moon reference and synodic month length.
 # Wheel: 8 sabbats (4 solar + 4 cross-quarter); solar dates use astronomical approximations.
 ALMANAC_LUNAR_MONTH = 29.530588853
@@ -24,16 +24,16 @@ ALMANAC_SOLAR_EVENTS = {
 }.freeze
 
 # The festivals in order round the wheel from Yule: the solar ones with their solstice or equinox in each hemisphere,
-# and the cross-quarter days with their traditional dates
+# and the cross-quarter days with their traditional dates, as the [month, day] they start and the one they end, if later
 ALMANAC_FESTIVALS = [
   { id: 'yule', name: 'Yule', north: :december_solstice, south: :june_solstice },
-  { id: 'imbolc', name: 'Imbolc', traditional: { north: '1st–2nd February', south: '1st–2nd August' } },
+  { id: 'imbolc', name: 'Imbolc', traditional: { north: [[2, 1], [2, 2]], south: [[8, 1], [8, 2]] } },
   { id: 'ostara', name: 'Ostara', north: :march_equinox, south: :september_equinox },
-  { id: 'beltane', name: 'Beltane', traditional: { north: '1st May', south: '31st October – 1st November' } },
+  { id: 'beltane', name: 'Beltane', traditional: { north: [[5, 1]], south: [[10, 31], [11, 1]] } },
   { id: 'litha', name: 'Litha', north: :june_solstice, south: :december_solstice },
-  { id: 'lughnasadh', name: 'Lughnasadh', traditional: { north: '1st August', south: '1st February' } },
+  { id: 'lughnasadh', name: 'Lughnasadh', traditional: { north: [[8, 1]], south: [[2, 1]] } },
   { id: 'mabon', name: 'Mabon', north: :september_equinox, south: :march_equinox },
-  { id: 'samhain', name: 'Samhain', traditional: { north: '31st October', south: '30th April – 1st May' } }
+  { id: 'samhain', name: 'Samhain', traditional: { north: [[10, 31]], south: [[4, 30], [5, 1]] } }
 ].freeze
 
 Dandelion::App.helpers do
@@ -62,9 +62,19 @@ Dandelion::App.helpers do
     c0 + (c1 * t) + (c2 * (t**2)) + (c3 * (t**3)) + (c4 * (t**4))
   end
 
-  # A traditional date's first day in a year: '31st October – 1st November' is 31 October
-  def traditional_date(text, year)
-    Date.new(year, Date::MONTHNAMES.index(text[/[A-Z][a-z]+/]), text[/\d+/].to_i)
+  # A traditional date's first day in a year: 31 October – 1 November is 31 October
+  def traditional_date(days, year)
+    Date.new(year, *days.first)
+  end
+
+  # A traditional date in the page's language: 1st May, 1st–2nd February, 31st October – 1st November (any year will do:
+  # none of them is 29 February)
+  def traditional_dates_text(days)
+    from, to = days.map { |month, day| Date.new(2001, month, day) }
+    return LocaleDates.date(from, :day_month) unless to
+    return "#{LocaleDates.date(from, :day_alone)}–#{LocaleDates.date(to, :day_month)}" if from.month == to.month
+
+    "#{LocaleDates.date(from, :day_month)} – #{LocaleDates.date(to, :day_month)}"
   end
 
   # A Julian Day counts from noon UTC, and the Unix epoch is JD 2440587.5
@@ -97,13 +107,16 @@ Dandelion::App.helpers do
     [entry[:date], entry[:festival]]
   end
 
-  # What the Wheel of the Year page shows: the festivals, in order, with their names and traditional dates; each one
+  # What the Wheel of the Year page shows: the festivals, in order, with their names and traditional dates in the
+  # page's language; each one
   # from two years back to two years on in each hemisphere, with its solstice, equinox or midpoint (at), which the page
   # turns into dates in the viewer's timezone, and a cross-quarter day's traditional date (date)
   def wheel_of_the_year(time = Time.now)
     years = (time.year - 2)..(time.year + 2)
     {
-      festivals: ALMANAC_FESTIVALS.map { |festival| festival.slice(:id, :name, :traditional) },
+      festivals: ALMANAC_FESTIVALS.map do |festival|
+        festival.slice(:id, :name).merge(traditional: festival[:traditional]&.transform_values { |days| traditional_dates_text(days) }).compact
+      end,
       timeline: %i[north south].to_h do |hemisphere|
         [hemisphere, festival_timeline(years, hemisphere: hemisphere).map do |e|
           { id: e[:festival][:id], at: e[:at].iso8601, date: (e[:date].iso8601 if e[:festival][:traditional]) }.compact

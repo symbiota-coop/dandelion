@@ -10,5 +10,7 @@ es:
     no_year: "%a %{day} %B"
     short_no_year: "%a %{day} %b"
     birthday: "%{day} %b"
+    day_month: "%{day} de %B"
+    day_alone: "%{day}"
     post: "%{plain_day} %b"
     post_with_year: "%{plain_day} %b %Y"

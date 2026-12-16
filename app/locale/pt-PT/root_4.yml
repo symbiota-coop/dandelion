@@ -1,0 +1,107 @@
+pt-PT:
+  root:
+    wheel_of_the_year:
+      title: Roda do Ano
+      subtitle: Oito festivais sazonais que assinalam o girar do ano
+      hemisphere: Hemisfério
+      northern: Norte
+      southern: Sul
+      wheel_label: Os oito festivais, no sentido dos ponteiros do relógio a partir de Yule
+      prompt: Clique em qualquer segmento da Roda para explorar os oito festivais do ano. O ponteiro dourado mostra onde estamos hoje
+      today_title: Hoje
+      today: hoje
+      tomorrow: amanhã
+      yesterday: ontem
+      in_days:
+        one: daqui a %{count} dia
+        other: daqui a %{count} dias
+      days_ago:
+        one: há %{count} dia
+        other: há %{count} dias
+      happy: Feliz %{name}!
+      days_to:
+        one: "%{count} dia até %{name}"
+        other: "%{count} dias até %{name}"
+      traditionally: Tradicionalmente %{dates} · ponto médio astronómico %{midpoint}
+      solar_festival: Festival solar
+      cross_quarter_day: Festival de meio de estação
+      themes: Temas
+      traditions: Tradições
+      seasons:
+        winter: Inverno
+        spring: Primavera
+        summer: Verão
+        autumn: Outono
+      festivals:
+        yule:
+          alt: Solstício de inverno
+          desc: Yule assinala a noite mais longa e o renascimento do Sol. Quando a roda gira e a luz começa o seu lento regresso, os antigos acendiam grandes fogueiras para receber o rei da luz de volta. O mundo suspende a respiração e depois expira para a alvorada que cresce.
+          traditions:
+            - Reis do Azevinho e do Carvalho
+            - Tronco de Yule
+            - Plantas de folha perene
+            - Vigílias de velas
+          themes: Renascimento, Regresso da luz, Esperança
+        imbolc:
+          alt: Dia de Brigid · Candelária
+          desc: Imbolc significa «no ventre» e honra os primeiros sinais da primavera dentro da terra gelada. Consagrado a Brigid, deusa do fogo, da cura e da poesia, este festival celebra o regresso da fertilidade e o despertar da terra sob a neve.
+          traditions:
+            - Cruzes de Brigid
+            - Bênção das velas
+            - Adivinhação pelo fogo
+            - Limpeza de primavera
+          themes: Despertar, Purificação, Novos começos
+        ostara:
+          alt: Equinócio de primavera
+          desc: Em Ostara, o dia e a noite estão em perfeito equilíbrio antes de a luz triunfar. O nome vem de Ēostre, a deusa germânica da aurora, e este é um festival de fertilidade, sementes e vida nova. As lebres correm soltas, os ovos são escondidos e o mundo floresce em cor.
+          traditions:
+            - Decoração de ovos
+            - Sementeira
+            - Rituais de equilíbrio
+            - Vigília da aurora
+          themes: Equilíbrio, Fertilidade, Novo crescimento
+        beltane:
+          alt: Dia de Maio
+          desc: Beltane arde com todo o fogo da primavera a tornar-se verão. Acendiam-se fogueiras em todas as colinas, e o gado era conduzido entre elas para ser protegido. Erguiam-se mastros de maio como símbolo de união sagrada, e o véu entre os mundos tornava-se ténue, convidando as fadas a caminhar entre nós.
+          traditions:
+            - Fogueiras de Beltane
+            - Dança do mastro de maio
+            - Homem Verde
+            - Handfasting
+          themes: Paixão, União, Fertilidade no auge
+        litha:
+          alt: Pleno verão · Solstício de verão
+          desc: Litha é o zénite, o dia mais longo, quando o Sol faz uma pausa no auge do seu poder antes de iniciar a lenta descida. As fogueiras de pleno verão ardiam toda a noite, e dizia-se que as fadas andavam livres. É um momento de plenitude radiante antes de o declínio começar.
+          traditions:
+            - Fogueiras de pleno verão
+            - Coroas de flores
+            - Enfeite de poços
+            - Rodas solares
+          themes: Plenitude, Poder, Celebração antes do declínio
+        lughnasadh:
+          alt: Lammas · Primeira colheita
+          desc: "Lughnasadh, que deve o nome ao deus Lugh, assinala a primeira colheita: o cereal ceifado, o pão cozido com trigo novo. É um tempo de abundância e, ao mesmo tempo, de uma consciência agridoce, pois o Rei Sol enfraquece à medida que a colheita cresce. Jogos, banquetes e sacrifícios honravam o girar do ano."
+          traditions:
+            - Cozer pão
+            - Bonecas de cereal
+            - Jogos da colheita
+            - Oferendas a Lugh
+          themes: Primeira colheita, Sacrifício, Abundância
+        mabon:
+          alt: Equinócio de outono
+          desc: Mabon traz o segundo ponto de equilíbrio do ano, enquanto a escuridão começa a ganhar terreno. Colhe-se a segunda colheita, e as folhas incendeiam-se em âmbar e carmesim. Com o nome da criança divina galesa, este equinócio convida à gratidão pelo que foi colhido e a deixar partir o que tem de cair.
+          traditions:
+            - Colheita da maçã
+            - Altares de gratidão
+            - Homenagem aos antepassados
+            - Produção de vinho
+          themes: Equilíbrio, Gratidão, Preparação para a escuridão
+        samhain:
+          alt: Dia de Todos os Santos · Noite dos antepassados
+          desc: Samhain é a grande dobradiça do ano, o fim e o princípio, quando o véu entre os vivos e os mortos se torna fino como gaze. Recolhe-se a última colheita, apagam-se os últimos fogos e voltam a acender-se a partir da chama sagrada. Os antepassados são recebidos de volta a casa.
+          traditions:
+            - Ceia silenciosa
+            - Abóboras iluminadas
+            - Altares dos antepassados
+            - Adivinhação
+          themes: Morte, Transição, Comunhão com os antepassados

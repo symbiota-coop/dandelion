@@ -94,6 +94,16 @@ export default {
         'color-named': null,
         'declaration-property-unit-disallowed-list': null
       }
+    },
+    {
+      // The Wheel of the Year is a page of its own, outside the app's layout, with its own dark and gold look, so the design
+      // guide's tokens and motion don't apply
+      files: ['app/views/wheel_of_the_year.erb'],
+      rules: {
+        'color-named': null,
+        'declaration-property-unit-disallowed-list': null,
+        'declaration-property-value-disallowed-list': null
+      }
     }
   ]
 }
