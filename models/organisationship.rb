@@ -16,6 +16,9 @@ class Organisationship
   field :monthly_donation_start_date, type: Date
   field :monthly_donation_postcode, type: String
   field :monthly_donation_annual, type: Boolean
+  # Goes up each time a sync or GoCardless's webhook records the donation, so a sync clears only donors no one has
+  # recorded since it started (OrganisationMonthlyDonations#sync_monthly_donors)
+  field :monthly_donation_revision, type: Integer
   field :coordinates, type: Array
   field :notes, type: String
 
@@ -316,7 +319,7 @@ class Organisationship
   end
 
   def self.protected_attributes
-    %w[admin event_manager]
+    %w[admin event_manager monthly_donation_revision]
   end
 
   def self.monthly_donation_methods
