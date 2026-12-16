@@ -1,0 +1,179 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Checks that moving a template's text to app/locale (AGENTS.md, Translation) left its English as it was: puts each
+# t('key', ...) back as the text app/locale/en has for it, and compares the template with its version at a git ref
+# (default HEAD), ignoring whitespace, quotes and HTML escaping. Prints each file's differences and exits 1 if any differ.
+#
+#   script/i18n_verify [--base <ref>] <templates>
+#
+# A t(...) it can't put back (a plural, or a key that's missing) is listed and counts as a difference: check those by
+# hand, as their tests do.
+
+require 'yaml'
+require 'cgi'
+require 'open3'
+require 'tmpdir'
+
+base = 'HEAD'
+if (i = ARGV.index('--base'))
+  base = ARGV[i + 1]
+  ARGV.slice!(i, 2)
+end
+abort 'Usage: script/i18n_verify [--base <ref>] <templates>' if ARGV.empty?
+
+ROOT = File.expand_path('..', __dir__)
+
+def flatten(hash, prefix = nil, out = {})
+  hash.each do |key, value|
+    full = prefix ? "#{prefix}.#{key}" : key.to_s
+    value.is_a?(Hash) ? flatten(value, full, out) : out[full] = value
+  end
+  out
+end
+
+STRINGS = Dir[File.join(ROOT, 'app/locale/en/**/*.yml')].each_with_object({}) do |file, all|
+  flatten(YAML.safe_load_file(file).fetch('en', {}), nil, all)
+end
+
+# The index just past the bracket that closes the one at open
+def closing(source, open)
+  depth = 0
+  i = open
+  quote = nil
+  while i < source.length
+    c = source[i]
+    if quote
+      i += 1 if c == '\\'
+      quote = nil if c == quote
+    elsif ["'", '"'].include?(c)
+      quote = c
+    elsif '([{'.include?(c)
+      depth += 1
+    elsif ')]}'.include?(c)
+      depth -= 1
+      return i + 1 if depth.zero?
+    end
+    i += 1
+  end
+  nil
+end
+
+# Splits a call's arguments at its top-level commas
+def arguments(source)
+  parts = []
+  depth = 0
+  quote = nil
+  current = +''
+  i = 0
+  while i < source.length
+    c = source[i]
+    if quote
+      current << c
+      if c == '\\'
+        current << source[i + 1].to_s
+        i += 1
+      end
+      quote = nil if c == quote
+    elsif ["'", '"'].include?(c)
+      quote = c
+      current << c
+    elsif '([{'.include?(c)
+      depth += 1
+      current << c
+    elsif ')]}'.include?(c)
+      depth -= 1
+      current << c
+    elsif c == ',' && depth.zero?
+      parts << current.strip
+      current = +''
+    else
+      current << c
+    end
+    i += 1
+  end
+  parts << current.strip unless current.strip.empty?
+  parts
+end
+
+CALL = /(?<![\w.:@$])t\(\s*(['"])([\w.]+)\1/
+
+# The template with each t(...) replaced by its English, in ERB (<%= t(...) %>) or in Ruby (link_to t(...), ...)
+def inline(source, problems)
+  source.gsub(/<%(=+)?(.*?)-?%>/m) do |tag|
+    output = Regexp.last_match(1)
+    ruby = Regexp.last_match(2)
+    whole = ruby.strip.match?(/\At\(.*\)\z/m) && closing(ruby.strip, 1) == ruby.strip.length
+    whole && output ? replace_calls(ruby.strip, problems, true) : "<%#{output}#{replace_calls(ruby, problems, false)}%>"
+  end
+end
+
+def replace_calls(ruby, problems, as_text)
+  result = +''
+  last = 0
+  while (match = CALL.match(ruby, last))
+    open = match.begin(0) + 1
+    close = closing(ruby, open)
+    break unless close
+
+    key = match[2]
+    args = arguments(ruby[(open + 1)...(close - 1)]).drop(1)
+    options = args.to_h do |arg|
+      name, value = arg.split(/:\s*/, 2)
+      [name.to_s.strip.delete_prefix(':'), replace_calls(value.to_s.strip, problems, false)]
+    end
+    text = STRINGS[key]
+    result << ruby[last...match.begin(0)]
+    if !text.is_a?(String) || options.key?('count')
+      problems << (text.nil? ? "missing key #{key}" : "can't put back #{key} (#{text.is_a?(Hash) ? 'plural' : text.class})")
+      result << ruby[match.begin(0)...close]
+    elsif as_text
+      result << text.gsub(/%\{(\w+)\}/) { options[Regexp.last_match(1)] ? "<%= #{options[Regexp.last_match(1)]} %>" : "%{#{Regexp.last_match(1)}}" }
+    else
+      result << "'#{text.gsub(/%\{(\w+)\}/) { options[Regexp.last_match(1)] ? "\#{#{options[Regexp.last_match(1)]}}" : "%{#{Regexp.last_match(1)}}" }}'"
+    end
+    last = close
+  end
+  result << ruby[last..]
+end
+
+def normalise(source)
+  CGI.unescapeHTML(source)
+     .gsub(/<%-?\s*/, '<%').gsub(/\s*-?%>/, '%>')
+     .gsub(/<%=\s*/, '<%=')
+     .tr('"', "'")
+     .gsub(/\s+/, ' ')
+     .gsub(/\s*([<>])\s*/, '\1')
+     .strip
+end
+
+failed = false
+ARGV.each do |path|
+  relative = path.delete_prefix("#{ROOT}/")
+  original, status = Open3.capture2('git', 'show', "#{base}:#{relative}", chdir: ROOT)
+  unless status.success?
+    puts "#{relative}: new file, nothing to compare"
+    next
+  end
+  problems = []
+  now = inline(File.read(File.join(ROOT, relative), encoding: 'UTF-8'), problems)
+  before = normalise(original.force_encoding('UTF-8'))
+  after = normalise(now)
+  if before == after && problems.empty?
+    puts "#{relative}: OK"
+    next
+  end
+
+  failed = true
+  puts "#{relative}: DIFFERS"
+  problems.each { |problem| puts "  #{problem}" }
+  next if before == after
+
+  Dir.mktmpdir do |dir|
+    File.write(File.join(dir, 'before'), before.gsub(/(?<=>)/, "\n"))
+    File.write(File.join(dir, 'after'), after.gsub(/(?<=>)/, "\n"))
+    diff, = Open3.capture2('git', 'diff', '--no-index', '--no-color', '--word-diff=plain', '-U0', 'before', 'after', chdir: dir)
+    puts diff.lines.drop_while { |line| !line.start_with?('@@') }.reject { |line| line.start_with?('@@') }.map { |line| "  #{line}" }.join
+  end
+end
+exit(failed ? 1 : 0)
