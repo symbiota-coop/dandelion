@@ -1,0 +1,86 @@
+en:
+  accounts:
+    _account:
+      admin: Admin
+    _add:
+      search_accounts: Search accounts
+      add: Add %{role}
+      remove: Remove %{role}
+      confirm_remove: Are you sure you want to remove this %{role}?
+    _atproto_form:
+      placeholder: handle.bsky.social
+      aria_label: Bluesky handle
+    _birthday_when:
+      today: Today
+      tomorrow: Tomorrow
+      in_days:
+        one: in %{count} day
+        other: in %{count} days
+    _buttons:
+      view_full_profile: View full profile
+      message: Message
+    _follow:
+      following: Following
+      unfollow: Unfollow
+      follow: Follow
+    _following:
+      starred: Starred
+      everyone: Everyone
+    _info_tags:
+      attended:
+        one: Attended %{count} event
+        other: Attended %{count} events
+      facilitated:
+        one: Facilitated %{count} event
+        other: Facilitated %{count} events
+      follows_you: Follows you
+    _minimal_subscribe:
+      name: Name
+      email: Email
+      location: Location (postcode works best)
+      subscribe: Subscribe
+    _modal:
+      close: Close
+    _nav:
+      edit_profile: Edit profile
+      notifications: Notifications
+      providers: Sign in with other services
+      change_email: Change email
+      change_password: Change password
+      api_keys: API keys
+      delete_account: Delete account
+    _new:
+      sign_in: Already a member? Sign in
+      sign_up_with: Sign up with
+      sign_up: Sign up
+    _new_compact:
+      subscribe: Subscribe
+      get_updates_from: Get email updates from %{name}
+      get_updates_from_and_organisation: Get email updates from %{name} and %{organisation}
+      name: Name
+      email: Email
+      postcode: Postcode
+      country: Country
+    _pay:
+      intro_html: Dandelion operates on a donation/gift economy basis.<br><span class="highlight">We rely on your generosity.</span>
+      thanks_html: Thanks for contributing %{time} ago.<br>Will you chip in again so we can remain ad-free?
+      chip_in: Will you chip in so we can remain ad-free?
+      monthly: "Make a monthly contribution:"
+      seed: Seed 🌱
+      butterfly: Butterfly 🦋
+      bee: Bee 🐝
+      or_one_off: "or make a one-off donation:"
+      one_off: "Make a one-off donation:"
+      contribute_via_card: Contribute via card
+    _pay_progress:
+      raised: "%{raised} raised of %{target} monthly target"
+      projected: (projected %{amount})
+    _privacyable:
+      only_me: Only me
+      people_i_follow: People I follow
+      public: Public
+    _private:
+      title: This profile is private
+      close: Close
+    _search_result:
+      ai_summary: AI-generated summary ✨
