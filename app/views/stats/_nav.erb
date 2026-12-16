@@ -1,7 +1,7 @@
 <li><hr class="my-2"></li>
 <li class="nav-item" id="git-badge">
   <a class="nav-link" target="_blank" href="https://github.com/symbiota-coop/dandelion/actions">
-    <img alt="CI status" src="https://github.com/symbiota-coop/dandelion/actions/workflows/ruby.yml/badge.svg">
+    <img alt="<%= t('stats._nav.ci_status') %>" src="https://github.com/symbiota-coop/dandelion/actions/workflows/ruby.yml/badge.svg">
   </a>
 </li>
 <%# In development there's no RENDER_GIT_COMMIT, so the local HEAD stands in for it %>
@@ -34,45 +34,45 @@
   </li>
 <% end %>
 <% {
-  'Performance' => [
-    ['Transactions', 'transactions', 'speedometer2'],
-    ['Traces', 'traces', 'bar-chart-steps'],
-    ['Spans', 'sentry_spans', 'activity']
+  t('stats._nav.performance') => [
+    [t('stats._nav.transactions'), 'transactions', 'speedometer2'],
+    [t('stats._nav.traces'), 'traces', 'bar-chart-steps'],
+    [t('stats._nav.spans'), 'sentry_spans', 'activity']
   ],
-  'Growth' => [
-    ['Orders', 'orders', 'cart-fill'],
-    ['Organisations', 'organisations', 'flag-fill'],
-    ['Donations', 'donations', 'gift-fill'],
-    ['Referrals', 'referrals', 'people-fill'],
-    ['Contributions', 'contributions', 'coin'],
-    ['Charts', 'charts', 'bar-chart-line-fill']
+  t('stats._nav.growth') => [
+    [t('stats._nav.orders'), 'orders', 'cart-fill'],
+    [t('stats._nav.organisations'), 'organisations', 'flag-fill'],
+    [t('stats._nav.donations'), 'donations', 'gift-fill'],
+    [t('stats._nav.referrals'), 'referrals', 'people-fill'],
+    [t('stats._nav.contributions'), 'contributions', 'coin'],
+    [t('stats._nav.charts'), 'charts', 'bar-chart-line-fill']
   ],
-  'Community' => [
-    ['Feedback', 'feedback', 'chat-left-quote'],
-    ['Comments', 'comments', 'chat-left-text'],
-    ['Messages', 'messages', 'chat-left']
+  t('stats._nav.community') => [
+    [t('stats._nav.feedback'), 'feedback', 'chat-left-quote'],
+    [t('stats._nav.comments'), 'comments', 'chat-left-text'],
+    [t('stats._nav.messages'), 'messages', 'chat-left']
   ],
-  'Operations' => [
-    ['Delivery', 'delivery', 'envelope-check'],
-    ['ASNs', 'asns', 'shield-check'],
-    ['OpenRouter', 'openrouter', 'robot']
+  t('stats._nav.operations') => [
+    [t('stats._nav.delivery'), 'delivery', 'envelope-check'],
+    [t('stats._nav.asns'), 'asns', 'shield-check'],
+    [t('stats._nav.openrouter'), 'openrouter', 'robot']
   ],
-  'Mongo' => [
-    ['Collections', 'collections', 'collection'],
-    ['Indexes', 'indexes', 'list-ol'],
-    ['Spring clean', 'spring_clean', 'stars']
+  t('stats._nav.mongo') => [
+    [t('stats._nav.collections'), 'collections', 'collection'],
+    [t('stats._nav.indexes'), 'indexes', 'list-ol'],
+    [t('stats._nav.spring_clean'), 'spring_clean', 'stars']
   ],
   # Pages that check, live, what CI can't on this server: Atlas's search, the caches' agreement, libvips
-  'Server checks' => [
-    ['Atlas', 'atlas', 'search'],
-    ['Caches', 'caches', 'database-check'],
-    ['Images', 'images', 'image']
+  t('stats._nav.server_checks') => [
+    [t('stats._nav.atlas'), 'atlas', 'search'],
+    [t('stats._nav.caches'), 'caches', 'database-check'],
+    [t('stats._nav.images'), 'images', 'image']
   ],
-  'Code' => [
-    ['Routes', 'routes', 'diagram-3'],
-    ['Files', 'files', 'file-earmark'],
-    ['Packages', 'packages', 'box-seam'],
-    ['Icons', 'icons', 'back']
+  t('stats._nav.code') => [
+    [t('stats._nav.routes'), 'routes', 'diagram-3'],
+    [t('stats._nav.files'), 'files', 'file-earmark'],
+    [t('stats._nav.packages'), 'packages', 'box-seam'],
+    [t('stats._nav.icons'), 'icons', 'back']
   ]
 }.each do |header, links| %>
   <li class="nav-header"><span><%= header %></span></li>
@@ -85,17 +85,17 @@
     </li>
   <% end %>
 <% end %>
-<li class="nav-header"><span>Tools</span></li>
+<li class="nav-header"><span><%= t('stats._nav.tools') %></span></li>
 <li class="nav-item">
-  <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path.start_with?('/dadmin') %>" href="/dadmin" data-bs-toggle="tooltip" title="Admin" data-bs-placement="right">
+  <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path.start_with?('/dadmin') %>" href="/dadmin" data-bs-toggle="tooltip" title="<%= t('stats._nav.admin') %>" data-bs-placement="right">
     <i class="bi bi-database-gear"></i>
-    <span>Admin</span>
+    <span><%= t('stats._nav.admin') %></span>
   </a>
 </li>
 <% [
-  ['MongoDB', ENV['NAV_MONGODB_URL'], 'database'],
-  ['Cloudflare', ENV['NAV_CLOUDFLARE_URL'], 'cloud'],
-  ['Mailgun', 'https://app.eu.mailgun.com/mg/sending/domains', 'envelope-fill']
+  [t('stats._nav.mongodb'), ENV['NAV_MONGODB_URL'], 'database'],
+  [t('stats._nav.cloudflare'), ENV['NAV_CLOUDFLARE_URL'], 'cloud'],
+  [t('stats._nav.mailgun'), 'https://app.eu.mailgun.com/mg/sending/domains', 'envelope-fill']
 ].each do |title, url, icon| %>
   <li class="nav-item">
     <a class="nav-link d-flex align-items-center gap-2" href="<%= url %>" target="_blank" data-bs-toggle="tooltip" title="<%= title %>" data-bs-placement="right">

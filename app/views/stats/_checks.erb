@@ -1,16 +1,16 @@
 <%# A set of ServerChecks::Check, as /stats/atlas and /stats/images show them: how many passed, then each by group %>
 <% passed = checks.count(&:ok) %>
 <p>
-  <span class="badge <%= passed == checks.size ? 'text-bg-primary' : 'text-bg-danger' %>"><%= passed %> of <%= checks.size %> passed</span>
+  <span class="badge <%= passed == checks.size ? 'text-bg-primary' : 'text-bg-danger' %>"><%= t('stats._checks.passed', passed: passed, total: checks.size) %></span>
 </p>
 
 <table class="table table-hr">
   <thead>
     <tr>
-      <th>Check</th>
-      <th>Result</th>
-      <th>Detail</th>
-      <th class="text-end">Time</th>
+      <th><%= t('stats._checks.check') %></th>
+      <th><%= t('stats._checks.result') %></th>
+      <th><%= t('stats._checks.detail') %></th>
+      <th class="text-end"><%= t('stats._checks.time') %></th>
     </tr>
   </thead>
   <% checks.group_by(&:group).each do |group, checks| %>
@@ -23,13 +23,13 @@
           <td><%= check.name %></td>
           <td>
             <% if check.ok %>
-              <span class="badge text-bg-primary"><i class="bi bi-check-lg"></i> Passed</span>
+              <span class="badge text-bg-primary"><i class="bi bi-check-lg"></i> <%= t('stats._checks.status_passed') %></span>
             <% else %>
-              <span class="badge text-bg-danger"><i class="bi bi-x-lg"></i> Failed</span>
+              <span class="badge text-bg-danger"><i class="bi bi-x-lg"></i> <%= t('stats._checks.status_failed') %></span>
             <% end %>
           </td>
           <td class="small"><%= check.detail %></td>
-          <td class="text-end text-body-secondary small"><%= check.ms %> ms</td>
+          <td class="text-end text-body-secondary small"><%= t('stats._checks.ms', ms: check.ms) %></td>
         </tr>
       <% end %>
     </tbody>
