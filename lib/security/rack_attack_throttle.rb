@@ -51,15 +51,15 @@ end
 Rack::Attack.blocklisted_responder = lambda do |request|
   case request.env['rack.attack.matched']
   when BLOCKED_IP_RANGE
-    [403, {}, ["Forbidden: Your IP range has been blocked due to suspicious activity. Please email #{ENV['CONTACT_EMAIL']} if you believe you have received this message in error."]]
+    [403, {}, [I18n.t('lib.rack_attack_throttle.ip_range_blocked', email: ENV['CONTACT_EMAIL'])]]
   when BLOCK_BOTS_USING_SEARCH
-    [403, {}, ["Forbidden: Bots are not permitted to use search features. Please email #{ENV['CONTACT_EMAIL']} if you believe you have received this message in error."]]
+    [403, {}, [I18n.t('lib.rack_attack_throttle.bots_search', email: ENV['CONTACT_EMAIL'])]]
   when JS_CHALLENGE
     json_uri = request.env['REQUEST_URI'].to_s.to_json
     escaped_uri = ERB::Util.json_escape(json_uri)
     [403, { 'Content-Type' => 'text/html' }, ["<script>window.location = #{escaped_uri};</script>"]]
   when INVALID_XHR_HEADER
-    [403, {}, ["Forbidden: Malicious request headers detected. Your IP has been temporarily blocked. Please email #{ENV['CONTACT_EMAIL']} if you believe you have received this message in error."]]
+    [403, {}, [I18n.t('lib.rack_attack_throttle.malicious_headers', email: ENV['CONTACT_EMAIL'])]]
   end
 end
 

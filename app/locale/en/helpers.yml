@@ -1,0 +1,109 @@
+en:
+  helpers:
+    access_control:
+      no_access: You don't have access to that page
+      sign_in_required: Please sign up or sign in to continue
+      membership_required: You must be a member of that gathering to access that page
+    accounts_helper:
+      bot: Our systems think you're a bot. Please try a different device or browser, or email %{email} if you keep having trouble.
+      email_required: Please provide an email address
+      not_saved_html: <strong>Oops.</strong> Some errors prevented the account from being saved.
+      created_html: <strong>Awesome!</strong> Your account was created successfully.
+      on_the_list: OK, you're on the list!
+      already_registered: There's already an account registered under that email address. You can request a sign in code below.
+    almanac_helper:
+      moon:
+        new_moon: New moon
+        waxing_crescent: Waxing crescent
+        first_quarter: First quarter
+        waxing_gibbous: Waxing gibbous
+        full_moon: Full moon
+        waning_gibbous: Waning gibbous
+        last_quarter: Last quarter
+        waning_crescent: Waning crescent
+    events_helper:
+      ical_starts: '%{name} starts'
+      revenue_reported_by_dandelion: Revenue reported by Dandelion
+      revenue_reported_by_stripe: Revenue reported by Stripe
+      profit_less_donations_before_allocations: Profit less donations, before allocations
+      profit_less_donations_after_allocations: Profit less donations, after allocations
+      profit_including_donations_after_allocations: Profit including donations, after allocations
+    helpers:
+      pagination_models:
+        charge:
+          one: charge
+          other: charges
+        ticket:
+          one: ticket
+          other: tickets
+        person:
+          one: person
+          other: people
+        donation:
+          one: donation
+          other: donations
+        order:
+          one: order
+          other: orders
+        application:
+          one: application
+          other: applications
+      pagination_none: No %{things} found
+      pagination_one_html: Displaying <b>1</b> %{thing}
+      pagination_all_html: Displaying <b>all %{total}</b> %{things}
+      pagination_page_html: Displaying %{things} <b>%{from} - %{to}</b> of <b>%{total}</b> in total
+      not_attended: You didn't attend that event!
+      already_left_feedback: You've already left feedback on that event
+    markup_helpers:
+      show_transcript: Show transcript
+    sign_in:
+      link_invalid: That sign in link isn't valid any longer. Please sign in again.
+      site_admin_no_link: Site admins sign in with a password or a sign in code rather than a link in an email. Sign in to continue.
+      code_invalid: That sign in code isn't valid any longer. Please request a new one.
+      signed_in_with_code: Signed in with a sign in code
+      signed_in_via_link: Signed in via a link
+      confirmed_elsewhere: Your email address was confirmed. It was confirmed in a different browser from the one that set this account up, so we signed out other browsers and replaced its password, API key and calendar key.
+      confirmed_elsewhere_providers:
+        one: Your email address was confirmed. It was confirmed in a different browser from the one that set this account up, so we signed out other browsers and replaced its password, API key and calendar key. %{providers} had been connected to this account before its email address was confirmed, so we disconnected it. If that was you, connect it again from your account settings.
+        other: Your email address was confirmed. It was confirmed in a different browser from the one that set this account up, so we signed out other browsers and replaced its password, API key and calendar key. %{providers} had been connected to this account before its email address was confirmed, so we disconnected them. If that was you, connect them again from your account settings.
+      code_emailed: We've emailed you a sign in code to confirm it's you. %{notice}
+    subgroups_helper:
+      csv_emailed: You will receive the CSV via email shortly.
+      followers_importing: The followers will be added shortly. Refresh the page to check progress.
+      created: The %{kind} was created.
+      saved: The %{kind} was saved.
+      error_saving: There was an error saving the %{kind}
+      already_following: That person is already following the %{kind}
+      unsubscribed: You were unsubscribed from %{name}.
+    stripe_connect_helper:
+      link_expired: That Stripe connection link has already been used or has expired. Please try connecting again.
+    stats_helper:
+      account_organisation_caches: Account organisation caches
+      account_organisation_caches_description: Each account's organisation_ids_cache, organisation_ids_public_cache, subscribed_organisation_ids_cache and unsubscribed_organisation_ids_cache against its organisationships, and duplicate organisationships
+      event_co_hosts: Event co-hosts
+      event_co_hosts_description: Each event's cohosts_ids_cache against its cohostships
+      event_hosts: Event hosts
+      event_hosts_description: Each event's hosts_ids_cache against its organisation and cohosts_ids_cache
+      hinted_by_code: Hinted by code
+      beside_filtered_index: Beside a filtered index
+      ttl_at_field_value: at field value
+      ttl_hours:
+        one: '%{count} hour'
+        other: '%{count} hours'
+      ttl_days:
+        one: '%{count} day'
+        other: '%{count} days'
+      ttl_months:
+        one: '%{count} month (~%{days} days)'
+        other: '%{count} months (~%{days} days)'
+      short_minutes: '%{count}m'
+      short_hours: '%{count}h'
+      short_days: '%{count}d'
+      short_years: '%{count}y'
+      duration_ms: '%{value} ms'
+      duration_s: '%{value} s'
+      duration_min: '%{value} min'
+      duration_h: '%{value} h'
+      ruby_info: The Ruby running the app
+    date_helpers:
+      starts: Starts %{date}

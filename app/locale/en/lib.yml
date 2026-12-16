@@ -1,0 +1,83 @@
+en:
+  lib:
+    recipient_limit:
+      sign_in_code_withheld: We've sent several sign in codes to this address in the last hour, so we didn't send another. Use the code in the latest email, or try again later.
+    form_builder:
+      remove: Remove
+      leave_blank_to_keep: Leave blank to keep the saved value
+      click_to_copy: Click to copy
+      rotate_by: Rotate by
+      create: Create %{thing}
+      update: Update %{thing}
+      confirm_delete: Are you sure you want to delete this %{thing}?
+      delete: Delete
+    event_payment_method:
+      rsvp: RSVP
+      pay: Pay
+      pay_with_mollie: Pay with Mollie
+      pay_with_paypal: Pay with PayPal
+      pay_with_gocardless: Pay with GoCardless
+      pay_with_open_collective: Pay with Open Collective
+      pay_in_instalments: Pay in %{n} monthly instalments
+      dashboard_help: Also, make sure your access token has read-write access.
+      pay_with_bread: Pay with BREAD on Gnosis Chain
+      pay_with_chain: Pay with %{chain}
+    gathering_payment_method:
+      pay_with_card: Pay with card
+      pay_with_chain: Pay with %{chain}
+    gathering_payment_method_stripe:
+      payment_for: Payment for %{name}
+    event_payment_method_stripe:
+      donation_to_dandelion: Donation to Dandelion
+      donation_to: Donation to %{name}
+    order_builder:
+      error: Booking failed. Please try again.
+      account_invalid: The name or email address is not valid.
+      payment_failed: The payment provider couldn't set up this payment. Please try again later.
+      banned_email: This account cannot book this event.
+      ticket_type_not_found: Ticket type not found.
+      not_enough_tickets: Not enough tickets left of that type.
+      sales_ended: Sales of that ticket type have ended.
+      monthly_donation_required: That ticket type is only for monthly donors giving at least its minimum.
+      no_tickets: Choose at least one ticket.
+      terms_not_accepted: You must agree to the terms and conditions.
+      donation_invalid: This event doesn't take donations at checkout.
+      donation_too_small: A donation to Dandelion must be at least %{minimum}, or nothing.
+      donation_required: A donation of at least %{minimum} is required.
+      payment_too_small: Payments with %{provider} must be at least %{minimum}. Choose another way to pay, or a higher price or donation.
+      busy: Lots of people are booking at once. Please try again.
+      payment_method_unavailable: That payment method isn't available for this event.
+      not_taking_bookings: This event is not taking bookings right now.
+      monthly_donors_only: Only monthly donors to this organisation can book this event.
+      members_only: Only members can book this event.
+      too_many_bookings: There have been several bookings for this email address in the last hour. Please sign in to book, or try again later.
+      email_looks_mistyped: You entered your email address as %{email}, which looks mistyped.
+      duplicate: A ticket to %{event} has already been booked for %{email}.
+      discount_code_used_up: The discount code %{code} has been used up.
+    quote:
+      price_range: from %{min} to %{max}
+      price_or_more: '%{price} or more'
+      choose_a_price: Choose a price per ticket for %{problems}.
+      discount_code_used_up: The discount code %{code} has been used up.
+      discount_code_not_valid: The discount code %{code} is not valid for this event.
+      discount_code_only_applies: The discount code %{code} only applies to ticket types whose names include %{filters}.
+      or: ' or '
+    waitlist_joiner:
+      ticket_type_waitlists: This event has a waitlist for each sold-out ticket type.
+      not_sold_out: This event isn't sold out.
+      no_waitlist: This event doesn't have a waitlist.
+      no_name_or_email: Give a name and email address.
+    questions:
+      unknown_indexes: 'Unknown question indexes: %{indexes}'
+      choose_an_option: 'Choose one of the options: %{questions}'
+      answer_required: 'Answer the required questions: %{questions}'
+    listing_concurrency_limit:
+      busy: Event listings are busy right now. Please try again in a few seconds.
+      title: Busy
+      busy_page: '%{message} This page will reload by itself.'
+    rack_attack_throttle:
+      ip_range_blocked: 'Forbidden: Your IP range has been blocked due to suspicious activity. Please email %{email} if you believe you have received this message in error.'
+      bots_search: 'Forbidden: Bots are not permitted to use search features. Please email %{email} if you believe you have received this message in error.'
+      malicious_headers: 'Forbidden: Malicious request headers detected. Your IP has been temporarily blocked. Please email %{email} if you believe you have received this message in error.'
+    email_helper:
+      private_youtube_video: link to private YouTube video

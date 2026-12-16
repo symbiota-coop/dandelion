@@ -8,7 +8,13 @@ module RecipientLimit
     guest_booking: { limit: 10, period: 1.hour }
   }.freeze
 
+  # The English of lib.recipient_limit.sign_in_code_withheld, for the controllers and tests that still read the constant:
+  # use RecipientLimit.sign_in_code_withheld_message, which is translated
   SIGN_IN_CODE_WITHHELD = "We've sent several sign in codes to this address in the last hour, so we didn't send another. Use the code in the latest email, or try again later.".freeze
+
+  def self.sign_in_code_withheld_message
+    I18n.t('lib.recipient_limit.sign_in_code_withheld')
+  end
 
   # Counts one more for the address, and says whether that's still within the limit
   def self.allow?(kind, email)

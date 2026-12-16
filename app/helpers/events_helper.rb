@@ -163,7 +163,7 @@ Dandelion::App.helpers do
         else
           start_date, end_date = event.own_zone_dates
           same_day = start_date == end_date
-          e.summary = same_day ? event.name : "#{event.name} starts"
+          e.summary = same_day ? event.name : t('helpers.events_helper.ical_starts', name: event.name)
           e.dtstart = same_day ? event.start_time.utc.strftime('%Y%m%dT%H%M%SZ') : Icalendar::Values::Date.new(start_date)
           e.dtend = same_day ? event.end_time.utc.strftime('%Y%m%dT%H%M%SZ') : nil
         end
@@ -219,13 +219,13 @@ Dandelion::App.helpers do
       columns += [
         { name: 'ticket_revenue_to_revenue_sharer' },
         { name: 'ticket_revenue_to_organisation' },
-        { name: 'revenue_reported_by_dandelion', header: 'Revenue reported by Dandelion' },
-        { name: 'revenue_reported_by_stripe', header: 'Revenue reported by Stripe' },
+        { name: 'revenue_reported_by_dandelion', header: t('helpers.events_helper.revenue_reported_by_dandelion') },
+        { name: 'revenue_reported_by_stripe', header: t('helpers.events_helper.revenue_reported_by_stripe') },
         { name: 'stripe_fees' }
       ].map { |column| column.merge(th: money) }
       columns += [
         { name: 'profit' },
-        { name: 'profit_less_donations_before_allocations', header: 'Profit less donations, before allocations' }
+        { name: 'profit_less_donations_before_allocations', header: t('helpers.events_helper.profit_less_donations_before_allocations') }
       ].map { |column| column.merge(th: money, revenue_admin: true) }
       # Allocated to a role = profit * profit_share_<role>
       columns += Event.profit_share_roles.map do |role|
@@ -233,8 +233,8 @@ Dandelion::App.helpers do
         { name: "allocated_to_#{role}", partial: 'allocated_to_role', locals: { role: role }, th: th, revenue_admin: true }
       end
       columns += [
-        { name: 'profit_less_donations_after_allocations', header: 'Profit less donations, after allocations' },
-        { name: 'profit_including_donations_after_allocations', header: 'Profit including donations, after allocations' }
+        { name: 'profit_less_donations_after_allocations', header: t('helpers.events_helper.profit_less_donations_after_allocations') },
+        { name: 'profit_including_donations_after_allocations', header: t('helpers.events_helper.profit_including_donations_after_allocations') }
       ].map { |column| column.merge(th: money, revenue_admin: true) }
       columns += Event.profit_share_roles.map do |role|
         { name: "remaining_to_#{role}", csv: ->(event) { m(event.send("remaining_to_#{role}").abs, event.currency) }, table: false, revenue_admin: true }

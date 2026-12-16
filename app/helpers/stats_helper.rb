@@ -10,14 +10,14 @@ Dandelion::App.helpers do
   # cohosts check. field is the event field an event check compares; an account check's entries name their own fields
   def cache_checks(fix: false)
     [
-      { name: 'Account organisation caches',
-        description: "Each account's organisation_ids_cache, organisation_ids_public_cache, subscribed_organisation_ids_cache and unsubscribed_organisation_ids_cache against its organisationships, and duplicate organisationships",
+      { name: t('helpers.stats_helper.account_organisation_caches'),
+        description: t('helpers.stats_helper.account_organisation_caches_description'),
         run: -> { Account.check_organisation_cache_sync(fix: fix) } },
-      { name: 'Event co-hosts', field: 'cohosts_ids_cache',
-        description: "Each event's cohosts_ids_cache against its cohostships",
+      { name: t('helpers.stats_helper.event_co_hosts'), field: 'cohosts_ids_cache',
+        description: t('helpers.stats_helper.event_co_hosts_description'),
         run: -> { Event.check_cohosts_cache_sync(fix: fix) } },
-      { name: 'Event hosts', field: 'hosts_ids_cache',
-        description: "Each event's hosts_ids_cache against its organisation and cohosts_ids_cache",
+      { name: t('helpers.stats_helper.event_hosts'), field: 'hosts_ids_cache',
+        description: t('helpers.stats_helper.event_hosts_description'),
         run: -> { Event.check_hosts_cache_sync(fix: fix) } }
     ].map do |check|
       out_of_sync, ms = ServerChecks.timed { check[:run].() }
@@ -73,14 +73,14 @@ Dandelion::App.helpers do
   # Why an index mustn't be dropped: code hints it, or it's the only plain index starting with the
   # fields of a $type-filtered one, which the planner can't use for plain queries on those fields
   def index_keep_reason(collection_name, index, indexes)
-    return 'Hinted by code' if hinted_indexes.any? do |hinted|
+    return t('helpers.stats_helper.hinted_by_code') if hinted_indexes.any? do |hinted|
       hinted[:collection] == collection_name && (hinted[:name] == index['name'] || hinted[:key] == index['key'].to_h)
     end
     return if index['partialFilterExpression']
 
     plain = indexes.reject { |other| other['partialFilterExpression'] }
     starts_with = ->(candidate, fields) { candidate['key'].keys.first(fields.size) == fields }
-    'Beside a filtered index' if indexes.any? do |filtered|
+    t('helpers.stats_helper.beside_filtered_index') if indexes.any? do |filtered|
       fields = filtered['key'].keys
       filtered['partialFilterExpression'] && starts_with.(index, fields) && plain.one? { |other| starts_with.(other, fields) }
     end
@@ -89,13 +89,13 @@ Dandelion::App.helpers do
   # How long a TTL index keeps documents, from its expireAfterSeconds
   def ttl_duration(seconds)
     if seconds.zero?
-      'at field value'
+      t('helpers.stats_helper.ttl_at_field_value')
     elsif seconds < 1.day
-      pluralize(seconds / 1.hour, 'hour')
+      t('helpers.stats_helper.ttl_hours', count: seconds / 1.hour)
     elsif seconds < 30.days
-      pluralize(seconds / 1.day, 'day')
+      t('helpers.stats_helper.ttl_days', count: seconds / 1.day)
     else
-      "#{pluralize(seconds / 30.days, 'month')} (~#{seconds / 1.day} days)"
+      t('helpers.stats_helper.ttl_months', count: seconds / 30.days, days: seconds / 1.day)
     end
   end
 
@@ -112,13 +112,13 @@ Dandelion::App.helpers do
   def short_time_ago(time)
     seconds = [Time.now - time, 0].max
     if seconds < 1.hour
-      "#{(seconds / 1.minute).floor}m"
+      t('helpers.stats_helper.short_minutes', count: (seconds / 1.minute).floor)
     elsif seconds < 1.day
-      "#{(seconds / 1.hour).floor}h"
+      t('helpers.stats_helper.short_hours', count: (seconds / 1.hour).floor)
     elsif seconds < 365.days
-      "#{(seconds / 1.day).floor}d"
+      t('helpers.stats_helper.short_days', count: (seconds / 1.day).floor)
     else
-      "#{(seconds / 365.days).floor}y"
+      t('helpers.stats_helper.short_years', count: (seconds / 365.days).floor)
     end
   end
 
@@ -150,10 +150,10 @@ Dandelion::App.helpers do
 
   # A duration in ms in the largest unit that keeps it above 1: 78 ms, 44.1 s, 12.5 min, 3.2 h
   def format_duration(ms)
-    if ms < 1000 then "#{ms.round} ms"
-    elsif ms < 60_000 then "#{(ms / 1000.0).round(1)} s"
-    elsif ms < 3_600_000 then "#{(ms / 60_000.0).round(1)} min"
-    else "#{(ms / 3_600_000.0).round(1)} h"
+    if ms < 1000 then t('helpers.stats_helper.duration_ms', value: ms.round)
+    elsif ms < 60_000 then t('helpers.stats_helper.duration_s', value: (ms / 1000.0).round(1))
+    elsif ms < 3_600_000 then t('helpers.stats_helper.duration_min', value: (ms / 60_000.0).round(1))
+    else t('helpers.stats_helper.duration_h', value: (ms / 3_600_000.0).round(1))
     end
   end
 
@@ -428,7 +428,7 @@ Dandelion::App.helpers do
   # A row for the gems table: the running Ruby against ruby-lang.org's list of releases, and the Ruby the Gemfile asks for
   def fetch_ruby_info(gemfile_version)
     ruby = { name: 'ruby', url: 'https://www.ruby-lang.org/en/downloads/releases/', version: RUBY_VERSION, gemfile_version: gemfile_version,
-             homepage: 'https://www.ruby-lang.org', source_code: 'https://github.com/ruby/ruby', info: 'The Ruby running the app' }
+             homepage: 'https://www.ruby-lang.org', source_code: 'https://github.com/ruby/ruby', info: t('helpers.stats_helper.ruby_info') }
     response = Faraday.get('https://raw.githubusercontent.com/ruby/www.ruby-lang.org/master/_data/releases.yml')
     return ruby unless response.status == 200
 

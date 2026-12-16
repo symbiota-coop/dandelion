@@ -52,17 +52,17 @@ module Padrino
             content += %(
               <div class="form-check mt-1">
                 <input class="form-check-input" type="checkbox" name="#{field_name(:clear_secrets)}[]" value="#{fieldname}" id="#{field_id(:clear_secrets, fieldname)}">
-                <label class="form-check-label" for="#{field_id(:clear_secrets, fieldname)}">Remove</label>
+                <label class="form-check-label" for="#{field_id(:clear_secrets, fieldname)}">#{I18n.t('lib.form_builder.remove')}</label>
               </div>
             ).html_safe
           end
-          block_layout(fieldname, content, hint: hint || ('Leave blank to keep the saved value' if saved),
+          block_layout(fieldname, content, hint: hint || (I18n.t('lib.form_builder.leave_blank_to_keep') if saved),
                                            container_class: container_class, required: required, **layout)
         end
 
         def shorturl_block(fieldname, stem: nil, placeholder: nil, **block_options)
           input_block(fieldname, 'form-control shorturl', **block_options) do |attrs|
-            copy_link = (%(<a href="javascript:;" data-bs-toggle="tooltip" title="Click to copy"><i class="bi bi-link-45deg"></i></a>) if object.persisted? && object.send(fieldname))
+            copy_link = (%(<a href="javascript:;" data-bs-toggle="tooltip" title="#{I18n.t('lib.form_builder.click_to_copy')}"><i class="bi bi-link-45deg"></i></a>) if object.persisted? && object.send(fieldname))
             %(<span class="stem">#{stem}</span>) + text_field(fieldname, placeholder: placeholder, **attrs) + copy_link.to_s
           end
         end
@@ -121,7 +121,7 @@ module Padrino
                 #{file_field(fieldname, class: 'form-control', required: required, disabled: disabled)}
               </div>
               <label class="remove-file">
-                Remove #{check_box(:"remove_#{fieldname}", class: 'form-check-input', disabled: disabled)}
+                #{I18n.t('lib.form_builder.remove')} #{check_box(:"remove_#{fieldname}", class: 'form-check-input', disabled: disabled)}
               </label>
             )
           end
@@ -152,7 +152,7 @@ module Padrino
             if object.respond_to?(:"rotate_#{fieldname}_by") && rotate
               content << %(
                 <div class="input-group" style="width: 13em">
-                  <span class="input-group-text">Rotate by</span>
+                  <span class="input-group-text">#{I18n.t('lib.form_builder.rotate_by')}</span>
                   #{select(:"rotate_#{fieldname}_by", options: ['', '90', '180', '270'], class: field_class(fieldname, 'form-select'), disabled: disabled)}
                   <span class="input-group-text">&deg;</span>
                 </div>
@@ -160,7 +160,7 @@ module Padrino
             end
             content << %(
               <label class="remove-image">
-                Remove #{check_box(:"remove_#{fieldname}", class: 'form-check-input', disabled: disabled)}
+                #{I18n.t('lib.form_builder.remove')} #{check_box(:"remove_#{fieldname}", class: 'form-check-input', disabled: disabled)}
               </label>
             )
           end
@@ -215,7 +215,7 @@ module Padrino
         # Buttons
 
         def submit_block(button_text: nil, destroy_url: nil, container_class: nil, div_class: nil, disabled: false)
-          button_text ||= object.new_record? ? "Create #{model.to_s.underscore.humanize.downcase}" : "Update #{model.to_s.underscore.humanize.downcase}"
+          button_text ||= (object.new_record? ? I18n.t('lib.form_builder.create', thing: model.to_s.underscore.humanize.downcase) : I18n.t('lib.form_builder.update', thing: model.to_s.underscore.humanize.downcase))
           disabled_attr = disabled ? ' disabled="disabled"' : ''
           disabled_class = disabled ? ' disabled' : ''
           content = %(
@@ -223,7 +223,7 @@ module Padrino
               <div class="#{div_class}">
                 <button class="btn btn-primary" type="submit"#{disabled_attr}>#{button_text}</button> )
           if !object.new_record? && destroy_url
-            content << %(<a class="btn btn-danger#{disabled_class}" data-method="post" data-confirm="Are you sure you want to delete this #{model.to_s.underscore.humanize.downcase}?" href="#{destroy_url}"#{disabled_attr}>Delete</a>)
+            content << %(<a class="btn btn-danger#{disabled_class}" data-method="post" data-confirm="#{I18n.t('lib.form_builder.confirm_delete', thing: model.to_s.underscore.humanize.downcase)}" href="#{destroy_url}"#{disabled_attr}>#{I18n.t('lib.form_builder.delete')}</a>)
           end
           content << %(
               </div>

@@ -84,7 +84,7 @@ class EventPaymentMethod
 
       if untaxed_donation_cents.positive?
         items << {
-          name: order.application_fee_paid_to_dandelion? ? 'Donation to Dandelion' : "Donation to #{event.organisation.name}",
+          name: order.application_fee_paid_to_dandelion? ? I18n.t('lib.event_payment_method_stripe.donation_to_dandelion') : I18n.t('lib.event_payment_method_stripe.donation_to', name: event.organisation.name),
           amount: untaxed_donation_cents,
           currency: order.currency,
           quantity: 1

@@ -39,7 +39,7 @@ Dandelion::App.helpers do
     captcha_response = JSON.parse(verify_response.body)
     return if captcha_response['success'] == true
 
-    msg = "Our systems think you're a bot. Please try a different device or browser, or email #{ENV['CONTACT_EMAIL']} if you keep having trouble."
+    msg = t('helpers.accounts_helper.bot', email: ENV['CONTACT_EMAIL'])
     if json
       halt 400, { error: msg }.to_json
     else
@@ -52,7 +52,7 @@ Dandelion::App.helpers do
   # Redirects back if there's no email or the account can't be made
   def account_from_email_param!
     unless params[:email]
-      flash[:error] = 'Please provide an email address'
+      flash[:error] = t('helpers.accounts_helper.email_required')
       redirect back
     end
 
@@ -62,7 +62,7 @@ Dandelion::App.helpers do
     account = Account.new(name: params[:email].split('@').first, email: params[:email], password: Account.generate_password)
     return account if account.save
 
-    flash[:error] = '<strong>Oops.</strong> Some errors prevented the account from being saved.'
+    flash[:error] = t('helpers.accounts_helper.not_saved_html')
     redirect back
   end
 
@@ -79,7 +79,7 @@ Dandelion::App.helpers do
   end
 
   def handle_successful_account_creation
-    flash[:notice] = '<strong>Awesome!</strong> Your account was created successfully.'
+    flash[:notice] = t('helpers.accounts_helper.created_html')
     unless params[:recaptcha_skip_secret]
       @account.sign_ins.create(request: request)
       start_session!(@account)
@@ -110,11 +110,11 @@ Dandelion::App.helpers do
       if params[:recaptcha_skip_secret]
         200
       else
-        flash[:notice] = "OK, you're on the list!"
+        flash[:notice] = t('helpers.accounts_helper.on_the_list')
         redirect(back)
       end
     else
-      flash[:error] = "There's already an account registered under that email address. You can request a sign in code below."
+      flash[:error] = t('helpers.accounts_helper.already_registered')
       redirect '/accounts/sign_in'
     end
   end

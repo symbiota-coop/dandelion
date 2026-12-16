@@ -31,7 +31,7 @@ Dandelion::App.helpers do
   # A POST: it emails the CSV, so a GET could send it from an <img> on any page
   def send_subgroup_followers_csv(subgroup)
     subgroup.send_followers_csv(current_account, subgroup.subgroupships_name)
-    flash[:notice] = 'You will receive the CSV via email shortly.'
+    flash[:notice] = t('helpers.subgroups_helper.csv_emailed')
     redirect back
   end
 
@@ -42,7 +42,7 @@ Dandelion::App.helpers do
       flash[:error] = error
     else
       subgroup.import_from_csv(csv, subgroup.subgroupships_name)
-      flash[:notice] = 'The followers will be added shortly. Refresh the page to check progress.'
+      flash[:notice] = t('helpers.subgroups_helper.followers_importing')
     end
     redirect "#{subgroup.path}/followers"
   end
@@ -66,11 +66,11 @@ Dandelion::App.helpers do
     subgroup.assign_attributes(mass_assigning(params[subgroup.class.model_name.param_key], subgroup.class))
     subgroup.account = current_account if created
     if subgroup.save
-      flash[:notice] = "The #{subgroup.kind_name} was #{created ? 'created' : 'saved'}."
+      flash[:notice] = created ? t('helpers.subgroups_helper.created', kind: subgroup.kind_name) : t('helpers.subgroups_helper.saved', kind: subgroup.kind_name)
       redirect subgroup.path
     else
       @edit_path = request.path unless created # The form posts back to the URL it came from, not to the (possibly invalid) new slugs
-      flash.now[:error] = "There was an error saving the #{subgroup.kind_name}"
+      flash.now[:error] = t('helpers.subgroups_helper.error_saving', kind: subgroup.kind_name)
       erb template
     end
   end
@@ -79,7 +79,7 @@ Dandelion::App.helpers do
   def add_subgroup_follower(subgroup, &associate)
     account = account_from_email_param!
     if subgroup.subgroupships.find_by(account: account)
-      flash[:warning] = "That person is already following the #{subgroup.kind_name}"
+      flash[:warning] = t('helpers.subgroups_helper.already_following', kind: subgroup.kind_name)
     else
       associate.call(account)
     end
@@ -89,7 +89,7 @@ Dandelion::App.helpers do
   # The unsubscribe link in its emails: subgroupship is the signed-in account's, or nil if they don't follow it
   def unsubscribe_from_subgroup(subgroup, subgroupship)
     subgroupship&.set(unsubscribed: true)
-    flash[:notice] = "You were unsubscribed from #{subgroup.name}."
+    flash[:notice] = t('helpers.subgroups_helper.unsubscribed', name: subgroup.name)
     redirect '/accounts/subscriptions'
   end
 

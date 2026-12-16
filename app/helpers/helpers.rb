@@ -131,18 +131,21 @@ Dandelion::App.helpers do
   # on a Mongoid criteria, each to_a or count runs another query
   def pagination_details(collection, model: nil)
     total = collection.respond_to?(:uncapped_total_entries) ? collection.uncapped_total_entries : collection.total_entries
+    # model is one of the keys under helpers.helpers.pagination_models (Charge, Ticket, Person, Donation, Order, Application)
+    thing = t("helpers.helpers.pagination_models.#{model.downcase}", count: 1)
+    things = t("helpers.helpers.pagination_models.#{model.downcase}", count: 2)
     if collection.total_pages < 2
       case total
       when 0
-        "No #{model.pluralize.downcase} found"
+        t('helpers.helpers.pagination_none', things: things)
       when 1
-        "Displaying <b>1</b> #{model.downcase}"
+        t('helpers.helpers.pagination_one_html', thing: thing)
       else
-        "Displaying <b>all #{total}</b> #{model.pluralize.downcase}"
+        t('helpers.helpers.pagination_all_html', total: total, things: things)
       end
     else
       page_length = (total - collection.offset).clamp(0, collection.per_page)
-      "Displaying #{model.pluralize.downcase} <b>#{collection.offset + 1} - #{collection.offset + page_length}</b> of <b>#{total.to_fs(:delimited)}</b> in total"
+      t('helpers.helpers.pagination_page_html', things: things, from: collection.offset + 1, to: collection.offset + page_length, total: total.to_fs(:delimited))
     end
   end
 
@@ -266,12 +269,12 @@ Dandelion::App.helpers do
                end
     kick! unless @account
     unless @event.attendees.include?(@account)
-      flash[:error] = "You didn't attend that event!"
+      flash[:error] = t('helpers.helpers.not_attended')
       redirect "/o/#{@event.organisation.slug}/events"
     end
     return unless @event.event_feedbacks.find_by(account: @account)
 
-    flash[:error] = "You've already left feedback on that event"
+    flash[:error] = t('helpers.helpers.already_left_feedback')
     redirect "/o/#{@event.organisation.slug}/events"
   end
 

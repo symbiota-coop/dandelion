@@ -48,13 +48,13 @@ module Questions
     answers = (answers || {}).to_h.transform_keys(&:to_s)
     fields = parse(questions).reject { |field| %w[heading info].include?(field[:type]) }
     unknown = answers.keys - fields.map { |field| field[:index].to_s }
-    return [nil, "Unknown question indexes: #{unknown.join(', ')}"] if unknown.any?
+    return [nil, I18n.t('lib.questions.unknown_indexes', indexes: unknown.join(', '))] if unknown.any?
 
     invalid = fields.select do |field|
       answer = answers[field[:index].to_s].to_s.strip
       field[:type] == 'select' && !answer.empty? && !field[:options].include?(answer)
     end
-    return [nil, "Choose one of the options: #{invalid.map { |field| "#{field[:text]} (#{field[:options].join(', ')})" }.join('; ')}"] if invalid.any?
+    return [nil, I18n.t('lib.questions.choose_an_option', questions: invalid.map { |field| "#{field[:text]} (#{field[:options].join(', ')})" }.join('; '))] if invalid.any?
 
     pairs = fields.map do |field|
       value = answers[field[:index].to_s]
@@ -70,7 +70,7 @@ module Questions
     end
 
     missing = pairs.select { |field, (_question, value)| field[:required] && value.nil? }.map { |field, _pair| field[:text] }
-    return [nil, "Answer the required questions: #{missing.join('; ')}"] if missing.any?
+    return [nil, I18n.t('lib.questions.answer_required', questions: missing.join('; '))] if missing.any?
 
     # As the checkout form sends them: an unticked checkbox, or checkboxes with none ticked, not at all
     [pairs.reject { |field, (_question, value)| %w[checkbox checkboxes].include?(field[:type]) && value.nil? }.map(&:last), nil]
