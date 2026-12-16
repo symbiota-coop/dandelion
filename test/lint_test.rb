@@ -495,7 +495,8 @@ class LintTest < Minitest::Test
       '<input placeholder="Your name">',
       '<a href="#" title="Edit <%= x %>">x</a>',
       '<img alt="Logo" src="/x.png">',
-      '<button aria-label="Close"></button>'
+      '<button aria-label="Close"></button>',
+      '<p>Your code: %recipient.token%</p>'
     ].each do |template|
       offenses = erb_offenses(template).select { |linter, _| linter == 'UntranslatedText' }
       assert_equal 1, offenses.size, "UntranslatedText on #{template}: #{offenses.inspect}"
@@ -506,7 +507,10 @@ class LintTest < Minitest::Test
       "<input placeholder=\"<%= t('x.y') %>\">",
       '<script>var a = "some words"</script>',
       '<style>.x { content: "some words" }</style>',
-      '<%# A comment in words %>'
+      '<%# A comment in words %>',
+      # Email templates' Mailgun variables, which <%= %> would disable
+      '<p>%recipient.token%</p>',
+      "<a href=\"/x\"><%= ENV['BASE_URI'] %>/confirm_email/%recipient.token%</a>"
     ].each { |template| assert_empty erb_offenses(template).select { |linter, _| linter == 'UntranslatedText' }, template }
     # Pages only staff see aren't checked
     assert_empty(erb_offenses('<p>Hello there</p>', 'app/views/dadmin/x.erb').select { |linter, _| linter == 'UntranslatedText' })

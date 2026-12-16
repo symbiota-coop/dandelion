@@ -33,7 +33,7 @@ en:
       unsubscribe_gathering: Unsubscribe from this gathering
     confirm_email:
       greeting: "Hi %recipient.firstname%,"
-      welcome: "Welcome to Dandelion! %recipient.confirm_or_activate%"
+      welcome: Welcome to Dandelion!
     csv:
       attached: Please find your CSV attached.
     event_destroyed:

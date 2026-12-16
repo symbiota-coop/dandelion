@@ -95,6 +95,10 @@ class MessagesEmailTemplatesTest < ActiveSupport::TestCase
   # Mailgun fills %recipient.x% from each recipient's variables, so every one the email uses must be given to each
   # recipient
   def assert_recipient_variables_given(email, name)
+    # A variable put out with <%= %> goes through EmailHelper.untrusted, which disables it, so it shows as text
+    [email.subject_line, email.html, email.text].compact.each do |part|
+      refute_match(/%\u200Crecipient\./, part, "#{name}: a disabled %recipient.x% variable")
+    end
     used = [email.subject_line, email.html, email.text].compact.flat_map { |part| part.scan(/%recipient\.(\w+)%/).flatten }.uniq
     email.recipients.each do |recipient|
       variables = email.variables[recipient] || {}

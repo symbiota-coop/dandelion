@@ -28,9 +28,11 @@ module ERBLint
 
       private
 
-      # Only text with two letters in a row in it, once entities are out: punctuation, symbols and numbers stay as they are
+      # Only text with two letters in a row in it, once entities and words with a Mailgun %recipient.x% variable in them
+      # (/confirm_email/%recipient.token%) are out: punctuation, symbols and numbers stay as they are. Email templates
+      # write variables as bare text, as <%= %> outputs strings through EmailHelper.untrusted, which disables them
       def check_string?(str)
-        str.gsub(/&#?\w+;/, '').match?(/[[:alpha:]]{2}/)
+        str.gsub(/&#?\w+;|\S*%recipient\.\w+%\S*/, '').match?(/[[:alpha:]]{2}/)
       end
 
       def message(string)

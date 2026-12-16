@@ -58,7 +58,7 @@
       <a href="<%= ENV['BASE_URI'] %>"><%= t('layouts.pmail.sent_with') %></a>
       <span class="%recipient.footer_class%">
         &middot;
-        <a href="<%= ENV['BASE_URI'] %>/accounts/edit?account_id=%recipient.id%"><%= '%recipient.view_or_activate%' %></a>
+        <a href="<%= ENV['BASE_URI'] %>/accounts/edit?account_id=%recipient.id%">%recipient.view_or_activate%</a>
       </span>
       <br>
       <%= t('layouts.pmail.receiving_because', reason: pmail.reason) %>
