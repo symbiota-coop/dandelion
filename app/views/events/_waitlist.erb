@@ -1,29 +1,29 @@
 <div class="card">
   <h3 class="card-header text-bg-primary">
-    <%= @event.sold_out_due_to_sales_end? ? 'Sales have ended for this event' : 'This event is sold out' %>
+    <%= @event.sold_out_due_to_sales_end? ? t('events._waitlist.sales_ended') : t('events._waitlist.sold_out') %>
   </h3>
   <div class="card-body">
     <p class="lead">
       <% if (next_event = @event.organisation.events_including_cohosted.live.publicly_visible.future.and(:id.nin => [@event.id]).and(name: @event.name).reject(&:sold_out?).first) %>
-        Missed out on tickets to <%= @event.name %>?
+        <%= t('events._waitlist.missed_out', name: @event.name) %>
         <% if next_event.start_time %>
-          It's happening again on <a href="/e/<%= next_event.slug %>"><%= next_event.start_time.to_date %></a>.
+          <%= t('events._waitlist.happening_again_html', path: "/e/#{next_event.slug}", date: next_event.start_time.to_date) %>
         <% else %>
-          There's also an <a href="/e/<%= next_event.slug %>">on-demand version</a> available.
+          <%= t('events._waitlist.on_demand_html', path: "/e/#{next_event.slug}") %>
         <% end %>
         <% unless @event.hide_waitlist %>
-          If that date doesn't work for you, <mark>join the waitlist and we'll let you know when tickets become available to this event or future events.</mark>
+          <%= t('events._waitlist.join_if_date_fails_html') %>
         <% end %>
       <% else %>
         <% if @event.hide_waitlist %>
           <% if @event.email %>
-            You can <a href="mailto:<%= @event.email %>">contact the event organiser</a> with any queries.
+            <%= t('events._waitlist.contact_html', email: @event.email) %>
           <% else %>
-            See all <%= @event.organisation.name %>'s <a href="/o/<%= @event.organisation.slug %>">upcoming events</a>
+            <%= t('events._waitlist.see_all_html', name: @event.organisation.name, path: "/o/#{@event.organisation.slug}") %>
           <% end %>
         <% else %>
-          Missed out on tickets to <%= @event.name %>?
-          <mark>Join the waitlist and we'll let you know when tickets become available to this event or future events.</mark>
+          <%= t('events._waitlist.missed_out', name: @event.name) %>
+          <%= t('events._waitlist.join_html') %>
         <% end %>
       <% end %>
     </p>
@@ -46,7 +46,7 @@
         <% if ENV['RECAPTCHA_SITE_KEY'] %>
           <div class="g-recaptcha mb-2" data-sitekey="<%= ENV['RECAPTCHA_SITE_KEY'] %>"></div>
         <% end %>
-        <%= f.submit_block button_text: 'Submit' %>
+        <%= f.submit_block button_text: t('events._waitlist.submit') %>
       <% end %>
     <% end %>
   </div>

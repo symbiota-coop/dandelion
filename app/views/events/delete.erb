@@ -5,7 +5,7 @@
   <% if @event.orders.exists? %>
     <div class="alert alert-warning">
       <p class="mb-0">
-        Make sure you <a href="/pmails/new?event_id=<%= @event.id %>">contact ticketholders to let them know the event is cancelled</a> before you cancel or delete the event!
+        <%= t('events.delete.contact_html', path: "/pmails/new?event_id=#{@event.id}") %>
       </p>
     </div>
   <% end %>
@@ -16,19 +16,19 @@
         <div class="form-check mb-3">
           <input class="form-check-input" type="radio" name="outcome" value="cancel" id="outcome_cancel" checked>
           <label class="form-check-label" for="outcome_cancel">
-            Cancel event
-            <span class="form-text d-block">The event page stays up, with a notice it has been cancelled.</span>
+            <%= t('events.delete.cancel_event') %>
+            <span class="form-text d-block"><%= t('events.delete.cancel_hint') %></span>
           </label>
         </div>
         <div class="form-check mb-3">
           <input class="form-check-input" type="radio" name="outcome" value="delete" id="outcome_delete">
           <label class="form-check-label" for="outcome_delete">
-            Delete event
-            <span class="form-text d-block">The event page is removed entirely.</span>
+            <%= t('events.delete.delete_event') %>
+            <span class="form-text d-block"><%= t('events.delete.delete_hint') %></span>
           </label>
         </div>
         <div class="mb-3" id="cancellation-message-field">
-          <label class="form-label" for="cancellation_message">Cancellation notice for event page (optional)</label>
+          <label class="form-label" for="cancellation_message"><%= t('events.delete.cancellation_notice') %></label>
           <textarea class="form-control" id="cancellation_message" name="cancellation_message" rows="3"></textarea>
         </div>
         <% if @event.orders.exists? %>
@@ -36,12 +36,12 @@
             <input type="hidden" name="refund" value="0">
             <input class="form-check-input" type="checkbox" name="refund" value="1" id="refund" checked>
             <label class="form-check-label" for="refund">
-              Attempt to refund all orders
-              <span class="form-text d-block">Untick if you've already refunded people, or don't intend to.</span>
+              <%= t('events.delete.refund_all') %>
+              <span class="form-text d-block"><%= t('events.delete.refund_hint') %></span>
             </label>
           </div>
         <% end %>
-        <button type="submit" class="btn btn-danger" id="cancel-or-delete-submit" data-confirm="Cancel this event?" data-confirm-label="Yes, cancel event">Cancel event</button>
+        <button type="submit" class="btn btn-danger" id="cancel-or-delete-submit" data-confirm="<%= t('events.delete.confirm') %>" data-confirm-label="<%= t('events.delete.confirm_label') %>"><%= t('events.delete.cancel_event') %></button>
       <% end %>
     </div>
   </div>
@@ -65,6 +65,6 @@
   </script>
 <% else %>
   <div class="alert alert-warning">
-    Please ask an admin of <a href="/o/<%= @event.organisation.slug %>"><%= @event.organisation.name %></a> to cancel or delete the event.
+    <%= t('events.delete.ask_admin_html', path: "/o/#{@event.organisation.slug}", name: @event.organisation.name) %>
   </div>
 <% end %>

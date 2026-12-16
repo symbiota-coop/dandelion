@@ -25,9 +25,9 @@
 </script>
 <table id="cohosts" class="table">
   <thead>
-    <th>Co-host</th>
-    <th>Image</th>
-    <th>Featured</th>
+    <th><%= t('events.cohosts.cohost') %></th>
+    <th><%= t('events.cohosts.image') %></th>
+    <th><%= t('events.cohosts.featured') %></th>
   </thead>
   <% @event.cohostships.includes(:organisation).each { |cohostship| organisation = cohostship.organisation %>
   <tr>

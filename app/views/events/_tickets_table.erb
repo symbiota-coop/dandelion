@@ -27,8 +27,8 @@
       <p><%== pagination_details @tickets, model: 'Ticket' %></p>
     </div>
     <div class="col-auto">
-      <a class="btn btn-primary" href="/e/<%= @event.slug %>/tickets.csv?<%= request.query_string %>"><i class="bi bi-download"></i> CSV</a>
-      <a class="btn btn-primary" href="/e/<%= @event.slug %>/tickets.pdf?<%= request.query_string %>"><i class="bi bi-download"></i> PDF</a>
+      <a class="btn btn-primary" href="/e/<%= @event.slug %>/tickets.csv?<%= request.query_string %>"><i class="bi bi-download"></i> <%= t('events._tickets_table.csv') %></a>
+      <a class="btn btn-primary" href="/e/<%= @event.slug %>/tickets.pdf?<%= request.query_string %>"><i class="bi bi-download"></i> <%= t('events._tickets_table.pdf') %></a>
     </div>
   </div>
 <% else %>
@@ -49,22 +49,22 @@
 <table class="table" id="tickets">
   <thead>
     <tr>
-      <th>Name</th>
-      <th>Ticket type</th>
-      <th>Ticket ID</th>
-      <th>Price</th>
-      <th data-col-name="created-at">Created at</th>
+      <th><%= t('events._tickets_table.name') %></th>
+      <th><%= t('events._tickets_table.ticket_type') %></th>
+      <th><%= t('events._tickets_table.ticket_id') %></th>
+      <th><%= t('events._tickets_table.price') %></th>
+      <th data-col-name="created-at"><%= t('events._tickets_table.created_at') %></th>
       <% if params[:deleted] %>
-        <th>Deleted at</th>
+        <th><%= t('events._tickets_table.deleted_at') %></th>
       <% end %>
-      <th>Checked in</th>
+      <th><%= t('events._tickets_table.checked_in') %></th>
       <th>
-        Feedback
+        <%= t('events._tickets_table.feedback') %>
         <% if @event && @event.started? && @event.organisation && !@event.evergreen? && @event.feedback_questions.present? %>
-          <a data-method="post" data-confirm="<% if @event.finished? %>Resend<% else %>Send<% end %> the feedback email to all eligible attendees?" href="/e/<%= @event.slug %>/resend_all_feedback_emails"><i class="bi bi-send"></i></a>
+          <a data-method="post" data-confirm="<%= @event.finished? ? t('events._tickets_table.resend_feedback_confirm') : t('events._tickets_table.send_feedback_confirm') %>" href="/e/<%= @event.slug %>/resend_all_feedback_emails"><i class="bi bi-send"></i></a>
         <% end %>
       </th>
-      <th>Actions</th>
+      <th><%= t('events._tickets_table.actions') %></th>
     </tr>
   </thead>
   <% tickets_on_page.each { |ticket| %>
@@ -90,7 +90,7 @@
       <td data-sort="<%= ticket.deleted_at&.iso8601 %>">
         <%= ticket.deleted_at %>
         <% if ticket.incomplete? %>
-          <i data-bs-toggle="tooltip" title="Timed out" class="bi bi-exclamation-triangle-fill"></i>
+          <i data-bs-toggle="tooltip" title="<%= t('events._tickets_table.timed_out') %>" class="bi bi-exclamation-triangle-fill"></i>
         <% end %>
       </td>
     <% end %>
@@ -105,19 +105,19 @@
     <td>
       <% if ticket.deleted? %>
         <%= dropdown_nav [
-        ['Restore', "/e/#{@event.slug}/tickets/#{ticket.id}/restore", { 'data-method' => 'post' }],
-      ].compact, button_text: %(Actions), container_class: 'btn-group mb-1' %>
+        [t('events._tickets_table.restore'), "/e/#{@event.slug}/tickets/#{ticket.id}/restore", { 'data-method' => 'post' }],
+      ].compact, button_text: t('events._tickets_table.actions'), container_class: 'btn-group mb-1' %>
       <% else %>
         <%= dropdown_nav [
-        (['Link to order confirmation', "/orders/#{ticket.order.public_id}"] if ticket.order),
-        (['Resend order confirmation', "/orders/#{ticket.order_id}/send_tickets", { 'data-method' => 'post' }] if ticket.order),
-        ['Resend single ticket', "/tickets/#{ticket.id}/send_ticket", { 'data-method' => 'post' }],
-        ['Change name or email', "/tickets/#{ticket.id}/edit", { 'data-open-in-modal' => true }],
-        (['Remove and refund ticket', "/e/#{@event.slug}/tickets/#{ticket.id}/refund_and_destroy", { 'data-method' => 'post' }] if ticket.refundable?),
-        ['Remove ticket', "/e/#{@event.slug}/tickets/#{ticket.id}/destroy", { 'data-method' => 'post' }],
-        (['Remove and refund order', "/e/#{@event.slug}/orders/#{ticket.order_id}/refund_and_destroy", { 'data-method' => 'post' }] if ticket.order && ticket.order.refundable?),
-        (['Remove order', "/e/#{@event.slug}/orders/#{ticket.order_id}/destroy", { 'data-method' => 'post' }] if ticket.order),
-      ].compact, button_text: %(Actions), container_class: 'btn-group mb-1' %>
+        ([t('events._tickets_table.link_to_order_confirmation'), "/orders/#{ticket.order.public_id}"] if ticket.order),
+        ([t('events._tickets_table.resend_order_confirmation'), "/orders/#{ticket.order_id}/send_tickets", { 'data-method' => 'post' }] if ticket.order),
+        [t('events._tickets_table.resend_single_ticket'), "/tickets/#{ticket.id}/send_ticket", { 'data-method' => 'post' }],
+        [t('events._tickets_table.change_name_or_email'), "/tickets/#{ticket.id}/edit", { 'data-open-in-modal' => true }],
+        ([t('events._tickets_table.remove_and_refund_ticket'), "/e/#{@event.slug}/tickets/#{ticket.id}/refund_and_destroy", { 'data-method' => 'post' }] if ticket.refundable?),
+        [t('events._tickets_table.remove_ticket'), "/e/#{@event.slug}/tickets/#{ticket.id}/destroy", { 'data-method' => 'post' }],
+        ([t('events._tickets_table.remove_and_refund_order'), "/e/#{@event.slug}/orders/#{ticket.order_id}/refund_and_destroy", { 'data-method' => 'post' }] if ticket.order && ticket.order.refundable?),
+        ([t('events._tickets_table.remove_order'), "/e/#{@event.slug}/orders/#{ticket.order_id}/destroy", { 'data-method' => 'post' }] if ticket.order),
+      ].compact, button_text: t('events._tickets_table.actions'), container_class: 'btn-group mb-1' %>
       <% end %>
     </td>
   </tr>

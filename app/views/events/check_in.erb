@@ -7,16 +7,16 @@
 <% end %>
 
 <p class="text-center">
-  Assistants can check-in attendees at <a href="<%= @check_in_url %>"><%= @check_in_url %></a>
+  <%= t('events.check_in.assistants_html', url: @check_in_url) %>
 </p>
 
 <div class="row justify-content-center">
   <div class="col-12 col-lg-8">
-    <div id="loadingMessage">🎥 Unable to access video stream (please make sure you have a webcam enabled)</div>
+    <div id="loadingMessage"><%= t('events.check_in.no_video') %></div>
     <canvas class="w-100" id="canvas" hidden></canvas>
     <div id="output" hidden class="text-center">
-      <div id="outputMessage">No QR code detected.</div>
-      <div hidden><b>Ticket ID:</b>
+      <div id="outputMessage"><%= t('events.check_in.no_qr') %></div>
+      <div hidden><b><%= t('events.check_in.ticket_id') %></b>
         <span id="outputData"></span>
       </div>
     </div>

@@ -4,4 +4,4 @@
   <%= cp(:'events/block_carousel', locals: { event: event }, event: event, key: event_block_carousel_cache_key(event)) %>
 </div>
 <% } %>
-<p class="mt-3 mb-0"><a href="/events?order=trending">More trending &rarr;</a></p>
+<p class="mt-3 mb-0"><a href="/events?order=trending"><%= t('events._trending.more_trending_html') %></a></p>
