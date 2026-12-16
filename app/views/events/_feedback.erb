@@ -1,21 +1,21 @@
 <% if @event.feedback_activity && @event.feedback_activity.public_event_feedbacks.exists? %>
   <div class="card mt-3" id="feedback">
-    <h3 class="card-header chill">Feedback on <%= @event.feedback_activity.name %> events</h3>
+    <h3 class="card-header chill"><%= t('events._feedback.events_of', name: @event.feedback_activity.name) %></h3>
     <div class="card-body pt-2" data-pagelet-url="<%= @event.feedback_activity.path %>/show_feedback"></div>
   </div>
 <% elsif @event.activity && @event.activity.public_event_feedbacks.exists? %>
   <div class="card mt-3" id="feedback">
-    <h3 class="card-header chill">Feedback on <%= @event.activity.name %> events</h3>
+    <h3 class="card-header chill"><%= t('events._feedback.events_of', name: @event.activity.name) %></h3>
     <div class="card-body pt-2" data-pagelet-url="<%= @event.activity.path %>/show_feedback"></div>
   </div>
 <% elsif @event.event_facilitations.count == 1 && profile_not_hidden?(account = @event.event_facilitators.first) && account.public_event_feedbacks_as_facilitator.exists? %>
   <div class="card mt-3" id="feedback">
-    <h3 class="card-header chill">Feedback on <%= account.name %>'s events</h3>
+    <h3 class="card-header chill"><%= t('events._feedback.facilitator_events', name: account.name) %></h3>
     <div class="card-body pt-2" data-pagelet-url="/u/<%= account.username %>/show_feedback"></div>
   </div>
 <% elsif @event.organisation.public_event_feedbacks.exists? %>
   <div class="card mt-3" id="feedback">
-    <h3 class="card-header chill">Feedback on <%= @event.organisation.name %> events</h3>
+    <h3 class="card-header chill"><%= t('events._feedback.events_of', name: @event.organisation.name) %></h3>
     <div class="card-body pt-2" data-pagelet-url="/o/<%= @event.organisation.slug %>/show_feedback"></div>
   </div>
 <% end %>

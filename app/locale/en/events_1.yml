@@ -1,0 +1,84 @@
+en:
+  events:
+    _add_event_session:
+      session: Session %{number}
+      add_to_calendar: Add session %{number} to calendar
+      more: '%{number} more'
+      add_session_tooltip: Add a session
+      remove_session_tooltip: Remove a session
+      add_session: Add session
+      remove_session: Remove session
+    _add_to_calendar:
+      add_to_google_calendar: Add to Google Calendar
+      google: Google
+      add_as_ics: Add as ICS
+      ics: ICS
+    _awesome:
+      upcoming: Your upcoming events
+      recommended: Recommended for you
+      more_recommendations_html: More recommendations &rarr;
+      view_recommendations_html: View your personalised recommendations &rarr;
+      trending: Trending
+    _block_carousel:
+      on_demand: On-demand
+      recording_from_html: Recording from %{month} 🍿
+      sales_ended: Sales ended
+      sold_out: Sold out
+    _block_main:
+      host_facilitators: Host/facilitators
+      dates_times: Dates/times
+      location: Location
+    _blocks:
+      boosted_by_html: Boosted by <a class="text-body-secondary" href="%{path}">%{name}</a>
+    _check_in_list_table:
+      name: Name
+      ticket_type: Ticket type
+      ticket_id: Ticket ID
+      created_at: Created at
+      checked_in: Checked in
+    _check_in_nav:
+      scanner: Check-in scanner
+      list: Check-in list
+    _check_in_toggle:
+      checked_in: Checked in
+    _details:
+      in_distance: in %{distance}
+      distance_ago: '%{distance} ago'
+      online: Online
+      location: Location
+      event_url: Event URL (click to copy)
+      click_to_copy: Click to copy
+    _discussion:
+      title: Discussion
+      subtitle: Only attendees and facilitators can see this
+    _event_labels:
+      featured: Featured
+      sales_ended: Sales ended
+      sold_out: Sold out
+      locked: Locked
+    _facilitators:
+      and: ' and '
+      in_collaboration_with: in collaboration with
+    _feedback:
+      events_of: Feedback on %{name} events
+      facilitator_events: Feedback on %{name}'s events
+    _feedback_cell:
+      unsubscribed: Unsubscribed from feedback emails
+      resend: Resend feedback email
+      send: Send feedback email
+    _grid:
+      all_events: All events
+      no_events: No events
+      show_more: Show more
+      see_all_html: See all events <i class="bi bi-arrow-right"></i>
+    _info_table:
+      promoted_by: Promoted by
+      hosted_by: Hosted by
+      revenue_sharer_not_connected: Revenue sharer not connect to this organisation
+      activity: Activity
+      local_group: Local group
+      facilitators: Facilitators
+      facebook_event: Facebook event
+      enquiries_to: Enquiries to
+      add_to_calendar: Add to calendar
+      qr_code: QR code

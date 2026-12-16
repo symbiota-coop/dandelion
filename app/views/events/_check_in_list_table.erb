@@ -17,11 +17,11 @@
 <table class="table" id="tickets">
   <thead>
     <tr>
-      <th>Name</th>
-      <th>Ticket type</th>
-      <th>Ticket ID</th>
-      <th data-col-name="created-at">Created at</th>
-      <th>Checked in</th>
+      <th><%= t('events._check_in_list_table.name') %></th>
+      <th><%= t('events._check_in_list_table.ticket_type') %></th>
+      <th><%= t('events._check_in_list_table.ticket_id') %></th>
+      <th data-col-name="created-at"><%= t('events._check_in_list_table.created_at') %></th>
+      <th><%= t('events._check_in_list_table.checked_in') %></th>
     </tr>
   </thead>
   <% @tickets.each { |ticket| %>

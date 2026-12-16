@@ -1,5 +1,5 @@
 <div id="upcoming-events" class="card d-none d-lg-block">
-  <h3 class="card-header chill">Your upcoming events</h3>
+  <h3 class="card-header chill"><%= t('events._awesome.upcoming') %></h3>
   <div class="card-body">
     <%= my_upcoming %>
   </div>
@@ -7,23 +7,23 @@
 
 <% if current_account.recommended_events && current_account.recommended_events.exists? %>
   <div class="card mt-3">
-    <h3 class="card-header chill">Recommended for you</h3>
+    <h3 class="card-header chill"><%= t('events._awesome.recommended') %></h3>
     <div class="card-body">
       <%= cp(:'events/recommended', key: "/events/recommended?account_id=#{current_account.id}", expires: 12.hours.from_now) %>
-      <p class="mt-3 mb-0"><a href="/recommendations/events">More recommendations &rarr;</a></p>
+      <p class="mt-3 mb-0"><a href="/recommendations/events"><%= t('events._awesome.more_recommendations_html') %></a></p>
     </div>
   </div>
 <% elsif current_account.tickets.exists? %>
   <div class="card mt-3">
-    <h3 class="card-header chill">Recommended for you</h3>
+    <h3 class="card-header chill"><%= t('events._awesome.recommended') %></h3>
     <div class="card-body">
-      <p class="mb-0"><a href="/recommendations/events">View your personalised recommendations &rarr;</a></p>
+      <p class="mb-0"><a href="/recommendations/events"><%= t('events._awesome.view_recommendations_html') %></a></p>
     </div>
   </div>
 <% end %>
 
 <div class="card mt-3">
-  <h3 class="card-header chill">Trending</h3>
+  <h3 class="card-header chill"><%= t('events._awesome.trending') %></h3>
   <div class="card-body">
     <%= cp(:'events/trending', key: '/events/trending', expires: 12.hours.from_now) %>
   </div>

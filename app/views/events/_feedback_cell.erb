@@ -10,9 +10,9 @@
     </a>
   <% elsif event.started? %>
     <% if account.unsubscribed || account.unsubscribed_feedback %>
-      <span class="text-body-secondary">Unsubscribed from feedback emails</span>
+      <span class="text-body-secondary"><%= t('events._feedback_cell.unsubscribed') %></span>
     <% else %>
-      <a data-method="post" href="/e/<%= event.slug %>/resend_feedback_email/<%= account.id %>"><%= event.finished? ? 'Resend feedback email' : 'Send feedback email' %></a>
+      <a data-method="post" href="/e/<%= event.slug %>/resend_feedback_email/<%= account.id %>"><%= event.finished? ? t('events._feedback_cell.resend') : t('events._feedback_cell.send') %></a>
     <% end %>
   <% end %>
 <% end %>
