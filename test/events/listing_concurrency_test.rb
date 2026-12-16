@@ -45,7 +45,7 @@ class EventListingConcurrencyTest < ActiveSupport::TestCase
       get '/events'
       assert_equal 503, last_response.status
       assert_equal ListingConcurrencyLimit::RETRY_AFTER_SECONDS.to_s, last_response.headers['retry-after']
-      assert_equal ListingConcurrencyLimit::BUSY_MESSAGE, last_response.body
+      assert_equal I18n.t('lib.listing_concurrency_limit.busy'), last_response.body
 
       get "/o/#{@organisation.slug}/events", event_tag_id: BSON::ObjectId.new.to_s
       assert_equal 503, last_response.status
@@ -77,17 +77,17 @@ class EventListingConcurrencyTest < ActiveSupport::TestCase
         assert_equal ListingConcurrencyLimit::RETRY_AFTER_SECONDS.to_s, last_response.headers['retry-after'], path
         assert_includes last_response.content_type, 'text/html', path
         assert_includes last_response.body, %(<meta http-equiv="refresh" content="#{ListingConcurrencyLimit::RETRY_AFTER_SECONDS}">), path
-        assert_includes last_response.body, ListingConcurrencyLimit::BUSY_MESSAGE, path
+        assert_includes last_response.body, I18n.t('lib.listing_concurrency_limit.busy'), path
       end
 
       # A pagelet's XHR asks for HTML too, but isn't a page to reload
       get "/o/#{@organisation.slug}/events", {}, browser.merge('HTTP_X_REQUESTED_WITH' => 'XMLHttpRequest')
       assert_equal 503, last_response.status
-      assert_equal ListingConcurrencyLimit::BUSY_MESSAGE, last_response.body
+      assert_equal I18n.t('lib.listing_concurrency_limit.busy'), last_response.body
       ["/o/#{@organisation.slug}/events.ics", '/events.json'].each do |path|
         get path, {}, browser
         assert_equal 503, last_response.status, path
-        assert_equal ListingConcurrencyLimit::BUSY_MESSAGE, last_response.body, path
+        assert_equal I18n.t('lib.listing_concurrency_limit.busy'), last_response.body, path
       end
     end
   end

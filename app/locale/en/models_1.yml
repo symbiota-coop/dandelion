@@ -118,6 +118,8 @@ en:
       label_hide_members: Hide member map
       new_hint_geometry: Accepts a GeoJSON Polygon or MultiPolygon created via https://geojson.io/ (copy and paste the contents of the box on the right)
     membership:
+      shared_with_admins: The gathering's admins
+      shared_with_members: Everyone in the gathering
       gathering_is_full: is full
       welcome_subject: You're now a member of %{gathering_name}
     message:
