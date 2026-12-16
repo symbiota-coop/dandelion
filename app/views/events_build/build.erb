@@ -2,7 +2,7 @@
 
 <% if params[:new_org] && !params[:draft_id] %>
   <div class="mt-3">
-    <%= partial :onboarding_callout, locals: { step: 3, organisation: @event.organisation, title: "Now let's create an event under your new organisation", text: "Step through the tabs then click 'Create event'." } %>
+    <%= partial :onboarding_callout, locals: { step: 3, organisation: @event.organisation, title: t('events_build.build.onboarding_title'), text: t('events_build.build.onboarding_text') } %>
   </div>
 <% end %>
 
@@ -10,7 +10,7 @@
   <div class="alert alert-warning">
     <p class="mb-0">
       <i class="bi bi-trash"></i>
-      This event has been deleted and cannot be saved.
+      <%= t('events_build.build.deleted') %>
     </p>
   </div>
 <% end %>
@@ -20,7 +20,7 @@
 <% if @event.calendar_import_feed_url.present? || @event.calendar_import_source_url.present? || @event.calendar_import_uid.present? %>
   <div class="alert alert-warning">
     <p class="mb-0">
-      This event is synced from an external iCal feed<% if HttpUrl.valid?(@event.calendar_import_source_url) %> to <a target="_blank" href="<%= @event.calendar_import_source_url %>">the source event</a><% end %>. Changes will be overwritten the next time the organisation syncs.
+      <%= t('events_build.build.synced_html', source: (t('events_build.build.synced_source_html', url: @event.calendar_import_source_url) if HttpUrl.valid?(@event.calendar_import_source_url))) %>
     </p>
   </div>
 <% end %>
@@ -28,7 +28,7 @@
 <p class="mt-3">
   <a target="_blank" href="/docs/events">
     <i class="bi bi-question-circle-fill"></i>
-    Need support? Check out the docs
+    <%= t('events_build.build.support') %>
   </a>
 </p>
 
@@ -39,7 +39,7 @@
     draftId: @draft&.id.to_s,
     organisationId: @event.organisation_id.to_s,
     newRecord: @event.new_record?,
-    timeZoneSuffix: "in #{Time.zone.now.strftime('%Z')} (UTC #{Time.zone.now.formatted_offset}) (your profile's time zone)",
+    timeZoneSuffix: t('events_build.build.time_zone_suffix', zone: Time.zone.now.strftime('%Z'), offset: Time.zone.now.formatted_offset),
     imageRequiredWidth: @event.organisation.try(:event_image_required_width),
     imageRequiredHeight: @event.organisation.try(:event_image_required_height),
     isOrgAdmin: !!organisation_admins_or_event_managers?(@event.organisation),
@@ -70,20 +70,20 @@
   <% end %>
   <div class="nav-wrapper">
     <ul id="event-build-nav" class="nav nav-tabs" role="tablist">
-      <li role="presentation" class="nav-item"><a class="nav-link active" href="#tab-basics" role="tab" data-bs-toggle="tab">Basics</a></li>
-      <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-description" role="tab" data-bs-toggle="tab">Description and confirmation</a></li>
-      <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-tickets" role="tab" data-bs-toggle="tab">Tickets</a></li>
-      <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-questions" role="tab" data-bs-toggle="tab">Questions</a></li>
-      <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-donations" role="tab" data-bs-toggle="tab">Donations</a></li>
-      <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-appearance" role="tab" data-bs-toggle="tab">Appearance <i class="bi bi-palette"></i></a></li>
-      <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-emails" role="tab" data-bs-toggle="tab">Emails</a></li>
-      <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-integrations" role="tab" data-bs-toggle="tab">Integrations</a></li>
-      <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-everything-else" role="tab" data-bs-toggle="tab">Everything else</a></li>
+      <li role="presentation" class="nav-item"><a class="nav-link active" href="#tab-basics" role="tab" data-bs-toggle="tab"><%= t('events_build.build.tab_basics') %></a></li>
+      <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-description" role="tab" data-bs-toggle="tab"><%= t('events_build.build.tab_description') %></a></li>
+      <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-tickets" role="tab" data-bs-toggle="tab"><%= t('events_build.build.tab_tickets') %></a></li>
+      <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-questions" role="tab" data-bs-toggle="tab"><%= t('events_build.build.tab_questions') %></a></li>
+      <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-donations" role="tab" data-bs-toggle="tab"><%= t('events_build.build.tab_donations') %></a></li>
+      <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-appearance" role="tab" data-bs-toggle="tab"><%= t('events_build.build.tab_appearance') %> <i class="bi bi-palette"></i></a></li>
+      <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-emails" role="tab" data-bs-toggle="tab"><%= t('events_build.build.tab_emails') %></a></li>
+      <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-integrations" role="tab" data-bs-toggle="tab"><%= t('events_build.build.tab_integrations') %></a></li>
+      <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-everything-else" role="tab" data-bs-toggle="tab"><%= t('events_build.build.tab_everything_else') %></a></li>
       <% if @event.persisted? && @event.start_time && @event.past? %>
-        <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-recording" role="tab" data-bs-toggle="tab">Recording</a></li>
+        <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-recording" role="tab" data-bs-toggle="tab"><%= t('events_build.build.tab_recording') %></a></li>
       <% end %>
       <% if @event.organisation.stripe_client_id %>
-        <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-revenue" role="tab" data-bs-toggle="tab">Revenue</a></li>
+        <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-revenue" role="tab" data-bs-toggle="tab"><%= t('events_build.build.tab_revenue') %></a></li>
       <% end %>
     </ul>
   </div>
@@ -107,22 +107,22 @@
         <%# Listings and carousels keep showing the image above; only the event page shows this one %>
         <% show_page_image = @event.page_image || @event.errors[:page_image].any? %>
         <p class="field-note" id="show-page-image" <% if show_page_image %> style="display: none"<% end %>>
-          <a href="javascript:;">Show an alternative image on the event page</a>
+          <a href="javascript:;"><%= t('events_build.build.alternative_image') %></a>
         </p>
         <div id="page-image-fields" <% unless show_page_image %> style="display: none"<% end %>>
           <%= f.image_block :page_image, rotate: false %>
         </div>
         <%= f.url_block :facebook_event_url %>
         <%= partial :tags_select, locals: { object: @event, tag_class: EventTag } %>
-        <%= f.lookup_block :coordinator_id, lookup_url: '/accounts.json', placeholder: 'Search accounts', selected_link: (%(<a class="d-inline-block mt-1" target="_blank" href="/u/#{@event.coordinator.username}">View account</a>) if @event.coordinator) %>
+        <%= f.lookup_block :coordinator_id, lookup_url: '/accounts.json', placeholder: t('events_build.build.search_accounts'), selected_link: (%(<a class="d-inline-block mt-1" target="_blank" href="/u/#{@event.coordinator.username}">#{t('events_build.build.view_account')}</a>) if @event.coordinator) %>
         <% if Padrino.env == :development || @event.organisation.stripe_client_id %>
-          <%= f.lookup_block :organiser_id, lookup_url: '/accounts.json', placeholder: 'Search accounts', selected_link: (%(<a class="d-inline-block mt-1" target="_blank" href="/u/#{@event.organiser.username}">View account</a>) if @event.organiser_id) %>
+          <%= f.lookup_block :organiser_id, lookup_url: '/accounts.json', placeholder: t('events_build.build.search_accounts'), selected_link: (%(<a class="d-inline-block mt-1" target="_blank" href="/u/#{@event.organiser.username}">#{t('events_build.build.view_account')}</a>) if @event.organiser_id) %>
         <% end %>
 
         <% if @event.organisation.activities.exists? || @event.organisation.local_groups.exists? %>
           <div class="mb-3">
             <label for="event_organisation" class="">
-              Organisation
+              <%= t('events_build.build.organisation') %>
             </label>
             <div>
               <input type="text" value="<%= @event.organisation.name %>" class="form-control " disabled="disabled">
@@ -131,12 +131,12 @@
         <% end %>
 
         <% if @event.organisation.activities.exists? %>
-          <%= f.lookup_block :activity_id, lookup_url: "/o/#{@event.organisation_id}/activities.json", placeholder: 'Search activities', selected_link: (%(<a class="d-inline-block mt-1" target="_blank" href="#{@event.activity.path}">View activity</a>) if @event.activity) %>
+          <%= f.lookup_block :activity_id, lookup_url: "/o/#{@event.organisation_id}/activities.json", placeholder: t('events_build.build.search_activities'), selected_link: (%(<a class="d-inline-block mt-1" target="_blank" href="#{@event.activity.path}">#{t('events_build.build.view_activity')}</a>) if @event.activity) %>
         <% end %>
 
         <% if @event.organisation.local_groups.exists? %>
           <div id="local-group-select">
-            <%= f.lookup_block :local_group_id, lookup_url: "/o/#{@event.organisation_id}/local_groups.json", placeholder: 'Search local groups', selected_link: (%(<a class="d-inline-block mt-1" target="_blank" href="#{@event.local_group.path}">View local group</a>) if @event.local_group) %>
+            <%= f.lookup_block :local_group_id, lookup_url: "/o/#{@event.organisation_id}/local_groups.json", placeholder: t('events_build.build.search_local_groups'), selected_link: (%(<a class="d-inline-block mt-1" target="_blank" href="#{@event.local_group.path}">#{t('events_build.build.view_local_group')}</a>) if @event.local_group) %>
           </div>
         <% end %>
         <% if !@event.locked? || event_lock_admin? %>
@@ -150,7 +150,7 @@
         <%= f.wysiwyg_block :description %>
         <%= f.wysiwyg_block :extra_info_for_ticket_email %>
         <% if @event.persisted? %>
-          <p class="field-note"><a target="_blank" href="/e/<%= @event.slug %>/ticket_email">Preview order confirmation email &rarr;</a></p>
+          <p class="field-note"><%= t('events_build.build.preview_order_email_html', slug: @event.slug) %></p>
         <% end %>
       </div>
       <div role="tabpanel" class="tab-pane" id="tab-tickets">
@@ -162,24 +162,24 @@
       <div role="tabpanel" class="tab-pane" id="tab-questions">
         <%= f.check_box_block :ask_hear_about %>
 
-        <%= partial :'questions/questions_with_preview', locals: { f: f, field_name: :questions, placeholder: "e.g. Any dietary requirements?\n[Check this box to agree to the terms and conditions]", help_text: 'Questions to ask participants upon booking.', questions_help_locals: { answers_url: "/e/#{@event.slug}/orders" } } %>
+        <%= partial :'questions/questions_with_preview', locals: { f: f, field_name: :questions, placeholder: t('events_build.build.questions_placeholder'), help_text: t('events_build.build.questions_help'), questions_help_locals: { answers_url: "/e/#{@event.slug}/orders" } } %>
         <div class="row">
           <div class="col-lg-6">
             <%= f.text_area_block :feedback_questions, rows: 8, autosize: true %>
             <div class="q-help">
-              <p class="text-body-secondary">Questions to ask participants in the post-event feedback form.</p>
+              <p class="text-body-secondary"><%= t('events_build.build.feedback_questions_help') %></p>
               <ul class="text-body-secondary">
-                <li>One question per line</li>
-                <li>Text fields only, like: question?</li>
-                <li>Leave blank to disable feedback</li>
-                <li>View answers on the <a target="_blank" href="/e/<%= @event.slug %>/feedback">Feedback</a> page</li>
+                <li><%= t('events_build.build.one_per_line') %></li>
+                <li><%= t('events_build.build.text_only') %></li>
+                <li><%= t('events_build.build.leave_blank') %></li>
+                <li><%= t('events_build.build.view_answers_html', slug: @event.slug) %></li>
               </ul>
             </div>
           </div>
           <div class="col-lg-6">
             <fieldset class="ms-lg-5 border p-3 rounded mb-3">
               <legend class="float-none w-auto px-2 fs-4">
-                Preview
+                <%= t('events_build.build.preview') %>
                 <span id="feedback-questions-spinner" style="display: none;" class="ms-1">
                   <i class="bi bi-spin bi-slash-lg"></i>
                 </span>
@@ -194,13 +194,13 @@
         <% if @event.donations_to_dandelion? %>
           <div class="alert alert-warning">
             <p class="mb-0">
-              The settings below won't take effect until you've met the <a target="_blank" href="/o/<%= @event.organisation.slug %>/contribute">suggested contribution</a>.
+              <%= t('events_build.build.donations_pending_html', slug: @event.organisation.slug) %>
             </p>
           </div>
         <% elsif @event.organisation.stripe_connect? %>
           <div class="alert alert-primary">
             <p class="mb-0">
-              For as long as your organisation meets the <strong><a target="_blank" href="/o/<%= @event.organisation.slug %>/contribute">suggested contribution</a></strong> of 1% of ticket sales, we'll apply the settings below and pass on donations to your organisation. <strong><a target="_blank" href="/docs/events#donations-and-the-suggested-contribution">Read more</a></strong>
+              <%= t('events_build.build.donations_connect_html', slug: @event.organisation.slug) %>
             </p>
           </div>
         <% end %>
@@ -234,31 +234,31 @@
       <div role="tabpanel" class="tab-pane" id="tab-emails">
         <div class="alert alert-primary">
           <p class="mb-0">
-            Leaving a field blank will mean the email uses the value from the <a target="_blank" href="/o/<%= @event.organisation.slug %>/edit#tab-emails">organisation's email settings</a> instead.
+            <%= t('events_build.build.blank_field_html', slug: @event.organisation.slug) %>
           </p>
         </div>
-        <p>Magic tags: <%== EmailFields::MAGIC_TAGS.map { |t| "<code>[#{t}]</code>" }.join(', ') %></p>
+        <p><%= t('events_build.build.magic_tags_html', tags: safe_join(EmailFields::MAGIC_TAGS.map { |tag| content_tag(:code, "[#{tag}]") }, ', ')) %></p>
         <div>
           <%= f.text_block :ticket_email_title %>
           <%= f.wysiwyg_block :ticket_email_greeting %>
           <% if @event.persisted? %>
             <p class="field-note">
-              No need to repeat information you already entered on the <a href="#tab-description">Description and confirmation</a> tab; it will be included below this greeting.
+              <%= t('events_build.build.no_need_to_repeat_html') %>
               <br>
-              <a target="_blank" href="/e/<%= @event.slug %>/ticket_email">Preview order confirmation email &rarr;</a></p>
+              <%= t('events_build.build.preview_order_email_html', slug: @event.slug) %></p>
           <% end %>
         </div>
         <div class="mt-5">
           <%= f.text_block :reminder_email_title %>
           <%= f.wysiwyg_block :reminder_email_body %>
           <% if @event.persisted? %>
-            <p class="field-note"><a target="_blank" href="/e/<%= @event.slug %>/reminder_email">Preview reminder email &rarr;</a></p>
+            <p class="field-note"><%= t('events_build.build.preview_reminder_email_html', slug: @event.slug) %></p>
           <% end %>
           <div class="evergreen-hide" style="<%= 'display:none' if @event.evergreen? %>">
             <% if @event.sent_reminders_at %>
               <div class="mb-3">
                 <label><%= Event.human_attribute_name(:reminder_hours_before) %></label>
-                <input type="text" class="form-control" disabled value="<%= "Reminder sent #{@event.sent_reminders_at}" %>">
+                <input type="text" class="form-control" disabled value="<%= t('events_build.build.reminder_sent', time: @event.sent_reminders_at) %>">
               </div>
             <% else %>
               <%= f.number_block :reminder_hours_before %>
@@ -269,13 +269,13 @@
           <%= f.text_block :feedback_email_title %>
           <%= f.wysiwyg_block :feedback_email_body %>
           <% if @event.persisted? %>
-            <p class="field-note"><a target="_blank" href="/e/<%= @event.slug %>/feedback_request_email">Preview feedback request email &rarr;</a></p>
+            <p class="field-note"><%= t('events_build.build.preview_feedback_email_html', slug: @event.slug) %></p>
           <% end %>
           <div class="evergreen-hide" style="<%= 'display:none' if @event.evergreen? %>">
             <% if @event.sent_feedback_requests_at %>
               <div class="mb-3">
                 <label><%= Event.human_attribute_name(:feedback_hours_after) %></label>
-                <input type="text" class="form-control" disabled value="<%= "Feedback request sent #{@event.sent_feedback_requests_at}" %>">
+                <input type="text" class="form-control" disabled value="<%= t('events_build.build.feedback_request_sent', time: @event.sent_feedback_requests_at) %>">
               </div>
             <% else %>
               <%= f.number_block :feedback_hours_after %>
@@ -287,7 +287,7 @@
             <%= f.text_block :recording_email_title %>
             <%= f.wysiwyg_block :recording_email_greeting %>
             <% if @event.persisted? %>
-              <p class="field-note"><a target="_blank" href="/e/<%= @event.slug %>/ticket_email">Preview order confirmation email &rarr;</a></p>
+              <p class="field-note"><%= t('events_build.build.preview_order_email_html', slug: @event.slug) %></p>
             <% end %>
           </div>
         <% end %>
@@ -347,14 +347,14 @@
         <div role="tabpanel" class="tab-pane" id="tab-recording">
           <%= f.wysiwyg_block :extra_info_for_recording_email %>
           <% if @event.persisted? %>
-            <p class="field-note"><a target="_blank" href="/e/<%= @event.slug %>/ticket_email">Preview order confirmation email &rarr;</a></p>
+            <p class="field-note"><%= t('events_build.build.preview_order_email_html', slug: @event.slug) %></p>
           <% end %>
         </div>
       <% end %>
       <% if @event.organisation.stripe_client_id %>
         <div role="tabpanel" class="tab-pane" id="tab-revenue">
           <% revenue_fields_disabled = !event_revenue_settings_admin? %>
-          <%= f.lookup_block :revenue_sharer_id, lookup_url: '/accounts.json', placeholder: 'Search accounts', disabled: revenue_fields_disabled, selected_link: (%(<a class="d-inline-block mt-1" target="_blank" href="/u/#{@event.revenue_sharer.username}">View account</a>) if @event.revenue_sharer_id) %>
+          <%= f.lookup_block :revenue_sharer_id, lookup_url: '/accounts.json', placeholder: t('events_build.build.search_accounts'), disabled: revenue_fields_disabled, selected_link: (%(<a class="d-inline-block mt-1" target="_blank" href="/u/#{@event.revenue_sharer.username}">#{t('events_build.build.view_account')}</a>) if @event.revenue_sharer_id) %>
           <div id="revenue-share">
             <%= f.text_block :revenue_share_to_revenue_sharer, disabled: revenue_fields_disabled %>
           </div>
