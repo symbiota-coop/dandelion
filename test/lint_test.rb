@@ -458,6 +458,37 @@ class LintTest < Minitest::Test
                             'opened by a button with data-bs-toggle="modal" data-bs-target="#create-tier"'
   end
 
+  # A key missing from app/locale raises only when its page renders (and in production shows the key), so a mistyped
+  # key in a branch no test takes would go unnoticed: every literal key the code passes to t or I18n.t must exist, and
+  # every one JavaScript passes to its t, under js (AGENTS.md, Translation)
+  def test_translation_keys_exist
+    plural = ->(hash) { hash.key?('other') && (hash.keys - %w[zero one two few many other]).empty? }
+    flatten = lambda do |hash, prefix, out|
+      hash.each do |key, value|
+        full = prefix ? "#{prefix}.#{key}" : key.to_s
+        out[full] = value
+        flatten.(value, full, out) if value.is_a?(Hash) && !plural.(value)
+      end
+      out
+    end
+    keys = Dir[File.join(ROOT, 'app/locale/en/**/*.yml')].each_with_object({}) do |file, all|
+      flatten.(YAML.safe_load_file(file).fetch('en'), nil, all)
+    end
+    known = ->(key) { keys.key?(key) }
+    missing = []
+    Dir[File.join(ROOT, '{app,models,lib}/**/*.{rb,erb}')].each do |file|
+      File.read(file, encoding: 'UTF-8').gsub(/^\s*#.*/, '').scan(/(?:(?<![\w.@$:])t|I18n\.t)\(\s*(['"])([\w.]+)\1/) do
+        missing << "#{file.delete_prefix("#{ROOT}/")}: #{Regexp.last_match(2)}" unless known.(Regexp.last_match(2))
+      end
+    end
+    Dir[File.join(ROOT, 'app/assets/javascripts/*.js')].each do |file|
+      File.read(file, encoding: 'UTF-8').gsub(%r{^\s*//.*}, '').scan(/(?<![\w.$])t\(\s*(['"])([\w.]+)\1/) do
+        missing << "#{file.delete_prefix("#{ROOT}/")}: js.#{Regexp.last_match(2)}" unless known.("js.#{Regexp.last_match(2)}")
+      end
+    end
+    assert_empty missing, 'Add these keys to app/locale/en, or fix the key'
+  end
+
   def test_untranslated_text
     [
       '<p>Hello there</p>',
@@ -477,8 +508,8 @@ class LintTest < Minitest::Test
       '<style>.x { content: "some words" }</style>',
       '<%# A comment in words %>'
     ].each { |template| assert_empty erb_offenses(template).select { |linter, _| linter == 'UntranslatedText' }, template }
-    # Areas not yet moved to app/locale aren't checked
-    assert_empty(erb_offenses('<p>Hello there</p>', 'app/views/events/x.erb').select { |linter, _| linter == 'UntranslatedText' })
+    # Pages only staff see aren't checked
+    assert_empty(erb_offenses('<p>Hello there</p>', 'app/views/dadmin/x.erb').select { |linter, _| linter == 'UntranslatedText' })
   end
 
   def test_icon_first
