@@ -40,6 +40,7 @@ Dandelion::App.controller do
 
     session = Stripe::Checkout::Session.create({
                                                  customer_email: current_account.email,
+                                                 locale: Translation.stripe_checkout_locale,
                                                  success_url: "#{ENV['BASE_URI']}/e/#{@event.slug}/boosts?thanks=1",
                                                  cancel_url: "#{ENV['BASE_URI']}/e/#{@event.slug}/boosts?cancelled=1",
                                                  line_items: [{

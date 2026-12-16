@@ -28,6 +28,7 @@ Dandelion::App.controller do
                                                  currency: @organisation.currency,
                                                  customer_creation: 'always',
                                                  client_reference_id: @organisation.id.to_s,
+                                                 locale: Translation.stripe_checkout_locale,
                                                  success_url: "#{ENV['BASE_URI']}/o/#{@organisation.slug}/stripe_setup_complete?session_id={CHECKOUT_SESSION_ID}",
                                                  cancel_url: "#{ENV['BASE_URI']}/events/new?organisation_id=#{@organisation.id}"
                                                }, StripeOpts.call)
@@ -86,6 +87,7 @@ Dandelion::App.controller do
           quantity: 1
         }],
         customer_email: current_account.email,
+        locale: Translation.stripe_checkout_locale,
         success_url: "#{ENV['BASE_URI']}/events/new?organisation_id=#{@organisation.id}",
         cancel_url: "#{ENV['BASE_URI']}/events/new?organisation_id=#{@organisation.id}",
         payment_intent_data: {

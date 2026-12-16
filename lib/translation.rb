@@ -10,8 +10,21 @@ module Translation
   # switcher (session), or else the first their browser asks for (Accept-Language), or else English (set_locale)
   LOCALES = { 'en' => 'English', 'de' => 'Deutsch', 'es' => 'Español', 'fr' => 'Français', 'pt-PT' => 'Português', 'sv' => 'Svenska' }.freeze
 
+  # The languages Stripe Checkout's page can be shown in (its `locale`, https://docs.stripe.com/api/checkout/sessions/create)
+  STRIPE_CHECKOUT_LOCALES = %w[bg cs da de el en en-GB es es-419 et fi fil fr fr-CA hr hu id it ja ko lt lv ms mt nb nl pl pt pt-BR ro ru sk sl sv th tr vi zh zh-HK zh-TW].freeze
+
   def self.locale?(locale)
     LOCALES.key?(locale.to_s)
+  end
+
+  # Stripe Checkout's code for locale, so its payment page is in the language the buyer was reading: Stripe calls
+  # European Portuguese pt, and Brazilian pt-BR. A language Stripe hasn't got leaves it to the browser's (auto)
+  def self.stripe_checkout_locale(locale = I18n.locale)
+    locale = locale.to_s
+    return locale if STRIPE_CHECKOUT_LOCALES.include?(locale)
+
+    language = locale.split('-').first
+    STRIPE_CHECKOUT_LOCALES.include?(language) ? language : 'auto'
   end
 
   # The locale a language tag (pt-BR, en-GB, pt) is read in, if any
