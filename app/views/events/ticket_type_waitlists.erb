@@ -1,15 +1,15 @@
 <%= partial :'events/nav', locals: { event: @event } %>
 <% form_tag '', method: 'get', class: 'submitOnChange searchForm form-inline mb-3' do %>
   <div class="form-group">
-    <label>Search ticket type waitlists</label>
+    <label><%= t('events.ticket_type_waitlists.search_waitlists') %></label>
     <%= text_field_tag :q, class: 'form-control mx-1', value: params[:q] %>
   </div>
   <div class="form-group">
-    <label>Ticket type</label>
+    <label><%= t('events.ticket_type_waitlists.ticket_type') %></label>
     <%= select_tag :ticket_type_id, options: [''] + @event.ticket_types.order('name asc').map { |tt| [tt.name, tt.id] }, selected: params[:ticket_type_id], class: 'form-select mx-1' %>
   </div>
   <%= hidden_field_tag :search, value: 1 %>
-  <%= submit_tag 'Search', class: 'btn btn-primary' %>
+  <%= submit_tag t('events.ticket_type_waitlists.search'), class: 'btn btn-primary' %>
 <% end %>
 <% if event_email_viewer? %>
   <pre>
@@ -23,9 +23,9 @@
 <table class="table">
   <thead>
     <tr>
-      <th>Name</th>
-      <th>Ticket type</th>
-      <th>Joined</th>
+      <th><%= t('events.ticket_type_waitlists.name') %></th>
+      <th><%= t('events.ticket_type_waitlists.ticket_type') %></th>
+      <th><%= t('events.ticket_type_waitlists.joined') %></th>
     </tr>
   </thead>
   <% @ticket_type_waitships.each { |waitship| %>

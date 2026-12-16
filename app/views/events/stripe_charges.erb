@@ -6,11 +6,11 @@
   return false
 } do %>
   <div class="form-group">
-    <label>Search charges</label>
+    <label><%= t('events.stripe_charges.search_charges') %></label>
     <%= text_field_tag :q, class: 'form-control', value: params[:q] %>
   </div>
   <%= hidden_field_tag :search, value: 1 %>
-  <%= submit_tag 'Search', class: 'btn btn-primary' %>
+  <%= submit_tag t('events.stripe_charges.search'), class: 'btn btn-primary' %>
 <% end %>
 
 <div id="stripe-charges-table" data-pagelet-url="/e/<%= @event.slug %>/stripe_charges">

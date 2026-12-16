@@ -29,54 +29,54 @@
   <% form_tag '', method: 'get', class: 'searchForm mb-0 mb-lg-3' do %>
     <div class="row gx-2 align-items-end">
       <div class="form-group col-12 col-sm-auto">
-        <label>Events between</label>
+        <label><%= t('events.event_stats.events_between') %></label>
         <%= text_field_tag :from, class: 'form-control datepicker mx-1', value: (@from.to_fs(:db_local) if @from) %>
       </div>
       <div class="form-group col-12 col-sm-auto">
-        <label>and</label>
+        <label><%= t('events.event_stats.and') %></label>
         <%= text_field_tag :to, class: 'form-control datepicker mx-1', value: (@to.to_fs(:db_local) if @to) %>
       </div>
       <div class="form-group col-12 col-sm-auto">
-        <label>start/end date</label>
-        <%= select_tag :start_or_end, options: {'start date' => 'start', 'end date' => 'end'}, value: @start_or_end, class: 'form-select mx-1' %>
+        <label><%= t('events.event_stats.start_end_date') %></label>
+        <%= select_tag :start_or_end, options: { t('events.event_stats.start_date') => 'start', t('events.event_stats.end_date') => 'end' }, value: @start_or_end, class: 'form-select mx-1' %>
       </div>
       <div class="form-group col-12 col-sm-auto">
-        <label>containing the word</label>
+        <label><%= t('events.event_stats.containing_the_word') %></label>
         <%= text_field_tag :q, class: 'form-control mx-1', value: params[:q] %>
       </div>
       <% if event_tag_options.any? %>
         <div class="form-group col-12 col-sm-auto">
-          <label>tagged</label>
+          <label><%= t('events.event_stats.tagged') %></label>
           <%= select_tag :event_tag_id, options: [''] + event_tag_options, selected: params[:event_tag_id], class: 'form-select' %>
         </div>
       <% end %>
       <div class="form-group col-12 col-sm-auto">
-        <label>Coordinator</label>
+        <label><%= t('events.event_stats.coordinator') %></label>
         <%= select_tag :coordinator_id, options: [''] + coordinator_options, selected: params[:coordinator_id], class: 'form-select mx-1' %>
       </div>
 
       <% if @organisation %>
         <% if local_group_options.any? %>
           <div class="form-group col-12 col-sm-auto">
-            <label>Local group</label>
+            <label><%= t('events.event_stats.local_group') %></label>
             <%= select_tag :local_group_id, options: [''] + local_group_options, selected: params[:local_group_id], class: 'form-select mx-1' %>
           </div>
         <% end %>
         <% if activity_options.any? %>
           <div class="form-group col-12 col-sm-auto">
-            <label>Activity</label>
+            <label><%= t('events.event_stats.activity') %></label>
             <%= select_tag :activity_id, options: [''] + activity_options, selected: params[:activity_id], class: 'form-select mx-1' %>
           </div>
         <% end %>
         <% if carousel_options.any? %>
           <div class="form-group col-12 col-sm-auto">
-            <label>Carousel</label>
-            <%= select_tag :carousel_id, options: ['', ['Featured', 'featured']] + carousel_options, selected: params[:carousel_id], class: 'form-select mx-1' %>
+            <label><%= t('events.event_stats.carousel') %></label>
+            <%= select_tag :carousel_id, options: ['', [t('events.event_stats.featured'), 'featured']] + carousel_options, selected: params[:carousel_id], class: 'form-select mx-1' %>
           </div>
         <% end %>
         <% if cohost_options.any? %>
           <div class="form-group col-12 col-sm-auto">
-            <label>Co-host</label>
+            <label><%= t('events.event_stats.co_host') %></label>
             <%= select_tag :cohost_id, options: [''] + cohost_options, selected: params[:cohost_id], class: 'form-select mx-1' %>
           </div>
         <% end %>
@@ -85,20 +85,20 @@
     </div>
 
     <div class="row gx-2 align-items-end mt-1">
-      <%= checkbox 'Online', form_group_class: 'col-auto col-sm-auto' %>
-      <%= checkbox 'In person', form_group_class: 'col-auto col-sm-auto' %>
-      <%= checkbox 'No coordinator', form_group_class: 'col-auto col-sm-auto' %>
-      <%= checkbox 'No facilitators', form_group_class: 'col-auto col-sm-auto' %>
-      <%= checkbox 'Evergreen', form_group_class: 'col-auto col-sm-auto' %>
+      <%= checkbox t('events.event_stats.online'), slug: 'online', form_group_class: 'col-auto col-sm-auto' %>
+      <%= checkbox t('events.event_stats.in_person'), slug: 'in_person', form_group_class: 'col-auto col-sm-auto' %>
+      <%= checkbox t('events.event_stats.no_coordinator'), slug: 'no_coordinator', form_group_class: 'col-auto col-sm-auto' %>
+      <%= checkbox t('events.event_stats.no_facilitators'), slug: 'no_facilitators', form_group_class: 'col-auto col-sm-auto' %>
+      <%= checkbox t('events.event_stats.evergreen'), slug: 'evergreen', form_group_class: 'col-auto col-sm-auto' %>
       <% if @organisation %>
-        <%= checkbox 'Exclude co-hosted', form_group_class: 'col-auto col-sm-auto' %>
+        <%= checkbox t('events.event_stats.exclude_co_hosted'), slug: 'exclude_co_hosted', form_group_class: 'col-auto col-sm-auto' %>
         <% if @organisation.stripe_client_id %>
-          <%= checkbox 'Discrepancy', form_group_class: 'col-auto col-sm-auto' %>
+          <%= checkbox t('events.event_stats.discrepancy'), slug: 'discrepancy', form_group_class: 'col-auto col-sm-auto' %>
         <% end %>
-        <%= checkbox 'Deleted', form_group_class: 'col-auto col-sm-auto' %>
+        <%= checkbox t('events.event_stats.deleted'), slug: 'deleted', form_group_class: 'col-auto col-sm-auto' %>
       <% end %>
       <div class="form-group col-12 col-sm-auto">
-        <%= submit_tag 'Search', class: 'btn btn-primary mb-0' %>
+        <%= submit_tag t('events.event_stats.search'), class: 'btn btn-primary mb-0' %>
       </div>
     </div>
     <%= hidden_field_tag :search, value: 1 %>
@@ -109,11 +109,11 @@
 <div class="row justify-content-between">
   <div class="col">
     <% events_count = @events.count %>
-    <span class="badge text-bg-primary"><%= pluralize events_count, 'event' %></span>
+    <span class="badge text-bg-primary"><%= t('events.event_stats.events', count: events_count) %></span>
   </div>
   <div class="col-auto">
     <% if @organisation %>
-      <a class="btn btn-primary" href="/o/<%= organisation.slug %>/events/stats.csv?<%= request.query_string %>"><i class="bi bi-download"></i> CSV</a>
+      <a class="btn btn-primary" href="/o/<%= organisation.slug %>/events/stats.csv?<%= request.query_string %>"><i class="bi bi-download"></i> <%= t('events.event_stats.csv') %></a>
     <% end %>
   </div>
 </div>

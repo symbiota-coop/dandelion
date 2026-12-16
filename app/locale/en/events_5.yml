@@ -1,0 +1,118 @@
+en:
+  events:
+    event:
+      confirming_title: Confirming your payment
+      confirming: We're confirming your payment...
+      confirming_with: We're confirming your payment with %{provider}...
+      takes_a_minute: "This usually takes a minute or two, but can sometimes take longer. You can close this page: we'll email your ticket as soon as your payment is confirmed."
+      book_via: Book via %{host}
+      join_waitlist: Join waitlist
+      get_tickets: Get tickets
+      dates:
+        one: "%{count} date"
+        other: "%{count} dates"
+    event_feedbacks:
+      from_ratings:
+        one: "/5 from %{count} rating"
+        other: "/5 from %{count} ratings"
+      ai_generated: AI-generated ✨
+    event_stats:
+      events_between: Events between
+      and: and
+      start_end_date: start/end date
+      start_date: start date
+      end_date: end date
+      containing_the_word: containing the word
+      tagged: tagged
+      coordinator: Coordinator
+      local_group: Local group
+      activity: Activity
+      carousel: Carousel
+      featured: Featured
+      co_host: Co-host
+      online: Online
+      in_person: In person
+      no_coordinator: No coordinator
+      no_facilitators: No facilitators
+      evergreen: Evergreen
+      exclude_co_hosted: Exclude co-hosted
+      discrepancy: Discrepancy
+      deleted: Deleted
+      search: Search
+      events:
+        one: "%{count} event"
+        other: "%{count} events"
+      csv: CSV
+    events:
+      title: Events
+      list_an_event: List an event
+      want_to_list_html: Want to list an event? First you'll need to <a href="/o/new">create an organisation</a>
+      create_an_event: Create an event
+      create_under: Create an event under
+      or_create_organisation_html: or <a href="/o/new">create a new organisation</a>
+      view_your_events: View your upcoming and past events
+    feedback_request_email:
+      preview_title: Feedback request email preview
+    reminder_email:
+      preview_title: Reminder email preview
+    ticket_email:
+      preview_title: Ticket email preview
+    my:
+      upcoming: Upcoming
+      starred: Starred
+      past: Past
+      ical_feed: iCal feed
+      no_upcoming: No upcoming events
+      no_starred: No starred upcoming events
+      no_past: No past events
+      give_feedback: Give feedback
+      give_feedback_link: Give feedback
+    orders:
+      search_orders: Search orders
+      search: Search
+      complete: Complete
+      incomplete: Incomplete
+      discounted: Discounted
+      deleted: Deleted
+      create_a_ticket: Create a ticket
+    tickets:
+      search_tickets: Search tickets
+      search: Search
+      complete: Complete
+      incomplete: Incomplete
+      discounted: Discounted
+      deleted: Deleted
+      create_a_ticket: Create a ticket
+      create_a_ticket_title: Create a ticket
+      view_answers_html: View answers to booking questions on the <a href="%{path}">Orders</a> page
+    stripe_charges:
+      search_charges: Search charges
+      search: Search
+    waitlist:
+      search_waitlist: Search waitlist
+      search: Search
+      name: Name
+      joined: Joined
+    ticket_type_waitlists:
+      search_waitlists: Search ticket type waitlists
+      search: Search
+      ticket_type: Ticket type
+      name: Name
+      joined: Joined
+    ticket_types:
+      ticket_type: Ticket type
+      photos: Photos
+    stats:
+      locations: Locations
+      attendees: Attendees
+    ticket:
+      tickets: tickets
+      change_name_or_email: Change name or email
+    transfer_order:
+      return_to_event_html: "&larr; Return to event"
+      transfer_order_of: Transfer %{name}'s order
+      transfer_this_order: Transfer this order
+      no_other_events: There are no other upcoming events of %{name} that you admin to transfer it to.
+    stripe_report:
+      about: "Fetched from Stripe as you load the page, so refunds made in Stripe's dashboard are included. Charges from the last minute or so may not show yet. Amounts are in the currency your Stripe account pays out in. Dispute fees aren't included."
+      charges: Charges

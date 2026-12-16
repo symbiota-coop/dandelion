@@ -2,8 +2,8 @@
 <table class="table">
   <thead>
     <tr>
-      <th>Ticket type</th>
-      <th>Photos</th>
+      <th><%= t('events.ticket_types.ticket_type') %></th>
+      <th><%= t('events.ticket_types.photos') %></th>
     </tr>
   </thead>
   <% @event.ticket_types.order('order asc, price desc').each { |ticket_type| %>

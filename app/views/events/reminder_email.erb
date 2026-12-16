@@ -1,4 +1,4 @@
 <%= partial :'events/nav', locals: { event: @event } %>
 <div class="email-preview-iframe-container">
-  <iframe title="Reminder email preview" src="/e/<%= @event.slug %>/reminder_email_preview"></iframe>
+  <iframe title="<%= t('events.reminder_email.preview_title') %>" src="/e/<%= @event.slug %>/reminder_email_preview"></iframe>
 </div>
