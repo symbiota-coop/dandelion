@@ -23,8 +23,8 @@
 </style>
 
 <div class="lavender-wash content-padding-x">
-  <%# Sign up and sign in, at the top right where the top bar had them %>
-  <div class="d-flex gap-2 justify-content-end pt-3">
+  <%# Sign up and sign in, at the top right where the top bar had them, on desktop only: on mobile they are in the header's menu %>
+  <div class="d-none d-md-flex gap-2 justify-content-end pt-3">
     <a class="btn btn-outline-primary" href="/accounts/sign_in"><%= t('common.sign_in') %></a>
     <a class="btn btn-primary" href="/accounts/new"><%= t('common.sign_up') %></a>
   </div>
