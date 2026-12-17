@@ -121,7 +121,7 @@
 
     <%# The search at the top of /search, for events %>
     <form action="/search">
-      <%= partial :search_input, locals: { input_class: 'mb-1 mx-auto', placeholder: t('.search_placeholder') } %>
+      <%= partial :search_input, locals: { input_class: 'mb-1 mx-auto', clear: false, placeholder: t('.search_placeholder') } %>
       <input type="hidden" name="type" value="events">
       <p class="mb-3 text-center"><a href="/events"><%= t('.precise') %></a> &middot; <a href="/events?display=map&search=1"><%= t('.map_view') %></a></p>
     </form>

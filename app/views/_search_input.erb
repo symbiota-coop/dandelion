@@ -1,5 +1,7 @@
-<%# The large search field at the top of /search, also on the signed-out home, with a button that clears it %>
+<%# The large search field at the top of /search, also on the signed-out home, with a button that clears it, unless clear: false %>
 <div class="search-input <%= input_class if defined?(input_class) %>">
-  <a href="javascript:;" onclick="$(this).next().val('').focus()" class="search-close" aria-label="<%= t('.clear') %>"><i class="bi bi-x"></i></a>
+  <% unless defined?(clear) && clear == false %>
+    <a href="javascript:;" onclick="$(this).next().val('').focus()" class="search-close" aria-label="<%= t('.clear') %>"><i class="bi bi-x"></i></a>
+  <% end %>
   <input name="q" type="text" class="form-control form-control-lg" value="<%= q if defined?(q) %>"<% if defined?(placeholder) && placeholder %> placeholder="<%= placeholder %>" aria-label="<%= placeholder %>"<% end %>>
 </div>
