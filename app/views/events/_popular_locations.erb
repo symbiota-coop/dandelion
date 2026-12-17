@@ -1,9 +1,32 @@
-<%# Until the dots are clicked, the list shows one line of locations (app.css) %>
-<div class="mb-3 popular-locations filter-buttons <%= 'collapsed' unless @location %> <%= container_class if defined?(container_class) %>">
-  <div class="popular-locations-list">
-    <% Location.order('events_count desc').each do |location| %>
-      <a class="btn mb-1 <%= @location && @location == location ? 'btn-primary' : 'btn-outline-primary' %>" href="/locations/<%= location.name %>"><%= location.name %></a>
-    <% end %>
-  </div>
-  <a href="javascript:;" class="popular-locations-more" onclick="$(this).closest('.popular-locations').removeClass('collapsed')"><i class="bi bi-three-dots"></i></a>
+<div class="mb-3 popular-locations filter-buttons <%= container_class if defined?(container_class) %>">
+  <% Location.order('events_count desc').each do |location| %>
+    <a class="btn mb-1 <%= @location && @location == location ? 'btn-primary' : 'btn-outline-primary' %>" href="/locations/<%= location.name %>"><%= location.name %></a>
+  <% end %>
+  <% unless @location %>
+    <a href="javascript:;" class="popular-locations-more ms-1"><i class="bi bi-three-dots"></i></a>
+    <script>
+      $(function () {
+        // Until the dots are clicked, shows only the locations that fit on one line with the dots after them
+        const $row = $('.popular-locations').last()
+        const $buttons = $row.find('.btn')
+        const $more = $row.find('.popular-locations-more')
+        function fit () {
+          $buttons.show()
+          const $first = $buttons.first()
+          let shown = $buttons.length
+          while (shown > 1 && $more.offset().top >= $first.offset().top + $first.outerHeight()) {
+            shown -= 1
+            $buttons.eq(shown).hide()
+          }
+        }
+        $more.on('click', function () {
+          $(window).off('load resize', fit)
+          $buttons.show()
+          $more.remove()
+        })
+        fit()
+        $(window).on('load resize', fit)
+      })
+    </script>
+  <% end %>
 </div>
