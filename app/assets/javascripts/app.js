@@ -118,6 +118,9 @@ $(function () {
   new bootstrap.Tooltip(document.body, {
     selector: '[data-bs-toggle="tooltip"]:not(#sidebar *), .sidebar-moon',
     html: true,
+    // With no room above (a button near the top of the page, now there's no top bar), open below rather than to the
+    // side, where it would cover the buttons beside it (_resourceship.erb's Following dropdown covered Showing on your profile)
+    fallbackPlacements: ['top', 'bottom'],
     // The title, or failing that the span after the element. Bootstrap moves title to data-bs-original-title
     title: function (el) {
       return $(el).attr('data-bs-original-title') || $(el).attr('title') || $(el).next('span').html()

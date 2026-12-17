@@ -198,7 +198,7 @@ class StatsPagesTest < ActiveSupport::TestCase
     assert page.has_no_link?('Other Event')
 
     execute_script "document.querySelector('[name=from]')._flatpickr.setDate(#{5.months.ago.to_date.iso8601.to_json})"
-    click_on 'Search'
+    click_button 'Search'
     assert page.has_content?('3 events raised £75 in 4 donations to Dandelion at checkout')
     assert_equal ['Older Event', 'Bigger Event', 'Smaller Event'], all('#donations tbody td:first-child a').map(&:text)
   end

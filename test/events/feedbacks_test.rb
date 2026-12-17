@@ -206,7 +206,7 @@ class EventFeedbacksTest < ActiveSupport::TestCase
     visit '/stats/feedback'
     assert page.has_field?('response', with: 'Thanks for coming to the drumming circle')
     fill_in 'q', with: 'HEATING'
-    click_on 'Search'
+    click_button 'Search'
     assert page.has_field?('response', with: 'Sorry the heating failed')
     assert page.has_no_field?('response', with: 'Thanks for coming to the drumming circle')
   end
