@@ -320,7 +320,7 @@ module OrganisationCalendarImports
             event.image_url = og_url
           end
         end
-      rescue StandardError, Dragonfly::Shell::CommandFailed
+      rescue StandardError, Dragonfly::Shell::CommandFailed # rubocop:disable Dandelion/SwallowedError -- an event's image is optional: one that can't be fetched or read mustn't stop its import, and a calendar's broken image would report on every sync
         nil
       end
     end
@@ -333,7 +333,7 @@ module OrganisationCalendarImports
           pixel = Vips::Image.new_from_file(path).colourspace(:srgb).getpoint(0, 0).first(3)
           event.theme_color = format('#%02X%02X%02X', *pixel.map(&:round))
         end
-      rescue StandardError
+      rescue Vips::Error
         nil
       end
     end
@@ -458,7 +458,8 @@ module OrganisationCalendarImports
 
     city = Geocoder.search(coordinates.reverse).first&.city
     city.present? ? city : 'In person'
-  rescue StandardError
+  rescue StandardError => e
+    ErrorReporting.capture_exception(e)
     'In person'
   end
 

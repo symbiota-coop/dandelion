@@ -251,7 +251,7 @@ module CoreExtensions
 
           klass = begin
             send("#{name}_type").constantize
-          rescue StandardError
+          rescue NameError
             nil
           end
           return errors.add(:"#{name}_type", I18n.t('models.core_extensions.not_a_class')) unless klass

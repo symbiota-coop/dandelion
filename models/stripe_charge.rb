@@ -59,11 +59,10 @@ class StripeCharge
         x = charge['metadata'][f]
         c[f] = x.gsub(',', '.') if x
       end
-      # puts c['created']
       begin
         organisation.stripe_charges.create(c)
-      rescue StandardError
-        # puts "error creating charge #{c['id']}"
+      rescue Mongo::Error::OperationFailure
+        # Transferred already: its id is taken
       end
     end
   end

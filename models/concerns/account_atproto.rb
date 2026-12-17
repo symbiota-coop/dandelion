@@ -12,7 +12,7 @@ module AccountAtproto
     feed_data = client.get_author_feed(atproto_handle, limit: 25)
 
     feed_data['feed'] || []
-  rescue StandardError
+  rescue Faraday::Error
     nil
   end
 
@@ -48,7 +48,9 @@ module AccountAtproto
     end
 
     links.uniq { |l| l['url'] }.sort_by { |l| -l['timestamp'] }
-  rescue StandardError
+  rescue StandardError => e
+    # A post not shaped as expected
+    ErrorReporting.capture_exception(e)
     nil
   end
 end

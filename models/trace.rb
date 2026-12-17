@@ -72,7 +72,8 @@ class Trace
       else
         Time.iso8601(Github.get("repos/#{Github::REPO}/commits/#{commit}")['commit']['committer']['date'])
       end
-    rescue StandardError
+    rescue StandardError => e
+      ErrorReporting.capture_exception(e, context: { commit: commit })
       nil
     end
   end

@@ -322,8 +322,8 @@ class Ticket
     m = Money.new(0, 'GBP')
     Order.and(:value.ne => nil, :currency.in => FIAT_CURRENCIES).each do |o|
       m += Money.new(o.value * 100, o.currency)
-    rescue StandardError
-      # Leave out orders that can't be converted to GBP (e.g. no exchange rate for their currency)
+    rescue Money::Bank::UnknownRate
+      # Leave out orders that can't be converted to GBP, with no exchange rate for their currency
     end
     rated = EventFeedback.rated
     stats = {

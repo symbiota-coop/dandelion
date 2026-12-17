@@ -32,8 +32,9 @@ Dandelion::App.controller do
                       env['omniauth.auth']['info']['avatar'] = profile['avatar']
                       env['omniauth.auth']['info']['name'] = profile['displayName']
                     end
-                  rescue StandardError
-                    nil
+                  rescue StandardError => e
+                    # Signing in goes on without the profile
+                    ErrorReporting.capture_exception(e)
                   end
                   ProviderLink.find_for(@provider.display_name, provider_uid)&.account
                 end
