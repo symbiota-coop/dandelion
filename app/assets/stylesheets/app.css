@@ -538,6 +538,11 @@
   opacity: 1;
 }
 
+/* Menus opening from the sidebar (More, the account menu) keep their own light dividers */
+.sidebar .dropdown-menu hr {
+  border-color: var(--bs-dropdown-divider-bg);
+}
+
 /* A label over a group of links; a divider when the sidebar is minified */
 .sidebar .nav-header {
   padding: var(--space-base) var(--space-sm) var(--space-2xs);
