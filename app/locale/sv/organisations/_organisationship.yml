@@ -1,0 +1,20 @@
+sv:
+  organisations:
+    _organisationship:
+      follow: Följ
+      following: Följer
+      following_email_html: Följer med e-postuppdateringar <i class="bi bi-envelope-fill"></i>
+      unfollow: Sluta följa
+      follow_email_html: Följ med e-postuppdateringar <i class="bi bi-envelope-fill"></i>
+      tooltip_following: Du följer den här organisationen men får inte dess mejl. Klicka för att ändra
+      tooltip_following_email: Du följer den här organisationen och får dess mejl. Klicka för att ändra
+      tooltip_follow: Följ den här organisationen och få dess mejl
+      submit: Skicka in ett evenemang för granskning
+      receiving_feedback: Får feedback
+      not_receiving_feedback: Får inte feedback
+      showing: Visas på din profil
+      not_showing: Visas inte på din profil
+      tooltip_receiving: Som administratör får du feedback och notiser via mejl. Klicka för att sluta
+      tooltip_not_receiving: Som administratör får du inte feedback och notiser via mejl. Klicka för att börja
+      tooltip_showing: Den här organisationen visas på din offentliga profil. Klicka för att dölja den
+      tooltip_not_showing: Den här organisationen visas inte på din offentliga profil. Klicka för att visa den

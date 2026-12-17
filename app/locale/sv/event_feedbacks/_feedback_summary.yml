@@ -1,0 +1,13 @@
+sv:
+  event_feedbacks:
+    _feedback_summary:
+      ai_generated_summary: AI-genererad sammanfattning ✨
+      generating: Skapar sammanfattning av feedbacken…
+      failed: Det gick inte att skapa en sammanfattning av feedbacken ·
+      try_again: Försök igen
+      refresh_summary: Uppdatera sammanfattningen av feedbacken
+      last_updated_html: Senast uppdaterad %{time} ·
+      refresh: Uppdatera
+      refresh_again: Uppdatera igen om %{time}
+      remove_confirm: Är du säker på att du vill ta bort den här sammanfattningen av feedbacken?
+      remove: Ta bort

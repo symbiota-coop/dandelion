@@ -1,0 +1,10 @@
+es:
+  rotas:
+    rotas:
+      create: Crear un cuadrante
+      your_shifts: Tus turnos
+      shift_points:
+        one: "%{number} punto de turno"
+        other: "%{number} puntos de turno"
+      sign_up_below: "¡Apúntate abajo!"
+      sign_up_to_shifts: Apuntarte a turnos

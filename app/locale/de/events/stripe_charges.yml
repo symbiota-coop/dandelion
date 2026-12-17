@@ -1,0 +1,4 @@
+de:
+  events:
+    stripe_charges:
+      search_charges: Zahlungen suchen

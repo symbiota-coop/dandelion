@@ -1,0 +1,16 @@
+es:
+  accounts:
+    edit:
+      dietary_requirements_shown: "Solo se muestra en un encuentro si decides compartirlo allí"
+      signal_phone_hint: Introduce tu número de teléfono con el prefijo +país para recibir las confirmaciones de pedido por Signal
+      locale_hint: Déjalo en blanco para usar el idioma de tu navegador
+      thanks_for_interest: ¡Gracias por tu interés en %{name}!
+      complete_profile: 'Completa tu perfil para aprovechar Dandelion al máximo:'
+      welcome_first_sign_in: ¡Te damos la bienvenida! Acabas de iniciar sesión por primera vez y has activado tu cuenta de Dandelion.
+      privacy_toggles_html: Tu privacidad es importante para nosotros. Elige lo que compartes con los interruptores de la derecha.<br> En esta página también puedes hacer tu perfil privado y visible solo para ti, o eliminar tu cuenta.
+      welcome: ¡Te damos la bienvenida a Dandelion!
+      privacy_toggles: Tu privacidad es importante para nosotros. Elige lo que compartes con los interruptores de la derecha.
+      change_email: Cambiar email
+      resend_confirmation: Reenviar email de confirmación
+      time_zone: 'Tu zona horaria: %{zone} (UTC %{offset})'
+      save_profile: Guardar perfil

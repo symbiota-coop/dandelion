@@ -1,0 +1,7 @@
+de:
+  emails:
+    event_feedback:
+      star_feedback: "Feedback mit %{rating} Sternen"
+      feedback_from_anonymous: Feedback von Anonym
+      feedback_from_html: Feedback von <a href="%{url}">%{name}</a>
+      see_all: Das gesamte Feedback zu dieser Veranstaltung ansehen

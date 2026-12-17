@@ -1,0 +1,5 @@
+fr:
+  accounts:
+    providers:
+      disconnect: Déconnecter
+      connect: Connecter

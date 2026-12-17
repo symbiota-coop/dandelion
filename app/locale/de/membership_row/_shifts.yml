@@ -1,0 +1,6 @@
+de:
+  membership_row:
+    _shifts:
+      shift_points:
+        one: "%{points}/%{required} Schichtpunkt"
+        other: "%{points}/%{required} Schichtpunkte"

@@ -1,0 +1,15 @@
+en:
+  root:
+    _nav:
+      home: Home
+      daily: Dandelion Daily
+      create_organisation: Create an organisation
+      all_organisations: All organisations
+      private_sessions: Private sessions
+      create_gathering: Create a gathering
+      all_gatherings: All gatherings
+      library: Library
+      docs: How to use Dandelion
+      contact: Contact us
+      updates: Updates
+      donate: Donate

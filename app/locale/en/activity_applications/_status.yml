@@ -1,0 +1,9 @@
+en:
+  activity_applications:
+    _status:
+      accepted: Accepted
+      rejected_contacted: Rejected, contacted
+      rejected_to_contact: Rejected, to contact
+      to_interview: To interview
+      on_hold: On hold
+      pending: Pending

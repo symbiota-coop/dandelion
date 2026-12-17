@@ -1,0 +1,32 @@
+de:
+  stats:
+    asns:
+      title: Verdächtige ASNs
+      last_hours:
+        one: "Letzte %{count} Stunde"
+        other: "Letzte %{count} Stunden"
+      detection_html: "%{window_length}-h-Fenster, gelistet ab %{listed_from}&times;, Schwellenwert %{threshold}&times; Basiswert (AS%{baseline_asn})"
+      blocked_when_html: "Gesperrt, wenn der Bot-Anteil den Bot-Anteil des Landes geteilt durch &times; Schwellenwert übersteigt (mindestens %{floor}%)"
+      window_cet: Fenster (MEZ)
+      rule: Regel
+      baseline: Basiswert
+      asn: ASN
+      country: Land
+      bot_pct: "Bot-Anteil %"
+      count: Anzahl
+      times_baseline_html: "&times; Basiswert"
+      times_threshold_html: "&times; Schwellenwert"
+      blocked_over: Gesperrt über
+      window_title_html: "%{window_length}-Stunden-Fenster, gelistet ab %{listed_from}&times;, Schwellenwert %{threshold}&times; Basiswert"
+      never: nie
+      unblock: Entsperren
+      block: Sperren
+      mark_legit: Als legitim markieren
+      none_above_threshold:
+        one: "Keine ASNs über dem Schwellenwert in der letzten %{count} Stunde"
+        other: "Keine ASNs über dem Schwellenwert in den letzten %{count} Stunden"
+      blocked_asns: Gesperrte ASNs
+      no_blocked: Keine gesperrten ASNs
+      rule_fetch_failed: Die Regel konnte nicht von der Cloudflare-API abgerufen werden.
+      legit_asns: Legitime ASNs
+      remove_from_legit: Aus legitimen entfernen

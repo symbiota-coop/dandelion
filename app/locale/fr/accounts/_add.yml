@@ -1,0 +1,7 @@
+fr:
+  accounts:
+    _add:
+      search_accounts: Rechercher des comptes
+      add: "Ajouter : %{role}"
+      remove: "Retirer : %{role}"
+      confirm_remove: Êtes-vous sûr de vouloir retirer ce rôle (%{role}) ?

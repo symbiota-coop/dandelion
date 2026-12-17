@@ -1,0 +1,5 @@
+sv:
+  emails:
+    event_feedback_response:
+      responded_html: '%{organisation} svarade på din feedback om <a href="%{url}">%{event}</a>:'
+      replied: "%{organisation} svarade"

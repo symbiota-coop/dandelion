@@ -1,9 +1,0 @@
-de:
-  facilitators:
-    _search_form:
-      search_facilitators: Facilitators suchen
-      near: in der Nähe von
-    _view_options:
-      list: Liste
-    facilitators:
-      intro: Personen, die bei Veranstaltungen als Facilitator hinzugefügt wurden und Feedback erhalten haben.

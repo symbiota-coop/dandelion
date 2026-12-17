@@ -1,0 +1,6 @@
+sv:
+  emails:
+    insufficient_funds_topup:
+      declined: Vi försökte automatiskt fylla på bidraget för %{organisation} med ditt sparade kort, men betalningen nekades eftersom det inte fanns tillräckligt med pengar på kortet.
+      retry_html: Vi försöker igen i morgon ifall det är ett tillfälligt problem. Du kan också <a href="%{url}">besöka din bidragssida</a> för att uppdatera din betalningsmetod.
+      thanks: Tack för att du stöttar Dandelion!

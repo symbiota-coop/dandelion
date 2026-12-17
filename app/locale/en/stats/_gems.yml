@@ -1,0 +1,12 @@
+en:
+  stats:
+    _gems:
+      major: Major
+      minor: Minor
+      patch: Patch
+      release_date: Release date
+      latest_release_date: Latest release date
+      gem: Gem
+      downloads: Downloads
+      gemfile_badge: "Gemfile: %{version}"
+      gemfile_tooltip: The Gemfile asks for %{version}

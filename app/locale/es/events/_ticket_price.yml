@@ -1,0 +1,7 @@
+es:
+  events:
+    _ticket_price:
+      transferred: Transferido
+      discount: "%{code}: %{percentage}%"
+      monthly_donor: "Donante mensual: %{percentage}%"
+      incomplete: Esta persona está completando el pedido. Si no lo completa pronto, el pedido se eliminará.

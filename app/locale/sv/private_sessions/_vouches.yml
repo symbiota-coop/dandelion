@@ -1,0 +1,7 @@
+sv:
+  private_sessions:
+    _vouches:
+      vouches: Rekommendationer
+      none: Ingen har rekommenderat den här tjänsten ännu
+      vouch_for_this_service: Rekommendera den här tjänsten
+      vouch: Rekommendera

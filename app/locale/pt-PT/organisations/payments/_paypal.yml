@@ -1,0 +1,6 @@
+pt-PT:
+  organisations:
+    payments:
+      _paypal:
+        title: PayPal
+        setup_html: Crie uma aplicação em <code>Apps &amp; Credentials</code> no <a href="https://developer.paypal.com/dashboard/applications/live">painel de programadores do PayPal</a> e copie o ID de cliente e o segredo de produção.

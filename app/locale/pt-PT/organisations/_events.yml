@@ -1,0 +1,5 @@
+pt-PT:
+  organisations:
+    _events:
+      none: Nenhum evento
+      see_all: Ver todos os eventos

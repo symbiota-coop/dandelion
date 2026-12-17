@@ -1,0 +1,4 @@
+de:
+  rotas:
+    _create_shift:
+      assign: Einer Schicht zuweisen

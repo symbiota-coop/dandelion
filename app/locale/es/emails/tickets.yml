@@ -1,0 +1,16 @@
+es:
+  emails:
+    tickets:
+      heading_link: "Tu enlace para"
+      heading_one: "Tu entrada para"
+      heading_many: "Tus entradas para"
+      add_details_html: '<a href="%{url}">Visita esta página para añadir los datos de las personas asistentes.</a>'
+      affiliate_html: "<a href=\"%{link}\">Este es tu enlace de afiliado para este evento.</a> Por cada pedido hecho con este enlace, recibes crédito para futuros eventos equivalente al %{percentage}% del valor del pedido."
+      create_profile_attending_html: '<a href="%{url}">Haz clic aquí para crear un perfil en Dandelion y conectar con otras personas que asistirán al evento.</a>'
+      create_profile_attended_html: '<a href="%{url}">Haz clic aquí para crear un perfil en Dandelion y conectar con otras personas que asistieron al evento.</a>'
+      sign_in_attending_html: '<a href="%{url}">Inicia sesión en Dandelion</a> para mostrar u ocultar tu asistencia y conectar con otras personas que asistirán al evento.'
+      sign_in_attended_html: '<a href="%{url}">Inicia sesión en Dandelion</a> para mostrar u ocultar tu asistencia y conectar con otras personas que asistieron al evento.'
+      cancel_rsvp_html: '<a href="%{url}">Cancela tu asistencia</a> si cambian tus planes (puede que tengas que solicitar un enlace para iniciar sesión).'
+      logo_alt: "Dandelion"
+      download_pdf_one: "Descargar PDF de la entrada"
+      download_pdf_many: "Descargar PDF de las entradas"

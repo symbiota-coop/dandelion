@@ -1,0 +1,10 @@
+en:
+  events:
+    _progress:
+      tickets:
+        one: "%{count} ticket"
+        other: "%{count} tickets"
+      places_filled: "%{taken}/%{capacity} places filled"
+      incomplete_order: Someone is in the process of completing an order. If they don't complete it soon, the order will be removed.
+      sales_ended: Sales ended
+      sold_out: Sold out

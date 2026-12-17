@@ -1,0 +1,11 @@
+en:
+  events:
+    _view_options:
+      list: List
+      grid: Grid
+      calendar: Calendar
+      event_date: Event date
+      most_recently_created: Most recently created
+      random: Random
+      trending: Trending
+      ical_feed: iCal feed

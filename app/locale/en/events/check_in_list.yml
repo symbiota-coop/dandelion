@@ -1,0 +1,8 @@
+en:
+  events:
+    check_in_list:
+      search_tickets: Search tickets
+      complete: Complete
+      incomplete: Incomplete
+      discounted: Discounted
+      deleted: Deleted

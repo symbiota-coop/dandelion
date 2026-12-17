@@ -1,0 +1,15 @@
+sv:
+  root:
+    _nav:
+      home: Hem
+      daily: Dandelion Daily
+      create_organisation: Skapa en organisation
+      all_organisations: Alla organisationer
+      private_sessions: Privata sessioner
+      create_gathering: Skapa en sammankomst
+      all_gatherings: Alla sammankomster
+      library: Bibliotek
+      docs: Så använder du Dandelion
+      contact: Kontakta oss
+      updates: Nyheter
+      donate: Donera

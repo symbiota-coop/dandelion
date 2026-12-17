@@ -1,0 +1,14 @@
+en:
+  stats:
+    _frontend_dependencies:
+      major: Major
+      minor: Minor
+      patch: Patch
+      release_date: Release date
+      latest_release_date: Latest release date
+      package: Package
+      size: Size
+      loaded_on: Loaded on
+      weekly_downloads: Weekly downloads
+      weekly_downloads_tooltip: npm downloads in the last week
+      every_page: Every page

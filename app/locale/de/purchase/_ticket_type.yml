@@ -1,0 +1,15 @@
+de:
+  purchase:
+    _ticket_type:
+      other_tickets: Weitere Tickets
+      secret_link: Für Sie verfügbar, da Sie einen geheimen Link verwendet haben
+      monthly_donors_tooltip: "Verfügbar für Personen, die %{amount}+/Monat spenden"
+      left: "%{number} übrig"
+      drag_html: <span class="d-sm-none">Ziehen Sie mich</span><span class="d-none d-sm-inline">Ziehen Sie den Regler</span>
+      drag_the_slider: Ziehen Sie den Regler
+      set_a_price_html: <span class="d-none d-sm-inline">Zuerst </span>einen Preis festlegen
+      sales_closed: Verkauf beendet
+      become_a_member: Mitglied werden
+      monthly_donors_only: "Verfügbar für Personen, die %{amount}+/Monat spenden"
+      join_waitlist: Auf die Warteliste
+      sold_out: Ausverkauft

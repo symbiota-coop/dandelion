@@ -1,0 +1,7 @@
+en:
+  emails:
+    rsvp_cancelled:
+      logo_alt: Dandelion
+      cancelled_html: Your RSVP to <a href="%{url}">%{event}</a> has been cancelled.
+      mistake: If this was a mistake, you can RSVP again from the event page.
+      view_event: View event

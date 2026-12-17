@@ -1,0 +1,17 @@
+en:
+  mapplications:
+    _verdicts:
+      propose: Propose
+      unpropose: Unpropose
+      support: Support
+      unsupport: Unsupport
+      proposers_count:
+        one: "%{count} proposer"
+        other: "%{count} proposers"
+      supporters_count:
+        one: "%{count} supporter"
+        other: "%{count} supporters"
+      proposers_accepted_in: Proposers accepted in %{time}
+      explain_required: Explain your decision (required)
+      explain_optional: Explain your decision (optional)
+      submit: Submit

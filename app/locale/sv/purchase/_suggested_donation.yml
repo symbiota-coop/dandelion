@@ -1,0 +1,12 @@
+sv:
+  purchase:
+    _suggested_donation:
+      add_to_dandelion: Lägg till en donation till Dandelion
+      modal_title: Vill du lägga till en donation på %{amount}?
+      about_dandelion: Dandelion är en del av ett ideellt arbetarkooperativ. Vi tar inga plattformsavgifter utan förlitar oss i stället på generositeten hos människor som du.
+      small_donation: Vill du lägga till en liten donation för att hjälpa oss hålla plattformen igång?
+      donate_nothing: Donera ingenting
+      donate_another: Donera ett annat belopp
+      donate_amount: Donera %{amount}
+      add_to: Lägg till en donation till %{name}
+      minimum: "(minst %{amount})"

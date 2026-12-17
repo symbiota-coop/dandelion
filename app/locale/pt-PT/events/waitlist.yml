@@ -1,0 +1,5 @@
+pt-PT:
+  events:
+    waitlist:
+      search_waitlist: Pesquisar lista de espera
+      joined: Entrou em

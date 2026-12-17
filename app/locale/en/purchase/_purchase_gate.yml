@@ -1,0 +1,10 @@
+en:
+  purchase:
+    _purchase_gate:
+      select_tickets: Select tickets
+      monthly_donors_html: You must be a monthly donor to %{link} to book tickets to this event.
+      monthly_donors_signed_out_html: You must be signed in and a monthly donor to %{link} to book tickets to this event.
+      members_only_html: You must be a member of the %{link} activity to book tickets to this event.
+      members_only_signed_out_html: You must be signed in and a member of the %{link} activity to book tickets to this event.
+      become_a_member: Become a Member
+      apply: Apply

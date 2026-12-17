@@ -1,0 +1,5 @@
+pt-PT:
+  gatherings:
+    _subscribe:
+      notifications_off: Notificações por email desativadas
+      notifications_on: Notificações por email ativadas

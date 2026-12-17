@@ -1,0 +1,15 @@
+sv:
+  events:
+    _orders:
+      order_number: "Beställning #%{number}"
+      view_confirmation: Visa bekräftelsemejl
+      edit_ticketholders: Redigera biljettinnehavare
+      cancel_confirm: Är du säker på att du vill avboka din anmälan?
+      cancel_rsvp: Avboka anmälan
+      on_resale: Till återförsäljning
+      remove_resale: Ta bort från återförsäljning
+      mark_resale: Markera för återförsäljning
+      complimentary:
+        one: Gratisbiljett
+        other: Gratisbiljetter
+      ticket: Biljett

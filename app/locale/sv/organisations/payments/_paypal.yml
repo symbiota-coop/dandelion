@@ -1,0 +1,6 @@
+sv:
+  organisations:
+    payments:
+      _paypal:
+        title: PayPal
+        setup_html: Skapa en app under <code>Apps &amp; Credentials</code> i <a href="https://developer.paypal.com/dashboard/applications/live">PayPal Developer Dashboard</a> och kopiera det skarpa klient-ID:t och hemligheten.

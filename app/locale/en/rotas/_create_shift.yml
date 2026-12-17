@@ -1,0 +1,4 @@
+en:
+  rotas:
+    _create_shift:
+      assign: Assign to shift

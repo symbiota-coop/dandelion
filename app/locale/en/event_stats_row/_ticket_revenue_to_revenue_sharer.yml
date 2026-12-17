@@ -1,0 +1,5 @@
+en:
+  event_stats_row:
+    _ticket_revenue_to_revenue_sharer:
+      reported_by_dandelion: Reported by Dandelion
+      reported_by_stripe: Reported by Stripe

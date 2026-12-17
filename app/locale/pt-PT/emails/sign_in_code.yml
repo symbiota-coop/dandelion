@@ -1,0 +1,6 @@
+pt-PT:
+  emails:
+    sign_in_code:
+      requested: "Alguém (esperemos que o próprio) pediu um código de início de sessão para o Dandelion:"
+      best_wishes: Com os melhores cumprimentos,
+      signature: A equipa do Dandelion

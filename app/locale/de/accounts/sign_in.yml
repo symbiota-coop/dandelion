@@ -1,0 +1,10 @@
+de:
+  accounts:
+    sign_in:
+      title: Anmelden
+      sign_in_with: 'Anmelden mit '
+      password: Passwort
+      forgot_password: Passwort vergessen oder kein Passwort?
+      get_code: Anmeldecode per E-Mail erhalten
+      sign_up: Noch nicht registriert? Hier registrieren
+      get_code_button: Code anfordern

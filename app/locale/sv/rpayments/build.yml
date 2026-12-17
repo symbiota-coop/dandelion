@@ -1,0 +1,6 @@
+sv:
+  rpayments:
+    build:
+      return_to: betalningar
+      add: Lägg till betalning
+      edit: Redigera betalning

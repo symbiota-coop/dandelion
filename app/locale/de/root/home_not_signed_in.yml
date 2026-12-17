@@ -1,0 +1,7 @@
+de:
+  root:
+    home_not_signed_in:
+      strapline_html: "Finden und veranstalten Sie %{word}<br>Veranstaltungen und gemeinsam gestaltete Zusammenkünfte"
+      learn_html: <a href="/docs/events#creating-an-event">Sehen Sie sich das einminütige Anleitungsvideo an</a> oder <a href="/docs/gatherings">erfahren Sie mehr über Zusammenkünfte</a>
+      list_an_event: Veranstaltung eintragen
+      features: Funktionen

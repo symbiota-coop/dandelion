@@ -1,0 +1,16 @@
+en:
+  root:
+    contact:
+      title: Contact us
+      about: Dandelion is a platform that hosts events and gatherings from many different organisations.
+      event_question_html: <strong><mark>If your question relates to a specific event</mark></strong>, please contact the event organiser.
+      organisation_question_html: <strong><mark>If your question relates to a specific organisation</mark></strong>, please contact the organisation.
+      platform_question: "If you have a question related to the Dandelion platform itself (for example, you require technical assistance):"
+      explore_docs: Explore our docs
+      docs_html: We have <a href="/docs">searchable docs</a> covering events, organisations, gatherings and more.
+      terms: Read our terms and conditions
+      privacy: Read our privacy policy
+      cookie_policy: Read our cookie policy
+      cookie_preferences: Cookie preferences
+      team_alt: The Symbiota team
+      made_by_html: <em>Made with</em> 💗 <em>by <a href="https://symbiota.coop">Symbiota</a>, a not-for-profit worker co-op, in Totnes, Devon, UK and Stockholm, Sweden</em>

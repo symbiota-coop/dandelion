@@ -1,0 +1,5 @@
+sv:
+  events:
+    stats:
+      locations: Platser
+      attendees: Deltagare

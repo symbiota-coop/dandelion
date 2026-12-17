@@ -1,0 +1,10 @@
+fr:
+  accounts:
+    sign_in:
+      title: Connexion
+      sign_in_with: 'Se connecter avec '
+      password: Mot de passe
+      forgot_password: Mot de passe oublié, ou pas de mot de passe ?
+      get_code: Recevoir un code de connexion par e-mail
+      sign_up: Pas encore inscrit ? Inscrivez-vous ici
+      get_code_button: Recevoir le code

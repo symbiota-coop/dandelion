@@ -1,0 +1,12 @@
+sv:
+  organisations:
+    _activities:
+      create: Skapa en aktivitet
+      show_inactive:
+        one: Visa %{count} inaktiv aktivitet
+        other: Visa %{count} inaktiva aktiviteter
+      inactive: Inaktiva aktiviteter
+      show_locked:
+        one: Visa %{count} låst aktivitet
+        other: Visa %{count} låsta aktiviteter
+      locked: Låsta aktiviteter

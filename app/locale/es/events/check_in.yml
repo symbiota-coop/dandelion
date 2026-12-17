@@ -1,0 +1,11 @@
+es:
+  events:
+    check_in:
+      loading_video: "Cargando vídeo…"
+      no_video: 🎥 No se puede acceder a la transmisión de vídeo (asegúrate de tener una cámara web activada)
+      no_qr: No se ha detectado ningún código QR.
+      ticket_id: 'ID de entrada:'
+      assistants_html: Los ayudantes pueden registrar la entrada de los asistentes en <a href="%{url}">%{url}</a>
+      checked_in: "Entrada registrada: %{name} %{code} ✅"
+      ticket_not_found: "ID de entrada no encontrado ⚠️"
+      already_checked_in: "Entrada ya registrada ⛔️"

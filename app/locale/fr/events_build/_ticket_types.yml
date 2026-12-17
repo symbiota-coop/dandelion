@@ -1,0 +1,6 @@
+fr:
+  events_build:
+    _ticket_types:
+      drag_to_reorder: Faites glisser pour réorganiser
+      ticket_types: Types de billet
+      add: Ajouter un type de billet

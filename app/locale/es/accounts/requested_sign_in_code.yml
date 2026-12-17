@@ -1,0 +1,9 @@
+es:
+  accounts:
+    requested_sign_in_code:
+      title: Iniciar sesión
+      sent_to_html: Se ha enviado un código de inicio de sesión a %{email}. Revisa tu aplicación de correo y pega el código abajo ✨
+      your_email_address: tu dirección de email
+      no_code_html: (Si no recibes un código en 2 minutos, escribe a <a href="mailto:%{email}">%{email}</a>.)
+      code: Código
+      submit: Enviar

@@ -1,0 +1,7 @@
+de:
+  event_stats_row:
+    _name:
+      locked: Gesperrt
+      secret: Geheim
+      monthly_donors_only: Nur monatliche Spender
+      co_host: Mitgastgeber

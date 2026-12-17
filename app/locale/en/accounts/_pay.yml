@@ -1,0 +1,13 @@
+en:
+  accounts:
+    _pay:
+      intro_html: Dandelion operates on a donation/gift economy basis.<br><span class="highlight">We rely on your generosity.</span>
+      thanks_html: Thanks for contributing %{time} ago.<br>Will you chip in again so we can remain ad-free?
+      chip_in: Will you chip in so we can remain ad-free?
+      monthly: "Make a monthly contribution:"
+      seed: Seed 🌱
+      butterfly: Butterfly 🦋
+      bee: Bee 🐝
+      or_one_off: "or make a one-off donation:"
+      one_off: "Make a one-off donation:"
+      contribute_via_card: Contribute via card

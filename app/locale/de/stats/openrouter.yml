@@ -1,0 +1,8 @@
+de:
+  stats:
+    openrouter:
+      title: OpenRouter
+      intro_html: Von <code>OpenRouter.chat</code> generierte Texte, die neuesten zuerst.
+      none: Noch keine Generierungen protokolliert
+      unknown: unbekannt
+      prompt: Prompt

@@ -1,0 +1,12 @@
+en:
+  timetables:
+    _attendees:
+      you: You're interested
+      you_and_others:
+        one: You and %{count} other interested
+        other: You and %{count} others interested
+      people:
+        one: "%{count} person interested"
+        other: "%{count} people interested"
+      no_longer: No longer interested
+      interested: Interested

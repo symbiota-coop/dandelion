@@ -1,0 +1,10 @@
+fr:
+  events:
+    _add_event_session:
+      session: Séance %{number}
+      add_to_calendar: Ajouter la séance %{number} à l'agenda
+      more: "%{number} de plus"
+      add_session_tooltip: Ajouter une séance
+      remove_session_tooltip: Retirer une séance
+      add_session: Ajouter une séance
+      remove_session: Retirer la séance

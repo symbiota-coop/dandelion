@@ -1,0 +1,6 @@
+en:
+  rotas:
+    build:
+      return_to_shifts: shifts
+      return_to_rota: rota
+      create: Create a rota

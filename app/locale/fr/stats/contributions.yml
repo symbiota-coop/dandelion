@@ -1,0 +1,12 @@
+fr:
+  stats:
+    contributions:
+      legacy_total: Total historique
+      total: Total
+      this_month: Ce mois-ci
+      projected: Prévision %{amount}
+      three_month_average: Moyenne sur 3 mois
+      complete_months_only: Mois complets uniquement
+      best_month: Meilleur mois
+      last_refreshed_html: Dernière actualisation %{time}
+      no_data: Aucune donnée de contribution mensuelle n'a encore été calculée

@@ -1,0 +1,7 @@
+en:
+  event_feedbacks:
+    report:
+      download_html: <a target="_blank" href="/event_feedbacks/feedback.txt">Download your event feedback as a Markdown file</a> (for pasting into your favourite AI)
+      areas_for_improvement: Possible areas for improvement
+      ai_generated: AI-generated ✨
+      no_feedback: You haven't received any feedback in the past year.

@@ -1,0 +1,8 @@
+pt-PT:
+  event_feedbacks:
+    event_feedback:
+      attendee: Participante
+      anonymous: Anónimo
+      rating: Avaliação
+      your_response: A sua resposta
+      delete_confirm: Tem a certeza de que quer eliminar permanentemente este feedback? Esta ação não pode ser anulada.

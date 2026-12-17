@@ -1,0 +1,10 @@
+sv:
+  emails:
+    comment:
+      reply_above: Svara ovanför den här raden
+      attached_image: Bifogad bild
+      wrote: "Den %{date} skrev %{name}:"
+      continue_html: För att fortsätta samtalet kan du <a href="%{url}">visa inlägget</a> eller svara på det här mejlet.
+      unsubscribe_post: Avsluta prenumerationen på det här inlägget
+      unsubscribe_team: Avsluta prenumerationen på det här teamet
+      unsubscribe_gathering: Avsluta prenumerationen på den här sammankomsten

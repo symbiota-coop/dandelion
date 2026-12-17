@@ -1,0 +1,4 @@
+sv:
+  events:
+    stripe_charges:
+      search_charges: Sök debiteringar

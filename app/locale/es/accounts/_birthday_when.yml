@@ -1,0 +1,8 @@
+es:
+  accounts:
+    _birthday_when:
+      today: Hoy
+      tomorrow: Mañana
+      in_days:
+        one: en %{count} día
+        other: en %{count} días

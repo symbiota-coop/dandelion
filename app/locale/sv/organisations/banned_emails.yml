@@ -1,0 +1,4 @@
+sv:
+  organisations:
+    banned_emails:
+      intro: Hindra följande e-postadresser från att köpa biljetter till dina evenemang. En e-postadress per rad.

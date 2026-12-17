@@ -1,0 +1,9 @@
+sv:
+  accounts:
+    account:
+      upcoming_events: Kommande evenemang
+      upcoming_events_featuring: Kommande evenemang med %{name} och personer som %{name} har stjärnmärkt
+      private_sessions: Privata sessioner
+      feedback: Feedback på %{name}s evenemang
+      following: Följer
+      followers: Följare

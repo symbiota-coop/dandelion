@@ -1,0 +1,4 @@
+pt-PT:
+  events:
+    _blocks:
+      boosted_by_html: Destacado por <a class="text-body-secondary" href="%{path}">%{name}</a>

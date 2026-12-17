@@ -1,0 +1,6 @@
+sv:
+  layouts:
+    application:
+      dandelion: Dandelion
+      menu: Meny
+      collapse_sidebar: Fäll ihop eller visa sidofältet

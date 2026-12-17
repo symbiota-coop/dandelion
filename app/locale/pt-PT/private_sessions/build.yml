@@ -1,0 +1,5 @@
+pt-PT:
+  private_sessions:
+    build:
+      private_sessions: sessões privadas
+      offer: Oferecer uma sessão privada

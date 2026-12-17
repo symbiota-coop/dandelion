@@ -1,0 +1,8 @@
+fr:
+  organisation_tiers:
+    organisation_tiers:
+      intro: Les paliers vous permettent d'accorder des réductions aux personnes qui font des dons réguliers à votre organisation.
+      create: Créer un palier
+      tier_name: Nom du palier
+      threshold: Seuil
+      gocardless_id: Identifiant GoCardless

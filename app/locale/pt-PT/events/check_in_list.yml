@@ -1,0 +1,8 @@
+pt-PT:
+  events:
+    check_in_list:
+      search_tickets: Pesquisar bilhetes
+      complete: Concluídos
+      incomplete: Incompletos
+      discounted: Com desconto
+      deleted: Eliminados

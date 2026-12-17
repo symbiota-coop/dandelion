@@ -1,0 +1,9 @@
+pt-PT:
+  event_feedbacks:
+    _rating_breakdown:
+      ratings:
+        one: "%{count} avaliação"
+        other: "%{count} avaliações"
+      star_ratings:
+        one: "%{count} avaliação de %{stars} estrelas"
+        other: "%{count} avaliações de %{stars} estrelas"

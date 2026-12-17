@@ -1,0 +1,4 @@
+en:
+  rotas:
+    shift:
+      return_to: rota

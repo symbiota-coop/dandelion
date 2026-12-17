@@ -1,0 +1,6 @@
+sv:
+  gatherings:
+    _avatar_menu:
+      aria_edit: "%{name}: redigera"
+      aria_edit_or_remove: "%{name}: redigera eller ta bort"
+      remove_confirm: Ta bort?

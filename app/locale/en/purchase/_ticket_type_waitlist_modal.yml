@@ -1,0 +1,6 @@
+en:
+  purchase:
+    _ticket_type_waitlist_modal:
+      title: Join waitlist
+      cancel: Cancel
+      join_waitlist: Join waitlist

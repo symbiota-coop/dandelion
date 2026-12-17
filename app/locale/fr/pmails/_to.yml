@@ -1,0 +1,16 @@
+fr:
+  pmails:
+    _to:
+      everyone: Tous les membres de %{name}
+      monthly_donors: Donateurs mensuels
+      not_monthly_donors: Personnes qui ne font pas de don mensuel
+      activity_html: 'Activité : <a href="%{path}">%{name}</a>'
+      activity_tag: Une étiquette d'activité (n'existe plus)
+      local_group_html: 'Groupe local : <a href="%{path}">%{name}</a>'
+      ticket_group_html: 'Groupe de billets %{group} pour <a href="%{path}">%{name}</a>'
+      deleted_group: "[groupe supprimé]"
+      ticket_type_waitlist_html: 'Liste d''attente du type de billet %{ticket_type} pour <a href="%{path}">%{name}</a>'
+      deleted_ticket_type: "[type de billet supprimé]"
+      all_ticket_type_waitlists_html: 'Listes d''attente des types de billets : <a href="%{path}">%{name}</a>'
+      waitlist_html: 'Liste d''attente : <a href="%{path}">%{name}</a>'
+      event_html: 'Événement : <a href="%{path}">%{name}</a>'

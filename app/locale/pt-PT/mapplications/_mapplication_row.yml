@@ -1,0 +1,9 @@
+pt-PT:
+  mapplications:
+    _mapplication_row:
+      accepted: Aceite!
+      paused_by: Em pausa por %{name}
+      accept: Aceitar
+      unpause: Retomar
+      pause: Pausar
+      confirm_delete: Tem a certeza de que quer eliminar esta candidatura?

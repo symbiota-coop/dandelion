@@ -1,0 +1,4 @@
+pt-PT:
+  mapplications:
+    _mapplication_modal:
+      title_html: "Candidatura de %{link} a %{gathering}"

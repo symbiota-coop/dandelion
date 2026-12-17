@@ -1,0 +1,6 @@
+pt-PT:
+  teams:
+    build:
+      return_to_teams: equipas
+      return_to_team: equipa
+      create: Criar uma equipa

@@ -1,0 +1,9 @@
+fr:
+  events:
+    orders:
+      search_orders: Rechercher des commandes
+      complete: Terminées
+      incomplete: Incomplètes
+      discounted: Avec réduction
+      deleted: Supprimées
+      create_a_ticket: Créer un billet

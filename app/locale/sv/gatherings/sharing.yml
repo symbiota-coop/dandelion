@@ -1,0 +1,10 @@
+sv:
+  gatherings:
+    sharing:
+      lead: Vad vill du dela med %{name}?
+      privacy: Din profils sekretessinställningar gäller alltid. Här kan du dela mer enbart med den här sammankomsten.
+      open: Alla som har länken kan gå med i den här sammankomsten, så alla i den kan inkludera personer du inte känner.
+      no_one_else: Ingen annan
+      profile_option: Bara de som din profil visar det för (%{level})
+      not_added_html: 'Du har inte lagt till något: <a href="/accounts/edit">redigera din profil</a>'
+      location_note: Visas som ett område på medlemskartan, inte din adress

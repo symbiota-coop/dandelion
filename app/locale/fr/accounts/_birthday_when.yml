@@ -1,0 +1,8 @@
+fr:
+  accounts:
+    _birthday_when:
+      today: Aujourd'hui
+      tomorrow: Demain
+      in_days:
+        one: dans %{count} jour
+        other: dans %{count} jours

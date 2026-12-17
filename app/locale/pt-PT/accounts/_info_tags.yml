@@ -1,0 +1,10 @@
+pt-PT:
+  accounts:
+    _info_tags:
+      attended:
+        one: Participou em %{count} evento
+        other: Participou em %{count} eventos
+      facilitated:
+        one: Facilitou %{count} evento
+        other: Facilitou %{count} eventos
+      follows_you: Segue-o

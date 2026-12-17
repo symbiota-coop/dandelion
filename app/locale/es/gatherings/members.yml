@@ -1,0 +1,14 @@
+es:
+  gatherings:
+    members:
+      search_members: Buscar miembros
+      any: Cualquier %{label}
+      details: Detalles
+      pictures: Fotos
+      dietary_requirements: Requisitos dietéticos
+      add_member: Añadir miembro
+      invitations_remaining:
+        one: "Queda %{count} invitación"
+        other: "Quedan %{count} invitaciones"
+      csv: CSV
+      no_dietary_requirements: Sin requisitos dietéticos

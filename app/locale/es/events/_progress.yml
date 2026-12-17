@@ -1,0 +1,10 @@
+es:
+  events:
+    _progress:
+      tickets:
+        one: "%{count} entrada"
+        other: "%{count} entradas"
+      places_filled: "%{taken}/%{capacity} plazas ocupadas"
+      incomplete_order: Alguien está completando un pedido. Si no lo completa pronto, el pedido se eliminará.
+      sales_ended: Venta terminada
+      sold_out: Agotado

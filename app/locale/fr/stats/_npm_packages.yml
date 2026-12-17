@@ -1,0 +1,14 @@
+fr:
+  stats:
+    _npm_packages:
+      major: Majeure
+      minor: Mineure
+      patch: Correctif
+      release_date: Date de publication
+      latest_release_date: Date de la dernière publication
+      package: Paquet
+      pinned_in: Épinglé dans
+      weekly_downloads: Téléchargements hebdomadaires
+      weekly_downloads_tooltip: Téléchargements npm au cours de la dernière semaine
+      override: Surcharge
+      override_tooltip: "Une surcharge : épingle cette version partout où un autre paquet en dépend"

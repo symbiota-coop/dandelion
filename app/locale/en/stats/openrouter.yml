@@ -1,0 +1,8 @@
+en:
+  stats:
+    openrouter:
+      title: OpenRouter
+      intro_html: Generated texts from <code>OpenRouter.chat</code>, newest first.
+      none: No generations logged yet
+      unknown: unknown
+      prompt: Prompt

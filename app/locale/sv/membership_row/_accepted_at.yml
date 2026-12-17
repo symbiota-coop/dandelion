@@ -1,0 +1,4 @@
+sv:
+  membership_row:
+    _accepted_at:
+      accepted_at: Godkänd %{number} %{vouchers}

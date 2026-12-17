@@ -1,0 +1,7 @@
+pt-PT:
+  event_feedbacks:
+    _event_feedbacks:
+      removed: Removido
+      anonymous: Anónimo
+      on_event: "em"
+      replied: "%{name} respondeu"

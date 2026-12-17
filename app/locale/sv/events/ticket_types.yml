@@ -1,0 +1,5 @@
+sv:
+  events:
+    ticket_types:
+      ticket_type: Biljettyp
+      photos: Foton

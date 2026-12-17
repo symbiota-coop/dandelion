@@ -1,0 +1,4 @@
+fr:
+  messages:
+    _bubble:
+      read_html: <b>Lu</b> %{time}

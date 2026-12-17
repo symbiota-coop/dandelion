@@ -1,0 +1,11 @@
+de:
+  events:
+    _locked:
+      duplicate_unlock_html: "Dies ist ein Duplikat von %{original} und derzeit nur für Veranstaltungsadministratoren sichtbar: Nehmen Sie Ihre Änderungen vor, deaktivieren Sie dann das Kontrollkästchen „Gesperrt“ und speichern Sie, um die Sperre aufzuheben."
+      duplicate_unlock_edit_html: "Dies ist ein Duplikat von %{original} und derzeit nur für Veranstaltungsadministratoren sichtbar: <a href=\"%{path}\">Nehmen Sie Ihre Änderungen vor</a>, deaktivieren Sie dann das Kontrollkästchen „Gesperrt“ und speichern Sie, um die Sperre aufzuheben."
+      duplicate_html: Dies ist ein Duplikat von %{original}. Nehmen Sie Ihre Änderungen hier vor.
+      add_payment_details_html: Sie müssen <a href="%{path}">im Tab „Zahlungen“ Ihrer Organisation Angaben zu Stripe oder einem anderen Zahlungsdienstleister hinzufügen</a>, um Zahlungen anzunehmen.
+      locked_admin: Diese Veranstaltung ist derzeit gesperrt und nur für Veranstaltungsadministratoren sichtbar.
+      unlock: Deaktivieren Sie das Kontrollkästchen „Gesperrt“ und speichern Sie, um die Sperre aufzuheben.
+      edit_and_unlock_html: <a href="%{path}">Bearbeiten Sie die Veranstaltung</a>, deaktivieren Sie das Kontrollkästchen „Gesperrt“ und speichern Sie, um die Sperre aufzuheben.
+      submitted: Die Veranstaltung wurde zur Prüfung eingereicht. Sie ist derzeit gesperrt und nur für Veranstaltungsadministratoren sichtbar.

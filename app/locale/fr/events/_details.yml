@@ -1,0 +1,7 @@
+fr:
+  events:
+    _details:
+      in_distance: dans %{distance}
+      distance_ago: il y a %{distance}
+      event_url: URL de l'événement (cliquez pour copier)
+      click_to_copy: Cliquez pour copier

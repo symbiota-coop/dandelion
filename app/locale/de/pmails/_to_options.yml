@@ -1,0 +1,15 @@
+de:
+  pmails:
+    _to_options:
+      event: "%{event} (%{when})"
+      waitlist: "Warteliste für %{event} (%{when})"
+      all_ticket_type_waitlists: "Tickettyp-Wartelisten für %{event} (%{when})"
+      ticket_type_waitlist: "Tickettyp-Warteliste %{ticket_type} für %{event} (%{when})"
+      ticket_group: "Ticketgruppe %{group} für %{event} (%{when})"
+      deleted_group: "Ticketgruppe [gelöschte Gruppe] für %{event} (%{when})"
+      deleted_ticket_type: "Tickettyp-Warteliste [gelöschter Tickettyp] für %{event} (%{when})"
+      everyone: Alle in %{name}
+      monthly_donors: Monatliche Spendende
+      not_monthly_donors: Personen, die keine monatlichen Spendenden sind
+      activity: "Aktivität: %{name}"
+      local_group: "Lokalgruppe: %{name}"

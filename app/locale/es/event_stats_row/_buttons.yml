@@ -1,0 +1,7 @@
+es:
+  event_stats_row:
+    _buttons:
+      edit_event: Editar evento
+      copy_linked_image: Copiar imagen con enlace
+      image_copied: Imagen con enlace copiada
+      image_not_copied: No se ha podido copiar la imagen con enlace

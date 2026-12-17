@@ -1,0 +1,9 @@
+es:
+  timetables:
+    _tactivity:
+      by_html: por %{link}
+      comments:
+        one: "%{count} comentario"
+        other: "%{count} comentarios"
+      unschedule_confirm: "¿Seguro que quieres quitar esta actividad del programa?"
+      unschedule: Quitar del programa

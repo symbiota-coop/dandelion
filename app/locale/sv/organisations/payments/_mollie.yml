@@ -1,0 +1,7 @@
+sv:
+  organisations:
+    payments:
+      _mollie:
+        title: Mollie
+        api_key_html: Gå till <code>Developers</code> &gt; <code>API keys</code> i din <a href="https://my.mollie.com/dashboard/developers/api-keys">Mollie Dashboard</a> och kopiera den skarpa API-nyckeln.
+        methods_html: Aktivera de betalningsmetoder du vill ha på din <a href="https://my.mollie.com/dashboard/settings/profiles">webbplatsprofil</a> – köpare ser Mollies egen kassa med de metoderna.

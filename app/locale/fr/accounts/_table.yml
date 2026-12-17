@@ -1,0 +1,9 @@
+fr:
+  accounts:
+    _table:
+      phone: Téléphone
+      website: Site web
+      age: Âge
+      birthday: Anniversaire
+      last_active: Dernière activité
+      last_active_ago: "il y a %{time}"

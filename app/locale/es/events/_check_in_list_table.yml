@@ -1,0 +1,7 @@
+es:
+  events:
+    _check_in_list_table:
+      ticket_type: Tipo de entrada
+      ticket_id: ID de entrada
+      created_at: Creada el
+      checked_in: Con check-in

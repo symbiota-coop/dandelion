@@ -1,0 +1,4 @@
+pt-PT:
+  events:
+    _upcoming:
+      title: Próximos eventos de %{name}

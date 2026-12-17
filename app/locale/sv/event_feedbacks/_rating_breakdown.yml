@@ -1,0 +1,9 @@
+sv:
+  event_feedbacks:
+    _rating_breakdown:
+      ratings:
+        one: "%{count} betyg"
+        other: "%{count} betyg"
+      star_ratings:
+        one: "%{count} betyg med %{stars} stjärnor"
+        other: "%{count} betyg med %{stars} stjärnor"

@@ -1,0 +1,6 @@
+sv:
+  locations:
+    location:
+      read_more_daily: "[Läs mer i %{name} Daily](%{path})"
+      ai_summary: AI-genererad sammanfattning ✨
+      join_signal: Gå med i Signal-gruppen

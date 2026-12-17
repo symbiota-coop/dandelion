@@ -1,0 +1,4 @@
+es:
+  local_groups:
+    stats:
+      locations: Ubicaciones

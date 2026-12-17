@@ -1,0 +1,9 @@
+fr:
+  rotas:
+    rota:
+      add_someone: Ajouter quelqu'un à un créneau
+      edit: Modifier le planning
+      reorder: Réorganiser
+      export_csv: Exporter en CSV
+      roles: Rôles
+      slots: Places

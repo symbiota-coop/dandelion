@@ -1,0 +1,7 @@
+sv:
+  gatherings:
+    copy:
+      lead: Kopiera scheman och alternativ från en sammankomst till en annan.
+      select: "Välj sammankomsten du vill kopiera till:"
+      gathering: Sammankomst
+      copy: Kopiera

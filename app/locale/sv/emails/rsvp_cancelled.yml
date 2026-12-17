@@ -1,0 +1,7 @@
+sv:
+  emails:
+    rsvp_cancelled:
+      logo_alt: Dandelion
+      cancelled_html: Din anmälan till <a href="%{url}">%{event}</a> har avbokats.
+      mistake: Om det var ett misstag kan du anmäla dig igen från evenemangssidan.
+      view_event: Visa evenemang

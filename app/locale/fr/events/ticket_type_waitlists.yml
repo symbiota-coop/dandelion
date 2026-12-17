@@ -1,0 +1,6 @@
+fr:
+  events:
+    ticket_type_waitlists:
+      search_waitlists: Rechercher dans les listes d'attente des types de billet
+      ticket_type: Type de billet
+      joined: Inscrit le

@@ -1,0 +1,6 @@
+pt-PT:
+  rotas:
+    _progress:
+      filled:
+        one: "%{done}/%{count} turno preenchido"
+        other: "%{done}/%{count} turnos preenchidos"

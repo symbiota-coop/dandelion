@@ -1,0 +1,7 @@
+pt-PT:
+  events:
+    _details:
+      in_distance: dentro de %{distance}
+      distance_ago: 'há %{distance}'
+      event_url: URL do evento (clique para copiar)
+      click_to_copy: Clique para copiar

@@ -1,0 +1,15 @@
+sv:
+  layouts:
+    _cookie_consent:
+      cookie_preferences: Cookieinställningar
+      title: Cookies på Dandelion
+      intro: Dandelion kräver några nödvändiga cookies. Vi använder andra cookies bara om du tillåter det.
+      cookie_policy: Cookiepolicy
+      privacy_policy: Integritetspolicy
+      necessary: Nödvändiga
+      analytics: Analys
+      marketing: Marknadsföring
+      necessary_only: Bara nödvändiga
+      customise: Anpassa
+      save_choices: Spara val
+      accept_all: Godkänn alla

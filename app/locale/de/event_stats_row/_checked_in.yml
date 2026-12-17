@@ -1,0 +1,4 @@
+de:
+  event_stats_row:
+    _checked_in:
+      tickets_sold: "%{checked_in}/%{total} Tickets verkauft"

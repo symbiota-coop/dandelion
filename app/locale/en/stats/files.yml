@@ -1,0 +1,10 @@
+en:
+  stats:
+    files:
+      showing_html: Showing <strong>%{files}</strong> files
+      totaling_html: totaling <strong>%{size}</strong>
+      file: File
+      size: Size
+      modified: Modified
+      bytes: "%{size} B"
+      kilobytes: "%{size} KB"

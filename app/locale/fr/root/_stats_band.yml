@@ -1,0 +1,9 @@
+fr:
+  root:
+    _stats_band:
+      in_numbers: Dandelion en chiffres
+      tickets_sold: billets vendus
+      in_ticket_sales: de ventes de billets
+      zero_fees: 0 % de frais de plateforme
+      out_of_five: " / 5"
+      average_review: note moyenne des participants

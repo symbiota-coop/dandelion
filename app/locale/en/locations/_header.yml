@@ -1,0 +1,6 @@
+en:
+  locations:
+    _header:
+      check_out:
+        one: Check out %{count} upcoming event near %{query} on Dandelion
+        other: Check out %{count} upcoming events near %{query} on Dandelion

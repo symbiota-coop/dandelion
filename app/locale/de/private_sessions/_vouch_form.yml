@@ -1,0 +1,8 @@
+de:
+  private_sessions:
+    _vouch_form:
+      testimonial: Empfehlungstext (optional)
+      name_and_picture: Ihr Name und Ihr Bild werden bei Ihrer Empfehlung angezeigt
+      vouch: Empfehlen
+      remove_confirm: Ihre Empfehlung für dieses Angebot entfernen?
+      remove: Meine Empfehlung entfernen

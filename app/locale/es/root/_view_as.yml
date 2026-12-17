@@ -1,0 +1,5 @@
+es:
+  root:
+    _view_as:
+      view_as: Ver como
+      view: "Vista %{label}"

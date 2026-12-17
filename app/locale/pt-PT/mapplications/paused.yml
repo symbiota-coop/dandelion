@@ -1,0 +1,5 @@
+pt-PT:
+  mapplications:
+    paused:
+      return_to: "candidaturas"
+      title: Candidaturas em pausa

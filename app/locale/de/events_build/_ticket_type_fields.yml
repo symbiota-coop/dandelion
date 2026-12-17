@@ -1,0 +1,20 @@
+de:
+  events_build:
+    _ticket_type_fields:
+      name: Name
+      description: Beschreibung
+      price_tooltip: Geben Sie einen Preis oder eine Preisspanne (zwei durch einen Bindestrich getrennte Zahlen) ein oder lassen Sie das Feld leer, damit Teilnehmende nach eigenem Ermessen zahlen
+      quantity: Anzahl
+      quantity_tooltip: Gesamtzahl der Tickets dieses Typs, die Sie ausgeben möchten
+      takes_up: Belegt
+      slots_tooltip: Wie viele Plätze jedes dieser Tickets in der Veranstaltungs- und Ticketgruppenkapazität belegt
+      other: Andere…
+      number_of_places: Anzahl der Plätze
+      min_monthly_donation: Min. monatliche Spende
+      group: Gruppe
+      sales_end: Verkaufsende
+      limit_per_order: Limit pro Bestellung
+      max_quantity_tooltip: Maximale Anzahl an Tickets dieses Typs, die jemand in einer einzelnen Bestellung kaufen kann. (Bei Eingabe von 0 erscheint der Tickettyp als ausverkauft)
+      secret: Geheim?
+      secret_tooltip: Nur Personen mit dem Link zu diesem Tickettyp dürfen ihn kaufen
+      secret_link: Link zum geheimen Tickettyp

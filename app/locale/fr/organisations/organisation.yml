@@ -1,0 +1,5 @@
+fr:
+  organisations:
+    organisation:
+      latest_newsletters: Dernières newsletters
+      feedback: Avis sur les événements de %{name}

@@ -1,0 +1,28 @@
+sv:
+  organisations:
+    followers:
+      other: "Annat"
+      search_people: Sök personer
+      monthly_donor: Månatlig givare
+      all: Alla
+      none: Inga
+      connected_to_stripe: Kopplad till Stripe
+      subscribed_to_mailer: Prenumererar på nyhetsbrevet
+      admin: Administratör
+      event_manager: Evenemangsansvarig
+      search: Sök
+      upload_csv: Ladda upp CSV
+      download_csv: Ladda ner CSV
+      add_a_follower: Lägg till en följare
+      email: E-post
+      add_follower: Lägg till följare
+      name: Namn
+      monthly_donation: Månatlig donation
+      activities: Aktiviteter
+      local_groups: Lokalgrupper
+      subscribed: Prenumererar
+      credit_balance: Tillgodohavande
+      following_since: Följer sedan
+      notes: Anteckningar
+      remove_confirm: Är du säker på att du vill ta bort den här personen från organisationen?
+      csv_format: "CSV, två kolumner, med rubriker: name, email"

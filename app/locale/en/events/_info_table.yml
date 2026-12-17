@@ -1,0 +1,11 @@
+en:
+  events:
+    _info_table:
+      promoted_by: Promoted by
+      hosted_by: Hosted by
+      revenue_sharer_not_connected: Revenue sharer not connect to this organisation
+      activity: Activity
+      local_group: Local group
+      facebook_event: Facebook event
+      enquiries_to: Enquiries to
+      add_to_calendar: Add to calendar

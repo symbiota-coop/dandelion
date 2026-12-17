@@ -1,0 +1,5 @@
+fr:
+  events:
+    cancelled:
+      title: Cet événement a été annulé
+      see_other_html: <a href="%{path}">Voir les autres événements de %{name}</a>

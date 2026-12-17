@@ -1,0 +1,5 @@
+sv:
+  stats:
+    images:
+      title: Bilder
+      description: "Kontrollerar att libvips, så som det är installerat på den här servern, läser, ritar och skriver bilder på det sätt som uppladdningar och sidor kräver: varje format, en uppladdning som lagras som JPEG, de miniatyrer som sidorna ber om och en avatars initialer. De körs i minnet och lagrar ingenting. Kontrollerna i produktion tittar på det som lagrats under de senaste %{hours} timmarna."

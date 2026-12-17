@@ -1,0 +1,7 @@
+de:
+  gatherings:
+    join:
+      preview: Vorschau des Beitrittsformulars (Sie sind bereits Mitglied von %{name})
+      full: "%{name} ist jetzt voll, alle %{limit} Plätze sind vergeben"
+      join: Beitreten
+      confirm_not_robot: "Bitte bestätigen Sie, dass Sie kein Roboter sind"

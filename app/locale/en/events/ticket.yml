@@ -1,0 +1,5 @@
+en:
+  events:
+    ticket:
+      tickets: tickets
+      change_name_or_email: Change name or email

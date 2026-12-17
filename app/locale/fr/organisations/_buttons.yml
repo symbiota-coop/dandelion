@@ -1,0 +1,8 @@
+fr:
+  organisations:
+    _buttons:
+      credit: "%{amount} de crédit"
+      connected_to_account: "Connecté au compte Stripe de %{name} (id : %{id})"
+      connected_to_stripe: "Connecté à Stripe (id : %{id})"
+      disconnect: Déconnecter
+      connect: Connecter Stripe

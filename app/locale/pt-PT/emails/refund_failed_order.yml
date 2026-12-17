@@ -1,0 +1,5 @@
+pt-PT:
+  emails:
+    refund_failed_order:
+      tried_html: "Tentámos reembolsar a encomenda de %{name} (<a href=\"mailto:%{email}\">%{email}</a>) para o evento <a href=\"%{url}\">%{event}</a> através de %{provider}, mas ocorreu um erro:"
+      retry: Pode tentar novamente o reembolso através do painel de %{provider}.

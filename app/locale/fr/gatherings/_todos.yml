@@ -1,0 +1,14 @@
+fr:
+  gatherings:
+    _todos:
+      your_options: Vos options
+      choose_and_pay: Choisir et payer
+      your_teams: Vos équipes
+      join_teams: Rejoindre des équipes
+      what_you_share: Ce que vous partagez
+      nothing_shared: Rien en dehors de votre profil
+      shared_with_admins: "%{detail} (administrateurs)"
+      shared_with_everyone: "%{detail} (tout le monde)"
+      choose_what_you_share: Choisir ce que vous partagez
+      your_shifts: Vos créneaux
+      sign_up_to_shifts: S'inscrire à des créneaux

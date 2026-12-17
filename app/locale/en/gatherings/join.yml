@@ -1,0 +1,7 @@
+en:
+  gatherings:
+    join:
+      preview: Preview of joining form (you are already a member of %{name})
+      full: "%{name} is now full with all %{limit} places taken"
+      join: Join
+      confirm_not_robot: "Please confirm you are not a robot"

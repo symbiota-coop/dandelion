@@ -1,0 +1,7 @@
+pt-PT:
+  events:
+    transfer_order:
+      return_to_event_html: "&larr; Voltar ao evento"
+      transfer_order_of: Transferir a encomenda de %{name}
+      transfer_this_order: Transferir esta encomenda
+      no_other_events: Não há outros próximos eventos de %{name} que administre para onde a transferir.

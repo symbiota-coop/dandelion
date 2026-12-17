@@ -1,0 +1,10 @@
+sv:
+  accounts:
+    _info_tags:
+      attended:
+        one: Har deltagit i %{count} evenemang
+        other: Har deltagit i %{count} evenemang
+      facilitated:
+        one: Har faciliterat %{count} evenemang
+        other: Har faciliterat %{count} evenemang
+      follows_you: Följer dig

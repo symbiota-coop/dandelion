@@ -1,0 +1,14 @@
+en:
+  organisations:
+    organisations:
+      create: Create an organisation
+      following: Following
+      admin: Admin
+      search_organisations: Search organisations
+      blocks: Blocks
+      network: Network
+      most_followers: Most followers
+      most_recent: Most recently created
+      network_help: Node size ~ number of followers, edge weight ~ number of mutual followers.
+      not_following_html: You're not following any organisations yet. <a href="/organisations">Browse all organisations</a>
+      not_admin_html: You're not an admin of any organisations. <a href="/o/new">Create an organisation</a>

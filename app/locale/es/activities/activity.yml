@@ -1,0 +1,14 @@
+es:
+  activities:
+    activity:
+      preview_application_form: Vista previa del formulario de solicitud
+      admins: Administradores
+      contact_email: Email de contacto
+      website: Sitio web
+      qr_code: Código QR
+      qr_code_alt: Código QR
+      apply: Solicitar
+      upcoming_events: Próximos eventos
+      no_upcoming_events: No hay próximos eventos
+      past_events: Eventos pasados
+      feedback_on_events: Opiniones sobre los eventos de %{name}

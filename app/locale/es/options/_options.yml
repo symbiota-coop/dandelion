@@ -1,0 +1,20 @@
+es:
+  options:
+    _options:
+      option: Opción
+      cost: Coste
+      places: Plazas
+      people: Personas
+      total: "%{amount} en total"
+      currently: "(actualmente %{amount}/persona)"
+      per_person: "%{amount}/persona"
+      full: Completa
+      available: Disponible
+      leave: Salir
+      by_invitation: Por invitación
+      join: Unirse
+      people_count:
+        one: "%{count} persona"
+        other: "%{count} personas"
+      leave_confirm: ¿Salir de %{name}?
+      remove_confirm: ¿Quitar a esta persona de %{name}?

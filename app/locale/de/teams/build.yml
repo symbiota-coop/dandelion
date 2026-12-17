@@ -1,0 +1,6 @@
+de:
+  teams:
+    build:
+      return_to_teams: Teams
+      return_to_team: Team
+      create: Team erstellen

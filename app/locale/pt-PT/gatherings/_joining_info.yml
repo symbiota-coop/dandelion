@@ -1,0 +1,5 @@
+pt-PT:
+  gatherings:
+    _joining_info:
+      join_html: Quem não é membro pode aderir através de <a href="%{url}">%{url}</a>
+      apply_html: Quem não é membro pode candidatar-se através de <a href="%{url}">%{url}</a>

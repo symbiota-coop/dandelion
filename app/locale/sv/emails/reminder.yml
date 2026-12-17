@@ -1,0 +1,6 @@
+sv:
+  emails:
+    reminder:
+      reminder_about: Påminnelse om
+      cancel_rsvp_html: <a href="%recipient.cancel_rsvp_url%">Avanmäl dig</a> om du inte längre kan komma (du kan behöva begära en inloggningslänk).
+      opt_out: Avsluta påminnelser

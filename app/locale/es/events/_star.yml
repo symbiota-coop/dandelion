@@ -1,0 +1,5 @@
+es:
+  events:
+    _star:
+      star: Marcar este evento con una estrella (aparece en tus próximos eventos)
+      unstar: Quitar la estrella de este evento

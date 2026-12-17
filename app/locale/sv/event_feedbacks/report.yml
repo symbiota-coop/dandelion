@@ -1,0 +1,7 @@
+sv:
+  event_feedbacks:
+    report:
+      download_html: <a target="_blank" href="/event_feedbacks/feedback.txt">Ladda ner din evenemangsfeedback som en Markdown-fil</a> (för att klistra in i din favorit-AI)
+      areas_for_improvement: Möjliga förbättringsområden
+      ai_generated: AI-genererad ✨
+      no_feedback: Du har inte fått någon feedback det senaste året.

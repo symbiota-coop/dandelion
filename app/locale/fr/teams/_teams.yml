@@ -1,0 +1,8 @@
+fr:
+  teams:
+    _teams:
+      team: Équipe
+      members: Membres
+      leave: Quitter %{name} ?
+      remove: Retirer cette personne de %{name} ?
+      none: n/d

@@ -1,0 +1,9 @@
+en:
+  timetables:
+    _timetable:
+      unscheduled: Unscheduled
+      scheduled: Scheduled
+      delete_space: Delete this space?
+      delete_slot: Delete this slot?
+      new_space: New space
+      new_slot: New slot

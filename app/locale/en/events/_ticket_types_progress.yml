@@ -1,0 +1,4 @@
+en:
+  events:
+    _ticket_types_progress:
+      secret_ticket_type: Secret ticket type

@@ -1,0 +1,4 @@
+sv:
+  emails:
+    activity_application:
+      applied_html: '%{name} ansökte till %{activity}. <a href="%{url}">Visa ansökan</a>'

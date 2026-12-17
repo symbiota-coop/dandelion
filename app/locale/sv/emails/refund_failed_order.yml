@@ -1,0 +1,5 @@
+sv:
+  emails:
+    refund_failed_order:
+      tried_html: "Vi försökte återbetala beställningen från %{name} (<a href=\"mailto:%{email}\">%{email}</a>) för evenemanget <a href=\"%{url}\">%{event}</a> via %{provider}, men fick ett felmeddelande:"
+      retry: Du kan försöka återbetala igen via din %{provider}-översikt.

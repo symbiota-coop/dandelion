@@ -1,0 +1,20 @@
+fr:
+  layouts:
+    pmail:
+      read_in_browser: Lire et partager cet e-mail dans votre navigateur
+      sent_with: Envoyé avec Dandelion
+      receiving_because:
+        everyone: "Vous recevez cet e-mail parce que vous suivez %{organisation}"
+        monthly_donors: "Vous recevez cet e-mail parce que vous êtes donateur ou donatrice mensuel·le de %{organisation}"
+        not_monthly_donors: "Vous recevez cet e-mail parce que vous n'êtes pas donateur ou donatrice mensuel·le de %{organisation}"
+        facilitators: "Vous recevez cet e-mail parce que vous êtes animateur ou animatrice chez %{organisation}"
+        activity: "Vous recevez cet e-mail parce que vous suivez l'activité %{name} de %{organisation}"
+        local_group: "Vous recevez cet e-mail parce que vous suivez le groupe local %{name} de %{organisation}"
+        ticket_group: "Vous recevez cet e-mail parce que vous êtes dans le groupe de billets %{name} de l'événement %{event} de %{organisation}"
+        any_ticket_group: "Vous recevez cet e-mail parce que vous êtes dans un groupe de billets de l'événement %{event} de %{organisation}"
+        ticket_type_waitlist: "Vous recevez cet e-mail parce que vous êtes sur la liste d'attente %{name} de l'événement %{event} de %{organisation}"
+        any_ticket_type_waitlist: "Vous recevez cet e-mail parce que vous êtes sur une liste d'attente d'un type de billet de l'événement %{event} de %{organisation}"
+        waitlist: "Vous recevez cet e-mail parce que vous êtes sur la liste d'attente de l'événement %{event} de %{organisation}"
+        event: "Vous recevez cet e-mail parce que vous participez à l'événement %{event} de %{organisation}"
+      manage_notifications: Gérer vos notifications
+      unsubscribe_from: Se désabonner de %{name}

@@ -1,0 +1,5 @@
+en:
+  activities:
+    build:
+      questions_help: Questions to ask applicants.
+      questions_placeholder: "e.g. Why do you want to join?\n[I have read and agree to the code of conduct]"

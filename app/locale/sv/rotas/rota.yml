@@ -1,0 +1,9 @@
+sv:
+  rotas:
+    rota:
+      add_someone: Lägg till någon i ett pass
+      edit: Redigera schema
+      reorder: Ändra ordning
+      export_csv: Exportera som CSV
+      roles: Roller
+      slots: Tidsluckor

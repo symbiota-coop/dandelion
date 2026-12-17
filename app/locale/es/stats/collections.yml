@@ -1,0 +1,21 @@
+es:
+  stats:
+    collections:
+      title: Colecciones
+      description: "Las colecciones de la base de datos, de mayor a menor tamaño en disco. Una colección que no usa ningún modelo es un resto de uno que ya no existe, y se puede eliminar cuando ya no se necesiten sus datos."
+      collections:
+        one: "%{count} colección"
+        other: "%{count} colecciones"
+      on_disk: "%{size} en disco"
+      of_indexes: "%{size} de índices"
+      every_has_model: Todas las colecciones tienen un modelo
+      without_model:
+        one: "%{count} colección sin modelo"
+        other: "%{count} colecciones sin modelo"
+      collection: Colección
+      documents: Documentos
+      data: Datos
+      storage: Almacenamiento
+      indexes: Índices
+      average_document: Documento medio
+      no_model: Sin modelo

@@ -1,0 +1,6 @@
+fr:
+  gatherings:
+    _explain:
+      lead: Les rassemblements Dandelion sont des rassemblements hautement co-créés, qui durent généralement de 2 jours à 2 semaines, pour 20 à 200 personnes.
+      about: Cette fonctionnalité a été développée à l'origine pour soutenir les camps des événements européens Burning Man que sont Nowhere et Borderland, et a depuis servi pour plusieurs micro-burns indépendants, ainsi que pour des « unconferences » entièrement en ligne.
+      read_more_html: <a href="/docs/gatherings">En savoir plus sur la différence entre rassemblements et événements sur Dandelion</a>

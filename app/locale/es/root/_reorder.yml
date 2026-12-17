@@ -1,0 +1,5 @@
+es:
+  root:
+    _reorder:
+      drag: Arrastra para reordenar
+      done: Hecho

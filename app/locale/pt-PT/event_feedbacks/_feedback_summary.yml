@@ -1,0 +1,13 @@
+pt-PT:
+  event_feedbacks:
+    _feedback_summary:
+      ai_generated_summary: Resumo gerado por IA ✨
+      generating: A gerar o resumo do feedback…
+      failed: Não foi possível gerar um resumo do feedback ·
+      try_again: Tentar novamente
+      refresh_summary: Atualizar o resumo do feedback
+      last_updated_html: Última atualização %{time} ·
+      refresh: Atualizar
+      refresh_again: Atualizar novamente dentro de %{time}
+      remove_confirm: Tem a certeza de que quer remover este resumo do feedback?
+      remove: Remover

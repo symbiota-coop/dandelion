@@ -1,0 +1,4 @@
+en:
+  events:
+    _upcoming:
+      title: Upcoming %{name} events

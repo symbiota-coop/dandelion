@@ -1,0 +1,7 @@
+es:
+  events:
+    _block_carousel:
+      on_demand: A la carta
+      recording_from_html: Grabación de %{month} 🍿
+      sales_ended: Ventas finalizadas
+      sold_out: Agotado

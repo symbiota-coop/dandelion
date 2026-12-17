@@ -1,0 +1,8 @@
+sv:
+  comments:
+    _chat:
+      notifications_on: E-postaviseringar på
+      notifications_off: E-postaviseringar av
+      subscribed:
+        one: "%{count} person prenumererar"
+        other: "%{count} personer prenumererar"

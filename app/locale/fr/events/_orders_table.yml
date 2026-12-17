@@ -1,0 +1,35 @@
+fr:
+  events:
+    _orders_table:
+      csv: CSV
+      pdf: PDF
+      value: Valeur
+      donation_to_dandelion: Don à Dandelion
+      via: Via
+      answers: Réponses
+      clear_answers_confirm: Effacer les réponses de toutes les commandes de cet événement, pour des raisons de confidentialité des données ? Cette action est irréversible.
+      updates_organisation: Informations de l'organisation ?
+      updates_facilitator: Informations de l'animateur ?
+      created_at: Créée le
+      deleted_at: Supprimée le
+      resend_feedback_confirm: Renvoyer l'e-mail de demande d'avis à tous les participants éligibles ?
+      send_feedback_confirm: Envoyer l'e-mail de demande d'avis à tous les participants éligibles ?
+      actions: Actions
+      deleted_account: (compte supprimé)
+      to_go: "%{time} restantes"
+      paid_to_html: "(%{amount} versés à %{link})"
+      paid_to_sharer: "(%{amount} versés au partenaire de partage des revenus)"
+      transferred: Transférée
+      credit_applied: "%{amount} de crédit appliqué"
+      discount_amount: "%{name} : %{amount}"
+      monthly_donor: "Donateur mensuel : %{percentage}"
+      timed_out: Expirée
+      incomplete: Cette personne est en train de finaliser la commande. Si elle ne la termine pas rapidement, la commande sera supprimée.
+      deleted: Supprimée
+      via_modal: via la fenêtre modale
+      restore_and_complete: Restaurer et finaliser
+      link_to_confirmation: Lien vers la confirmation de commande
+      resend_confirmation: Renvoyer la confirmation de commande
+      transfer: Transférer vers un autre événement
+      remove_and_refund: Retirer et rembourser la commande
+      remove: Retirer la commande

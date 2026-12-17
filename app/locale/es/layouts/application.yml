@@ -1,0 +1,6 @@
+es:
+  layouts:
+    application:
+      dandelion: Dandelion
+      menu: Menú
+      collapse_sidebar: Contraer o expandir la barra lateral

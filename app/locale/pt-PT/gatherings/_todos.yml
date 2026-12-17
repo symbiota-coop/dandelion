@@ -1,0 +1,14 @@
+pt-PT:
+  gatherings:
+    _todos:
+      your_options: As suas opções
+      choose_and_pay: Escolher e pagar
+      your_teams: As suas equipas
+      join_teams: Aderir a equipas
+      what_you_share: O que partilha
+      nothing_shared: Nada além do seu perfil
+      shared_with_admins: "%{detail} (administradores)"
+      shared_with_everyone: "%{detail} (todos)"
+      choose_what_you_share: Escolher o que partilha
+      your_shifts: Os seus turnos
+      sign_up_to_shifts: Inscrever-se em turnos

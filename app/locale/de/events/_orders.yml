@@ -1,0 +1,15 @@
+de:
+  events:
+    _orders:
+      order_number: "Bestellung Nr. %{number}"
+      view_confirmation: Bestätigungs-E-Mail ansehen
+      edit_ticketholders: Ticketinhaber bearbeiten
+      cancel_confirm: Sind Sie sicher, dass Sie Ihre Anmeldung stornieren möchten?
+      cancel_rsvp: Anmeldung stornieren
+      on_resale: Im Wiederverkauf
+      remove_resale: Aus dem Wiederverkauf nehmen
+      mark_resale: Für den Wiederverkauf markieren
+      complimentary:
+        one: Freikarte
+        other: Freikarten
+      ticket: Ticket

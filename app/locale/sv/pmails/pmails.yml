@@ -1,0 +1,23 @@
+sv:
+  pmails:
+    pmails:
+      new_message: Nytt meddelande
+      free_gift: Du har använt din gratisgåva på 1 e-postmeddelande per månad till upp till %{limit} prenumeranter.
+      link_mailgun: Koppla ett Mailgun-konto för att fortsätta
+      being_sent: Ditt meddelande skickas. Det kan ta en liten stund.
+      to: Till
+      everyone: Alla i %{name}
+      monthly_donors: Månatliga givare
+      not_monthly_donors: Personer som inte är månatliga givare
+      waitlists: Väntelistor
+      subject: Ämne
+      from: Från
+      created_by: Skapad av
+      status: Status
+      sent: Skickat
+      sending: Skickas
+      created_at: Skapad %{time}
+      last_saved_at: Senast sparad %{time}
+      queued_for_sending_at: Köat för utskick %{time}
+      sent_at: Skickat %{time}
+      will_be_sent_at: Skickas %{time}

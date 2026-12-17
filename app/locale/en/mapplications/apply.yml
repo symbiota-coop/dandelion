@@ -1,0 +1,9 @@
+en:
+  mapplications:
+    apply:
+      preview: Preview of application form (you are already a member of %{gathering})
+      accepted_title: You've been accepted to %{gathering}
+      check_email: Check your email app for a sign in link.
+      thanks: Thanks for applying
+      apply: Apply
+      confirm_not_robot: "Please confirm you are not a robot"

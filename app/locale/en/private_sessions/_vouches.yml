@@ -1,0 +1,7 @@
+en:
+  private_sessions:
+    _vouches:
+      vouches: Vouches
+      none: No one has vouched for this service yet
+      vouch_for_this_service: Vouch for this service
+      vouch: Vouch

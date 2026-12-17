@@ -1,0 +1,9 @@
+es:
+  accounts:
+    account:
+      upcoming_events: Próximos eventos
+      upcoming_events_featuring: Próximos eventos con %{name} y las personas que %{name} ha marcado
+      private_sessions: Sesiones privadas
+      feedback: Opiniones sobre los eventos de %{name}
+      following: Siguiendo
+      followers: Seguidores

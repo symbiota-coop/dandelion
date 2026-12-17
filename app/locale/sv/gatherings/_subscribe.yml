@@ -1,0 +1,5 @@
+sv:
+  gatherings:
+    _subscribe:
+      notifications_off: E-postnotiser av
+      notifications_on: E-postnotiser på

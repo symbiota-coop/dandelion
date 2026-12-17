@@ -1,0 +1,11 @@
+sv:
+  stats:
+    _checks:
+      passed: "%{passed} av %{total} godkända"
+      check: Kontroll
+      result: Resultat
+      detail: Detalj
+      time: Tid
+      ms: "%{ms} ms"
+      status_passed: Godkänd
+      status_failed: Misslyckad

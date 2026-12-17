@@ -1,0 +1,6 @@
+es:
+  rotas:
+    _progress:
+      filled:
+        one: "%{done}/%{count} turno cubierto"
+        other: "%{done}/%{count} turnos cubiertos"

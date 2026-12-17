@@ -1,0 +1,9 @@
+pt-PT:
+  timetables:
+    _tactivity:
+      by_html: por %{link}
+      comments:
+        one: "%{count} comentário"
+        other: "%{count} comentários"
+      unschedule_confirm: Tem a certeza de que quer remover esta atividade do horário?
+      unschedule: Remover do horário

@@ -1,0 +1,7 @@
+en:
+  events:
+    _event_labels:
+      featured: Featured
+      sales_ended: Sales ended
+      sold_out: Sold out
+      locked: Locked

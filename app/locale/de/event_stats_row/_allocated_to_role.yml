@@ -1,0 +1,6 @@
+de:
+  event_stats_row:
+    _allocated_to_role:
+      paid: "%{amount} bezahlt"
+      overpaid: "%{amount} zu viel bezahlt"
+      remaining: "%{amount} offen"

@@ -1,0 +1,7 @@
+de:
+  rotas:
+    _rota_rslot_role:
+      reopen: "Nicht benötigt: zum Wiedereröffnen klicken"
+      not_needed: Nicht benötigt
+      sign_up: Eintragen
+      mark_not_needed: Als nicht benötigt markieren

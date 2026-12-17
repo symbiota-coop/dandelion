@@ -1,0 +1,9 @@
+en:
+  discount_codes:
+    discount_codes:
+      create: Create a discount code
+      code: Code
+      uses: Uses
+      term: Only applies to tickets containing the term
+      created_by: Created by
+      used_up: Used up

@@ -1,0 +1,10 @@
+sv:
+  rotas:
+    rotas:
+      create: Skapa ett schema
+      your_shifts: Dina pass
+      shift_points:
+        one: "%{number} passpoäng"
+        other: "%{number} passpoäng"
+      sign_up_below: Anmäl dig nedan!
+      sign_up_to_shifts: Anmäl dig till pass

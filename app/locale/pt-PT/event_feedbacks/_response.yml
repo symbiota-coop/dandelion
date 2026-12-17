@@ -1,0 +1,7 @@
+pt-PT:
+  event_feedbacks:
+    _response:
+      respond: Responder
+      placeholder: "Resposta pública de %{name} a este feedback"
+      organiser: O organizador
+      send: Enviar

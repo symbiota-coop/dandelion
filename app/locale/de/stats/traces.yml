@@ -1,0 +1,20 @@
+de:
+  stats:
+    traces:
+      title: Traces
+      intro_html: "Transaktionen und ihre Spans, gespeichert von Sentrys <code>before_send_transaction</code>."
+      transaction: Transaktion
+      all: Alle
+      xhr: XHR
+      yes_option: "Ja"
+      no_option: "Nein"
+      at_least: Mindestens (ms)
+      delete_old: Alte Traces löschen
+      delete_before: Traces von Commits löschen vor
+      delete_confirm: Alle Traces löschen, die von einem früheren Commit gespeichert wurden?
+      none: Noch keine Traces gespeichert
+      time: Zeit
+      duration: Dauer
+      spans: Spans
+      commit: Commit
+      ms: "%{ms} ms"

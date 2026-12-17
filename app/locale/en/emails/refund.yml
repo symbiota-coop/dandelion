@@ -1,0 +1,6 @@
+en:
+  emails:
+    refund:
+      logo_alt: Dandelion
+      issued_html: A refund of %{amount} has been issued for <a href="%{url}">%{event}</a> via %{provider}. It can take a few days to appear on your statement.
+      view_event: View event

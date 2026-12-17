@@ -1,0 +1,5 @@
+en:
+  root:
+    _tags_select:
+      tags: Tags
+      hint: "Press comma to add a tag or enter to accept a suggestion. No need for #"

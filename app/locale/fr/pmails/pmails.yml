@@ -1,0 +1,23 @@
+fr:
+  pmails:
+    pmails:
+      new_message: Nouveau message
+      free_gift: Vous avez utilisé votre envoi gratuit d'1 e-mail par mois pour un maximum de %{limit} abonnés.
+      link_mailgun: Associez un compte Mailgun pour continuer
+      being_sent: Votre message est en cours d'envoi. Cela peut prendre quelques instants.
+      to: Destinataires
+      everyone: Tous les membres de %{name}
+      monthly_donors: Donateurs mensuels
+      not_monthly_donors: Personnes qui ne font pas de don mensuel
+      waitlists: Listes d'attente
+      subject: Objet
+      from: De
+      created_by: Créé par
+      status: Statut
+      sent: Envoyé
+      sending: Envoi en cours
+      created_at: Créé à %{time}
+      last_saved_at: Dernier enregistrement à %{time}
+      queued_for_sending_at: En file d'attente pour envoi à %{time}
+      sent_at: Envoyé à %{time}
+      will_be_sent_at: Sera envoyé à %{time}

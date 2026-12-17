@@ -1,0 +1,4 @@
+es:
+  events:
+    _check_in_toggle:
+      checked_in: Con check-in

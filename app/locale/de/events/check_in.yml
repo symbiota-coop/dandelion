@@ -1,0 +1,11 @@
+de:
+  events:
+    check_in:
+      loading_video: "Video wird geladen…"
+      no_video: 🎥 Kein Zugriff auf den Videostream (bitte stellen Sie sicher, dass eine Webcam aktiviert ist)
+      no_qr: Kein QR-Code erkannt.
+      ticket_id: 'Ticket-ID:'
+      assistants_html: Helfende können Teilnehmende unter <a href="%{url}">%{url}</a> einchecken
+      checked_in: "%{name} %{code} eingecheckt ✅"
+      ticket_not_found: "Ticket-ID nicht gefunden ⚠️"
+      already_checked_in: "Bereits eingecheckt ⛔️"

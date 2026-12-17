@@ -1,0 +1,10 @@
+sv:
+  events:
+    _add_event_session:
+      session: Session %{number}
+      add_to_calendar: Lägg till session %{number} i kalendern
+      more: '%{number} till'
+      add_session_tooltip: Lägg till en session
+      remove_session_tooltip: Ta bort en session
+      add_session: Lägg till session
+      remove_session: Ta bort session

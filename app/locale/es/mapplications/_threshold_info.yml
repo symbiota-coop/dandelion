@@ -1,0 +1,6 @@
+es:
+  mapplications:
+    _threshold_info:
+      accepted_upon: Las solicitudes son visibles para todos los miembros actuales y se aceptan al recibir %{threshold} %{vouchers}.
+      democratic: Este número lo decide democráticamente el conjunto de miembros del encuentro.
+      visible: Las solicitudes son visibles para todos los miembros actuales.

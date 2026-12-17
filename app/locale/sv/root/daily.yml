@@ -1,0 +1,16 @@
+sv:
+  root:
+    daily:
+      title: The Dandelion Daily
+      editions: "Utgåvor:"
+      motto: Tryckt av ett kooperativ, given som en gåva
+      number: "Nr %{number}"
+      previous_edition: Föregående utgåva
+      next_edition: Nästa utgåva
+      price: "Pris: gratis"
+      still_at_printers: Fortfarande hos tryckeriet
+      not_available: Inte tillgänglig
+      not_out_location: "Den här utgåvan av Daily har inte kommit ut än. %{location} får en de dagar det finns nyheter, så titta in snart igen!"
+      not_out: "Den här utgåvan av Daily har inte kommit ut än. Titta in snart igen!"
+      no_daily: "Det finns ingen Daily för den här dagen."
+      read_latest: Läs den senaste Daily

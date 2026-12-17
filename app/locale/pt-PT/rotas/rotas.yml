@@ -1,0 +1,10 @@
+pt-PT:
+  rotas:
+    rotas:
+      create: Criar uma escala
+      your_shifts: Os seus turnos
+      shift_points:
+        one: "%{number} ponto de turno"
+        other: "%{number} pontos de turno"
+      sign_up_below: Inscreva-se abaixo!
+      sign_up_to_shifts: Inscrever-se em turnos

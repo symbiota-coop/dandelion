@@ -1,0 +1,7 @@
+es:
+  gatherings:
+    copy:
+      lead: Copia los programas, cuadrantes y opciones de un encuentro a otro.
+      select: "Selecciona el encuentro al que quieres copiarlos:"
+      gathering: Encuentro
+      copy: Copiar

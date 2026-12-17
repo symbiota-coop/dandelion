@@ -1,0 +1,14 @@
+fr:
+  gatherings:
+    members:
+      search_members: Rechercher des membres
+      any: "%{label} (tous)"
+      details: Détails
+      pictures: Photos
+      dietary_requirements: Régimes alimentaires
+      add_member: Ajouter un membre
+      invitations_remaining:
+        one: "%{count} invitation restante"
+        other: "%{count} invitations restantes"
+      csv: CSV
+      no_dietary_requirements: Aucun régime alimentaire

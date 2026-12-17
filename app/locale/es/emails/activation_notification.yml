@@ -1,0 +1,6 @@
+es:
+  emails:
+    activation_notification:
+      welcome: ¡Te damos la bienvenida a Dandelion! Este mensaje confirma que acabas de activar tu cuenta.
+      privacy_html: <strong>Tu privacidad es importante para nosotros.</strong> Puedes <a href="%{url}">visitar la página de edición del perfil</a> para elegir lo que compartes, hacer tu perfil privado y visible solo para ti, o eliminar tu cuenta.
+      best_wishes_html: Un saludo,<br> Dandelion

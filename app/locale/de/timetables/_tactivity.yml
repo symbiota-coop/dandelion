@@ -1,0 +1,9 @@
+de:
+  timetables:
+    _tactivity:
+      by_html: von %{link}
+      comments:
+        one: "%{count} Kommentar"
+        other: "%{count} Kommentare"
+      unschedule_confirm: Möchten Sie diese Aktivität wirklich aus dem Programm nehmen?
+      unschedule: Aus dem Programm nehmen

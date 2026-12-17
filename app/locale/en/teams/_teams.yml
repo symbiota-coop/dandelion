@@ -1,0 +1,8 @@
+en:
+  teams:
+    _teams:
+      team: Team
+      members: Members
+      leave: Leave %{name}?
+      remove: Remove this person from %{name}?
+      none: n/a

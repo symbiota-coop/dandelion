@@ -1,0 +1,11 @@
+pt-PT:
+  events:
+    _locked:
+      duplicate_unlock_html: "Este evento é um duplicado de %{original}, atualmente visível apenas para os administradores do evento: faça as suas alterações, desmarque a caixa Bloqueado e guarde para o desbloquear."
+      duplicate_unlock_edit_html: "Este evento é um duplicado de %{original}, atualmente visível apenas para os administradores do evento: <a href=\"%{path}\">faça as suas alterações</a>, desmarque a caixa Bloqueado e guarde para o desbloquear."
+      duplicate_html: Este evento é um duplicado de %{original}. Faça aqui as suas alterações.
+      add_payment_details_html: Para receber pagamentos, tem de <a href="%{path}">adicionar os dados do Stripe ou de outro processador de pagamentos no separador Pagamentos da sua organização</a>.
+      locked_admin: Este evento está atualmente bloqueado e visível apenas para os administradores do evento.
+      unlock: Desmarque a caixa Bloqueado e guarde para o desbloquear.
+      edit_and_unlock_html: <a href="%{path}">Edite o evento</a>, desmarque a caixa Bloqueado e guarde para o desbloquear.
+      submitted: O evento foi submetido para revisão. Está atualmente bloqueado e visível apenas para os administradores do evento.

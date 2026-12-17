@@ -1,0 +1,6 @@
+pt-PT:
+  accounts:
+    delete:
+      only_admin: "É o único administrador destes encontros. Torne outra pessoa administradora de cada um, ou elimine-o, antes de eliminar a sua conta:"
+      instructions: Para remover completamente a sua conta, escreva o seu endereço de email (%{email}) na caixa abaixo e clique em 'Eliminar conta'.
+      delete_account: Eliminar conta

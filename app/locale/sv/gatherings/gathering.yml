@@ -1,0 +1,12 @@
+sv:
+  gatherings:
+    gathering:
+      welcome: Välkommen till %{name}!
+      online_now: Online nu
+      ago: "för %{time} sedan"
+      hidden_from_sidebar: Dold i sidofältet
+      showing_in_sidebar: Visas i sidofältet
+      copy: Kopiera
+      only_admin: "Du är den enda administratören: gör någon annan till administratör innan du lämnar"
+      leave: Lämna sammankomsten
+      leave_confirm: Är du säker på att du vill lämna sammankomsten?

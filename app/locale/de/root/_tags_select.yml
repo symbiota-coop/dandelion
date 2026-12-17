@@ -1,0 +1,5 @@
+de:
+  root:
+    _tags_select:
+      tags: Tags
+      hint: "Drücken Sie das Komma, um einen Tag hinzuzufügen, oder die Eingabetaste, um einen Vorschlag zu übernehmen. Das # ist nicht nötig"

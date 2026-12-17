@@ -1,0 +1,5 @@
+sv:
+  events:
+    waitlist:
+      search_waitlist: Sök i väntelistan
+      joined: Gick med

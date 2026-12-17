@@ -1,0 +1,7 @@
+es:
+  events:
+    _my_upcoming:
+      in_time: en %{time}
+      see_all: Ver todos tus eventos →
+      nothing_upcoming_html: No hay nada próximo. <a class="browse-events" href="/events">Explorar eventos</a>
+      nothing_upcoming_past_html: No hay nada próximo. <a class="browse-events" href="/events">Explorar eventos</a> o <a href="/events/my?tab=past">ver tus eventos pasados →</a>

@@ -1,0 +1,8 @@
+pt-PT:
+  events:
+    _awesome:
+      upcoming: Os seus próximos eventos
+      recommended: Recomendado para si
+      more_recommendations_html: Mais recomendações &rarr;
+      view_recommendations_html: Ver as suas recomendações personalizadas &rarr;
+      trending: Em destaque

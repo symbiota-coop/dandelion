@@ -1,0 +1,5 @@
+sv:
+  timetables:
+    _tactivity_form:
+      create: Skapa aktivitet
+      update: Uppdatera aktivitet

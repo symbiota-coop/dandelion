@@ -1,0 +1,22 @@
+sv:
+  events:
+    _success:
+      thanks: Tack för att du bokade %{name}!
+      view_confirmation: Visa bekräftelse
+      view_confirmation_and_tickets:
+        one: Visa bekräftelse och biljett
+        other: Visa bekräftelse och biljetter
+      sent_via_email: Vi har också skickat bekräftelsen via e-post. Om du inte ser något i din inkorg, kolla din skräppost.
+      for_someone_else_with_confirmation:
+        one: "Om du bokade biljetten åt någon annan får du gärna berätta för oss biljettinnehavarens namn och e-postadress, så att personen får beställningsbekräftelsen och får veta om viktiga uppdateringar om evenemanget (vi använder inte uppgifterna till något annat):"
+        other: "Om du bokade biljetter åt någon annan får du gärna berätta för oss biljettinnehavarnas namn och e-postadresser, så att de får beställningsbekräftelsen och får veta om viktiga uppdateringar om evenemanget (vi använder inte uppgifterna till något annat):"
+      for_someone_else:
+        one: "Om du bokade biljetten åt någon annan får du gärna berätta för oss biljettinnehavarens namn och e-postadress, så att personen får veta om viktiga uppdateringar om evenemanget (vi använder inte uppgifterna till något annat):"
+        other: "Om du bokade biljetter åt någon annan får du gärna berätta för oss biljettinnehavarnas namn och e-postadresser, så att de får veta om viktiga uppdateringar om evenemanget (vi använder inte uppgifterna till något annat):"
+      affiliate_html: <a href="%{link}">Här är din värvningslänk för det här evenemanget.</a> För varje beställning som görs via länken får du tillgodo till framtida evenemang motsvarande %{percentage}% av beställningens värde.
+      share_your_link: Dela din länk
+      add_to_calendar: Lägg till i kalendern
+      full_event: "Hela evenemanget:"
+      session: "Session %{number}:"
+      redirecting_html: Du skickas vidare till %{link}&hellip;
+      saved: "Sparat!"

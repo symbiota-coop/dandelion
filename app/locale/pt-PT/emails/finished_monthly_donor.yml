@@ -1,0 +1,4 @@
+pt-PT:
+  emails:
+    finished_monthly_donor:
+      stopped_html: "%{name} (<a href=\"mailto:%{email}\">%{email}</a>) deixou de fazer donativos a %{organisation}."

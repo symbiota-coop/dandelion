@@ -1,0 +1,7 @@
+de:
+  emails:
+    ticket_resale_previous_ticketholder:
+      resold_html: 'Ihr Ticket für <a href="%{event_url}">%{event_name}</a> wurde weiterverkauft.'
+      organiser_notified: "Der Veranstalter wurde benachrichtigt und wird Ihre Rückerstattung veranlassen."
+      gocardless: "Da Sie in GoCardless-Raten bezahlt haben, müssen auch bereits eingezogene Zahlungen erstattet und die verbleibenden Raten storniert werden."
+      refund_shortly: "Sie sollten in Kürze eine Rückerstattung erhalten."

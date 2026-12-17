@@ -1,0 +1,5 @@
+sv:
+  events:
+    _ticket_holder:
+      ordered_for: beställd för
+      deleted_account: (borttaget konto)

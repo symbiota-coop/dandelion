@@ -1,0 +1,7 @@
+en:
+  event_feedbacks:
+    _public:
+      show_extract: Show an extract
+      public_extract: Public extract
+      placeholder: Paste an extract here to show it publicly
+      save_extract: Save extract

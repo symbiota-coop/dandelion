@@ -1,0 +1,5 @@
+pt-PT:
+  rotas:
+    create_shift:
+      return_to: escala
+      title: Adicionar alguém a um turno

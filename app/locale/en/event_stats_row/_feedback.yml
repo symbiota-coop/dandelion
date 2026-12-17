@@ -1,0 +1,7 @@
+en:
+  event_stats_row:
+    _feedback:
+      responses:
+        one: "%{count} response"
+        other: "%{count} responses"
+      average_rating: Average rating %{rating}

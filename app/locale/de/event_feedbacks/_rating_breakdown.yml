@@ -1,0 +1,9 @@
+de:
+  event_feedbacks:
+    _rating_breakdown:
+      ratings:
+        one: "%{count} Bewertung"
+        other: "%{count} Bewertungen"
+      star_ratings:
+        one: "%{count} Bewertung mit %{stars} Sternen"
+        other: "%{count} Bewertungen mit %{stars} Sternen"

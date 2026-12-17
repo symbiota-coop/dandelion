@@ -1,0 +1,14 @@
+en:
+  events:
+    _waitlist:
+      sales_ended: Sales have ended for this event
+      sold_out: This event is sold out
+      missed_out: Missed out on tickets to %{name}?
+      happening_again_html: It's happening again on <a href="%{path}">%{date}</a>.
+      on_demand_html: There's also an <a href="%{path}">on-demand version</a> available.
+      join_if_date_fails_html: If that date doesn't work for you, <mark>join the waitlist and we'll let you know when tickets become available to this event or future events.</mark>
+      contact_html: You can <a href="mailto:%{email}">contact the event organiser</a> with any queries.
+      see_all_html: See all %{name}'s <a href="%{path}">upcoming events</a>
+      join_html: <mark>Join the waitlist and we'll let you know when tickets become available to this event or future events.</mark>
+      submit: Submit
+      confirm_not_robot: "Please confirm you are not a robot"

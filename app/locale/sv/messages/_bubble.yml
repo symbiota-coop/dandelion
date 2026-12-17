@@ -1,0 +1,4 @@
+sv:
+  messages:
+    _bubble:
+      read_html: <b>Läst</b> %{time}

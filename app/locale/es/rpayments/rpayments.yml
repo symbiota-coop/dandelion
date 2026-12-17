@@ -1,0 +1,9 @@
+es:
+  rpayments:
+    rpayments:
+      add: Añadir pago
+      add_title: Añadir pago
+      role: Rol
+      notes: Notas
+      logged: Registrado
+      by_html: por %{link}

@@ -1,0 +1,9 @@
+de:
+  mapplications:
+    _mapplication_row:
+      accepted: Angenommen!
+      paused_by: Pausiert von %{name}
+      accept: Annehmen
+      unpause: Fortsetzen
+      pause: Pausieren
+      confirm_delete: Sind Sie sicher, dass Sie diese Bewerbung löschen möchten?

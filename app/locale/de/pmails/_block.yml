@@ -1,0 +1,4 @@
+de:
+  pmails:
+    _block:
+      ago: "vor %{time}"

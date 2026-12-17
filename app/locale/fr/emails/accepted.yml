@@ -1,0 +1,4 @@
+fr:
+  emails:
+    accepted:
+      body_html: Vous avez été accepté dans l'activité %{activity} et pouvez désormais <a href="%{url}">réserver des billets pour les événements %{activity}</a>.

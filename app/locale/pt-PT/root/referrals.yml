@@ -1,0 +1,10 @@
+pt-PT:
+  root:
+    referrals:
+      copied: "Copiado!"
+      title: Recompensas por recomendação
+      intro: Vamos recompensá-lo por levar organizações a começar a usar o Dandelion!
+      share: Partilhe a sua ligação de recomendação abaixo e será automaticamente creditado como o referenciador (o motivo pelo qual uma organização aderiu ao Dandelion). Em alternativa, as novas organizações podem selecioná-lo manualmente como referenciador nas definições da organização, em "Tudo o resto".
+      your_link: A sua ligação de recomendação
+      copy: Copiar
+      reward_explainer: Quando uma organização tiver gerado %{reward} em donativos para o Dandelion, pode reclamar uma recompensa de %{reward}. Verá abaixo as organizações que o indicaram como referenciador, juntamente com uma barra de progresso até à recompensa.

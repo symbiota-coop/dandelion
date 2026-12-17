@@ -1,0 +1,11 @@
+en:
+  event_feedbacks:
+    _event_feedbacks_table:
+      csv: CSV
+      activity: Activity
+      rating: Rating
+      answers: Answers
+      response: Response
+      show_details: Show details
+      anonymous: Anonymous
+      delete_confirm: Are you sure you want to delete this feedback? It will disappear from admin pages, but remain visible as Removed on public pages.

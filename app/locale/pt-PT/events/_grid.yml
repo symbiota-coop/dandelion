@@ -1,0 +1,6 @@
+pt-PT:
+  events:
+    _grid:
+      no_events: Sem eventos
+      show_more: Mostrar mais
+      see_all_html: Ver todos os eventos <i class="bi bi-arrow-right"></i>

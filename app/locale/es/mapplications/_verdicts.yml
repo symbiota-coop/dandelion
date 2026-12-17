@@ -1,0 +1,17 @@
+es:
+  mapplications:
+    _verdicts:
+      propose: Proponer
+      unpropose: Retirar propuesta
+      support: Apoyar
+      unsupport: Retirar apoyo
+      proposers_count:
+        one: "%{count} proponente"
+        other: "%{count} proponentes"
+      supporters_count:
+        one: "%{count} apoyo"
+        other: "%{count} apoyos"
+      proposers_accepted_in: Proponentes aceptados en %{time}
+      explain_required: Explica tu decisión (obligatorio)
+      explain_optional: Explica tu decisión (opcional)
+      submit: Enviar

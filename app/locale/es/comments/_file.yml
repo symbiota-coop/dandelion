@@ -1,0 +1,7 @@
+es:
+  comments:
+    _file:
+      attached_image: Imagen adjunta
+      remove_file: Quitar archivo
+      remove_file_confirm: ¿Seguro que quieres quitar este archivo?
+      attach_file: Adjuntar un archivo

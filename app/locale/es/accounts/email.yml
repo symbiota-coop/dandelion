@@ -1,0 +1,9 @@
+es:
+  accounts:
+    email:
+      email_confirmed_html: Tu email es <strong>%{email}</strong> y está confirmado.
+      email_unconfirmed_html: Tu email es <strong>%{email}</strong>.
+      not_confirmed_html: 'Aún no está confirmado: <a data-method="post" href="/confirm_email">reenviar el email de confirmación</a>.'
+      new_email: Nuevo email
+      confirm_note: Enviaremos un enlace de confirmación a la nueva dirección.
+      change_email: Cambiar email

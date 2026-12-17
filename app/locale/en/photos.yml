@@ -1,8 +1,0 @@
-en:
-  photos:
-    _photo:
-      photo: Photo
-      delete_confirm: Are you sure you want to delete this image?
-    _photos:
-      add_photo: Add photo
-      add_a_photo: Add a photo

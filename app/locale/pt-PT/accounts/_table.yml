@@ -1,0 +1,9 @@
+pt-PT:
+  accounts:
+    _table:
+      phone: Telefone
+      website: Website
+      age: Idade
+      birthday: Aniversário
+      last_active: Última atividade
+      last_active_ago: "há %{time}"

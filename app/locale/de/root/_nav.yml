@@ -1,0 +1,15 @@
+de:
+  root:
+    _nav:
+      home: Startseite
+      daily: Dandelion Daily
+      create_organisation: Organisation erstellen
+      all_organisations: Alle Organisationen
+      private_sessions: Einzelsitzungen
+      create_gathering: Zusammenkunft erstellen
+      all_gatherings: Alle Zusammenkünfte
+      library: Bibliothek
+      docs: So nutzen Sie Dandelion
+      contact: Kontakt
+      updates: Neuigkeiten
+      donate: Spenden

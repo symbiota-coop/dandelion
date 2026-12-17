@@ -1,0 +1,9 @@
+sv:
+  docs:
+    _support:
+      ai_heading: Få ett snabbt svar från AI
+      answers_from_html: Svaren kommer från <a target="_blank" rel="noopener noreferrer" href="https://deepwiki.com/symbiota-coop/dandelion">vår DeepWiki</a>.
+      human_heading: Få svar från en människa
+      email_or_write_html: Du kan mejla oss på <a href="mailto:%{email}">%{email}</a> eller skriva i rutan nedan.
+      email_html: Du kan mejla oss på <a href="mailto:%{email}">%{email}</a>.
+      include_links: Ta gärna med länkar till relevanta evenemang.

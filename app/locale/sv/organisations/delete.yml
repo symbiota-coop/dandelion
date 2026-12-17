@@ -1,0 +1,6 @@
+sv:
+  organisations:
+    delete:
+      instructions: För att ta bort organisationen, skriv organisationens namn (%{name}) i rutan nedan och klicka på ”Ta bort organisation”.
+      name_label: Organisationens namn
+      submit: Ta bort organisation

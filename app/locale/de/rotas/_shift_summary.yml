@@ -1,0 +1,9 @@
+de:
+  rotas:
+    _shift_summary:
+      your_shifts: Ihre Schichten
+      points:
+        one: "%{number} Punkt"
+        other: "%{number} Punkte"
+      resign_confirm: Sich aus dieser Schicht austragen?
+      remove_confirm: Diese Person aus dieser Schicht entfernen?

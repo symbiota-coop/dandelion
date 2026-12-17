@@ -1,0 +1,8 @@
+fr:
+  events:
+    check_in_list:
+      search_tickets: Rechercher des billets
+      complete: Terminés
+      incomplete: Incomplets
+      discounted: Avec réduction
+      deleted: Supprimés

@@ -1,0 +1,6 @@
+fr:
+  teams:
+    build:
+      return_to_teams: équipes
+      return_to_team: équipe
+      create: Créer une équipe

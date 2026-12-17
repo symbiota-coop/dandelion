@@ -1,0 +1,9 @@
+fr:
+  mapplications:
+    pending:
+      search_applicants: Rechercher des candidats
+      details: Détails
+      pictures: Photos
+      view_paused:
+        one: Voir %{count} candidature en pause
+        other: Voir %{count} candidatures en pause

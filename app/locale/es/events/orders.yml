@@ -1,0 +1,9 @@
+es:
+  events:
+    orders:
+      search_orders: Buscar pedidos
+      complete: Completados
+      incomplete: Incompletos
+      discounted: Con descuento
+      deleted: Eliminados
+      create_a_ticket: Crear una entrada

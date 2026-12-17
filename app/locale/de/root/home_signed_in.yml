@@ -1,0 +1,7 @@
+de:
+  root:
+    home_signed_in:
+      your_upcoming: Ihre bevorstehenden Veranstaltungen
+      upcoming_birthdays: Bevorstehende Geburtstage
+      all_birthdays_html: <a href="/birthdays">Alle Geburtstage &rarr;</a>
+      ical_feed: iCal-Feed

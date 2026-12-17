@@ -1,0 +1,10 @@
+de:
+  root:
+    referrals:
+      copied: "Kopiert!"
+      title: Empfehlungsprämien
+      intro: Wir belohnen Sie dafür, dass Organisationen mit Dandelion beginnen!
+      share: Teilen Sie unten Ihren Empfehlungslink, und Sie werden automatisch als Empfehler eingetragen (als der Grund, warum eine Organisation zu Dandelion gekommen ist). Alternativ können neue Organisationen Sie in den Organisationseinstellungen unter „Alles andere“ manuell als Empfehler auswählen.
+      your_link: Ihr Empfehlungslink
+      copy: Kopieren
+      reward_explainer: Sobald eine Organisation Spenden in Höhe von %{reward} an Dandelion generiert hat, können Sie eine Prämie von %{reward} einfordern. Unten sehen Sie die Organisationen, die Sie als Empfehler angegeben haben, samt einem Fortschrittsbalken zur Prämie.

@@ -1,0 +1,7 @@
+es:
+  stats:
+    sentry_spans:
+      showing_html: "Mostrando %{spans} spans de Sentry en %{files} archivos."
+      op: Op
+      file: Archivo
+      line: Línea

@@ -1,0 +1,20 @@
+pt-PT:
+  stats:
+    traces:
+      title: Traces
+      intro_html: "Transações e os seus spans, guardados pelo <code>before_send_transaction</code> do Sentry."
+      transaction: Transação
+      all: Todas
+      xhr: XHR
+      yes_option: "Sim"
+      no_option: "Não"
+      at_least: Pelo menos (ms)
+      delete_old: Eliminar traces antigos
+      delete_before: Eliminar traces de commits anteriores a
+      delete_confirm: Eliminar todos os traces guardados por um commit anterior?
+      none: Ainda não há traces guardados
+      time: Tempo
+      duration: Duração
+      spans: Spans
+      commit: Commit
+      ms: "%{ms} ms"

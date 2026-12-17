@@ -1,0 +1,14 @@
+fr:
+  root:
+    _stats:
+      followers: Abonnés
+      ages: Âges
+      age: Âge
+      people_in_their: Personnes dans la tranche des %{decade} ans
+      people_in_their_chart: "Personnes dans la tranche des %{decade} ans"
+      unknown: Inconnu
+      genders: Genres
+      gender: Genre
+      women: Femmes
+      men: Hommes
+      other: Autre

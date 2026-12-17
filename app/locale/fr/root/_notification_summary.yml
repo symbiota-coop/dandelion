@@ -1,0 +1,4 @@
+fr:
+  root:
+    _notification_summary:
+      in_circle_html: dans <strong>%{name}</strong>

@@ -1,0 +1,13 @@
+de:
+  event_feedbacks:
+    _feedback_summary:
+      ai_generated_summary: KI-generierte Zusammenfassung ✨
+      generating: Feedback-Zusammenfassung wird erstellt…
+      failed: Die Feedback-Zusammenfassung konnte nicht erstellt werden ·
+      try_again: Erneut versuchen
+      refresh_summary: Feedback-Zusammenfassung aktualisieren
+      last_updated_html: Zuletzt aktualisiert %{time} ·
+      refresh: Aktualisieren
+      refresh_again: Erneut aktualisieren in %{time}
+      remove_confirm: Sind Sie sicher, dass Sie diese Feedback-Zusammenfassung entfernen möchten?
+      remove: Entfernen

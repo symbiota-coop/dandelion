@@ -1,0 +1,5 @@
+sv:
+  rotas:
+    create_shift:
+      return_to: schema
+      title: Lägg till någon i ett pass

@@ -1,0 +1,5 @@
+fr:
+  root:
+    _view_as:
+      view_as: Afficher en tant que
+      view: "Vue %{label}"

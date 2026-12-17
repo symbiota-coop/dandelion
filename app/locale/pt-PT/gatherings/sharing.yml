@@ -1,0 +1,10 @@
+pt-PT:
+  gatherings:
+    sharing:
+      lead: O que quer partilhar com %{name}?
+      privacy: As definições de privacidade do seu perfil aplicam-se sempre. Aqui pode partilhar mais apenas com este encontro.
+      open: Qualquer pessoa com a ligação pode aderir a este encontro, pelo que todos os membros podem incluir pessoas que não conhece.
+      no_one_else: Mais ninguém
+      profile_option: Apenas quem o seu perfil permite (%{level})
+      not_added_html: 'Ainda não adicionou: <a href="/accounts/edit">edite o seu perfil</a>'
+      location_note: Mostrada como uma área no mapa de membros, não a sua morada

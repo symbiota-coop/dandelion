@@ -1,0 +1,7 @@
+de:
+  events:
+    transfer_order:
+      return_to_event_html: "&larr; Zurück zur Veranstaltung"
+      transfer_order_of: Bestellung von %{name} übertragen
+      transfer_this_order: Diese Bestellung übertragen
+      no_other_events: Es gibt keine anderen bevorstehenden Veranstaltungen von %{name}, die Sie administrieren und auf die Sie sie übertragen könnten.

@@ -1,0 +1,5 @@
+pt-PT:
+  inventory:
+    build:
+      back_to: inventário
+      add_an_item: Adicionar um item

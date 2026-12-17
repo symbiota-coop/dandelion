@@ -1,0 +1,19 @@
+sv:
+  budget:
+    _budget:
+      projected_incomings: Beräknade intäkter
+      actual_incomings: Faktiska intäkter
+      projected_outgoings: Beräknade utgifter
+      actual_outgoings: Faktiska utgifter
+      item: Post
+      option_times_count: "%{name} x %{number}"
+      processed_via_dandelion: "(%{amount} hanterat via Dandelion)"
+      team: Team
+      budget: Budget
+      spent: Spenderat
+      list_expense: Registrera utgift
+      list_an_expense: Registrera en utgift
+      cost: Kostnad
+      paid_by: Betalat av
+      reimbursed: Ersatt?
+      reimbursed_aria: Ersatt

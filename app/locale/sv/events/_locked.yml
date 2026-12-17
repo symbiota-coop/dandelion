@@ -1,0 +1,11 @@
+sv:
+  events:
+    _locked:
+      duplicate_unlock_html: "Det här är en kopia av %{original} som just nu bara är synlig för evenemangets administratörer: gör dina ändringar, avmarkera sedan rutan Låst och spara för att låsa upp den."
+      duplicate_unlock_edit_html: "Det här är en kopia av %{original} som just nu bara är synlig för evenemangets administratörer: <a href=\"%{path}\">gör dina ändringar</a>, avmarkera sedan rutan Låst och spara för att låsa upp den."
+      duplicate_html: Det här är en kopia av %{original}. Gör dina ändringar här.
+      add_payment_details_html: Du måste <a href="%{path}">lägga till uppgifter för Stripe eller en annan betalningsleverantör på fliken Betalningar i din organisation</a> för att kunna ta emot betalningar.
+      locked_admin: Det här evenemanget är just nu låst och bara synligt för evenemangets administratörer.
+      unlock: Avmarkera rutan Låst och spara för att låsa upp det.
+      edit_and_unlock_html: <a href="%{path}">Redigera evenemanget</a>, avmarkera rutan Låst och spara för att låsa upp det.
+      submitted: Evenemanget har skickats in för granskning. Det är just nu låst och bara synligt för evenemangets administratörer.

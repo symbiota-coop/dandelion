@@ -1,0 +1,4 @@
+pt-PT:
+  rotas:
+    role:
+      return_to: escala

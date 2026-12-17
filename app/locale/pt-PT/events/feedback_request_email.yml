@@ -1,0 +1,4 @@
+pt-PT:
+  events:
+    feedback_request_email:
+      preview_title: Pré-visualização do email de pedido de feedback

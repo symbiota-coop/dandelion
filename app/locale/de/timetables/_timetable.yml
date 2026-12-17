@@ -1,0 +1,9 @@
+de:
+  timetables:
+    _timetable:
+      unscheduled: Nicht eingeplant
+      scheduled: Eingeplant
+      delete_space: Diesen Raum löschen?
+      delete_slot: Dieses Zeitfenster löschen?
+      new_space: Neuer Raum
+      new_slot: Neues Zeitfenster

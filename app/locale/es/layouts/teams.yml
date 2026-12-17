@@ -1,0 +1,8 @@
+es:
+  layouts:
+    teams:
+      team_members: Miembros del equipo
+      active_ago: Activo hace %{time}
+      leave_team: Salir del equipo
+      join: Unirse
+      edit_team: Editar equipo

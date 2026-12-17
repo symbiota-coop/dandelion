@@ -1,0 +1,9 @@
+es:
+  mapplications:
+    pending:
+      search_applicants: Buscar solicitantes
+      details: Detalles
+      pictures: Imágenes
+      view_paused:
+        one: Ver %{count} solicitud pausada
+        other: Ver %{count} solicitudes pausadas

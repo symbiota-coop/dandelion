@@ -1,0 +1,35 @@
+pt-PT:
+  events:
+    _orders_table:
+      csv: CSV
+      pdf: PDF
+      value: Valor
+      donation_to_dandelion: Donativo para o Dandelion
+      via: Via
+      answers: Respostas
+      clear_answers_confirm: Apagar as respostas de todas as encomendas deste evento, por motivos de privacidade dos dados? Esta ação não pode ser anulada.
+      updates_organisation: Novidades da organização?
+      updates_facilitator: Novidades do facilitador?
+      created_at: Criada em
+      deleted_at: Eliminada em
+      resend_feedback_confirm: Reenviar o email de feedback a todos os participantes elegíveis?
+      send_feedback_confirm: Enviar o email de feedback a todos os participantes elegíveis?
+      actions: Ações
+      deleted_account: (conta eliminada)
+      to_go: "faltam %{time}"
+      paid_to_html: "(%{amount} pagos a %{link})"
+      paid_to_sharer: "(%{amount} pagos ao parceiro de partilha de receitas)"
+      transferred: Transferida
+      credit_applied: "%{amount} de crédito aplicado"
+      discount_amount: "%{name}: %{amount}"
+      monthly_donor: "Doador mensal: %{percentage}"
+      timed_out: Expirada
+      incomplete: Esta pessoa está a concluir a encomenda. Se não a concluir em breve, a encomenda será removida.
+      deleted: Eliminada
+      via_modal: via janela modal
+      restore_and_complete: Restaurar e concluir
+      link_to_confirmation: Ligação para a confirmação da encomenda
+      resend_confirmation: Reenviar confirmação da encomenda
+      transfer: Transferir para outro evento
+      remove_and_refund: Remover e reembolsar encomenda
+      remove: Remover encomenda

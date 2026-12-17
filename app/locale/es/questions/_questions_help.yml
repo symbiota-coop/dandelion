@@ -1,0 +1,13 @@
+es:
+  questions:
+    _questions_help:
+      one_per_line: Una pregunta por línea
+      text_fields: "Campos de texto como: pregunta?"
+      checkboxes: "Casillas como: [pregunta?]"
+      multiple_checkboxes: "Varias casillas como: pregunta? [option1, option2, option3]"
+      select_fields: "Campos de selección como: pregunta? <option1, option2, option3>"
+      date_fields: "Campos de fecha como: {pregunta?}"
+      headers: "Encabezados como: # encabezado"
+      standard_text: "Texto normal como: - texto"
+      required: Termina una línea con un asterisco * para que la pregunta sea obligatoria
+      view_answers_html: Consulta las respuestas en la página de <a target="_blank" href="%{url}">pedidos</a>

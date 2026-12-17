@@ -1,0 +1,7 @@
+pt-PT:
+  root:
+    home_not_signed_in:
+      strapline_html: "Encontre e organize eventos %{word}<br>e encontros cocriados"
+      learn_html: <a href="/docs/events#creating-an-event">Veja o vídeo de 1 minuto</a> ou <a href="/docs/gatherings">saiba mais sobre os Encontros</a>
+      list_an_event: Publicar um evento
+      features: Funcionalidades

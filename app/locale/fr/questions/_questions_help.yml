@@ -1,0 +1,13 @@
+fr:
+  questions:
+    _questions_help:
+      one_per_line: Une question par ligne
+      text_fields: "Champs de texte comme : question ?"
+      checkboxes: "Cases à cocher comme : [question ?]"
+      multiple_checkboxes: "Cases à cocher multiples comme : question ? [option1, option2, option3]"
+      select_fields: "Listes déroulantes comme : question ? <option1, option2, option3>"
+      date_fields: "Champs de date comme : {question ?}"
+      headers: "Titres comme : # titre"
+      standard_text: "Texte simple comme : - texte"
+      required: Terminez une ligne par une étoile * pour rendre la question obligatoire
+      view_answers_html: Consultez les réponses sur la page <a target="_blank" href="%{url}">Commandes</a>

@@ -1,0 +1,4 @@
+pt-PT:
+  events:
+    reminder_email:
+      preview_title: Pré-visualização do email de lembrete

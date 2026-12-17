@@ -1,0 +1,16 @@
+pt-PT:
+  events:
+    event:
+      confirming_title: A confirmar o seu pagamento
+      confirming: Estamos a confirmar o seu pagamento...
+      confirming_with: Estamos a confirmar o seu pagamento com %{provider}...
+      takes_a_minute: "Isto demora normalmente um ou dois minutos, mas por vezes pode demorar mais. Pode fechar esta página: enviaremos o seu bilhete por email assim que o pagamento for confirmado."
+      book_via: Reservar através de %{host}
+      join_waitlist: Entrar na lista de espera
+      get_tickets: Obter bilhetes
+      dates:
+        one: "%{count} data"
+        other: "%{count} datas"
+      nice_one: "Muito bem!"
+      first_event: "Criou o seu primeiro evento 🎉"
+      admin_dropdown: "Aqui está o menu de administração do evento"

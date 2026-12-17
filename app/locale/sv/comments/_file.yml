@@ -1,0 +1,7 @@
+sv:
+  comments:
+    _file:
+      attached_image: Bifogad bild
+      remove_file: Ta bort fil
+      remove_file_confirm: Är du säker på att du vill ta bort den här filen?
+      attach_file: Bifoga en fil

@@ -1,0 +1,5 @@
+es:
+  organisations:
+    _event_manager:
+      admin: Administrador
+      event_manager: Gestor de eventos

@@ -1,0 +1,16 @@
+fr:
+  gatherings:
+    build:
+      next: Suivant
+      support: "Besoin d'aide ? Consultez la documentation"
+      tab_basics: Informations de base
+      tab_joining: Adhésion
+      tab_welcome: Accueil
+      tab_payments: Paiements
+      tab_features: Fonctionnalités
+      joining_questions_placeholder: "p. ex. Comment avez-vous entendu parler du rassemblement ?\nQuand prévoyez-vous d'arriver ?"
+      application_questions_placeholder: "p. ex. Comment avez-vous entendu parler du rassemblement ?\nPourquoi souhaitez-vous y participer ?"
+      payments_warning: Pour accepter des paiements, vous devez renseigner les informations d'au moins un prestataire de paiement.
+      stripe: Stripe
+      experimental: Expérimental
+      stripe_help_html: Vous ne savez pas où trouver vos clés API Stripe ? <a target="_blank" href="https://support.stripe.com/questions/locate-api-keys-in-the-dashboard">Consultez cette page d'aide sur le site de Stripe</a>

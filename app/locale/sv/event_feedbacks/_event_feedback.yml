@@ -1,0 +1,4 @@
+sv:
+  event_feedbacks:
+    _event_feedback:
+      replied: "%{name} svarade"

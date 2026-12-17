@@ -1,0 +1,10 @@
+pt-PT:
+  private_sessions:
+    _badges:
+      secret: Secreta
+      location_and_online: "%{location} e online"
+      in_person_and_online: Presencial e online
+      online: Online
+      vouched_by:
+        one: Recomendada por %{count} pessoa
+        other: Recomendada por %{count} pessoas

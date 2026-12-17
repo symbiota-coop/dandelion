@@ -1,0 +1,8 @@
+sv:
+  events:
+    _awesome:
+      upcoming: Dina kommande evenemang
+      recommended: Rekommenderat för dig
+      more_recommendations_html: Fler rekommendationer &rarr;
+      view_recommendations_html: Visa dina personliga rekommendationer &rarr;
+      trending: Populärt just nu

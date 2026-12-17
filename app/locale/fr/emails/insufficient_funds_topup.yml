@@ -1,0 +1,6 @@
+fr:
+  emails:
+    insufficient_funds_topup:
+      declined: Nous avons essayé de recharger automatiquement la contribution pour %{organisation} avec votre carte enregistrée, mais le paiement a été refusé en raison de fonds insuffisants.
+      retry_html: Nous réessaierons demain, au cas où il s'agirait d'un problème temporaire. Vous pouvez aussi <a href="%{url}">consulter votre page de contribution</a> pour mettre à jour votre moyen de paiement.
+      thanks: Merci de soutenir Dandelion !

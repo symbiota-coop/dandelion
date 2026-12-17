@@ -1,0 +1,7 @@
+sv:
+  event_stats_row:
+    _name:
+      locked: Låst
+      secret: Hemlig
+      monthly_donors_only: Endast månadsgivare
+      co_host: Medvärd

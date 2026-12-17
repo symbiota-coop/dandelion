@@ -1,0 +1,9 @@
+en:
+  rotas:
+    rota:
+      add_someone: Add someone to a shift
+      edit: Edit rota
+      reorder: Reorder
+      export_csv: Export as CSV
+      roles: Roles
+      slots: Slots

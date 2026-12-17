@@ -1,0 +1,6 @@
+sv:
+  comments:
+    _read_receipts:
+      read_this:
+        one: "%{count} person har läst det här"
+        other: "%{count} personer har läst det här"

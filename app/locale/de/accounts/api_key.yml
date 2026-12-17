@@ -1,0 +1,14 @@
+de:
+  accounts:
+    api_key:
+      api_key: API-Schlüssel
+      api_key_intro_html: 'Ihr API-Schlüssel verbindet Dandelion mit <a href="/docs/integrations">Zapier und KI-Assistenten</a>. Jeder, der ihn hat, kann in Ihrem Namen handeln, also halten Sie ihn geheim. Falls jemand anderes ihn haben könnte, ersetzen Sie ihn: Alles, was den alten verwendet, funktioniert nicht mehr, bis Sie den neuen eingeben.'
+      replace_api_key_confirm: Ihren API-Schlüssel ersetzen? Alles, was den alten verwendet, funktioniert nicht mehr.
+      replace_api_key: API-Schlüssel ersetzen
+      calendar_key: Kalenderschlüssel
+      calendar_key_intro_html: 'Ihr Kalenderschlüssel steckt in den Links zu Ihren Kalender-Feeds, etwa <a href="/events/my">Ihre Veranstaltungen</a> und <a href="/birthdays">Geburtstage</a>, damit Kalender-Apps sie anzeigen können. Jeder, der ihn hat, kann diese Feeds sehen. Falls jemand anderes ihn haben könnte, ersetzen Sie ihn: Kalender, die Ihre Feeds abonniert haben, müssen erneut abonnieren.'
+      subscribe: "Um in einer Kalender-App zu abonnieren, fügen Sie einen dieser Links hinzu:"
+      your_events: Ihre Veranstaltungen
+      birthdays: Geburtstage
+      replace_calendar_key_confirm: Ihren Kalenderschlüssel ersetzen? Kalender, die Ihre Feeds abonniert haben, müssen erneut abonnieren.
+      replace_calendar_key: Kalenderschlüssel ersetzen

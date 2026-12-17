@@ -1,0 +1,9 @@
+de:
+  discount_codes:
+    discount_codes:
+      create: Rabattcode erstellen
+      code: Code
+      uses: Verwendungen
+      term: Gilt nur für Tickets, die den Begriff enthalten
+      created_by: Erstellt von
+      used_up: Aufgebraucht

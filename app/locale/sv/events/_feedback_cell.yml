@@ -1,0 +1,6 @@
+sv:
+  events:
+    _feedback_cell:
+      unsubscribed: Har avregistrerat sig från feedbackmejl
+      resend: Skicka feedbackmejlet igen
+      send: Skicka feedbackmejl

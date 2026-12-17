@@ -1,0 +1,4 @@
+pt-PT:
+  organisations:
+    banned_emails:
+      intro: Impeça os seguintes endereços de email de comprar bilhetes para os seus eventos. Um endereço de email por linha.

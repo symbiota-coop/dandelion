@@ -1,0 +1,10 @@
+de:
+  root:
+    _nav_profile:
+      view_profile: Profil ansehen
+      edit_profile: Profil bearbeiten
+      facilitator_feedback: Facilitator-Feedback
+      referrals: Empfehlungen
+      notifications: Benachrichtigungen
+      monthly_contribution: Monatlicher Beitrag
+      sign_out: Abmelden

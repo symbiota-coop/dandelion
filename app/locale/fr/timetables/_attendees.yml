@@ -1,0 +1,12 @@
+fr:
+  timetables:
+    _attendees:
+      you: Vous êtes intéressé
+      you_and_others:
+        one: Vous et %{count} autre personne intéressée
+        other: Vous et %{count} autres personnes intéressées
+      people:
+        one: "%{count} personne intéressée"
+        other: "%{count} personnes intéressées"
+      no_longer: Plus intéressé
+      interested: Intéressé

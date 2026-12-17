@@ -1,0 +1,12 @@
+pt-PT:
+  organisations:
+    _activities:
+      create: Criar uma atividade
+      show_inactive:
+        one: Mostrar %{count} atividade inativa
+        other: Mostrar %{count} atividades inativas
+      inactive: Atividades inativas
+      show_locked:
+        one: Mostrar %{count} atividade bloqueada
+        other: Mostrar %{count} atividades bloqueadas
+      locked: Atividades bloqueadas

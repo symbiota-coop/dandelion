@@ -1,0 +1,11 @@
+fr:
+  events:
+    tickets:
+      search_tickets: Rechercher des billets
+      complete: Terminés
+      incomplete: Incomplets
+      discounted: Avec réduction
+      deleted: Supprimés
+      create_a_ticket: Créer un billet
+      create_a_ticket_title: Créer un billet
+      view_answers_html: Consultez les réponses aux questions de réservation sur la page <a href="%{path}">Commandes</a>

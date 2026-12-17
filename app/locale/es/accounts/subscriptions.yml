@@ -1,0 +1,15 @@
+es:
+  accounts:
+    subscriptions:
+      save_preferences: Guardar preferencias
+      following: Siguiendo
+      filter_by_name: Filtrar por nombre
+      activities:
+        one: "%{count} actividad"
+        other: "%{count} actividades"
+      local_groups:
+        one: "%{count} grupo local"
+        other: "%{count} grupos locales"
+      teams:
+        one: "%{count} equipo"
+        other: "%{count} equipos"

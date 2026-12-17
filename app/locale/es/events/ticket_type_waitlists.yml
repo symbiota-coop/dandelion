@@ -1,0 +1,6 @@
+es:
+  events:
+    ticket_type_waitlists:
+      search_waitlists: Buscar en las listas de espera de tipos de entrada
+      ticket_type: Tipo de entrada
+      joined: Fecha de alta

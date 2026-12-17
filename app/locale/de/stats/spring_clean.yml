@@ -1,0 +1,10 @@
+de:
+  stats:
+    spring_clean:
+      title: Frühjahrsputz
+      intro: Organisationen und Zusammenkünfte, die verlassen wirken, die ältesten zuerst, zum Löschen auf ihren eigenen Seiten. Hier wird nichts gelöscht.
+      organisations_description: Über ein Jahr alt, ohne Bild, nur mit dem Follower, der sie erstellt hat, und ohne Veranstaltungen, Aktivitäten, Lokalgruppen, Mailings oder sonstige Inhalte
+      gatherings_description: Gelistet und über einen Monat alt, nur mit dem Mitglied, das sie erstellt hat, und ohne Optionen, Programme, Dienstpläne, Zahlungen oder sonstige Inhalte außer ihren Teams
+      none: Keine
+      created_by: Erstellt von
+      created: Erstellt

@@ -1,0 +1,6 @@
+sv:
+  accounts:
+    _minimal_subscribe:
+      location: Plats (postnummer fungerar bäst)
+      subscribe: Prenumerera
+      confirm_not_robot: "Bekräfta att du inte är en robot"

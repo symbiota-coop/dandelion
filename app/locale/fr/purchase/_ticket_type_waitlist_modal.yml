@@ -1,0 +1,6 @@
+fr:
+  purchase:
+    _ticket_type_waitlist_modal:
+      title: Rejoindre la liste d'attente
+      cancel: Annuler
+      join_waitlist: Rejoindre la liste d'attente

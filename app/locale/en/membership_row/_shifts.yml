@@ -1,0 +1,6 @@
+en:
+  membership_row:
+    _shifts:
+      shift_points:
+        one: "%{points}/%{required} shift point"
+        other: "%{points}/%{required} shift points"

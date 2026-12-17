@@ -1,0 +1,7 @@
+fr:
+  event_stats_row:
+    _feedback:
+      responses:
+        one: "%{count} réponse"
+        other: "%{count} réponses"
+      average_rating: Note moyenne %{rating}

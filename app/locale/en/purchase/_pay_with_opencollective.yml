@@ -1,0 +1,5 @@
+en:
+  purchase:
+    _pay_with_opencollective:
+      title: Pay with Open Collective
+      looking: Looking for your transaction...

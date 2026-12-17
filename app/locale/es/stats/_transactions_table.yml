@@ -1,0 +1,7 @@
+es:
+  stats:
+    _transactions_table:
+      first_of: "10 de %{total}"
+      count: Recuento
+      total: Total
+      xhr: XHR

@@ -1,0 +1,6 @@
+en:
+  accounts:
+    delete:
+      only_admin: "You're the only admin of these gatherings. Make someone else an admin of each, or delete it, before you delete your account:"
+      instructions: To completely remove your account, type your email address (%{email}) into the box below and click 'Delete account'.
+      delete_account: Delete account

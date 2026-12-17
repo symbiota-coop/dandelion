@@ -1,0 +1,8 @@
+sv:
+  organisations:
+    payments:
+      _patreon:
+        title: Patreon
+        setup_html: Gå till <a href="https://www.patreon.com/portal/registration/register-clients">Clients &amp; API Keys</a> i Patreons utvecklarportal, skapa en klient (ange %{base_uri} som <code>Redirect URIs</code>) och kopiera dess <code>Client ID</code>, <code>Client Secret</code> och <code>Creator's Refresh Token</code>.
+        nightly: Varje natt registrerar Dandelion personer med aktiva Patreon-löften som månatliga givare.
+        sync_failed: "Den senaste Patreon-synkningen misslyckades: %{error}"

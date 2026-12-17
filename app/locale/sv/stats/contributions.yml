@@ -1,0 +1,12 @@
+sv:
+  stats:
+    contributions:
+      legacy_total: Tidigare total
+      total: Total
+      this_month: Denna månad
+      projected: Beräknat %{amount}
+      three_month_average: Genomsnitt för 3 månader
+      complete_months_only: Endast fullständiga månader
+      best_month: Bästa månad
+      last_refreshed_html: Senast uppdaterad %{time}
+      no_data: Inga månatliga bidragsdata har beräknats ännu

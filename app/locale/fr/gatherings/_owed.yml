@@ -1,0 +1,8 @@
+fr:
+  gatherings:
+    _owed:
+      owe: "Vous devez %{owed}. (Vous avez payé %{paid} sur une contribution demandée de %{requested}.)"
+      pay_with: Payer avec %{chain}
+      qr: "ou utilisez ce code QR avec Valora :"
+      manual: Vous effectuez une transaction manuelle ? Il sera plus facile de coller ces informations si vous cliquez d'abord sur « Agrandir la vue ».
+      looking: Recherche de votre transaction…

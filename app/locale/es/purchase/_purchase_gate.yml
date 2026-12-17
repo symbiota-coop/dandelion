@@ -1,0 +1,10 @@
+es:
+  purchase:
+    _purchase_gate:
+      select_tickets: Seleccionar entradas
+      monthly_donors_html: Debes ser donante mensual de %{link} para reservar entradas para este evento.
+      monthly_donors_signed_out_html: Debes haber iniciado sesión y ser donante mensual de %{link} para reservar entradas para este evento.
+      members_only_html: Debes ser miembro de la actividad %{link} para reservar entradas para este evento.
+      members_only_signed_out_html: Debes haber iniciado sesión y ser miembro de la actividad %{link} para reservar entradas para este evento.
+      become_a_member: Hacerme miembro
+      apply: Solicitar

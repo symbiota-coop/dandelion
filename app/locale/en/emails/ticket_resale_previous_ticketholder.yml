@@ -1,0 +1,7 @@
+en:
+  emails:
+    ticket_resale_previous_ticketholder:
+      resold_html: 'Your ticket to <a href="%{event_url}">%{event_name}</a> was resold.'
+      organiser_notified: "The organiser has been notified and will process your refund."
+      gocardless: "Because you paid by GoCardless instalments, they will also need to refund any payments already collected and cancel remaining instalments."
+      refund_shortly: "You should receive a refund shortly."

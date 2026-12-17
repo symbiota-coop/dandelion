@@ -1,0 +1,7 @@
+sv:
+  event_feedbacks:
+    _response:
+      respond: Svara
+      placeholder: "%{name}s offentliga svar på den här feedbacken"
+      organiser: Arrangören
+      send: Skicka

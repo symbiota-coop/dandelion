@@ -1,0 +1,4 @@
+sv:
+  event_feedbacks:
+    _stars:
+      out_of_5: "%{rating} av 5"

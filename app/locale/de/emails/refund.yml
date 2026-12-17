@@ -1,0 +1,6 @@
+de:
+  emails:
+    refund:
+      logo_alt: Dandelion
+      issued_html: Eine Rückerstattung von %{amount} für <a href="%{url}">%{event}</a> wurde über %{provider} veranlasst. Es kann einige Tage dauern, bis sie auf Ihrem Kontoauszug erscheint.
+      view_event: Veranstaltung ansehen

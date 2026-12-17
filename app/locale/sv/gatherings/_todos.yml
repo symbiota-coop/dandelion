@@ -1,0 +1,14 @@
+sv:
+  gatherings:
+    _todos:
+      your_options: Dina alternativ
+      choose_and_pay: Välj och betala
+      your_teams: Dina team
+      join_teams: Gå med i team
+      what_you_share: Vad du delar
+      nothing_shared: Inget utöver din profil
+      shared_with_admins: "%{detail} (administratörer)"
+      shared_with_everyone: "%{detail} (alla)"
+      choose_what_you_share: Välj vad du delar
+      your_shifts: Dina pass
+      sign_up_to_shifts: Anmäl dig till pass

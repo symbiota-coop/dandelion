@@ -1,0 +1,9 @@
+sv:
+  membership_row:
+    _actions:
+      only_admin_hint: Gör någon annan till administratör innan du tar bort administratörsrollen eller tar bort personen
+      only_admin: Enda administratören
+      unadmin: Ta bort som administratör
+      make_admin: Gör till administratör
+      confirm_remove: Är du säker på att du vill ta bort den här personen från sammankomsten?
+      remove: Ta bort

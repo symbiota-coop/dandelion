@@ -1,0 +1,8 @@
+fr:
+  layouts:
+    teams:
+      team_members: Membres de l'équipe
+      active_ago: Actif il y a %{time}
+      leave_team: Quitter l'équipe
+      join: Rejoindre
+      edit_team: Modifier l'équipe

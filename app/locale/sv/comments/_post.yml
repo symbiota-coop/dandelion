@@ -1,0 +1,6 @@
+sv:
+  comments:
+    _post:
+      notifications_on: E-postaviseringar på; klicka för att stänga av
+      notifications_off: E-postaviseringar av; klicka för att slå på
+      send_comment: Skicka kommentar

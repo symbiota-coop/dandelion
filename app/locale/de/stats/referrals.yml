@@ -1,0 +1,10 @@
+de:
+  stats:
+    referrals:
+      title: Empfehlungen
+      referrer: Empfehlender
+      referred: Empfohlen
+      revenue: Umsatz
+      reward: Belohnung
+      claimed_by_html: "Beansprucht von %{link}"
+      claimable: Beanspruchbar

@@ -1,0 +1,6 @@
+de:
+  organisations:
+    payments:
+      _paypal:
+        title: PayPal
+        setup_html: Erstellen Sie im <a href="https://developer.paypal.com/dashboard/applications/live">PayPal Developer Dashboard</a> unter <code>Apps &amp; Credentials</code> eine App und kopieren Sie die Live-Client-ID und das Secret.

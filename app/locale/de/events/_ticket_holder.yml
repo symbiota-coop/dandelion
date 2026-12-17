@@ -1,0 +1,5 @@
+de:
+  events:
+    _ticket_holder:
+      ordered_for: bestellt für
+      deleted_account: (gelöschtes Konto)

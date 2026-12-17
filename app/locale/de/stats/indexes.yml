@@ -1,0 +1,25 @@
+de:
+  stats:
+    indexes:
+      title: Indizes
+      description_html: "Jeder Index, mit der Anzahl, wie oft Abfragen ihn seit dem letzten Neustart des Servers verwendet haben (<code>$indexStats</code>, gezählt auf dem antwortenden Knoten). Ein Index, den keine Abfrage verwendet hat, kostet Speicherplatz und verlangsamt Schreibvorgänge. Prüfen Sie ihn aber über einen ausreichend langen Zeitraum, bevor Sie ihn über die Konsole löschen. Nur Indizes, die gelöscht werden könnten, zählen als ungenutzt: nicht TTL-Indizes, die der TTL-Monitor von MongoDB statt Abfragen verwendet, nicht eindeutige Indizes, die beim Schreiben Duplikate verweigern (was nicht als Verwendung zählt), und nicht die als beizubehalten markierten, ohne die Abfragen nicht mehr funktionieren würden."
+      unused_only: Nur ungenutzte
+      ttl_only: Nur TTL
+      count:
+        one: "%{count} Index"
+        other: "%{count} Indizes"
+      none_unused: Keine ungenutzt
+      unused_summary:
+        one: "%{count} ungenutzter Index, %{size}"
+        other: "%{count} ungenutzte Indizes, %{size}"
+      collection: Collection
+      index: Index
+      key: Schlüssel
+      options: Optionen
+      size: Größe
+      uses: Verwendungen
+      since: Seit
+      keep: Beibehalten
+      unused: Ungenutzt
+      unique: "Eindeutig"
+      ttl: "TTL: %{duration}"

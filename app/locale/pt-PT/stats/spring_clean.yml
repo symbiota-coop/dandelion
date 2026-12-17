@@ -1,0 +1,10 @@
+pt-PT:
+  stats:
+    spring_clean:
+      title: Limpeza de primavera
+      intro: Organizações e encontros que parecem abandonados, os mais antigos primeiro, para eliminar a partir das suas próprias páginas. Nada é eliminado aqui.
+      organisations_description: Com mais de um ano, sem imagem, apenas com o seguidor que a criou e sem eventos, atividades, grupos locais, envios de email nem qualquer outra coisa
+      gatherings_description: Listados e com mais de um mês, apenas com o membro que o criou e sem opções, horários, escalas, pagamentos nem qualquer outra coisa além das suas equipas
+      none: Nenhum
+      created_by: Criado por
+      created: Criado

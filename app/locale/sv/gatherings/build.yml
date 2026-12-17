@@ -1,0 +1,16 @@
+sv:
+  gatherings:
+    build:
+      next: Nästa
+      support: Behöver du hjälp? Läs dokumentationen
+      tab_basics: Grunder
+      tab_joining: Att gå med
+      tab_welcome: Välkomst
+      tab_payments: Betalningar
+      tab_features: Funktioner
+      joining_questions_placeholder: "t.ex. Hur hörde du talas om sammankomsten?\nNär planerar du att komma?"
+      application_questions_placeholder: "t.ex. Hur hörde du talas om sammankomsten?\nVarför vill du delta?"
+      payments_warning: För att ta emot betalningar måste du lägga till uppgifter för minst en betalningsleverantör.
+      stripe: Stripe
+      experimental: Experimentell
+      stripe_help_html: Vet du inte var du hittar dina Stripe API-nycklar? <a target="_blank" href="https://support.stripe.com/questions/locate-api-keys-in-the-dashboard">Läs den här hjälpsidan på Stripes webbplats</a>

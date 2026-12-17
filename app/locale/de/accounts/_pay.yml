@@ -1,0 +1,13 @@
+de:
+  accounts:
+    _pay:
+      intro_html: Dandelion funktioniert nach dem Prinzip einer Spenden- und Geschenkökonomie.<br><span class="highlight">Wir sind auf Ihre Großzügigkeit angewiesen.</span>
+      thanks_html: Danke für Ihren Beitrag vor %{time}.<br>Unterstützen Sie uns erneut, damit wir werbefrei bleiben können?
+      chip_in: Unterstützen Sie uns, damit wir werbefrei bleiben können?
+      monthly: "Monatlichen Beitrag leisten:"
+      seed: Samen 🌱
+      butterfly: Schmetterling 🦋
+      bee: Biene 🐝
+      or_one_off: "oder einmalig spenden:"
+      one_off: "Einmalig spenden:"
+      contribute_via_card: Per Karte beitragen

@@ -1,0 +1,12 @@
+pt-PT:
+  emails:
+    first_event:
+      body: |-
+        Olá %recipient.firstname%,
+
+        Parabéns por ter listado o seu primeiro evento no Dandelion! 🎉
+
+        Se tiver alguma dúvida sobre a plataforma, não hesite em responder a este email ☺️
+
+        Com os melhores cumprimentos,
+        Stephen e a equipa do Dandelion

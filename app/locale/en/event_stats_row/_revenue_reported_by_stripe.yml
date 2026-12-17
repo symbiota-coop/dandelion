@@ -1,0 +1,12 @@
+en:
+  event_stats_row:
+    _revenue_reported_by_stripe:
+      from_charges_html: '%{amount} from <a href="%{path}">%{charges}</a>'
+      from_charges_highlighted_html: '%{amount} from <a class="text-white fw-bold" href="%{path}">%{charges}</a>'
+      charges:
+        one: "%{count} charge"
+        other: "%{count} charges"
+      transferred_charges:
+        one: "%{count} transferred charge"
+        other: "%{count} transferred charges"
+      adjustment: "%{amount} adjustment"

@@ -1,0 +1,7 @@
+pt-PT:
+  emails:
+    ticket_resale_previous_ticketholder:
+      resold_html: 'O seu bilhete para <a href="%{event_url}">%{event_name}</a> foi revendido.'
+      organiser_notified: "O organizador foi notificado e irá processar o seu reembolso."
+      gocardless: "Como pagou em prestações através do GoCardless, também será necessário reembolsar os pagamentos já cobrados e cancelar as prestações restantes."
+      refund_shortly: "Deverá receber o reembolso em breve."

@@ -1,0 +1,7 @@
+sv:
+  stats:
+    routes:
+      method: Metod
+      loc: LOC
+      file: Fil
+      lines: Rader

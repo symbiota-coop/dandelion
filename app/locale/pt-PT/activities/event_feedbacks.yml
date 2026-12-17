@@ -1,0 +1,6 @@
+pt-PT:
+  activities:
+    event_feedbacks:
+      from_ratings:
+        one: "/5 de %{count} avaliação"
+        other: "/5 de %{count} avaliações"

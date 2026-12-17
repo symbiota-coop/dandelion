@@ -1,0 +1,11 @@
+en:
+  events:
+    _locked:
+      duplicate_unlock_html: "This is a duplicate of %{original}, currently visible to event admins only: make your edits, then uncheck the Locked checkbox and save to unlock it."
+      duplicate_unlock_edit_html: "This is a duplicate of %{original}, currently visible to event admins only: <a href=\"%{path}\">make your edits</a>, then uncheck the Locked checkbox and save to unlock it."
+      duplicate_html: This is a duplicate of %{original}. Make your edits here.
+      add_payment_details_html: You must <a href="%{path}">add details for Stripe or another payment processor in the Payments tab of your organisation</a> to take payments.
+      locked_admin: This event is currently locked and visible to event admins only.
+      unlock: Uncheck the Locked checkbox and save to unlock it.
+      edit_and_unlock_html: <a href="%{path}">Edit the event</a>, uncheck the Locked checkbox and save to unlock it.
+      submitted: The event has been submitted for review. It's currently locked and visible to event admins only.

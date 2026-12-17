@@ -1,0 +1,11 @@
+pt-PT:
+  events:
+    check_in:
+      loading_video: "A carregar vídeo…"
+      no_video: 🎥 Não foi possível aceder à transmissão de vídeo (verifique se tem uma webcam ativada)
+      no_qr: Nenhum código QR detetado.
+      ticket_id: 'ID do bilhete:'
+      assistants_html: Os assistentes podem fazer o check-in dos participantes em <a href="%{url}">%{url}</a>
+      checked_in: "Check-in feito: %{name} %{code} ✅"
+      ticket_not_found: "ID do bilhete não encontrado ⚠️"
+      already_checked_in: "Check-in já feito ⛔️"

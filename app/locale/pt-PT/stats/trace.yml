@@ -1,0 +1,14 @@
+pt-PT:
+  stats:
+    trace:
+      back: Traces
+      xhr: XHR
+      ms: "%{ms} ms"
+      no_spans: Sem spans
+      op: Op
+      spans: Spans
+      self_time: Tempo próprio
+      self_time_tooltip: "O tempo do span menos o dos seus filhos"
+      span: Span
+      time: Tempo
+      start: Início

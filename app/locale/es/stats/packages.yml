@@ -1,0 +1,7 @@
+es:
+  stats:
+    packages:
+      gems: Gems
+      frontend: Frontend
+      npm: Linters y servidores MCP
+      actions: GitHub Actions

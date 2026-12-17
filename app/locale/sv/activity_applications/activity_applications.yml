@@ -1,0 +1,24 @@
+sv:
+  activity_applications:
+    activity_applications:
+      applications_between: Ansökningar mellan
+      and: och
+      name_email: Namn/e-post
+      genders:
+        all: Alla
+        woman: Kvinna
+        man: Man
+        other: Annat
+      status: Status
+      all: Alla
+      name_with_count: "%{name} (%{number})"
+      processed_by: Hanterad av
+      min_word_count: Minsta antal ord
+      max_word_count: Största antal ord
+      photo: Foto
+      application_date: Ansökningsdatum
+      word_count: Antal ord
+      download_csv: Ladda ner CSV
+      show_map: Visa karta
+      via: via %{via}
+      statused: av %{name} den %{date}

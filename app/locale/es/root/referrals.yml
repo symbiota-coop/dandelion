@@ -1,0 +1,10 @@
+es:
+  root:
+    referrals:
+      copied: "¡Copiado!"
+      title: Recompensas por recomendación
+      intro: ¡Te recompensaremos por conseguir que organizaciones empiecen a usar Dandelion!
+      share: Comparte tu enlace de recomendación a continuación y se te acreditará automáticamente como quien recomienda (el motivo por el que una organización se unió a Dandelion). También puedes pedir a las nuevas organizaciones que te seleccionen manualmente como su recomendador en los ajustes de la organización, en «Todo lo demás».
+      your_link: Tu enlace de recomendación
+      copy: Copiar
+      reward_explainer: Cuando una organización haya generado %{reward} en donaciones a Dandelion, podrás reclamar una recompensa de %{reward}. Abajo verás las organizaciones que te han indicado como su recomendador, con una barra de progreso hacia la recompensa.

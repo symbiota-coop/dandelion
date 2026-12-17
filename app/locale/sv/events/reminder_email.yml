@@ -1,0 +1,4 @@
+sv:
+  events:
+    reminder_email:
+      preview_title: Förhandsgranskning av påminnelsemejlet

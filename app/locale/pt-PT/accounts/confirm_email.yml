@@ -1,0 +1,7 @@
+pt-PT:
+  accounts:
+    confirm_email:
+      signed_out: "Terminámos a sessão nos outros navegadores, porque o endereço de email desta conta ainda não foi confirmado. Se outra pessoa puder ter criado esta conta, confirme o seu endereço de email: isso também substitui a palavra-passe e desliga quaisquer contas, como a Google, que estivessem ligadas anteriormente, para que não possam voltar a iniciar sessão."
+      confirm_html: Confirma que <strong>%{email}</strong> é o seu endereço de email?
+      confirm_button: Confirmar o meu endereço de email
+      not_now: Agora não

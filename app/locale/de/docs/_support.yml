@@ -1,0 +1,9 @@
+de:
+  docs:
+    _support:
+      ai_heading: Sofort eine Antwort von der KI erhalten
+      answers_from_html: Die Antworten stammen von <a target="_blank" rel="noopener noreferrer" href="https://deepwiki.com/symbiota-coop/dandelion">unserem DeepWiki</a>.
+      human_heading: Eine Antwort von einem Menschen erhalten
+      email_or_write_html: Sie können uns eine E-Mail an <a href="mailto:%{email}">%{email}</a> schreiben oder das Feld unten verwenden.
+      email_html: Sie können uns eine E-Mail an <a href="mailto:%{email}">%{email}</a> schreiben.
+      include_links: Bitte fügen Sie Links zu den betreffenden Veranstaltungen bei.

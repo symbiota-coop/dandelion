@@ -1,0 +1,6 @@
+fr:
+  accounts:
+    _new:
+      sign_in: Déjà membre ? Connectez-vous
+      sign_up_with: S'inscrire avec
+      confirm_not_robot: "Veuillez confirmer que vous n'êtes pas un robot"

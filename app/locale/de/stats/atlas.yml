@@ -1,0 +1,5 @@
+de:
+  stats:
+    atlas:
+      title: Atlas
+      description_html: "CI läuft auf einfachem MongoDB, und Entwicklung und Tests suchen mit Regex. Diese Prüfungen testen daher die Funktionen, die nur Atlas hat, auf dieser Datenbank: den Atlas-Search-Index jedes durchsuchbaren Modells sowie Suchen über <code>Searchable</code> nach einem aktuellen Datensatz per ganzem Wort, per Wortanfang (Autocomplete) und mit seinem Embedding (<code>$vectorSearch</code> mit <code>$rankFusion</code>), und dass die E-Mail-Adresse eines Kontos, oder der Teil ab dem @, es nur für diejenigen findet, die E-Mail-Adressen sehen dürfen."

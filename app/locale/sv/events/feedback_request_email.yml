@@ -1,0 +1,4 @@
+sv:
+  events:
+    feedback_request_email:
+      preview_title: Förhandsgranskning av mejlet med feedbackförfrågan

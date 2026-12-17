@@ -1,0 +1,6 @@
+es:
+  root:
+    search:
+      ai_search_html: Búsqueda con IA de eventos recientes y futuros. <br class="d-sm-none">
+      precise_html: Ver opciones de búsqueda avanzada &rarr;
+      people: Personas

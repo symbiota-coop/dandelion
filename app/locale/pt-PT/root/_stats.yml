@@ -1,0 +1,14 @@
+pt-PT:
+  root:
+    _stats:
+      followers: Seguidores
+      ages: Idades
+      age: Idade
+      people_in_their: Pessoas na casa dos %{decade}
+      people_in_their_chart: "Pessoas na casa dos %{decade}"
+      unknown: Desconhecido
+      genders: Géneros
+      gender: Género
+      women: Mulheres
+      men: Homens
+      other: Outro

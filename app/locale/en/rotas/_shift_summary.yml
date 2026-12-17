@@ -1,0 +1,9 @@
+en:
+  rotas:
+    _shift_summary:
+      your_shifts: Your shifts
+      points:
+        one: "%{number} point"
+        other: "%{number} points"
+      resign_confirm: Resign from this shift?
+      remove_confirm: Remove this person from this shift?

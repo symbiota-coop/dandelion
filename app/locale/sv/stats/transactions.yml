@@ -1,0 +1,10 @@
+sv:
+  stats:
+    transactions:
+      title: Transaktioner
+      intro: Varaktigheter för de sparade traces, per transaktion (utom /stats-sidorna), mest total tid först, som procent av det högsta i varje avsnitt.
+      over: över
+      seconds: sekunder
+      filter: Filtrera
+      none: "Inga transaktioner med en %{percentile} över %{seconds} sekunder"
+      search_pipeline: Sökpipeline

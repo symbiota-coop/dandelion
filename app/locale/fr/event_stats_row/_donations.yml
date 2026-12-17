@@ -1,0 +1,5 @@
+fr:
+  event_stats_row:
+    _donations:
+      reported_by_dandelion: Selon Dandelion
+      reported_by_stripe: Selon Stripe

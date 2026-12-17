@@ -1,0 +1,44 @@
+sv:
+  events_build:
+    build:
+      onboarding_title: Nu skapar vi ett evenemang under din nya organisation
+      onboarding_text: Gå igenom flikarna och klicka sedan på ”Skapa evenemang”.
+      deleted: Det här evenemanget har tagits bort och kan inte sparas.
+      synced_html: Det här evenemanget synkas från ett externt iCal-flöde%{source}. Ändringar skrivs över nästa gång organisationen synkar.
+      synced_source_html: ' till <a target="_blank" href="%{url}">källevenemanget</a>'
+      support: Behöver du hjälp? Läs dokumentationen
+      time_zone_suffix: i %{zone} (UTC %{offset}) (tidszonen i din profil)
+      tab_basics: Grunder
+      tab_description: Beskrivning och bekräftelse
+      tab_questions: Frågor
+      tab_appearance: Utseende
+      tab_emails: E-post
+      tab_integrations: Integrationer
+      tab_everything_else: Allt annat
+      tab_recording: Inspelning
+      tab_revenue: Intäkter
+      alternative_image: Visa en alternativ bild på evenemangssidan
+      search_accounts: Sök konton
+      search_activities: Sök aktiviteter
+      search_local_groups: Sök lokalgrupper
+      view_account: Visa konto
+      view_activity: Visa aktivitet
+      view_local_group: Visa lokalgrupp
+      questions_placeholder: "t.ex. Har du några kostrestriktioner?\n[Kryssa i den här rutan för att godkänna villkoren]"
+      questions_help: Frågor att ställa till deltagare vid bokning.
+      feedback_questions_help: Frågor att ställa till deltagare i feedbackformuläret efter evenemanget.
+      one_per_line: En fråga per rad
+      text_only: 'Endast textfält, som: fråga?'
+      leave_blank: Lämna tomt för att stänga av feedback
+      view_answers_html: Se svaren på sidan <a target="_blank" href="/e/%{slug}/feedback">Feedback</a>
+      preview: Förhandsgranska
+      donations_pending_html: Inställningarna nedan träder inte i kraft förrän du har uppfyllt det <a target="_blank" href="/o/%{slug}/contribute">föreslagna bidraget</a>.
+      donations_connect_html: Så länge din organisation uppfyller det <strong><a target="_blank" href="/o/%{slug}/contribute">föreslagna bidraget</a></strong> på 1 % av biljettförsäljningen tillämpar vi inställningarna nedan och för vidare donationer till din organisation. <strong><a target="_blank" href="/docs/events#donations-and-the-suggested-contribution">Läs mer</a></strong>
+      blank_field_html: Om du lämnar ett fält tomt används i stället värdet från <a target="_blank" href="/o/%{slug}/edit#tab-emails">organisationens e-postinställningar</a> i e-postmeddelandet.
+      magic_tags_html: 'Magiska taggar: %{tags}'
+      no_need_to_repeat_html: Du behöver inte upprepa information som du redan har angett på fliken <a href="#tab-description">Beskrivning och bekräftelse</a>; den läggs till under den här hälsningen.
+      preview_order_email_html: <a target="_blank" href="/e/%{slug}/ticket_email">Förhandsgranska orderbekräftelsen &rarr;</a>
+      preview_reminder_email_html: <a target="_blank" href="/e/%{slug}/reminder_email">Förhandsgranska påminnelsemejlet &rarr;</a>
+      preview_feedback_email_html: <a target="_blank" href="/e/%{slug}/feedback_request_email">Förhandsgranska mejlet med feedbackförfrågan &rarr;</a>
+      reminder_sent: Påminnelse skickad %{time}
+      feedback_request_sent: Feedbackförfrågan skickad %{time}

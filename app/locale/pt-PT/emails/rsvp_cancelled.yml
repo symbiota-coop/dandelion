@@ -1,0 +1,7 @@
+pt-PT:
+  emails:
+    rsvp_cancelled:
+      logo_alt: Dandelion
+      cancelled_html: A sua confirmação de presença em <a href="%{url}">%{event}</a> foi cancelada.
+      mistake: Se foi um engano, pode confirmar a presença novamente na página do evento.
+      view_event: Ver evento

@@ -1,0 +1,5 @@
+sv:
+  organisations:
+    organisation:
+      latest_newsletters: Senaste nyhetsbreven
+      feedback: Feedback på evenemang av %{name}

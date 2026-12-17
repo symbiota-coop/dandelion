@@ -1,0 +1,8 @@
+sv:
+  root:
+    _feedback:
+      title: Ge oss feedback på Dandelion
+      thanks: Tack för din feedback!
+      placeholder: Skicka dina tankar, beröm, förslag eller rapportera ett problem
+      record_voice_note: Spela in ett röstmeddelande
+      send: Skicka feedback

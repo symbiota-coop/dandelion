@@ -1,0 +1,11 @@
+es:
+  event_feedbacks:
+    _event_feedbacks_table:
+      csv: CSV
+      activity: Actividad
+      rating: Valoración
+      answers: Respuestas
+      response: Respuesta
+      show_details: Mostrar detalles
+      anonymous: Anónimo
+      delete_confirm: ¿Seguro que quieres eliminar esta opinión? Desaparecerá de las páginas de administración, pero seguirá visible como Eliminada en las páginas públicas.

@@ -1,0 +1,5 @@
+sv:
+  emails:
+    event_submission:
+      submitted: '%{name} skickade in ett nytt evenemang ”%{event}” till %{organisation}.'
+      review_html: Evenemanget är för tillfället låst och behöver granskas av dig. <a href="%{url}">Granska evenemanget</a>

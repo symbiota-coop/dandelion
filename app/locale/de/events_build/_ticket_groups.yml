@@ -1,0 +1,6 @@
+de:
+  events_build:
+    _ticket_groups:
+      ticket_groups: Ticketgruppen
+      add: Ticketgruppe hinzufügen
+      save_first: Speichern Sie die Veranstaltung, um diesen Ticketgruppen Tickets hinzuzufügen.

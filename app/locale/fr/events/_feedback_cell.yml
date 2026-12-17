@@ -1,0 +1,6 @@
+fr:
+  events:
+    _feedback_cell:
+      unsubscribed: Désabonné des e-mails d'avis
+      resend: Renvoyer l'e-mail d'avis
+      send: Envoyer l'e-mail d'avis

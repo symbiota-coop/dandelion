@@ -1,0 +1,4 @@
+es:
+  options:
+    _option_modal:
+      people_selected: Personas que han elegido %{name}

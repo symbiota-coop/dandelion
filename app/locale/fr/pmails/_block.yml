@@ -1,0 +1,4 @@
+fr:
+  pmails:
+    _block:
+      ago: "il y a %{time}"

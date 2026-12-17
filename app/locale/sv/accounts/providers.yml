@@ -1,0 +1,5 @@
+sv:
+  accounts:
+    providers:
+      disconnect: Koppla från
+      connect: Koppla

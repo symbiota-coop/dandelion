@@ -1,0 +1,18 @@
+pt-PT:
+  gatherings:
+    _nav:
+      choose_and_pay: Escolher e pagar
+      settings: Definições
+      members_html: Membros <span class="badge %{colour}">%{badge}</span>
+      applications: Candidaturas
+      applications_pending_html: Candidaturas <span class="badge %{colour}">%{count}</span>
+      teams: Equipas
+      overview: Visão geral
+      create_team: Criar uma equipa
+      timetables: Horários
+      create_timetable: Criar um horário
+      shifts: Turnos
+      create_rota: Criar uma escala
+      inventory: Inventário
+      budget: Orçamento
+      home: Início

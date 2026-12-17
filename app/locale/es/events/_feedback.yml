@@ -1,0 +1,5 @@
+es:
+  events:
+    _feedback:
+      events_of: Opiniones sobre los eventos de %{name}
+      facilitator_events: Opiniones sobre los eventos de %{name}

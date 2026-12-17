@@ -1,0 +1,5 @@
+en:
+  emails:
+    event_submission:
+      submitted: '%{name} submitted a new event "%{event}" to %{organisation}.'
+      review_html: The event is currently locked and needs your review. <a href="%{url}">Review the event</a>

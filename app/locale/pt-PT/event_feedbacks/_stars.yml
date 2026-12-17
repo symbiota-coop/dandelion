@@ -1,0 +1,4 @@
+pt-PT:
+  event_feedbacks:
+    _stars:
+      out_of_5: "%{rating} em 5"

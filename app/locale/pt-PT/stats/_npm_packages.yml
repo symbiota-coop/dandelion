@@ -1,0 +1,14 @@
+pt-PT:
+  stats:
+    _npm_packages:
+      major: Major
+      minor: Minor
+      patch: Patch
+      release_date: Data de lançamento
+      latest_release_date: Data do último lançamento
+      package: Pacote
+      pinned_in: Fixado em
+      weekly_downloads: Transferências semanais
+      weekly_downloads_tooltip: transferências npm na última semana
+      override: Override
+      override_tooltip: "Um override: fixa esta versão sempre que outro pacote dependa dele"

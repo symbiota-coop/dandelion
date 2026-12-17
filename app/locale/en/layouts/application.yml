@@ -1,0 +1,6 @@
+en:
+  layouts:
+    application:
+      dandelion: Dandelion
+      menu: Menu
+      collapse_sidebar: Collapse or expand the sidebar

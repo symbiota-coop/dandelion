@@ -1,0 +1,6 @@
+de:
+  events_build:
+    _drafts:
+      title: Entwürfe
+      saved_ago: vor %{time} gespeichert
+      delete_draft: Entwurf löschen

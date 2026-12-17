@@ -1,0 +1,7 @@
+pt-PT:
+  stats:
+    routes:
+      method: Método
+      loc: LOC
+      file: Ficheiro
+      lines: Linhas

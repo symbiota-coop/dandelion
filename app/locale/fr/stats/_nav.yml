@@ -1,0 +1,37 @@
+fr:
+  stats:
+    _nav:
+      ci_status: Statut de la CI
+      tools: Outils
+      admin: Administration
+      performance: Performances
+      growth: Croissance
+      community: Communauté
+      operations: Exploitation
+      mongo: Mongo
+      server_checks: Vérifications du serveur
+      code: Code
+      transactions: Transactions
+      traces: Traces
+      spans: Spans
+      orders: Commandes
+      referrals: Parrainages
+      contributions: Contributions
+      charts: Graphiques
+      comments: Commentaires
+      delivery: Distribution
+      asns: ASN
+      openrouter: OpenRouter
+      collections: Collections
+      indexes: Index
+      spring_clean: Grand ménage
+      atlas: Atlas
+      caches: Caches
+      images: Images
+      routes: Routes
+      files: Fichiers
+      packages: Paquets
+      icons: Icônes
+      mongodb: MongoDB
+      cloudflare: Cloudflare
+      mailgun: Mailgun

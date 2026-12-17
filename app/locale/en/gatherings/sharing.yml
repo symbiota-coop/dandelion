@@ -1,0 +1,10 @@
+en:
+  gatherings:
+    sharing:
+      lead: What do you want to share with %{name}?
+      privacy: Your profile's privacy settings always apply. Here you can share more with this gathering only.
+      open: Anyone with the link can join this gathering, so everyone in it may include people you don't know.
+      no_one_else: No one else
+      profile_option: Only who your profile shows it to (%{level})
+      not_added_html: 'You haven''t added one: <a href="/accounts/edit">edit your profile</a>'
+      location_note: Shown as an area on the members map, not your address

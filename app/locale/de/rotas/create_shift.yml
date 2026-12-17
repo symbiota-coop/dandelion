@@ -1,0 +1,5 @@
+de:
+  rotas:
+    create_shift:
+      return_to: Dienstplan
+      title: Jemanden einer Schicht hinzufügen

@@ -1,0 +1,8 @@
+es:
+  gatherings:
+    _owed:
+      owe: "Debes %{owed}. (Has pagado %{paid} de una contribución solicitada de %{requested}.)"
+      pay_with: Pagar con %{chain}
+      qr: "o usa este código QR con Valora:"
+      manual: ¿Vas a hacer una transacción manual? Te será más fácil pegar estos datos si primero pulsas «Ampliar vista».
+      looking: Buscando tu transacción...

@@ -1,0 +1,4 @@
+fr:
+  emails:
+    event_destroyed:
+      deleted: "%{name} a supprimé l'événement %{event}, %{when}."

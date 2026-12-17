@@ -1,0 +1,8 @@
+en:
+  organisations:
+    _monthly_donation:
+      other: "Other"
+      per_month: "%{amount}/month"
+      via: via %{method}
+      since: since %{date}
+      annual: Paid annually

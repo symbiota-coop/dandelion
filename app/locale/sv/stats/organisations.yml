@@ -1,0 +1,17 @@
+sv:
+  stats:
+    organisations:
+      events_between: Evenemang mellan
+      and: och
+      sold: "%{organisations} sålde %{tickets} till ett värde av %{total}"
+      organisations_count:
+        one: "%{count} organisation"
+        other: "%{count} organisationer"
+      tickets_count:
+        one: "%{count} biljett"
+        other: "%{count} biljetter"
+      top_listed: De %{count} främsta organisationerna visas
+      value: Värde
+      created_at: Skapad
+      suggested_contribution: Föreslaget bidrag
+      auto_top_up: Automatisk påfyllning

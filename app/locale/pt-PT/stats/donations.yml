@@ -1,0 +1,16 @@
+pt-PT:
+  stats:
+    donations:
+      donations_between: Donativos entre
+      and: e
+      raised: "%{events} angariaram %{total} em %{donations} para a Dandelion no checkout"
+      events:
+        one: "%{count} evento"
+        other: "%{count} eventos"
+      donations_count:
+        one: "%{count} donativo"
+        other: "%{count} donativos"
+      top_listed: São listados os %{count} principais eventos
+      start_time: Hora de início
+      amount: Montante
+      deleted: Eliminados

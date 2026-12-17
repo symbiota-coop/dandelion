@@ -1,0 +1,5 @@
+sv:
+  photos:
+    _photo:
+      photo: Foto
+      delete_confirm: Är du säker på att du vill ta bort den här bilden?

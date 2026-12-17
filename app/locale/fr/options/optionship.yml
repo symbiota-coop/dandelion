@@ -1,0 +1,6 @@
+fr:
+  options:
+    optionship:
+      return_to: options
+      add: Ajouter quelqu'un à une option
+      edit: Modifier la contribution

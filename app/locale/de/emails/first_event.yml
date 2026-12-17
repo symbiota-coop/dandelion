@@ -1,0 +1,12 @@
+de:
+  emails:
+    first_event:
+      body: |-
+        Hallo %recipient.firstname%,
+
+        Herzlichen Glückwunsch zu Ihrer ersten Veranstaltung auf Dandelion! 🎉
+
+        Wenn Sie Fragen zur Plattform haben, antworten Sie gerne auf diese E-Mail ☺️
+
+        Beste Grüße
+        Stephen und das Dandelion-Team

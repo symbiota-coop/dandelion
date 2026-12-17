@@ -1,0 +1,7 @@
+sv:
+  gatherings:
+    join:
+      preview: Förhandsvisning av anslutningsformuläret (du är redan medlem i %{name})
+      full: "%{name} är nu fullt, alla %{limit} platser är upptagna"
+      join: Gå med
+      confirm_not_robot: "Bekräfta att du inte är en robot"

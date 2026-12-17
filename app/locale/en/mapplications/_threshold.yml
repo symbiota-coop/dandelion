@@ -1,0 +1,8 @@
+en:
+  mapplications:
+    _threshold:
+      places_remaining:
+        one: "%{count} place remaining"
+        other: "%{count} places remaining"
+      automatically_accepting: Automatically accepting applications with %{threshold} %{vouchers}
+      magic_number: What do you think the magic number should be?

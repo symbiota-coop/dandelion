@@ -1,0 +1,28 @@
+pt-PT:
+  organisations:
+    followers:
+      other: "Outro"
+      search_people: Pesquisar pessoas
+      monthly_donor: Doador mensal
+      all: Todos
+      none: Nenhum
+      connected_to_stripe: Ligado ao Stripe
+      subscribed_to_mailer: Subscrito na newsletter
+      admin: Administrador
+      event_manager: Gestor de eventos
+      search: Pesquisar
+      upload_csv: Carregar CSV
+      download_csv: Transferir CSV
+      add_a_follower: Adicionar um seguidor
+      email: Email
+      add_follower: Adicionar seguidor
+      name: Nome
+      monthly_donation: Donativo mensal
+      activities: Atividades
+      local_groups: Grupos locais
+      subscribed: Subscrito
+      credit_balance: Saldo de crédito
+      following_since: A seguir desde
+      notes: Notas
+      remove_confirm: Tem a certeza de que quer remover esta pessoa desta organização?
+      csv_format: "CSV, duas colunas, com cabeçalhos: name, email"

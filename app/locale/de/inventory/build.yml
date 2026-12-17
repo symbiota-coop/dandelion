@@ -1,0 +1,5 @@
+de:
+  inventory:
+    build:
+      back_to: Inventar
+      add_an_item: Gegenstand hinzufügen

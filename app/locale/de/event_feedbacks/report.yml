@@ -1,0 +1,7 @@
+de:
+  event_feedbacks:
+    report:
+      download_html: <a target="_blank" href="/event_feedbacks/feedback.txt">Laden Sie Ihr Veranstaltungsfeedback als Markdown-Datei herunter</a> (zum Einfügen in Ihre bevorzugte KI)
+      areas_for_improvement: Mögliche Verbesserungsbereiche
+      ai_generated: KI-generiert ✨
+      no_feedback: Sie haben im vergangenen Jahr kein Feedback erhalten.

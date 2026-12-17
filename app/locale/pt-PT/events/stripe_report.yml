@@ -1,0 +1,5 @@
+pt-PT:
+  events:
+    stripe_report:
+      about: "Obtido do Stripe ao carregar a página, pelo que os reembolsos feitos no painel do Stripe estão incluídos. As cobranças do último minuto ou assim podem ainda não aparecer. Os montantes estão na moeda em que a sua conta Stripe efetua os pagamentos. As taxas de disputa não estão incluídas."
+      charges: Cobranças

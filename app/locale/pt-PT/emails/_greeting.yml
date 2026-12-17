@@ -1,0 +1,4 @@
+pt-PT:
+  emails:
+    _greeting:
+      greeting: "Olá %recipient.firstname%,"

@@ -1,0 +1,7 @@
+en:
+  timetables:
+    tactivity:
+      host: Host
+      interested: Interested
+      no_longer: No longer interested
+      interested_button: Interested

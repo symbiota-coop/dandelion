@@ -1,0 +1,16 @@
+de:
+  root:
+    daily:
+      title: The Dandelion Daily
+      editions: "Ausgaben:"
+      motto: Von einer Genossenschaft gedruckt, als Geschenk gegeben
+      number: "Nr. %{number}"
+      previous_edition: Vorherige Ausgabe
+      next_edition: Nächste Ausgabe
+      price: "Preis: kostenlos"
+      still_at_printers: Noch in der Druckerei
+      not_available: Nicht verfügbar
+      not_out_location: "Diese Ausgabe des Daily ist noch nicht erschienen. %{location} bekommt eine an Tagen mit Neuigkeiten, schauen Sie also bald wieder vorbei!"
+      not_out: "Diese Ausgabe des Daily ist noch nicht erschienen. Schauen Sie bald wieder vorbei!"
+      no_daily: "Für diesen Tag gibt es kein Daily."
+      read_latest: Das neueste Daily lesen

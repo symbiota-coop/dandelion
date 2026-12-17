@@ -1,0 +1,58 @@
+sv:
+  root:
+    features:
+      strapline_html: Plattformen för <strong class="gradient-text">evenemang som betyder något</strong>
+      hero_intro_html: Drivs av ett ideellt arbetarkooperativ.<br class="d-lg-none"> Inga plattformsavgifter.
+      list_an_event: Lägg upp ett evenemang
+      explore_events: Utforska evenemang
+      compare: Jämför Dandelion med Luma
+      events_heading: Evenemang och biljetter
+      events_sub: Allt du behöver för att lägga upp och hantera evenemang och sälja biljetter till dem.
+      gatherings_heading: Gemensamt skapade sammankomster
+      gatherings_sub: Verktyg för deltagande evenemang där alla bidrar.
+      orgs_heading: Organisationer och gemenskap
+      orgs_sub: Utveckla din gemenskap och håll alla uppdaterade.
+      values_heading: Byggt på värderingar, inte riskkapital
+      cta_heading: Vad vill du samla människor kring?
+      cta_body: Gå med i en växande gemenskap av arrangörer som skapar själfulla, deltagande och regenerativa evenemang.
+      video_title: Så skapar du ett evenemang på Dandelion
+      item_1_title: Evenemangssidor
+      item_1_desc: Skapa snygga evenemangssidor med bilder, beskrivningar, platser och alla detaljer som deltagarna behöver.
+      item_2_title: Flexibla biljetter
+      item_2_desc: Erbjud gratisbiljetter, betalbiljetter, donationsbaserade biljetter eller betala-vad-du-vill, med platsbegränsningar, väntelistor och rabattkoder.
+      item_3_title: Flera betalningssätt
+      item_3_desc: Ta emot betalningar via Stripe, Mollie, PayPal, GoCardless, Open Collective eller krypto.
+      item_4_title: Incheckningsskanner
+      item_4_desc: Checka in personer med en mobilskanner. Dela en incheckningslänk med medhjälpare utan att ge dem full administratörsåtkomst.
+      item_5_title: Feedback och betyg
+      item_5_desc: Samla in feedback efter evenemanget med AI-drivna sammanfattningar, så bygger du ditt rykte och förbättrar kommande evenemang.
+      item_6_title: Smarta rekommendationer
+      item_6_desc: Få personliga förslag på evenemang och människor utifrån din närvarohistorik och dina kontakter i gemenskapen.
+      item_7_title: Sammankomstutrymmen
+      item_7_desc: Skapa egna utrymmen med öppen åtkomst, åtkomst via ansökan eller endast på inbjudan.
+      item_8_title: Scheman
+      item_8_desc: Skapa scheman i unconference-stil tillsammans, där deltagarna kan bidra med egna sessioner.
+      item_9_title: Passchema
+      item_9_desc: Organisera volontärpass så att arbetet med att driva sammankomsten delas rättvist.
+      item_10_title: Team
+      item_10_desc: Skapa kanaler för att organisera olika delar av sammankomsten, från logistik till program.
+      item_11_title: Välj och betala
+      item_11_desc: Skapa bidragsnivåer så att deltagarna kan välja sin nivå och betala sin del av de gemensamma kostnaderna.
+      item_12_title: Inventarier och budget
+      item_12_desc: Håll koll på gemensamma resurser, utrustning och budgetar, öppet för alla arrangörer.
+      item_13_title: Organisationsprofiler
+      item_13_desc: Skapa en offentlig profil för din organisation med evenemang, medlemmar och en egen landningssida.
+      item_14_desc: Samla serier av liknande evenemang. Styr åtkomsten med ansökningsformulär för att kurera din publik.
+      item_15_desc: Nå lokala gemenskapsgrupper för att få deltagare nära dina evenemang.
+      item_16_title: E-postkampanjer
+      item_16_desc: Skicka riktade e-postmeddelanden till dina deltagare och medlemmar direkt från plattformen.
+      item_17_title: Analys och statistik
+      item_17_desc: Följ biljettförsäljning, intäkter, närvaro och andra nyckeltal med en blick.
+      item_18_title: Inbäddningsbara widgetar
+      item_18_desc: Bädda in evenemangslistor eller biljettformulär på din egen webbplats med iframes som ändrar storlek automatiskt.
+      item_19_title: Inga plattformsavgifter
+      item_19_desc: Vi tar ingen andel av biljettförsäljningen. Du betalar bara betalningsleverantören.
+      item_20_title: Drivs av ett arbetarkooperativ
+      item_20_desc: Vi ägs och drivs av de som bygger och underhåller plattformen.
+      item_21_title: Fair source och öppna data
+      item_21_desc: Vår kod är fair source, och evenemang korspostas till ATProto.

@@ -1,0 +1,9 @@
+fr:
+  mapplications:
+    apply:
+      preview: Aperçu du formulaire de candidature (vous êtes déjà membre de %{gathering})
+      accepted_title: Vous avez été accepté à %{gathering}
+      check_email: Consultez votre application de messagerie pour trouver un lien de connexion.
+      thanks: Merci pour votre candidature
+      apply: Candidater
+      confirm_not_robot: "Veuillez confirmer que vous n'êtes pas un robot"

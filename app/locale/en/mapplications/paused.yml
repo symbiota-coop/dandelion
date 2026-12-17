@@ -1,0 +1,5 @@
+en:
+  mapplications:
+    paused:
+      return_to: "applications"
+      title: Paused applications

@@ -1,0 +1,12 @@
+de:
+  organisations:
+    _activities:
+      create: Aktivität erstellen
+      show_inactive:
+        one: "%{count} inaktive Aktivität anzeigen"
+        other: "%{count} inaktive Aktivitäten anzeigen"
+      inactive: Inaktive Aktivitäten
+      show_locked:
+        one: "%{count} gesperrte Aktivität anzeigen"
+        other: "%{count} gesperrte Aktivitäten anzeigen"
+      locked: Gesperrte Aktivitäten

@@ -1,0 +1,4 @@
+pt-PT:
+  events:
+    _ticket_type:
+      deleted: O tipo de bilhete foi eliminado

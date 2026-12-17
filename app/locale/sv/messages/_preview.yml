@@ -1,0 +1,5 @@
+sv:
+  messages:
+    _preview:
+      active: Aktiv för %{time} sedan
+      never_logged_in: Har aldrig loggat in

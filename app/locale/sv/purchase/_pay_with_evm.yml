@@ -1,0 +1,7 @@
+sv:
+  purchase:
+    _pay_with_evm:
+      pay_with: Betala med %{name}
+      qr_valora: "eller använd den här QR-koden med Valora:"
+      manual_transaction: Gör du en manuell transaktion? Det är enklare att klistra in de här uppgifterna om du först väljer 'Expand view'.
+      looking: Letar efter din transaktion...
