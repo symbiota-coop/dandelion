@@ -1,5 +1,5 @@
 <div class="main">
-  <p><%= t('emails.refund.greeting') %></p>
+  <%== EmailHelper.render(:_greeting) %>
   <p>
     <%= t('emails.refund.issued_html', amount: amount, url: "#{ENV['BASE_URI']}/e/#{event.slug}", event: event.name, provider: provider) %>
   </p>

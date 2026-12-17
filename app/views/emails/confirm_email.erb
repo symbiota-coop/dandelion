@@ -1,5 +1,5 @@
 <div class="main">
-  <p><%= t('emails.confirm_email.greeting') %></p>
+  <%== EmailHelper.render(:_greeting) %>
   <p><%= t('emails.confirm_email.welcome') %> %recipient.confirm_or_activate%</p>
   <p>
     <a href="<%= ENV['BASE_URI'] %>/confirm_email/%recipient.token%"><%= ENV['BASE_URI'] %>/confirm_email/%recipient.token%</a>

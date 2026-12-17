@@ -198,7 +198,7 @@ class MessagesEmailTemplatesTest < ActiveSupport::TestCase
 
   # Accounts
 
-  email 'confirm_email', renders: %i[confirm_email] do
+  email 'confirm_email', renders: %i[confirm_email _greeting] do
     sent { FactoryBot.create(:account) }
   end
 

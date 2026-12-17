@@ -1,5 +1,5 @@
 <div class="main">
-  <p><%= t('emails.insufficient_funds_topup.greeting') %></p>
+  <%== EmailHelper.render(:_greeting) %>
   <p>
     <%= t('emails.insufficient_funds_topup.declined', organisation: organisation.name) %>
   </p>

@@ -1,10 +1,8 @@
 sv:
   emails:
     ticket_email_update:
-      greeting: "Hej %recipient.firstname%,"
       body_html: 'Bara så att du vet: %{name} (<a href="mailto:%{email}">%{email}</a>) har uppdaterat e-postadressen för en biljett till evenemanget <a href="%{event_url}">%{event_name}</a>. Den nya e-postadressen är <a href="mailto:%{new_email}">%{new_email}</a>.'
     ticket_resale:
-      greeting: "Hej %recipient.firstname%,"
       body_html: 'Bara så att du vet: %{name} (<a href="mailto:%{email}">%{email}</a>) har köpt en återförsäljningsbiljett till evenemanget <a href="%{event_url}">%{event_name}</a> av %{previous_name} (<a href="mailto:%{previous_email}">%{previous_email}</a>).'
       credit_refund_price: " (%{amount})"
       credit_refund: "Dandelion återbetalade inte den här biljetten automatiskt. Den köptes i en beställning som använde tillgodohavande eller en fast rabatt, så dess pris%{price} kan vara högre än vad som betalades för den: beställningen betalade %{total} totalt. Återbetala vad den ursprungliga biljettinnehavaren betalade för den här biljetten."
@@ -13,7 +11,6 @@ sv:
       gocardless_html: 'Den betalades med GoCardless-delbetalningar, så återbetala eventuella inkasserade betalningar och avbryt återstående delbetalningar från <a href="https://manage.gocardless.com/">GoCardless-översikten</a>.'
       refund_separately: "Återbetala den ursprungliga biljettinnehavaren separat."
     ticket_resale_previous_ticketholder:
-      greeting: "Hej %recipient.firstname%,"
       resold_html: 'Din biljett till <a href="%{event_url}">%{event_name}</a> har sålts vidare.'
       organiser_notified: "Arrangören har meddelats och hanterar din återbetalning."
       gocardless: "Eftersom du betalade med GoCardless-delbetalningar behöver de också återbetala betalningar som redan har inkasserats och avbryta återstående delbetalningar."
@@ -33,12 +30,10 @@ sv:
       download_pdf_one: "Ladda ner biljett som PDF"
       download_pdf_many: "Ladda ner biljetter som PDF"
     waitlist:
-      greeting: "Hej %recipient.firstname%,"
       joined_ticket_type: "%{name} gick med i väntelistan för %{ticket_type}-biljetter till %{event}"
       joined_event: "%{name} gick med i väntelistan för %{event}"
       view_waitlist_html: '<a href="%{url}">Visa väntelistan</a>'
     waitlist_tickets_available:
-      greeting: "Hej %recipient.firstname%,"
       previously_ticket_type_html: 'Du gick tidigare med i väntelistan för %{ticket_type}-biljetter till <a href="%{url}">%{event}</a>.'
       previously_event_html: 'Du gick tidigare med i väntelistan för <a href="%{url}">%{event}</a>.'
       good_news_html: 'Goda nyheter! Det finns nu biljetter. <a href="%{url}">Boka nu innan de säljer slut igen</a>.'

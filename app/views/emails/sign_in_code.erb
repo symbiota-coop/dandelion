@@ -1,5 +1,5 @@
 <div class="main">
-  <p><%= t('emails.sign_in_code.greeting') %></p>
+  <%== EmailHelper.render(:_greeting) %>
   <p><%= t('emails.sign_in_code.requested') %></p>
   <p>
     %recipient.token%

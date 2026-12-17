@@ -1,5 +1,5 @@
 <div class="main">
-  <p><%= t('emails.waitlist.greeting') %></p>
+  <%== EmailHelper.render(:_greeting) %>
   <p>
     <% if defined?(ticket_type) && ticket_type %>
       <%= t('emails.waitlist.joined_ticket_type', name: account.name, ticket_type: ticket_type.name, event: event.name) %>

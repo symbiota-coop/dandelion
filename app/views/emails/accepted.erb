@@ -1,5 +1,5 @@
 <div class="main">
-  <p><%= t('emails.accepted.greeting') %></p>
+  <%== EmailHelper.render(:_greeting) %>
   <p>
     <%= t('emails.accepted.body_html', activity: activity.name, url: "#{ENV['BASE_URI']}#{activity.path}?link_token=%recipient.token%") %>
   </p>
