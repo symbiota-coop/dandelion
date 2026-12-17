@@ -1,5 +1,5 @@
 <% if membership.unsubscribed %>
-  <a href="/g/<%= membership.gathering.slug %>/set_subscribe" data-method="post" class="pagelet-trigger btn btn-sm btn-outline-primary mb-1"><%= t('gatherings._subscribe.notifications_off') %></a>
+  <a href="/g/<%= membership.gathering.slug %>/set_subscribe" data-method="post" class="pagelet-trigger btn btn-sm btn-outline-primary mb-1"><%= t('.notifications_off') %></a>
 <% else %>
-  <a href="/g/<%= membership.gathering.slug %>/unsubscribe" data-method="post" class="pagelet-trigger btn btn-sm btn-primary mb-1"><%= t('gatherings._subscribe.notifications_on') %></a>
+  <a href="/g/<%= membership.gathering.slug %>/unsubscribe" data-method="post" class="pagelet-trigger btn btn-sm btn-primary mb-1"><%= t('.notifications_on') %></a>
 <% end %>

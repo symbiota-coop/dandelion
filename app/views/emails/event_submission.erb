@@ -1,9 +1,9 @@
 <div class="main">
   <%== EmailHelper.render(:_greeting) %>
   <p>
-    <%= t('emails.event_submission.submitted', name: account.name, event: event.name, organisation: event.organisation.name) %>
+    <%= t('.submitted', name: account.name, event: event.name, organisation: event.organisation.name) %>
   </p>
   <p>
-    <%= t('emails.event_submission.review_html', url: "#{ENV['BASE_URI']}/e/#{event.slug}/edit?link_token=%recipient.token%") %>
+    <%= t('.review_html', url: "#{ENV['BASE_URI']}/e/#{event.slug}/edit?link_token=%recipient.token%") %>
   </p>
 </div>

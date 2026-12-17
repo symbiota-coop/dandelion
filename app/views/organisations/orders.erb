@@ -1,25 +1,25 @@
 <%= partial :'organisations/nav', locals: { organisation: @organisation } %>
 <% form_tag '', method: 'get', class: 'submitOnChange searchForm form-inline mb-3' do %>
   <div class="form-group">
-    <label><%= t('organisations.orders.search_between') %></label>
+    <label><%= t('.search_between') %></label>
     <%= text_field_tag :from, class: 'form-control datepicker mx-1', value: (@from.to_fs(:db_local) if @from) %>
   </div>
   <div class="form-group">
-    <label><%= t('organisations.orders.and') %></label>
+    <label><%= t('.and') %></label>
     <%= text_field_tag :to, class: 'form-control datepicker mx-1', value: (@to.to_fs(:db_local) if @to) %>
   </div>
   <div class="form-group">
-    <label><%= t('organisations.orders.containing') %></label>
+    <label><%= t('.containing') %></label>
     <%= text_field_tag :q, class: 'form-control typeWatch mx-1', value: params[:q] %>
   </div>
   <% if (affiliates = Organisation.and(:id.in => @organisation.orders.and(:affiliate_type => 'Organisation').pluck(:affiliate_id))).exists? %>
     <div class="form-group">
-      <label><%= t('organisations.orders.via_affiliate') %></label>
+      <label><%= t('.via_affiliate') %></label>
       <%= select_tag :affiliate_id, selected: params[:affiliate_id], options: [''] + affiliates.map { |organisation| [organisation.name, organisation.id] }, class: 'form-select mx-1' %>
     </div>
   <% end %>
-  <%= checkbox t('organisations.orders.deleted'), slug: 'deleted' %>
+  <%= checkbox t('.deleted'), slug: 'deleted' %>
   <%= hidden_field_tag :search, value: 1 %>
-  <%= submit_tag t('organisations.orders.search'), class: 'btn btn-primary' %>
+  <%= submit_tag t('.search'), class: 'btn btn-primary' %>
 <% end %>
 <%= partial :'events/orders_table', locals: { orders: @orders, event_name: true, show_emails: true } %>

@@ -2,7 +2,7 @@
 <table class="table">
   <tr>
     <th style="width: 20%">
-      <%= t('event_feedbacks.event_feedback.event') %>
+      <%= t('.event') %>
     </th>
     <td>
       <a href="/e/<%= @event_feedback.event.slug %>/feedback"><%= @event_feedback.event.name %> (<%= when_details(@event_feedback.event) %>)</a>
@@ -10,11 +10,11 @@
   </tr>
   <tr>
     <th>
-      <%= t('event_feedbacks.event_feedback.attendee') %>
+      <%= t('.attendee') %>
     </th>
     <td>
       <% if !@event_feedback.account || @event_feedback.anonymous %>
-        <%= t('event_feedbacks.event_feedback.anonymous') %>
+        <%= t('.anonymous') %>
       <% else %>
         <a target="_blank" href="/u/<%= @event_feedback.account.username %>"><%= @event_feedback.account.name %><% if event_email_viewer? %> (<%= @event_feedback.account.email %>)<% end %></a>
       <% end %>
@@ -23,7 +23,7 @@
   <% if @event_feedback.rating %>
     <tr>
       <th>
-        <%= t('event_feedbacks.event_feedback.rating') %>
+        <%= t('.rating') %>
       </th>
       <td>
         <% @event_feedback.rating.times do %><i class="bi bi-star-fill"></i><% end %>
@@ -52,7 +52,7 @@
   <% if @event_feedback.respondable? %>
     <tr>
       <th>
-        <%= t('event_feedbacks.event_feedback.your_response') %>
+        <%= t('.your_response') %>
       </th>
       <td>
         <div data-pagelet-url="/event_feedbacks/<%= @event_feedback.id %>/response">
@@ -64,10 +64,10 @@
   <% if admin? %>
     <tr>
       <th>
-        <%= t('event_feedbacks.event_feedback.delete') %>
+        <%= t('.delete') %>
       </th>
       <td>
-        <a data-method="post" class="btn btn-danger" href="/event_feedbacks/<%= @event_feedback.id %>/hard_destroy" data-confirm="<%= t('event_feedbacks.event_feedback.delete_confirm') %>"><i class="bi bi-x-lg"></i></a>
+        <a data-method="post" class="btn btn-danger" href="/event_feedbacks/<%= @event_feedback.id %>/hard_destroy" data-confirm="<%= t('.delete_confirm') %>"><i class="bi bi-x-lg"></i></a>
       </td>
     </tr>
   <% end %>

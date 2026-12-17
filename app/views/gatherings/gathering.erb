@@ -6,7 +6,7 @@
     </div>
     <% if @gathering.intro_for_members %>
       <div class="card mb-3">
-        <h3 class="card-header text-bg-primary"><%= t('gatherings.gathering.welcome', name: @gathering.name) %></h3>
+        <h3 class="card-header text-bg-primary"><%= t('.welcome', name: @gathering.name) %></h3>
         <div class="card-body">
           <div class="wysiwyg">
             <%== Sanitize.fragment(Rinku.auto_link(@gathering.intro_for_members), Sanitize::Config::DANDELION) %>
@@ -22,11 +22,11 @@
       <p class="text-body-secondary small"><%= @gathering.location %></p>
     <% end %>
     <div class="card mb-3">
-      <h3 class="card-header chill"><%= t('gatherings.gathering.online_now') %></h3>
+      <h3 class="card-header chill"><%= t('.online_now') %></h3>
       <div class="card-body">
         <div class="image-wall">
           <% @gathering.members.and(:last_active.gt => 5.minutes.ago).each { |account| %>
-          <%= partial :'accounts/square', locals: { account: account, content: (t('gatherings.gathering.ago', time: time_ago_in_words(account.last_active)) if account.last_active), size: :lg } %>
+          <%= partial :'accounts/square', locals: { account: account, content: (t('.ago', time: time_ago_in_words(account.last_active)) if account.last_active), size: :lg } %>
           <% } %>
         </div>
       </div>
@@ -39,20 +39,20 @@
           <%= partial :'gatherings/subscribe', locals: { membership: @membership } %>
         </div>
         <% if @membership.hide_from_sidebar %>
-          <a class="btn btn-sm btn-outline-primary mb-1" data-method="post" href="/g/<%= @gathering.slug %>/show_in_sidebar"><%= t('gatherings.gathering.hidden_from_sidebar') %></a>
+          <a class="btn btn-sm btn-outline-primary mb-1" data-method="post" href="/g/<%= @gathering.slug %>/show_in_sidebar"><%= t('.hidden_from_sidebar') %></a>
         <% else %>
-          <a class="btn btn-sm btn-primary mb-1" data-method="post" href="/g/<%= @gathering.slug %>/hide_from_sidebar"><%= t('gatherings.gathering.showing_in_sidebar') %></a>
+          <a class="btn btn-sm btn-primary mb-1" data-method="post" href="/g/<%= @gathering.slug %>/hide_from_sidebar"><%= t('.showing_in_sidebar') %></a>
         <% end %>
         <% if current_account.memberships.and(admin: true).and(:gathering_id.ne => @gathering.id).exists? %>
-          <a class="btn btn-sm btn-outline-primary mb-1" href="/g/<%= @gathering.slug %>/copy"><%= t('gatherings.gathering.copy') %></a>
+          <a class="btn btn-sm btn-outline-primary mb-1" href="/g/<%= @gathering.slug %>/copy"><%= t('.copy') %></a>
         <% end %>
         <% if @membership.only_admin? %>
           <%# A disabled button shows no tooltip of its own, so its wrapper carries it %>
-          <span class="d-inline-block" tabindex="0" data-bs-toggle="tooltip" title="<%= t('gatherings.gathering.only_admin') %>">
-            <button type="button" class="btn btn-sm btn-outline-primary mb-1" disabled><%= t('gatherings.gathering.leave') %></button>
+          <span class="d-inline-block" tabindex="0" data-bs-toggle="tooltip" title="<%= t('.only_admin') %>">
+            <button type="button" class="btn btn-sm btn-outline-primary mb-1" disabled><%= t('.leave') %></button>
           </span>
         <% else %>
-          <a class="btn btn-sm btn-outline-primary mb-1" data-method="post" data-confirm="<%= t('gatherings.gathering.leave_confirm') %>" href="/g/<%= @gathering.slug %>/leave"><%= t('gatherings.gathering.leave') %></a>
+          <a class="btn btn-sm btn-outline-primary mb-1" data-method="post" data-confirm="<%= t('.leave_confirm') %>" href="/g/<%= @gathering.slug %>/leave"><%= t('.leave') %></a>
         <% end %>
         <%# With no photos yet, Add photo joins these buttons; once there are some, it sits beside them below %>
         <% if gathering_admin? && !@gathering.photos.exists? %>

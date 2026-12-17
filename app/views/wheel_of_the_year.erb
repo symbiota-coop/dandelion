@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= t('root.wheel_of_the_year.title') %></title>
+  <title><%= t('.title') %></title>
   <link
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Uncial+Antiqua&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
     rel="stylesheet">
@@ -490,12 +490,12 @@
 
   <header class="container-fluid px-3 py-3 py-sm-4 mb-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
     <div>
-      <h1 class="mb-1"><%= t('root.wheel_of_the_year.title') %></h1>
-      <p class="mb-0"><%= t('root.wheel_of_the_year.subtitle') %></p>
+      <h1 class="mb-1"><%= t('.title') %></h1>
+      <p class="mb-0"><%= t('.subtitle') %></p>
     </div>
-    <div class="btn-group" role="group" aria-label="<%= t('root.wheel_of_the_year.hemisphere') %>">
-      <button type="button" class="btn btn-hemi" data-hemisphere="north" aria-pressed="true">&#8679; <%= t('root.wheel_of_the_year.northern') %></button>
-      <button type="button" class="btn btn-hemi" data-hemisphere="south" aria-pressed="false">&#8681; <%= t('root.wheel_of_the_year.southern') %></button>
+    <div class="btn-group" role="group" aria-label="<%= t('.hemisphere') %>">
+      <button type="button" class="btn btn-hemi" data-hemisphere="north" aria-pressed="true">&#8679; <%= t('.northern') %></button>
+      <button type="button" class="btn btn-hemi" data-hemisphere="south" aria-pressed="false">&#8681; <%= t('.southern') %></button>
     </div>
   </header>
 
@@ -503,7 +503,7 @@
     <div class="row g-4">
       <!-- At the top of its column, so a longer description beside it doesn't push it down -->
       <div class="col-lg-auto d-flex justify-content-center align-items-start">
-        <svg id="wheel-svg" viewBox="-254 -254 508 508" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="<%= t('root.wheel_of_the_year.wheel_label') %>"></svg>
+        <svg id="wheel-svg" viewBox="-254 -254 508 508" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="<%= t('.wheel_label') %>"></svg>
       </div>
 
       <div class="col-lg">
@@ -511,7 +511,7 @@
           <div id="panel-prompt">
             <div class="panel-prompt d-flex flex-column align-items-center justify-content-center gap-3 text-center">
               <div class="prompt-symbol">☽ ✦ ☾</div>
-              <p class="mb-0"><%= t('root.wheel_of_the_year.prompt') %></p>
+              <p class="mb-0"><%= t('.prompt') %></p>
             </div>
           </div>
           <div class="panel-content" id="panel-content" style="display: none"></div>

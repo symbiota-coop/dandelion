@@ -1,28 +1,28 @@
 <% case pmail.recipient_kind %>
 <% when 'everyone' %>
-  <%= t('pmails._to.everyone', name: pmail.organisation.name) %>
+  <%= t('.everyone', name: pmail.organisation.name) %>
 <% when 'monthly_donors' %>
-  <%= t('pmails._to.monthly_donors') %>
+  <%= t('.monthly_donors') %>
 <% when 'not_monthly_donors' %>
-  <%= t('pmails._to.not_monthly_donors') %>
+  <%= t('.not_monthly_donors') %>
 <% when 'facilitators' %>
-  <%= t('pmails._to.facilitators') %>
+  <%= t('.facilitators') %>
 <% when 'activity' %>
-  <%= t('pmails._to.activity_html', path: pmail.mailable.path, name: pmail.mailable.name) %>
+  <%= t('.activity_html', path: pmail.mailable.path, name: pmail.mailable.name) %>
 <% when 'activity_tag' %>
-  <%= t('pmails._to.activity_tag') %>
+  <%= t('.activity_tag') %>
 <% when 'local_group' %>
-  <%= t('pmails._to.local_group_html', path: pmail.mailable.path, name: pmail.mailable.name) %>
+  <%= t('.local_group_html', path: pmail.mailable.path, name: pmail.mailable.name) %>
 <% when 'ticket_group' %>
-  <%= t('pmails._to.ticket_group_html', group: pmail.ticket_group ? pmail.ticket_group.name : t('pmails._to.deleted_group'), path: "/e/#{pmail.mailable.slug}", name: pmail.mailable.name) %>
+  <%= t('.ticket_group_html', group: pmail.ticket_group ? pmail.ticket_group.name : t('.deleted_group'), path: "/e/#{pmail.mailable.slug}", name: pmail.mailable.name) %>
 <% when 'ticket_type_waitlist' %>
-  <%= t('pmails._to.ticket_type_waitlist_html', ticket_type: pmail.ticket_type ? pmail.ticket_type.name : t('pmails._to.deleted_ticket_type'), path: "/e/#{pmail.mailable.slug}", name: pmail.mailable.name) %>
+  <%= t('.ticket_type_waitlist_html', ticket_type: pmail.ticket_type ? pmail.ticket_type.name : t('.deleted_ticket_type'), path: "/e/#{pmail.mailable.slug}", name: pmail.mailable.name) %>
 <% when 'all_ticket_type_waitlists' %>
-  <%= t('pmails._to.all_ticket_type_waitlists_html', path: "/e/#{pmail.mailable.slug}", name: pmail.mailable.name) %>
+  <%= t('.all_ticket_type_waitlists_html', path: "/e/#{pmail.mailable.slug}", name: pmail.mailable.name) %>
 <% when 'waitlist' %>
-  <%= t('pmails._to.waitlist_html', path: "/e/#{pmail.mailable.slug}", name: pmail.mailable.name) %>
+  <%= t('.waitlist_html', path: "/e/#{pmail.mailable.slug}", name: pmail.mailable.name) %>
 <% when 'event' %>
-  <%= t('pmails._to.event_html', path: "/e/#{pmail.mailable.slug}", name: pmail.mailable.name) %>
+  <%= t('.event_html', path: "/e/#{pmail.mailable.slug}", name: pmail.mailable.name) %>
 <% end %>
 <% if pmail.event_recipients? %>
   <br>

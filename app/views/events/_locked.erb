@@ -11,16 +11,16 @@
         <p>
           <i class="bi bi-copy"></i>
           <% if request.path.include?('/edit') %>
-            <%= t('events._locked.duplicate_unlock_html', original: original) %>
+            <%= t('.duplicate_unlock_html', original: original) %>
           <% else %>
-            <%= t('events._locked.duplicate_unlock_edit_html', original: original, path: "/e/#{@event.slug}/edit") %>
+            <%= t('.duplicate_unlock_edit_html', original: original, path: "/e/#{@event.slug}/edit") %>
           <% end %>
         </p>
         <% warning = false %>
       <% else %>
         <p>
           <i class="bi bi-copy"></i>
-          <%= t('events._locked.duplicate_html', original: original) %>
+          <%= t('.duplicate_html', original: original) %>
         </p>
       <% end %>
     <% end %>
@@ -29,26 +29,26 @@
         <%== EmailHelper.render(:_purchase_error, account: nil, event: @event, provider: @event.locked_error_provider, message: @event.locked_error, help: EventPaymentMethod.dashboard_help_for(@event.locked_error_provider)) %>
         <% if payment_method_missing %>
           <p>
-            <%= t('events._locked.add_payment_details_html', path: "/o/#{@event.organisation.slug}/edit#tab-payments") %>
+            <%= t('.add_payment_details_html', path: "/o/#{@event.organisation.slug}/edit#tab-payments") %>
           </p>
         <% end %>
       <% else %>
         <p class="mb-0">
           <i class="bi bi-exclamation-triangle-fill"></i>
           <% if @event.locked? && event_lock_admin? %>
-            <%= t('events._locked.locked_admin') %>
+            <%= t('.locked_admin') %>
           <% end %>
           <% if payment_method_missing %>
-            <%= t('events._locked.add_payment_details_html', path: "/o/#{@event.organisation.slug}/edit#tab-payments") %>
+            <%= t('.add_payment_details_html', path: "/o/#{@event.organisation.slug}/edit#tab-payments") %>
           <% elsif @event.locked? %>
             <% if event_lock_admin? %>
               <% if request.path.include?('/edit') %>
-                <%= t('events._locked.unlock') %>
+                <%= t('.unlock') %>
               <% else %>
-                <%= t('events._locked.edit_and_unlock_html', path: "/e/#{@event.slug}/edit") %>
+                <%= t('.edit_and_unlock_html', path: "/e/#{@event.slug}/edit") %>
               <% end %>
             <% else %>
-              <%= t('events._locked.submitted') %>
+              <%= t('.submitted') %>
             <% end %>
           <% end %>
         </p>

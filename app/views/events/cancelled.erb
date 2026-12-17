@@ -3,13 +3,13 @@
     <h1 class="ms-2 mb-0"><%= @event.name %></h1>
     <%= partial :'events/details', locals: { n: 1, events: [@event] } %>
     <div class="alert alert-warning" id="cancellation-message">
-      <h2 class="h5<%= ' mb-0' unless @event.cancellation_message %>"><%= t('events.cancelled.title') %></h2>
+      <h2 class="h5<%= ' mb-0' unless @event.cancellation_message %>"><%= t('.title') %></h2>
       <% if @event.cancellation_message %>
         <%= plain_text_html(@event.cancellation_message) %>
       <% end %>
     </div>
     <% if @organisation %>
-      <p><%= t('events.cancelled.see_other_html', path: "/o/#{@organisation.slug}/events", name: @organisation.name) %></p>
+      <p><%= t('.see_other_html', path: "/o/#{@organisation.slug}/events", name: @organisation.name) %></p>
     <% end %>
   </div>
 </div>

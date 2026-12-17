@@ -1,4 +1,4 @@
-<%= partial :back, locals: { to: t('activity_applications.activity_application.back', activity: @activity.name), path: "#{@activity.path}/applications" } %>
+<%= partial :back, locals: { to: t('.back', activity: @activity.name), path: "#{@activity.path}/applications" } %>
 <div class="row">
   <div class="col-12 col-lg-auto text-center">
     <img alt="<%= @account.name %>" class="profile-photo <%= @account.avatar_class %>" title="<%= @account.name %>" src="<%= u @account.image_thumb_or_gravatar_url %>">
@@ -6,7 +6,7 @@
   <div class="col-12 col-sm">
     <div class="mb-3">
       <h1 class="my-0">
-        <%= t('activity_applications.activity_application.title_html', account_path: "/u/#{@account.username}", account_name: @account.name, activity_path: @activity.path, activity_name: @activity.name) %>
+        <%= t('.title_html', account_path: "/u/#{@account.username}", account_name: @account.name, activity_path: @activity.path, activity_name: @activity.name) %>
       </h1>
       <div data-pagelet-url="<%= @activity.path %>/activity_applications/<%= @activity_application.id %>/set_status">
         <%= partial :'activity_applications/set_status' %>
@@ -22,7 +22,7 @@
   </div>
 </div>
 </div>
-<h2 class="mb-3"><%= t('activity_applications.activity_application.discussion') %></h2>
+<h2 class="mb-3"><%= t('.discussion') %></h2>
 <div data-pagelet-url="/commentable?commentable_type=ActivityApplication&commentable_id=<%= @activity_application.id %>">
   <%= partial :'comments/commentable', locals: { commentable: @activity_application } %>
 </div>

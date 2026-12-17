@@ -22,7 +22,7 @@
 
 <%
   sabbat_date, sabbat = next_sabbat
-  sabbat_plain = sabbat_date == Time.zone.today ? t('root._nav_top.happy_sabbat', name: sabbat[:name]) : t('root._nav_top.until_sabbat', distance: distance_of_time_in_words(Time.zone.today, sabbat_date), name: sabbat[:name])
+  sabbat_plain = sabbat_date == Time.zone.today ? t('.happy_sabbat', name: sabbat[:name]) : t('.until_sabbat', distance: distance_of_time_in_words(Time.zone.today, sabbat_date), name: sabbat[:name])
   almanac_tooltip = "#{moon_name} · #{sabbat_plain}"
 %>
 <style>
@@ -47,24 +47,24 @@
   </li>
   <% if current_account %>
     <li class="nav-item d-none d-md-inline">
-      <a href="/referrals" class="nav-link" title="<%= t('root._nav_top.referrals_tooltip') %>" data-bs-toggle="tooltip">
+      <a href="/referrals" class="nav-link" title="<%= t('.referrals_tooltip') %>" data-bs-toggle="tooltip">
         <i class="bi bi-trophy"></i>
       </a>
     </li>
     <li class="nav-item">
-      <a href="javascript:;" data-bs-toggle="offcanvas" data-bs-target="#header-search-bar" aria-controls="header-search-bar" aria-label="<%= t('root._nav_top.search') %>" class="nav-link navbar-icon">
+      <a href="javascript:;" data-bs-toggle="offcanvas" data-bs-target="#header-search-bar" aria-controls="header-search-bar" aria-label="<%= t('.search') %>" class="nav-link navbar-icon">
         <i class="bi bi-search"></i>
       </a>
     </li>
     <li class="nav-item dropdown">
-      <a id="notifications-a" href="javascript:;" data-bs-toggle="dropdown" data-mobile-modal="<%= t('root._nav_top.notifications') %>" data-check-url="/checked_notifications" class="nav-link navbar-icon">
+      <a id="notifications-a" href="javascript:;" data-bs-toggle="dropdown" data-mobile-modal="<%= t('.notifications') %>" data-check-url="/checked_notifications" class="nav-link navbar-icon">
         <i class="bi bi-bell"></i>
       </a>
       <%# The pagelet is the menu itself, so the element Bootstrap's Dropdown remembers survives each refresh %>
       <div id="notifications" class="dropdown-menu dropdown-lg p-0" data-pagelet-url="/notifications" data-pagelet-refresh="60"></div>
     </li>
     <li class="nav-item dropdown">
-      <a id="messages-a" href="javascript:;" data-bs-toggle="dropdown" data-mobile-modal="<%= t('root._nav_top.messages') %>" data-check-url="/checked_messages" class="nav-link navbar-icon">
+      <a id="messages-a" href="javascript:;" data-bs-toggle="dropdown" data-mobile-modal="<%= t('.messages') %>" data-check-url="/checked_messages" class="nav-link navbar-icon">
         <i class="bi bi-chat-left"></i>
       </a>
       <div id="messages" class="dropdown-menu dropdown-lg p-0" data-pagelet-url="/messages" data-pagelet-refresh="60">
@@ -85,18 +85,18 @@
     </li>
   <% else %>
     <li class="nav-item">
-      <a href="javascript:;" data-bs-toggle="offcanvas" data-bs-target="#header-search-bar" aria-controls="header-search-bar" aria-label="<%= t('root._nav_top.search') %>" class="nav-link navbar-icon">
+      <a href="javascript:;" data-bs-toggle="offcanvas" data-bs-target="#header-search-bar" aria-controls="header-search-bar" aria-label="<%= t('.search') %>" class="nav-link navbar-icon">
         <i class="bi bi-search"></i>
       </a>
     </li>
     <li class="nav-item">
       <a href="/accounts/new" class="nav-link">
-        <%= t('root._nav_top.sign_up') %>
+        <%= t('.sign_up') %>
       </a>
     </li>
     <li class="nav-item">
       <a href="/accounts/sign_in" class="nav-link">
-        <%= t('root._nav_top.sign_in') %>
+        <%= t('.sign_in') %>
       </a>
     </li>
   <% end %>

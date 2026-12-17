@@ -2,5 +2,5 @@
 
 <%= partial :stats, locals: { memberships: @activity.activityships, accounts: @activity.members } %>
 
-<h2 class="mt-5"><%= t('activities.stats.locations') %></h2>
+<h2 class="mt-5"><%= t('.locations') %></h2>
 <%= partial :'maps/map', locals: { url: "/map?activity_id=#{@activity.id}", height: '80vh' } %>

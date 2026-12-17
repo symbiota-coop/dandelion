@@ -1,17 +1,17 @@
 <div class="my-2">
   <% if @gathering.member_limit %>
     <p class="lead m-0">
-      <%= t('mapplications._threshold.places_remaining', count: @gathering.member_limit - @gathering.memberships.count) %>
+      <%= t('.places_remaining', count: @gathering.member_limit - @gathering.memberships.count) %>
     </p>
   <% end %>
   <% if @gathering.fixed_threshold || @gathering.democratic_threshold %>
     <% if @gathering.threshold %>
       <p class="lead m-0">
-        <%= t('mapplications._threshold.automatically_accepting', threshold: @gathering.threshold, vouchers: @gathering.vouchers) %>
+        <%= t('.automatically_accepting', threshold: @gathering.threshold, vouchers: @gathering.vouchers) %>
       </p>
     <% end %>
     <% if @gathering.democratic_threshold && @membership %>
-      <%= t('mapplications._threshold.magic_number') %>
+      <%= t('.magic_number') %>
       <% form_tag "/g/#{@gathering.slug}/threshold", style: 'display: inline' do %>
         <%= number_field_tag :desired_threshold, min: 0, class: 'form-control', value: @membership.desired_threshold, style: 'display: inline-block; width: 4em', onchange: '$(this.form).submit()' %>
       <% end %>

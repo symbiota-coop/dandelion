@@ -1,6 +1,6 @@
-<h2><%= t('stats.images.title') %></h2>
+<h2><%= t('.title') %></h2>
 <p class="text-body-secondary">
-  <%= t('stats.images.description', hours: ImageChecks::DEFAULT_HOURS) %>
+  <%= t('.description', hours: ImageChecks::DEFAULT_HOURS) %>
 </p>
 
 <%= partial :'stats/checks', locals: { checks: @checks } %>

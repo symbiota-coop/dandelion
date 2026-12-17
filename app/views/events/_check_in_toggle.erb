@@ -3,6 +3,6 @@
     title="<%= ticket.checked_in_at %>"
     data-bs-toggle="tooltip"
   <% end %>>
-    <%= check_box_tag :checked_in, id: "check-in-#{ticket.id}", class: 'form-check-input', 'aria-label': t('events._check_in_toggle.checked_in'), checked: ticket.checked_in, onclick: '$(this.form).submit()' %>
+    <%= check_box_tag :checked_in, id: "check-in-#{ticket.id}", class: 'form-check-input', 'aria-label': t('.checked_in'), checked: ticket.checked_in, onclick: '$(this.form).submit()' %>
   </div>
 <% end %>

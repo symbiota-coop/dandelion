@@ -10,21 +10,21 @@
       </script>
       <div class="card mb-3">
         <div class="card-body">
-          <strong><%= t('activity_applications.apply.preview', activity: @activity.name) %></strong>
+          <strong><%= t('.preview', activity: @activity.name) %></strong>
         </div>
       </div>
     <% end %>
     <% if params[:applied] %>
-      <h1><%= t('activity_applications.apply.thanks_html', path: @activity.path, name: @activity.name) %></h1>
+      <h1><%= t('.thanks_html', path: @activity.path, name: @activity.name) %></h1>
       <% if @activity.thank_you_message %>
         <div class="wysiwyg">
           <%== Sanitize.fragment(@activity.thank_you_message, Sanitize::Config::DANDELION) %>
         </div>
       <% else %>
-        <p><%= t('activity_applications.apply.get_back') %></p>
+        <p><%= t('.get_back') %></p>
       <% end %>
     <% else %>
-      <h1><%= t('activity_applications.apply.title_html', path: @activity.path, name: @activity.name) %></h1>
+      <h1><%= t('.title_html', path: @activity.path, name: @activity.name) %></h1>
       <% if @activity.extra_info_for_application_form %>
         <%== Sanitize.fragment(@activity.extra_info_for_application_form, Sanitize::Config::DANDELION) %>
       <% end %>
@@ -45,7 +45,7 @@
         <%= f.date_block :date_of_birth unless @activity.hide_date_of_birth %>
         <%= f.select_block :gender unless @activity.hide_gender %>
         <%= partial :'questions/questions', locals: { questions: @activity.application_questions } %>
-        <%= f.submit_block button_text: t('activity_applications.apply.apply') %>
+        <%= f.submit_block button_text: t('.apply') %>
       <% end %>
     <% end %>
   </div>

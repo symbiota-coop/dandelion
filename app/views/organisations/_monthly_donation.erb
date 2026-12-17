@@ -7,12 +7,12 @@
     </div>
   <% end %>
 <% elsif organisationship.monthly_donation_method %>
-  <%= t('organisations._monthly_donation.per_month', amount: m(organisationship.monthly_donation_amount, organisationship.monthly_donation_currency)) %>
-  <%= t('organisations._monthly_donation.via', method: organisationship.monthly_donation_method == 'Other' ? t('organisations._monthly_donation.other') : organisationship.monthly_donation_method) %>
+  <%= t('.per_month', amount: m(organisationship.monthly_donation_amount, organisationship.monthly_donation_currency)) %>
+  <%= t('.via', method: organisationship.monthly_donation_method == 'Other' ? t('.other') : organisationship.monthly_donation_method) %>
   <% if organisationship.monthly_donation_start_date %>
-    <%= t('organisations._monthly_donation.since', date: organisationship.monthly_donation_start_date) %>
+    <%= t('.since', date: organisationship.monthly_donation_start_date) %>
   <% end %>
   <% if organisationship.monthly_donation_annual %>
-    <span class="badge text-bg-secondary"><%= t('organisations._monthly_donation.annual') %></span>
+    <span class="badge text-bg-secondary"><%= t('.annual') %></span>
   <% end %>
 <% end %>

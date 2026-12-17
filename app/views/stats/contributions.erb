@@ -16,7 +16,7 @@
   has_breakdown = entries.any? { |entry| entry[:breakdown].present? }
   if has_breakdown && entries.any? { |entry| entry[:breakdown].blank? }
     breakdown_keys << 'legacy_total'
-    breakdown_labels['legacy_total'] = t('stats.contributions.legacy_total')
+    breakdown_labels['legacy_total'] = t('.legacy_total')
     breakdown_colors['legacy_total'] = 'oklch(from var(--bs-gray-600) l c h / 0.82)'
   end
 %>
@@ -46,7 +46,7 @@
                              else
                                { 'total' => chart_actual_values }
                              end
-    chart_breakdown_labels = has_breakdown ? breakdown_labels : { 'total' => t('stats.contributions.total') }
+    chart_breakdown_labels = has_breakdown ? breakdown_labels : { 'total' => t('.total') }
     chart_breakdown_colors = has_breakdown ? breakdown_colors : { 'total' => 'var(--theme-500)' }
     chart_projection_values = entries.map do |entry|
       entry[:month] == current_month_label ? [projected_value - entry[:total], 0].max : nil
@@ -61,9 +61,9 @@
 
   <div class="row">
     <% [
-         [t('stats.contributions.this_month'), m(current_month_value, 'GBP'), current_month_in_data ? t('stats.contributions.projected', amount: m(projected_value, 'GBP')) : data.keys.last],
-         [t('stats.contributions.three_month_average'), m(trailing_3_average, 'GBP'), t('stats.contributions.complete_months_only')],
-         [t('stats.contributions.best_month'), m(best_month[1], 'GBP'), best_month[0]]
+         [t('.this_month'), m(current_month_value, 'GBP'), current_month_in_data ? t('.projected', amount: m(projected_value, 'GBP')) : data.keys.last],
+         [t('.three_month_average'), m(trailing_3_average, 'GBP'), t('.complete_months_only')],
+         [t('.best_month'), m(best_month[1], 'GBP'), best_month[0]]
        ].each do |title, value, detail| %>
       <div class="col-sm-4 col-xl mb-3">
         <div class="card h-100">
@@ -94,9 +94,9 @@
 
   <% if fragment.respond_to?(:updated_at) && fragment.updated_at %>
     <p class="text-body-secondary">
-      <%= t('stats.contributions.last_refreshed_html', time: timeago(fragment.updated_at)) %>
+      <%= t('.last_refreshed_html', time: timeago(fragment.updated_at)) %>
     </p>
   <% end %>
 <% else %>
-  <p class="text-body-secondary"><%= t('stats.contributions.no_data') %></p>
+  <p class="text-body-secondary"><%= t('.no_data') %></p>
 <% end %>

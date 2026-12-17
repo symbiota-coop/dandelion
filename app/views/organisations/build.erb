@@ -6,13 +6,13 @@
 
         introJs.tour().setOptions({
           steps: [{
-            title: <%== t('organisations.build.nice_one').to_json %>,
-            intro: <%== t('organisations.build.first_organisation').to_json %>
+            title: <%== t('.nice_one').to_json %>,
+            intro: <%== t('.first_organisation').to_json %>
           }, {
             element: $('#content button.dropdown-toggle')[0],
-            intro: <%== t('organisations.build.admin_dropdown').to_json %>
+            intro: <%== t('.admin_dropdown').to_json %>
           }, {
-            intro: <%== t('organisations.build.add_payment_details').to_json %>,
+            intro: <%== t('.add_payment_details').to_json %>,
           }]
         }).start();
 
@@ -28,7 +28,7 @@
   <p>
     <a target="_blank" href="/docs/organisations">
       <i class="bi bi-question-circle-fill"></i>
-      <%= t('organisations.build.need_support') %>
+      <%= t('.need_support') %>
     </a>
   </p>
 <% end %>
@@ -68,14 +68,14 @@
   <% if @organisation.persisted? %>
     <div class="nav-wrapper">
       <ul id="organisation-build-nav" class="nav nav-tabs" role="tablist">
-        <li role="presentation" class="nav-item"><a class="nav-link <%= 'active' unless params[:created] %>" href="#tab-basics" role="tab" data-bs-toggle="tab"><%= t('organisations.build.tab_basics') %></a></li>
-        <li role="presentation" class="nav-item"><a class="nav-link <%= 'active' if params[:created] %>" href="#tab-payments" role="tab" data-bs-toggle="tab"><%= t('organisations.build.tab_payments') %></a></li>
-        <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-emails" role="tab" data-bs-toggle="tab"><%= t('organisations.build.tab_emails') %></a></li>
-        <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-mailgun" role="tab" data-bs-toggle="tab"><%= t('organisations.build.tab_mailgun') %></a></li>
-        <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-analytics" role="tab" data-bs-toggle="tab"><%= t('organisations.build.tab_analytics') %></a></li>
-        <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-everything-else" role="tab" data-bs-toggle="tab"><%= t('organisations.build.tab_everything_else') %></a></li>
+        <li role="presentation" class="nav-item"><a class="nav-link <%= 'active' unless params[:created] %>" href="#tab-basics" role="tab" data-bs-toggle="tab"><%= t('.tab_basics') %></a></li>
+        <li role="presentation" class="nav-item"><a class="nav-link <%= 'active' if params[:created] %>" href="#tab-payments" role="tab" data-bs-toggle="tab"><%= t('.tab_payments') %></a></li>
+        <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-emails" role="tab" data-bs-toggle="tab"><%= t('.tab_emails') %></a></li>
+        <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-mailgun" role="tab" data-bs-toggle="tab"><%= t('.tab_mailgun') %></a></li>
+        <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-analytics" role="tab" data-bs-toggle="tab"><%= t('.tab_analytics') %></a></li>
+        <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-everything-else" role="tab" data-bs-toggle="tab"><%= t('.tab_everything_else') %></a></li>
         <% if Padrino.env == :development || @organisation.experimental? %>
-          <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-experimental" role="tab" data-bs-toggle="tab"><%= t('organisations.build.tab_experimental') %></a></li>
+          <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-experimental" role="tab" data-bs-toggle="tab"><%= t('.tab_experimental') %></a></li>
         <% end %>
       </ul>
     </div>
@@ -83,7 +83,7 @@
   <div class="container">
 
     <% if @organisation.new_record? && current_account.organisations(true).empty? %>
-      <%= partial :onboarding_callout, locals: { step: 1, organisation: nil, title: t('organisations.build.onboarding_create_title'), text: t('organisations.build.onboarding_create_text') } %>
+      <%= partial :onboarding_callout, locals: { step: 1, organisation: nil, title: t('.onboarding_create_title'), text: t('.onboarding_create_text') } %>
     <% end %>
 
     <div class="tab-content <%= 'mt-3' if @organisation.persisted? %>">
@@ -102,11 +102,11 @@
       <% if @organisation.persisted? %>
         <div role="tabpanel" class="tab-pane <%= 'active' if params[:created] %>" id="tab-payments">
           <% if params[:created] %>
-            <%= partial :onboarding_callout, locals: { step: 2, organisation: @organisation, title: t('organisations.build.onboarding_payments_title'), text: t('organisations.build.onboarding_payments_text') } %>
+            <%= partial :onboarding_callout, locals: { step: 2, organisation: @organisation, title: t('.onboarding_payments_title'), text: t('.onboarding_payments_text') } %>
           <% else %>
             <% if !@organisation.payment_method? %>
               <div class="alert alert-warning">
-                <p class="m-0"><i class="bi bi-exclamation-triangle-fill"></i> <%= t('organisations.build.payment_required') %></p>
+                <p class="m-0"><i class="bi bi-exclamation-triangle-fill"></i> <%= t('.payment_required') %></p>
               </div>
             <% end %>
           <% end %>
@@ -129,7 +129,7 @@
                 if (filled) return
                 card.hide()
                 $('#payment-setup-links').append(
-                  $('<a href="javascript:;" class="d-inline-block me-3 mb-1">').text(<%== t('organisations.build.set_up', name: '%{name}').to_json %>.replace('%{name}', card.find('.card-header').text())).click(function () {
+                  $('<a href="javascript:;" class="d-inline-block me-3 mb-1">').text(<%== t('.set_up', name: '%{name}').to_json %>.replace('%{name}', card.find('.card-header').text())).click(function () {
                     card.show()
                     $(window).scrollTop(card.offset().top - $('#header').height() - 36)
                     $(this).remove()
@@ -146,7 +146,7 @@
               $('label[for$="_email_greeting"], label[for$="_email_body"]').hide()
             })
           </script>
-          <p><%= t('organisations.build.magic_tags') %> <%== EmailFields::MAGIC_TAGS.map { |t| "<code>[#{t}]</code>" }.join(', ') %></p>
+          <p><%= t('.magic_tags') %> <%== EmailFields::MAGIC_TAGS.map { |t| "<code>[#{t}]</code>" }.join(', ') %></p>
           <%= f.text_block :ticket_email_title %>
           <%= f.wysiwyg_block :ticket_email_greeting %>
           <%= f.text_block :recording_email_title %>
@@ -166,10 +166,10 @@
           <% if !@organisation.mailgun_enabled? %>
             <div class="alert alert-warning">
               <p>
-                <%= t('organisations.build.mailgun_link_html') %>
+                <%= t('.mailgun_link_html') %>
               </p>
               <p class="m-0">
-                <%= t('organisations.build.mailgun_free_gift', limit: ENV['MAILGUN_FREE_SUBSCRIBER_LIMIT'].to_i) %>
+                <%= t('.mailgun_free_gift', limit: ENV['MAILGUN_FREE_SUBSCRIBER_LIMIT'].to_i) %>
               </p>
             </div>
           <% end %>
@@ -213,7 +213,7 @@
           <%= f.check_box_block :allow_event_submissions %>
           <%= f.check_box_block :hide_ticket_revenue %>
           <% unless @organisation.no_referrer %>
-            <%= f.lookup_block :referrer_id, lookup_url: '/accounts.json', placeholder: t('organisations.build.search_accounts'), selected_link: (%(<a class="d-inline-block mt-1" target="_blank" href="/u/#{@organisation.referrer.username}">#{t('organisations.build.view_account')}</a>) if @organisation.referrer) %>
+            <%= f.lookup_block :referrer_id, lookup_url: '/accounts.json', placeholder: t('.search_accounts'), selected_link: (%(<a class="d-inline-block mt-1" target="_blank" href="/u/#{@organisation.referrer.username}">#{t('.view_account')}</a>) if @organisation.referrer) %>
           <% end %>
         </div>
         <% if Padrino.env == :development || @organisation.experimental? %>
@@ -228,7 +228,7 @@
       <% end %>
     </div>
     <div class="ms-3">
-      <%= f.submit_block button_text: (@organisation.persisted? ? t('organisations.build.update') : t('organisations.build.save_and_continue')) %>
+      <%= f.submit_block button_text: (@organisation.persisted? ? t('.update') : t('.save_and_continue')) %>
     </div>
   </div>
 <% end %>

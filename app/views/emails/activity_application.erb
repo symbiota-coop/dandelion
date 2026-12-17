@@ -1,6 +1,6 @@
 <div class="main">
   <%== EmailHelper.render(:_greeting) %>
   <p>
-    <%= t('emails.activity_application.applied_html', name: account.name, activity: activity.name, url: "#{ENV['BASE_URI']}#{activity.path}/activity_applications/#{activity_application.id}?link_token=%recipient.token%") %>
+    <%= t('.applied_html', name: account.name, activity: activity.name, url: "#{ENV['BASE_URI']}#{activity.path}/activity_applications/#{activity_application.id}?link_token=%recipient.token%") %>
   </p>
 </div>

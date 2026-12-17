@@ -8,20 +8,20 @@
       data-deepwiki-question="<%= @question %>"
       data-deepwiki-mcp="https://mcp.deepwiki.com/mcp">
       <div class="docs-ask-status text-body-secondary" role="status" aria-live="polite" aria-busy="true">
-        <span class="visually-hidden"><%= t('docs.ask.finding') %></span>
-        <span class="docs-ask-status-word" aria-hidden="true"><%= t('docs.ask.thinking') %></span>
+        <span class="visually-hidden"><%= t('.finding') %></span>
+        <span class="docs-ask-status-word" aria-hidden="true"><%= t('.thinking') %></span>
       </div>
     </div>
     <noscript>
       <div class="alert alert-warning">
-        <%= t('docs.ask.no_js_html') %>
+        <%= t('.no_js_html') %>
       </div>
     </noscript>
 
     <div class="docs-deepwiki-source" id="deepwiki-source" style="display: none">
       <p>
         <a target="_blank" rel="noopener noreferrer" href="https://deepwiki.com/symbiota-coop/dandelion">
-          <%= t('docs.ask.view_answer') %>
+          <%= t('.view_answer') %>
         </a>
       </p>
       <hr>
@@ -29,7 +29,7 @@
 
     <div id="deepwiki-ask" style="display: none">
       <p>
-        <%= t('docs.ask.ask_another_html') %>
+        <%= t('.ask_another_html') %>
       </p>
       <%= partial :'docs/deepwiki' %>
       <%= partial :'docs/support', locals: { skip_ai: true } %>

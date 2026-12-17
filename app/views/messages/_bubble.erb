@@ -11,7 +11,7 @@
     </div>
     <% if !incoming && last && message_receipt && message_receipt.received_at > message.created_at %>
       <div class="widget-chat-status">
-        <%= t('messages._bubble.read_html', time: timeago(message_receipt.received_at)) %>
+        <%= t('.read_html', time: timeago(message_receipt.received_at)) %>
       </div>
     <% end %>
   </div>

@@ -1,14 +1,14 @@
 <div class="row mb-2">
   <div class="col-12 col-lg mb-2 mb-lg-0">
     <div class="input-group">
-      <span class="input-group-text"><%= t('events_build._ticket_group_fields.name') %></span>
+      <span class="input-group-text"><%= t('.name') %></span>
       <%= form_or_tag_field(form, :text_field, :name, class: 'form-control', required: true) %>
     </div>
   </div>
   <div class="col-12 col-lg mb-2">
     <div class="input-group">
-      <span class="input-group-text"><%= t('events_build._ticket_group_fields.capacity') %></span>
-      <% ticket_group_capacity_tooltip = t('events_build._ticket_group_fields.capacity_tooltip') %>
+      <span class="input-group-text"><%= t('.capacity') %></span>
+      <% ticket_group_capacity_tooltip = t('.capacity_tooltip') %>
       <%= form_or_tag_field(form, :number_field, :capacity, class: 'form-control', required: true, 'data-bs-toggle': 'tooltip', title: ticket_group_capacity_tooltip) %>
     </div>
   </div>

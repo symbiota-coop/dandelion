@@ -1,15 +1,15 @@
 <%= context_nav %>
 <div class="my-2">
-  <a class="btn btn-primary" href="/discount_codes/new?<%= @scope %>"><i class="bi bi-plus-lg"></i> <%= t('discount_codes.discount_codes.create') %></a>
+  <a class="btn btn-primary" href="/discount_codes/new?<%= @scope %>"><i class="bi bi-plus-lg"></i> <%= t('.create') %></a>
 </div>
 <table class="table">
   <thead>
     <tr>
-      <th><%= t('discount_codes.discount_codes.code') %></th>
-      <th><%= t('discount_codes.discount_codes.discount') %></th>
-      <th><%= t('discount_codes.discount_codes.uses') %></th>
-      <th><%= t('discount_codes.discount_codes.term') %></th>
-      <th><%= t('discount_codes.discount_codes.created_by') %></th>
+      <th><%= t('.code') %></th>
+      <th><%= t('.discount') %></th>
+      <th><%= t('.uses') %></th>
+      <th><%= t('.term') %></th>
+      <th><%= t('.created_by') %></th>
     </tr>
   </thead>
   <% @discount_codes.each { |discount_code| %>
@@ -32,7 +32,7 @@
       <%= discount_code.orders.count %><% if discount_code.maximum_uses %> / <%= discount_code.maximum_uses %><% end %>
       <% if discount_code.exhausted? %>
         <br>
-        <span class="badge text-bg-danger"><%= t('discount_codes.discount_codes.used_up') %></span>
+        <span class="badge text-bg-danger"><%= t('.used_up') %></span>
       <% end %>
     </td>
     <td>

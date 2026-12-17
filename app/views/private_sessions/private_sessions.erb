@@ -1,12 +1,12 @@
 <% if !current_account %>
-  <h1><%= t('private_sessions.private_sessions.title') %></h1>
+  <h1><%= t('.title') %></h1>
 <% end %>
 <p class="text-body-secondary">
-  <%= t('private_sessions.private_sessions.intro') %>
+  <%= t('.intro') %>
 </p>
 
 <%# In #modal once signed in: signed out, the page asks them to sign in first %>
-<a class="btn btn-primary mb-3" href="/private_sessions/new"<% if current_account %> data-open-in-modal data-modal-size="lg"<% end %>><i class="bi bi-plus-lg"></i> <%= t('private_sessions.private_sessions.offer') %></a>
+<a class="btn btn-primary mb-3" href="/private_sessions/new"<% if current_account %> data-open-in-modal data-modal-size="lg"<% end %>><i class="bi bi-plus-lg"></i> <%= t('.offer') %></a>
 
 <script>
   $(function () {
@@ -17,7 +17,7 @@
 <%# Above the search well rather than in it, so it shows in map view too, where the well is shut %>
 <% if current_account %>
   <div class="mb-3">
-    <%= partial :scope_toggle, locals: { path: '/private_sessions', page_param: :page, scopes: [[t('private_sessions.private_sessions.my_private_sessions'), :my_private_sessions, current_account.private_sessions.count]] } %>
+    <%= partial :scope_toggle, locals: { path: '/private_sessions', page_param: :page, scopes: [[t('.my_private_sessions'), :my_private_sessions, current_account.private_sessions.count]] } %>
   </div>
 <% end %>
 <%# The search well, as on events and facilitators: in map view, shut behind its Filter toggle, so the map has the room %>
@@ -34,32 +34,32 @@
       <%# As events search has them: the fields, then Online and In person (either or, forms.js) and Search %>
       <div class="row gx-2 align-items-end">
         <div class="form-group col-12 col-sm-auto">
-          <label for="private-sessions-search-q"><%= t('private_sessions.private_sessions.search') %></label>
+          <label for="private-sessions-search-q"><%= t('.search') %></label>
           <%= text_field_tag :q, class: 'form-control', value: params[:q], id: 'private-sessions-search-q' %>
         </div>
         <div class="form-group col-12 col-sm-auto">
-          <label for="private-sessions-search-near"><%= t('private_sessions.private_sessions.near') %></label>
+          <label for="private-sessions-search-near"><%= t('.near') %></label>
           <%= text_field_tag :near, class: 'form-control', value: params[:near], id: 'private-sessions-search-near' %>
         </div>
         <% if (tag_names = PrivateSessionTag.in_use.pluck(:name)).any? %>
           <div class="form-group col-12 col-sm-auto">
-            <label for="private-sessions-search-tag"><%= t('private_sessions.private_sessions.tagged') %></label>
+            <label for="private-sessions-search-tag"><%= t('.tagged') %></label>
             <%= select_tag :tag, options: [''] + tag_names, selected: params[:tag], class: 'form-select', id: 'private-sessions-search-tag' %>
           </div>
         <% end %>
       </div>
       <div class="row gx-2 align-items-end mt-1">
-        <%= checkbox t('private_sessions.private_sessions.online'), slug: 'online', form_group_class: 'col-auto col-sm-auto either-or' %>
-        <%= checkbox t('private_sessions.private_sessions.in_person'), slug: 'in_person', form_group_class: 'col-auto col-sm-auto either-or' %>
+        <%= checkbox t('.online'), slug: 'online', form_group_class: 'col-auto col-sm-auto either-or' %>
+        <%= checkbox t('.in_person'), slug: 'in_person', form_group_class: 'col-auto col-sm-auto either-or' %>
         <div class="form-group col-12 col-sm-auto">
-          <%= submit_tag t('private_sessions.private_sessions.search_button'), class: 'btn btn-primary' %>
+          <%= submit_tag t('.search_button'), class: 'btn btn-primary' %>
         </div>
       </div>
     <% end %>
 
     <% view_options = [
-         { key: 'list', label: t('private_sessions.private_sessions.list'), icon: 'bi-list-task', active: !map },
-         { key: 'map', label: t('private_sessions.private_sessions.map'), icon: 'bi-geo-alt-fill', active: map }
+         { key: 'list', label: t('.list'), icon: 'bi-list-task', active: !map },
+         { key: 'map', label: t('.map'), icon: 'bi-geo-alt-fill', active: map }
        ] %>
     <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-3">
       <%= partial :view_as, locals: { view_options: view_options } %>
@@ -69,8 +69,8 @@
             <% view_base_params.reject { |k, _| %w[order page].include?(k) }.each do |k, v| %>
               <%= hidden_field_tag k, value: v %>
             <% end %>
-            <label class="me-sm-2" for="private-sessions-order"><%= t('private_sessions.private_sessions.sort_by') %></label>
-            <%= select_tag :order, options: { t('private_sessions.private_sessions.most_vouches') => 'vouches_count', t('private_sessions.private_sessions.most_recent') => 'created_at' }, selected: params[:order], class: 'form-select', id: 'private-sessions-order' %>
+            <label class="me-sm-2" for="private-sessions-order"><%= t('.sort_by') %></label>
+            <%= select_tag :order, options: { t('.most_vouches') => 'vouches_count', t('.most_recent') => 'created_at' }, selected: params[:order], class: 'form-select', id: 'private-sessions-order' %>
           <% end %>
         </div>
       <% end %>
@@ -82,7 +82,7 @@
   <%# Sessions offered in person, where they're offered: online ones aren't anywhere %>
   <%= partial :'maps/map', locals: { url: '/private_sessions', bounding_box: @bounding_box&.flatten, fill_screen: true } %>
 <% elsif @private_sessions.empty? %>
-  <p class="text-body-secondary"><%= t('private_sessions.private_sessions.none_found') %></p>
+  <p class="text-body-secondary"><%= t('.none_found') %></p>
 <% else %>
   <ul class="search-result-list" id="private-sessions">
     <% @private_sessions.each do |private_session| %>

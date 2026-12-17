@@ -1,19 +1,19 @@
 <% unless defined?(skip_ai) && skip_ai %>
-<h3><%= t('docs._support.ai_heading') %></h3>
+<h3><%= t('.ai_heading') %></h3>
 <p>
-  <%= t('docs._support.answers_from_html') %>
+  <%= t('.answers_from_html') %>
 </p>
 <%= partial :'docs/deepwiki' %>
 <% end %>
 
-<h3><%= t('docs._support.human_heading') %></h3>
+<h3><%= t('.human_heading') %></h3>
 <p>
   <% if current_account %>
-    <%= t('docs._support.email_or_write_html', email: ENV['CONTACT_EMAIL'].to_s) %>
+    <%= t('.email_or_write_html', email: ENV['CONTACT_EMAIL'].to_s) %>
   <% else %>
-    <%= t('docs._support.email_html', email: ENV['CONTACT_EMAIL'].to_s) %>
+    <%= t('.email_html', email: ENV['CONTACT_EMAIL'].to_s) %>
   <% end %>
-  <%= t('docs._support.include_links') %>
+  <%= t('.include_links') %>
 </p>
 <% if current_account %>
   <div data-pagelet-url="/docs/question">

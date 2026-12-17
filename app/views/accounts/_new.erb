@@ -1,19 +1,19 @@
 <% unless env['omniauth.auth'] %>
   <div class="text-center">
     <div class="mb-3">
-      <a href="/accounts/sign_in"><%= t('accounts._new.sign_in') %></a>
+      <a href="/accounts/sign_in"><%= t('.sign_in') %></a>
     </div>
     <% if !Provider.all.empty? %>
       <div class="row g-2 mb-3 provider-buttons">
         <% Provider.all.each do |provider| %>
           <% if provider.omniauth_name == 'atproto' %>
-            <div class="col"><a class="btn btn-outline-primary w-100 h-100" href="javascript:;" onclick="$('#atproto-signup-form').show().find('input[type=text]').focus();$(this).parent().hide()"><i class="<%= provider.icon %>"></i> <span class="visually-hidden"><%= t('accounts._new.sign_up_with') %> </span><span class="provider-name"><%= provider.display_name %></span></a></div>
+            <div class="col"><a class="btn btn-outline-primary w-100 h-100" href="javascript:;" onclick="$('#atproto-signup-form').show().find('input[type=text]').focus();$(this).parent().hide()"><i class="<%= provider.icon %>"></i> <span class="visually-hidden"><%= t('.sign_up_with') %> </span><span class="provider-name"><%= provider.display_name %></span></a></div>
           <% else %>
-            <div class="col"><a class="btn btn-outline-primary w-100 h-100" href="/auth/<%= provider.omniauth_name %>"><i class="<%= provider.icon %>"></i> <span class="visually-hidden"><%= t('accounts._new.sign_up_with') %> </span><span class="provider-name"><%= provider.display_name %></span></a></div>
+            <div class="col"><a class="btn btn-outline-primary w-100 h-100" href="/auth/<%= provider.omniauth_name %>"><i class="<%= provider.icon %>"></i> <span class="visually-hidden"><%= t('.sign_up_with') %> </span><span class="provider-name"><%= provider.display_name %></span></a></div>
           <% end %>
         <% end %>
       </div>
-      <%= partial :'accounts/atproto_form', locals: { id: 'atproto-signup-form', form_class: 'd-flex justify-content-center', button_text: t('accounts._new.sign_up') } %>
+      <%= partial :'accounts/atproto_form', locals: { id: 'atproto-signup-form', form_class: 'd-flex justify-content-center', button_text: t('.sign_up') } %>
     <% end %>
   </div>
 <% end %>
@@ -32,7 +32,7 @@
 
   $('#new-account-form').submit(function() {
     if($(this).find('.g-recaptcha').length && (!grecaptcha || grecaptcha.getResponse().length === 0)) {
-        alert(<%== t('accounts._new.confirm_not_robot').to_json %>);
+        alert(<%== t('.confirm_not_robot').to_json %>);
         return false
     }
   })
@@ -46,5 +46,5 @@
 <% if ENV['RECAPTCHA_SITE_KEY'] %>
   <div class="g-recaptcha mb-3" data-sitekey="<%= ENV['RECAPTCHA_SITE_KEY'] %>"></div>
 <% end %>
-<%= f.submit_block button_text: t('accounts._new.sign_up') %>
+<%= f.submit_block button_text: t('.sign_up') %>
 <% end %>

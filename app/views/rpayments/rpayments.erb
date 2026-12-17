@@ -1,18 +1,18 @@
 <%= partial :'events/nav', locals: { event: @event } %>
 
 <div class="mb-3">
-  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#add-payment"><i class="bi bi-plus-lg"></i> <%= t('rpayments.rpayments.add') %></button>
+  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#add-payment"><i class="bi bi-plus-lg"></i> <%= t('.add') %></button>
 </div>
 <%# Open as the page loads from an event's stats, whose link to a role's remaining amount fills in the form (?create=1) %>
-<%= partial :form_modal, locals: { id: 'add-payment', title: t('rpayments.rpayments.add_title'), form: :'rpayments/build', open_on_load: params[:create] } %>
+<%= partial :form_modal, locals: { id: 'add-payment', title: t('.add_title'), form: :'rpayments/build', open_on_load: params[:create] } %>
 
 <table class="table">
   <thead>
     <tr>
-      <th><%= t('rpayments.rpayments.role') %></th>
-      <th><%= t('rpayments.rpayments.amount') %></th>
-      <th><%= t('rpayments.rpayments.notes') %></th>
-      <th><%= t('rpayments.rpayments.logged') %></th>
+      <th><%= t('.role') %></th>
+      <th><%= t('.amount') %></th>
+      <th><%= t('.notes') %></th>
+      <th><%= t('.logged') %></th>
       <th></th>
     </tr>
   </thead>
@@ -25,7 +25,7 @@
           <%== Sanitize.fragment(rpayment.notes.gsub("\n",'<br />'), Sanitize::Config::DANDELION) %>
         <% end %>
       </td>
-      <td><%= rpayment.created_at %><% if rpayment.account %> <%= t('rpayments.rpayments.by_html', link: link_to(rpayment.account.name, "/u/#{rpayment.account.username}")) %><% end %></td>
+      <td><%= rpayment.created_at %><% if rpayment.account %> <%= t('.by_html', link: link_to(rpayment.account.name, "/u/#{rpayment.account.username}")) %><% end %></td>
       <td>
         <a href="/e/<%= @event.slug %>/rpayments/<%= rpayment.id %>/edit" class="btn btn-primary" data-open-in-modal><i class="bi bi-pencil-fill"></i></a>
         <a data-method="post" href="/e/<%= @event.slug %>/rpayments/<%= rpayment.id %>/destroy" class="btn btn-danger"><i class="bi bi-x-lg"></i></a>

@@ -7,30 +7,30 @@
       <%== '<div class="nav-crumbs mb-3">' %>
     <% end %>
     <%= dropdown_nav [
-        [t('organisations._nav.view_html'), "/o/#{organisation.slug}"],
-        [t('organisations._nav.settings_html'), "/o/#{organisation.slug}/edit"],
-        [t('organisations._nav.followers_html', count: organisation.organisationships.count), "/o/#{organisation.slug}/followers"],
+        [t('.view_html'), "/o/#{organisation.slug}"],
+        [t('.settings_html'), "/o/#{organisation.slug}/edit"],
+        [t('.followers_html', count: organisation.organisationships.count), "/o/#{organisation.slug}/followers"],
         [],
-        [t('organisations._nav.events_html'), "/o/#{organisation.slug}/events"],
-        [t('organisations._nav.event_stats_html'), "/o/#{organisation.slug}/events/stats"],
-        [t('organisations._nav.create_event_html'), "/events/new?organisation_id=#{organisation.id}"],
-        [t('organisations._nav.orders_html'), "/o/#{organisation.slug}/orders"],
-        ["#{t('organisations._nav.discount_codes_html')}#{organisation.discount_codes.count.positive? ? " <span class='badge text-bg-primary'>#{organisation.discount_codes.count}</span>" : ''}", "/o/#{organisation.slug}/discount_codes"],
-        [t('organisations._nav.feedback_html'), "/o/#{organisation.slug}/feedback"],
-        [t('organisations._nav.ical_html'), "/o/#{organisation.slug}/calendar_import"],
-        [t('organisations._nav.bluesky_html'), "/o/#{organisation.slug}/atproto/connect"],
-        [t('organisations._nav.mailer_html'), "/o/#{organisation.slug}/pmails"],
+        [t('.events_html'), "/o/#{organisation.slug}/events"],
+        [t('.event_stats_html'), "/o/#{organisation.slug}/events/stats"],
+        [t('.create_event_html'), "/events/new?organisation_id=#{organisation.id}"],
+        [t('.orders_html'), "/o/#{organisation.slug}/orders"],
+        ["#{t('.discount_codes_html')}#{organisation.discount_codes.count.positive? ? " <span class='badge text-bg-primary'>#{organisation.discount_codes.count}</span>" : ''}", "/o/#{organisation.slug}/discount_codes"],
+        [t('.feedback_html'), "/o/#{organisation.slug}/feedback"],
+        [t('.ical_html'), "/o/#{organisation.slug}/calendar_import"],
+        [t('.bluesky_html'), "/o/#{organisation.slug}/atproto/connect"],
+        [t('.mailer_html'), "/o/#{organisation.slug}/pmails"],
         [],
-        [t('organisations._nav.activities'), "/o/#{organisation.slug}/activities"],
-        [t('organisations._nav.local_groups'), "/o/#{organisation.slug}/local_groups"],
-        [t('organisations._nav.carousels'), "/o/#{organisation.slug}/carousels"],
-        [t('organisations._nav.tiers'), "/o/#{organisation.slug}/tiers"],
-        [t('organisations._nav.welcome_emails'), "/o/#{organisation.slug}/emails"],
-        [t('organisations._nav.bans'), "/o/#{organisation.slug}/banned_emails"],
-        [t('organisations._nav.audience_stats'), "/o/#{organisation.slug}/stats"],
-        [t('organisations._nav.contribute'), "/o/#{organisation.slug}/contribute"],
+        [t('.activities'), "/o/#{organisation.slug}/activities"],
+        [t('.local_groups'), "/o/#{organisation.slug}/local_groups"],
+        [t('.carousels'), "/o/#{organisation.slug}/carousels"],
+        [t('.tiers'), "/o/#{organisation.slug}/tiers"],
+        [t('.welcome_emails'), "/o/#{organisation.slug}/emails"],
+        [t('.bans'), "/o/#{organisation.slug}/banned_emails"],
+        [t('.audience_stats'), "/o/#{organisation.slug}/stats"],
+        [t('.contribute'), "/o/#{organisation.slug}/contribute"],
         [],
-        [t('organisations._nav.delete'), "/o/#{organisation.slug}/delete"]
+        [t('.delete'), "/o/#{organisation.slug}/delete"]
       ].compact, button_text: %(#{organisation.name}), container_class: 'btn-group mb-1' %>
     <% unless defined?(inline) %>
       <%== '</div>' %>
@@ -40,11 +40,11 @@
       <%== '<div class="nav-crumbs mb-3">' %>
     <% end %>
     <%= dropdown_nav [
-        [t('organisations._nav.view_html'), "/o/#{organisation.slug}"],
+        [t('.view_html'), "/o/#{organisation.slug}"],
         [],
-        [t('organisations._nav.events_html'), "/o/#{organisation.slug}/events"],
-        [t('organisations._nav.event_stats_html'), "/o/#{organisation.slug}/events/stats"],
-        [t('organisations._nav.create_event_html'), "/events/new?organisation_id=#{organisation.id}"]
+        [t('.events_html'), "/o/#{organisation.slug}/events"],
+        [t('.event_stats_html'), "/o/#{organisation.slug}/events/stats"],
+        [t('.create_event_html'), "/events/new?organisation_id=#{organisation.id}"]
       ].compact, button_text: %(#{organisation.name}), container_class: 'btn-group mb-1' %>
     <% unless defined?(inline) %>
       <%== '</div>' %>

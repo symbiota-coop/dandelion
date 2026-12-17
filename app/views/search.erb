@@ -6,9 +6,9 @@
   <% if @type == 'events' %>
     <p class="mb-3">
       <% if @search_pipeline == 'vector' %>
-        <%= t('root.search.ai_search_html') %>
+        <%= t('.ai_search_html') %>
       <% end %>
-      <a href="/events?q=<%= @q %>&search=1"><%= t('root.search.precise_html') %></a>
+      <a href="/events?q=<%= @q %>&search=1"><%= t('.precise_html') %></a>
     </p>
   <% end %>
   <input type="hidden" name="type" id="type" value="<%= @type %>">
@@ -16,7 +16,7 @@
 
 <div class="nav-wrapper">
   <ul class="nav nav-tabs">
-    <% { t('root.search.events') => 'events', t('root.search.people') => 'accounts', t('root.search.organisations') => 'organisations', t('root.search.gatherings') => 'gatherings' }.each { |k,v| %>
+    <% { t('.events') => 'events', t('.people') => 'accounts', t('.organisations') => 'organisations', t('.gatherings') => 'gatherings' }.each { |k,v| %>
     <li class="nav-item"><a class="nav-link <%= 'active' if @type == v %>" href="javascript:;" onclick="$('#type').val(<%= v.to_json %>);
             $('#search-form').submit()"><%= k %></a></li>
     <% } %>

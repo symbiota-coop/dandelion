@@ -1,10 +1,10 @@
 <p class="lead">
-  <%= t('orders.confirm_cancel.confirm_html', path: "/e/#{@event.slug}", name: @event.name) %>
+  <%= t('.confirm_html', path: "/e/#{@event.slug}", name: @event.name) %>
 </p>
 <div class="mb-4">
   <% form_tag @destroy_url, class: 'd-inline-flex gap-2 mb-2' do %>
     <%= hidden_field_tag :from_confirm, value: '1' %>
-    <a class="btn btn-secondary" href="/e/<%= @event.slug %>"><%= t('orders.confirm_cancel.keep') %></a>
-    <button type="submit" class="btn btn-danger"><%= t('orders.confirm_cancel.cancel') %></button>
+    <a class="btn btn-secondary" href="/e/<%= @event.slug %>"><%= t('.keep') %></a>
+    <button type="submit" class="btn btn-danger"><%= t('.cancel') %></button>
   <% end %>
 </div>

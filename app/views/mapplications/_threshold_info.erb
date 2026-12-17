@@ -1,12 +1,12 @@
 <% if @gathering.threshold %>
   <p>
-    <%= t('mapplications._threshold_info.accepted_upon', threshold: @gathering.threshold, vouchers: @gathering.vouchers) %>
+    <%= t('.accepted_upon', threshold: @gathering.threshold, vouchers: @gathering.vouchers) %>
     <% if @gathering.democratic_threshold %>
-      <%= t('mapplications._threshold_info.democratic') %>
+      <%= t('.democratic') %>
     <% end %>
   </p>
 <% else %>
   <p>
-    <%= t('mapplications._threshold_info.visible') %>
+    <%= t('.visible') %>
   </p>
 <% end %>

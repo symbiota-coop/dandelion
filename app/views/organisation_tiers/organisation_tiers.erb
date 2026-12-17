@@ -1,20 +1,20 @@
 <%= partial :'organisations/nav', locals: { organisation: @organisation } %>
 
 <p class="readable">
-  <%= t('organisation_tiers.organisation_tiers.intro') %>
+  <%= t('.intro') %>
 </p>
 
 <div class="my-2">
-  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#create-tier"><i class="bi bi-plus-lg"></i> <%= t('organisation_tiers.organisation_tiers.create') %></button>
+  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#create-tier"><i class="bi bi-plus-lg"></i> <%= t('.create') %></button>
 </div>
-<%= partial :form_modal, locals: { id: 'create-tier', title: t('organisation_tiers.organisation_tiers.create'), form: :'organisation_tiers/build' } %>
+<%= partial :form_modal, locals: { id: 'create-tier', title: t('.create'), form: :'organisation_tiers/build' } %>
 <table class="table">
   <thead>
     <tr>
-      <th><%= t('organisation_tiers.organisation_tiers.tier_name') %></th>
-      <th><%= t('organisation_tiers.organisation_tiers.threshold') %></th>
-      <th><%= t('organisation_tiers.organisation_tiers.discount') %></th>
-      <th><%= t('organisation_tiers.organisation_tiers.gocardless_id') %></th>
+      <th><%= t('.tier_name') %></th>
+      <th><%= t('.threshold') %></th>
+      <th><%= t('.discount') %></th>
+      <th><%= t('.gocardless_id') %></th>
     </tr>
   </thead>
   <% @organisation.organisation_tiers(true).order('threshold asc').each { |organisation_tier| %>

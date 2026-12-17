@@ -3,13 +3,13 @@
 <div class="lavender-wash content-padding-x marketing-section marketing-hero text-lg-center">
   <div class="row justify-content-center mx-0 py-5">
     <div class="col-lg-9 col-xl-8">
-      <p class="strapline mb-3"><%= t('root.features.strapline_html') %></p>
-      <p class="readable mb-3"><%= t('root.features.hero_intro_html') %></p>
+      <p class="strapline mb-3"><%= t('.strapline_html') %></p>
+      <p class="readable mb-3"><%= t('.hero_intro_html') %></p>
       <div class="d-flex flex-wrap gap-2 justify-content-lg-center">
-        <a class="btn btn-primary btn-lg" href="/events/new"><%= t('root.features.list_an_event') %></a>
-        <a class="btn btn-outline-primary btn-lg" href="/events"><%= t('root.features.explore_events') %></a>
+        <a class="btn btn-primary btn-lg" href="/events/new"><%= t('.list_an_event') %></a>
+        <a class="btn btn-outline-primary btn-lg" href="/events"><%= t('.explore_events') %></a>
       </div>
-      <p class="readable mb-0 mt-3"><a href="/dandelion-vs-luma"><%= t('root.features.compare') %></a></p>
+      <p class="readable mb-0 mt-3"><a href="/dandelion-vs-luma"><%= t('.compare') %></a></p>
     </div>
   </div>
 </div>
@@ -17,18 +17,18 @@
 <div class="marketing-section events-section content-padding-x">
   <div class="container">
     <div class="text-center mb-5">
-      <h2 class="section-heading"><%= t('root.features.events_heading') %></h2>
+      <h2 class="section-heading"><%= t('.events_heading') %></h2>
       <div class="section-divider mx-auto"></div>
-      <p class="text-body-secondary"><%= t('root.features.events_sub') %></p>
+      <p class="text-body-secondary"><%= t('.events_sub') %></p>
     </div>
     <div class="row">
       <% [
-        ['bi-calendar-event', t('root.features.item_1_title'), t('root.features.item_1_desc')],
-        ['bi-ticket-detailed', t('root.features.item_2_title'), t('root.features.item_2_desc')],
-        ['bi-credit-card', t('root.features.item_3_title'), t('root.features.item_3_desc')],
-        ['bi-qr-code-scan', t('root.features.item_4_title'), t('root.features.item_4_desc')],
-        ['bi-star', t('root.features.item_5_title'), t('root.features.item_5_desc')],
-        ['bi-people', t('root.features.item_6_title'), t('root.features.item_6_desc')],
+        ['bi-calendar-event', t('.item_1_title'), t('.item_1_desc')],
+        ['bi-ticket-detailed', t('.item_2_title'), t('.item_2_desc')],
+        ['bi-credit-card', t('.item_3_title'), t('.item_3_desc')],
+        ['bi-qr-code-scan', t('.item_4_title'), t('.item_4_desc')],
+        ['bi-star', t('.item_5_title'), t('.item_5_desc')],
+        ['bi-people', t('.item_6_title'), t('.item_6_desc')],
       ].each do |icon, title, desc| %>
         <div class="col-md-6 col-lg-4 mb-4">
           <div class="marketing-card">
@@ -45,18 +45,18 @@
 <div class="marketing-section gatherings-section content-padding-x">
   <div class="container">
     <div class="text-center mb-5">
-      <h2 class="section-heading"><%= t('root.features.gatherings_heading') %></h2>
+      <h2 class="section-heading"><%= t('.gatherings_heading') %></h2>
       <div class="section-divider mx-auto"></div>
-      <p class="text-body-secondary"><%= t('root.features.gatherings_sub') %></p>
+      <p class="text-body-secondary"><%= t('.gatherings_sub') %></p>
     </div>
     <div class="row">
       <% [
-        ['bi-moon', t('root.features.item_7_title'), t('root.features.item_7_desc')],
-        ['bi-calendar3', t('root.features.item_8_title'), t('root.features.item_8_desc')],
-        ['bi-clock-history', t('root.features.item_9_title'), t('root.features.item_9_desc')],
-        ['bi-people', t('root.features.item_10_title'), t('root.features.item_10_desc')],
-        ['bi-wallet2', t('root.features.item_11_title'), t('root.features.item_11_desc')],
-        ['bi-box-seam', t('root.features.item_12_title'), t('root.features.item_12_desc')],
+        ['bi-moon', t('.item_7_title'), t('.item_7_desc')],
+        ['bi-calendar3', t('.item_8_title'), t('.item_8_desc')],
+        ['bi-clock-history', t('.item_9_title'), t('.item_9_desc')],
+        ['bi-people', t('.item_10_title'), t('.item_10_desc')],
+        ['bi-wallet2', t('.item_11_title'), t('.item_11_desc')],
+        ['bi-box-seam', t('.item_12_title'), t('.item_12_desc')],
       ].each do |icon, title, desc| %>
         <div class="col-md-6 col-lg-4 mb-4">
           <div class="marketing-card">
@@ -73,18 +73,18 @@
 <div class="marketing-section orgs-section content-padding-x">
   <div class="container">
     <div class="text-center mb-5">
-      <h2 class="section-heading"><%= t('root.features.orgs_heading') %></h2>
+      <h2 class="section-heading"><%= t('.orgs_heading') %></h2>
       <div class="section-divider mx-auto"></div>
-      <p class="text-body-secondary"><%= t('root.features.orgs_sub') %></p>
+      <p class="text-body-secondary"><%= t('.orgs_sub') %></p>
     </div>
     <div class="row">
       <% [
-        ['bi-flag', t('root.features.item_13_title'), t('root.features.item_13_desc')],
-        ['bi-collection', t('root.features.item_14_title'), t('root.features.item_14_desc')],
-        ['bi-map', t('root.features.item_15_title'), t('root.features.item_15_desc')],
-        ['bi-envelope-paper', t('root.features.item_16_title'), t('root.features.item_16_desc')],
-        ['bi-graph-up', t('root.features.item_17_title'), t('root.features.item_17_desc')],
-        ['bi-code-square', t('root.features.item_18_title'), t('root.features.item_18_desc')],
+        ['bi-flag', t('.item_13_title'), t('.item_13_desc')],
+        ['bi-collection', t('.item_14_title'), t('.item_14_desc')],
+        ['bi-map', t('.item_15_title'), t('.item_15_desc')],
+        ['bi-envelope-paper', t('.item_16_title'), t('.item_16_desc')],
+        ['bi-graph-up', t('.item_17_title'), t('.item_17_desc')],
+        ['bi-code-square', t('.item_18_title'), t('.item_18_desc')],
       ].each do |icon, title, desc| %>
         <div class="col-md-6 col-lg-4 mb-4">
           <div class="marketing-card">
@@ -101,14 +101,14 @@
 <div class="marketing-section values-section content-padding-x">
   <div class="container">
     <div class="text-center mb-5">
-      <h2 class="section-heading"><%= t('root.features.values_heading') %></h2>
+      <h2 class="section-heading"><%= t('.values_heading') %></h2>
       <div class="section-divider mx-auto"></div>
     </div>
     <div class="row justify-content-center mb-5">
       <% [
-        ['/images/gift.png', '339/385', t('root.features.item_19_title'), t('root.features.item_19_desc')],
-        ['/images/coop.png', '115/116', t('root.features.item_20_title'), t('root.features.item_20_desc')],
-        ['/images/opendata.png', '570/569', t('root.features.item_21_title'), t('root.features.item_21_desc')],
+        ['/images/gift.png', '339/385', t('.item_19_title'), t('.item_19_desc')],
+        ['/images/coop.png', '115/116', t('.item_20_title'), t('.item_20_desc')],
+        ['/images/opendata.png', '570/569', t('.item_21_title'), t('.item_21_desc')],
       ].each do |img, aspect, title, desc| %>
         <div class="col-md-6 col-lg-4 mb-4">
           <div class="marketing-card text-center">
@@ -125,13 +125,13 @@
 <div class="marketing-section cta-section content-padding-x text-lg-center pb-3">
   <div class="row justify-content-center mx-0">
     <div class="col-lg-9 col-xl-8">
-      <p class="strapline strapline-closing mb-3"><%= t('root.features.cta_heading') %></p>
-      <p class="readable mb-4 opacity-75"><%= t('root.features.cta_body') %></p>
+      <p class="strapline strapline-closing mb-3"><%= t('.cta_heading') %></p>
+      <p class="readable mb-4 opacity-75"><%= t('.cta_body') %></p>
       <div class="d-flex flex-wrap gap-2 justify-content-lg-center">
-        <a class="btn btn-light btn-lg" href="/events/new"><%= t('root.features.list_an_event') %></a>
-        <a class="btn btn-outline-light btn-lg" href="/events"><%= t('root.features.explore_events') %></a>
+        <a class="btn btn-light btn-lg" href="/events/new"><%= t('.list_an_event') %></a>
+        <a class="btn btn-outline-light btn-lg" href="/events"><%= t('.explore_events') %></a>
       </div>
-      <video src="/videos/how_to_create_an_event.mp4" poster="/videos/how_to_create_an_event.jpg" controls preload="none" playsinline class="w-100 rounded mt-4 mb-3" title="<%= t('root.features.video_title') %>"></video>
+      <video src="/videos/how_to_create_an_event.mp4" poster="/videos/how_to_create_an_event.jpg" controls preload="none" playsinline class="w-100 rounded mt-4 mb-3" title="<%= t('.video_title') %>"></video>
     </div>
   </div>
 </div>

@@ -57,7 +57,7 @@
             </div>
 
             <p class="mb-5">
-              <%= t('event_feedbacks._home.account_on_event_html', username: account.username, account: account.name, slug: event_feedback.event.slug, event: event_feedback.event.name) %>
+              <%= t('.account_on_event_html', username: account.username, account: account.name, slug: event_feedback.event.slug, event: event_feedback.event.name) %>
               <small><%= timeago event_feedback.created_at %></small>
             </p>
           </div>

@@ -2,12 +2,12 @@
 <table class="table">
   <thead>
     <tr>
-      <th><%= t('options._options.option') %></th>
-      <th><%= t('options._options.cost') %></th>
-      <th><%= t('options._options.places') %></th>
+      <th><%= t('.option') %></th>
+      <th><%= t('.cost') %></th>
+      <th><%= t('.places') %></th>
       <th></th>
       <% if @membership || gathering_admin? %>
-        <th style="width: 33%" class="d-none d-lg-table-cell"><%= t('options._options.people') %></th>
+        <th style="width: 33%" class="d-none d-lg-table-cell"><%= t('.people') %></th>
       <% end %>
     </tr>
   </thead>
@@ -36,12 +36,12 @@
     </td>
     <td>
       <% if option.split_cost %>
-        <%= t('options._options.total', amount: m(option.cost, @gathering.currency)) %>
+        <%= t('.total', amount: m(option.cost, @gathering.currency)) %>
         <% if option.cost_per_person %>
-          <%= t('options._options.currently', amount: m(option.cost_per_person, @gathering.currency)) %>
+          <%= t('.currently', amount: m(option.cost_per_person, @gathering.currency)) %>
         <% end %>
       <% else %>
-        <%= t('options._options.per_person', amount: m(option.cost, @gathering.currency)) %>
+        <%= t('.per_person', amount: m(option.cost, @gathering.currency)) %>
       <% end %>
     </td>
     <td nowrap>
@@ -56,27 +56,27 @@
       <% end %>
       <% if option.capacity %>
         <% if option.full? %>
-          <span class="badge text-bg-danger"><%= t('options._options.full') %></span>
+          <span class="badge text-bg-danger"><%= t('.full') %></span>
         <% else %>
-          <span class="badge text-primary border border-primary"><%= t('options._options.available') %></span>
+          <span class="badge text-primary border border-primary"><%= t('.available') %></span>
         <% end %>
       <% end %>
     </td>
     <td>
       <% if (optionship = @gathering.optionships.find_by(option: option, account: current_account)) %>
-        <a data-method="post" class="pagelet-trigger btn btn-outline-primary" href="/g/<%= @gathering.slug %>/optionships/<%= optionship.id %>/destroy"><%= t('options._options.leave') %></a>
+        <a data-method="post" class="pagelet-trigger btn btn-outline-primary" href="/g/<%= @gathering.slug %>/optionships/<%= optionship.id %>/destroy"><%= t('.leave') %></a>
       <% elsif !option.full? %>
         <% if option.by_invitation %>
-          <span class="badge text-bg-secondary"><%= t('options._options.by_invitation') %></span>
+          <span class="badge text-bg-secondary"><%= t('.by_invitation') %></span>
         <% else %>
-          <a class="pagelet-trigger btn btn-primary" data-method="post" onclick="window.scrollTo(0, 0)" href="/g/<%= @gathering.slug %>/optionships/create?option_id=<%= option.id %>"><%= t('options._options.join') %></a>
+          <a class="pagelet-trigger btn btn-primary" data-method="post" onclick="window.scrollTo(0, 0)" href="/g/<%= @gathering.slug %>/optionships/create?option_id=<%= option.id %>"><%= t('.join') %></a>
         <% end %>
       <% end %>
     </td>
     <% if @membership || gathering_admin? %>
       <td class="d-none d-lg-table-cell">
         <% if !gathering_admin? && option.hide_members? %>
-          <%= t('options._options.people_count', count: option.optionships.count) %>
+          <%= t('.people_count', count: option.optionships.count) %>
         <% else %>
           <% y = [] %>
           <% option.optionships.order('created_at asc').each { |optionship| account = optionship.account; %>
@@ -87,7 +87,7 @@
                   # Admins edit it in a modal, which has its own Delete; the person themself can only leave
                   edit_url: ("/g/#{@gathering.slug}/optionships/#{optionship.id}/edit" if gathering_admin?), edit_in_modal: true,
                   remove_url: ("/g/#{@gathering.slug}/optionships/#{optionship.id}/destroy" if mine),
-                  remove_confirm: (mine ? t('options._options.leave_confirm', name: option.name) : t('options._options.remove_confirm', name: option.name))
+                  remove_confirm: (mine ? t('.leave_confirm', name: option.name) : t('.remove_confirm', name: option.name))
                 } %>
           <% end %>
           <% } %>

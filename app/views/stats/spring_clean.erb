@@ -1,16 +1,16 @@
-<h2><%= t('stats.spring_clean.title') %></h2>
+<h2><%= t('.title') %></h2>
 <p class="text-body-secondary">
-  <%= t('stats.spring_clean.intro') %>
+  <%= t('.intro') %>
 </p>
 
 <% [
-  [t('stats.spring_clean.organisations'), @organisations, t('stats.spring_clean.organisations_description'), ->(organisation) { "/o/#{organisation.slug}" }],
-  [t('stats.spring_clean.gatherings'), @gatherings, t('stats.spring_clean.gatherings_description'), ->(gathering) { "/g/#{gathering.slug}" }]
+  [t('.organisations'), @organisations, t('.organisations_description'), ->(organisation) { "/o/#{organisation.slug}" }],
+  [t('.gatherings'), @gatherings, t('.gatherings_description'), ->(gathering) { "/g/#{gathering.slug}" }]
 ].each do |title, records, description, path| %>
   <div class="mb-5">
     <h3 class="d-flex align-items-center gap-2">
       <%= title %>
-      <span class="badge <%= records.empty? ? 'text-bg-primary' : 'text-bg-dark' %>"><%= records.empty? ? t('stats.spring_clean.none') : records.count %></span>
+      <span class="badge <%= records.empty? ? 'text-bg-primary' : 'text-bg-dark' %>"><%= records.empty? ? t('.none') : records.count %></span>
     </h3>
     <p class="text-body-secondary small"><%= description %></p>
 
@@ -18,9 +18,9 @@
       <table class="table table-hr">
         <thead>
           <tr>
-            <th><%= t('stats.spring_clean.name') %></th>
-            <th><%= t('stats.spring_clean.created_by') %></th>
-            <th><%= t('stats.spring_clean.created') %></th>
+            <th><%= t('.name') %></th>
+            <th><%= t('.created_by') %></th>
+            <th><%= t('.created') %></th>
           </tr>
         </thead>
         <tbody>

@@ -1,13 +1,13 @@
 <% public_a = event_feedback.public_answers ? event_feedback.public_answers[i][1] : nil %>
 <% if !public_a %>
-  <a href="javascript:;" onclick="$(this).hide().next().show()"><%= t('event_feedbacks._public.show_extract') %></a>
+  <a href="javascript:;" onclick="$(this).hide().next().show()"><%= t('.show_extract') %></a>
 <% end %>
 <% form_tag "/event_feedbacks/#{event_feedback.id}/public_answers/#{i}", style: ('display: none' if !public_a) do %>
   <div class="ask-box">
-    <label class="visually-hidden" for="public-answer-<%= event_feedback.id %>-<%= i %>"><%= t('event_feedbacks._public.public_extract') %></label>
-    <%= text_area_tag :public_answer, id: "public-answer-#{event_feedback.id}-#{i}", rows: 1, onchange: '$(this.form).submit()', class: 'form-control autosize', value: public_a, placeholder: t('event_feedbacks._public.placeholder') %>
+    <label class="visually-hidden" for="public-answer-<%= event_feedback.id %>-<%= i %>"><%= t('.public_extract') %></label>
+    <%= text_area_tag :public_answer, id: "public-answer-#{event_feedback.id}-#{i}", rows: 1, onchange: '$(this.form).submit()', class: 'form-control autosize', value: public_a, placeholder: t('.placeholder') %>
     <div class="ask-box-actions">
-      <button type="submit" class="btn btn-primary btn-sm" aria-label="<%= t('event_feedbacks._public.save_extract') %>">
+      <button type="submit" class="btn btn-primary btn-sm" aria-label="<%= t('.save_extract') %>">
         <i class="bi bi-arrow-right" aria-hidden="true"></i>
       </button>
     </div>

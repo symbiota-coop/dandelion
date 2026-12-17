@@ -2,7 +2,7 @@
 
 <% if (average_rating = @event_feedbacks.average_rating) %>
   <p class="fs-2">
-    <%= average_rating %><small class="text-body-secondary"><%= t('events.event_feedbacks.from_ratings', count: @event.event_feedbacks.rated.count) %></small>
+    <%= average_rating %><small class="text-body-secondary"><%= t('.from_ratings', count: @event.event_feedbacks.rated.count) %></small>
     <% average_rating.round.times do %><i class="bi bi-star-fill"></i><% end %>
   </p>
 <% end %>
@@ -13,7 +13,7 @@
 %>
 <% if show_feedback_report %>
   <% stash = Stash.find_by(key: Fragment.localized_key("/e/#{@event.slug}/feedback_report")) %>
-  <div data-bs-toggle="tooltip" title="<%= t('events.event_feedbacks.ai_generated') %>" <% unless stash %> data-with-placeholder data-pagelet-url="/e/<%= @event.slug %>/feedback_report"<% end %>>
+  <div data-bs-toggle="tooltip" title="<%= t('.ai_generated') %>" <% unless stash %> data-with-placeholder data-pagelet-url="/e/<%= @event.slug %>/feedback_report"<% end %>>
     <% if stash %>
       <%== stash.value %>
     <% else %>

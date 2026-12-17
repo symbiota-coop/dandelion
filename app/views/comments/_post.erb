@@ -12,13 +12,13 @@
       <div class="flex-grow-1 comment" data-comment-id="<%= comment.id %>">
         <span class="float-end">
           <% if (subscription = comment.post.subscriptions.find_by(account: current_account)) %>
-            <a title="<%= t('comments._post.notifications_on') %>" class="pagelet-trigger me-1" data-method="post" href="/subscriptions/<%= subscription.id %>/unsubscribe"><i class="bi bi-eye"></i></a>
+            <a title="<%= t('.notifications_on') %>" class="pagelet-trigger me-1" data-method="post" href="/subscriptions/<%= subscription.id %>/unsubscribe"><i class="bi bi-eye"></i></a>
           <% else %>
-            <a title="<%= t('comments._post.notifications_off') %>" class="pagelet-trigger me-1 opacity-25" data-method="post" href="/subscriptions/create?post_id=<%= comment.post_id %>"><i class="bi bi-eye-slash"></i></a>
+            <a title="<%= t('.notifications_off') %>" class="pagelet-trigger me-1 opacity-25" data-method="post" href="/subscriptions/create?post_id=<%= comment.post_id %>"><i class="bi bi-eye-slash"></i></a>
           <% end %>
           <% if comment_admin?(comment) %>
             <% if !comment.sent_at %>
-              <a data-method="post" title="<%= t('comments._post.send_comment') %>" href="/comments/<%= comment.id %>/send"><i class="bi bi-envelope-fill"></i></a>
+              <a data-method="post" title="<%= t('.send_comment') %>" href="/comments/<%= comment.id %>/send"><i class="bi bi-envelope-fill"></i></a>
             <% end %>
           <% end %>
         </span>

@@ -4,8 +4,8 @@
 
 <%
   view_options = [
-    { key: 'list', label: t('facilitators._view_options.list'), icon: 'bi-list-task', active: !params[:display].in?(%w[map calendar]) },
-    { key: 'map', label: t('facilitators._view_options.map'), icon: 'bi-geo-alt-fill', active: params[:display] == 'map' }
+    { key: 'list', label: t('.list'), icon: 'bi-list-task', active: !params[:display].in?(%w[map calendar]) },
+    { key: 'map', label: t('.map'), icon: 'bi-geo-alt-fill', active: params[:display] == 'map' }
   ]
 %>
 <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-3">

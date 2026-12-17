@@ -1,15 +1,15 @@
 <div class="container">
   <% if @confirm_email_later %>
     <p>
-      <%= t('accounts.confirm_email.signed_out') %>
+      <%= t('.signed_out') %>
     </p>
   <% end %>
-  <p><%= t('accounts.confirm_email.confirm_html', email: current_account.email) %></p>
+  <p><%= t('.confirm_html', email: current_account.email) %></p>
   <% form_tag '/accounts/confirm_email' do %>
     <div class="d-flex flex-wrap gap-2">
-      <button type="submit" class="btn btn-primary"><%= t('accounts.confirm_email.confirm_button') %></button>
+      <button type="submit" class="btn btn-primary"><%= t('.confirm_button') %></button>
       <% if @confirm_email_later %>
-        <a data-method="post" href="/accounts/confirm_email/later" class="btn btn-secondary"><%= t('accounts.confirm_email.not_now') %></a>
+        <a data-method="post" href="/accounts/confirm_email/later" class="btn btn-secondary"><%= t('.not_now') %></a>
       <% end %>
     </div>
   <% end %>

@@ -44,13 +44,13 @@
     <% end %>
     <% if !event.evergreen? && !event.recording? && event.organisation.show_ticketholder_link_in_ticket_emails %>
       <p>
-        <%= t('emails.tickets.add_details_html', url: "#{ENV['BASE_URI']}/e/#{event.slug}?order_id=#{order.public_id}") %>
+        <%= t('.add_details_html', url: "#{ENV['BASE_URI']}/e/#{event.slug}?order_id=#{order.public_id}") %>
       </p>
     <% end %>
     <% if event.organisation&.affiliate_credit_percentage && account.persisted? %>
       <% affiliate_link = "#{ENV['BASE_URI']}/e/#{event.slug}?affiliate_type=Account&affiliate_id=#{account.id}" %>
       <p>
-        <%= t('emails.tickets.affiliate_html', link: affiliate_link, percentage: event.organisation.affiliate_credit_percentage) %>
+        <%= t('.affiliate_html', link: affiliate_link, percentage: event.organisation.affiliate_credit_percentage) %>
       </p>
     <% end %>
   <% end %>
@@ -66,18 +66,18 @@
   <% end %>
   <% if order.persisted? && (order.value.nil? || order.value.zero?) %>
     <p>
-      <%= t('emails.tickets.cancel_rsvp_html', url: "#{ENV['BASE_URI']}/orders/#{order.id}/confirm_cancel?link_token=%recipient.token%") %>
+      <%= t('.cancel_rsvp_html', url: "#{ENV['BASE_URI']}/orders/#{order.id}/confirm_cancel?link_token=%recipient.token%") %>
     </p>
   <% end %>
   <% if defined?(ticket) && ticket.cancellable? %>
     <p>
-      <%= t('emails.tickets.cancel_rsvp_html', url: "#{ENV['BASE_URI']}/tickets/#{ticket.id}/confirm_cancel?link_token=%recipient.token%") %>
+      <%= t('.cancel_rsvp_html', url: "#{ENV['BASE_URI']}/tickets/#{ticket.id}/confirm_cancel?link_token=%recipient.token%") %>
     </p>
   <% end %>
 </div>
 <div class="footer">
   <a href="<%= ENV['BASE_URI'] %>">
-    <img alt="<%= t('emails.tickets.logo_alt') %>" class="footer-logo" src="<%= ENV['BASE_URI'] %>/images/logos/logo-text.png">
+    <img alt="<%= t('.logo_alt') %>" class="footer-logo" src="<%= ENV['BASE_URI'] %>/images/logos/logo-text.png">
   </a>
 </div>
 

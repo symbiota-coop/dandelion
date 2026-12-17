@@ -1,13 +1,13 @@
 <% if (e = Event.past.and(:id.in => account.tickets.complete.pluck(:event_id)).count) > 0 %>
   <% if current_account == account %>
-    <a href="/events/my?tab=past" class="badge text-bg-primary"><%= t('accounts._info_tags.attended', count: e) %></a>
+    <a href="/events/my?tab=past" class="badge text-bg-primary"><%= t('.attended', count: e) %></a>
   <% else %>
-    <span class="badge text-bg-primary"><%= t('accounts._info_tags.attended', count: e) %></span>
+    <span class="badge text-bg-primary"><%= t('.attended', count: e) %></span>
   <% end %>
 <% end %>
 <% if (e = Event.past.and(:id.in => account.event_facilitations.pluck(:event_id)).count) > 0 %>
-  <span class="badge text-bg-primary"><%= t('accounts._info_tags.facilitated', count: e) %></span>
+  <span class="badge text-bg-primary"><%= t('.facilitated', count: e) %></span>
 <% end %>
 <% if current_account && Follow.and(follower: account, followee: current_account).exists? %>
-  <span class="badge text-bg-primary"><%= t('accounts._info_tags.follows_you') %></span>
+  <span class="badge text-bg-primary"><%= t('.follows_you') %></span>
 <% end %>

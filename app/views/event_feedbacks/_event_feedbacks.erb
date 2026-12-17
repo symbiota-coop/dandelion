@@ -11,7 +11,7 @@
   <article class="feedback-entry<% if event_feedback.deleted_at %> opacity-50<% end %>">
     <div class="d-flex align-items-center gap-2 mb-2">
       <% if event_feedback.deleted_at %>
-        <em><%= t('event_feedbacks._event_feedbacks.removed') %></em>
+        <em><%= t('.removed') %></em>
       <% else %>
         <%= partial :'event_feedbacks/stars', locals: { rating: event_feedback.rating } %>
       <% end %>
@@ -22,19 +22,19 @@
     <% end %>
     <div class="small">
       <% if !account || event_feedback.anonymous? %>
-        <%= t('event_feedbacks._event_feedbacks.anonymous') %>
+        <%= t('.anonymous') %>
       <% elsif account.publicly_visible? %>
         <a <% if params[:minimal] %> target="_blank"<% end %> href="/u/<%= account.username %>"><%= account.name %></a>
       <% else %>
         <%= account.abbrname %>
       <% end %>
       <% if event_feedback.event %>
-        <span class="text-body-secondary"><%= t('event_feedbacks._event_feedbacks.on_event') %></span> <a <% if params[:minimal] %> target="_blank"<% end %> href="/e/<%= event_feedback.event.slug %>"><%= event_feedback.event.name %></a>
+        <span class="text-body-secondary"><%= t('.on_event') %></span> <a <% if params[:minimal] %> target="_blank"<% end %> href="/e/<%= event_feedback.event.slug %>"><%= event_feedback.event.name %></a>
       <% end %>
     </div>
     <% if answers.any? && event_feedback.response && event_feedback.respondable? %>
       <div class="feedback-reply mt-2">
-        <div class="small fw-semibold mb-1"><i class="bi bi-reply-fill"></i> <%= t('event_feedbacks._event_feedbacks.replied', name: event_feedback.event.organisation.name) %></div>
+        <div class="small fw-semibold mb-1"><i class="bi bi-reply-fill"></i> <%= t('.replied', name: event_feedback.event.organisation.name) %></div>
         <div class="readable read-more"><%= plain_text_html(event_feedback.response) %></div>
       </div>
     <% end %>

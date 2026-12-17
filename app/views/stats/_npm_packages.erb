@@ -2,17 +2,17 @@
   <table id="npm-packages-table" class="table table-hover">
     <thead>
       <tr>
-        <th><%= t('stats._npm_packages.package') %></th>
-        <th><%= t('stats._npm_packages.version') %></th>
-        <th><%= t('stats._npm_packages.major') %></th>
-        <th><%= t('stats._npm_packages.minor') %></th>
-        <th><%= t('stats._npm_packages.patch') %></th>
-        <th><%= t('stats._npm_packages.release_date') %></th>
-        <th><%= t('stats._npm_packages.latest_release_date') %></th>
-        <th class="text-end"><span data-bs-toggle="tooltip" title="<%= t('stats._npm_packages.weekly_downloads_tooltip') %>"><%= t('stats._npm_packages.weekly_downloads') %></span></th>
-        <th><%= t('stats._npm_packages.description') %></th>
-        <th><%= t('stats._npm_packages.links') %></th>
-        <th><%= t('stats._npm_packages.pinned_in') %></th>
+        <th><%= t('.package') %></th>
+        <th><%= t('.version') %></th>
+        <th><%= t('.major') %></th>
+        <th><%= t('.minor') %></th>
+        <th><%= t('.patch') %></th>
+        <th><%= t('.release_date') %></th>
+        <th><%= t('.latest_release_date') %></th>
+        <th class="text-end"><span data-bs-toggle="tooltip" title="<%= t('.weekly_downloads_tooltip') %>"><%= t('.weekly_downloads') %></span></th>
+        <th><%= t('.description') %></th>
+        <th><%= t('.links') %></th>
+        <th><%= t('.pinned_in') %></th>
       </tr>
     </thead>
     <tbody>
@@ -24,7 +24,7 @@
           <td>
             <code><%= package[:version] %></code>
             <% if package[:override] %>
-              <span class="badge text-bg-secondary ms-1" data-bs-toggle="tooltip" title="<%= t('stats._npm_packages.override_tooltip') %>"><%= t('stats._npm_packages.override') %></span>
+              <span class="badge text-bg-secondary ms-1" data-bs-toggle="tooltip" title="<%= t('.override_tooltip') %>"><%= t('.override') %></span>
             <% end %>
           </td>
           <%= partial 'stats/version_bump_cells', locals: { cells: package[:version_bump_cells] } %>

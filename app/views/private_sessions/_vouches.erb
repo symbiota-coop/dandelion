@@ -7,9 +7,9 @@
 <%# Your own first, then everyone else's, newest first %>
 <% vouches = [own_vouch] + (vouches - [own_vouch]) if own_vouch %>
 <div id="vouches" class="mt-4">
-  <h3 class="heading-rule"><%= t('private_sessions._vouches.vouches') %></h3>
+  <h3 class="heading-rule"><%= t('.vouches') %></h3>
   <% if vouches.empty? %>
-    <p class="text-body-secondary"><%= t('private_sessions._vouches.none') %></p>
+    <p class="text-body-secondary"><%= t('.none') %></p>
   <% end %>
 
   <% if vouches.any? %>
@@ -21,7 +21,7 @@
             <div class="d-flex align-items-center justify-content-between gap-3">
               <a href="/u/<%= vouch.account.username %>"><%= vouch.account.name %></a>
               <% if vouch == own_vouch %>
-                <button type="button" class="btn btn-sm btn-outline-primary" id="edit-vouch"><i class="bi bi-pencil"></i> <%= t('private_sessions._vouches.edit') %></button>
+                <button type="button" class="btn btn-sm btn-outline-primary" id="edit-vouch"><i class="bi bi-pencil"></i> <%= t('.edit') %></button>
               <% end %>
             </div>
             <% if vouch.testimonial %>
@@ -39,13 +39,13 @@
   <% end %>
 
   <% if !own_session && !own_vouch %>
-    <h3 class="heading-rule mt-4"><%= t('private_sessions._vouches.vouch_for_this_service') %></h3>
+    <h3 class="heading-rule mt-4"><%= t('.vouch_for_this_service') %></h3>
     <% if current_account %>
       <div id="vouch-form">
         <%= partial :'private_sessions/vouch_form', locals: { private_session: private_session, own_vouch: nil } %>
       </div>
     <% else %>
-      <a class="btn btn-outline-primary" href="<%= private_session.path %>/vouch"><i class="bi bi-patch-check"></i> <%= t('private_sessions._vouches.vouch') %></a>
+      <a class="btn btn-outline-primary" href="<%= private_session.path %>/vouch"><i class="bi bi-patch-check"></i> <%= t('.vouch') %></a>
     <% end %>
   <% end %>
 </div>

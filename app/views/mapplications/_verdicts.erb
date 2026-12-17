@@ -1,9 +1,9 @@
-<% [['proposer', t('mapplications._verdicts.propose'), t('mapplications._verdicts.unpropose')], ['supporter', t('mapplications._verdicts.support'), t('mapplications._verdicts.unsupport')]].each { |noun, verb, unverb| %>
+<% [['proposer', t('.propose'), t('.unpropose')], ['supporter', t('.support'), t('.unsupport')]].each { |noun, verb, unverb| %>
 <% if @gathering.send("enable_#{noun.pluralize}") %>
   <div class="mb-2">
     <%= t(noun == 'proposer' ? 'mapplications._verdicts.proposers_count' : 'mapplications._verdicts.supporters_count', count: mapplication.verdicts.send(noun.pluralize).count) %>
     <% if noun == 'proposer' && @gathering.proposing_delay && (Time.now - mapplication.created_at) < @gathering.proposing_delay.hours %>
-      &middot; <small><%= t('mapplications._verdicts.proposers_accepted_in', time: distance_of_time_in_words((mapplication.created_at + (@gathering.proposing_delay * 60 * 60)), Time.now)) %></small>
+      &middot; <small><%= t('.proposers_accepted_in', time: distance_of_time_in_words((mapplication.created_at + (@gathering.proposing_delay * 60 * 60)), Time.now)) %></small>
     <% elsif (verdict = current_account.verdicts.send(noun.pluralize).find_by(mapplication: mapplication)) %>
       &middot; <a data-method="post" class="pagelet-trigger" href="/g/<%= @gathering.slug %>/verdicts/<%= verdict.id %>/destroy"><%= unverb %></a>
     <% elsif !current_account.verdicts.find_by(mapplication: mapplication) %>
@@ -12,7 +12,7 @@
       <% form_for mapplication.verdicts.build(type: noun), "/g/#{@gathering.slug}/mapplications/#{mapplication.id}/verdicts/create", style: 'display:none', class: 'my-2' do |f| %>
         <%= f.hidden_field :type %>
         <%= f.text_area_block :reason, container_class: 'mb-2', label_class: 'd-none', placeholder: t(@gathering.send("require_reason_#{noun}") ? 'mapplications._verdicts.explain_required' : 'mapplications._verdicts.explain_optional'), required: @gathering.send("require_reason_#{noun}") %>
-        <%= f.submit_block button_text: t('mapplications._verdicts.submit') %>
+        <%= f.submit_block button_text: t('.submit') %>
       <% end %>
     <% end %>
     <div class="image-wall">

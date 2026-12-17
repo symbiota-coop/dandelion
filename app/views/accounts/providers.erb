@@ -19,14 +19,14 @@
             <br>
           <% end %>
           <% if current_account %>
-            <a class="btn btn-secondary mb-1" data-method="post" href="/accounts/disconnect/<%= provider.omniauth_name %>"><%= t('accounts.providers.disconnect') %></a>
+            <a class="btn btn-secondary mb-1" data-method="post" href="/accounts/disconnect/<%= provider.omniauth_name %>"><%= t('.disconnect') %></a>
           <% end %>
         <% else %>
           <% if provider.omniauth_name == 'atproto' %>
-            <a class="btn btn-primary text-nowrap mb-1" href="javascript:;" onclick="$('#atproto-connect-form').show().find('input[type=text]').focus();$(this).hide()"><i class="<%= provider.icon %>"></i> <%= t('accounts.providers.connect') %></a>
-            <%= partial :'accounts/atproto_form', locals: { id: 'atproto-connect-form', form_class: 'd-flex', button_text: t('accounts.providers.connect') } %>
+            <a class="btn btn-primary text-nowrap mb-1" href="javascript:;" onclick="$('#atproto-connect-form').show().find('input[type=text]').focus();$(this).hide()"><i class="<%= provider.icon %>"></i> <%= t('.connect') %></a>
+            <%= partial :'accounts/atproto_form', locals: { id: 'atproto-connect-form', form_class: 'd-flex', button_text: t('.connect') } %>
           <% else %>
-            <a class="btn btn-primary text-nowrap mb-1" href="/auth/<%= provider.omniauth_name %>"><i class="<%= provider.icon %>"></i> <%= t('accounts.providers.connect') %></a>
+            <a class="btn btn-primary text-nowrap mb-1" href="/auth/<%= provider.omniauth_name %>"><i class="<%= provider.icon %>"></i> <%= t('.connect') %></a>
           <% end %>
         <% end %>
       </td>

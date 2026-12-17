@@ -5,17 +5,17 @@
     <% if follow %>
       <div class="dropdown d-block d-lg-inline-block">
         <button class="d-block d-lg-inline-block w-100 w-lg-auto mb-1 btn <%= btn_class if defined?(btn_class) %> btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown">
-          <%= t('accounts._follow.following') %>
+          <%= t('.following') %>
         </button>
         <div class="dropdown-menu">
-          <a class="pagelet-trigger dropdown-item" data-method="post" href="/follow/<%= account.username %>?f=unfollow"><%= t('accounts._follow.unfollow') %></a>
+          <a class="pagelet-trigger dropdown-item" data-method="post" href="/follow/<%= account.username %>?f=unfollow"><%= t('.unfollow') %></a>
         </div>
       </div>
       <div class="d-block d-lg-inline-block mt-1 mt-lg-0" data-pagelet-url="/follow/starred/<%= follow.id %>?btn_class=<%= btn_class if defined?(btn_class) %>">
         <%= partial :'accounts/star', locals: { follow: follow, btn_class: (btn_class if defined?(btn_class)) } %>
       </div>
     <% else %>
-      <a class="pagelet-trigger d-block d-lg-inline-block w-100 w-lg-auto mb-1 btn btn-outline-primary <%= btn_class if defined?(btn_class) %>" data-method="post" href="/follow/<%= account.username %>?f=follow"><%= t('accounts._follow.follow') %></a>
+      <a class="pagelet-trigger d-block d-lg-inline-block w-100 w-lg-auto mb-1 btn btn-outline-primary <%= btn_class if defined?(btn_class) %>" data-method="post" href="/follow/<%= account.username %>?f=follow"><%= t('.follow') %></a>
     <% end %>
   <% end %>
 <% end %>

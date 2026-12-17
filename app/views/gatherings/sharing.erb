@@ -1,12 +1,12 @@
 <%= partial :'gatherings/nav', locals: { gathering: @gathering, membership: @membership } %>
 
 <p class="lead">
-  <%= t('gatherings.sharing.lead', name: @gathering.name) %>
+  <%= t('.lead', name: @gathering.name) %>
 </p>
 <p>
-  <%= t('gatherings.sharing.privacy') %>
+  <%= t('.privacy') %>
   <% if @gathering.privacy == 'open' %>
-    <%= t('gatherings.sharing.open') %>
+    <%= t('.open') %>
   <% end %>
 </p>
 
@@ -14,20 +14,20 @@
   <% Membership::SHARED_DETAILS.each do |detail| %>
     <% field = "#{detail}_shared_with" %>
     <% value = current_account.send(detail) %>
-    <% profile_option = detail == 'dietary_requirements' ? t('gatherings.sharing.no_one_else') : t('gatherings.sharing.profile_option', level: current_account.privacy_level(detail)) %>
+    <% profile_option = detail == 'dietary_requirements' ? t('.no_one_else') : t('.profile_option', level: current_account.privacy_level(detail)) %>
     <div class="mb-3">
       <label class="form-label fw-semibold" for="membership_<%= field %>"><%= Account.human_attribute_name(detail) %></label>
       <%= select_tag "membership[#{field}]", id: "membership_#{field}", class: 'form-select w-auto', selected: @membership.send(field), options: [[profile_option, '']] + Membership::SHARED_WITH.map { |level| [Membership.shared_with_label(level), level] } %>
       <div class="form-text">
         <% if value.blank? %>
-          <%= t('gatherings.sharing.not_added_html') %>
+          <%= t('.not_added_html') %>
         <% elsif detail == 'location' %>
-          <%= t('gatherings.sharing.location_note') %>
+          <%= t('.location_note') %>
         <% elsif detail == 'phone' %>
           <%= value %>
         <% end %>
       </div>
     </div>
   <% end %>
-  <%= submit_tag t('gatherings.sharing.save'), class: 'btn btn-primary' %>
+  <%= submit_tag t('.save'), class: 'btn btn-primary' %>
 <% end %>

@@ -1,7 +1,7 @@
 <%= partial :'gatherings/nav', locals: { gathering: @gathering, membership: @membership } %>
 <div class="row justify-content-center">
   <div class="col-lg-8">
-    <%= partial :back, locals: { to: t('rotas.role.return_to'), path: "/g/#{@gathering.slug}/rotas/#{@role.rota_id}" } %>
+    <%= partial :back, locals: { to: t('.return_to'), path: "/g/#{@gathering.slug}/rotas/#{@role.rota_id}" } %>
     <h2><%= @role.name_was %></h2>
     <%= partial :'rotas/role_form' %>
   </div>

@@ -1,7 +1,7 @@
 <%= partial :'organisations/nav', locals: { organisation: @organisation } %>
 
 <p class="readable">
-  <%= t('organisations.banned_emails.intro') %>
+  <%= t('.intro') %>
 </p>
 
 <% form_for @organisation, "/o/#{@organisation.slug}/banned_emails" do  |f| %>

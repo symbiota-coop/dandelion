@@ -1,32 +1,32 @@
 <%= partial :'organisations/nav', locals: { organisation: @organisation } %>
 
 <p class="readable">
-  <%= t('organisations.atproto_connect.intro_html') %>
+  <%= t('.intro_html') %>
   <br>
-  <%= t('organisations.atproto_connect.connect_own') %>
+  <%= t('.connect_own') %>
 </p>
 
 <% if @organisation.atproto_connected? %>
   <div class="mb-2 fs-5">
     <i class="bi bi-bluesky"></i>
-    <%= t('organisations.atproto_connect.connected_as_html', url: @organisation.atproto_profile_url, handle: @organisation.atproto_handle) %>
+    <%= t('.connected_as_html', url: @organisation.atproto_profile_url, handle: @organisation.atproto_handle) %>
   </div>
-  <a class="btn btn-secondary btn-sm mb-3" data-method="post" href="/o/<%= @organisation.slug %>/atproto/disconnect"><%= t('organisations.atproto_connect.disconnect') %></a>
+  <a class="btn btn-secondary btn-sm mb-3" data-method="post" href="/o/<%= @organisation.slug %>/atproto/disconnect"><%= t('.disconnect') %></a>
 <% end %>
 
 <% unless @organisation.atproto_connected? %>
   <% form_tag "/o/#{@organisation.slug}/atproto/connect", method: 'post' do %>
     <div class="mb-3">
       <label for="atproto_handle"><%= Organisation.human_attribute_name(:atproto_handle) %></label>
-      <%= text_field_tag :atproto_handle, value: @organisation.atproto_handle, class: 'form-control', placeholder: t('organisations.atproto_connect.handle_placeholder'), required: true %>
+      <%= text_field_tag :atproto_handle, value: @organisation.atproto_handle, class: 'form-control', placeholder: t('.handle_placeholder'), required: true %>
     </div>
     <div class="mb-3">
       <label for="atproto_app_password"><%= Organisation.human_attribute_name(:atproto_app_password) %></label>
-      <%= password_field_tag :atproto_app_password, class: 'form-control', placeholder: t('organisations.atproto_connect.password_placeholder'), required: true %>
+      <%= password_field_tag :atproto_app_password, class: 'form-control', placeholder: t('.password_placeholder'), required: true %>
       <small class="form-text">
-        <%= t('organisations.atproto_connect.not_login_password_html') %>
+        <%= t('.not_login_password_html') %>
       </small>
     </div>
-    <%= submit_tag t('organisations.atproto_connect.connect'), class: 'btn btn-primary' %>
+    <%= submit_tag t('.connect'), class: 'btn btn-primary' %>
   <% end %>
 <% end %>

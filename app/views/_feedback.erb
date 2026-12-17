@@ -1,19 +1,19 @@
 <div class="card mb-3">
-  <h3 class="card-header chill"><%= t('root._feedback.title') %></h3>
+  <h3 class="card-header chill"><%= t('.title') %></h3>
   <div class="card-body">
     <% if @sent %>
-      <div class="alert alert-primary"><%= t('root._feedback.thanks') %></div>
+      <div class="alert alert-primary"><%= t('.thanks') %></div>
     <% else %>
       <% form_tag '/feedback' do %>
         <div class="ask-box">
-          <label class="visually-hidden" for="feedback-textarea"><%= t('root._feedback.title') %></label>
-          <%= text_area_tag :feedback, id: 'feedback-textarea', class: 'form-control autosize', rows: 1, placeholder: t('root._feedback.placeholder'), required: true %>
+          <label class="visually-hidden" for="feedback-textarea"><%= t('.title') %></label>
+          <%= text_area_tag :feedback, id: 'feedback-textarea', class: 'form-control autosize', rows: 1, placeholder: t('.placeholder'), required: true %>
           <div class="ask-box-actions">
             <%# Shown by voice_note.js where the browser can record %>
-            <button type="button" class="btn btn-outline-secondary btn-sm" style="display: none" aria-label="<%= t('root._feedback.record_voice_note') %>" data-voice-note="/feedback/transcription" data-voice-note-target="#feedback-textarea" data-voice-note-status="#feedback-voice-note-status">
+            <button type="button" class="btn btn-outline-secondary btn-sm" style="display: none" aria-label="<%= t('.record_voice_note') %>" data-voice-note="/feedback/transcription" data-voice-note-target="#feedback-textarea" data-voice-note-status="#feedback-voice-note-status">
               <i class="bi bi-mic" aria-hidden="true"></i>
             </button>
-            <button type="submit" class="btn btn-primary btn-sm" aria-label="<%= t('root._feedback.send') %>">
+            <button type="submit" class="btn btn-primary btn-sm" aria-label="<%= t('.send') %>">
               <i class="bi bi-arrow-right" aria-hidden="true"></i>
             </button>
           </div>

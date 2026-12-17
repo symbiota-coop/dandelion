@@ -1,13 +1,13 @@
 <% grouped_films = @films.group_by do |film|
   year = film[:year].to_i
   if year < 1969
-    t('films._films.before_1969')
+    t('.before_1969')
   elsif year < 1989
-    t('films._films.before_1989')
+    t('.before_1989')
   elsif year < 2000
-    t('films._films.before_2000')
+    t('.before_2000')
   elsif year < 2010
-    t('films._films.2000s')
+    t('.2000s')
   else
     year
   end

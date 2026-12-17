@@ -1,5 +1,5 @@
 <% if defined?(memberships) %>
-  <h2><%= t('root._stats.followers') %></h2>
+  <h2><%= t('.followers') %></h2>
   <%= partial :chart, locals: { countable: memberships } %>
 <% end %>
 
@@ -7,7 +7,7 @@
 oldest = accounts.and(:date_of_birth.ne => nil, :date_of_birth.gte => 99.years.ago).order('date_of_birth asc').first
 if youngest && oldest %>
 
-  <h2<% if defined?(memberships) %> class="mt-5"<% end %>><%= t('root._stats.ages') %></h2>
+  <h2<% if defined?(memberships) %> class="mt-5"<% end %>><%= t('.ages') %></h2>
 
   <div class="row">
     <div class="col-lg-4">
@@ -16,20 +16,20 @@ if youngest && oldest %>
       <table class="table">
         <thead>
           <tr>
-            <th><%= t('root._stats.age') %></th>
+            <th><%= t('.age') %></th>
             <th>#</th>
             <th>%</th>
           </tr>
         </thead>
         <% data = {}; (youngest.age.to_s[0].to_i).upto(oldest.age.to_s[0].to_i) { |p|; p = "#{p}0".to_i %>
         <tr>
-          <td><%= t('root._stats.people_in_their', decade: p) %></td>
+          <td><%= t('.people_in_their', decade: p) %></td>
           <td><%= n = accounts.and(:date_of_birth.lte => (Date.current - p.years)).and(:date_of_birth.gt => (Date.current - (p + 10).years)).count %></td>
           <td><%= number_to_percentage(sum.zero? ? 0 : 100 * (n.to_f / sum), precision: 1) %></td>
         </tr>
         <% data[p] = n } %>
         <tr>
-          <td><%= t('root._stats.unknown') %></td>
+          <td><%= t('.unknown') %></td>
           <td><%= accounts.and(date_of_birth: nil).count %></td>
           <td></td>
         </tr>
@@ -47,7 +47,7 @@ if youngest && oldest %>
           var config = {
             type: 'doughnut',
             data: {
-              labels: <%== data.keys.map { |p| t('root._stats.people_in_their_chart', decade: p) }.to_json %>,
+              labels: <%== data.keys.map { |p| t('.people_in_their_chart', decade: p) }.to_json %>,
               datasets: [{
               data: <%== data.values.to_json %>,
               backgroundColor: <%== chart_colors(data.values.length).to_json %>.map(cssColor)
@@ -66,7 +66,7 @@ if youngest && oldest %>
 
 <% end %>
 
-<h2<% if defined?(memberships) || (youngest && oldest) %> class="mt-5"<% end %>><%= t('root._stats.genders') %></h2>
+<h2<% if defined?(memberships) || (youngest && oldest) %> class="mt-5"<% end %>><%= t('.genders') %></h2>
 
 <div class="row">
   <div class="col-lg-4">
@@ -80,7 +80,7 @@ if youngest && oldest %>
     <table class="table">
       <thead>
         <tr>
-          <th><%= t('root._stats.gender') %></th>
+          <th><%= t('.gender') %></th>
           <th>#</th>
           <th>%</th>
         </tr>
@@ -110,7 +110,7 @@ if youngest && oldest %>
         var config = {
           type: 'doughnut',
           data: {
-            labels: <%== [t('root._stats.women'), t('root._stats.men'), t('root._stats.other')].to_json %>,
+            labels: <%== [t('.women'), t('.men'), t('.other')].to_json %>,
             datasets: [{
             data: <%== [women, men, other].to_json %>,
             backgroundColor: <%== chart_colors(3).to_json %>.map(cssColor)

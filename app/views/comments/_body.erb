@@ -3,8 +3,8 @@
   <div class="comment-edit" style="display: none">
     <% form_tag "/comments/#{comment.id}/edit" do %>
       <%= text_area_tag :body, value: comment.body, onblur: '$(this.form).submit()', class: 'form-control autosize' %>
-      <%= submit_tag t('comments._body.save'), class: 'btn btn-primary btn-sm' %>
-      <a data-method="post" class="<%= 'pagelet-trigger' unless comment.first_in_post? %> btn btn-danger btn-sm text-white my-1" data-confirm="<%= t('comments._body.delete_confirm') %>" href="/comments/<%= comment.id %>/destroy"><%= t('comments._body.delete') %></a>
+      <%= submit_tag t('.save'), class: 'btn btn-primary btn-sm' %>
+      <a data-method="post" class="<%= 'pagelet-trigger' unless comment.first_in_post? %> btn btn-danger btn-sm text-white my-1" data-confirm="<%= t('.delete_confirm') %>" href="/comments/<%= comment.id %>/destroy"><%= t('.delete') %></a>
     <% end %>
   </div>
 <% end %>

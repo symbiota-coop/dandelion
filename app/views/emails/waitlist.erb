@@ -2,16 +2,16 @@
   <%== EmailHelper.render(:_greeting) %>
   <p>
     <% if defined?(ticket_type) && ticket_type %>
-      <%= t('emails.waitlist.joined_ticket_type', name: account.name, ticket_type: ticket_type.name, event: event.name) %>
+      <%= t('.joined_ticket_type', name: account.name, ticket_type: ticket_type.name, event: event.name) %>
     <% else %>
-      <%= t('emails.waitlist.joined_event', name: account.name, event: event.name) %>
+      <%= t('.joined_event', name: account.name, event: event.name) %>
     <% end %>
   </p>
   <p>
     <% if defined?(ticket_type) && ticket_type %>
-      <%= t('emails.waitlist.view_waitlist_html', url: "#{ENV['BASE_URI']}/e/#{event.slug}/ticket_type_waitlists?link_token=%recipient.token%") %>
+      <%= t('.view_waitlist_html', url: "#{ENV['BASE_URI']}/e/#{event.slug}/ticket_type_waitlists?link_token=%recipient.token%") %>
     <% else %>
-      <%= t('emails.waitlist.view_waitlist_html', url: "#{ENV['BASE_URI']}/e/#{event.slug}/waitlist?link_token=%recipient.token%") %>
+      <%= t('.view_waitlist_html', url: "#{ENV['BASE_URI']}/e/#{event.slug}/waitlist?link_token=%recipient.token%") %>
     <% end %>
   </p>
 </div>

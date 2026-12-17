@@ -1,14 +1,14 @@
 <% case status %>
 <% when 'Accepted' %>
-<span class="badge text-bg-primary"><%= t('activity_applications._status.accepted') %></span>
+<span class="badge text-bg-primary"><%= t('.accepted') %></span>
 <% when 'Rejected, contacted' %>
-<span class="badge text-bg-danger"><%= t('activity_applications._status.rejected_contacted') %></span>
+<span class="badge text-bg-danger"><%= t('.rejected_contacted') %></span>
 <% when 'Rejected, to contact' %>
-<span class="badge text-bg-danger"><%= t('activity_applications._status.rejected_to_contact') %></span>
+<span class="badge text-bg-danger"><%= t('.rejected_to_contact') %></span>
 <% when 'To interview' %>
-<span class="badge text-bg-primary"><%= t('activity_applications._status.to_interview') %></span>
+<span class="badge text-bg-primary"><%= t('.to_interview') %></span>
 <% when 'On hold' %>
-<span class="badge text-bg-warning"><%= t('activity_applications._status.on_hold') %></span>
+<span class="badge text-bg-warning"><%= t('.on_hold') %></span>
 <% else %>
-  <span class="badge text-bg-primary"><%= t('activity_applications._status.pending') %></span>
+  <span class="badge text-bg-primary"><%= t('.pending') %></span>
 <% end %>

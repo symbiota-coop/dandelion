@@ -28,9 +28,9 @@ sorted_bi_counts = bi_counts.sort_by { |_key, value| -value }
 <table id="icons" class="table w-auto">
   <thead>
     <tr>
-      <th><%= t('stats.icons.pattern') %></th>
-      <th><%= t('stats.icons.icon') %></th>
-      <th><%= t('stats.icons.count') %></th>
+      <th><%= t('.pattern') %></th>
+      <th><%= t('.icon') %></th>
+      <th><%= t('.count') %></th>
     </tr>
   </thead>
   <% sorted_bi_counts.each do |key, value| %>

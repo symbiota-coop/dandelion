@@ -1,13 +1,13 @@
 <div class="nav-wrapper mb-3">
   <ul class="nav nav-tabs" role="tablist">
-    <li role="presentation" class="nav-item"><a class="nav-link <%= 'active' if request.path == '/accounts/edit' %>" href="/accounts/edit"><%= t('accounts._nav.edit_profile') %></a></li>
-    <li role="presentation" class="nav-item"><a class="nav-link <%= 'active' if request.path == '/accounts/subscriptions' %>" href="/accounts/subscriptions"><%= t('accounts._nav.notifications') %></a></li>
+    <li role="presentation" class="nav-item"><a class="nav-link <%= 'active' if request.path == '/accounts/edit' %>" href="/accounts/edit"><%= t('.edit_profile') %></a></li>
+    <li role="presentation" class="nav-item"><a class="nav-link <%= 'active' if request.path == '/accounts/subscriptions' %>" href="/accounts/subscriptions"><%= t('.notifications') %></a></li>
     <% if Provider.all.exists? %>
-      <li role="presentation" class="nav-item"><a class="nav-link <%= 'active' if request.path == '/accounts/providers' %>" href="/accounts/providers"><%= t('accounts._nav.providers') %></a></li>
+      <li role="presentation" class="nav-item"><a class="nav-link <%= 'active' if request.path == '/accounts/providers' %>" href="/accounts/providers"><%= t('.providers') %></a></li>
     <% end %>
-    <li role="presentation" class="nav-item"><a class="nav-link <%= 'active' if request.path == '/accounts/email' %>" href="/accounts/email"><%= t('accounts._nav.change_email') %></a></li>
-    <li role="presentation" class="nav-item"><a class="nav-link <%= 'active' if request.path == '/accounts/password' %>" href="/accounts/password"><%= t('accounts._nav.change_password') %></a></li>
-    <li role="presentation" class="nav-item"><a class="nav-link <%= 'active' if request.path == '/accounts/api_key' %>" href="/accounts/api_key"><%= t('accounts._nav.api_keys') %></a></li>
-    <li role="presentation" class="nav-item"><a class="nav-link <%= 'active' if request.path == '/accounts/delete' %>" href="/accounts/delete"><%= t('accounts._nav.delete_account') %></a></li>
+    <li role="presentation" class="nav-item"><a class="nav-link <%= 'active' if request.path == '/accounts/email' %>" href="/accounts/email"><%= t('.change_email') %></a></li>
+    <li role="presentation" class="nav-item"><a class="nav-link <%= 'active' if request.path == '/accounts/password' %>" href="/accounts/password"><%= t('.change_password') %></a></li>
+    <li role="presentation" class="nav-item"><a class="nav-link <%= 'active' if request.path == '/accounts/api_key' %>" href="/accounts/api_key"><%= t('.api_keys') %></a></li>
+    <li role="presentation" class="nav-item"><a class="nav-link <%= 'active' if request.path == '/accounts/delete' %>" href="/accounts/delete"><%= t('.delete_account') %></a></li>
   </ul>
 </div>

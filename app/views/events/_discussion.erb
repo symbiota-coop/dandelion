@@ -4,4 +4,4 @@
   </div>
 <% end %>
 
-<%= partial :chat_card, locals: { title: t('events._discussion.title'), subtitle: t('events._discussion.subtitle'), show_chat: @event.comments.exists?, content: content } %>
+<%= partial :chat_card, locals: { title: t('.title'), subtitle: t('.subtitle'), show_chat: @event.comments.exists?, content: content } %>

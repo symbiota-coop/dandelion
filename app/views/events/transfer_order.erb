@@ -1,13 +1,13 @@
-<p><a href="/e/<%= @order.event.slug %>/orders"><%= t('events.transfer_order.return_to_event_html') %></a></p>
+<p><a href="/e/<%= @order.event.slug %>/orders"><%= t('.return_to_event_html') %></a></p>
 
 <%# The buyer may have deleted their account %>
-<h2><%= @order.account ? t('events.transfer_order.transfer_order_of', name: @order.account.name) : t('events.transfer_order.transfer_this_order') %></h2>
+<h2><%= @order.account ? t('.transfer_order_of', name: @order.account.name) : t('.transfer_this_order') %></h2>
 
 <% event_options = @order.event.organisation.events.future_current_evergreen.order('name asc').map { |event|
   event_admin?(event) && event.id != @order.event_id ? [event.summary, event.id] : nil
 }.compact %>
 <% if event_options.empty? %>
-  <p><%= t('events.transfer_order.no_other_events', name: @order.event.organisation.name) %></p>
+  <p><%= t('.no_other_events', name: @order.event.organisation.name) %></p>
 <% else %>
   <% form_for @order, "/orders/#{@order.id}/transfer" do |f| %>
     <%= f.select_block :event_id, options: event_options %>

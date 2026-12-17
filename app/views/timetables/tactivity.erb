@@ -15,9 +15,9 @@
     </div>
   </div>
   <div class="col-lg-4">
-    <h3 class="mt-0"><%= t('timetables.tactivity.host') %></h3>
+    <h3 class="mt-0"><%= t('.host') %></h3>
     <%= partial :'accounts/square', locals: { account: @tactivity.account, size: :lg } %>
-    <h3 class="mt-3"><%= t('timetables.tactivity.interested') %></h3>
+    <h3 class="mt-3"><%= t('.interested') %></h3>
     <% y = [] %>
     <% @tactivity.attendances.includes(:account).each { |attendance| account = attendance.account; %>
     <% y << capture do %>
@@ -28,9 +28,9 @@
       <%== y.map(&:strip).join('') %>
     </div>
     <% if @tactivity.attendances.find_by(account: current_account) %>
-      <a class="btn btn-primary" data-method="post" href="/g/<%= @gathering.slug %>/tactivities/<%= @tactivity.id %>/unattend"><%= t('timetables.tactivity.no_longer') %></a>
+      <a class="btn btn-primary" data-method="post" href="/g/<%= @gathering.slug %>/tactivities/<%= @tactivity.id %>/unattend"><%= t('.no_longer') %></a>
     <% else %>
-      <a class="btn btn-primary" data-method="post" href="/g/<%= @gathering.slug %>/tactivities/<%= @tactivity.id %>/attend"><%= t('timetables.tactivity.interested_button') %></a>
+      <a class="btn btn-primary" data-method="post" href="/g/<%= @gathering.slug %>/tactivities/<%= @tactivity.id %>/attend"><%= t('.interested_button') %></a>
     <% end %>
   </div>
 </div>

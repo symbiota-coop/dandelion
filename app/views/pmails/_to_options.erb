@@ -4,42 +4,42 @@ selected_to_option = @pmail.to_selected if @pmail.persisted?
 
 if @event || @pmail.mailable.is_a?(Event)
   event = @event || @pmail.mailable
-  to_options << [t('pmails._to_options.event', event: event.name, when: when_details(event)), "event:#{event.id}"]
-  to_options << [t('pmails._to_options.waitlist', event: event.name, when: when_details(event)), "waitlist:#{event.id}"]
+  to_options << [t('.event', event: event.name, when: when_details(event)), "event:#{event.id}"]
+  to_options << [t('.waitlist', event: event.name, when: when_details(event)), "waitlist:#{event.id}"]
   show_ticket_type_waitlists = event.allow_ticket_type_waitlists? ||
                                TicketTypeWaitship.and(:ticket_type_id.in => event.ticket_type_ids).exists? ||
                                %w[all_ticket_type_waitlists ticket_type_waitlist].include?(@pmail.recipient_kind)
   if show_ticket_type_waitlists
-    to_options << [t('pmails._to_options.all_ticket_type_waitlists', event: event.name, when: when_details(event)), "all_ticket_type_waitlists:#{event.id}"]
+    to_options << [t('.all_ticket_type_waitlists', event: event.name, when: when_details(event)), "all_ticket_type_waitlists:#{event.id}"]
     event.ticket_types.order('name asc').each do |ticket_type|
-      to_options << [t('pmails._to_options.ticket_type_waitlist', ticket_type: ticket_type.name, event: event.name, when: when_details(event)), "ticket_type_waitlist:#{ticket_type.id}"]
+      to_options << [t('.ticket_type_waitlist', ticket_type: ticket_type.name, event: event.name, when: when_details(event)), "ticket_type_waitlist:#{ticket_type.id}"]
     end
   end
   event.ticket_groups.each do |ticket_group|
-    to_options << [t('pmails._to_options.ticket_group', group: ticket_group.name, event: event.name, when: when_details(event)), "ticket_group:#{ticket_group.id}"]
+    to_options << [t('.ticket_group', group: ticket_group.name, event: event.name, when: when_details(event)), "ticket_group:#{ticket_group.id}"]
   end
   if @pmail.recipient_kind == 'ticket_group' && !to_options.any? { |_label, value| value == selected_to_option }
-    to_options << [t('pmails._to_options.deleted_group', event: event.name, when: when_details(event)), selected_to_option]
+    to_options << [t('.deleted_group', event: event.name, when: when_details(event)), selected_to_option]
   end
   if @pmail.recipient_kind == 'ticket_type_waitlist' && !to_options.any? { |_label, value| value == selected_to_option }
-    to_options << [t('pmails._to_options.deleted_ticket_type', event: event.name, when: when_details(event)), selected_to_option]
+    to_options << [t('.deleted_ticket_type', event: event.name, when: when_details(event)), selected_to_option]
   end
 elsif @organisation
   if organisation_admin?
     to_options << ['', '']
-    to_options << [t('pmails._to_options.everyone', name: @organisation.name), 'everyone']
-    to_options << [t('pmails._to_options.monthly_donors'), 'monthly_donors']
-    to_options << [t('pmails._to_options.not_monthly_donors'), 'not_monthly_donors']
-    to_options << [t('pmails._to_options.facilitators'), 'facilitators']
+    to_options << [t('.everyone', name: @organisation.name), 'everyone']
+    to_options << [t('.monthly_donors'), 'monthly_donors']
+    to_options << [t('.not_monthly_donors'), 'not_monthly_donors']
+    to_options << [t('.facilitators'), 'facilitators']
 
   end
 
   activities = organisation_admin? ? @organisation.activities : @organisation.activities.and(:id.in => current_account.activityships.and(admin: true).pluck(:activity_id))
   # Names and ids plucked, as loading whole documents (local groups' shapes) is slow
-  to_options += activities.order('name asc').pluck(:name, :id).map { |name, id| [t('pmails._to_options.activity', name: name), "activity:#{id}"] }
+  to_options += activities.order('name asc').pluck(:name, :id).map { |name, id| [t('.activity', name: name), "activity:#{id}"] }
 
   local_groups = organisation_admin? ? @organisation.local_groups : @organisation.local_groups.and(:id.in => current_account.local_groupships.and(admin: true).pluck(:local_group_id))
-  to_options += local_groups.order('name asc').pluck(:name, :id).map { |name, id| [t('pmails._to_options.local_group', name: name), "local_group:#{id}"] }
+  to_options += local_groups.order('name asc').pluck(:name, :id).map { |name, id| [t('.local_group', name: name), "local_group:#{id}"] }
 
 elsif @activity
   to_options << [@activity.name, "activity:#{@activity.id}"]

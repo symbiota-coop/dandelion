@@ -5,14 +5,14 @@
     <% ticket_type_waitlist = defined?(ticket_type) && ticket_type %>
     <% event_url = "#{ENV['BASE_URI']}/e/#{event.slug}?link_token=%recipient.token%" %>
     <% if ticket_type_waitlist %>
-      <%= t('emails.waitlist_tickets_available.previously_ticket_type_html', ticket_type: ticket_type.name, url: event_url, event: event.name) %>
+      <%= t('.previously_ticket_type_html', ticket_type: ticket_type.name, url: event_url, event: event.name) %>
     <% else %>
-      <%= t('emails.waitlist_tickets_available.previously_event_html', url: event_url, event: event.name) %>
+      <%= t('.previously_event_html', url: event_url, event: event.name) %>
     <% end %>
-    <%= t('emails.waitlist_tickets_available.good_news_html', url: event_url) %>
+    <%= t('.good_news_html', url: event_url) %>
   </p>
 
   <p class="action">
-    <%= t('emails.waitlist_tickets_available.get_tickets_html', url: event_url) %>
+    <%= t('.get_tickets_html', url: event_url) %>
   </p>
 </div>

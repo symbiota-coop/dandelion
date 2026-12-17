@@ -6,16 +6,16 @@
     <%= partial :'organisations/nav', locals: { organisation: activity.organisation, inline: true } %>
   <% end %>
   <%= dropdown_nav [
-        [t('activities._nav.view_activity'), activity.path],
-        [t('activities._nav.settings'), "#{activity.path}/edit"],
-        ([t('activities._nav.preview_application_form'), "#{activity.path}/apply"] if activity.privacy == 'closed'),
-        ([t('activities._nav.applications_html', number: activity.activity_applications.outstanding.count), "#{activity.path}/applications"] if activity.privacy == 'closed'),
-        [t('activities._nav.followers_html', number: activity.activityships.count), "#{activity.path}/followers"],
-        [(activity.discount_codes.count.positive? ? t('activities._nav.discount_codes_with_count_html', number: activity.discount_codes.count) : t('activities._nav.discount_codes')), "#{activity.path}/discount_codes"],
-        [t('activities._nav.event_stats'), "#{activity.path}/events/stats"],
-        [t('activities._nav.audience_stats'), "#{activity.path}/stats"],
-        [t('activities._nav.feedback'), "#{activity.path}/feedback"],
-        [t('activities._nav.mailer'), "#{activity.path}/pmails"]
+        [t('.view_activity'), activity.path],
+        [t('.settings'), "#{activity.path}/edit"],
+        ([t('.preview_application_form'), "#{activity.path}/apply"] if activity.privacy == 'closed'),
+        ([t('.applications_html', number: activity.activity_applications.outstanding.count), "#{activity.path}/applications"] if activity.privacy == 'closed'),
+        [t('.followers_html', number: activity.activityships.count), "#{activity.path}/followers"],
+        [(activity.discount_codes.count.positive? ? t('.discount_codes_with_count_html', number: activity.discount_codes.count) : t('.discount_codes')), "#{activity.path}/discount_codes"],
+        [t('.event_stats'), "#{activity.path}/events/stats"],
+        [t('.audience_stats'), "#{activity.path}/stats"],
+        [t('.feedback'), "#{activity.path}/feedback"],
+        [t('.mailer'), "#{activity.path}/pmails"]
       ].compact, button_text: %(#{activity.name}), container_class: 'btn-group mb-1' %>
   <% unless defined?(inline) %>
     <%== '</div>' %>
