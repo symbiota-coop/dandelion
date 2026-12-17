@@ -1,11 +1,13 @@
 <form action="/search" id="search-form">
-  <%= partial :search_input, locals: { q: @q, input_class: ('mb-1' if @type == 'events') } %>
-  <% if @type == 'events' %>
+  <%# Each tab's own listing, with its filters, for the same words. People have no listing %>
+  <% precise_url = { 'events' => '/events?search=1&', 'organisations' => '/organisations?', 'gatherings' => '/gatherings?', 'private_sessions' => '/private_sessions?' }[@type] %>
+  <%= partial :search_input, locals: { q: @q, input_class: ('mb-1' if precise_url) } %>
+  <% if precise_url %>
     <p class="mb-3">
-      <% if @search_pipeline == 'vector' %>
+      <% if @type == 'events' && @search_pipeline == 'vector' %>
         <%= t('.ai_search_html') %>
       <% end %>
-      <a href="/events?q=<%= @q %>&search=1"><%= t('.precise_html') %></a>
+      <a href="<%= precise_url %>q=<%= ERB::Util.url_encode(@q.to_s) %>"><%= t('.precise_html') %></a>
     </p>
   <% end %>
   <input type="hidden" name="type" id="type" value="<%= @type %>">

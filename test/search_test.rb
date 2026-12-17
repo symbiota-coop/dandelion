@@ -134,6 +134,25 @@ class SearchTest < ActiveSupport::TestCase
     assert page.has_content?('Full Page Gathering Search')
   end
 
+  test "each tab of the search links to its own listing's search for the same words" do
+    {
+      'events' => '/events?search=1&q=yoga%20%26%20tea',
+      'organisations' => '/organisations?q=yoga%20%26%20tea',
+      'gatherings' => '/gatherings?q=yoga%20%26%20tea',
+      'private_sessions' => '/private_sessions?q=yoga%20%26%20tea'
+    }.each do |type, href|
+      visit "/search?q=yoga+%26+tea&type=#{type}"
+      assert page.has_selector?('.nav-tabs .nav-link.active')
+      assert page.has_link?('See precise search options', href: href), type
+    end
+  end
+
+  test 'people have no listing, so their tab has no precise search link' do
+    visit '/search?q=yoga&type=accounts'
+    assert page.has_selector?('.nav-tabs .nav-link.active', text: 'People')
+    assert page.has_no_link?('See precise search options')
+  end
+
   test 'the private sessions tab finds listed private sessions by their title, description or tags' do
     sky = practitioner
     create_private_session(sky, title: 'Breathwork for grief')
