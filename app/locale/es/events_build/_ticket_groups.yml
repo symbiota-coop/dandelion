@@ -1,0 +1,6 @@
+es:
+  events_build:
+    _ticket_groups:
+      ticket_groups: Grupos de entradas
+      add: Añadir grupo de entradas
+      save_first: Guarda el evento para añadir entradas a estos grupos de entradas.

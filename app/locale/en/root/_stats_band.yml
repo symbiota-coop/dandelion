@@ -1,0 +1,9 @@
+en:
+  root:
+    _stats_band:
+      in_numbers: Dandelion in numbers
+      tickets_sold: tickets sold
+      in_ticket_sales: in ticket sales
+      zero_fees: 0% platform fees
+      out_of_five: " / 5"
+      average_review: average attendee review

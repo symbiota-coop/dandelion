@@ -1,0 +1,6 @@
+en:
+  accounts:
+    _privacyable:
+      only_me: Only me
+      people_i_follow: People I follow
+      public: Public

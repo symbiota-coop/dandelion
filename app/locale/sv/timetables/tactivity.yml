@@ -1,0 +1,7 @@
+sv:
+  timetables:
+    tactivity:
+      host: Värd
+      interested: Intresserade
+      no_longer: Inte längre intresserad
+      interested_button: Intresserad

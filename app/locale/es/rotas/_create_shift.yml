@@ -1,0 +1,4 @@
+es:
+  rotas:
+    _create_shift:
+      assign: Asignar al turno

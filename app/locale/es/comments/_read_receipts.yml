@@ -1,0 +1,6 @@
+es:
+  comments:
+    _read_receipts:
+      read_this:
+        one: "%{count} persona lo ha leído"
+        other: "%{count} personas lo han leído"

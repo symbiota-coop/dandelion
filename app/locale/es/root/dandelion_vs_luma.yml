@@ -1,0 +1,25 @@
+es:
+  root:
+    dandelion_vs_luma:
+      strapline_html: Las 5 mejores razones para elegir <strong class="gradient-text">Dandelion en lugar de Luma</strong>
+      hero_intro: Por qué cada vez más organizadores eligen una alternativa sin comisiones, gestionada como cooperativa y con un sistema de reputación transparente.
+      list_an_event: Publicar un evento
+      see_all_features: Ver todas las funciones
+      why_switching: Por qué los organizadores se cambian
+      ready: ¿Listo para dar el paso?
+      join: Únete a una comunidad en crecimiento de organizadores que crean eventos con alma, participativos y regenerativos, en una plataforma que pone a las personas por delante del beneficio.
+      reason_1_title: Sin comisiones de plataforma, nunca
+      reason_1_desc: Luma cobra una comisión del 5 % sobre las entradas de pago, o 59 $ al mes por quitarla. En Dandelion no hay comisiones de plataforma, punto. Solo pagas lo que cobra el procesador de pagos. Así, más dinero llega directamente a ti y a tu evento.
+      reason_1_detail: Como cooperativa de trabajo sin ánimo de lucro, no necesitamos sacar comisiones para contentar a inversores.
+      reason_2_title: Reputación, valoraciones y resúmenes con IA
+      reason_2_desc: En Dandelion, las valoraciones de las personas asistentes son públicas y construyen una reputación visible para ti como organizador, y los resúmenes generados con IA extraen ideas útiles de tus valoraciones. Luma también tiene valoraciones, pero están ocultas y no generan reputación.
+      reason_2_detail: Un sistema de reputación transparente que ayuda a los asistentes a encontrar a grandes organizadores y a ti a mejorar continuamente.
+      reason_3_title: Banners de evento a todo el ancho
+      reason_3_desc: Dandelion da a tus eventos el impacto visual que merecen, con imágenes de banner a todo el ancho que hacen destacar la página de tu evento. En Luma, la imagen de tu evento queda limitada a un cuadro pequeño en la parte superior de la página.
+      reason_3_detail: La primera impresión importa. Un banner espectacular a todo el ancho marca el tono de tu evento antes de que los asistentes lean una sola palabra.
+      reason_4_title: Gestionada por una cooperativa de trabajo, no por capital riesgo
+      reason_4_desc: 'Luma es una startup respaldada por capital riesgo que necesita generar beneficios para sus inversores. Dandelion es propiedad de las personas que la construyen y la gestionan: una cooperativa de trabajo sin ánimo de lucro con sede en el Reino Unido. Nuestros incentivos van en la misma dirección que los tuyos: crear la mejor plataforma posible para quienes organizan eventos.'
+      reason_4_detail: Nunca degradaremos la plataforma, añadiremos anuncios intrusivos ni perseguiremos métricas de crecimiento a costa de nuestra misión.
+      reason_5_title: Código de fuente justa y datos abiertos
+      reason_5_desc: 'Luma es una plataforma cerrada. El código de Dandelion es de fuente justa y los eventos se publican también en ATProto, así que tu contenido no queda encerrado en un jardín vallado. Al mismo tiempo, Dandelion se toma la privacidad en serio: contamos con auditoría de seguridad y cumplimos plenamente el RGPD.'
+      reason_5_detail: Puedes inspeccionar cómo funciona la plataforma, y tus eventos viven en la web abierta, no solo dentro del silo de una empresa.

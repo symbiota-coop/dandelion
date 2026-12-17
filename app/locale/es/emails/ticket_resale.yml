@@ -1,0 +1,10 @@
+es:
+  emails:
+    ticket_resale:
+      body_html: 'Solo para que lo sepas: %{name} (<a href="mailto:%{email}">%{email}</a>) ha comprado una entrada de reventa para el evento <a href="%{event_url}">%{event_name}</a> a %{previous_name} (<a href="mailto:%{previous_email}">%{previous_email}</a>).'
+      credit_refund_price: " (%{amount})"
+      credit_refund: "Dandelion no ha reembolsado esta entrada automáticamente. Se compró en un pedido que usó crédito o un descuento fijo, así que su precio%{price} puede ser mayor que lo que se pagó por ella: el pedido pagó %{total} en total. Reembolsa a la persona que tenía la entrada originalmente lo que pagó por esta."
+      manual_refund_amount: " (%{amount})"
+      manual_refund_intro: "Dandelion no ha podido reembolsar esta entrada automáticamente%{amount}."
+      gocardless_html: 'Se pagó mediante cuotas de GoCardless, así que reembolsa los pagos ya cobrados y cancela las cuotas restantes desde el <a href="https://manage.gocardless.com/">panel de GoCardless</a>.'
+      refund_separately: "Reembolsa por separado a la persona que tenía la entrada originalmente."

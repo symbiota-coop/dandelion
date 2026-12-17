@@ -1,0 +1,7 @@
+fr:
+  comments:
+    _file:
+      attached_image: Image jointe
+      remove_file: Retirer le fichier
+      remove_file_confirm: Voulez-vous vraiment retirer ce fichier ?
+      attach_file: Joindre un fichier

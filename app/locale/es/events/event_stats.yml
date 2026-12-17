@@ -1,0 +1,26 @@
+es:
+  events:
+    event_stats:
+      events_between: Eventos entre
+      and: y
+      start_end_date: fecha de inicio/fin
+      start_date: fecha de inicio
+      end_date: fecha de fin
+      containing_the_word: que contengan la palabra
+      tagged: etiquetado como
+      coordinator: Coordinador
+      local_group: Grupo local
+      activity: Actividad
+      carousel: Carrusel
+      featured: Destacado
+      co_host: Coanfitrión
+      no_coordinator: Sin coordinador
+      no_facilitators: Sin facilitadores
+      evergreen: Permanente
+      exclude_co_hosted: Excluir coorganizados
+      discrepancy: Discrepancia
+      deleted: Eliminado
+      events:
+        one: "%{count} evento"
+        other: "%{count} eventos"
+      csv: CSV

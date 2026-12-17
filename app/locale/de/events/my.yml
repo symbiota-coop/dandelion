@@ -1,0 +1,12 @@
+de:
+  events:
+    my:
+      upcoming: Bevorstehend
+      starred: Mit Stern
+      past: Vergangen
+      ical_feed: iCal-Feed
+      no_upcoming: Keine bevorstehenden Veranstaltungen
+      no_starred: Keine bevorstehenden Veranstaltungen mit Stern
+      no_past: Keine vergangenen Veranstaltungen
+      give_feedback: Feedback geben
+      give_feedback_link: Feedback geben

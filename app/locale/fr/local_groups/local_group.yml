@@ -1,0 +1,7 @@
+fr:
+  local_groups:
+    local_group:
+      group_of_html: 'Groupe %{name} de <a href="%{path}">%{organisation}</a>'
+      admins: Administrateurs
+      no_upcoming_events: Aucun événement à venir
+      past_events: Événements passés

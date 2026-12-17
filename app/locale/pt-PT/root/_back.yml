@@ -1,0 +1,4 @@
+pt-PT:
+  root:
+    _back:
+      return_html: '<i class="bi bi-arrow-left"></i> Voltar a %{to}'

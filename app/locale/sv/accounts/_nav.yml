@@ -1,0 +1,10 @@
+sv:
+  accounts:
+    _nav:
+      edit_profile: Redigera profil
+      subscriptions: Prenumerationer
+      providers: Logga in med andra tjänster
+      change_email: Ändra e-postadress
+      change_password: Ändra lösenord
+      api_keys: API-nycklar
+      delete_account: Ta bort konto

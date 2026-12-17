@@ -1,0 +1,6 @@
+en:
+  events:
+    _feedback_cell:
+      unsubscribed: Unsubscribed from feedback emails
+      resend: Resend feedback email
+      send: Send feedback email

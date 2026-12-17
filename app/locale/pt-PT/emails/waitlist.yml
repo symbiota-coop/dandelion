@@ -1,0 +1,6 @@
+pt-PT:
+  emails:
+    waitlist:
+      joined_ticket_type: "%{name} entrou na lista de espera de bilhetes %{ticket_type} para %{event}"
+      joined_event: "%{name} entrou na lista de espera de %{event}"
+      view_waitlist_html: '<a href="%{url}">Ver lista de espera</a>'

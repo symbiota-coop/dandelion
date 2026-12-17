@@ -1,0 +1,28 @@
+sv:
+  organisations:
+    build:
+      set_up: "Konfigurera %{name}"
+      need_support: Behöver du hjälp? Läs dokumentationen
+      tab_basics: Grunder
+      tab_payments: Betalningar
+      tab_emails: E-post
+      tab_mailgun: Mailgun
+      tab_analytics: Statistik
+      tab_everything_else: Allt annat
+      tab_experimental: Experimentellt
+      onboarding_create_title: Låt oss skapa din första organisation
+      onboarding_create_text: Alla evenemang på Dandelion tillhör en organisation. Ange organisationens namn och anpassa webbadressen.
+      onboarding_payments_title: Ställ in betalningar
+      onboarding_payments_text: För att ta emot betalningar, lägg till uppgifter för Stripe eller en annan betalningsleverantör.
+      payment_required: För att ta emot betalningar måste du lägga till uppgifter för minst en betalningsleverantör.
+      magic_tags: "Magiska taggar:"
+      mailgun_link_html: Om du vill använda Dandelions nyhetsbrev för att mejla alla som följer din organisation, eller personer som följer organisationens aktiviteter och lokalgrupper, behöver du koppla ett <a href="https://www.mailgun.com/pricing/">betalt Mailgun-konto</a> (från 15 USD/månad för 10 000 e-postmeddelanden).
+      mailgun_free_gift: "(Vi erbjuder en gratisgåva på 1 e-postmeddelande per månad till upp till %{limit} prenumeranter, och du kan alltid mejla deltagare på dina evenemang även utan att ange de här uppgifterna.)"
+      search_accounts: Sök konton
+      view_account: Visa konto
+      update: Uppdatera organisation
+      save_and_continue: Spara och fortsätt
+      nice_one: "Bra jobbat!"
+      first_organisation: "Du har skapat din första organisation 🎉"
+      admin_dropdown: "Här är administratörsmenyn för organisationen"
+      add_payment_details: "För att ta emot betalningar, lägg nu till uppgifter för Stripe eller en annan betalningsleverantör."

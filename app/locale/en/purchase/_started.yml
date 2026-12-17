@@ -1,0 +1,5 @@
+en:
+  purchase:
+    _started:
+      recording: Access a recording of this event that started on %{date} 🍿
+      started_ago: This event started %{time} ago

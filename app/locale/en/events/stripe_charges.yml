@@ -1,0 +1,4 @@
+en:
+  events:
+    stripe_charges:
+      search_charges: Search charges

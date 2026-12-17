@@ -1,0 +1,8 @@
+sv:
+  accounts:
+    _birthday_when:
+      today: Idag
+      tomorrow: Imorgon
+      in_days:
+        one: om %{count} dag
+        other: om %{count} dagar

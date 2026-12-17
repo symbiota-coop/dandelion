@@ -1,0 +1,6 @@
+es:
+  events:
+    _feedback_cell:
+      unsubscribed: Se ha dado de baja de los correos de opiniones
+      resend: Reenviar correo de opiniones
+      send: Enviar correo de opiniones

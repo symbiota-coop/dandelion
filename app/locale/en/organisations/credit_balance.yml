@@ -1,0 +1,4 @@
+en:
+  organisations:
+    credit_balance:
+      heading_html: <a href="/u/%{username}">%{name}</a>'s credit balance at %{organisation}

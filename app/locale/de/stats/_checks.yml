@@ -1,0 +1,11 @@
+de:
+  stats:
+    _checks:
+      passed: "%{passed} von %{total} bestanden"
+      check: Prüfung
+      result: Ergebnis
+      detail: Detail
+      time: Zeit
+      ms: "%{ms} ms"
+      status_passed: Bestanden
+      status_failed: Fehlgeschlagen

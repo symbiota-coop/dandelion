@@ -1,0 +1,11 @@
+de:
+  events:
+    tickets:
+      search_tickets: Tickets suchen
+      complete: Abgeschlossen
+      incomplete: Unvollständig
+      discounted: Rabattiert
+      deleted: Gelöscht
+      create_a_ticket: Ticket erstellen
+      create_a_ticket_title: Ticket erstellen
+      view_answers_html: Antworten auf Buchungsfragen sehen Sie auf der Seite <a href="%{path}">Bestellungen</a>

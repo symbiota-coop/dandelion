@@ -1,0 +1,44 @@
+en:
+  events_build:
+    build:
+      onboarding_title: Now let's create an event under your new organisation
+      onboarding_text: Step through the tabs then click 'Create event'.
+      deleted: This event has been deleted and cannot be saved.
+      synced_html: This event is synced from an external iCal feed%{source}. Changes will be overwritten the next time the organisation syncs.
+      synced_source_html: ' to <a target="_blank" href="%{url}">the source event</a>'
+      support: Need support? Check out the docs
+      time_zone_suffix: in %{zone} (UTC %{offset}) (your profile's time zone)
+      tab_basics: Basics
+      tab_description: Description and confirmation
+      tab_questions: Questions
+      tab_appearance: Appearance
+      tab_emails: Emails
+      tab_integrations: Integrations
+      tab_everything_else: Everything else
+      tab_recording: Recording
+      tab_revenue: Revenue
+      alternative_image: Show an alternative image on the event page
+      search_accounts: Search accounts
+      search_activities: Search activities
+      search_local_groups: Search local groups
+      view_account: View account
+      view_activity: View activity
+      view_local_group: View local group
+      questions_placeholder: "e.g. Any dietary requirements?\n[Check this box to agree to the terms and conditions]"
+      questions_help: Questions to ask participants upon booking.
+      feedback_questions_help: Questions to ask participants in the post-event feedback form.
+      one_per_line: One question per line
+      text_only: 'Text fields only, like: question?'
+      leave_blank: Leave blank to disable feedback
+      view_answers_html: View answers on the <a target="_blank" href="/e/%{slug}/feedback">Feedback</a> page
+      preview: Preview
+      donations_pending_html: The settings below won't take effect until you've met the <a target="_blank" href="/o/%{slug}/contribute">suggested contribution</a>.
+      donations_connect_html: For as long as your organisation meets the <strong><a target="_blank" href="/o/%{slug}/contribute">suggested contribution</a></strong> of 1% of ticket sales, we'll apply the settings below and pass on donations to your organisation. <strong><a target="_blank" href="/docs/events#donations-and-the-suggested-contribution">Read more</a></strong>
+      blank_field_html: Leaving a field blank will mean the email uses the value from the <a target="_blank" href="/o/%{slug}/edit#tab-emails">organisation's email settings</a> instead.
+      magic_tags_html: 'Magic tags: %{tags}'
+      no_need_to_repeat_html: No need to repeat information you already entered on the <a href="#tab-description">Description and confirmation</a> tab; it will be included below this greeting.
+      preview_order_email_html: <a target="_blank" href="/e/%{slug}/ticket_email">Preview order confirmation email &rarr;</a>
+      preview_reminder_email_html: <a target="_blank" href="/e/%{slug}/reminder_email">Preview reminder email &rarr;</a>
+      preview_feedback_email_html: <a target="_blank" href="/e/%{slug}/feedback_request_email">Preview feedback request email &rarr;</a>
+      reminder_sent: Reminder sent %{time}
+      feedback_request_sent: Feedback request sent %{time}

@@ -1,0 +1,6 @@
+pt-PT:
+  emails:
+    refund:
+      logo_alt: Dandelion
+      issued_html: Foi emitido um reembolso de %{amount} para <a href="%{url}">%{event}</a> através de %{provider}. Pode demorar alguns dias a aparecer no seu extrato.
+      view_event: Ver evento

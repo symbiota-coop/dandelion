@@ -1,0 +1,11 @@
+sv:
+  events:
+    _view_options:
+      list: Lista
+      grid: Rutnät
+      calendar: Kalender
+      event_date: Evenemangsdatum
+      most_recently_created: Senast skapade
+      random: Slumpmässigt
+      trending: Populärt just nu
+      ical_feed: iCal-flöde

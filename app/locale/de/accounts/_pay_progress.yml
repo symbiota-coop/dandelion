@@ -1,0 +1,5 @@
+de:
+  accounts:
+    _pay_progress:
+      raised: "%{raised} von %{target} Monatsziel gesammelt"
+      projected: (voraussichtlich %{amount})

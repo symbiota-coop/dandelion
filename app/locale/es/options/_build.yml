@@ -1,0 +1,4 @@
+es:
+  options:
+    _build:
+      admin_only_paid: Solo los administradores pueden añadir opciones de pago

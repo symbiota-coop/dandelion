@@ -1,0 +1,11 @@
+es:
+  events:
+    _view_options:
+      list: Lista
+      grid: Cuadrícula
+      calendar: Calendario
+      event_date: Fecha del evento
+      most_recently_created: Creados más recientemente
+      random: Aleatorio
+      trending: Tendencias
+      ical_feed: Feed de iCal

@@ -1,0 +1,16 @@
+sv:
+  pmails:
+    _to:
+      everyone: Alla i %{name}
+      monthly_donors: Månatliga givare
+      not_monthly_donors: Personer som inte är månatliga givare
+      activity_html: 'Aktivitet: <a href="%{path}">%{name}</a>'
+      activity_tag: En aktivitetstagg (finns inte längre)
+      local_group_html: 'Lokalgrupp: <a href="%{path}">%{name}</a>'
+      ticket_group_html: 'Biljettgrupp %{group} för <a href="%{path}">%{name}</a>'
+      deleted_group: "[borttagen grupp]"
+      ticket_type_waitlist_html: 'Väntelista för biljettyp %{ticket_type} för <a href="%{path}">%{name}</a>'
+      deleted_ticket_type: "[borttagen biljettyp]"
+      all_ticket_type_waitlists_html: 'Väntelistor för biljettyper: <a href="%{path}">%{name}</a>'
+      waitlist_html: 'Väntelista: <a href="%{path}">%{name}</a>'
+      event_html: 'Evenemang: <a href="%{path}">%{name}</a>'

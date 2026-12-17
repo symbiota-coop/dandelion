@@ -1,0 +1,6 @@
+sv:
+  emails:
+    message:
+      sent_html: "<strong>%{name}</strong> skickade ett meddelande till dig via Dandelion."
+      view_history: Visa meddelandehistorik
+      opt_out: Avsluta e-postnotiser om meddelanden

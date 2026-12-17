@@ -1,0 +1,6 @@
+fr:
+  activities:
+    event_feedbacks:
+      from_ratings:
+        one: "/5 sur la base de %{count} note"
+        other: "/5 sur la base de %{count} notes"

@@ -1,0 +1,10 @@
+sv:
+  root:
+    home_not_signed_in:
+      strapline_html: "Hitta och arrangera %{word}<br>evenemang och gemensamt skapade sammankomster"
+      learn_html: <a href="/docs/events#creating-an-event">Se instruktionsvideon på 1 minut</a> eller <a href="/docs/gatherings">läs mer om sammankomster</a>
+      list_an_event: Lägg upp ett evenemang
+      features: Funktioner
+      precise: Se avancerade sökalternativ
+      search_placeholder: Sök evenemang
+      map_view: Kartvy

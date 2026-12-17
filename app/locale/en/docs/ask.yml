@@ -1,0 +1,8 @@
+en:
+  docs:
+    ask:
+      finding: Finding an answer
+      thinking: Thinking...
+      no_js_html: JavaScript is needed to answer here. <a target="_blank" rel="noopener noreferrer" href="https://deepwiki.com/symbiota-coop/dandelion">Ask on DeepWiki</a>.
+      view_answer: View this answer on DeepWiki
+      ask_another_html: Ask another question. Answers come from <a target="_blank" rel="noopener noreferrer" href="https://deepwiki.com/symbiota-coop/dandelion">our DeepWiki</a>.

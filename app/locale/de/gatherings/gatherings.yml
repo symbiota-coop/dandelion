@@ -1,0 +1,10 @@
+de:
+  gatherings:
+    gatherings:
+      create: Eine Zusammenkunft erstellen
+      my_gatherings: Meine Zusammenkünfte
+      search_gatherings: Zusammenkünfte suchen
+      blocks: Kacheln
+      most_recent: Zuletzt erstellt
+      most_members: Meiste Mitglieder
+      none_yet_html: Sie sind noch in keiner Zusammenkunft. <a href="/gatherings">Alle Zusammenkünfte durchsuchen</a>

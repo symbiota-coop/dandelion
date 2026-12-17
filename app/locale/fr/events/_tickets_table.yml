@@ -1,0 +1,24 @@
+fr:
+  events:
+    _tickets_table:
+      csv: CSV
+      pdf: PDF
+      ticket_type: Type de billet
+      ticket_id: ID du billet
+      price: Prix
+      created_at: Créé le
+      deleted_at: Supprimé le
+      checked_in: Enregistré
+      resend_feedback_confirm: Renvoyer l'e-mail de demande d'avis à tous les participants éligibles ?
+      send_feedback_confirm: Envoyer l'e-mail de demande d'avis à tous les participants éligibles ?
+      actions: Actions
+      timed_out: Expiré
+      restore: Restaurer
+      link_to_order_confirmation: Lien vers la confirmation de commande
+      resend_order_confirmation: Renvoyer la confirmation de commande
+      resend_single_ticket: Renvoyer un seul billet
+      change_name_or_email: Modifier le nom ou l'e-mail
+      remove_and_refund_ticket: Retirer et rembourser le billet
+      remove_ticket: Retirer le billet
+      remove_and_refund_order: Retirer et rembourser la commande
+      remove_order: Retirer la commande

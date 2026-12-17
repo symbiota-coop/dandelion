@@ -1,0 +1,4 @@
+es:
+  events:
+    _ticket_type:
+      deleted: El tipo de entrada se ha eliminado

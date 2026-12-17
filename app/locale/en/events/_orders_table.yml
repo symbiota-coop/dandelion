@@ -1,0 +1,35 @@
+en:
+  events:
+    _orders_table:
+      csv: CSV
+      pdf: PDF
+      value: Value
+      donation_to_dandelion: Donation to Dandelion
+      via: Via
+      answers: Answers
+      clear_answers_confirm: Clear the answers for all orders for this event, for data privacy reasons? This cannot be undone.
+      updates_organisation: Updates from organisation?
+      updates_facilitator: Updates from facilitator?
+      created_at: Created at
+      deleted_at: Deleted at
+      resend_feedback_confirm: Resend the feedback email to all eligible attendees?
+      send_feedback_confirm: Send the feedback email to all eligible attendees?
+      actions: Actions
+      deleted_account: (deleted account)
+      to_go: "%{time} to go"
+      paid_to_html: "(%{amount} paid to %{link})"
+      paid_to_sharer: "(%{amount} paid to revenue sharer)"
+      transferred: Transferred
+      credit_applied: "%{amount} credit applied"
+      discount_amount: "%{name}: %{amount}"
+      monthly_donor: "Monthly donor: %{percentage}"
+      timed_out: Timed out
+      incomplete: This person is in the process of completing the order. If they don't complete it soon, the order will be removed.
+      deleted: Deleted
+      via_modal: via modal
+      restore_and_complete: Restore and complete
+      link_to_confirmation: Link to order confirmation
+      resend_confirmation: Resend order confirmation
+      transfer: Transfer to another event
+      remove_and_refund: Remove and refund order
+      remove: Remove order

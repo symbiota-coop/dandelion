@@ -1,0 +1,12 @@
+de:
+  stats:
+    contributions:
+      legacy_total: Altbestand gesamt
+      total: Gesamt
+      this_month: Diesen Monat
+      projected: Prognose %{amount}
+      three_month_average: 3-Monats-Durchschnitt
+      complete_months_only: Nur vollständige Monate
+      best_month: Bester Monat
+      last_refreshed_html: Zuletzt aktualisiert %{time}
+      no_data: Es wurden noch keine monatlichen Beitragsdaten berechnet

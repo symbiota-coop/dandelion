@@ -1,0 +1,5 @@
+de:
+  organisations:
+    organisation:
+      latest_newsletters: Neueste Newsletter
+      feedback: Feedback zu Veranstaltungen von %{name}

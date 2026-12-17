@@ -1,0 +1,7 @@
+fr:
+  event_stats_row:
+    _ticket_revenue:
+      reported_by_dandelion: Selon Dandelion
+      reported_by_stripe: Selon Stripe
+      credit_applied: "%{amount} de crédit appliqué"
+      discounts: "%{amount} de réductions"

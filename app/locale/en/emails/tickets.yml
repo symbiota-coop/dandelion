@@ -1,0 +1,16 @@
+en:
+  emails:
+    tickets:
+      heading_link: "Your link to"
+      heading_one: "Your ticket to"
+      heading_many: "Your tickets to"
+      add_details_html: '<a href="%{url}">Visit this page to add details of ticketholders.</a>'
+      affiliate_html: "<a href=\"%{link}\">Here's your affiliate link for this event.</a> For each order made via this link, you receive credit towards future events equal to %{percentage}% of the order value."
+      create_profile_attending_html: '<a href="%{url}">Click here to create a profile on Dandelion and connect with others attending the event.</a>'
+      create_profile_attended_html: '<a href="%{url}">Click here to create a profile on Dandelion and connect with others who attended the event.</a>'
+      sign_in_attending_html: '<a href="%{url}">Sign in to Dandelion</a> to show or hide your attendance and connect with others attending the event.'
+      sign_in_attended_html: '<a href="%{url}">Sign in to Dandelion</a> to show or hide your attendance and connect with others who attended the event.'
+      cancel_rsvp_html: '<a href="%{url}">Cancel your RSVP</a> if your plans change (you may need to request a sign in link).'
+      logo_alt: "Dandelion"
+      download_pdf_one: "Download ticket PDF"
+      download_pdf_many: "Download tickets PDF"

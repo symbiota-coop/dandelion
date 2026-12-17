@@ -1,0 +1,23 @@
+en:
+  pmails:
+    pmails:
+      new_message: New message
+      free_gift: You've used your free gift of 1 email per month for up to %{limit} subscribers.
+      link_mailgun: Link a Mailgun account to continue
+      being_sent: Your message is being sent. This may take a few moments.
+      to: To
+      everyone: Everyone in %{name}
+      monthly_donors: Monthly donors
+      not_monthly_donors: People who aren't monthly donors
+      waitlists: Waitlists
+      subject: Subject
+      from: From
+      created_by: Created by
+      status: Status
+      sent: Sent
+      sending: Sending
+      created_at: Created at %{time}
+      last_saved_at: Last saved at %{time}
+      queued_for_sending_at: Queued for sending at %{time}
+      sent_at: Sent at %{time}
+      will_be_sent_at: Will be sent at %{time}

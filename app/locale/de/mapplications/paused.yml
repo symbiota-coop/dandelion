@@ -1,0 +1,5 @@
+de:
+  mapplications:
+    paused:
+      return_to: "Bewerbungen"
+      title: Pausierte Bewerbungen

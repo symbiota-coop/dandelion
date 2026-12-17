@@ -1,0 +1,5 @@
+en:
+  photos:
+    _photo:
+      photo: Photo
+      delete_confirm: Are you sure you want to delete this image?

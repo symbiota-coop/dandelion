@@ -1,0 +1,5 @@
+fr:
+  events:
+    ticket:
+      tickets: billets
+      change_name_or_email: Modifier le nom ou l'e-mail

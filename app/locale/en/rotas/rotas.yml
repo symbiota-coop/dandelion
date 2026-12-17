@@ -1,0 +1,10 @@
+en:
+  rotas:
+    rotas:
+      create: Create a rota
+      your_shifts: Your shifts
+      shift_points:
+        one: "%{number} shift point"
+        other: "%{number} shift points"
+      sign_up_below: Sign up below!
+      sign_up_to_shifts: Sign up to shifts

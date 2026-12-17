@@ -1,0 +1,8 @@
+en:
+  activity_applications:
+    apply:
+      preview: Preview of application form (you are already a member of %{activity})
+      thanks_html: Thanks for applying to <a href="%{path}">%{name}</a>
+      get_back: We'll get back to you as soon as possible!
+      title_html: Apply to <a href="%{path}">%{name}</a>
+      apply: Apply

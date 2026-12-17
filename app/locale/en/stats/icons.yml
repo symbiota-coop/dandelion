@@ -1,0 +1,6 @@
+en:
+  stats:
+    icons:
+      pattern: Pattern
+      icon: Icon
+      count: Count

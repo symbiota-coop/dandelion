@@ -1,0 +1,5 @@
+fr:
+  messages:
+    _preview:
+      active: Actif il y a %{time}
+      never_logged_in: Jamais connecté

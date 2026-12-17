@@ -1,0 +1,4 @@
+pt-PT:
+  rotas:
+    _rslot_form:
+      update: Atualizar horário

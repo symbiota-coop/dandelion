@@ -1,0 +1,18 @@
+en:
+  gatherings:
+    _nav:
+      choose_and_pay: Choose & Pay
+      settings: Settings
+      members_html: Members <span class="badge %{colour}">%{badge}</span>
+      applications: Applications
+      applications_pending_html: Applications <span class="badge %{colour}">%{count}</span>
+      teams: Teams
+      overview: Overview
+      create_team: Create a team
+      timetables: Timetables
+      create_timetable: Create a timetable
+      shifts: Shifts
+      create_rota: Create a rota
+      inventory: Inventory
+      budget: Budget
+      home: Home

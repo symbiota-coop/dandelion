@@ -1,0 +1,58 @@
+pt-PT:
+  root:
+    features:
+      strapline_html: A plataforma para <strong class="gradient-text">eventos que importam</strong>
+      hero_intro_html: Gerida por uma cooperativa de trabalhadores sem fins lucrativos.<br class="d-lg-none"> Sem taxas de plataforma.
+      list_an_event: Publicar um evento
+      explore_events: Explorar eventos
+      compare: Comparar o Dandelion com o Luma
+      events_heading: Eventos e bilhética
+      events_sub: Tudo o que precisa para publicar, gerir e vender bilhetes para os seus eventos.
+      gatherings_heading: Encontros cocriados
+      gatherings_sub: Ferramentas para eventos participativos em que todos contribuem.
+      orgs_heading: Organizações e comunidade
+      orgs_sub: Faça crescer a sua comunidade e mantenha todos a par das novidades.
+      values_heading: Construído sobre valores, não sobre capital de risco
+      cta_heading: Para quê vai reunir as pessoas?
+      cta_body: Junte-se a uma comunidade crescente de organizadores que criam eventos com alma, participativos e regenerativos.
+      video_title: Como criar um evento no Dandelion
+      item_1_title: Listagens de eventos
+      item_1_desc: Crie belas páginas de evento com imagens, descrições, locais e todos os detalhes de que os participantes precisam.
+      item_2_title: Bilhética flexível
+      item_2_desc: Ofereça bilhetes gratuitos, pagos, baseados em donativos ou de preço livre, com limites de capacidade, listas de espera e códigos de desconto.
+      item_3_title: Várias opções de pagamento
+      item_3_desc: Aceite pagamentos através de Stripe, Mollie, PayPal, GoCardless, Open Collective ou criptomoedas.
+      item_4_title: Leitor de check-in
+      item_4_desc: Faça o check-in das pessoas com um leitor no telemóvel. Partilhe uma ligação de check-in com assistentes sem lhes dar acesso total de administrador.
+      item_5_title: Feedback e avaliações
+      item_5_desc: Recolha feedback após o evento, com resumos gerados por IA, para construir a sua reputação e melhorar os próximos eventos.
+      item_6_title: Recomendações inteligentes
+      item_6_desc: Receba sugestões personalizadas de eventos e pessoas com base no seu histórico de participação e nas ligações da sua comunidade.
+      item_7_title: Espaços de encontro
+      item_7_desc: Crie espaços dedicados com modos de acesso aberto, por candidatura ou apenas por convite.
+      item_8_title: Horários
+      item_8_desc: Cocrie horários ao estilo unconference para os quais os participantes possam contribuir com sessões.
+      item_9_title: Escalas de turnos
+      item_9_desc: Organize turnos de voluntariado para que o trabalho de realizar o seu encontro seja partilhado de forma justa.
+      item_10_title: Equipas
+      item_10_desc: Crie canais para organizar os diferentes aspetos do encontro, da logística à programação.
+      item_11_title: Escolher e pagar
+      item_11_desc: Defina níveis de contribuição para que os participantes escolham o seu nível e contribuam para os custos partilhados.
+      item_12_title: Inventário e orçamento
+      item_12_desc: Acompanhe recursos, equipamento e orçamentos partilhados com total transparência para todos os organizadores.
+      item_13_title: Perfis de organização
+      item_13_desc: Crie um perfil público para a sua organização com eventos, membros e uma página de destino personalizada.
+      item_14_desc: Agrupe famílias de eventos semelhantes. Controle o acesso com formulários de candidatura para selecionar o seu público.
+      item_15_desc: Aproveite grupos comunitários locais para chegar a participantes perto dos seus eventos.
+      item_16_title: Campanhas de email
+      item_16_desc: Envie emails segmentados aos seus participantes e membros da comunidade diretamente a partir da plataforma.
+      item_17_title: Análises e estatísticas
+      item_17_desc: Acompanhe vendas de bilhetes, receitas, assiduidade e outras métricas importantes num relance.
+      item_18_title: Widgets incorporáveis
+      item_18_desc: Incorpore listagens de eventos ou formulários de bilhetes no seu próprio site com iframes de redimensionamento automático.
+      item_19_title: Sem taxas de plataforma
+      item_19_desc: Não ficamos com uma parte das vendas de bilhetes. Só paga ao processador de pagamentos.
+      item_20_title: Gerido por uma cooperativa de trabalhadores
+      item_20_desc: Pertencemos às pessoas que constroem e mantêm a plataforma, e são elas que a gerem.
+      item_21_title: Fair source e dados abertos
+      item_21_desc: O nosso código é fair source e os eventos são publicados também no ATProto.

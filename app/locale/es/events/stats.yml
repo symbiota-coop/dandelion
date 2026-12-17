@@ -1,0 +1,5 @@
+es:
+  events:
+    stats:
+      locations: Ubicaciones
+      attendees: Asistentes

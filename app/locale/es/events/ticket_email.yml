@@ -1,0 +1,4 @@
+es:
+  events:
+    ticket_email:
+      preview_title: Vista previa del email de la entrada

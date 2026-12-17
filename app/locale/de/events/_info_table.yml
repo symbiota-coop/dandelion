@@ -1,0 +1,11 @@
+de:
+  events:
+    _info_table:
+      promoted_by: Beworben von
+      hosted_by: Veranstaltet von
+      revenue_sharer_not_connected: Umsatzbeteiligter ist nicht mit dieser Organisation verbunden
+      activity: Aktivität
+      local_group: Lokalgruppe
+      facebook_event: Facebook-Veranstaltung
+      enquiries_to: Anfragen an
+      add_to_calendar: Zum Kalender hinzufügen

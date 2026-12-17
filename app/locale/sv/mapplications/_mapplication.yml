@@ -1,0 +1,6 @@
+sv:
+  mapplications:
+    _mapplication:
+      proposers: Förslagsställare
+      supporters: Stödjare
+      discussion: Diskussion (syns bara för medlemmar)

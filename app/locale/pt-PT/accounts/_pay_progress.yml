@@ -1,0 +1,5 @@
+pt-PT:
+  accounts:
+    _pay_progress:
+      raised: "%{raised} angariados de um objetivo mensal de %{target}"
+      projected: (projetado %{amount})

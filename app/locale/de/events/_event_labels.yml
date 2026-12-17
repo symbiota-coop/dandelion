@@ -1,0 +1,7 @@
+de:
+  events:
+    _event_labels:
+      featured: Hervorgehoben
+      sales_ended: Verkauf beendet
+      sold_out: Ausverkauft
+      locked: Gesperrt

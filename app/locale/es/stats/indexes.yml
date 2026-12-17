@@ -1,0 +1,25 @@
+es:
+  stats:
+    indexes:
+      title: Índices
+      description_html: "Cada índice, con las veces que las consultas lo han usado desde el último reinicio del servidor (<code>$indexStats</code>, contadas en el nodo que responde). Un índice que ninguna consulta ha usado ocupa espacio y ralentiza las escrituras, pero revísalo durante un periodo suficientemente largo antes de eliminarlo, desde la consola. Solo cuentan como sin uso los índices que se podrían eliminar: no los índices TTL, que usa el monitor TTL de MongoDB y no las consultas, ni los únicos, que rechazan duplicados al escribir (algo que no cuenta como uso), ni los marcados para conservar, sin los cuales las consultas fallarían."
+      unused_only: Solo sin uso
+      ttl_only: Solo TTL
+      count:
+        one: "%{count} índice"
+        other: "%{count} índices"
+      none_unused: Ninguno sin uso
+      unused_summary:
+        one: "%{count} índice sin uso, %{size}"
+        other: "%{count} índices sin uso, %{size}"
+      collection: Colección
+      index: Índice
+      key: Clave
+      options: Opciones
+      size: Tamaño
+      uses: Usos
+      since: Desde
+      keep: Conservar
+      unused: Sin uso
+      unique: "Único"
+      ttl: "TTL: %{duration}"

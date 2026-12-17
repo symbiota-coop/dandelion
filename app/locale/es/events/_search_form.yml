@@ -1,0 +1,9 @@
+es:
+  events:
+    _search_form:
+      popular_locations: "Lugares populares:"
+      events_between: Eventos entre el
+      and: "y el"
+      containing_the_word: que contengan la palabra
+      near: cerca de
+      online: En línea

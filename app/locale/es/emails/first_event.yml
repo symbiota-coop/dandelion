@@ -1,0 +1,12 @@
+es:
+  emails:
+    first_event:
+      body: |-
+        Hola %recipient.firstname%:
+
+        ¡Enhorabuena por publicar tu primer evento en Dandelion! 🎉
+
+        Si tienes cualquier duda sobre la plataforma, no dudes en responder a este correo ☺️
+
+        Un saludo,
+        Stephen y el equipo de Dandelion

@@ -1,0 +1,8 @@
+fr:
+  emails:
+    reminder_starred:
+      reminder_about: Rappel concernant
+      starred_html: "Petit rappel : votre événement favori <a href=\"%{url}\">%{event}</a> a lieu dans une semaine."
+      best_wishes: Cordialement,
+      signature: Dandelion
+      opt_out: Ne plus recevoir de rappels

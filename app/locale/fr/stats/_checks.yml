@@ -1,0 +1,11 @@
+fr:
+  stats:
+    _checks:
+      passed: "%{passed} sur %{total} réussis"
+      check: Vérification
+      result: Résultat
+      detail: Détail
+      time: Durée
+      ms: "%{ms} ms"
+      status_passed: Réussi
+      status_failed: Échec

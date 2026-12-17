@@ -1,0 +1,23 @@
+de:
+  pmails:
+    pmails:
+      new_message: Neue Nachricht
+      free_gift: Sie haben Ihr kostenloses Geschenk von 1 E-Mail pro Monat für bis zu %{limit} Abonnenten bereits genutzt.
+      link_mailgun: Mailgun-Konto verknüpfen, um fortzufahren
+      being_sent: Ihre Nachricht wird gesendet. Das kann einen Moment dauern.
+      to: An
+      everyone: Alle in %{name}
+      monthly_donors: Monatliche Spendende
+      not_monthly_donors: Personen, die keine monatlichen Spendenden sind
+      waitlists: Wartelisten
+      subject: Betreff
+      from: Von
+      created_by: Erstellt von
+      status: Status
+      sent: Gesendet
+      sending: Wird gesendet
+      created_at: Erstellt am %{time}
+      last_saved_at: Zuletzt gespeichert am %{time}
+      queued_for_sending_at: Zum Versand eingeplant für %{time}
+      sent_at: Gesendet am %{time}
+      will_be_sent_at: Wird gesendet am %{time}

@@ -1,0 +1,6 @@
+sv:
+  pmails:
+    _files:
+      search_files: Sök filer
+      upload: Ladda upp
+      files_title: "%{name}s filer"

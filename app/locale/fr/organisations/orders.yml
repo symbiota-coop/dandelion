@@ -1,0 +1,8 @@
+fr:
+  organisations:
+    orders:
+      search_between: Rechercher des commandes entre le
+      and: et le
+      containing: contenant le mot
+      via_affiliate: via un affilié
+      deleted: Supprimées

@@ -1,0 +1,5 @@
+sv:
+  accounts:
+    _pay_progress:
+      raised: "%{raised} insamlat av %{target} i månadsmål"
+      projected: (beräknat %{amount})

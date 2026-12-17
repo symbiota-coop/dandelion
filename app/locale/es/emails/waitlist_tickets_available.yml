@@ -1,0 +1,7 @@
+es:
+  emails:
+    waitlist_tickets_available:
+      previously_ticket_type_html: 'Te apuntaste antes a la lista de espera de entradas %{ticket_type} para <a href="%{url}">%{event}</a>.'
+      previously_event_html: 'Te apuntaste antes a la lista de espera de <a href="%{url}">%{event}</a>.'
+      good_news_html: '¡Buenas noticias! Ya hay entradas disponibles. <a href="%{url}">Reserva ahora antes de que se agoten otra vez</a>.'
+      get_tickets_html: '<a href="%{url}">Conseguir entradas</a>'

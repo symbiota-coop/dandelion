@@ -1,0 +1,6 @@
+sv:
+  events_build:
+    _drafts:
+      title: Utkast
+      saved_ago: sparades för %{time} sedan
+      delete_draft: Ta bort utkast

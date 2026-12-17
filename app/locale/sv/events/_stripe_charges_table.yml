@@ -1,0 +1,16 @@
+sv:
+  events:
+    _stripe_charges_table:
+      charge_id: Debiterings-ID
+      original_amount: Ursprungligt belopp
+      paid_to_revenue_sharer: Betalt till intäktsdelare
+      application_fee: Applikationsavgift
+      balance: Saldo
+      order: Beställning
+      created_at: Skapad
+      deleted_account: (borttaget konto)
+      deleted_account_plain: (borttaget konto)
+      refunded: Återbetalad
+      partial_refund: Delvis återbetalning
+      order_on: "%{name} den %{date}"
+      transferred: Överförd

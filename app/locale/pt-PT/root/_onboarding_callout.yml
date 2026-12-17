@@ -1,0 +1,6 @@
+pt-PT:
+  root:
+    _onboarding_callout:
+      create_organisation: Crie a sua organização
+      set_up_payments: Configure os pagamentos
+      create_first_event: Crie o seu primeiro evento

@@ -1,0 +1,8 @@
+fr:
+  comments:
+    _chat:
+      notifications_on: Notifications par e-mail activées
+      notifications_off: Notifications par e-mail désactivées
+      subscribed:
+        one: "%{count} personne abonnée"
+        other: "%{count} personnes abonnées"

@@ -1,0 +1,6 @@
+pt-PT:
+  organisations:
+    _add:
+      search: Pesquisar organizações
+      add: Adicionar %{role}
+      remove: Remover %{role}

@@ -1,0 +1,20 @@
+es:
+  organisations:
+    _pay:
+      reminder: "Estás usando %{label}, lo que significa que no podemos recoger donaciones para Dandelion al finalizar la compra. ¿Podrías donar en nombre de tu organización, para ayudarnos a seguir basándonos en donaciones y sin anuncios?"
+      special_feature: una función de pago especial
+      help: Ayúdanos a seguir basándonos en donaciones y sin anuncios.
+      suggested: La contribución sugerida es el %{percent} % de las ventas de entradas de cada evento.
+      suggested_amount: una cantidad sugerida de %{amount}
+      listed_html:
+        one: "%{name} ha publicado %{count} evento y ha contribuido con %{paid} de %{suggested}."
+        other: "%{name} ha publicado %{count} eventos y ha contribuido con %{paid} de %{suggested}."
+      listed_balance_html:
+        one: "%{name} ha publicado %{count} evento y ha contribuido con %{paid} de %{suggested}, con un saldo pendiente de %{balance}."
+        other: "%{name} ha publicado %{count} eventos y ha contribuido con %{paid} de %{suggested}, con un saldo pendiente de %{balance}."
+      card: Contribuir con tarjeta
+      not_now: Ahora no
+      auto_topup_card_html: Recarga automática activada con la tarjeta terminada en %{last4}. <a data-method="post" href="%{url}">Haz clic para desactivarla</a>
+      auto_topup_html: Recarga automática activada. <a data-method="post" href="%{url}">Haz clic para desactivarla</a>
+      enable_topup: Ahorra tiempo activando las recargas automáticas
+      topup_explanation: Cuando la contribución sugerida supere %{amount} o caigas por debajo del %{percent} % del importe sugerido, te recargaremos hasta el 100 %, y las donaciones siempre irán a tu organización.

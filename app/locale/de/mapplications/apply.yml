@@ -1,0 +1,9 @@
+de:
+  mapplications:
+    apply:
+      preview: Vorschau des Bewerbungsformulars (Sie sind bereits Mitglied bei %{gathering})
+      accepted_title: Sie wurden bei %{gathering} angenommen
+      check_email: Prüfen Sie Ihre E-Mail-App auf einen Anmeldelink.
+      thanks: Danke für Ihre Bewerbung
+      apply: Bewerben
+      confirm_not_robot: "Bitte bestätigen Sie, dass Sie kein Roboter sind"

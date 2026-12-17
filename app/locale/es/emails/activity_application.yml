@@ -1,0 +1,4 @@
+es:
+  emails:
+    activity_application:
+      applied_html: '%{name} ha solicitado unirse a %{activity}. <a href="%{url}">Ver la solicitud</a>'

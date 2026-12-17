@@ -1,0 +1,7 @@
+fr:
+  comments:
+    _comment_form:
+      write_comment: Écrire un commentaire...
+      write_comment_optional: Écrire un commentaire... (facultatif)
+      add_later: Ajoutez des fichiers, photos et sondages après la publication
+      post: Publier

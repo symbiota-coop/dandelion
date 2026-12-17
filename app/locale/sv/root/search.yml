@@ -1,0 +1,7 @@
+sv:
+  root:
+    search:
+      ai_search_html: AI-sökning efter senaste och kommande evenemang. <br class="d-sm-none">
+      precise_html: Se avancerade sökalternativ &rarr;
+      people: Personer
+      private_sessions: Privata sessioner

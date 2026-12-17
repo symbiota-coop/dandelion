@@ -1,0 +1,10 @@
+sv:
+  purchase:
+    _purchase_gate:
+      select_tickets: Välj biljetter
+      monthly_donors_html: Du måste vara månadsgivare till %{link} för att boka biljetter till det här evenemanget.
+      monthly_donors_signed_out_html: Du måste vara inloggad och månadsgivare till %{link} för att boka biljetter till det här evenemanget.
+      members_only_html: Du måste vara medlem i aktiviteten %{link} för att boka biljetter till det här evenemanget.
+      members_only_signed_out_html: Du måste vara inloggad och medlem i aktiviteten %{link} för att boka biljetter till det här evenemanget.
+      become_a_member: Bli medlem
+      apply: Ansök

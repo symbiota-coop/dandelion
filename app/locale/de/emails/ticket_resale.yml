@@ -1,0 +1,10 @@
+de:
+  emails:
+    ticket_resale:
+      body_html: 'Zur Information: %{name} (<a href="mailto:%{email}">%{email}</a>) hat ein Wiederverkaufsticket für die Veranstaltung <a href="%{event_url}">%{event_name}</a> von %{previous_name} (<a href="mailto:%{previous_email}">%{previous_email}</a>) gekauft.'
+      credit_refund_price: " (%{amount})"
+      credit_refund: "Dandelion hat dieses Ticket nicht automatisch erstattet. Es wurde in einer Bestellung gekauft, bei der Guthaben oder ein fester Rabatt verwendet wurde, daher kann sein Preis%{price} höher sein als der dafür gezahlte Betrag: Die Bestellung hat insgesamt %{total} bezahlt. Bitte erstatten Sie dem ursprünglichen Ticketinhaber, was er für dieses Ticket bezahlt hat."
+      manual_refund_amount: " (%{amount})"
+      manual_refund_intro: "Dandelion konnte dieses Ticket%{amount} nicht automatisch erstatten."
+      gocardless_html: 'Es wurde in GoCardless-Raten bezahlt. Bitte erstatten Sie daher bereits eingezogene Zahlungen und stornieren Sie die verbleibenden Raten im <a href="https://manage.gocardless.com/">GoCardless-Dashboard</a>.'
+      refund_separately: "Bitte erstatten Sie dem ursprünglichen Ticketinhaber den Betrag separat."

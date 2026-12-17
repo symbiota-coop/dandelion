@@ -1,0 +1,4 @@
+de:
+  emails:
+    _greeting:
+      greeting: "Hallo %recipient.firstname%,"

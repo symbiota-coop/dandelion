@@ -1,0 +1,10 @@
+de:
+  inventory:
+    _inventory:
+      list_item: Gegenstand erfassen
+      list_an_item: Einen Gegenstand erfassen
+      item: Gegenstand
+      team: Team
+      listed_by: Erfasst von
+      responsible_person: Verantwortliche Person
+      responsible: Verantwortlich

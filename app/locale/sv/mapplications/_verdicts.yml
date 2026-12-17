@@ -1,0 +1,17 @@
+sv:
+  mapplications:
+    _verdicts:
+      propose: Föreslå
+      unpropose: Dra tillbaka förslag
+      support: Stöd
+      unsupport: Dra tillbaka stöd
+      proposers_count:
+        one: "%{count} förslagsställare"
+        other: "%{count} förslagsställare"
+      supporters_count:
+        one: "%{count} stödjare"
+        other: "%{count} stödjare"
+      proposers_accepted_in: Förslagsställare godkändes på %{time}
+      explain_required: Förklara ditt beslut (obligatoriskt)
+      explain_optional: Förklara ditt beslut (valfritt)
+      submit: Skicka

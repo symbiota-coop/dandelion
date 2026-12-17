@@ -1,0 +1,6 @@
+es:
+  pmails:
+    _files:
+      search_files: Buscar archivos
+      upload: Subir
+      files_title: "Archivos de %{name}"

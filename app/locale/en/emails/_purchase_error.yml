@@ -1,0 +1,11 @@
+en:
+  emails:
+    _purchase_error:
+      account_error_from_html: 'We received an error from %{provider} when %{name} (<a href="mailto:%{email}">%{email}</a>) attempted to purchase ticket(s) for the event <a href="%{event_url}">%{event_name}</a>:'
+      account_error_html: 'We received an error when %{name} (<a href="mailto:%{email}">%{email}</a>) attempted to purchase ticket(s) for the event <a href="%{event_url}">%{event_name}</a>:'
+      someone_error_from: "We received an error from %{provider} when someone tried to buy tickets:"
+      someone_error: "We received an error when someone tried to buy tickets:"
+      locked_on_dandelion: We've locked the event on Dandelion to prevent further errors, so it's visible to event admins only.
+      locked: We've locked the event to prevent further errors, so it's visible to event admins only.
+      log_in: Please log into your %{provider} account and resolve any warnings or notifications you see there.
+      unlock_html: Once you've done that, you can <a href="%{url}">edit the event</a> to uncheck the Locked checkbox and save to allow purchases again.

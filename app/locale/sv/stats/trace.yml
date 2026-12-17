@@ -1,0 +1,14 @@
+sv:
+  stats:
+    trace:
+      back: Traces
+      xhr: XHR
+      ms: "%{ms} ms"
+      no_spans: Inga spans
+      op: Op
+      spans: Spans
+      self_time: Egen tid
+      self_time_tooltip: "Spanens tid minus dess underordnade"
+      span: Span
+      time: Tid
+      start: Start

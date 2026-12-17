@@ -1,0 +1,5 @@
+pt-PT:
+  organisation_tiers:
+    build:
+      return_to: níveis
+      create: Criar um nível

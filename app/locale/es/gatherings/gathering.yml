@@ -1,0 +1,12 @@
+es:
+  gatherings:
+    gathering:
+      welcome: "¡Te damos la bienvenida a %{name}!"
+      online_now: En línea ahora
+      ago: hace %{time}
+      hidden_from_sidebar: Oculto en la barra lateral
+      showing_in_sidebar: Visible en la barra lateral
+      copy: Copiar
+      only_admin: "Eres la única persona administradora: nombra a otra antes de irte"
+      leave: Salir del encuentro
+      leave_confirm: "¿Seguro que quieres salir del encuentro?"

@@ -1,0 +1,13 @@
+es:
+  event_feedbacks:
+    _feedback_summary:
+      ai_generated_summary: Resumen de opiniones generado por IA ✨
+      generating: Generando el resumen de opiniones…
+      failed: No se ha podido generar el resumen de opiniones ·
+      try_again: Volver a intentarlo
+      refresh_summary: Actualizar el resumen de opiniones
+      last_updated_html: Última actualización %{time} ·
+      refresh: Actualizar
+      refresh_again: Podrás actualizar de nuevo en %{time}
+      remove_confirm: ¿Seguro que quieres eliminar este resumen de opiniones?
+      remove: Eliminar

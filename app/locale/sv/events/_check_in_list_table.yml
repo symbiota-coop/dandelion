@@ -1,0 +1,7 @@
+sv:
+  events:
+    _check_in_list_table:
+      ticket_type: Biljettyp
+      ticket_id: Biljett-ID
+      created_at: Skapad
+      checked_in: Incheckad

@@ -1,0 +1,7 @@
+es:
+  event_feedbacks:
+    _event_feedbacks:
+      removed: Eliminada
+      anonymous: Anónimo
+      on_event: "en"
+      replied: "%{name} ha respondido"

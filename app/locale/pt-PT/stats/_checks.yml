@@ -1,0 +1,11 @@
+pt-PT:
+  stats:
+    _checks:
+      passed: "%{passed} de %{total} aprovadas"
+      check: Verificação
+      result: Resultado
+      detail: Detalhe
+      time: Tempo
+      ms: "%{ms} ms"
+      status_passed: Aprovada
+      status_failed: Falhou

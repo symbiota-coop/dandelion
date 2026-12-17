@@ -1,0 +1,4 @@
+fr:
+  events:
+    _upcoming:
+      title: Prochains événements de %{name}

@@ -1,0 +1,7 @@
+fr:
+  events:
+    _check_in_list_table:
+      ticket_type: Type de billet
+      ticket_id: ID du billet
+      created_at: Créé le
+      checked_in: Enregistré

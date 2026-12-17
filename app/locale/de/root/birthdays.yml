@@ -1,0 +1,5 @@
+de:
+  root:
+    birthdays:
+      title_html: Geburtstage <i class="bi bi-cake2-fill"></i>
+      ical_feed: iCal-Feed

@@ -1,0 +1,10 @@
+pt-PT:
+  purchase:
+    _purchase_gate:
+      select_tickets: Selecionar bilhetes
+      monthly_donors_html: Tem de ser doador mensal de %{link} para reservar bilhetes para este evento.
+      monthly_donors_signed_out_html: Tem de ter sessão iniciada e ser doador mensal de %{link} para reservar bilhetes para este evento.
+      members_only_html: Tem de ser membro da atividade %{link} para reservar bilhetes para este evento.
+      members_only_signed_out_html: Tem de ter sessão iniciada e ser membro da atividade %{link} para reservar bilhetes para este evento.
+      become_a_member: Tornar-se membro
+      apply: Candidatar-se

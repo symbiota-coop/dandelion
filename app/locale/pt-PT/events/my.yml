@@ -1,0 +1,12 @@
+pt-PT:
+  events:
+    my:
+      upcoming: Próximos
+      starred: Favoritos
+      past: Passados
+      ical_feed: Feed iCal
+      no_upcoming: Sem próximos eventos
+      no_starred: Sem próximos eventos favoritos
+      no_past: Sem eventos passados
+      give_feedback: Dar feedback
+      give_feedback_link: Dar feedback

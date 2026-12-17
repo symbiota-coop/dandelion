@@ -1,0 +1,26 @@
+pt-PT:
+  activities_and_local_groups:
+    _resourceship:
+      nouns:
+        activity: atividade
+        local_group: grupo local
+      follow: Seguir
+      following: A seguir
+      following_with_email_updates_html: A seguir com atualizações por email <i class="bi bi-envelope-fill"></i>
+      follow_with_email_updates_html: Seguir com atualizações por email <i class="bi bi-envelope-fill"></i>
+      unfollow: Deixar de seguir
+      tooltip_follow_without_subscribing: Segue este(a) %{noun}, mas não recebe os respetivos emails. Clique para alterar
+      tooltip_follow_and_subscribe: Segue este(a) %{noun} e recebe os respetivos emails. Clique para alterar
+      follow_tooltip: Seguir este(a) %{noun} e receber os respetivos emails
+      receiving_feedback: A receber feedback
+      receiving_feedback_tooltip: Como administrador, recebe por email o feedback e as notificações. Clique para parar
+      not_receiving_feedback: Sem receber feedback
+      not_receiving_feedback_tooltip: Como administrador, não recebe por email o feedback e as notificações. Clique para começar
+      showing: Visível no seu perfil
+      showing_tooltip: Este(a) %{noun} aparece no seu perfil público. Clique para o ocultar
+      not_showing: Não visível no seu perfil
+      not_showing_tooltip: Este(a) %{noun} não aparece no seu perfil público. Clique para o mostrar
+      view_latest_application: Ver a candidatura mais recente
+      apply_again: Candidatar-se novamente
+      apply: Candidatar-se
+      invitation_only: Apenas por convite

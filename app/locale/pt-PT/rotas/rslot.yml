@@ -1,0 +1,4 @@
+pt-PT:
+  rotas:
+    rslot:
+      return_to: escala

@@ -1,0 +1,6 @@
+es:
+  accounts:
+    confirm_provider:
+      confirm_html: "¿Quieres conectar la cuenta de %{provider} <strong>%{nickname}</strong> a tu cuenta de Dandelion (%{email})? Cualquiera que pueda iniciar sesión en esa cuenta de %{provider} podrá iniciar sesión en tu cuenta de Dandelion."
+      connect: Conectar
+      cancel: Cancelar

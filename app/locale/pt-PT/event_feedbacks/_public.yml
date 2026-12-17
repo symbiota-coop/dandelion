@@ -1,0 +1,7 @@
+pt-PT:
+  event_feedbacks:
+    _public:
+      show_extract: Mostrar um excerto
+      public_extract: Excerto público
+      placeholder: Cole aqui um excerto para o mostrar publicamente
+      save_extract: Guardar excerto

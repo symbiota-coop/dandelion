@@ -1,0 +1,6 @@
+de:
+  accounts:
+    _minimal_subscribe:
+      location: Ort (Postleitzahl funktioniert am besten)
+      subscribe: Abonnieren
+      confirm_not_robot: "Bitte bestätigen Sie, dass Sie kein Roboter sind"

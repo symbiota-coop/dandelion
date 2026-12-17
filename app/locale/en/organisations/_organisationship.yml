@@ -1,0 +1,20 @@
+en:
+  organisations:
+    _organisationship:
+      follow: Follow
+      following: Following
+      following_email_html: Following with email updates <i class="bi bi-envelope-fill"></i>
+      unfollow: Unfollow
+      follow_email_html: Follow with email updates <i class="bi bi-envelope-fill"></i>
+      tooltip_following: You follow this organisation but don't get its emails. Click to change
+      tooltip_following_email: You follow this organisation and get its emails. Click to change
+      tooltip_follow: Follow this organisation and get its emails
+      submit: Submit an event for review
+      receiving_feedback: Receiving feedback
+      not_receiving_feedback: Not receiving feedback
+      showing: Showing on your profile
+      not_showing: Not showing on your profile
+      tooltip_receiving: As an admin, you're emailed feedback and notifications. Click to stop
+      tooltip_not_receiving: As an admin, you're not emailed feedback and notifications. Click to start
+      tooltip_showing: This organisation shows on your public profile. Click to hide it
+      tooltip_not_showing: This organisation doesn't show on your public profile. Click to show it

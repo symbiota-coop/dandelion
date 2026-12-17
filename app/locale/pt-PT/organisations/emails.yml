@@ -1,0 +1,6 @@
+pt-PT:
+  organisations:
+    emails:
+      link_mailgun_html: <a href="/o/%{slug}/edit#tab-mailgun">Associe uma conta Mailgun</a> para ativar os emails de boas-vindas.
+      welcome_followers: Boas-vindas para seguidores
+      welcome_monthly: Boas-vindas para doadores mensais

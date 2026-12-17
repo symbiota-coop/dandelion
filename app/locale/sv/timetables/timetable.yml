@@ -1,0 +1,8 @@
+sv:
+  timetables:
+    timetable:
+      propose: Föreslå en aktivitet
+      edit: Redigera schema
+      reorder: Ändra ordning
+      spaces: Lokaler
+      slots: Tidsluckor

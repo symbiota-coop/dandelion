@@ -1,0 +1,7 @@
+fr:
+  events:
+    transfer_order:
+      return_to_event_html: "&larr; Retour à l'événement"
+      transfer_order_of: Transférer la commande de %{name}
+      transfer_this_order: Transférer cette commande
+      no_other_events: Il n'y a aucun autre événement à venir de %{name} que vous administrez et vers lequel la transférer.

@@ -1,0 +1,4 @@
+pt-PT:
+  events:
+    duplicate:
+      duplicate_event: Duplicar evento

@@ -1,0 +1,6 @@
+sv:
+  organisations:
+    calendar_import:
+      intro_html: Lägg till en iCal-URL per rad från Luma, Google Calendar, Outlook eller iCloud. När du har sparat importerar Dandelion kommande evenemang och håller dem synkroniserade. <a target="_blank" href="/docs/organisations#ical-sync">Läs mer</a>
+      last_synced: Senast synkroniserad %{time}
+      save_and_sync: Spara och synkronisera

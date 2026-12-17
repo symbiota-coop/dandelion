@@ -1,0 +1,8 @@
+es:
+  rotas:
+    _rota:
+      points:
+        one: "%{number} punto"
+        other: "%{number} puntos"
+      new_role: Nuevo rol
+      new_slot: Nuevo hueco

@@ -1,0 +1,9 @@
+es:
+  membership_row:
+    _actions:
+      only_admin_hint: Nombra administrador a otra persona antes de quitarle el rol de administrador o eliminarla
+      only_admin: Único administrador
+      unadmin: Quitar administrador
+      make_admin: Hacer administrador
+      confirm_remove: ¿Seguro que quieres eliminar a esta persona del encuentro?
+      remove: Eliminar

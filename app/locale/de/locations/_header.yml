@@ -1,0 +1,6 @@
+de:
+  locations:
+    _header:
+      check_out:
+        one: "Entdecken Sie %{count} bevorstehende Veranstaltung in der Nähe von %{query} auf Dandelion"
+        other: "Entdecken Sie %{count} bevorstehende Veranstaltungen in der Nähe von %{query} auf Dandelion"

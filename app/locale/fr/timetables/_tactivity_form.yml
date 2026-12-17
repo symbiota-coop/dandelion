@@ -1,0 +1,5 @@
+fr:
+  timetables:
+    _tactivity_form:
+      create: Créer l'activité
+      update: Mettre à jour l'activité

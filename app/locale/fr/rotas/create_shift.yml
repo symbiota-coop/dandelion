@@ -1,0 +1,5 @@
+fr:
+  rotas:
+    create_shift:
+      return_to: planning
+      title: Ajouter quelqu'un à un créneau

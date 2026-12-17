@@ -1,0 +1,20 @@
+pt-PT:
+  events:
+    delete:
+      contact_html: Antes de cancelar ou eliminar o evento, <a href="%{path}">contacte os titulares dos bilhetes para os informar de que o evento foi cancelado</a>!
+      cancel_event: Cancelar evento
+      cancel_hint: A página do evento mantém-se, com um aviso de que foi cancelado.
+      delete_event: Eliminar evento
+      delete_hint: A página do evento é totalmente removida.
+      cancellation_notice: Aviso de cancelamento para a página do evento (opcional)
+      refund_all: Tentar reembolsar todas as encomendas
+      refund_hint: Desmarque se já reembolsou as pessoas ou se não pretende fazê-lo.
+      confirm: Cancelar este evento?
+      confirm_label: Sim, cancelar evento
+      ask_admin_html: Peça a um administrador de <a href="%{path}">%{name}</a> que cancele ou elimine o evento.
+      confirm_label_delete: "Sim, eliminar evento"
+      confirm_cancel_refund: "Cancelar este evento e tentar reembolsar todas as suas encomendas?"
+      confirm_cancel_no_refund: "Cancelar este evento sem reembolsar as suas encomendas?"
+      confirm_delete: "Eliminar este evento?"
+      confirm_delete_refund: "Eliminar este evento e tentar reembolsar todas as suas encomendas?"
+      confirm_delete_no_refund: "Eliminar este evento sem reembolsar as suas encomendas?"

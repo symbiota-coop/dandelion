@@ -1,0 +1,4 @@
+en:
+  messages:
+    _dropdown:
+      all_messages_html: All messages <i class="bi bi-arrow-right"></i>

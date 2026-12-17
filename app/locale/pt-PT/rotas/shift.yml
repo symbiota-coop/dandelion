@@ -1,0 +1,4 @@
+pt-PT:
+  rotas:
+    shift:
+      return_to: escala

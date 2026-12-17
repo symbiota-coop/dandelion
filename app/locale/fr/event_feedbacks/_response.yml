@@ -1,0 +1,7 @@
+fr:
+  event_feedbacks:
+    _response:
+      respond: Répondre
+      placeholder: "Réponse publique de %{name} à cet avis"
+      organiser: L'organisateur
+      send: Envoyer

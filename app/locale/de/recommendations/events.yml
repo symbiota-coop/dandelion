@@ -1,0 +1,19 @@
+de:
+  recommendations:
+    events:
+      none: Keine empfohlenen Veranstaltungen
+      people: Personen
+      in_common:
+        one: "%{count} gemeinsame Veranstaltung"
+        other: "%{count} gemeinsame Veranstaltungen"
+      other_people:
+        one: "%{count} weitere Person"
+        other: "%{count} weitere Personen"
+      persons:
+        one: "%{count} Person"
+        other: "%{count} Personen"
+      events:
+        one: "%{count} Veranstaltung"
+        other: "%{count} Veranstaltungen"
+      and_others_in_common: und %{people} mit %{events} gemeinsam
+      people_in_common: "%{people} mit %{events} gemeinsam"

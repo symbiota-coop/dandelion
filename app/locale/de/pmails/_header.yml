@@ -1,0 +1,21 @@
+de:
+  pmails:
+    _header:
+      sending_completed: Versand abgeschlossen am %{time}.
+      view_analytics: Statistiken auf Mailgun ansehen
+      delivered_rate: Prozentsatz der gesendeten E-Mails, die zugestellt wurden.
+      opened_rate: Rohe Öffnungsereignisse im Verhältnis zu den zugestellten Ereignissen.
+      unique_opened_rate: Prozentsatz der zugestellten E-Mails, die ein eindeutiges Öffnungsereignis erhalten haben.
+      clicked_rate: Rohe Klickereignisse im Verhältnis zu den zugestellten Ereignissen.
+      unique_clicked_rate: Prozentsatz der zugestellten E-Mails, die ein eindeutiges Klickereignis erhalten haben.
+      view: Ansehen
+      duplicate: Duplizieren
+      queued_for_sending: Zum Versand eingeplant für %{time}
+      will_be_sent: Wird gesendet am %{time}
+      preview: Vorschau
+      send_test: Test an %{email} senden
+      send: Senden
+      confirm_send:
+        one: Sind Sie sicher, dass Sie diese E-Mail an %{count} Person senden möchten?
+        other: Sind Sie sicher, dass Sie diese E-Mail an %{count} Personen senden möchten?
+      send_later: Später senden

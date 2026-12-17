@@ -1,0 +1,6 @@
+en:
+  emails:
+    reminder:
+      reminder_about: Reminder about
+      cancel_rsvp_html: <a href="%recipient.cancel_rsvp_url%">Cancel your RSVP</a> if you can no longer make it (you may need to request a sign in link).
+      opt_out: Opt out of reminders

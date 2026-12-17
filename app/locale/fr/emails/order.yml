@@ -1,0 +1,5 @@
+fr:
+  emails:
+    order:
+      booked: "%{name} a réservé pour %{description}"
+      view_all: Voir toutes les commandes

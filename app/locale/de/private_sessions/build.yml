@@ -1,0 +1,5 @@
+de:
+  private_sessions:
+    build:
+      private_sessions: Einzelsitzungen
+      offer: Eine Einzelsitzung anbieten

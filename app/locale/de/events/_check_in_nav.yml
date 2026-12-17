@@ -1,0 +1,5 @@
+de:
+  events:
+    _check_in_nav:
+      scanner: Check-in-Scanner
+      list: Check-in-Liste

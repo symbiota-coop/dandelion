@@ -1,0 +1,5 @@
+sv:
+  accounts:
+    _atproto_form:
+      placeholder: namn.bsky.social
+      aria_label: Bluesky-handle

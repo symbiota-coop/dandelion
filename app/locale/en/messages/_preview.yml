@@ -1,0 +1,5 @@
+en:
+  messages:
+    _preview:
+      active: Active %{time} ago
+      never_logged_in: Never logged in

@@ -1,0 +1,10 @@
+en:
+  stats:
+    referrals:
+      title: Referrals
+      referrer: Referrer
+      referred: Referred
+      revenue: Revenue
+      reward: Reward
+      claimed_by_html: "Claimed by %{link}"
+      claimable: Claimable

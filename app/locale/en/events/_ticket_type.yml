@@ -1,0 +1,4 @@
+en:
+  events:
+    _ticket_type:
+      deleted: Ticket type has been deleted

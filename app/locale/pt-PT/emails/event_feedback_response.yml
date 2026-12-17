@@ -1,0 +1,5 @@
+pt-PT:
+  emails:
+    event_feedback_response:
+      responded_html: '%{organisation} respondeu ao seu feedback sobre <a href="%{url}">%{event}</a>:'
+      replied: "%{organisation} respondeu"

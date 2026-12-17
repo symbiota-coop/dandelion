@@ -1,0 +1,6 @@
+sv:
+  purchase:
+    _ticket_type_waitlist_modal:
+      title: Gå med i väntelistan
+      cancel: Avbryt
+      join_waitlist: Gå med i väntelistan

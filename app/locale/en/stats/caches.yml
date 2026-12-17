@@ -1,0 +1,22 @@
+en:
+  stats:
+    caches:
+      title: Caches
+      description: "Fields that copy what other collections say, so pages and mailings can query them by index, checked against those collections. Code keeps them in step as the collections change; anything listed here has drifted from them. Repair rebuilds what's listed from the collections, and dedupes duplicate organisationships."
+      all_in_sync: All in sync
+      records_out_of_sync:
+        one: "%{count} record out of sync"
+        other: "%{count} records out of sync"
+      confirm_repair:
+        one: "Rebuild the caches of the %{count} record listed, and dedupe any duplicate organisationships?"
+        other: "Rebuild the caches of the %{count} records listed, and dedupe any duplicate organisationships?"
+      repair: Repair
+      in_sync: In sync
+      out_of_sync: "%{count} out of sync"
+      account: Account
+      field: Field
+      current: Current
+      expected: Expected
+      deleted: Deleted
+      ms: "%{ms} ms"
+      and_more: "and %{count} more"

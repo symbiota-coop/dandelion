@@ -1,0 +1,4 @@
+pt-PT:
+  private_sessions:
+    _form:
+      change_currency: Alterar moeda

@@ -1,0 +1,6 @@
+de:
+  gatherings:
+    _avatar_menu:
+      aria_edit: "%{name}: bearbeiten"
+      aria_edit_or_remove: "%{name}: bearbeiten oder entfernen"
+      remove_confirm: Entfernen?

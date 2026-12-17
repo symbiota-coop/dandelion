@@ -1,0 +1,7 @@
+en:
+  stats:
+    messages:
+      from: From
+      to: To
+      message: Message
+      sent_at: Sent at

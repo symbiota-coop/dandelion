@@ -1,0 +1,9 @@
+pt-PT:
+  timetables:
+    _timetable:
+      unscheduled: Não agendadas
+      scheduled: Agendadas
+      delete_space: Eliminar este espaço?
+      delete_slot: Eliminar este horário?
+      new_space: Novo espaço
+      new_slot: Novo horário

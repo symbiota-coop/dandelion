@@ -1,0 +1,5 @@
+sv:
+  organisations:
+    _event_manager:
+      admin: Administratör
+      event_manager: Evenemangsansvarig

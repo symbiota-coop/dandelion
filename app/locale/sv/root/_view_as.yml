@@ -1,0 +1,5 @@
+sv:
+  root:
+    _view_as:
+      view_as: Visa som
+      view: "Vy: %{label}"

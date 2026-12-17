@@ -1,0 +1,10 @@
+fr:
+  accounts:
+    _info_tags:
+      attended:
+        one: A participé à %{count} événement
+        other: A participé à %{count} événements
+      facilitated:
+        one: A animé %{count} événement
+        other: A animé %{count} événements
+      follows_you: Vous suit

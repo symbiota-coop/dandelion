@@ -1,0 +1,7 @@
+en:
+  stats:
+    routes:
+      method: Method
+      loc: LOC
+      file: File
+      lines: Lines

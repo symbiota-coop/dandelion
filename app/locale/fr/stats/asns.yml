@@ -1,0 +1,32 @@
+fr:
+  stats:
+    asns:
+      title: ASN suspects
+      last_hours:
+        one: "Dernière %{count} heure"
+        other: "Dernières %{count} heures"
+      detection_html: "Fenêtre de %{window_length} h, listés à partir de %{listed_from}&times;, seuil de %{threshold}&times; la référence (AS%{baseline_asn})"
+      blocked_when_html: "Bloqué quand le % de bots dépasse le % de bots du pays divisé par &times; seuil (au moins %{floor} %)"
+      window_cet: Fenêtre (CET)
+      rule: Règle
+      baseline: Référence
+      asn: ASN
+      country: Pays
+      bot_pct: "% de bots"
+      count: Nombre
+      times_baseline_html: "&times; la référence"
+      times_threshold_html: "&times; le seuil"
+      blocked_over: Bloqué au-delà de
+      window_title_html: "Fenêtre de %{window_length} heures, listés à partir de %{listed_from}&times;, seuil de %{threshold}&times; la référence"
+      never: jamais
+      unblock: Débloquer
+      block: Bloquer
+      mark_legit: Marquer comme légitime
+      none_above_threshold:
+        one: "Aucun ASN au-dessus du seuil durant la dernière %{count} heure"
+        other: "Aucun ASN au-dessus du seuil durant les %{count} dernières heures"
+      blocked_asns: ASN bloqués
+      no_blocked: Aucun ASN bloqué
+      rule_fetch_failed: Impossible de récupérer la règle depuis l'API Cloudflare.
+      legit_asns: ASN légitimes
+      remove_from_legit: Retirer des légitimes

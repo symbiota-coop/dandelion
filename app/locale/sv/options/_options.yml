@@ -1,0 +1,20 @@
+sv:
+  options:
+    _options:
+      option: Alternativ
+      cost: Kostnad
+      places: Platser
+      people: Personer
+      total: "totalt %{amount}"
+      currently: "(just nu %{amount}/person)"
+      per_person: "%{amount}/person"
+      full: Fullt
+      available: Tillgängligt
+      leave: Lämna
+      by_invitation: Med inbjudan
+      join: Gå med
+      people_count:
+        one: "%{count} person"
+        other: "%{count} personer"
+      leave_confirm: Lämna %{name}?
+      remove_confirm: Ta bort den här personen från %{name}?

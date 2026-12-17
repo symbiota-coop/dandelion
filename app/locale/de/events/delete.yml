@@ -1,0 +1,20 @@
+de:
+  events:
+    delete:
+      contact_html: Stellen Sie sicher, dass Sie <a href="%{path}">die Ticketinhaber kontaktieren und über die Absage der Veranstaltung informieren</a>, bevor Sie die Veranstaltung absagen oder löschen!
+      cancel_event: Veranstaltung absagen
+      cancel_hint: Die Veranstaltungsseite bleibt online, mit einem Hinweis auf die Absage.
+      delete_event: Veranstaltung löschen
+      delete_hint: Die Veranstaltungsseite wird vollständig entfernt.
+      cancellation_notice: Absagehinweis für die Veranstaltungsseite (optional)
+      refund_all: Versuchen, alle Bestellungen zu erstatten
+      refund_hint: Deaktivieren, wenn Sie die Personen bereits erstattet haben oder dies nicht vorhaben.
+      confirm: Diese Veranstaltung absagen?
+      confirm_label: Ja, Veranstaltung absagen
+      ask_admin_html: Bitten Sie einen Administrator von <a href="%{path}">%{name}</a>, die Veranstaltung abzusagen oder zu löschen.
+      confirm_label_delete: "Ja, Veranstaltung löschen"
+      confirm_cancel_refund: "Diese Veranstaltung absagen und versuchen, alle ihre Bestellungen zu erstatten?"
+      confirm_cancel_no_refund: "Diese Veranstaltung absagen, ohne ihre Bestellungen zu erstatten?"
+      confirm_delete: "Diese Veranstaltung löschen?"
+      confirm_delete_refund: "Diese Veranstaltung löschen und versuchen, alle ihre Bestellungen zu erstatten?"
+      confirm_delete_no_refund: "Diese Veranstaltung löschen, ohne ihre Bestellungen zu erstatten?"

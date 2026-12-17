@@ -1,0 +1,5 @@
+es:
+  events_build:
+    _ticket_group_fields:
+      capacity: Aforo
+      capacity_tooltip: Plazas de este grupo. Cada tipo de entrada puede ocupar un número distinto de plazas

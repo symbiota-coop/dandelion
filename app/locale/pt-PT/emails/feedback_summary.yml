@@ -1,0 +1,7 @@
+pt-PT:
+  emails:
+    feedback_summary:
+      intro: "Há um novo resumo gerado por IA do feedback sobre os eventos que facilitou:"
+      visible_html: 'Está visível no seu <a href="%{profile_url}">perfil</a> e no <a href="%{directory_url}">diretório de facilitadores</a>. Pode atualizá-lo ou removê-lo através das ligações na página do seu perfil.'
+      questions: Se tiver alguma questão, responda a este email.
+      best_wishes_html: Cumprimentos,<br> Dandelion

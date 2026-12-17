@@ -1,0 +1,8 @@
+fr:
+  root:
+    _feedback:
+      title: Donnez-nous votre avis sur Dandelion
+      thanks: Merci pour votre avis !
+      placeholder: Envoyez-nous vos réflexions, vos compliments, vos suggestions ou signalez un problème
+      record_voice_note: Enregistrer un message vocal
+      send: Envoyer l'avis

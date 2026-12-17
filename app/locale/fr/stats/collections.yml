@@ -1,0 +1,21 @@
+fr:
+  stats:
+    collections:
+      title: Collections
+      description: "Les collections de la base de données, de la plus volumineuse à la plus petite sur disque. Une collection qu'aucun modèle n'utilise est un reste d'un modèle disparu, et peut être supprimée une fois que plus rien n'a besoin de ses données."
+      collections:
+        one: "%{count} collection"
+        other: "%{count} collections"
+      on_disk: "%{size} sur disque"
+      of_indexes: "%{size} d'index"
+      every_has_model: Chaque collection a un modèle
+      without_model:
+        one: "%{count} collection sans modèle"
+        other: "%{count} collections sans modèle"
+      collection: Collection
+      documents: Documents
+      data: Données
+      storage: Stockage
+      indexes: Index
+      average_document: Document moyen
+      no_model: Aucun modèle

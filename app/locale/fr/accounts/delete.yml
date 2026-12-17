@@ -1,0 +1,6 @@
+fr:
+  accounts:
+    delete:
+      only_admin: "Vous êtes le seul administrateur de ces rassemblements. Nommez un autre administrateur pour chacun, ou supprimez-le, avant de supprimer votre compte :"
+      instructions: Pour supprimer complètement votre compte, saisissez votre adresse e-mail (%{email}) dans le champ ci-dessous et cliquez sur « Supprimer le compte ».
+      delete_account: Supprimer le compte

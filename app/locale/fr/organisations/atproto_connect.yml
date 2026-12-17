@@ -1,0 +1,11 @@
+fr:
+  organisations:
+    atproto_connect:
+      intro_html: Par défaut, Dandelion publie les événements sur ATProto sous <a href="https://www.atproto-browser.dev/at/did:plc:l4fwwgqgc5gdvtebisdumf4x" target="_blank">@dandelion.events</a>.
+      connect_own: Vous pouvez ici connecter le compte Bluesky/ATProto de votre organisation pour publier les événements sur ATProto sous votre propre identité.
+      connected_as_html: Connecté en tant que <a href="%{url}" target="_blank">@%{handle}</a>
+      disconnect: Déconnecter
+      handle_placeholder: yourhandle.bsky.social
+      password_placeholder: xxxx-xxxx-xxxx-xxxx
+      not_login_password_html: Ce n'est pas votre mot de passe de connexion Bluesky. <a href="https://bsky.app/settings/app-passwords" target="_blank">Créez un mot de passe d'application</a> (le nom du mot de passe n'a pas d'importance)
+      connect: Connecter

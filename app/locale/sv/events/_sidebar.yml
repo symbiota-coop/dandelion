@@ -1,0 +1,14 @@
+sv:
+  events:
+    _sidebar:
+      thanks_for_attending: Tack för att du deltog!
+      your_orders: Dina beställningar
+      your_tickets: Dina biljetter
+      your_rating: "Ditt betyg:"
+      give_feedback: Ge feedback
+      messages_from_facilitators: Meddelanden från facilitatorer
+      select_tickets: Välj biljetter
+      book_via: Boka via %{host}
+      thanks: Tack!
+      be_in_touch: Vi hör av oss om vi kan ge ut fler biljetter.
+      get_tickets: Skaffa biljetter

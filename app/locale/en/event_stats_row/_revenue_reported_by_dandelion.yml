@@ -1,0 +1,7 @@
+en:
+  event_stats_row:
+    _revenue_reported_by_dandelion:
+      from_orders_html: '%{amount} from <a href="%{path}">%{orders}</a>'
+      orders:
+        one: "%{count} order"
+        other: "%{count} orders"

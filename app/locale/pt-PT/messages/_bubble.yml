@@ -1,0 +1,4 @@
+pt-PT:
+  messages:
+    _bubble:
+      read_html: <b>Lida</b> %{time}

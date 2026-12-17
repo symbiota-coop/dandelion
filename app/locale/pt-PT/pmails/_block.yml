@@ -1,0 +1,4 @@
+pt-PT:
+  pmails:
+    _block:
+      ago: "há %{time}"

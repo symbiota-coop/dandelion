@@ -1,0 +1,5 @@
+pt-PT:
+  root:
+    _reorder:
+      drag: Arraste para reordenar
+      done: Concluído

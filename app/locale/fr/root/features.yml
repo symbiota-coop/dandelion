@@ -1,0 +1,58 @@
+fr:
+  root:
+    features:
+      strapline_html: La plateforme des <strong class="gradient-text">événements qui comptent</strong>
+      hero_intro_html: Gérée par une coopérative de travailleurs à but non lucratif.<br class="d-lg-none"> Aucuns frais de plateforme.
+      list_an_event: Publier un événement
+      explore_events: Explorer les événements
+      compare: Comparer Dandelion et Luma
+      events_heading: Événements et billetterie
+      events_sub: Tout ce qu'il vous faut pour publier et gérer vos événements et en vendre les billets.
+      gatherings_heading: Rassemblements co-créés
+      gatherings_sub: Des outils pour des événements participatifs où chacun contribue.
+      orgs_heading: Organisations et communauté
+      orgs_sub: Faites grandir votre communauté et tenez tout le monde informé.
+      values_heading: Fondée sur des valeurs, pas sur le capital-risque
+      cta_heading: Pour quoi allez-vous réunir les gens ?
+      cta_body: Rejoignez une communauté grandissante d'organisateurs qui créent des événements inspirants, participatifs et régénératifs.
+      video_title: Comment créer un événement sur Dandelion
+      item_1_title: Pages d'événement
+      item_1_desc: Créez de belles pages d'événement avec images, descriptions, lieux et tous les détails dont les participants ont besoin.
+      item_2_title: Billetterie flexible
+      item_2_desc: Proposez des billets gratuits, payants, à prix libre ou à don, avec limites de capacité, listes d'attente et codes de réduction.
+      item_3_title: Multiples moyens de paiement
+      item_3_desc: Acceptez les paiements par Stripe, Mollie, PayPal, GoCardless, Open Collective ou en cryptomonnaie.
+      item_4_title: Scanner d'enregistrement
+      item_4_desc: Enregistrez les participants avec un scanner sur mobile. Partagez un lien d'enregistrement avec des assistants sans leur donner un accès administrateur complet.
+      item_5_title: Avis et notes
+      item_5_desc: Recueillez des avis après l'événement, avec des résumés générés par IA, pour bâtir votre réputation et améliorer vos prochains événements.
+      item_6_title: Recommandations intelligentes
+      item_6_desc: Recevez des suggestions personnalisées d'événements et de personnes selon votre historique de participation et vos liens dans la communauté.
+      item_7_title: Espaces de rassemblement
+      item_7_desc: Créez des espaces dédiés en accès libre, sur candidature ou sur invitation uniquement.
+      item_8_title: Programmes
+      item_8_desc: Co-créez des programmes façon unconference auxquels les participants peuvent proposer des sessions.
+      item_9_title: Plannings de créneaux
+      item_9_desc: Organisez les créneaux de bénévolat pour que le travail d'organisation de votre rassemblement soit partagé équitablement.
+      item_10_title: Équipes
+      item_10_desc: Créez des canaux pour organiser les différents aspects du rassemblement, de la logistique à la programmation.
+      item_11_title: Choisir et payer
+      item_11_desc: Mettez en place des paliers de contribution pour que les participants choisissent leur niveau et participent aux coûts partagés.
+      item_12_title: Inventaire et budget
+      item_12_desc: Suivez en toute transparence les ressources, le matériel et les budgets partagés avec tous les organisateurs.
+      item_13_title: Profils d'organisation
+      item_13_desc: Créez un profil public pour votre organisation, avec événements, membres et page d'accueil personnalisée.
+      item_14_desc: Regroupez des familles d'événements similaires. Limitez l'accès avec des formulaires de candidature pour composer votre public.
+      item_15_desc: Appuyez-vous sur les groupes locaux pour toucher des participants près de vos événements.
+      item_16_title: Campagnes d'e-mails
+      item_16_desc: Envoyez des e-mails ciblés à vos participants et aux membres de votre communauté directement depuis la plateforme.
+      item_17_title: Analyses et statistiques
+      item_17_desc: Suivez d'un coup d'œil les ventes de billets, les revenus, la fréquentation et d'autres indicateurs clés.
+      item_18_title: Widgets intégrables
+      item_18_desc: Intégrez des listes d'événements ou des formulaires de billetterie sur votre propre site avec des iframes à redimensionnement automatique.
+      item_19_title: Aucuns frais de plateforme
+      item_19_desc: Nous ne prélevons aucune commission sur les ventes de billets. Vous ne payez que le prestataire de paiement.
+      item_20_title: Gérée par une coopérative de travailleurs
+      item_20_desc: Elle appartient aux personnes qui construisent et maintiennent la plateforme, et elle est gérée par elles.
+      item_21_title: Fair source et données ouvertes
+      item_21_desc: Notre code est fair source, et les événements sont publiés aussi sur ATProto.

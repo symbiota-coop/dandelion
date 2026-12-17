@@ -1,0 +1,4 @@
+es:
+  event_feedbacks:
+    _event_feedback:
+      replied: "%{name} ha respondido"

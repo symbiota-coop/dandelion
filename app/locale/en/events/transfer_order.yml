@@ -1,0 +1,7 @@
+en:
+  events:
+    transfer_order:
+      return_to_event_html: "&larr; Return to event"
+      transfer_order_of: Transfer %{name}'s order
+      transfer_this_order: Transfer this order
+      no_other_events: There are no other upcoming events of %{name} that you admin to transfer it to.

@@ -1,0 +1,5 @@
+fr:
+  events:
+    stripe_report:
+      about: "Récupéré auprès de Stripe au chargement de la page, donc les remboursements effectués dans le tableau de bord de Stripe sont inclus. Les paiements de la dernière minute environ peuvent ne pas encore apparaître. Les montants sont dans la devise de versement de votre compte Stripe. Les frais de litige ne sont pas inclus."
+      charges: Paiements

@@ -1,0 +1,261 @@
+en:
+  controllers:
+    accounts:
+      confirm_email_sent: Please click the link in the email to confirm your email address.
+      confirmation_link_invalid: That confirmation link isn't valid. Please request a new one.
+      already_confirmed: Your email address is already confirmed.
+      email_confirmed: Your email address was confirmed.
+      sign_in_with_ethereum: Sign in with Ethereum
+      no_account_for_email: There's no account registered under that email address.
+      sign_out_question: Sign out of Dandelion in this browser?
+      sign_out_button: Sign out
+      oops: Oops.
+      errors_prevented_save: Some errors prevented the account from being saved.
+      change_password_code: To change your password, enter the code below.
+      password_not_changed_code: 'Your password wasn''t changed: enter the code below, then change it again.'
+      enter_new_password: Please enter a new password.
+      passwords_mismatch: The passwords didn't match.
+      password_changed: Your password was changed, and other browsers were signed out.
+      password_not_changed: 'Your password wasn''t changed: %{errors}.'
+      other_browsers_not_signed_out_code: 'Your other browsers weren''t signed out: enter the code below, then sign them out again.'
+      other_browsers_signed_out: Your other browsers were signed out.
+      see_keys_code: To see your API and calendar keys, enter the code below.
+      api_key_not_replaced_code: 'Your API key wasn''t replaced: enter the code below, then replace it again.'
+      api_key_replaced: Your API key was replaced. Anything using the old one, like Zapier or an AI assistant, needs the new one.
+      calendar_key_not_replaced_code: 'Your calendar key wasn''t replaced: enter the code below, then replace it again.'
+      calendar_key_replaced: Your calendar key was replaced. Calendars subscribed to your feeds need subscribing to again.
+      change_email_code: To change your email, enter the code below.
+      email_not_changed_code: 'Your email wasn''t changed: enter the code below, then change it again.'
+      already_your_email: That's already your email.
+      email_changed: Your email was changed. Please click the link in the email we sent to confirm your new email address.
+      email_not_changed: 'Your email wasn''t changed: %{errors}.'
+      delete_account_code: To delete your account, enter the code below.
+      preferences_saved: Your preferences were saved.
+      awesome: Awesome!
+      account_updated: Your account was updated successfully.
+      feedback_summary_once_per_day: Feedback summary can only be refreshed once per day
+      feedback_summary_removed: Feedback summary removed.
+      profile_private: That profile is private
+      disconnect_code: 'Nothing was disconnected: enter the code below, then disconnect it again.'
+      disconnected: Disconnected!
+      disconnect_failed: The disconnect wasn't successful.
+      account_not_deleted_code: 'Your account wasn''t deleted: enter the code below, then delete it again.'
+      account_not_deleted: Your account wasn't deleted
+      account_deleted: Your account was deleted
+      email_mismatch: The email you typed didn't match the email on this account
+    accounts_pay:
+      description: Contribution to Dandelion
+    activities:
+      feedback_summary_once_per_day: Feedback summary can only be refreshed once per day
+      feedback_summary_removed: Feedback summary removed.
+      unsubscribe_question: Are you sure you want to unsubscribe %{email} from %{organisation}'s activity %{activity}?
+      unsubscribe_button: Yes, unsubscribe
+    activity_applications:
+      problem_saving: There was a problem saving the application
+      already_part: You're already part of that activity
+      csv_emailed: You will receive the CSV via email shortly.
+    auth:
+      too_many_wrong_passwords: Too many wrong passwords.
+      try_again_in: You can try your password again in %{wait}, or get a sign in code to your email now.
+      hmm: Hmm.
+      problem_signing_in: There was a problem signing you in.
+      already_connected: Someone's already connected to that account!
+      connect_code: To connect %{provider}, enter the code below, then connect it again.
+      signed_in: Signed in!
+      not_connected_address_html: That %{provider} address, <strong>%{identity}</strong>, isn't yet connected to a Dandelion account. Let's create a new Dandelion account for you!
+      not_connected_account_html: That %{provider} account, <strong>%{identity}</strong>, isn't yet connected to a Dandelion account. Let's create a new Dandelion account for you!
+      connect_account_code: To connect an account, enter the code below, then connect it again.
+      connected: Connected!
+      error_connecting: There was an error connecting the account
+    carousels:
+      saved: The carousel was saved.
+    comments:
+      unsubscribe_question: Stop emails to %{email} about replies to this post?
+      unsubscribe_button: Unsubscribe
+      unsubscribed: You unsubscribed from the post
+    daily:
+      title: '%{name} Daily'
+    discount_codes:
+      saved: The discount code was saved.
+    docs:
+      ask_title: Ask DeepWiki
+      integrations_name: Zapier & MCP
+      page_title: '%{name} · Docs'
+    event_boosts:
+      line_item_name: Event boost for %{name}
+      line_item_description: '%{hours}h at %{amount}/h, starting %{start_time}'
+      error_creating: There was an error creating the boost.
+    event_feedbacks:
+      intro_event: Based on the feedback for this event, here are up to 5 possible areas for improvement
+      intro_facilitator: Based on feedback from the past year, here are up to 5 possible areas for improvement
+      title_for_account: Feedback on %{event} for %{account}
+      title: Feedback on %{event}
+      thanks: Thanks for your feedback!
+    events:
+      my_calendar_name: My Dandelion events
+      no_permission_create: You don't have permission to create events for this organisation
+      error_saving: There was an error saving the event
+      on_demand: On-demand
+      unsubscribe_discussion_question: Stop emails about the discussion of %{name}?
+      unsubscribe_button: Unsubscribe
+      unsubscribe_this_discussion_question: Stop emails about this discussion?
+      unsubscribed_from_discussion_of: You unsubscribed from the discussion of %{name}
+      unsubscribed_from_discussion: You unsubscribed from the discussion
+    events_admin:
+      saved: The event was saved.
+      error_saving: There was an error saving the event.
+      cancelled: The event was cancelled.
+      deleted: The event was deleted.
+      error_saving_cohost: There was an error saving the cohost.
+      feedback_email_resent: The feedback email was resent.
+      feedback_emails_sending: Feedback emails are being sent to all eligible attendees.
+    app:
+      adjectives:
+        - "soulful"
+        - "regenerative"
+        - "metamodern"
+        - "participatory"
+        - "conscious"
+        - "transformative"
+        - "holistic"
+        - "ethical"
+      og_desc: Find and host %{adjectives} events and co-created gatherings
+      upload_images_only: Only images can be uploaded
+      upload_failed: Upload failed
+      referral_claimed: Your referral reward claim has been submitted, and we'll be in touch soon.
+      csv_too_big: 'That CSV is over 5 MB: split it into smaller files'
+      features_title: Features
+      luma_title: Dandelion vs Luma
+      luma_og_desc: Here's why organisers are choosing a fee-free, co-op-run alternative with a transparent reputation system
+    gatherings:
+      create_error: Some errors prevented the gathering from being created
+      saved: The gathering was saved.
+      save_error: Some errors prevented the gathering from being saved
+      deleted: The gathering was deleted
+      unsubscribe_confirm: Stop emails from %{gathering} to %{email}?
+      unsubscribe_button: Unsubscribe
+      unsubscribed: '%{email} won''t receive emails from %{gathering}'
+      choices_saved: Your choices were saved
+      copy_needs_other_gathering: You need to be an admin of another gathering to copy into it.
+      copy_choose_gathering: Please choose a gathering you're an admin of.
+    icons:
+      invalid_date: Invalid month or day format
+    inventory:
+      item_save_error_html: <strong>Oops.</strong> Some errors prevented the item from being saved.
+      inventory_item_save_error_html: <strong>Oops.</strong> Some errors prevented the inventory item from being saved.
+    library:
+      books_title: Books
+      films_title: Films
+    local_groups:
+      unsubscribe_confirm: Are you sure you want to unsubscribe %{email} from %{organisation}'s local group %{local_group}?
+      unsubscribe_button: Yes, unsubscribe
+    mapplications:
+      og_desc: '%{gathering} is being co-created on Dandelion'
+      account_save_error_html: <strong>Oops.</strong> Some errors prevented the account from being saved.
+      already_member: You're already part of that gathering
+      already_applied: You've already applied to that gathering
+      save_error: There was a problem saving the application
+    members:
+      og_desc: '%{gathering} is being co-created on Dandelion'
+      sign_in: Sign in to continue
+      account_save_error_html: <strong>Oops.</strong> Some errors prevented the account from being saved.
+      already_member: You're already part of that gathering
+      only_admin: 'You''re the only admin of %{gathering}: make someone else an admin before you leave'
+      left: You left %{gathering}
+      out_of_invitations: You have run out of invitations
+      already_a_member: That person is already a member of the gathering
+      needs_another_admin_unadmin: The gathering needs another admin before its only admin can be unadmined
+      needs_another_admin_remove: The gathering needs another admin before its only admin can be removed
+    messages:
+      cant_message_yourself: You can't message yourself
+    options:
+      option_save_error_html: <strong>Oops.</strong> Some errors prevented the option from being saved.
+      optionship_save_error_html: <strong>Oops.</strong> Some errors prevented the optionship from being saved.
+    orders:
+      confirmation_title: Order confirmation for %{event}
+      resale_pending: Someone is buying this ticket's place, so it can't come off resale
+    orders_admin:
+      tickets_resent: The tickets for the order were resent.
+      order_buyer_deleted: The order's buyer has deleted their account, so there's no one to send the tickets to.
+      transferred: The order was transferred.
+      ticket_resent: The ticket was resent.
+      ticket_buyer_deleted: The ticket's buyer has deleted their account, so there's no one to send the ticket to.
+      ticket_updated: The ticket was updated.
+      ticket_update_error: There was an error updating the ticket.
+      change_ticket_title: Change name or email
+    organisations:
+      save_error: There was an error saving the organisation.
+      featured: Featured
+      unsubscribe_confirm: Are you sure you want to unsubscribe %{email} from %{organisation}?
+      unsubscribe_button: Yes, unsubscribe
+      unsubscribed: '%{email} was unsubscribed from %{organisation}.'
+    organisations_admin:
+      saved: The organisation was saved.
+      save_error: There was an error saving the organisation.
+      deleted: The organisation was deleted
+      name_mismatch: The name you typed didn't match the organisation name
+      settings_saved: Your settings were saved.
+      settings_error: There was an error saving your settings.
+      ical_feeds_saved: Your iCal feeds were saved and will sync in the background.
+      ical_settings_saved: Your iCal feed settings were saved.
+      already_following: That person is already following the organisation
+      tier_error: There was an error saving the tier.
+      csv_coming: You will receive the CSV via email shortly.
+      followers_importing: The followers will be added shortly. Refresh the page to check progress.
+      feedback_summary_once_per_day: Feedback summary can only be refreshed once per day
+      feedback_summary_removed: Feedback summary removed.
+    organisations_atproto:
+      connected: Connected to Bluesky/ATProto!
+      invalid_credentials: Invalid Bluesky/ATProto credentials. Please check your handle and app password.
+      disconnected: Disconnected from Bluesky/ATProto
+    organisations_pay:
+      contribution_description: Contribution to Dandelion
+    organisations_stripe_connect:
+      security_check_failed: Stripe connection failed security check. Please try again.
+      cancelled: Stripe connection was cancelled
+      connected: Connected!
+      organisation_error: There was an error connecting your organisation
+      connected_to: Connected to %{organisation}!
+      account_error: There was an error connecting your account
+    pmails:
+      saved: The mail was saved. Preview and send using the buttons below.
+      duplicated: The mail was duplicated.
+      test_sent: Test sent.
+      already_sent: This mail has already been sent.
+      sent: Sent!
+      scheduled: Scheduled!
+      choose_send_time: Please choose a date and time to send later.
+    pmails_public:
+      there: there
+      view_your_profile: View your profile
+    private_sessions:
+      index_title: Private sessions
+      offer_title: Offer a private session
+      created: The private session was created.
+      save_error: There was an error saving the private session
+      edit_title: Edit %{title}
+      edit_modal_title: Edit private session
+      saved: The private session was saved.
+      sign_in_to_vouch: Sign up or sign in to vouch for this session
+      vouched: Thanks for vouching.
+      testimonial_saved: Your testimonial was saved.
+      vouch_error: 'Your vouch couldn''t be saved: %{errors}'
+      vouch_removed: Your vouch was removed.
+      deleted: The private session was deleted.
+    rotas:
+      rota_save_error_html: <strong>Oops.</strong> Some errors prevented the rota from being saved.
+      slot_save_error_html: <strong>Oops.</strong> Some errors prevented the slot from being saved.
+      shift_save_error: There was an error saving the shift
+    rpayments:
+      save_error: There was an error saving the payment
+      edit_title: Edit payment
+    teams:
+      teamship_save_error_html: <strong>Oops.</strong> Some errors prevented the teamship from being saved.
+      subscribed: You'll now receive email notifications of new posts in %{team}
+      unsubscribe_confirm: Stop emails about %{team} to %{email}?
+      unsubscribe_button: Unsubscribe
+      unsubscribed: OK! You won't receive emails about %{team}
+    timetables:
+      timetable_save_error_html: <strong>Oops.</strong> Some errors prevented the timetable from being saved.
+      tactivity_create_error: There was an error creating the tactivity
+      tactivity_save_error: There was an error saving the tactivity

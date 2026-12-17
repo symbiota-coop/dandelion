@@ -1,0 +1,5 @@
+de:
+  rpayments:
+    _build:
+      create: Zahlung erstellen
+      save: Zahlung speichern

@@ -1,0 +1,6 @@
+de:
+  accounts:
+    confirm_provider:
+      confirm_html: Das %{provider}-Konto <strong>%{nickname}</strong> mit Ihrem Dandelion-Konto (%{email}) verbinden? Jeder, der sich bei diesem %{provider}-Konto anmelden kann, kann sich dann auch bei Ihrem Dandelion-Konto anmelden.
+      connect: Verbinden
+      cancel: Abbrechen

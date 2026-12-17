@@ -1,0 +1,6 @@
+fr:
+  locations:
+    _header:
+      check_out:
+        one: Découvrez %{count} événement à venir près de %{query} sur Dandelion
+        other: Découvrez %{count} événements à venir près de %{query} sur Dandelion

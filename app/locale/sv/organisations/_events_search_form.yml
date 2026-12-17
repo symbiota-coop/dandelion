@@ -1,0 +1,9 @@
+sv:
+  organisations:
+    _events_search_form:
+      between: Evenemang mellan
+      and: och
+      containing: som innehåller ordet
+      near: nära
+      event_type: Typ av evenemang
+      members_events: Medlemmarnas evenemang

@@ -1,0 +1,5 @@
+en:
+  events:
+    stripe_report:
+      about: "Fetched from Stripe as you load the page, so refunds made in Stripe's dashboard are included. Charges from the last minute or so may not show yet. Amounts are in the currency your Stripe account pays out in. Dispute fees aren't included."
+      charges: Charges

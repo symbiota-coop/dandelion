@@ -1,0 +1,8 @@
+sv:
+  event_feedbacks:
+    event_feedback:
+      attendee: Deltagare
+      anonymous: Anonym
+      rating: Betyg
+      your_response: Ditt svar
+      delete_confirm: Är du säker på att du vill ta bort den här feedbacken permanent? Det går inte att ångra.

@@ -1,9 +1,0 @@
-sv:
-  facilitators:
-    _search_form:
-      search_facilitators: Sök facilitatorer
-      near: nära
-    _view_options:
-      list: Lista
-    facilitators:
-      intro: Personer som har lagts till som facilitator på evenemang och har fått feedback.

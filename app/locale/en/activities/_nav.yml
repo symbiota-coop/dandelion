@@ -1,0 +1,13 @@
+en:
+  activities:
+    _nav:
+      view_activity: View activity
+      settings: Settings
+      preview_application_form: Preview application form
+      applications_html: Applications <span class="badge text-bg-primary">%{number}</span>
+      followers_html: Followers <span class="badge text-bg-primary">%{number}</span>
+      discount_codes: Discount codes
+      discount_codes_with_count_html: Discount codes <span class='badge text-bg-primary'>%{number}</span>
+      event_stats: Event stats
+      audience_stats: Audience stats
+      mailer: Mailer

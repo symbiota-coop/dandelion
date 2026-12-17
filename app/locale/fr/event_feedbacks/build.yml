@@ -1,0 +1,13 @@
+fr:
+  event_feedbacks:
+    build:
+      feedback_on: Avis sur %{event}
+      preview: Ceci est un aperçu du formulaire d'avis. L'envoi est désactivé.
+      your_star_rating: Votre note en étoiles
+      rating_public: Votre note en étoiles est toujours publique et contribue à la moyenne de l'hôte.
+      stars_out_of_5: "%{rating} étoiles sur 5"
+      privacy: Confidentialité
+      allow_quotes: Autoriser la citation publique des réponses écrites
+      anonymise: Anonymiser cet avis
+      submit: Envoyer l'avis
+      provide_rating: "Veuillez attribuer une note en étoiles"

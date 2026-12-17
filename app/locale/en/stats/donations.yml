@@ -1,0 +1,16 @@
+en:
+  stats:
+    donations:
+      donations_between: Donations between
+      and: and
+      raised: "%{events} raised %{total} in %{donations} to Dandelion at checkout"
+      events:
+        one: "%{count} event"
+        other: "%{count} events"
+      donations_count:
+        one: "%{count} donation"
+        other: "%{count} donations"
+      top_listed: The top %{count} events are listed
+      start_time: Start time
+      amount: Amount
+      deleted: Deleted

@@ -1,0 +1,7 @@
+de:
+  events:
+    _check_in_list_table:
+      ticket_type: Tickettyp
+      ticket_id: Ticket-ID
+      created_at: Erstellt am
+      checked_in: Eingecheckt

@@ -1,0 +1,10 @@
+fr:
+  gatherings:
+    sharing:
+      lead: Que souhaitez-vous partager avec %{name} ?
+      privacy: Les paramètres de confidentialité de votre profil s'appliquent toujours. Ici, vous pouvez partager davantage avec ce rassemblement uniquement.
+      open: Toute personne disposant du lien peut rejoindre ce rassemblement, ses membres peuvent donc inclure des personnes que vous ne connaissez pas.
+      no_one_else: Personne d'autre
+      profile_option: Seulement les personnes auxquelles votre profil le montre (%{level})
+      not_added_html: 'Vous n''en avez pas ajouté : <a href="/accounts/edit">modifiez votre profil</a>'
+      location_note: Affichée comme une zone sur la carte des membres, pas votre adresse

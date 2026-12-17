@@ -1,0 +1,6 @@
+fr:
+  organisations:
+    delete:
+      instructions: "Pour supprimer l'organisation, saisissez son nom (%{name}) dans le champ ci-dessous et cliquez sur « Supprimer l'organisation »."
+      name_label: Nom de l'organisation
+      submit: Supprimer l'organisation

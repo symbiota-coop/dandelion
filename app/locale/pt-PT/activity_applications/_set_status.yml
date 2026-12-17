@@ -1,0 +1,4 @@
+pt-PT:
+  activity_applications:
+    _set_status:
+      statused: por %{name} em %{date}

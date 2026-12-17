@@ -1,0 +1,16 @@
+pt-PT:
+  events:
+    _stripe_charges_table:
+      charge_id: ID do pagamento
+      original_amount: Montante original
+      paid_to_revenue_sharer: Pago ao parceiro de partilha de receitas
+      application_fee: Taxa de aplicação
+      balance: Saldo
+      order: Encomenda
+      created_at: Criado em
+      deleted_account: (conta eliminada)
+      deleted_account_plain: (conta eliminada)
+      refunded: Reembolsado
+      partial_refund: Reembolso parcial
+      order_on: "%{name} em %{date}"
+      transferred: Transferido

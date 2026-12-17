@@ -1,0 +1,11 @@
+pt-PT:
+  local_groups:
+    _nav:
+      view_local_group: Ver grupo local
+      settings: Definições
+      followers_html: Seguidores <span class="badge text-bg-primary">%{number}</span>
+      discount_codes: Códigos de desconto
+      discount_codes_with_count_html: Códigos de desconto <span class='badge text-bg-primary'>%{number}</span>
+      event_stats: Estatísticas de eventos
+      audience_stats: Estatísticas do público
+      mailer: Newsletter

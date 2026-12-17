@@ -1,0 +1,9 @@
+sv:
+  root:
+    _stats_band:
+      in_numbers: Dandelion i siffror
+      tickets_sold: sålda biljetter
+      in_ticket_sales: i biljettförsäljning
+      zero_fees: 0 % plattformsavgifter
+      out_of_five: " / 5"
+      average_review: i genomsnittligt deltagaromdöme

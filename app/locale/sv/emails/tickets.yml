@@ -1,0 +1,16 @@
+sv:
+  emails:
+    tickets:
+      heading_link: "Din länk till"
+      heading_one: "Din biljett till"
+      heading_many: "Dina biljetter till"
+      add_details_html: '<a href="%{url}">Besök den här sidan för att lägga till uppgifter om biljettinnehavarna.</a>'
+      affiliate_html: "<a href=\"%{link}\">Här är din affiliatelänk för det här evenemanget.</a> För varje beställning som görs via den här länken får du tillgodohavande till framtida evenemang motsvarande %{percentage}% av beställningens värde."
+      create_profile_attending_html: '<a href="%{url}">Klicka här för att skapa en profil på Dandelion och komma i kontakt med andra som deltar i evenemanget.</a>'
+      create_profile_attended_html: '<a href="%{url}">Klicka här för att skapa en profil på Dandelion och komma i kontakt med andra som deltog i evenemanget.</a>'
+      sign_in_attending_html: '<a href="%{url}">Logga in på Dandelion</a> för att visa eller dölja ditt deltagande och komma i kontakt med andra som deltar i evenemanget.'
+      sign_in_attended_html: '<a href="%{url}">Logga in på Dandelion</a> för att visa eller dölja ditt deltagande och komma i kontakt med andra som deltog i evenemanget.'
+      cancel_rsvp_html: '<a href="%{url}">Avanmäl dig</a> om dina planer ändras (du kan behöva begära en inloggningslänk).'
+      logo_alt: "Dandelion"
+      download_pdf_one: "Ladda ner biljett som PDF"
+      download_pdf_many: "Ladda ner biljetter som PDF"

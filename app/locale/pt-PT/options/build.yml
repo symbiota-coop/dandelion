@@ -1,0 +1,5 @@
+pt-PT:
+  options:
+    build:
+      return_to: opções
+      create: Criar uma opção

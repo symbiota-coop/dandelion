@@ -1,0 +1,16 @@
+sv:
+  stats:
+    donations:
+      donations_between: Donationer mellan
+      and: och
+      raised: "%{events} samlade in %{total} i %{donations} till Dandelion vid betalningen"
+      events:
+        one: "%{count} evenemang"
+        other: "%{count} evenemang"
+      donations_count:
+        one: "%{count} donation"
+        other: "%{count} donationer"
+      top_listed: De %{count} främsta evenemangen visas
+      start_time: Starttid
+      amount: Belopp
+      deleted: Borttagna

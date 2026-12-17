@@ -1,0 +1,8 @@
+fr:
+  stats:
+    comments:
+      title: Commentaires
+      subject: Sujet
+      account: Compte
+      comment: Commentaire
+      created_at: Créé le

@@ -1,0 +1,5 @@
+sv:
+  events_build:
+    _ticket_group_fields:
+      capacity: Kapacitet
+      capacity_tooltip: Platser i den här gruppen. Varje biljettyp kan ta upp ett olika antal platser

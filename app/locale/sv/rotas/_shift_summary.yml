@@ -1,0 +1,9 @@
+sv:
+  rotas:
+    _shift_summary:
+      your_shifts: Dina pass
+      points:
+        one: "%{number} poäng"
+        other: "%{number} poäng"
+      resign_confirm: Avanmäla dig från det här passet?
+      remove_confirm: Ta bort den här personen från passet?

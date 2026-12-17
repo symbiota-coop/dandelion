@@ -1,0 +1,7 @@
+pt-PT:
+  root:
+    search:
+      ai_search_html: Pesquisa com IA de eventos recentes e futuros. <br class="d-sm-none">
+      precise_html: Ver opções de pesquisa avançada &rarr;
+      people: Pessoas
+      private_sessions: Sessões privadas

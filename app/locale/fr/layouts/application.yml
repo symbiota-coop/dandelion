@@ -1,0 +1,8 @@
+fr:
+  layouts:
+    application:
+      happy_sabbat: Joyeux %{name} !
+      until_sabbat: "%{distance} avant %{name}"
+      dandelion: Dandelion
+      menu: Menu
+      collapse_sidebar: Réduire ou développer la barre latérale

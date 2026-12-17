@@ -1,0 +1,7 @@
+sv:
+  stats:
+    sentry_spans:
+      showing_html: "Visar %{spans} Sentry-spans i %{files} filer."
+      op: Op
+      file: Fil
+      line: Rad

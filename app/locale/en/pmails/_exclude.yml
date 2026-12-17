@@ -1,0 +1,9 @@
+en:
+  pmails:
+    _exclude:
+      exclude_event: Exclude people attending an event
+      search_events: Search events
+      exclude_activity: Exclude people attending upcoming events in an activity
+      search_activities: Search activities
+      exclude_local_group: Exclude people in a local group
+      search_local_groups: Search local groups

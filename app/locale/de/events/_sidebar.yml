@@ -1,0 +1,14 @@
+de:
+  events:
+    _sidebar:
+      thanks_for_attending: Danke für Ihre Teilnahme!
+      your_orders: Ihre Bestellungen
+      your_tickets: Ihre Tickets
+      your_rating: "Ihre Bewertung:"
+      give_feedback: Feedback geben
+      messages_from_facilitators: Nachrichten von Facilitators
+      select_tickets: Tickets auswählen
+      book_via: Buchen über %{host}
+      thanks: Danke!
+      be_in_touch: Wir melden uns, falls wir weitere Tickets ausgeben können.
+      get_tickets: Tickets erhalten

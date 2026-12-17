@@ -1,0 +1,5 @@
+sv:
+  emails:
+    order:
+      booked: "%{name} bokade %{description}"
+      view_all: Visa alla beställningar

@@ -1,0 +1,7 @@
+sv:
+  event_feedbacks:
+    _event_feedbacks:
+      removed: Borttagen
+      anonymous: Anonym
+      on_event: "på"
+      replied: "%{name} svarade"

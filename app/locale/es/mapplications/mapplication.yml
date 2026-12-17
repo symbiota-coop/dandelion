@@ -1,0 +1,5 @@
+es:
+  mapplications:
+    mapplication:
+      return_to: "solicitudes"
+      title_html: "Solicitud de %{link}"

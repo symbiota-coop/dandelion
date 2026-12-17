@@ -1,0 +1,8 @@
+sv:
+  organisations:
+    _monthly_donation:
+      other: "Annat"
+      per_month: "%{amount}/månad"
+      via: via %{method}
+      since: sedan %{date}
+      annual: Betalas årligen

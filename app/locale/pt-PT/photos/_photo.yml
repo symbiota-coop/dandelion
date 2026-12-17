@@ -1,0 +1,5 @@
+pt-PT:
+  photos:
+    _photo:
+      photo: Fotografia
+      delete_confirm: Tem a certeza de que quer eliminar esta imagem?

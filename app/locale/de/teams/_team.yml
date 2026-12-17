@@ -1,0 +1,4 @@
+de:
+  teams:
+    _team:
+      budget: Dieses Team hat %{spent} von einem Budget von %{budget} ausgegeben

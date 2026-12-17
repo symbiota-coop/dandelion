@@ -1,0 +1,6 @@
+en:
+  events_build:
+    _drafts:
+      title: Drafts
+      saved_ago: saved %{time} ago
+      delete_draft: Delete draft

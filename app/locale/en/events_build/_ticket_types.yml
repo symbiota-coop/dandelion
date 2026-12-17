@@ -1,0 +1,6 @@
+en:
+  events_build:
+    _ticket_types:
+      drag_to_reorder: Drag to reorder
+      ticket_types: Ticket types
+      add: Add ticket type

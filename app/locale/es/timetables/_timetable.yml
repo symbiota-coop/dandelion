@@ -1,0 +1,9 @@
+es:
+  timetables:
+    _timetable:
+      unscheduled: Sin programar
+      scheduled: Programadas
+      delete_space: "¿Eliminar este espacio?"
+      delete_slot: "¿Eliminar este hueco?"
+      new_space: Nuevo espacio
+      new_slot: Nuevo hueco

@@ -1,0 +1,5 @@
+de:
+  events:
+    cancelled:
+      title: Diese Veranstaltung wurde abgesagt
+      see_other_html: <a href="%{path}">Weitere Veranstaltungen von %{name} ansehen</a>

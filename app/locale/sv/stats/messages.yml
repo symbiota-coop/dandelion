@@ -1,0 +1,7 @@
+sv:
+  stats:
+    messages:
+      from: Från
+      to: Till
+      message: Meddelande
+      sent_at: Skickat

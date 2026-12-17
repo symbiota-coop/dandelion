@@ -1,0 +1,7 @@
+en:
+  emails:
+    feedback_summary:
+      intro: "There's a new AI-generated summary of the feedback on the events you've facilitated:"
+      visible_html: 'It''s visible on your <a href="%{profile_url}">profile page</a> and in the <a href="%{directory_url}">facilitators directory</a>. You can refresh it or remove it via the links on your profile page.'
+      questions: If you have any questions, feel free to reply to this email.
+      best_wishes_html: Best wishes,<br> Dandelion

@@ -1,0 +1,9 @@
+es:
+  rotas:
+    rota:
+      add_someone: Añadir a alguien a un turno
+      edit: Editar cuadrante
+      reorder: Reordenar
+      export_csv: Exportar como CSV
+      roles: Roles
+      slots: Huecos

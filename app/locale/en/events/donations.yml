@@ -1,0 +1,10 @@
+en:
+  events:
+    donations:
+      search_donations: Search donations
+      received_html: Received <strong>%{amount}</strong> in donations from this event.
+      donation: Donation
+      created_at: Created at
+      deleted_account: (deleted account)
+      to_dandelion: to Dandelion
+      incomplete: This person is in the process of completing the order. If they don't complete it soon, the order will be removed.

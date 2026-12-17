@@ -1,0 +1,6 @@
+sv:
+  timetables:
+    build:
+      return_to_timetables: scheman
+      return_to_timetable: schema
+      create: Skapa ett schema

@@ -1,0 +1,7 @@
+es:
+  gatherings:
+    join:
+      preview: Vista previa del formulario de unión (ya eres miembro de %{name})
+      full: "%{name} está completo: se han ocupado las %{limit} plazas"
+      join: Unirme
+      confirm_not_robot: Confirma que no eres un robot

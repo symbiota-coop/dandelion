@@ -1,0 +1,13 @@
+sv:
+  event_feedbacks:
+    build:
+      feedback_on: Feedback på %{event}
+      preview: Det här är en förhandsgranskning av feedbackformuläret. Det går inte att skicka in.
+      your_star_rating: Ditt stjärnbetyg
+      rating_public: Ditt stjärnbetyg är alltid offentligt och bidrar till värdens genomsnitt.
+      stars_out_of_5: "%{rating} av 5 stjärnor"
+      privacy: Integritet
+      allow_quotes: Tillåt att skriftliga svar citeras offentligt
+      anonymise: Anonymisera den här feedbacken
+      submit: Skicka feedback
+      provide_rating: "Ange ett stjärnbetyg"

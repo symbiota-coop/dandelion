@@ -1,0 +1,5 @@
+sv:
+  event_stats_row:
+    _ticket_revenue_to_organisation:
+      reported_by_dandelion: Rapporterat av Dandelion
+      reported_by_stripe: Rapporterat av Stripe

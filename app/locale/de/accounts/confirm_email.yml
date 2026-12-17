@@ -1,0 +1,7 @@
+de:
+  accounts:
+    confirm_email:
+      signed_out: "Wir haben andere Browser abgemeldet, da die E-Mail-Adresse dieses Kontos noch nicht bestätigt wurde. Falls jemand anderes dieses Konto eingerichtet haben könnte, bestätigen Sie Ihre E-Mail-Adresse: Dadurch wird auch das Passwort ersetzt und alle zuvor verbundenen Konten wie Google werden getrennt, sodass sie sich nicht wieder anmelden können."
+      confirm_html: Bestätigen Sie, dass <strong>%{email}</strong> Ihre E-Mail-Adresse ist?
+      confirm_button: Meine E-Mail-Adresse bestätigen
+      not_now: Nicht jetzt

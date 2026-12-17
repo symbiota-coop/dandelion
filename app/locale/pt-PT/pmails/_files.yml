@@ -1,0 +1,6 @@
+pt-PT:
+  pmails:
+    _files:
+      search_files: Pesquisar ficheiros
+      upload: Carregar
+      files_title: "Ficheiros de %{name}"

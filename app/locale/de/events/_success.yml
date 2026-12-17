@@ -1,0 +1,22 @@
+de:
+  events:
+    _success:
+      thanks: Danke für Ihre Buchung für %{name}!
+      view_confirmation: Bestätigung ansehen
+      view_confirmation_and_tickets:
+        one: Bestätigung und Ticket ansehen
+        other: Bestätigung und Tickets ansehen
+      sent_via_email: Wir haben die Bestätigung außerdem per E-Mail gesendet. Falls Sie nichts in Ihrem Posteingang finden, prüfen Sie bitte Ihren Spam-Ordner.
+      for_someone_else_with_confirmation:
+        one: "Falls Sie das Ticket für jemand anderen gebucht haben, teilen Sie uns gern Name und E-Mail-Adresse der Ticketinhaberin oder des Ticketinhabers mit, damit sie oder er die Bestellbestätigung und wichtige Neuigkeiten zur Veranstaltung erhält (wir verwenden diese Angaben für nichts anderes):"
+        other: "Falls Sie die Tickets für andere Personen gebucht haben, teilen Sie uns gern Namen und E-Mail-Adressen der Ticketinhabenden mit, damit sie die Bestellbestätigung und wichtige Neuigkeiten zur Veranstaltung erhalten (wir verwenden diese Angaben für nichts anderes):"
+      for_someone_else:
+        one: "Falls Sie das Ticket für jemand anderen gebucht haben, teilen Sie uns gern Name und E-Mail-Adresse der Ticketinhaberin oder des Ticketinhabers mit, damit sie oder er wichtige Neuigkeiten zur Veranstaltung erhält (wir verwenden diese Angaben für nichts anderes):"
+        other: "Falls Sie die Tickets für andere Personen gebucht haben, teilen Sie uns gern Namen und E-Mail-Adressen der Ticketinhabenden mit, damit sie wichtige Neuigkeiten zur Veranstaltung erhalten (wir verwenden diese Angaben für nichts anderes):"
+      affiliate_html: <a href="%{link}">Hier ist Ihr Partnerlink für diese Veranstaltung.</a> Für jede Bestellung über diesen Link erhalten Sie ein Guthaben für künftige Veranstaltungen in Höhe von %{percentage}% des Bestellwerts.
+      share_your_link: Teilen Sie Ihren Link
+      add_to_calendar: Zum Kalender hinzufügen
+      full_event: "Gesamte Veranstaltung:"
+      session: "Sitzung %{number}:"
+      redirecting_html: Sie werden weitergeleitet zu %{link}&hellip;
+      saved: "Gespeichert!"

@@ -1,0 +1,4 @@
+es:
+  event_feedbacks:
+    _stars:
+      out_of_5: "%{rating} de 5"

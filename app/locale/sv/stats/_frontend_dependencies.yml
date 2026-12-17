@@ -1,0 +1,14 @@
+sv:
+  stats:
+    _frontend_dependencies:
+      major: Major
+      minor: Minor
+      patch: Patch
+      release_date: Releasedatum
+      latest_release_date: Senaste releasedatum
+      package: Paket
+      size: Storlek
+      loaded_on: Laddas på
+      weekly_downloads: Nedladdningar per vecka
+      weekly_downloads_tooltip: npm-nedladdningar den senaste veckan
+      every_page: Varje sida

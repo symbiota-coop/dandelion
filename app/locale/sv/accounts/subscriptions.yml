@@ -1,0 +1,15 @@
+sv:
+  accounts:
+    subscriptions:
+      save_preferences: Spara inställningar
+      following: Följer
+      filter_by_name: Filtrera efter namn
+      activities:
+        one: "%{count} aktivitet"
+        other: "%{count} aktiviteter"
+      local_groups:
+        one: "%{count} lokalgrupp"
+        other: "%{count} lokalgrupper"
+      teams:
+        one: "%{count} team"
+        other: "%{count} team"

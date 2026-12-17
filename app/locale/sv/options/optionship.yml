@@ -1,0 +1,6 @@
+sv:
+  options:
+    optionship:
+      return_to: alternativ
+      add: Lägg till någon i ett alternativ
+      edit: Redigera bidrag

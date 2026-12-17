@@ -1,0 +1,6 @@
+pt-PT:
+  timetables:
+    build:
+      return_to_timetables: horários
+      return_to_timetable: horário
+      create: Criar um horário

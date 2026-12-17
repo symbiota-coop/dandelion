@@ -1,0 +1,14 @@
+en:
+  root:
+    _stats:
+      followers: Followers
+      ages: Ages
+      age: Age
+      people_in_their: People in their %{decade}s
+      people_in_their_chart: "People in their %{decade}s"
+      unknown: Unknown
+      genders: Genders
+      gender: Gender
+      women: Women
+      men: Men
+      other: Other

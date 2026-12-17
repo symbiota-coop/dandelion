@@ -1,0 +1,4 @@
+sv:
+  root:
+    _back:
+      return_html: '<i class="bi bi-arrow-left"></i> Tillbaka till %{to}'

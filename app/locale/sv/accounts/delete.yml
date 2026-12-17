@@ -1,0 +1,6 @@
+sv:
+  accounts:
+    delete:
+      only_admin: "Du är den enda administratören för de här sammankomsterna. Gör någon annan till administratör för var och en, eller ta bort dem, innan du tar bort ditt konto:"
+      instructions: För att ta bort ditt konto helt skriver du din e-postadress (%{email}) i rutan nedan och klickar på 'Ta bort konto'.
+      delete_account: Ta bort konto

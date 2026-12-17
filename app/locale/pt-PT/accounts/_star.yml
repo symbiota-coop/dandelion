@@ -1,0 +1,5 @@
+pt-PT:
+  accounts:
+    _star:
+      star: Favoritar
+      starred: Favorito

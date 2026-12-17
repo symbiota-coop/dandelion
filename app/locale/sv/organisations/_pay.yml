@@ -1,0 +1,20 @@
+sv:
+  organisations:
+    _pay:
+      reminder: "Du använder %{label}, vilket innebär att vi inte kan samla in donationer till Dandelion vid betalningen. Vill du donera för din organisations räkning i stället, så att vi kan fortsätta vara donationsbaserade och reklamfria?"
+      special_feature: en särskild betalningsfunktion
+      help: Hjälp oss att fortsätta vara donationsbaserade och reklamfria.
+      suggested: Det föreslagna bidraget är %{percent} % av biljettförsäljningen per evenemang.
+      suggested_amount: föreslaget %{amount}
+      listed_html:
+        one: "%{name} har lagt upp %{count} evenemang och bidragit med %{paid} av %{suggested}."
+        other: "%{name} har lagt upp %{count} evenemang och bidragit med %{paid} av %{suggested}."
+      listed_balance_html:
+        one: "%{name} har lagt upp %{count} evenemang och bidragit med %{paid} av %{suggested}, vilket lämnar ett saldo på %{balance}."
+        other: "%{name} har lagt upp %{count} evenemang och bidragit med %{paid} av %{suggested}, vilket lämnar ett saldo på %{balance}."
+      card: Bidra med kort
+      not_now: Inte nu
+      auto_topup_card_html: Automatisk påfyllning är aktiverad med kort som slutar på %{last4}. <a data-method="post" href="%{url}">Klicka för att inaktivera</a>
+      auto_topup_html: Automatisk påfyllning är aktiverad. <a data-method="post" href="%{url}">Klicka för att inaktivera</a>
+      enable_topup: Spara tid genom att aktivera automatisk påfyllning
+      topup_explanation: När det föreslagna bidraget överstiger %{amount} eller du hamnar under %{percent} % av det föreslagna beloppet fyller vi på upp till 100 %, och donationerna går alltid till din organisation.

@@ -1,0 +1,20 @@
+es:
+  organisations:
+    _organisationship:
+      follow: Seguir
+      following: Siguiendo
+      following_email_html: Siguiendo con novedades por email <i class="bi bi-envelope-fill"></i>
+      unfollow: Dejar de seguir
+      follow_email_html: Seguir con novedades por email <i class="bi bi-envelope-fill"></i>
+      tooltip_following: Sigues a esta organización pero no recibes sus emails. Haz clic para cambiarlo
+      tooltip_following_email: Sigues a esta organización y recibes sus emails. Haz clic para cambiarlo
+      tooltip_follow: Seguir a esta organización y recibir sus emails
+      submit: Enviar un evento para su revisión
+      receiving_feedback: Recibiendo opiniones
+      not_receiving_feedback: Sin recibir opiniones
+      showing: Visible en tu perfil
+      not_showing: No visible en tu perfil
+      tooltip_receiving: Como administrador, recibes por email las opiniones y las notificaciones. Haz clic para dejar de recibirlas
+      tooltip_not_receiving: Como administrador, no recibes por email las opiniones ni las notificaciones. Haz clic para empezar a recibirlas
+      tooltip_showing: Esta organización aparece en tu perfil público. Haz clic para ocultarla
+      tooltip_not_showing: Esta organización no aparece en tu perfil público. Haz clic para mostrarla

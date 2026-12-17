@@ -1,0 +1,10 @@
+es:
+  root:
+    home_not_signed_in:
+      strapline_html: "Encuentra y organiza eventos %{word}<br>y encuentros cocreados"
+      learn_html: <a href="/docs/events#creating-an-event">Mira el vídeo tutorial de 1 minuto</a> o <a href="/docs/gatherings">descubre más sobre los encuentros</a>
+      list_an_event: Publicar un evento
+      features: Funciones
+      precise: Ver opciones de búsqueda avanzada
+      search_placeholder: Buscar eventos
+      map_view: Vista de mapa

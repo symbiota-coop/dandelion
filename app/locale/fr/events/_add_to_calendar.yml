@@ -1,0 +1,7 @@
+fr:
+  events:
+    _add_to_calendar:
+      add_to_google_calendar: Ajouter à Google Agenda
+      google: Google
+      add_as_ics: Ajouter au format ICS
+      ics: ICS

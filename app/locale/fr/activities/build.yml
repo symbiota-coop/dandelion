@@ -1,0 +1,5 @@
+fr:
+  activities:
+    build:
+      questions_help: Questions à poser aux candidats.
+      questions_placeholder: "p. ex. Pourquoi souhaitez-vous nous rejoindre ?\n[J'ai lu et j'accepte le code de conduite]"

@@ -1,0 +1,37 @@
+de:
+  stats:
+    _nav:
+      title: Administration
+      tools: Werkzeuge
+      admin: Administration
+      performance: Performance
+      growth: Wachstum
+      community: Community
+      operations: Betrieb
+      mongo: Mongo
+      server_checks: Server-Prüfungen
+      code: Code
+      transactions: Transaktionen
+      traces: Traces
+      spans: Spans
+      orders: Bestellungen
+      referrals: Empfehlungen
+      contributions: Beiträge
+      charts: Diagramme
+      comments: Kommentare
+      delivery: Zustellung
+      asns: ASNs
+      openrouter: OpenRouter
+      collections: Collections
+      indexes: Indizes
+      spring_clean: Frühjahrsputz
+      atlas: Atlas
+      caches: Caches
+      images: Bilder
+      routes: Routen
+      files: Dateien
+      packages: Pakete
+      icons: Icons
+      mongodb: MongoDB
+      cloudflare: Cloudflare
+      mailgun: Mailgun

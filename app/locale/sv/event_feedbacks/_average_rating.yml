@@ -1,0 +1,9 @@
+sv:
+  event_feedbacks:
+    _average_rating:
+      from_ratings:
+        one: från %{count} betyg
+        other: från %{count} betyg
+      across_events:
+        one: över %{count} evenemang
+        other: över %{count} evenemang

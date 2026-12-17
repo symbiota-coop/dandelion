@@ -1,0 +1,9 @@
+sv:
+  pmails:
+    _exclude:
+      exclude_event: Undanta personer som deltar i ett evenemang
+      search_events: Sök evenemang
+      exclude_activity: Undanta personer som deltar i kommande evenemang i en aktivitet
+      search_activities: Sök aktiviteter
+      exclude_local_group: Undanta personer i en lokalgrupp
+      search_local_groups: Sök lokalgrupper

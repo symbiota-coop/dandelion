@@ -1,0 +1,4 @@
+pt-PT:
+  root:
+    _notifications:
+      all_html: Todas as notificações <i class="bi bi-arrow-right"></i>

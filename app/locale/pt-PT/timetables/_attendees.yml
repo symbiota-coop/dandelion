@@ -1,0 +1,12 @@
+pt-PT:
+  timetables:
+    _attendees:
+      you: Tem interesse
+      you_and_others:
+        one: Você e mais %{count} pessoa com interesse
+        other: Você e mais %{count} pessoas com interesse
+      people:
+        one: "%{count} pessoa com interesse"
+        other: "%{count} pessoas com interesse"
+      no_longer: Deixou de ter interesse
+      interested: Tenho interesse

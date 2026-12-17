@@ -1,0 +1,10 @@
+fr:
+  emails:
+    ticket_resale:
+      body_html: 'Pour information, %{name} (<a href="mailto:%{email}">%{email}</a>) a acheté un billet revendu pour l''événement <a href="%{event_url}">%{event_name}</a> à %{previous_name} (<a href="mailto:%{previous_email}">%{previous_email}</a>).'
+      credit_refund_price: " (%{amount})"
+      credit_refund: "Dandelion n'a pas remboursé ce billet automatiquement. Il a été acheté dans une commande qui utilisait du crédit ou une réduction fixe, son prix%{price} peut donc être supérieur à ce qui a été payé : la commande a payé %{total} au total. Veuillez rembourser au premier détenteur du billet ce qu'il a payé pour ce billet."
+      manual_refund_amount: " (%{amount})"
+      manual_refund_intro: "Dandelion n'a pas pu rembourser ce billet automatiquement%{amount}."
+      gocardless_html: 'Il a été payé en plusieurs fois via GoCardless, veuillez donc rembourser les paiements déjà prélevés et annuler les échéances restantes depuis le <a href="https://manage.gocardless.com/">tableau de bord GoCardless</a>.'
+      refund_separately: "Veuillez rembourser séparément le premier détenteur du billet."

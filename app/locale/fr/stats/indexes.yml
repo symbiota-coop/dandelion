@@ -1,0 +1,25 @@
+fr:
+  stats:
+    indexes:
+      title: Index
+      description_html: "Chaque index, avec le nombre de fois où les requêtes l'ont utilisé depuis le dernier redémarrage du serveur (<code>$indexStats</code>, compté sur le nœud qui répond). Un index qu'aucune requête n'a utilisé occupe de l'espace et ralentit les écritures, mais observez-le sur une période assez longue avant de le supprimer, depuis la console. Seuls les index qui pourraient être supprimés comptent comme inutilisés : pas les index TTL, que le moniteur TTL de MongoDB utilise plutôt que les requêtes, ni les index uniques, qui refusent les doublons à l'écriture (ce qui ne compte pas comme une utilisation), ni ceux marqués à conserver, sans lesquels des requêtes échoueraient."
+      unused_only: Inutilisés uniquement
+      ttl_only: TTL uniquement
+      count:
+        one: "%{count} index"
+        other: "%{count} index"
+      none_unused: Aucun inutilisé
+      unused_summary:
+        one: "%{count} index inutilisé, %{size}"
+        other: "%{count} index inutilisés, %{size}"
+      collection: Collection
+      index: Index
+      key: Clé
+      options: Options
+      size: Taille
+      uses: Utilisations
+      since: Depuis
+      keep: Conserver
+      unused: Inutilisé
+      unique: "Unique"
+      ttl: "TTL : %{duration}"

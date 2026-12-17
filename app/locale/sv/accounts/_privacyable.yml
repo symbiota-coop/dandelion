@@ -1,0 +1,6 @@
+sv:
+  accounts:
+    _privacyable:
+      only_me: Bara jag
+      people_i_follow: Personer jag följer
+      public: Offentlig

@@ -1,0 +1,15 @@
+fr:
+  events:
+    _orders:
+      order_number: "Commande n° %{number}"
+      view_confirmation: Voir l'e-mail de confirmation
+      edit_ticketholders: Modifier les détenteurs de billets
+      cancel_confirm: Voulez-vous vraiment annuler votre réservation ?
+      cancel_rsvp: Annuler la réservation
+      on_resale: En revente
+      remove_resale: Retirer de la revente
+      mark_resale: Mettre en revente
+      complimentary:
+        one: Billet offert
+        other: Billets offerts
+      ticket: Billet

@@ -1,0 +1,5 @@
+sv:
+  root:
+    _tags_select:
+      tags: Taggar
+      hint: "Tryck på komma för att lägga till en tagg eller enter för att godta ett förslag. Du behöver inte skriva #"

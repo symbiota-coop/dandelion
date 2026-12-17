@@ -1,0 +1,7 @@
+de:
+  stats:
+    sentry_spans:
+      showing_html: "%{spans} Sentry-Spans in %{files} Dateien werden angezeigt."
+      op: Op
+      file: Datei
+      line: Zeile

@@ -1,0 +1,8 @@
+de:
+  purchase:
+    _terms_and_conditions:
+      title: Allgemeine Geschäftsbedingungen
+      agree: Ich stimme den Allgemeinen Geschäftsbedingungen zu
+      by_proceeding_html: "Indem Sie fortfahren, stimmen Sie auch den <a target=\"_blank\" href=\"/terms\">Allgemeinen Geschäftsbedingungen</a> von Dandelion zu und erkennen an, dass diese Veranstaltung von %{responsible} organisiert wird, das bzw. der die finanzielle und rechtliche Verantwortung für die Veranstaltung übernimmt."
+      by_proceeding_with_url_html: "Indem Sie fortfahren, stimmen Sie den Allgemeinen Geschäftsbedingungen von <a target=\"_blank\" href=\"/terms\">Dandelion</a> und <a href=\"%{url}\" target=\"_blank\">%{organisation}</a> zu und erkennen an, dass diese Veranstaltung von %{responsible} organisiert wird, das bzw. der die finanzielle und rechtliche Verantwortung für die Veranstaltung übernimmt."
+      by_proceeding_default_html: "Indem Sie fortfahren, stimmen Sie den <a target=\"_blank\" href=\"/terms\">Allgemeinen Geschäftsbedingungen</a> von Dandelion zu und erkennen an, dass diese Veranstaltung von %{responsible} organisiert wird, das bzw. der die finanzielle und rechtliche Verantwortung für die Veranstaltung übernimmt."

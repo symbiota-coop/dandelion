@@ -1,0 +1,9 @@
+de:
+  rotas:
+    rota:
+      add_someone: Jemanden einer Schicht hinzufügen
+      edit: Dienstplan bearbeiten
+      reorder: Neu anordnen
+      export_csv: Als CSV exportieren
+      roles: Rollen
+      slots: Zeitfenster

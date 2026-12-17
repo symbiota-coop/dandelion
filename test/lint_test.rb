@@ -544,6 +544,37 @@ class LintTest < Minitest::Test
     assert_empty duplicates, 'These keys say what a common label says, in every language: use t(\'common.<label>\') instead'
   end
 
+  # app/locale/<locale> mirrors app/views: a template's keys are in the file at its path (events/show.erb's in
+  # events/show.yml, contact.erb's in root/contact.yml), and nothing else is, so it's plain where a key lives, and a
+  # template moved or deleted leaves no file behind. Keys that aren't a template's (models, js, common...) are in one
+  # file each, named for them (AGENTS.md, Translation)
+  def test_locale_files_mirror_views
+    views = File.join(ROOT, 'app/views')
+    view_namespace = ->(name) { name == 'root' || File.directory?(File.join(views, name)) }
+    problems = Translation::LOCALES.keys.flat_map do |locale|
+      folder = File.join(ROOT, 'app/locale', locale)
+      Dir[File.join(folder, '**/*.yml')].filter_map do |file|
+        relative = file.delete_prefix("#{folder}/").delete_suffix('.yml')
+        data = YAML.safe_load_file(file).fetch(locale)
+        if relative.include?('/')
+          parts = relative.split('/')
+          template = File.join(views, *(parts.first == 'root' ? parts.drop(1) : parts)) + '.erb'
+          chain = parts.reduce([data]) { |nodes, part| nodes.last.is_a?(Hash) && nodes.last.keys == [part] ? nodes + [nodes.last[part]] : (break nil) }
+          if !File.exist?(template)
+            "#{locale}/#{relative}.yml: app/views has no #{template.delete_prefix("#{views}/")}"
+          elsif !chain&.last.is_a?(Hash)
+            "#{locale}/#{relative}.yml: must hold only #{parts.join('.')}"
+          end
+        elsif relative.match?(/_\d+[a-z]?\z/)
+          "#{locale}/#{relative}.yml: one file per namespace, not numbered parts"
+        elsif (namespaces = data.keys.select(&view_namespace)).any?
+          "#{locale}/#{relative}.yml: #{namespaces.join(', ')} go in a file per template (#{namespaces.first}/<template>.yml)"
+        end
+      end
+    end
+    assert_empty problems, 'app/locale/<locale> mirrors app/views, a file per template'
+  end
+
   # A key missing from app/locale raises only when its page renders (and in production shows the key), so a mistyped
   # key in a branch no test takes would go unnoticed: every literal key the code passes to t or I18n.t must exist, and
   # every one JavaScript passes to its t, under js (AGENTS.md, Translation)

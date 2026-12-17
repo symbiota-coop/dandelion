@@ -1,0 +1,5 @@
+de:
+  emails:
+    order:
+      booked: "%{name} hat %{description} gebucht"
+      view_all: Alle Bestellungen ansehen

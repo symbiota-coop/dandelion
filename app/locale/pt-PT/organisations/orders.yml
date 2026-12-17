@@ -1,0 +1,8 @@
+pt-PT:
+  organisations:
+    orders:
+      search_between: Pesquisar encomendas entre
+      and: e
+      containing: contendo a palavra
+      via_affiliate: via afiliado
+      deleted: Eliminadas

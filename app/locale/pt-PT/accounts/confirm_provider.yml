@@ -1,0 +1,6 @@
+pt-PT:
+  accounts:
+    confirm_provider:
+      confirm_html: Ligar a conta %{provider} <strong>%{nickname}</strong> à sua conta Dandelion (%{email})? Qualquer pessoa que consiga iniciar sessão nessa conta %{provider} poderá iniciar sessão na sua conta Dandelion.
+      connect: Ligar
+      cancel: Cancelar

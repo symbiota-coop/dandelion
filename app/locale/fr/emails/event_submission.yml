@@ -1,0 +1,5 @@
+fr:
+  emails:
+    event_submission:
+      submitted: '%{name} a soumis un nouvel événement « %{event} » à %{organisation}.'
+      review_html: L'événement est actuellement verrouillé et nécessite votre examen. <a href="%{url}">Examiner l'événement</a>

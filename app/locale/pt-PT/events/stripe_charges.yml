@@ -1,0 +1,4 @@
+pt-PT:
+  events:
+    stripe_charges:
+      search_charges: Pesquisar cobranças

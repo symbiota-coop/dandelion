@@ -1,0 +1,4 @@
+es:
+  mapplications:
+    _mapplication_modal:
+      title_html: "Solicitud de %{link} para %{gathering}"

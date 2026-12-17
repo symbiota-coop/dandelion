@@ -1,0 +1,8 @@
+fr:
+  activity_applications:
+    apply:
+      preview: Aperçu du formulaire de candidature (vous êtes déjà membre de %{activity})
+      thanks_html: Merci d'avoir postulé à <a href="%{path}">%{name}</a>
+      get_back: Nous vous répondrons dès que possible !
+      title_html: Postuler à <a href="%{path}">%{name}</a>
+      apply: Postuler

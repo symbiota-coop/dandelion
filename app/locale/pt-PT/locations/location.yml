@@ -1,0 +1,6 @@
+pt-PT:
+  locations:
+    location:
+      read_more_daily: "[Leia mais no Daily de %{name}](%{path})"
+      ai_summary: Resumo gerado por IA ✨
+      join_signal: Junte-se ao grupo do Signal

@@ -1,0 +1,20 @@
+pt-PT:
+  organisations:
+    _pay:
+      reminder: "Está a utilizar %{label}, o que significa que não podemos recolher donativos para o Dandelion no pagamento. Pode, por favor, doar em nome da sua organização, para nos ajudar a manter-nos baseados em donativos e sem publicidade?"
+      special_feature: uma funcionalidade especial de pagamento
+      help: Ajude-nos a manter-nos baseados em donativos e sem publicidade.
+      suggested: A contribuição sugerida é de %{percent}% das vendas de bilhetes por evento.
+      suggested_amount: sugerido %{amount}
+      listed_html:
+        one: "%{name} listou %{count} evento e contribuiu com %{paid} de %{suggested}."
+        other: "%{name} listou %{count} eventos e contribuiu com %{paid} de %{suggested}."
+      listed_balance_html:
+        one: "%{name} listou %{count} evento e contribuiu com %{paid} de %{suggested}, ficando um saldo de %{balance}."
+        other: "%{name} listou %{count} eventos e contribuiu com %{paid} de %{suggested}, ficando um saldo de %{balance}."
+      card: Contribuir por cartão
+      not_now: Agora não
+      auto_topup_card_html: Carregamento automático ativado com o cartão terminado em %{last4}. <a data-method="post" href="%{url}">Clique para desativar</a>
+      auto_topup_html: Carregamento automático ativado. <a data-method="post" href="%{url}">Clique para desativar</a>
+      enable_topup: Poupe tempo ativando os carregamentos automáticos
+      topup_explanation: Quando a contribuição sugerida exceder %{amount} ou ficar abaixo de %{percent}% do valor sugerido, completaremos até 100%, e os donativos irão sempre para a sua organização.

@@ -1,0 +1,4 @@
+sv:
+  events:
+    _upcoming:
+      title: Kommande evenemang från %{name}

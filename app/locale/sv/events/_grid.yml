@@ -1,0 +1,6 @@
+sv:
+  events:
+    _grid:
+      no_events: Inga evenemang
+      show_more: Visa fler
+      see_all_html: Se alla evenemang <i class="bi bi-arrow-right"></i>

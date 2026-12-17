@@ -1,0 +1,5 @@
+es:
+  event_stats_row:
+    _ticket_revenue_to_organisation:
+      reported_by_dandelion: Según Dandelion
+      reported_by_stripe: Según Stripe

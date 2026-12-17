@@ -1,0 +1,7 @@
+de:
+  root:
+    search:
+      ai_search_html: KI-Suche für vergangene und künftige Veranstaltungen. <br class="d-sm-none">
+      precise_html: Genaue Suchoptionen ansehen &rarr;
+      people: Personen
+      private_sessions: Einzelsitzungen

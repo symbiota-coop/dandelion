@@ -1,0 +1,8 @@
+es:
+  emails:
+    reminder_starred:
+      reminder_about: Recordatorio sobre
+      starred_html: 'Solo un recordatorio: el evento que marcaste con estrella, <a href="%{url}">%{event}</a>, tiene lugar dentro de una semana.'
+      best_wishes: Un saludo,
+      signature: Dandelion
+      opt_out: Dejar de recibir recordatorios

@@ -1,0 +1,8 @@
+sv:
+  teams:
+    _teams:
+      team: Team
+      members: Medlemmar
+      leave: Lämna %{name}?
+      remove: Ta bort den här personen från %{name}?
+      none: saknas

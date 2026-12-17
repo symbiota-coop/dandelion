@@ -1,8 +1,0 @@
-fr:
-  photos:
-    _photo:
-      photo: Photo
-      delete_confirm: Voulez-vous vraiment supprimer cette image ?
-    _photos:
-      add_photo: Ajouter une photo
-      add_a_photo: Ajouter une photo

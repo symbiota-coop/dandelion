@@ -1,0 +1,6 @@
+pt-PT:
+  root:
+    _daily:
+      book_of_the_day: Livro do dia
+      film_of_the_day: Filme do dia
+      facilitator_of_the_day: Facilitador do dia

@@ -1,0 +1,5 @@
+de:
+  events_build:
+    _ticket_group_fields:
+      capacity: Kapazität
+      capacity_tooltip: Plätze in dieser Gruppe. Jeder Tickettyp kann eine unterschiedliche Anzahl an Plätzen belegen

@@ -1,0 +1,10 @@
+es:
+  accounts:
+    _nav:
+      edit_profile: Editar perfil
+      subscriptions: Suscripciones
+      providers: Iniciar sesión con otros servicios
+      change_email: Cambiar email
+      change_password: Cambiar contraseña
+      api_keys: Claves de API
+      delete_account: Eliminar cuenta

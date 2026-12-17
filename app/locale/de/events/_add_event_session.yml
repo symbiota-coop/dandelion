@@ -1,0 +1,10 @@
+de:
+  events:
+    _add_event_session:
+      session: Sitzung %{number}
+      add_to_calendar: Sitzung %{number} zum Kalender hinzufügen
+      more: '%{number} weitere'
+      add_session_tooltip: Eine Sitzung hinzufügen
+      remove_session_tooltip: Eine Sitzung entfernen
+      add_session: Sitzung hinzufügen
+      remove_session: Sitzung entfernen

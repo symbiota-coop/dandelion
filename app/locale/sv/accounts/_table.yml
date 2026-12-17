@@ -1,0 +1,9 @@
+sv:
+  accounts:
+    _table:
+      phone: Telefon
+      website: Webbplats
+      age: Ålder
+      birthday: Födelsedag
+      last_active: Senast aktiv
+      last_active_ago: "för %{time} sedan"

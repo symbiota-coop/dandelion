@@ -1,0 +1,11 @@
+sv:
+  local_groups:
+    _nav:
+      view_local_group: Visa lokalgrupp
+      settings: Inställningar
+      followers_html: Följare <span class="badge text-bg-primary">%{number}</span>
+      discount_codes: Rabattkoder
+      discount_codes_with_count_html: Rabattkoder <span class='badge text-bg-primary'>%{number}</span>
+      event_stats: Evenemangsstatistik
+      audience_stats: Publikstatistik
+      mailer: Nyhetsbrev

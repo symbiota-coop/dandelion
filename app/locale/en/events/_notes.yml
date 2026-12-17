@@ -1,0 +1,7 @@
+en:
+  events:
+    _notes:
+      private_note: Private note
+      private_notes: Private notes
+      placeholder: Private notes (visible to event admins only)
+      save: Save notes

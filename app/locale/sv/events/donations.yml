@@ -1,0 +1,10 @@
+sv:
+  events:
+    donations:
+      search_donations: Sök donationer
+      received_html: Tog emot <strong>%{amount}</strong> i donationer från det här evenemanget.
+      donation: Donation
+      created_at: Skapad
+      deleted_account: (borttaget konto)
+      to_dandelion: till Dandelion
+      incomplete: Den här personen håller på att slutföra beställningen. Om den inte slutförs inom kort tas beställningen bort.

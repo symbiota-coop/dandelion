@@ -1,0 +1,13 @@
+es:
+  activities_and_local_groups:
+    _followers:
+      search_people: Buscar personas
+      subscribed_to_mailer: Suscrito a la newsletter
+      upload_csv: Subir CSV
+      download_csv: Descargar CSV
+      add_a_follower: Añadir un seguidor
+      add_follower: Añadir seguidor
+      subscribed: Suscrito
+      following_since: Sigue desde
+      remove_confirm: ¿Seguro que quieres eliminar a esta persona?
+      csv_format: "CSV, dos columnas, con encabezados: name, email"

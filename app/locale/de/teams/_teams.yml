@@ -1,0 +1,8 @@
+de:
+  teams:
+    _teams:
+      team: Team
+      members: Mitglieder
+      leave: "%{name} verlassen?"
+      remove: Diese Person aus %{name} entfernen?
+      none: k. A.

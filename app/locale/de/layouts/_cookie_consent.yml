@@ -1,0 +1,15 @@
+de:
+  layouts:
+    _cookie_consent:
+      cookie_preferences: Cookie-Einstellungen
+      title: Cookies auf Dandelion
+      intro: Dandelion benötigt einige notwendige Cookies. Andere Cookies verwenden wir nur, wenn Sie sie zulassen.
+      cookie_policy: Cookie-Richtlinie
+      privacy_policy: Datenschutzerklärung
+      necessary: Notwendig
+      analytics: Analyse
+      marketing: Marketing
+      necessary_only: Nur notwendige
+      customise: Anpassen
+      save_choices: Auswahl speichern
+      accept_all: Alle akzeptieren

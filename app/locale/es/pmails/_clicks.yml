@@ -1,0 +1,8 @@
+es:
+  pmails:
+    _clicks:
+      link: Enlace
+      clicks: Clics
+      desktop: Ordenador
+      mobile: Móvil
+      tablet: Tableta

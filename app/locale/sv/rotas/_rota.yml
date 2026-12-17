@@ -1,0 +1,8 @@
+sv:
+  rotas:
+    _rota:
+      points:
+        one: "%{number} poäng"
+        other: "%{number} poäng"
+      new_role: Ny roll
+      new_slot: Ny tidslucka

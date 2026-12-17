@@ -1,0 +1,6 @@
+de:
+  locations:
+    location:
+      read_more_daily: "[Mehr dazu im %{name} Daily](%{path})"
+      ai_summary: KI-generierte Zusammenfassung ✨
+      join_signal: Der Signal-Gruppe beitreten

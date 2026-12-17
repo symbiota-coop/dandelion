@@ -1,0 +1,9 @@
+de:
+  mapplications:
+    pending:
+      search_applicants: Bewerbende suchen
+      details: Details
+      pictures: Bilder
+      view_paused:
+        one: "%{count} pausierte Bewerbung ansehen"
+        other: "%{count} pausierte Bewerbungen ansehen"

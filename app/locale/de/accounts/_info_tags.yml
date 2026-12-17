@@ -1,0 +1,10 @@
+de:
+  accounts:
+    _info_tags:
+      attended:
+        one: "%{count} Veranstaltung besucht"
+        other: "%{count} Veranstaltungen besucht"
+      facilitated:
+        one: "%{count} Veranstaltung geleitet"
+        other: "%{count} Veranstaltungen geleitet"
+      follows_you: Folgt Ihnen

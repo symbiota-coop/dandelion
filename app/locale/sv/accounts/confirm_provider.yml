@@ -1,0 +1,6 @@
+sv:
+  accounts:
+    confirm_provider:
+      confirm_html: Koppla %{provider}-kontot <strong>%{nickname}</strong> till ditt Dandelion-konto (%{email})? Den som kan logga in på det %{provider}-kontot kommer att kunna logga in på ditt Dandelion-konto.
+      connect: Koppla
+      cancel: Avbryt

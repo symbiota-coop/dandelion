@@ -1,0 +1,10 @@
+de:
+  rotas:
+    rotas:
+      create: Einen Dienstplan erstellen
+      your_shifts: Ihre Schichten
+      shift_points:
+        one: "%{number} Schichtpunkt"
+        other: "%{number} Schichtpunkte"
+      sign_up_below: Tragen Sie sich unten ein!
+      sign_up_to_shifts: Für Schichten eintragen

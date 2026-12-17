@@ -1,0 +1,6 @@
+pt-PT:
+  accounts:
+    _follow:
+      following: A seguir
+      unfollow: Deixar de seguir
+      follow: Seguir

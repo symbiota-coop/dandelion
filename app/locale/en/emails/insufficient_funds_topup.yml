@@ -1,0 +1,6 @@
+en:
+  emails:
+    insufficient_funds_topup:
+      declined: We tried to automatically top-up the contribution for %{organisation} using your saved card, but the payment was declined because the card had insufficient funds.
+      retry_html: We'll try again tomorrow in case it's a temporary issue. You can also <a href="%{url}">visit your contribution page</a> to update your payment method.
+      thanks: Thanks for supporting Dandelion!

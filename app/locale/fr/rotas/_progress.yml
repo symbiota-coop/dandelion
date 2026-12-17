@@ -1,0 +1,6 @@
+fr:
+  rotas:
+    _progress:
+      filled:
+        one: "%{done}/%{count} créneau pourvu"
+        other: "%{done}/%{count} créneaux pourvus"

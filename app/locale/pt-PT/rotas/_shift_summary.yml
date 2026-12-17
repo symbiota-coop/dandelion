@@ -1,0 +1,9 @@
+pt-PT:
+  rotas:
+    _shift_summary:
+      your_shifts: Os seus turnos
+      points:
+        one: "%{number} ponto"
+        other: "%{number} pontos"
+      resign_confirm: Desistir deste turno?
+      remove_confirm: Remover esta pessoa deste turno?

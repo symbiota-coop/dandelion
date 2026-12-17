@@ -1,0 +1,9 @@
+sv:
+  timetables:
+    _tactivity:
+      by_html: av %{link}
+      comments:
+        one: "%{count} kommentar"
+        other: "%{count} kommentarer"
+      unschedule_confirm: Är du säker på att du vill ta bort den här aktiviteten från schemat?
+      unschedule: Ta bort från schemat

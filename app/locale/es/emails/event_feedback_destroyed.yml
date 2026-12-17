@@ -1,0 +1,6 @@
+es:
+  emails:
+    event_feedback_destroyed:
+      deleted_html: '<strong>%{name}</strong> ha eliminado una opinión sobre el evento <strong><a href="%{url}">%{event}</a></strong>:'
+      feedback_from_anonymous: Opinión de Anónimo
+      feedback_from_html: Opinión de <a href="%{url}">%{name}</a>

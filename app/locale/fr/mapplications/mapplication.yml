@@ -1,0 +1,5 @@
+fr:
+  mapplications:
+    mapplication:
+      return_to: "candidatures"
+      title_html: "Candidature de %{link}"

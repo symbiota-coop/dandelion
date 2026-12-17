@@ -1,0 +1,9 @@
+de:
+  accounts:
+    requested_sign_in_code:
+      title: Anmelden
+      sent_to_html: Ein Anmeldecode wurde an %{email} gesendet. Bitte prüfen Sie Ihre E-Mail-App und fügen Sie den Code unten ein ✨
+      your_email_address: Ihre E-Mail-Adresse
+      no_code_html: (Wenn Sie innerhalb von 2 Minuten keinen Code erhalten, schreiben Sie bitte an <a href="mailto:%{email}">%{email}</a>.)
+      code: Code
+      submit: Absenden

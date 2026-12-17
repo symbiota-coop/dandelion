@@ -1,0 +1,22 @@
+pt-PT:
+  organisations:
+    _nav:
+      view_html: <i class="bi bi-flag-fill"></i> Ver organização
+      settings_html: <i class="bi bi-gear-fill"></i> Definições
+      followers_html: <i class="bi bi-people-fill"></i> Seguidores <span class="badge text-bg-primary">%{count}</span>
+      events_html: <i class="bi bi-calendar-event"></i> Eventos
+      event_stats_html: <i class="bi bi-bar-chart-line-fill"></i> Estatísticas de eventos
+      create_event_html: <i class="bi bi-plus-square-fill"></i> Criar um evento
+      orders_html: <i class="bi bi-cart-fill"></i> Encomendas
+      discount_codes_html: <i class="bi bi-terminal"></i> Códigos de desconto
+      feedback_html: <i class="bi bi-chat-left-quote"></i> Feedback
+      ical_html: <i class="bi bi-calendar-plus"></i> Sincronização iCal
+      bluesky_html: <i class="bi bi-bluesky"></i> Bluesky/ATProto
+      mailer_html: <i class="bi bi-envelope-fill"></i> Newsletter
+      carousels: Carrosséis
+      tiers: Níveis
+      welcome_emails: Emails de boas-vindas
+      bans: Banimentos
+      audience_stats: Estatísticas do público
+      contribute: Contribuir
+      delete: Eliminar organização

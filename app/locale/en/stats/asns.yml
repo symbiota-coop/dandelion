@@ -1,0 +1,32 @@
+en:
+  stats:
+    asns:
+      title: Suspicious ASNs
+      last_hours:
+        one: "Last %{count} hour"
+        other: "Last %{count} hours"
+      detection_html: "%{window_length}h window, listed from %{listed_from}&times;, threshold %{threshold}&times; baseline (AS%{baseline_asn})"
+      blocked_when_html: "Blocked when bot % beats the country's bot % divided by &times; threshold (at least %{floor}%)"
+      window_cet: Window (CET)
+      rule: Rule
+      baseline: Baseline
+      asn: ASN
+      country: Country
+      bot_pct: "Bot %"
+      count: Count
+      times_baseline_html: "&times; baseline"
+      times_threshold_html: "&times; threshold"
+      blocked_over: Blocked over
+      window_title_html: "%{window_length}-hour window, listed from %{listed_from}&times;, threshold %{threshold}&times; baseline"
+      never: never
+      unblock: Unblock
+      block: Block
+      mark_legit: Mark as legit
+      none_above_threshold:
+        one: "No ASNs above threshold in the last %{count} hour"
+        other: "No ASNs above threshold in the last %{count} hours"
+      blocked_asns: Blocked ASNs
+      no_blocked: No blocked ASNs
+      rule_fetch_failed: Could not fetch rule from Cloudflare API.
+      legit_asns: Legit ASNs
+      remove_from_legit: Remove from legit

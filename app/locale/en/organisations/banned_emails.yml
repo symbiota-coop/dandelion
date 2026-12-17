@@ -1,0 +1,4 @@
+en:
+  organisations:
+    banned_emails:
+      intro: Prevent the following email addresses from purchasing tickets to your events. One email address per line.

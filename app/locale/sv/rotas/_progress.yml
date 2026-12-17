@@ -1,0 +1,6 @@
+sv:
+  rotas:
+    _progress:
+      filled:
+        one: "%{done}/%{count} pass bemannat"
+        other: "%{done}/%{count} pass bemannade"

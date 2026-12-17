@@ -1,0 +1,5 @@
+pt-PT:
+  events:
+    _feedback:
+      events_of: Feedback sobre os eventos de %{name}
+      facilitator_events: Feedback sobre os eventos de %{name}

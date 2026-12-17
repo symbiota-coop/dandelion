@@ -1,0 +1,9 @@
+fr:
+  event_feedbacks:
+    _average_rating:
+      from_ratings:
+        one: sur %{count} note
+        other: sur %{count} notes
+      across_events:
+        one: sur %{count} événement
+        other: sur %{count} événements

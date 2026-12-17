@@ -1,0 +1,11 @@
+es:
+  events:
+    tickets:
+      search_tickets: Buscar entradas
+      complete: Completadas
+      incomplete: Incompletas
+      discounted: Con descuento
+      deleted: Eliminadas
+      create_a_ticket: Crear una entrada
+      create_a_ticket_title: Crear una entrada
+      view_answers_html: Consulta las respuestas a las preguntas de la reserva en la página de <a href="%{path}">Pedidos</a>

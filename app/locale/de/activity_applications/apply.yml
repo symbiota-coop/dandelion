@@ -1,0 +1,8 @@
+de:
+  activity_applications:
+    apply:
+      preview: Vorschau des Bewerbungsformulars (Sie sind bereits Mitglied von %{activity})
+      thanks_html: Danke für Ihre Bewerbung bei <a href="%{path}">%{name}</a>
+      get_back: Wir melden uns so bald wie möglich bei Ihnen!
+      title_html: Bei <a href="%{path}">%{name}</a> bewerben
+      apply: Bewerben

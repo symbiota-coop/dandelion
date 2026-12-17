@@ -1,0 +1,17 @@
+fr:
+  stats:
+    organisations:
+      events_between: Événements entre le
+      and: et le
+      sold: "%{organisations} ont vendu %{tickets} pour une valeur de %{total}"
+      organisations_count:
+        one: "%{count} organisation"
+        other: "%{count} organisations"
+      tickets_count:
+        one: "%{count} billet"
+        other: "%{count} billets"
+      top_listed: Les %{count} premières organisations sont listées
+      value: Valeur
+      created_at: Créée le
+      suggested_contribution: Contribution suggérée
+      auto_top_up: Rechargement automatique

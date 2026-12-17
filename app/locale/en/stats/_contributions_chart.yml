@@ -1,0 +1,7 @@
+en:
+  stats:
+    _contributions_chart:
+      projected_remainder: Projected remainder
+      monthly_total: Monthly total
+      projected_total: Projected total
+      three_month_average: 3-month average

@@ -1,0 +1,9 @@
+de:
+  activity_applications:
+    _status:
+      accepted: Angenommen
+      rejected_contacted: Abgelehnt, benachrichtigt
+      rejected_to_contact: Abgelehnt, zu benachrichtigen
+      to_interview: Zum Gespräch einladen
+      on_hold: Zurückgestellt
+      pending: Ausstehend

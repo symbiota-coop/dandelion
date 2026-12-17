@@ -1,0 +1,8 @@
+sv:
+  purchase:
+    _terms_and_conditions:
+      title: Villkor
+      agree: Jag godkänner villkoren
+      by_proceeding_html: "Genom att fortsätta godkänner du också Dandelions <a target=\"_blank\" href=\"/terms\">villkor</a> och förstår att det här evenemanget arrangeras av %{responsible}, som tar det ekonomiska och juridiska ansvaret för evenemanget."
+      by_proceeding_with_url_html: "Genom att fortsätta godkänner du villkoren för <a target=\"_blank\" href=\"/terms\">Dandelion</a> och <a href=\"%{url}\" target=\"_blank\">%{organisation}</a> och förstår att det här evenemanget arrangeras av %{responsible}, som tar det ekonomiska och juridiska ansvaret för evenemanget."
+      by_proceeding_default_html: "Genom att fortsätta godkänner du Dandelions <a target=\"_blank\" href=\"/terms\">villkor</a> och förstår att det här evenemanget arrangeras av %{responsible}, som tar det ekonomiska och juridiska ansvaret för evenemanget."

@@ -1,0 +1,7 @@
+pt-PT:
+  accounts:
+    _add:
+      search_accounts: Pesquisar contas
+      add: Adicionar %{role}
+      remove: Remover %{role}
+      confirm_remove: Tem a certeza de que quer remover este %{role}?

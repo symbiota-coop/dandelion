@@ -1,0 +1,15 @@
+en:
+  stats:
+    _github_actions:
+      major: Major
+      minor: Minor
+      patch: Patch
+      release_date: Release date
+      latest_release_date: Latest release date
+      action: Action
+      stars: Stars
+      used_in: Used in
+      versions_tooltip: Pinned to %{versions} in different files
+      versions_badge:
+        one: "%{count} version"
+        other: "%{count} versions"

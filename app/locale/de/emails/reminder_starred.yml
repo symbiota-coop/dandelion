@@ -1,0 +1,8 @@
+de:
+  emails:
+    reminder_starred:
+      reminder_about: Erinnerung an
+      starred_html: "Zur Erinnerung: Ihre markierte Veranstaltung <a href=\"%{url}\">%{event}</a> findet in einer Woche statt."
+      best_wishes: Beste Grüße
+      signature: Dandelion
+      opt_out: Erinnerungen abbestellen

@@ -1,0 +1,6 @@
+es:
+  activity_applications:
+    _application_form_preview:
+      full_name: Nombre completo
+      photo: Foto
+      date_of_birth: Fecha de nacimiento

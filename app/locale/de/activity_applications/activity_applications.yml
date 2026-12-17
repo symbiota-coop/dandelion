@@ -1,0 +1,24 @@
+de:
+  activity_applications:
+    activity_applications:
+      applications_between: Bewerbungen zwischen
+      and: und
+      name_email: Name/E-Mail
+      genders:
+        all: Alle
+        woman: Frau
+        man: Mann
+        other: Andere
+      status: Status
+      all: Alle
+      name_with_count: "%{name} (%{number})"
+      processed_by: Bearbeitet von
+      min_word_count: Mindestwortzahl
+      max_word_count: Höchstwortzahl
+      photo: Foto
+      application_date: Bewerbungsdatum
+      word_count: Wortzahl
+      download_csv: CSV herunterladen
+      show_map: Karte anzeigen
+      via: über %{via}
+      statused: von %{name} am %{date}

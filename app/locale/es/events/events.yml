@@ -1,0 +1,8 @@
+es:
+  events:
+    events:
+      list_an_event: Publicar un evento
+      want_to_list_html: ¿Quieres publicar un evento? Primero tendrás que <a href="/o/new">crear una organización</a>
+      create_under: Crear un evento en
+      or_create_organisation_html: o <a href="/o/new">crear una nueva organización</a>
+      view_your_events: Ver tus eventos próximos y pasados

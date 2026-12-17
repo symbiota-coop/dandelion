@@ -1,0 +1,5 @@
+es:
+  accounts:
+    _buttons:
+      view_full_profile: Ver perfil completo
+      message: Mensaje

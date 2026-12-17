@@ -1,0 +1,4 @@
+sv:
+  organisations:
+    credit_balance:
+      heading_html: <a href="/u/%{username}">%{name}s</a> tillgodohavande hos %{organisation}

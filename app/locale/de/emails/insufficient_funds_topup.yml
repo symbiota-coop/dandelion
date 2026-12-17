@@ -1,0 +1,6 @@
+de:
+  emails:
+    insufficient_funds_topup:
+      declined: Wir haben versucht, den Beitrag für %{organisation} automatisch mit Ihrer gespeicherten Karte aufzustocken, aber die Zahlung wurde abgelehnt, weil die Karte nicht gedeckt war.
+      retry_html: Wir versuchen es morgen erneut, falls es sich um ein vorübergehendes Problem handelt. Sie können auch <a href="%{url}">Ihre Beitragsseite besuchen</a>, um Ihre Zahlungsmethode zu aktualisieren.
+      thanks: Danke, dass Sie Dandelion unterstützen!

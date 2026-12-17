@@ -1,0 +1,24 @@
+en:
+  activity_applications:
+    activity_applications:
+      applications_between: Applications between
+      and: and
+      name_email: Name/email
+      genders:
+        all: All
+        woman: Woman
+        man: Man
+        other: Other
+      status: Status
+      all: All
+      name_with_count: "%{name} (%{number})"
+      processed_by: Processed by
+      min_word_count: Min word count
+      max_word_count: Max word count
+      photo: Photo
+      application_date: Application date
+      word_count: Word count
+      download_csv: Download CSV
+      show_map: Show map
+      via: via %{via}
+      statused: by %{name} on %{date}

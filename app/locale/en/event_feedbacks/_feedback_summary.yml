@@ -1,0 +1,13 @@
+en:
+  event_feedbacks:
+    _feedback_summary:
+      ai_generated_summary: AI-generated summary ✨
+      generating: Generating feedback summary…
+      failed: Couldn't generate a feedback summary ·
+      try_again: Try again
+      refresh_summary: Refresh feedback summary
+      last_updated_html: Last updated %{time} ·
+      refresh: Refresh
+      refresh_again: Refresh again in %{time}
+      remove_confirm: Are you sure you want to remove this feedback summary?
+      remove: Remove

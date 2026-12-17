@@ -1,0 +1,8 @@
+pt-PT:
+  layouts:
+    application:
+      happy_sabbat: Feliz %{name}!
+      until_sabbat: "Faltam %{distance} para %{name}"
+      dandelion: Dandelion
+      menu: Menu
+      collapse_sidebar: Recolher ou expandir a barra lateral

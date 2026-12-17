@@ -1,0 +1,8 @@
+es:
+  root:
+    _feedback:
+      title: Danos tu opinión sobre Dandelion
+      thanks: ¡Gracias por tu opinión!
+      placeholder: Envía tus ideas, elogios, sugerencias o informa de un problema
+      record_voice_note: Grabar una nota de voz
+      send: Enviar opinión

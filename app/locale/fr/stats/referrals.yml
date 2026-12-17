@@ -1,0 +1,10 @@
+fr:
+  stats:
+    referrals:
+      title: Parrainages
+      referrer: Parrain
+      referred: Parrainé
+      revenue: Revenus
+      reward: Récompense
+      claimed_by_html: "Réclamé par %{link}"
+      claimable: Réclamable

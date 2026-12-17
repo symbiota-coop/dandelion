@@ -1,0 +1,5 @@
+fr:
+  events:
+    ticket_types:
+      ticket_type: Type de billet
+      photos: Photos

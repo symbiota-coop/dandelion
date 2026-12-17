@@ -1,0 +1,10 @@
+es:
+  emails:
+    comment:
+      reply_above: Responde por encima de esta línea
+      attached_image: Imagen adjunta
+      wrote: "El %{date}, %{name} escribió:"
+      continue_html: Para continuar la conversación, <a href="%{url}">consulta la publicación</a> o responde a este email.
+      unsubscribe_post: Darte de baja de esta publicación
+      unsubscribe_team: Darte de baja de este equipo
+      unsubscribe_gathering: Darte de baja de este encuentro

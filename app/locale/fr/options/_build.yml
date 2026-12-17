@@ -1,0 +1,4 @@
+fr:
+  options:
+    _build:
+      admin_only_paid: Seuls les administrateurs peuvent ajouter des options payantes

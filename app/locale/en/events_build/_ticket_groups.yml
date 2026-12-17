@@ -1,0 +1,6 @@
+en:
+  events_build:
+    _ticket_groups:
+      ticket_groups: Ticket groups
+      add: Add ticket group
+      save_first: Save the event to add tickets to these ticket groups.

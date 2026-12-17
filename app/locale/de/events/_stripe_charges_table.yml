@@ -1,0 +1,16 @@
+de:
+  events:
+    _stripe_charges_table:
+      charge_id: Zahlungs-ID
+      original_amount: Ursprünglicher Betrag
+      paid_to_revenue_sharer: An Umsatzbeteiligte ausgezahlt
+      application_fee: Anwendungsgebühr
+      balance: Saldo
+      order: Bestellung
+      created_at: Erstellt am
+      deleted_account: (gelöschtes Konto)
+      deleted_account_plain: (gelöschtes Konto)
+      refunded: Erstattet
+      partial_refund: Teilerstattung
+      order_on: "%{name} am %{date}"
+      transferred: Übertragen

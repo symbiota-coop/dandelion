@@ -1,0 +1,6 @@
+en:
+  accounts:
+    confirm_provider:
+      confirm_html: Connect the %{provider} account <strong>%{nickname}</strong> to your Dandelion account (%{email})? Anyone who can sign in to that %{provider} account will be able to sign in to your Dandelion account.
+      connect: Connect
+      cancel: Cancel

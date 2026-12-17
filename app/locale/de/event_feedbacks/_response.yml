@@ -1,0 +1,7 @@
+de:
+  event_feedbacks:
+    _response:
+      respond: Antworten
+      placeholder: "Öffentliche Antwort von %{name} auf dieses Feedback"
+      organiser: Der Veranstalter
+      send: Senden

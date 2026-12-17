@@ -1,0 +1,30 @@
+en:
+  events:
+    _nav:
+      view_deleted_event: View deleted event
+      view_event: View event
+      stats: Stats
+      edit_event: Edit event
+      cancel_or_delete_event: Cancel or delete event
+      duplicate_event: Duplicate event
+      duplicate_confirm: Are you sure you want to duplicate the event?
+      discount_codes: Discount codes
+      discount_codes_html: Discount codes <span class="badge text-bg-primary">%{number}</span>
+      orders_html: Orders <span class="badge text-bg-primary">%{number}</span>
+      tickets_html: Tickets <span class="badge text-bg-primary">%{number}</span>
+      donations_html: Donations <span class="badge text-bg-primary">%{number}</span>
+      boosts: Boosts
+      boosts_html: Boosts <span class="badge text-bg-primary">%{number}</span>
+      payments_html: Payments <span class="badge text-bg-primary">%{number}</span>
+      waitlist_html: Waitlist <span class="badge text-bg-primary">%{number}</span>
+      ticket_type_waitlists_html: Ticket type waitlists <span class="badge text-bg-primary">%{number}</span>
+      feedback_html: Feedback <span class="badge text-bg-primary">%{number}</span>
+      ticket_type_photos: Ticket type photos
+      co_host_settings: Co-host settings
+      preview_confirmation_email: Preview confirmation email
+      preview_reminder_email: Preview reminder email
+      preview_feedback_request_email: Preview feedback request email
+      stripe_report: Stripe report
+      audience_stats: Audience stats
+      check_in_scanner: Check-in scanner
+      mailer: Mailer

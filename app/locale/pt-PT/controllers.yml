@@ -1,0 +1,261 @@
+pt-PT:
+  controllers:
+    accounts:
+      confirm_email_sent: Clique na ligação do email para confirmar o seu endereço de email.
+      confirmation_link_invalid: Essa ligação de confirmação não é válida. Peça uma nova.
+      already_confirmed: O seu endereço de email já está confirmado.
+      email_confirmed: O seu endereço de email foi confirmado.
+      sign_in_with_ethereum: Iniciar sessão com Ethereum
+      no_account_for_email: Não existe nenhuma conta registada com esse endereço de email.
+      sign_out_question: Terminar sessão no Dandelion neste navegador?
+      sign_out_button: Terminar sessão
+      oops: Ops.
+      errors_prevented_save: Alguns erros impediram que a conta fosse guardada.
+      change_password_code: "Para alterar a sua palavra-passe, introduza o código abaixo."
+      password_not_changed_code: "A sua palavra-passe não foi alterada: introduza o código abaixo e altere-a novamente."
+      enter_new_password: Introduza uma nova palavra-passe.
+      passwords_mismatch: As palavras-passe não coincidem.
+      password_changed: A sua palavra-passe foi alterada e a sessão nos outros navegadores foi terminada.
+      password_not_changed: "A sua palavra-passe não foi alterada: %{errors}."
+      other_browsers_not_signed_out_code: "A sessão nos seus outros navegadores não foi terminada: introduza o código abaixo e termine-a novamente."
+      other_browsers_signed_out: A sessão nos seus outros navegadores foi terminada.
+      see_keys_code: Para ver as suas chaves de API e de calendário, introduza o código abaixo.
+      api_key_not_replaced_code: "A sua chave de API não foi substituída: introduza o código abaixo e substitua-a novamente."
+      api_key_replaced: A sua chave de API foi substituída. Tudo o que utilizava a antiga, como o Zapier ou um assistente de IA, precisa da nova.
+      calendar_key_not_replaced_code: "A sua chave de calendário não foi substituída: introduza o código abaixo e substitua-a novamente."
+      calendar_key_replaced: A sua chave de calendário foi substituída. Os calendários subscritos nos seus feeds têm de ser subscritos novamente.
+      change_email_code: Para alterar o seu email, introduza o código abaixo.
+      email_not_changed_code: "O seu email não foi alterado: introduza o código abaixo e altere-o novamente."
+      already_your_email: Esse já é o seu email.
+      email_changed: O seu email foi alterado. Clique na ligação do email que enviámos para confirmar o seu novo endereço de email.
+      email_not_changed: "O seu email não foi alterado: %{errors}."
+      delete_account_code: Para eliminar a sua conta, introduza o código abaixo.
+      preferences_saved: As suas preferências foram guardadas.
+      awesome: Excelente!
+      account_updated: A sua conta foi atualizada com sucesso.
+      feedback_summary_once_per_day: O resumo do feedback só pode ser atualizado uma vez por dia
+      feedback_summary_removed: Resumo do feedback removido.
+      profile_private: Esse perfil é privado
+      disconnect_code: "Nada foi desligado: introduza o código abaixo e desligue novamente."
+      disconnected: Desligado!
+      disconnect_failed: Não foi possível desligar.
+      account_not_deleted_code: "A sua conta não foi eliminada: introduza o código abaixo e elimine-a novamente."
+      account_not_deleted: A sua conta não foi eliminada
+      account_deleted: A sua conta foi eliminada
+      email_mismatch: O email que introduziu não corresponde ao email desta conta
+    accounts_pay:
+      description: Contribuição para o Dandelion
+    activities:
+      feedback_summary_once_per_day: O resumo do feedback só pode ser atualizado uma vez por dia
+      feedback_summary_removed: Resumo do feedback removido.
+      unsubscribe_question: Tem a certeza de que quer cancelar a subscrição de %{email} na atividade %{activity} de %{organisation}?
+      unsubscribe_button: Sim, cancelar subscrição
+    activity_applications:
+      problem_saving: Ocorreu um problema ao guardar a candidatura
+      already_part: Já faz parte dessa atividade
+      csv_emailed: Receberá o CSV por email dentro de instantes.
+    auth:
+      too_many_wrong_passwords: Demasiadas palavras-passe incorretas.
+      try_again_in: Pode tentar novamente a sua palavra-passe dentro de %{wait} ou obter já um código de início de sessão por email.
+      hmm: Hmm.
+      problem_signing_in: Ocorreu um problema ao iniciar a sua sessão.
+      already_connected: Alguém já está ligado a essa conta!
+      connect_code: "Para ligar %{provider}, introduza o código abaixo e ligue novamente."
+      signed_in: Sessão iniciada!
+      not_connected_address_html: O endereço %{provider} <strong>%{identity}</strong> ainda não está ligado a uma conta Dandelion. Vamos criar uma nova conta Dandelion para si!
+      not_connected_account_html: A conta %{provider} <strong>%{identity}</strong> ainda não está ligada a uma conta Dandelion. Vamos criar uma nova conta Dandelion para si!
+      connect_account_code: Para ligar uma conta, introduza o código abaixo e ligue-a novamente.
+      connected: Ligado!
+      error_connecting: Ocorreu um erro ao ligar a conta
+    carousels:
+      saved: O carrossel foi guardado.
+    comments:
+      unsubscribe_question: Deixar de enviar emails para %{email} sobre respostas a esta publicação?
+      unsubscribe_button: Cancelar subscrição
+      unsubscribed: Cancelou a subscrição da publicação
+    daily:
+      title: "%{name} Daily"
+    discount_codes:
+      saved: O código de desconto foi guardado.
+    docs:
+      ask_title: Pergunte ao DeepWiki
+      integrations_name: Zapier & MCP
+      page_title: "%{name} · Documentação"
+    event_boosts:
+      line_item_name: Destaque do evento %{name}
+      line_item_description: "%{hours}h a %{amount}/h, a partir de %{start_time}"
+      error_creating: Ocorreu um erro ao criar o destaque.
+    event_feedbacks:
+      intro_event: Com base no feedback sobre este evento, eis até 5 possíveis áreas a melhorar
+      intro_facilitator: Com base no feedback do último ano, eis até 5 possíveis áreas a melhorar
+      title_for_account: Feedback sobre %{event} para %{account}
+      title: Feedback sobre %{event}
+      thanks: Obrigado pelo seu feedback!
+    events:
+      my_calendar_name: Os meus eventos Dandelion
+      no_permission_create: Não tem permissão para criar eventos nesta organização
+      error_saving: Ocorreu um erro ao guardar o evento
+      on_demand: A pedido
+      unsubscribe_discussion_question: Deixar de enviar emails sobre a discussão de %{name}?
+      unsubscribe_button: Cancelar subscrição
+      unsubscribe_this_discussion_question: Deixar de enviar emails sobre esta discussão?
+      unsubscribed_from_discussion_of: Cancelou a subscrição da discussão de %{name}
+      unsubscribed_from_discussion: Cancelou a subscrição da discussão
+    events_admin:
+      saved: O evento foi guardado.
+      error_saving: Ocorreu um erro ao guardar o evento.
+      cancelled: O evento foi cancelado.
+      deleted: O evento foi eliminado.
+      error_saving_cohost: Ocorreu um erro ao guardar o coanfitrião.
+      feedback_email_resent: O email de feedback foi reenviado.
+      feedback_emails_sending: Os emails de feedback estão a ser enviados a todos os participantes elegíveis.
+    app:
+      adjectives:
+        - "com alma"
+        - "regenerativos"
+        - "metamodernos"
+        - "participativos"
+        - "conscientes"
+        - "transformadores"
+        - "holísticos"
+        - "éticos"
+      og_desc: Encontre e organize eventos %{adjectives} e encontros cocriados
+      upload_images_only: Só é possível carregar imagens
+      upload_failed: Falha no carregamento
+      referral_claimed: O seu pedido de recompensa por recomendação foi submetido e entraremos em contacto em breve.
+      csv_too_big: "Esse CSV excede 5 MB: divida-o em ficheiros mais pequenos"
+      features_title: Funcionalidades
+      luma_title: Dandelion vs Luma
+      luma_og_desc: Eis por que razão os organizadores estão a escolher uma alternativa sem taxas, gerida em cooperativa e com um sistema de reputação transparente
+    gatherings:
+      create_error: Alguns erros impediram a criação do encontro
+      saved: O encontro foi guardado.
+      save_error: Alguns erros impediram que o encontro fosse guardado
+      deleted: O encontro foi eliminado
+      unsubscribe_confirm: Deixar de enviar emails de %{gathering} para %{email}?
+      unsubscribe_button: Cancelar subscrição
+      unsubscribed: "%{email} deixará de receber emails de %{gathering}"
+      choices_saved: As suas escolhas foram guardadas
+      copy_needs_other_gathering: Tem de ser administrador de outro encontro para copiar para esse encontro.
+      copy_choose_gathering: Escolha um encontro de que seja administrador.
+    icons:
+      invalid_date: Formato de mês ou dia inválido
+    inventory:
+      item_save_error_html: <strong>Ops.</strong> Alguns erros impediram que o item fosse guardado.
+      inventory_item_save_error_html: <strong>Ops.</strong> Alguns erros impediram que o item de inventário fosse guardado.
+    library:
+      books_title: Livros
+      films_title: Filmes
+    local_groups:
+      unsubscribe_confirm: Tem a certeza de que quer cancelar a subscrição de %{email} no grupo local %{local_group} de %{organisation}?
+      unsubscribe_button: Sim, cancelar subscrição
+    mapplications:
+      og_desc: "%{gathering} está a ser cocriado no Dandelion"
+      account_save_error_html: <strong>Ops.</strong> Alguns erros impediram que a conta fosse guardada.
+      already_member: Já faz parte desse encontro
+      already_applied: Já se candidatou a esse encontro
+      save_error: Ocorreu um problema ao guardar a candidatura
+    members:
+      og_desc: "%{gathering} está a ser cocriado no Dandelion"
+      sign_in: Inicie sessão para continuar
+      account_save_error_html: <strong>Ops.</strong> Alguns erros impediram que a conta fosse guardada.
+      already_member: Já faz parte desse encontro
+      only_admin: "É o único administrador de %{gathering}: nomeie outro administrador antes de sair"
+      left: Saiu de %{gathering}
+      out_of_invitations: Esgotou os seus convites
+      already_a_member: Essa pessoa já é membro do encontro
+      needs_another_admin_unadmin: O encontro precisa de outro administrador antes de o seu único administrador deixar de o ser
+      needs_another_admin_remove: O encontro precisa de outro administrador antes de o seu único administrador poder ser removido
+    messages:
+      cant_message_yourself: Não pode enviar mensagens a si próprio
+    options:
+      option_save_error_html: <strong>Ops.</strong> Alguns erros impediram que a opção fosse guardada.
+      optionship_save_error_html: <strong>Ops.</strong> Alguns erros impediram que a associação à opção fosse guardada.
+    orders:
+      confirmation_title: Confirmação da encomenda para %{event}
+      resale_pending: Alguém está a comprar o lugar deste bilhete, pelo que não pode ser retirado da revenda
+    orders_admin:
+      tickets_resent: Os bilhetes da encomenda foram reenviados.
+      order_buyer_deleted: O comprador da encomenda eliminou a sua conta, pelo que não há ninguém a quem enviar os bilhetes.
+      transferred: A encomenda foi transferida.
+      ticket_resent: O bilhete foi reenviado.
+      ticket_buyer_deleted: O comprador do bilhete eliminou a sua conta, pelo que não há ninguém a quem enviar o bilhete.
+      ticket_updated: O bilhete foi atualizado.
+      ticket_update_error: Ocorreu um erro ao atualizar o bilhete.
+      change_ticket_title: Alterar nome ou email
+    organisations:
+      save_error: Ocorreu um erro ao guardar a organização.
+      featured: Em destaque
+      unsubscribe_confirm: Tem a certeza de que quer cancelar a subscrição de %{email} em %{organisation}?
+      unsubscribe_button: Sim, cancelar subscrição
+      unsubscribed: "A subscrição de %{email} em %{organisation} foi cancelada."
+    organisations_admin:
+      saved: A organização foi guardada.
+      save_error: Ocorreu um erro ao guardar a organização.
+      deleted: A organização foi eliminada
+      name_mismatch: O nome que introduziu não corresponde ao nome da organização
+      settings_saved: As suas definições foram guardadas.
+      settings_error: Ocorreu um erro ao guardar as suas definições.
+      ical_feeds_saved: Os seus feeds iCal foram guardados e serão sincronizados em segundo plano.
+      ical_settings_saved: As definições do seu feed iCal foram guardadas.
+      already_following: Essa pessoa já segue a organização
+      tier_error: Ocorreu um erro ao guardar o nível.
+      csv_coming: Receberá o CSV por email dentro de instantes.
+      followers_importing: Os seguidores serão adicionados em breve. Atualize a página para ver o progresso.
+      feedback_summary_once_per_day: O resumo do feedback só pode ser atualizado uma vez por dia
+      feedback_summary_removed: Resumo do feedback removido.
+    organisations_atproto:
+      connected: Ligado ao Bluesky/ATProto!
+      invalid_credentials: Credenciais do Bluesky/ATProto inválidas. Verifique o seu identificador e a palavra-passe da aplicação.
+      disconnected: Desligado do Bluesky/ATProto
+    organisations_pay:
+      contribution_description: Contribuição para o Dandelion
+    organisations_stripe_connect:
+      security_check_failed: A ligação ao Stripe falhou a verificação de segurança. Tente novamente.
+      cancelled: A ligação ao Stripe foi cancelada
+      connected: Ligado!
+      organisation_error: Ocorreu um erro ao ligar a sua organização
+      connected_to: Ligado a %{organisation}!
+      account_error: Ocorreu um erro ao ligar a sua conta
+    pmails:
+      saved: A newsletter foi guardada. Pré-visualize e envie com os botões abaixo.
+      duplicated: A newsletter foi duplicada.
+      test_sent: Teste enviado.
+      already_sent: Esta newsletter já foi enviada.
+      sent: Enviada!
+      scheduled: Agendada!
+      choose_send_time: Escolha uma data e hora para enviar mais tarde.
+    pmails_public:
+      there: participante
+      view_your_profile: Ver o seu perfil
+    private_sessions:
+      index_title: Sessões privadas
+      offer_title: Oferecer uma sessão privada
+      created: A sessão privada foi criada.
+      save_error: Ocorreu um erro ao guardar a sessão privada
+      edit_title: Editar %{title}
+      edit_modal_title: Editar sessão privada
+      saved: A sessão privada foi guardada.
+      sign_in_to_vouch: Registe-se ou inicie sessão para recomendar esta sessão
+      vouched: Obrigado pela sua recomendação.
+      testimonial_saved: O seu testemunho foi guardado.
+      vouch_error: "Não foi possível guardar a sua recomendação: %{errors}"
+      vouch_removed: A sua recomendação foi removida.
+      deleted: A sessão privada foi eliminada.
+    rotas:
+      rota_save_error_html: <strong>Ops.</strong> Alguns erros impediram que a escala fosse guardada.
+      slot_save_error_html: <strong>Ops.</strong> Alguns erros impediram que o horário fosse guardado.
+      shift_save_error: Ocorreu um erro ao guardar o turno
+    rpayments:
+      save_error: Ocorreu um erro ao guardar o pagamento
+      edit_title: Editar pagamento
+    teams:
+      teamship_save_error_html: <strong>Ops.</strong> Alguns erros impediram que a participação na equipa fosse guardada.
+      subscribed: Passará a receber notificações por email de novas publicações em %{team}
+      unsubscribe_confirm: Deixar de enviar emails sobre %{team} para %{email}?
+      unsubscribe_button: Cancelar subscrição
+      unsubscribed: OK! Deixará de receber emails sobre %{team}
+    timetables:
+      timetable_save_error_html: <strong>Ops.</strong> Alguns erros impediram que o horário fosse guardado.
+      tactivity_create_error: Ocorreu um erro ao criar a atividade do horário
+      tactivity_save_error: Ocorreu um erro ao guardar a atividade do horário

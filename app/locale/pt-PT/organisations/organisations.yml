@@ -1,0 +1,14 @@
+pt-PT:
+  organisations:
+    organisations:
+      create: Criar uma organização
+      following: A seguir
+      admin: Administrador
+      search_organisations: Pesquisar organizações
+      blocks: Blocos
+      network: Rede
+      most_followers: Mais seguidores
+      most_recent: Criadas mais recentemente
+      network_help: Tamanho do nó ~ número de seguidores, peso da ligação ~ número de seguidores em comum.
+      not_following_html: Ainda não segue nenhuma organização. <a href="/organisations">Explorar todas as organizações</a>
+      not_admin_html: Não é administrador de nenhuma organização. <a href="/o/new">Criar uma organização</a>

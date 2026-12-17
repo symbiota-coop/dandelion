@@ -1,0 +1,9 @@
+es:
+  event_feedbacks:
+    _average_rating:
+      from_ratings:
+        one: de %{count} valoración
+        other: de %{count} valoraciones
+      across_events:
+        one: en %{count} evento
+        other: en %{count} eventos

@@ -1,0 +1,4 @@
+sv:
+  gatherings:
+    _membership_modal:
+      title_html: <a href="/u/%{username}">%{name}</a> i %{gathering}

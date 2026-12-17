@@ -1,0 +1,9 @@
+sv:
+  timetables:
+    _timetable:
+      unscheduled: Ej schemalagda
+      scheduled: Schemalagda
+      delete_space: Ta bort den här lokalen?
+      delete_slot: Ta bort den här tidsluckan?
+      new_space: Ny lokal
+      new_slot: Ny tidslucka

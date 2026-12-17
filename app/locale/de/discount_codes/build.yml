@@ -1,0 +1,5 @@
+de:
+  discount_codes:
+    build:
+      unlimited: Unbegrenzt
+      or_html: "&mdash; oder &mdash;"

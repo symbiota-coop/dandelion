@@ -1,0 +1,4 @@
+sv:
+  emails:
+    ticket_email_update:
+      body_html: 'Bara så att du vet: %{name} (<a href="mailto:%{email}">%{email}</a>) har uppdaterat e-postadressen för en biljett till evenemanget <a href="%{event_url}">%{event_name}</a>. Den nya e-postadressen är <a href="mailto:%{new_email}">%{new_email}</a>.'

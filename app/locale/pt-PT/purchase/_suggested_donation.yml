@@ -1,0 +1,12 @@
+pt-PT:
+  purchase:
+    _suggested_donation:
+      add_to_dandelion: Adicionar um donativo ao Dandelion
+      modal_title: Pode incluir um donativo de %{amount}?
+      about_dandelion: O Dandelion faz parte de uma cooperativa de trabalhadores sem fins lucrativos. Não cobramos taxas de plataforma e contamos, em vez disso, com a generosidade de pessoas como si.
+      small_donation: Pode incluir um pequeno donativo para nos ajudar a manter a plataforma a funcionar?
+      donate_nothing: Não doar nada
+      donate_another: Doar outro valor
+      donate_amount: Doar %{amount}
+      add_to: Adicionar um donativo a %{name}
+      minimum: "(mínimo %{amount})"

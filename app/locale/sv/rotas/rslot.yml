@@ -1,0 +1,4 @@
+sv:
+  rotas:
+    rslot:
+      return_to: schema

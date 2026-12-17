@@ -1,0 +1,11 @@
+pt-PT:
+  events:
+    tickets:
+      search_tickets: Pesquisar bilhetes
+      complete: Concluídos
+      incomplete: Incompletos
+      discounted: Com desconto
+      deleted: Eliminados
+      create_a_ticket: Criar um bilhete
+      create_a_ticket_title: Criar um bilhete
+      view_answers_html: Veja as respostas às perguntas de reserva na página de <a href="%{path}">Encomendas</a>

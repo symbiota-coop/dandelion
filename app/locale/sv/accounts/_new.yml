@@ -1,0 +1,6 @@
+sv:
+  accounts:
+    _new:
+      sign_in: Redan medlem? Logga in
+      sign_up_with: Registrera dig med
+      confirm_not_robot: "Bekräfta att du inte är en robot"

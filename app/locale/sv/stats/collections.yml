@@ -1,0 +1,21 @@
+sv:
+  stats:
+    collections:
+      title: Collections
+      description: "Databasens collections, de som tar mest plats på disk först. En collection som ingen modell använder är en kvarleva från en som inte finns längre, och kan tas bort när ingenting behöver dess data."
+      collections:
+        one: "%{count} collection"
+        other: "%{count} collections"
+      on_disk: "%{size} på disk"
+      of_indexes: "%{size} index"
+      every_has_model: Varje collection har en modell
+      without_model:
+        one: "%{count} collection utan modell"
+        other: "%{count} collections utan modell"
+      collection: Collection
+      documents: Dokument
+      data: Data
+      storage: Lagring
+      indexes: Index
+      average_document: Genomsnittligt dokument
+      no_model: Ingen modell

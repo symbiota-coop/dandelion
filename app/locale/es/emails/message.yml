@@ -1,0 +1,6 @@
+es:
+  emails:
+    message:
+      sent_html: "<strong>%{name}</strong> te ha enviado un mensaje a través de Dandelion."
+      view_history: Ver historial de mensajes
+      opt_out: Dejar de recibir notificaciones de mensajes por correo

@@ -1,0 +1,14 @@
+de:
+  activities:
+    activity:
+      preview_application_form: Bewerbungsformular in der Vorschau ansehen
+      admins: Administratoren
+      contact_email: Kontakt-E-Mail
+      website: Website
+      qr_code: QR-Code
+      qr_code_alt: QR-Code
+      apply: Bewerben
+      upcoming_events: Bevorstehende Veranstaltungen
+      no_upcoming_events: Keine bevorstehenden Veranstaltungen
+      past_events: Vergangene Veranstaltungen
+      feedback_on_events: Feedback zu Veranstaltungen von %{name}

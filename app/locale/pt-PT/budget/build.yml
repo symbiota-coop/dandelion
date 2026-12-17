@@ -1,0 +1,5 @@
+pt-PT:
+  budget:
+    build:
+      back: orçamento
+      list_an_expense: Registar uma despesa

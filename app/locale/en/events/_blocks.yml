@@ -1,0 +1,4 @@
+en:
+  events:
+    _blocks:
+      boosted_by_html: Boosted by <a class="text-body-secondary" href="%{path}">%{name}</a>

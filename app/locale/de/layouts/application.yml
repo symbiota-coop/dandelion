@@ -1,0 +1,8 @@
+de:
+  layouts:
+    application:
+      happy_sabbat: Frohes %{name}!
+      until_sabbat: "%{distance} bis %{name}"
+      dandelion: Dandelion
+      menu: Menü
+      collapse_sidebar: Seitenleiste ein- oder ausklappen

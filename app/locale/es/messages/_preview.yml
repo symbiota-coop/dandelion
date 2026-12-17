@@ -1,0 +1,5 @@
+es:
+  messages:
+    _preview:
+      active: Activo hace %{time}
+      never_logged_in: Nunca ha iniciado sesión

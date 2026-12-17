@@ -1,0 +1,12 @@
+sv:
+  emails:
+    first_event:
+      body: |-
+        Hej %recipient.firstname%,
+
+        Grattis till ditt första evenemang på Dandelion! 🎉
+
+        Om du har frågor om plattformen är du varmt välkommen att svara på det här mejlet ☺️
+
+        Allt gott,
+        Stephen och Dandelion-teamet

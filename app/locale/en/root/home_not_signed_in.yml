@@ -1,0 +1,10 @@
+en:
+  root:
+    home_not_signed_in:
+      strapline_html: "Find and host %{word}<br>events and co-created gatherings"
+      learn_html: <a href="/docs/events#creating-an-event">Watch the 1-minute how-to video</a> or <a href="/docs/gatherings">learn more about Gatherings</a>
+      list_an_event: List an event
+      features: Features
+      precise: See precise search options
+      search_placeholder: Search events
+      map_view: Map view

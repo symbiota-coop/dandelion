@@ -1,0 +1,13 @@
+en:
+  purchase:
+    _purchase:
+      select_tickets: Select tickets
+      total: Total
+      credit: Credit
+      balance: Balance
+      register_for_free: Register for free
+      your_details: Your details
+      signed_in_as: Signed in as %{name} (%{email})
+      payment_continues_html: Payment continues in a new tab. If it didn't open, <a target="_blank" rel="noopener">continue to payment</a>.
+      card_error_title: There was an error processing the transaction
+      not_charged: You have not be charged. Please refresh the page to try again.

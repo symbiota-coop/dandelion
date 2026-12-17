@@ -1,0 +1,7 @@
+fr:
+  events:
+    event_feedbacks:
+      from_ratings:
+        one: "/5 sur %{count} note"
+        other: "/5 sur %{count} notes"
+      ai_generated: Généré par IA ✨

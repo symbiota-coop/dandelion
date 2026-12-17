@@ -1,0 +1,4 @@
+es:
+  messages:
+    _bubble:
+      read_html: <b>Leído</b> %{time}

@@ -1,0 +1,11 @@
+pt-PT:
+  stats:
+    delivery:
+      last_24_hours: Últimas 24 horas
+      last_7_days: Últimos 7 dias
+      last_30_days: Últimos 30 dias
+      last_90_days: Últimos 90 dias
+      provider: Fornecedor
+      delivered: Entregues
+      bounce: Devolvidos
+      delivered_percent: Entregues %

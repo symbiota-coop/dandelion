@@ -1,0 +1,7 @@
+sv:
+  local_groups:
+    local_group:
+      group_of_html: '%{name}-grupp i <a href="%{path}">%{organisation}</a>'
+      admins: Administratörer
+      no_upcoming_events: Inga kommande evenemang
+      past_events: Tidigare evenemang

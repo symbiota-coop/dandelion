@@ -1,0 +1,5 @@
+sv:
+  discount_codes:
+    build:
+      unlimited: Obegränsat
+      or_html: "&mdash; eller &mdash;"

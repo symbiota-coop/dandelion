@@ -1,0 +1,5 @@
+en:
+  root:
+    not_found:
+      title: Hmm, we couldn't find that page.
+      try_search_html: Perhaps you'd like to try the <a href="/search">search</a>?

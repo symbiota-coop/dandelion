@@ -1,0 +1,11 @@
+sv:
+  organisations:
+    payments:
+      _stripe:
+        title: Stripe
+        revenue_sharing: Använder intäktsdelning
+        connected_to_account: "Kopplad till %{name}s Stripe-konto"
+        connected_to_stripe: Kopplad till Stripe
+        id: "(id: %{id})"
+        disconnect: Koppla från
+        connect: Koppla Stripe

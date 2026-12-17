@@ -1,0 +1,6 @@
+en:
+  activity_applications:
+    activity_application:
+      back: "%{activity} applications"
+      title_html: <a class="text-body" href="%{account_path}">%{account_name}</a>'s application to <a class="text-body" href="%{activity_path}">%{activity_name}</a>
+      discussion: Discussion

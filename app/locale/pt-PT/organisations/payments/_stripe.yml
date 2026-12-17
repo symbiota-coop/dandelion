@@ -1,0 +1,11 @@
+pt-PT:
+  organisations:
+    payments:
+      _stripe:
+        title: Stripe
+        revenue_sharing: A utilizar partilha de receitas
+        connected_to_account: "Ligado à conta Stripe de %{name}"
+        connected_to_stripe: Ligado ao Stripe
+        id: "(id: %{id})"
+        disconnect: Desligar
+        connect: Ligar o Stripe

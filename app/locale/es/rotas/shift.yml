@@ -1,0 +1,4 @@
+es:
+  rotas:
+    shift:
+      return_to: cuadrante

@@ -1,0 +1,4 @@
+pt-PT:
+  root:
+    _notification_summary:
+      in_circle_html: em <strong>%{name}</strong>

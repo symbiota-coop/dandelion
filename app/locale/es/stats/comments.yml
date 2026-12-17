@@ -1,0 +1,8 @@
+es:
+  stats:
+    comments:
+      title: Comentarios
+      subject: Asunto
+      account: Cuenta
+      comment: Comentario
+      created_at: Creado el
