@@ -3,21 +3,21 @@
   <%= @timetable.name %>
 </h2>
 <div class="d-flex flex-wrap gap-2 mb-3">
-  <a class="btn btn-sm btn-primary" href="javascript:;" data-bs-toggle="modal" data-bs-target="#propose-activity"><i class="bi bi-plus-lg"></i> <%= t('timetables.timetable.propose') %></a>
+  <a class="btn btn-sm btn-primary" href="javascript:;" data-bs-toggle="modal" data-bs-target="#propose-activity"><i class="bi bi-plus-lg"></i> <%= t('.propose') %></a>
   <% if gathering_admin? %>
-    <a class="btn btn-sm btn-outline-primary" href="/g/<%= @gathering.slug %>/timetables/<%= @timetable.id %>/edit"><i class="bi bi-pencil"></i> <%= t('timetables.timetable.edit') %></a>
+    <a class="btn btn-sm btn-outline-primary" href="/g/<%= @gathering.slug %>/timetables/<%= @timetable.id %>/edit"><i class="bi bi-pencil"></i> <%= t('.edit') %></a>
     <% unless @timetable.hide_schedule? %>
-      <a class="btn btn-sm btn-outline-primary" href="javascript:;" onclick="$('#reorder').toggle()"><i class="bi bi-arrow-down-up"></i> <%= t('timetables.timetable.reorder') %></a>
+      <a class="btn btn-sm btn-outline-primary" href="javascript:;" onclick="$('#reorder').toggle()"><i class="bi bi-arrow-down-up"></i> <%= t('.reorder') %></a>
     <% end %>
   <% end %>
 </div>
-<%= partial :form_modal, locals: { id: 'propose-activity', title: t('timetables.timetable.propose'), form: :'timetables/tactivity_form', form_locals: { timetable: @timetable } } %>
+<%= partial :form_modal, locals: { id: 'propose-activity', title: t('.propose'), form: :'timetables/tactivity_form', form_locals: { timetable: @timetable } } %>
 <% if gathering_admin? && !@timetable.hide_schedule? %>
   <%= partial :reorder, locals: {
         grid: 'timetable-grid',
         lists: [
-          { title: t('timetables.timetable.spaces'), url: "/g/#{@gathering.slug}/spaces/order", owner: { timetable_id: @timetable.id.to_s }, ids_param: 'space_ids', items: @timetable.spaces.order('o asc').map { |space| [space.id, space.name] } },
-          { title: t('timetables.timetable.slots'), url: "/g/#{@gathering.slug}/tslots/order", owner: { timetable_id: @timetable.id.to_s }, ids_param: 'tslot_ids', items: @timetable.tslots.order('o asc').map { |tslot| [tslot.id, tslot.name] } }
+          { title: t('.spaces'), url: "/g/#{@gathering.slug}/spaces/order", owner: { timetable_id: @timetable.id.to_s }, ids_param: 'space_ids', items: @timetable.spaces.order('o asc').map { |space| [space.id, space.name] } },
+          { title: t('.slots'), url: "/g/#{@gathering.slug}/tslots/order", owner: { timetable_id: @timetable.id.to_s }, ids_param: 'tslot_ids', items: @timetable.tslots.order('o asc').map { |tslot| [tslot.id, tslot.name] } }
         ]
       } %>
 <% end %>

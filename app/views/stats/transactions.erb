@@ -1,21 +1,21 @@
 <link rel="stylesheet" href="<%= cachebust('/stylesheets/traces.css') %>">
 
-<h2><%= t('stats.transactions.title') %></h2>
-<p class="text-body-secondary"><%= t('stats.transactions.intro') %></p>
+<h2><%= t('.title') %></h2>
+<p class="text-body-secondary"><%= t('.intro') %></p>
 
 <%# A flex row rather than .form-inline, which stacks its fields on phones: this one is short enough to fit %>
 <% form_tag '', method: 'get', class: 'submitOnChange d-flex flex-wrap align-items-center gap-2 mb-3' do %>
   <%= select_tag :percentile, options: %w[p50 p99 p100], selected: @percentile, class: 'form-select w-auto' %>
   <div class="d-flex align-items-center gap-1">
-    <label for="min_s" class="mb-0"><%= t('stats.transactions.over') %></label>
+    <label for="min_s" class="mb-0"><%= t('.over') %></label>
     <%= number_field_tag :min_s, id: 'min_s', class: 'form-control', style: 'width: 4rem', value: @min_s.to_s.delete_suffix('.0'), step: 'any', min: 0, autocomplete: 'off' %>
-    <label for="min_s" class="mb-0"><%= t('stats.transactions.seconds') %></label>
+    <label for="min_s" class="mb-0"><%= t('.seconds') %></label>
   </div>
-  <%= submit_tag t('stats.transactions.filter'), class: 'btn btn-primary' %>
+  <%= submit_tag t('.filter'), class: 'btn btn-primary' %>
 <% end %>
 
 <% if @summaries.empty? %>
-  <p class="text-body-secondary"><%= t('stats.transactions.none', percentile: @percentile, seconds: @min_s.to_s.delete_suffix('.0')) %></p>
+  <p class="text-body-secondary"><%= t('.none', percentile: @percentile, seconds: @min_s.to_s.delete_suffix('.0')) %></p>
 <% else %>
   <%# Search (the search page) comes last, above the searches it makes %>
   <% sections = { 'GET' => [], 'POST' => [], 'XHR' => [], 'Jobs' => [], 'Other HTTP' => [], 'Search' => [] } %>
@@ -28,7 +28,7 @@
 
 <%# Every search, whatever the filter: searches are a part of a request, and rarely slow enough to pass it %>
 <% if @search_summaries.any? %>
-  <%= partial :'stats/transactions_table', locals: { title: t('stats.transactions.search_pipeline'), summaries: @search_summaries, link: false } %>
+  <%= partial :'stats/transactions_table', locals: { title: t('.search_pipeline'), summaries: @search_summaries, link: false } %>
 <% end %>
 
 <script>

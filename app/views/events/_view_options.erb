@@ -1,9 +1,9 @@
 <%
   view_options = [
-    { key: 'list', label: t('events._view_options.list'), icon: 'bi-list-task', active: !params[:display].in?(%w[map calendar grid]) },
-    ({ key: 'grid', label: t('events._view_options.grid'), icon: 'bi-grid-3x3-gap-fill', active: params[:display] == 'grid' } if defined?(grid_view)),
-    { key: 'map', label: t('events._view_options.map'), icon: 'bi-geo-alt-fill', active: params[:display] == 'map' },
-    ({ key: 'calendar', label: t('events._view_options.calendar'), icon: 'bi-calendar-event', active: params[:display] == 'calendar' } if defined?(calendar_view))
+    { key: 'list', label: t('.list'), icon: 'bi-list-task', active: !params[:display].in?(%w[map calendar grid]) },
+    ({ key: 'grid', label: t('.grid'), icon: 'bi-grid-3x3-gap-fill', active: params[:display] == 'grid' } if defined?(grid_view)),
+    { key: 'map', label: t('.map'), icon: 'bi-geo-alt-fill', active: params[:display] == 'map' },
+    ({ key: 'calendar', label: t('.calendar'), icon: 'bi-calendar-event', active: params[:display] == 'calendar' } if defined?(calendar_view))
   ].compact
 %>
 <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-3">
@@ -21,9 +21,9 @@
           <% end %>
         <% end %>
         <%= hidden_field_tag :search, value: 1 %>
-        <label class="me-sm-2"><%= t('events._view_options.sort_by') %></label>
-        <%= select_tag :order, options: { t('events._view_options.event_date') => 'date', t('events._view_options.most_recently_created') => 'created_at', t('events._view_options.random') => 'random', t('events._view_options.trending') => 'trending' }, selected: (params[:order] || @events_search_order), class: 'form-select' %>
-        <a data-bs-toggle="tooltip" title="<%= t('events._view_options.ical_feed') %>" class="text-primary mt-2 mt-sm-0 ms-sm-3 fs-4" id="ical" target="_blank" href="<%= defined?(path) && path ? path : request.path.chomp('/') %>.ics?<%= view_base_params.to_query %>">
+        <label class="me-sm-2"><%= t('.sort_by') %></label>
+        <%= select_tag :order, options: { t('.event_date') => 'date', t('.most_recently_created') => 'created_at', t('.random') => 'random', t('.trending') => 'trending' }, selected: (params[:order] || @events_search_order), class: 'form-select' %>
+        <a data-bs-toggle="tooltip" title="<%= t('.ical_feed') %>" class="text-primary mt-2 mt-sm-0 ms-sm-3 fs-4" id="ical" target="_blank" href="<%= defined?(path) && path ? path : request.path.chomp('/') %>.ics?<%= view_base_params.to_query %>">
           <i class="bi bi-rss-fill"></i>
         </a>
       <% end %>

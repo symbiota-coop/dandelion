@@ -8,7 +8,7 @@
 
   <div class="input-group mb-3">
     <span class="input-group-text"><i class="bi bi-search"></i></span>
-    <%= text_field_tag :file_q, class: 'form-control', placeholder: t('pmails._files.search_files'), value: params[:file_q] %>
+    <%= text_field_tag :file_q, class: 'form-control', placeholder: t('.search_files'), value: params[:file_q] %>
   </div>
 
   <div id="attachments" data-pagelet-url="/pmails/<%= organisation.id %>/attachments?<%= @scope %>&file_q=<%= params[:file_q] %>"></div>
@@ -17,8 +17,8 @@
   </style>
   <%= f.file_block :file %>
   <%= f.hidden_field :markdown, value: @pmail.markdown? ? true : false %>
-  <%= f.submit_block button_text: t('pmails._files.upload') %>
+  <%= f.submit_block button_text: t('.upload') %>
 
 <% end %>
 
-<%= partial :chat_card, locals: { title: t('pmails._files.files_title', name: organisation.name), show_chat: params[:file_q], content: content } %>
+<%= partial :chat_card, locals: { title: t('.files_title', name: organisation.name), show_chat: params[:file_q], content: content } %>

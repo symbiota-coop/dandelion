@@ -1,13 +1,13 @@
 <% grouped_books = @books.group_by do |book|
   year = book[:original_publication_year_or_year_published].to_i
   if year < 1969
-    t('books._books.before_1969')
+    t('.before_1969')
   elsif year < 1989
-    t('books._books.before_1989')
+    t('.before_1989')
   elsif year < 2000
-    t('books._books.before_2000')
+    t('.before_2000')
   elsif year < 2010
-    t('books._books.2000s')
+    t('.2000s')
   else
     year
   end

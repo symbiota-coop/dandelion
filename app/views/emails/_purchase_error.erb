@@ -17,10 +17,10 @@
   <% end %>
   <p>
     <% if provider %>
-      <%= t('emails._purchase_error.log_in', provider: provider) %><% if help.is_a?(String) %> <%= help %><% end %>
+      <%= t('.log_in', provider: provider) %><% if help.is_a?(String) %> <%= help %><% end %>
     <% end %>
     <% if event.locked? %>
-      <%= t('emails._purchase_error.unlock_html', url: "#{ENV['BASE_URI']}/e/#{event.slug}/edit") %>
+      <%= t('.unlock_html', url: "#{ENV['BASE_URI']}/e/#{event.slug}/edit") %>
     <% end %>
   </p>
 <% end %>

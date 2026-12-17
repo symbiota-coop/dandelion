@@ -1,6 +1,6 @@
 <%# An event's co-hosts and the forms to add and remove them, a pagelet (/e/:slug/cohostships) that reloads after either %>
 <%= partial :'organisations/add', locals: {
-      role: t('events._cohosts_box.role'),
+      role: t('.role'),
       organisations: @event.cohosts.order('name asc'),
       add: event_cohost_adder?,
       remove: event_cohost_remover?,

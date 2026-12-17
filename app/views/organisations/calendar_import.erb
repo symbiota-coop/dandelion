@@ -1,7 +1,7 @@
 <%= partial :'organisations/nav', locals: { organisation: @organisation } %>
 
 <p class="readable">
-  <%= t('organisations.calendar_import.intro_html') %>
+  <%= t('.intro_html') %>
 </p>
 
 <% if @organisation.errors.exists? %>
@@ -18,7 +18,7 @@
   <%= f.text_area_block :calendar_import_urls %>
   <% if @organisation.calendar_import_last_synced_at %>
     <div class="field-note mb-3">
-      <%= t('organisations.calendar_import.last_synced', time: I18n.l(@organisation.calendar_import_last_synced_at, format: '%d %b %Y %H:%M %Z')) %>
+      <%= t('.last_synced', time: I18n.l(@organisation.calendar_import_last_synced_at, format: '%d %b %Y %H:%M %Z')) %>
       <% feeds = @organisation.calendar_import_feeds_in_url_order %>
       <% if feeds.any? %>
         <ul class="mb-0 mt-1">
@@ -46,5 +46,5 @@
       <% end %>
     </div>
   <% end %>
-  <%= f.submit_block button_text: t('organisations.calendar_import.save_and_sync') %>
+  <%= f.submit_block button_text: t('.save_and_sync') %>
 <% end %>

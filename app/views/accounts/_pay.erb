@@ -15,18 +15,18 @@
       <div class="row">
         <div class="col-12 col-sm-9">
           <p class="lead mb-1">
-            <%= t('accounts._pay.intro_html') %>
+            <%= t('.intro_html') %>
           </p>
           <% if last_completed_contribution %>
             <p class="lead">
               <small>
-                <%= t('accounts._pay.thanks_html', time: time_ago_in_words(last_completed_contribution.created_at)) %>
+                <%= t('.thanks_html', time: time_ago_in_words(last_completed_contribution.created_at)) %>
               </small>
             </p>
           <% else %>
             <p class="lead mb-1">
               <small>
-                <%= t('accounts._pay.chip_in') %>
+                <%= t('.chip_in') %>
               </small>
             </p>
           <% end %>
@@ -35,7 +35,7 @@
 
           <div class="text-sm-start text-center mt-3">
             <% if currency == 'GBP' %>
-              <p class="mb-2"><%= t('accounts._pay.monthly') %></p>
+              <p class="mb-2"><%= t('.monthly') %></p>
               <script>
                 $(function() {
                   $('.oc-tier').hover(function() { $(this).children().addClass('bg-primary-hover text-white border-white') }, function() { $(this).children().removeClass('bg-primary-hover text-white border-white') })
@@ -46,15 +46,15 @@
                   .oc-tier .btn:last-child { margin-left: 0; border-radius: var(--bs-btn-border-radius) }
                 }
               </style>
-              <% [[t('accounts._pay.seed'), 5, 'https://buy.stripe.com/fZedUhdmW1jC3VCaEG'], [t('accounts._pay.butterfly'), 10, 'https://buy.stripe.com/3cs8zXaaKd2k63K147'], [t('accounts._pay.bee'), 20, 'https://buy.stripe.com/fZe17vdmWgew4ZGcMQ']].each { |name,amount,url| %>
+              <% [[t('.seed'), 5, 'https://buy.stripe.com/fZedUhdmW1jC3VCaEG'], [t('.butterfly'), 10, 'https://buy.stripe.com/3cs8zXaaKd2k63K147'], [t('.bee'), 20, 'https://buy.stripe.com/fZe17vdmWgew4ZGcMQ']].each { |name,amount,url| %>
               <div class="btn-group oc-tier mb-1" role="group">
                 <a target="_blank" class="btn btn-outline-primary d-none d-sm-inline-block" href="<%= url %>"><%= name %></a>
                 <a target="_blank" class="btn btn-outline-primary" href="<%= url %>">£<%= amount %></a>
               </div>
               <% } %>
-              <p class="mb-2 mt-1"><%= t('accounts._pay.or_one_off') %></p>
+              <p class="mb-2 mt-1"><%= t('.or_one_off') %></p>
             <% else %>
-              <p class="mb-2 mt-1"><%= t('accounts._pay.one_off') %></p>
+              <p class="mb-2 mt-1"><%= t('.one_off') %></p>
             <% end %>
 
             <style>
@@ -74,7 +74,7 @@
               </div>
               <% if FIAT_CURRENCIES.include?(currency) %>
                 <button data-payment-method="stripe" type="submit" class="btn btn-primary mb-1 ms-0 me-1">
-                  <%= t('accounts._pay.contribute_via_card') %>
+                  <%= t('.contribute_via_card') %>
                   <i class="bi bi-spin bi-slash-lg" style="display: none"></i>
                 </button>
                 <%= hidden_field_tag :payment_method, value: 'stripe', disabled: true %>

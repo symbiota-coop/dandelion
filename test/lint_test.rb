@@ -13,6 +13,7 @@ require 'yaml'
 require 'rubocop'
 require 'erb_lint/all'
 require_relative '../lib/doc_claims'
+require_relative '../lib/relative_translation_keys'
 require_relative '../lib/route_marks'
 require_relative '../lib/translation'
 require_relative 'test_shares'
@@ -495,6 +496,28 @@ class LintTest < Minitest::Test
     assert_empty offenders, 'Add these validation messages by name: errors.add(:field, :name)'
   end
 
+  # A template's own keys are relative, t('.title'), written out from its path as it compiles (RelativeTranslationKeys)
+  def test_relative_translation_keys
+    views = File.join(ROOT, 'app/views')
+    {
+      ["<%= t('.title') %>", 'events/show.erb'] => "<%= t('events.show.title') %>",
+      [%(<%= link_to t(".edit"), path %>), 'events/_ticket_type.erb'] => %(<%= link_to t("events._ticket_type.edit"), path %>),
+      ["<%= t('.title', name: x) %>", 'contact.erb'] => "<%= t('root.contact.title', name: x) %>",
+      ["<%= t('.a') %>", 'organisations/payments/_stripe.erb'] => "<%= t('organisations.payments._stripe.a') %>",
+      # Full keys, and text and scripts outside Ruby, stay as they are
+      ["<%= t('events.show.title') %> t('.x') $(this).closest('.mb-3')", 'events/show.erb'] => "<%= t('events.show.title') %> t('.x') $(this).closest('.mb-3')",
+      ["<%= x.t('.y') %>", 'events/show.erb'] => "<%= x.t('.y') %>"
+    }.each { |(source, path), expanded| assert_equal expanded, RelativeTranslationKeys.expand(source, File.join(views, path)) }
+    assert_equal "t('.x')", RelativeTranslationKeys.expand("t('.x')", File.join(ROOT, 'app/helpers/x.rb'))
+
+    offenders = Dir[File.join(views, '**/*.erb')].flat_map do |file|
+      prefix = RelativeTranslationKeys.prefix(file)
+      File.read(file, encoding: 'UTF-8').scan(RelativeTranslationKeys::RUBY).flat_map { |code| code.scan(/(?<![\w.@$:])t\(\s*['"](#{Regexp.escape(prefix)}\.\w+)/).flatten }
+                                                                    .map { |key| "#{file.delete_prefix("#{views}/")}: #{key}" }
+    end
+    assert_empty offenders, "A template writes its own keys relatively: t('.title') for t('events.show.title') in events/show.erb"
+  end
+
   # A key missing from app/locale raises only when its page renders (and in production shows the key), so a mistyped
   # key in a branch no test takes would go unnoticed: every literal key the code passes to t or I18n.t must exist, and
   # every one JavaScript passes to its t, under js (AGENTS.md, Translation)
@@ -513,8 +536,9 @@ class LintTest < Minitest::Test
     end
     known = ->(key) { keys.key?(key) }
     missing = []
+    # A template's relative keys (t('.title')) as it compiles them (RelativeTranslationKeys)
     Dir[File.join(ROOT, '{app,models,lib}/**/*.{rb,erb}')].each do |file|
-      File.read(file, encoding: 'UTF-8').gsub(/^\s*#.*/, '').scan(/(?:(?<![\w.@$:])t|I18n\.t)\(\s*(['"])([\w.]+)\1/) do
+      RelativeTranslationKeys.expand(File.read(file, encoding: 'UTF-8'), file).gsub(/^\s*#.*/, '').scan(/(?:(?<![\w.@$:])t|I18n\.t)\(\s*(['"])([\w.]+)\1/) do
         missing << "#{file.delete_prefix("#{ROOT}/")}: #{Regexp.last_match(2)}" unless known.(Regexp.last_match(2))
       end
     end

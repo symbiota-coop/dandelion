@@ -1,7 +1,7 @@
 <% if !current_account %>
-  <h1><%= t('gatherings.gatherings.title') %></h1>
+  <h1><%= t('.title') %></h1>
 <% end %>
-<a class="btn btn-primary mt-1 mt-lg-0 mb-3" href="/g/new"><i class="bi bi-plus-lg"></i> <%= t('gatherings.gatherings.create') %></a>
+<a class="btn btn-primary mt-1 mt-lg-0 mb-3" href="/g/new"><i class="bi bi-plus-lg"></i> <%= t('.create') %></a>
 
 <%= partial :'gatherings/explain', locals: {read_more: true} %>
 
@@ -10,19 +10,19 @@
   <%= hidden_field_tag :order, value: params[:order] %>
   <%= hidden_field_tag :my_gatherings, value: params[:my_gatherings] %>
   <% if current_account %>
-    <%= partial :scope_toggle, locals: { path: '/gatherings', page_param: :gatherings_page, scopes: [[t('gatherings.gatherings.my_gatherings'), :my_gatherings, current_account.memberships.count]] } %>
+    <%= partial :scope_toggle, locals: { path: '/gatherings', page_param: :gatherings_page, scopes: [[t('.my_gatherings'), :my_gatherings, current_account.memberships.count]] } %>
   <% end %>
   <div class="form-group">
-    <%= text_field_tag :q, class: 'form-control', value: params[:q], placeholder: t('gatherings.gatherings.search_gatherings'), 'aria-label': t('gatherings.gatherings.search_gatherings') %>
+    <%= text_field_tag :q, class: 'form-control', value: params[:q], placeholder: t('.search_gatherings'), 'aria-label': t('.search_gatherings') %>
   </div>
-  <%= submit_tag t('gatherings.gatherings.search'), class: 'btn btn-primary' %>
+  <%= submit_tag t('.search'), class: 'btn btn-primary' %>
   <%= hidden_field_tag :search, value: 1 %>
 <% end %>
 
 <%
   view_options = [
-    { key: 'blocks', label: t('gatherings.gatherings.blocks'), icon: 'bi-grid-fill', active: !params[:display].in?(['map']) },
-    { key: 'map', label: t('gatherings.gatherings.map'), icon: 'bi-geo-alt-fill', active: params[:display] == 'map' }
+    { key: 'blocks', label: t('.blocks'), icon: 'bi-grid-fill', active: !params[:display].in?(['map']) },
+    { key: 'map', label: t('.map'), icon: 'bi-geo-alt-fill', active: params[:display] == 'map' }
   ]
 %>
 <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-3">
@@ -34,8 +34,8 @@
           <%= hidden_field_tag k, value: v %>
         <% end %>
         <%= hidden_field_tag :search, value: 1 %>
-        <label class="me-sm-2"><%= t('gatherings.gatherings.sort_by') %></label>
-        <%= select_tag :order, options: { t('gatherings.gatherings.most_recent') => 'created_at', t('gatherings.gatherings.most_members') => 'membership_count' }, selected: params[:order], class: 'form-select' %>
+        <label class="me-sm-2"><%= t('.sort_by') %></label>
+        <%= select_tag :order, options: { t('.most_recent') => 'created_at', t('.most_members') => 'membership_count' }, selected: params[:order], class: 'form-select' %>
       <% end %>
     </div>
   <% end %>
@@ -44,7 +44,7 @@
 <% if params[:display] == 'map' %>
   <%= partial :'maps/map', locals: { url: "/gatherings", fill_screen: true } %>
 <% elsif params[:my_gatherings] && @gatherings.empty? && !params[:q] %>
-  <p class="text-body-secondary"><%= t('gatherings.gatherings.none_yet_html') %></p>
+  <p class="text-body-secondary"><%= t('.none_yet_html') %></p>
 <% else %>
   <%= partial :'gatherings/blocks', locals: { gatherings: @gatherings } %>
   <%= will_paginate @gatherings, param_name: 'gatherings_page', page_links: false, renderer: WillPaginate::ViewHelpers::BootstrapRenderer %>

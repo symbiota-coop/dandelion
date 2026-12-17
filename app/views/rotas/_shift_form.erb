@@ -18,6 +18,6 @@
 
   <%= f.select_block :rslot_id, options: @shift.rslot_ids %>
   <%= f.select_block :role_id, options: @shift.role_ids %>
-  <%= f.submit_block button_text: t('rotas._shift_form.update'), destroy_url: "/g/#{@gathering.slug}/shifts/#{@shift.id}/destroy" %>
+  <%= f.submit_block button_text: t('.update'), destroy_url: "/g/#{@gathering.slug}/shifts/#{@shift.id}/destroy" %>
 
 <% end %>

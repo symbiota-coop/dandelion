@@ -1,29 +1,29 @@
 <div class="card">
   <h3 class="card-header text-bg-primary">
-    <%= @event.sold_out_due_to_sales_end? ? t('events._waitlist.sales_ended') : t('events._waitlist.sold_out') %>
+    <%= @event.sold_out_due_to_sales_end? ? t('.sales_ended') : t('.sold_out') %>
   </h3>
   <div class="card-body">
     <p class="lead">
       <% if (next_event = @event.organisation.events_including_cohosted.live.publicly_visible.future.and(:id.nin => [@event.id]).and(name: @event.name).reject(&:sold_out?).first) %>
-        <%= t('events._waitlist.missed_out', name: @event.name) %>
+        <%= t('.missed_out', name: @event.name) %>
         <% if next_event.start_time %>
-          <%= t('events._waitlist.happening_again_html', path: "/e/#{next_event.slug}", date: next_event.start_time.to_date) %>
+          <%= t('.happening_again_html', path: "/e/#{next_event.slug}", date: next_event.start_time.to_date) %>
         <% else %>
-          <%= t('events._waitlist.on_demand_html', path: "/e/#{next_event.slug}") %>
+          <%= t('.on_demand_html', path: "/e/#{next_event.slug}") %>
         <% end %>
         <% unless @event.hide_waitlist %>
-          <%= t('events._waitlist.join_if_date_fails_html') %>
+          <%= t('.join_if_date_fails_html') %>
         <% end %>
       <% else %>
         <% if @event.hide_waitlist %>
           <% if @event.email %>
-            <%= t('events._waitlist.contact_html', email: @event.email) %>
+            <%= t('.contact_html', email: @event.email) %>
           <% else %>
-            <%= t('events._waitlist.see_all_html', name: @event.organisation.name, path: "/o/#{@event.organisation.slug}") %>
+            <%= t('.see_all_html', name: @event.organisation.name, path: "/o/#{@event.organisation.slug}") %>
           <% end %>
         <% else %>
-          <%= t('events._waitlist.missed_out', name: @event.name) %>
-          <%= t('events._waitlist.join_html') %>
+          <%= t('.missed_out', name: @event.name) %>
+          <%= t('.join_html') %>
         <% end %>
       <% end %>
     </p>
@@ -33,7 +33,7 @@
 
           $('#waitlist-form').submit(function () {
             if ($(this).find('.g-recaptcha').length && (!grecaptcha || grecaptcha.getResponse().length === 0)) {
-              alert(<%== t('events._waitlist.confirm_not_robot').to_json %>);
+              alert(<%== t('.confirm_not_robot').to_json %>);
               return false
             }
           })
@@ -46,7 +46,7 @@
         <% if ENV['RECAPTCHA_SITE_KEY'] %>
           <div class="g-recaptcha mb-2" data-sitekey="<%= ENV['RECAPTCHA_SITE_KEY'] %>"></div>
         <% end %>
-        <%= f.submit_block button_text: t('events._waitlist.submit') %>
+        <%= f.submit_block button_text: t('.submit') %>
       <% end %>
     <% end %>
   </div>

@@ -9,19 +9,19 @@
         <%= hidden_field_tag :display, value: params[:display] if params[:display] %>
         <div class="row gx-2 align-items-end">
           <div class="form-group col-12 col-sm-auto">
-            <%= text_field_tag :q, class: 'form-control', value: params[:q], placeholder: t('gatherings.members.search_members'), 'aria-label': t('gatherings.members.search_members') %>
+            <%= text_field_tag :q, class: 'form-control', value: params[:q], placeholder: t('.search_members'), 'aria-label': t('.search_members') %>
           </div>
           <% @member_filters[:selects].each do |param, label, options| %>
             <div class="form-group col-12 col-sm-auto">
               <%# The select names its filter until one is chosen (Any gender...), and choosing that again clears it: it reads as a choice too, in a phone's picker %>
-              <%= select_tag param, id: param, class: 'form-select', 'aria-label': label, selected: params[param], options: [[t('gatherings.members.any', label: label.downcase), '', { 'data-placeholder': true }]] + options.map { |value, option_label, r| ["#{option_label} (#{r.count})", value] } %>
+              <%= select_tag param, id: param, class: 'form-select', 'aria-label': label, selected: params[param], options: [[t('.any', label: label.downcase), '', { 'data-placeholder': true }]] + options.map { |value, option_label, r| ["#{option_label} (#{r.count})", value] } %>
             </div>
           <% end %>
           <% @member_filters[:checkboxes].each do |param, label, r| %>
             <%= checkbox "#{label} #{r.count}", slug: param, form_group_class: 'col-auto' %>
           <% end %>
           <div class="form-group col-12 col-sm-auto">
-            <%= submit_tag t('gatherings.members.search'), class: 'btn btn-primary' %>
+            <%= submit_tag t('.search'), class: 'btn btn-primary' %>
           </div>
         </div>
       <% end %>
@@ -29,10 +29,10 @@
       <% display = params[:display].presence_in(%w[pictures dietary_requirements map]) || 'details' %>
       <div class="mb-3">
         <%= partial :view_as, locals: { view_options: [
-          { key: 'details', label: t('gatherings.members.details'), icon: 'bi-list-task' },
-          { key: 'pictures', label: t('gatherings.members.pictures'), icon: 'bi-person-square' },
-          { key: 'dietary_requirements', label: t('gatherings.members.dietary_requirements'), icon: 'bi-fork-knife' },
-          { key: 'map', label: t('gatherings.members.map'), icon: 'bi-geo-alt-fill' }
+          { key: 'details', label: t('.details'), icon: 'bi-list-task' },
+          { key: 'pictures', label: t('.pictures'), icon: 'bi-person-square' },
+          { key: 'dietary_requirements', label: t('.dietary_requirements'), icon: 'bi-fork-knife' },
+          { key: 'map', label: t('.map'), icon: 'bi-geo-alt-fill' }
         ].map { |opt| opt.merge(active: opt[:key] == display) } } %>
       </div>
     </div>
@@ -42,15 +42,15 @@
     <div class="col">
       <% if ((@membership && @membership.invitations_remaining > 0) || gathering_admin?) && (!@gathering.member_limit || @gathering.memberships.count < @gathering.member_limit) %>
         <%# One field, so shown in place rather than in a modal %>
-        <a class="btn btn-sm btn-primary" href="javascript:;" onclick="$(this).hide().next().show().find('input[name=email]').focus()"><i class="bi bi-plus-lg"></i> <%= t('gatherings.members.add_member') %></a>
+        <a class="btn btn-sm btn-primary" href="javascript:;" onclick="$(this).hide().next().show().find('input[name=email]').focus()"><i class="bi bi-plus-lg"></i> <%= t('.add_member') %></a>
         <% if !gathering_admin? && @membership.invitations_remaining > 0 %>
-          <%= t('gatherings.members.invitations_remaining', count: @membership.invitations_remaining) %>
+          <%= t('.invitations_remaining', count: @membership.invitations_remaining) %>
         <% end %>
         <div style="display:none" id="add-member">
           <% form_tag "/g/#{@gathering.slug}/add_member" do %>
             <div class="input-group d-inline-flex w-auto">
-              <%= email_field_tag :email, class: 'form-control', placeholder: t('gatherings.members.email'), 'aria-label': t('gatherings.members.email') %>
-              <%= submit_tag t('gatherings.members.add_member'), class: 'btn btn-primary' %>
+              <%= email_field_tag :email, class: 'form-control', placeholder: t('.email'), 'aria-label': t('.email') %>
+              <%= submit_tag t('.add_member'), class: 'btn btn-primary' %>
             </div>
           <% end %>
         </div>
@@ -58,7 +58,7 @@
     </div>
     <div class="col-auto">
       <% if gathering_admin? %>
-        <a class="btn btn-sm btn-outline-primary" href="<%= request.path %>.csv?<%= request.query_string %>"><i class="bi bi-download"></i> <%= t('gatherings.members.csv') %></a>
+        <a class="btn btn-sm btn-outline-primary" href="<%= request.path %>.csv?<%= request.query_string %>"><i class="bi bi-download"></i> <%= t('.csv') %></a>
       <% end %>
     </div>
   </div>
@@ -84,8 +84,8 @@
     <table class="table table-striped">
       <thead>
         <tr>
-          <th style="width: 1px"><%= t('gatherings.members.name') %></th>
-          <th><%= t('gatherings.members.dietary_requirements') %></th>
+          <th style="width: 1px"><%= t('.name') %></th>
+          <th><%= t('.dietary_requirements') %></th>
         </tr>
       </thead>
       <% memberships.includes(:account, teamships: :team).each { |membership| account = membership.account %>
@@ -107,7 +107,7 @@
       <% } %>
     </table>
   <% else %>
-    <span class="text-body-secondary"><%= t('gatherings.members.no_dietary_requirements') %></span>
+    <span class="text-body-secondary"><%= t('.no_dietary_requirements') %></span>
   <% end %>
 <% when 'map' %>
   <%= partial :'maps/map', locals: { points: gathering_map_accounts(@memberships) } %>

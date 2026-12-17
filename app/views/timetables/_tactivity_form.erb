@@ -17,5 +17,5 @@
     <%= f.select_block :space_id, options: @tactivity.space_ids %>
     <%= f.select_block :tslot_id, options: @tactivity.tslot_ids %>
   <% end %>
-  <%= f.submit_block button_text: @tactivity.new_record? ? t('timetables._tactivity_form.create') : t('timetables._tactivity_form.update'), destroy_url: ("/g/#{@gathering.slug}/tactivities/#{@tactivity.id}/destroy" if gathering_admin?) %>
+  <%= f.submit_block button_text: @tactivity.new_record? ? t('.create') : t('.update'), destroy_url: ("/g/#{@gathering.slug}/tactivities/#{@tactivity.id}/destroy" if gathering_admin?) %>
 <% end %>

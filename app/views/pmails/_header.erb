@@ -3,14 +3,14 @@
     <div class="row g-0 justify-content-between">
       <div class="col">
         <p class="lead">
-          <%= t('pmails._header.sending_completed', time: @pmail.sent_at) %>
+          <%= t('.sending_completed', time: @pmail.sent_at) %>
         </p>
       </div>
       <% if @pmail.analytics_available? && @pmail.mailgun_url %>
         <div class="col-auto">
           <a class="btn btn-primary mb-1" target="_blank" href="<%= @pmail.mailgun_url %>">
             <i class="bi bi-bar-chart-line-fill"></i>
-            <%= t('pmails._header.view_analytics') %>
+            <%= t('.view_analytics') %>
           </a>
         </div>
       <% end %>
@@ -21,11 +21,11 @@
         <table class="table">
           <%
         tooltip_descriptions = {
-          'delivered_rate' => t('pmails._header.delivered_rate'),
-          'opened_rate' => t('pmails._header.opened_rate'),
-          'unique_opened_rate' => t('pmails._header.unique_opened_rate'),
-          'clicked_rate' => t('pmails._header.clicked_rate'),
-          'unique_clicked_rate' => t('pmails._header.unique_clicked_rate')
+          'delivered_rate' => t('.delivered_rate'),
+          'opened_rate' => t('.opened_rate'),
+          'unique_opened_rate' => t('.unique_opened_rate'),
+          'clicked_rate' => t('.clicked_rate'),
+          'unique_clicked_rate' => t('.unique_clicked_rate')
         }
           %>
           <% metrics['rates'].each do |name, value| %>
@@ -41,29 +41,29 @@
       <% end %>
     <% end %>
     <div class="mb-3">
-      <a class="btn btn-primary mb-1" href="/pmails/<%= @pmail.public_id %>" target="_blank"><%= t('pmails._header.view') %></a>
+      <a class="btn btn-primary mb-1" href="/pmails/<%= @pmail.public_id %>" target="_blank"><%= t('.view') %></a>
       <% if @pmail.sendable? %>
-        <button type="submit" name="duplicate" value="1" class="btn btn-primary mb-1"><%= t('pmails._header.duplicate') %></button>
+        <button type="submit" name="duplicate" value="1" class="btn btn-primary mb-1"><%= t('.duplicate') %></button>
       <% end %>
     </div>
   <% elsif @pmail.requested_send_at %>
-    <p class="lead"><%= t('pmails._header.queued_for_sending', time: @pmail.requested_send_at) %></p>
+    <p class="lead"><%= t('.queued_for_sending', time: @pmail.requested_send_at) %></p>
   <% else %>
     <%= @hide_alert = true; partial :flash %>
     <% if @pmail.delayed_job %>
-      <p class="lead"><%= t('pmails._header.will_be_sent', time: @pmail.delayed_job.run_at) %></p>
+      <p class="lead"><%= t('.will_be_sent', time: @pmail.delayed_job.run_at) %></p>
     <% end %>
     <div class="mb-3">
       <div>
         <button class="overflow-visible m-0 border-0 p-0" type="submit" name="default" style="height: 0 !important; width: 0 !important; display: block !important" value="1"></button>
-        <button type="submit" name="preview" value="1" class="btn btn-primary mb-1"><%= t('pmails._header.preview') %></button>
+        <button type="submit" name="preview" value="1" class="btn btn-primary mb-1"><%= t('.preview') %></button>
         <% if @pmail.sendable? %>
-          <button type="submit" name="send_test" value="1" class="btn btn-primary mb-1"><%= t('pmails._header.send_test', email: current_account.email) %></button>
-          <button type="submit" name="send" value="1" class="btn btn-primary mb-1" data-confirm="<%= t('pmails._header.confirm_send', count: send_count) %>"><%= t('pmails._header.send') %></button>
+          <button type="submit" name="send_test" value="1" class="btn btn-primary mb-1"><%= t('.send_test', email: current_account.email) %></button>
+          <button type="submit" name="send" value="1" class="btn btn-primary mb-1" data-confirm="<%= t('.confirm_send', count: send_count) %>"><%= t('.send') %></button>
           <% if !@pmail.mailable.is_a?(Event) && @pmail.organisation.mailgun_api_key %>
-            <a href="javascript:;" onclick="$(this).parent().hide(); $('#send_later').show().find('input').prop('disabled', false).attr('required', true); " class="btn btn-primary mb-1"><%= t('pmails._header.send_later') %></a>
+            <a href="javascript:;" onclick="$(this).parent().hide(); $('#send_later').show().find('input').prop('disabled', false).attr('required', true); " class="btn btn-primary mb-1"><%= t('.send_later') %></a>
           <% end %>
-          <button type="submit" name="duplicate" value="1" class="btn btn-outline-primary mb-1"><%= t('pmails._header.duplicate') %></button>
+          <button type="submit" name="duplicate" value="1" class="btn btn-outline-primary mb-1"><%= t('.duplicate') %></button>
         <% end %>
       </div>
 
@@ -75,7 +75,7 @@
             }
           </style>
           <%= text_field_tag :'pmail[will_send_at]', value: (@pmail.will_send_at.strftime('%Y-%m-%d %H:%M') if @pmail.will_send_at), class: 'form-control d-inline-block datetimepicker', disabled: true %>
-          <button type="submit" name="send_later" value="1" class="btn btn-primary mb-1" data-confirm="<%= t('pmails._header.confirm_send', count: send_count) %>"><%= t('pmails._header.send') %></button>
+          <button type="submit" name="send_later" value="1" class="btn btn-primary mb-1" data-confirm="<%= t('.confirm_send', count: send_count) %>"><%= t('.send') %></button>
         </div>
       <% end %>
 

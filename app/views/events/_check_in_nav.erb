@@ -1,6 +1,6 @@
 <div class="nav-wrapper mb-3">
   <ul class="nav nav-tabs" role="tablist">
-    <li role="presentation" class="nav-item"><a class="nav-link <%= 'active' if request.path == "/e/#{@event.slug}/check_in" %>" href="/e/<%= @event.slug %>/check_in"><%= t('events._check_in_nav.scanner') %></a></li>
-    <li role="presentation" class="nav-item"><a class="nav-link <%= 'active' if request.path == "/e/#{@event.slug}/check_in_list" %>" href="/e/<%= @event.slug %>/check_in_list"><%= t('events._check_in_nav.list') %></a></li>
+    <li role="presentation" class="nav-item"><a class="nav-link <%= 'active' if request.path == "/e/#{@event.slug}/check_in" %>" href="/e/<%= @event.slug %>/check_in"><%= t('.scanner') %></a></li>
+    <li role="presentation" class="nav-item"><a class="nav-link <%= 'active' if request.path == "/e/#{@event.slug}/check_in_list" %>" href="/e/<%= @event.slug %>/check_in_list"><%= t('.list') %></a></li>
   </ul>
 </div>

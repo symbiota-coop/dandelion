@@ -6,7 +6,7 @@
   </script>
   <div class="card mb-3">
     <div class="card-body">
-      <strong><%= t('mapplications.apply.preview', gathering: @gathering.name) %></strong>
+      <strong><%= t('.preview', gathering: @gathering.name) %></strong>
     </div>
   </div>
 <% end %>
@@ -18,10 +18,10 @@
   <% end %>
   <div class="<%= @gathering.hide_members_on_application_form ? 'col-lg-12' : 'col-lg-8' %> order-lg-0">
     <% if params[:accepted] %>
-      <h2><%= t('mapplications.apply.accepted_title', gathering: @gathering.name) %></h2>
-      <p><%= t('mapplications.apply.check_email') %></p>
+      <h2><%= t('.accepted_title', gathering: @gathering.name) %></h2>
+      <p><%= t('.check_email') %></p>
     <% elsif params[:applied] || (current_account && @gathering.mapplications.find_by(:status.ne => 'accepted', :account => current_account)) %>
-      <h2><%= t('mapplications.apply.thanks') %></h2>
+      <h2><%= t('.thanks') %></h2>
       <%= partial :'mapplications/threshold_info' %>
     <% else %>
       <% if @gathering.intro_for_non_members %>
@@ -35,7 +35,7 @@
             $(function () {
               $('#apply').submit(function () {
                 if ($(this).find('.g-recaptcha').length && (!grecaptcha || grecaptcha.getResponse().length === 0)) {
-                  alert(<%== t('mapplications.apply.confirm_not_robot').to_json %>);
+                  alert(<%== t('.confirm_not_robot').to_json %>);
                   return false
                 }
               })
@@ -61,7 +61,7 @@
         <% if ENV['RECAPTCHA_SITE_KEY'] %>
           <div class="g-recaptcha mb-2" data-sitekey="<%= ENV['RECAPTCHA_SITE_KEY'] %>"></div>
         <% end %>
-        <%= f.submit_block button_text: t('mapplications.apply.apply') %>
+        <%= f.submit_block button_text: t('.apply') %>
         <% if @gathering.threshold && @gathering.threshold > 0 %>
           <div class="row mt-2">
             <div class="col fst-italic">

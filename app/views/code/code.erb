@@ -1,4 +1,4 @@
-<p class="lead"><%== t('code.code.lead_html') %></p>
+<p class="lead"><%== t('.lead_html') %></p>
 
 <%
 page = [(params[:page] || 1).to_i, 1].max
@@ -19,7 +19,7 @@ end
 
 <% if commits.any? %>
   <% commits.group_by { |c| Time.iso8601(c['commit']['author']['date']).to_date }.each do |date, day_commits| %>
-    <h5 class="mt-4"><%= t('code.code.commits_on', date: I18n.l(date, format: '%b %d, %Y')) %></h5>
+    <h5 class="mt-4"><%= t('.commits_on', date: I18n.l(date, format: '%b %d, %Y')) %></h5>
     <div class="table-responsive">
       <table class="table table-sm">
         <tbody>
@@ -47,7 +47,7 @@ end
     </div>
   <% end %>
 <% else %>
-  <p class="mb-0 text-body-secondary"><%= t('code.code.no_commits') %></p>
+  <p class="mb-0 text-body-secondary"><%= t('.no_commits') %></p>
 <% end %>
 
 <div class="text-center mb-5">

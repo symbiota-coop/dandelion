@@ -5,7 +5,7 @@
       <%= checked_in %>/<%= complete_tickets.size %>
     </a>
     <a class="d-block text-decoration-none" href="/e/<%= event.slug %>/tickets">
-      <div class="progress" data-bs-toggle="tooltip" title="<%= t('event_stats_row._checked_in.tickets_sold', checked_in: checked_in, total: complete_tickets.size) %>">
+      <div class="progress" data-bs-toggle="tooltip" title="<%= t('.tickets_sold', checked_in: checked_in, total: complete_tickets.size) %>">
         <div class="progress-bar" role="progressbar" style="width: <%= "#{((checked_in / complete_tickets.size.to_f) * 100).round}%" %>;"></div>
       </div>
     </a>

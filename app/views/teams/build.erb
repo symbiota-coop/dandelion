@@ -1,8 +1,8 @@
 <%= partial :'gatherings/nav', locals: { gathering: @gathering, membership: @membership } %>
 <div class="row justify-content-center">
   <div class="col-lg-8">
-    <%= partial :back, locals: { to: (@team.new_record? ? t('teams.build.return_to_teams') : t('teams.build.return_to_team')), path: (@team.new_record? ? "/g/#{@gathering.slug}/teams" : "/g/#{@gathering.slug}/teams/#{@team.id}") } %>
-    <h2><%= @team.new_record? ? t('teams.build.create') : @team.name_was %></h2>
+    <%= partial :back, locals: { to: (@team.new_record? ? t('.return_to_teams') : t('.return_to_team')), path: (@team.new_record? ? "/g/#{@gathering.slug}/teams" : "/g/#{@gathering.slug}/teams/#{@team.id}") } %>
+    <h2><%= @team.new_record? ? t('.create') : @team.name_was %></h2>
     <% form_for @team, @team.new_record? ? "/g/#{@gathering.slug}/teams/new" : "/g/#{@gathering.slug}/teams/#{@team.id}/edit" do |f| %>
       <%= f.text_block :name %>
       <%= f.wysiwyg_block :intro %>

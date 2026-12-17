@@ -1,10 +1,10 @@
 <div class="docs-deepwiki mb-3">
   <% form_tag '/docs/ask', method: :get, class: 'no-trigger' do %>
     <div class="ask-box">
-      <label class="visually-hidden" for="deepwiki-question"><%= t('docs._deepwiki.ask_label') %></label>
-      <%= text_area_tag :q, id: 'deepwiki-question', class: 'form-control autosize', rows: 1, placeholder: t('docs._deepwiki.placeholder'), required: true, maxlength: 2000 %>
+      <label class="visually-hidden" for="deepwiki-question"><%= t('.ask_label') %></label>
+      <%= text_area_tag :q, id: 'deepwiki-question', class: 'form-control autosize', rows: 1, placeholder: t('.placeholder'), required: true, maxlength: 2000 %>
       <div class="ask-box-actions">
-        <button type="submit" class="btn btn-primary btn-sm" aria-label="<%= t('docs._deepwiki.ask_label') %>">
+        <button type="submit" class="btn btn-primary btn-sm" aria-label="<%= t('.ask_label') %>">
           <i class="bi bi-arrow-right" aria-hidden="true"></i>
         </button>
       </div>

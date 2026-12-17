@@ -14,21 +14,21 @@
       <nav id="header" class="header navbar navbar-dark fixed-top d-md-none">
         <div class="container-fluid">
           <a href="/" class="navbar-brand">
-            <img alt="<%= t('layouts.application.dandelion') %>" class="position-relative" style="max-height: 1.75rem; top: -0.25rem" src="/images/logos/white-on-transparent.png">
+            <img alt="<%= t('.dandelion') %>" class="position-relative" style="max-height: 1.75rem; top: -0.25rem" src="/images/logos/white-on-transparent.png">
           </a>
           <%# Carries a dot while there are unread notifications or messages (app.js) %>
-          <button type="button" class="navbar-toggler" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="<%= t('layouts.application.menu') %>">
+          <button type="button" class="navbar-toggler" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="<%= t('.menu') %>">
             <span class="icon-bar"></span>
             <span class="icon-bar"></span>
           </button>
         </div>
       </nav>
       <!-- Search: an offcanvas that slides down over the top of the page -->
-      <div id="header-search-bar" class="header-search-bar offcanvas offcanvas-top" tabindex="-1" data-bs-scroll="true" aria-label="<%= t('layouts.application.search') %>">
+      <div id="header-search-bar" class="header-search-bar offcanvas offcanvas-top" tabindex="-1" data-bs-scroll="true" aria-label="<%= t('.search') %>">
         <form action="/search" name="search_bar_form">
           <div class="left-icon"><i class="bi bi-search"></i></div>
-          <input name="q" type="text" class="form-control" id="header-search" aria-label="<%= t('layouts.application.search') %>">
-          <a href="javascript:;" data-bs-dismiss="offcanvas" class="right-icon" aria-label="<%= t('layouts.application.close') %>"><i class="bi bi-x-lg"></i></a>
+          <input name="q" type="text" class="form-control" id="header-search" aria-label="<%= t('.search') %>">
+          <a href="javascript:;" data-bs-dismiss="offcanvas" class="right-icon" aria-label="<%= t('.close') %>"><i class="bi bi-x-lg"></i></a>
         </form>
       </div>
       <!-- BEGIN #sidebar -->
@@ -36,10 +36,10 @@
         <div class="sidebar-scroll">
           <%# The logo, and beside it, quietly, the moon's phase: hovered, it says how long until the next sabbat, and it opens the wheel of the year. On mobile the logo is in #header %>
           <div class="sidebar-brand d-none d-md-flex">
-            <a href="/"><img alt="<%= t('layouts.application.dandelion') %>" src="/images/logos/white-on-transparent.png"></a>
+            <a href="/"><img alt="<%= t('.dandelion') %>" src="/images/logos/white-on-transparent.png"></a>
             <%
               sabbat_date, sabbat = next_sabbat
-              sabbat_text = sabbat_date == Time.zone.today ? t('layouts.application.happy_sabbat', name: sabbat[:name]) : t('layouts.application.until_sabbat', distance: distance_of_time_in_words(Time.zone.today, sabbat_date), name: sabbat[:name])
+              sabbat_text = sabbat_date == Time.zone.today ? t('.happy_sabbat', name: sabbat[:name]) : t('.until_sabbat', distance: distance_of_time_in_words(Time.zone.today, sabbat_date), name: sabbat[:name])
             %>
             <a class="sidebar-moon ms-auto" href="/wheel-of-the-year" target="_blank" data-bs-toggle="tooltip" data-bs-placement="right" data-bs-container="body" data-bs-fallback-placements='["right"]' title="<%= moon_name %> · <%= sabbat_text %>" aria-label="<%= sabbat_text %>"><span class="almanac-moon"><%= moon_icon %></span></a>
           </div>
@@ -53,7 +53,7 @@
           } catch {}
         </script>
         <%= partial :nav_bottom %>
-        <button type="button" aria-label="<%= t('layouts.application.collapse_sidebar') %>" onclick="$.post('/sidebar', {minified: $('#page-container').hasClass('page-sidebar-minified') ? false : true});
+        <button type="button" aria-label="<%= t('.collapse_sidebar') %>" onclick="$.post('/sidebar', {minified: $('#page-container').hasClass('page-sidebar-minified') ? false : true});
             $('#sidebar ul.nav li a[data-bs-toggle=tooltip]').tooltip($('#page-container').hasClass('page-sidebar-minified') ? 'disable' : 'enable')
            " class="sidebar-minify-btn" data-click="sidebar-minify"><i class="bi bi-arrow-left"></i></button>
       </div>
@@ -84,7 +84,7 @@
       <div class="offcanvas-header">
         <%# sheets.js fills the title in when the sheet opens %>
         <h3 class="offcanvas-title" id="nav-dropdown-sheet-title"></h3> <%# herb:disable html-no-empty-headings %>
-        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="<%= t('layouts.application.close') %>"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="<%= t('.close') %>"></button>
       </div>
       <div class="offcanvas-body p-0"></div>
     </div>

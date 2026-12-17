@@ -1,14 +1,14 @@
 <% if current_account.blocked_from_messaging %>
-  <p class="lead"><%= t('messages._send.blocked_html', email: ENV['CONTACT_EMAIL']) %></p>
+  <p class="lead"><%= t('.blocked_html', email: ENV['CONTACT_EMAIL']) %></p>
 <% elsif !current_account.able_to_message %>
-  <p class="lead"><%= t('messages._send.unable_html') %></p>
+  <p class="lead"><%= t('.unable_html') %></p>
 <% else %>
   <% form_tag "/messages/#{@account.username}/send", id: 'compose', class: 'mt-3' do %>
     <div class="ask-box">
-      <label class="visually-hidden" for="message-body"><%= t('messages._send.type_a_message') %></label>
-      <%= text_area_tag :body, id: 'message-body', placeholder: t('messages._send.placeholder'), class: 'form-control autosize', rows: 1 %>
+      <label class="visually-hidden" for="message-body"><%= t('.type_a_message') %></label>
+      <%= text_area_tag :body, id: 'message-body', placeholder: t('.placeholder'), class: 'form-control autosize', rows: 1 %>
       <div class="ask-box-actions">
-        <button class="btn btn-primary btn-sm" type="submit" aria-label="<%= t('messages._send.send') %>">
+        <button class="btn btn-primary btn-sm" type="submit" aria-label="<%= t('.send') %>">
           <i class="bi bi-arrow-right" aria-hidden="true"></i>
         </button>
       </div>

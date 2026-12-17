@@ -1,9 +1,9 @@
 <% if Organisation.admin?(@organisation, organisationship.account) %>
-  <i class="bi bi-key-fill" title="<%= t('organisations._event_manager.admin') %>" data-bs-toggle="tooltip"></i>
+  <i class="bi bi-key-fill" title="<%= t('.admin') %>" data-bs-toggle="tooltip"></i>
 <% else %>
   <% form_tag "/o/#{@organisation.slug}/event_manager/#{organisationship.id}" do %>
     <div class="form-check form-switch">
-      <%= check_box_tag :event_manager, id: "organisationship-event-manager-#{organisationship.id}", class: 'form-check-input', 'aria-label': t('organisations._event_manager.event_manager'), checked: organisationship.event_manager == true, onclick: '$(this.form).submit()' %>
+      <%= check_box_tag :event_manager, id: "organisationship-event-manager-#{organisationship.id}", class: 'form-check-input', 'aria-label': t('.event_manager'), checked: organisationship.event_manager == true, onclick: '$(this.form).submit()' %>
     </div>
   <% end %>
 <% end %>

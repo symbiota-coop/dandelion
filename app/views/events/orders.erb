@@ -8,21 +8,21 @@
       return false
     } do %>
       <div class="form-group">
-        <label><%= t('events.orders.search_orders') %></label>
+        <label><%= t('.search_orders') %></label>
         <%= text_field_tag :q, class: 'form-control', value: params[:q], autocomplete: 'off' %>
       </div>
-      <%= checkbox t('events.orders.complete'), slug: 'complete' %>
-      <%= checkbox t('events.orders.incomplete'), slug: 'incomplete' %>
-      <%= checkbox t('events.orders.discounted'), slug: 'discounted' %>
+      <%= checkbox t('.complete'), slug: 'complete' %>
+      <%= checkbox t('.incomplete'), slug: 'incomplete' %>
+      <%= checkbox t('.discounted'), slug: 'discounted' %>
       <% unless @event.hide_deleted_filters? %>
-        <%= checkbox t('events.orders.deleted'), slug: 'deleted' %>
+        <%= checkbox t('.deleted'), slug: 'deleted' %>
       <% end %>
       <%= hidden_field_tag :search, value: 1 %>
-      <%= submit_tag t('events.orders.search'), class: 'btn btn-primary' %>
+      <%= submit_tag t('.search'), class: 'btn btn-primary' %>
     <% end %>
   </div>
   <div class="col-12 mb-3 col-lg-auto mb-lg-0">
-    <a class="btn btn-primary mb-1" href="/e/<%= @event.slug %>/tickets?create_ticket=1"><i class="bi bi-plus-lg"></i> <%= t('events.orders.create_a_ticket') %></a>
+    <a class="btn btn-primary mb-1" href="/e/<%= @event.slug %>/tickets?create_ticket=1"><i class="bi bi-plus-lg"></i> <%= t('.create_a_ticket') %></a>
   </div>
 </div>
 

@@ -1,4 +1,4 @@
 <td data-sort="<%= event_method_in_organisation_currency(event, :stripe_ticket_revenue_to_organisation, organisation) %>">
-  <span data-bs-toggle="tooltip" title="<%= t('event_stats_row._ticket_revenue_to_organisation.reported_by_dandelion') %>" class="badge text-bg-primary d-block"><%= m event.ticket_revenue_to_organisation, event.currency %></span>
-  <span data-bs-toggle="tooltip" title="<%= t('event_stats_row._ticket_revenue_to_organisation.reported_by_stripe') %>" class="badge text-bg-stripe d-block"><%= m event.stripe_ticket_revenue_to_organisation, event.currency %></span>
+  <span data-bs-toggle="tooltip" title="<%= t('.reported_by_dandelion') %>" class="badge text-bg-primary d-block"><%= m event.ticket_revenue_to_organisation, event.currency %></span>
+  <span data-bs-toggle="tooltip" title="<%= t('.reported_by_stripe') %>" class="badge text-bg-stripe d-block"><%= m event.stripe_ticket_revenue_to_organisation, event.currency %></span>
 </td>

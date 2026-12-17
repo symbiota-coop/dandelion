@@ -12,7 +12,7 @@
   <% if show_count %>
     <a href="/e/<%= event.slug %>/tickets">
       <% if defined?(full_width) %>
-        <%= t('events._progress.tickets', count: tc) %>
+        <%= t('.tickets', count: tc) %>
       <% else %>
         <%= tc %>
       <% end %>
@@ -22,19 +22,19 @@
     <a class="d-block text-decoration-none" href="/e/<%= event.slug %>/tickets">
       <%# The small bar has room for places filled alone, with the capacity in its tooltip %>
       <% label = defined?(full_width) ? "#{slots_taken}/#{event.capacity}" : slots_taken %>
-      <%= partial :progress_bar, locals: { percent: w, label: label, title: t('events._progress.places_filled', taken: slots_taken, capacity: event.capacity) } %>
+      <%= partial :progress_bar, locals: { percent: w, label: label, title: t('.places_filled', taken: slots_taken, capacity: event.capacity) } %>
     </a>
   <% end %>
   <% if event.incomplete_orders? %>
-    <i data-bs-toggle="tooltip" title="<%= t('events._progress.incomplete_order') %>" class="bi bi-spin bi-arrow-repeat"></i>
+    <i data-bs-toggle="tooltip" title="<%= t('.incomplete_order') %>" class="bi bi-spin bi-arrow-repeat"></i>
   <% end %>
   <% if event.sold_out_cache %>
     <div class="<%= defined?(full_width) && !event.capacity ? 'd-inline ms-1' : 'mt-1' %>">
       <span class="badge text-bg-danger">
         <% if event.sold_out_due_to_sales_end_cache %>
-          <%= t('events._progress.sales_ended') %>
+          <%= t('.sales_ended') %>
         <% else %>
-          <%= t('events._progress.sold_out') %>
+          <%= t('.sold_out') %>
         <% end %>
       </span>
     </div>

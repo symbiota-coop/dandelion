@@ -12,15 +12,15 @@
 <table class="table" id="stripe-charges">
   <thead>
     <tr>
-      <th><%= t('events._stripe_charges_table.name') %></th>
-      <th><%= t('events._stripe_charges_table.charge_id') %></th>
-      <th><%= t('events._stripe_charges_table.description') %></th>
-      <th><%= t('events._stripe_charges_table.original_amount') %></th>
-      <th><%= t('events._stripe_charges_table.paid_to_revenue_sharer') %></th>
-      <th><%= t('events._stripe_charges_table.application_fee') %></th>
-      <th><%= t('events._stripe_charges_table.balance') %></th>
-      <th><%= t('events._stripe_charges_table.order') %></th>
-      <th data-col-name="created-at"><%= t('events._stripe_charges_table.created_at') %></th>
+      <th><%= t('.name') %></th>
+      <th><%= t('.charge_id') %></th>
+      <th><%= t('.description') %></th>
+      <th><%= t('.original_amount') %></th>
+      <th><%= t('.paid_to_revenue_sharer') %></th>
+      <th><%= t('.application_fee') %></th>
+      <th><%= t('.balance') %></th>
+      <th><%= t('.order') %></th>
+      <th data-col-name="created-at"><%= t('.created_at') %></th>
     </tr>
   </thead>
   <% stripe_charges.each { |stripe_charge| %>
@@ -29,7 +29,7 @@
       <% if stripe_charge.account %>
         <%= partial :'accounts/account', locals: { account: stripe_charge.account, show_email: (defined?(show_emails) && show_emails) } %>
       <% else %>
-        <em class="text-body-secondary"><%= t('events._stripe_charges_table.deleted_account') %></em>
+        <em class="text-body-secondary"><%= t('.deleted_account') %></em>
       <% end %>
     </td>
     <td>
@@ -54,16 +54,16 @@
     <td>
       <%= m stripe_charge.balance, stripe_charge.currency %>
       <% if stripe_charge.balance == 0 %>
-        <span class="badge text-bg-secondary"><%= t('events._stripe_charges_table.refunded') %></span>
+        <span class="badge text-bg-secondary"><%= t('.refunded') %></span>
       <% elsif stripe_charge.balance < (stripe_charge.application_fee_amount ? Money.new(stripe_charge.application_fee_amount, stripe_charge.currency) : Money.new(stripe_charge.amount, stripe_charge.currency)) %>
-        <span class="badge text-bg-secondary"><%= t('events._stripe_charges_table.partial_refund') %></span>
+        <span class="badge text-bg-secondary"><%= t('.partial_refund') %></span>
       <% end %>
     </td>
     <td>
       <% if stripe_charge.order %>
-        <a href="/e/<%= stripe_charge.order.event.slug %>/orders"><%= t('events._stripe_charges_table.order_on', name: stripe_charge.order.account ? stripe_charge.order.account.name : t('events._stripe_charges_table.deleted_account_plain'), date: stripe_charge.order.created_at.to_date) %></a>
+        <a href="/e/<%= stripe_charge.order.event.slug %>/orders"><%= t('.order_on', name: stripe_charge.order.account ? stripe_charge.order.account.name : t('.deleted_account_plain'), date: stripe_charge.order.created_at.to_date) %></a>
         <% if stripe_charge.order.transferred? %>
-          <span class="badge text-bg-secondary"><%= t('events._stripe_charges_table.transferred') %></span>
+          <span class="badge text-bg-secondary"><%= t('.transferred') %></span>
         <% end %>
       <% end %>
     </td>

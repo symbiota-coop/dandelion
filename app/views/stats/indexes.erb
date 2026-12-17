@@ -1,33 +1,33 @@
 <% human_size = ->(bytes) { ActiveSupport::NumberHelper.number_to_human_size(bytes) } %>
-<h2><%= t('stats.indexes.title') %></h2>
+<h2><%= t('.title') %></h2>
 <p class="text-body-secondary">
-  <%= t('stats.indexes.description_html') %>
+  <%= t('.description_html') %>
 </p>
 
 <% form_tag '', method: 'get', class: 'submitOnChange searchForm form-inline mb-3' do %>
   <% if params[:collection] %><%= hidden_field_tag :collection, value: params[:collection] %><% end %>
-  <%= checkbox t('stats.indexes.unused_only'), slug: 'unused' %>
-  <%= checkbox t('stats.indexes.ttl_only'), slug: 'ttl' %>
+  <%= checkbox t('.unused_only'), slug: 'unused' %>
+  <%= checkbox t('.ttl_only'), slug: 'ttl' %>
 <% end %>
 
 <% unused = @indexes.select { |index| index[:unused] } %>
 <p>
   <% if params[:collection] %><span class="badge text-bg-dark"><code class="text-reset"><%= params[:collection] %></code> <a class="text-reset" href="/stats/indexes">×</a></span><% end %>
-  <span class="badge text-bg-dark"><%= t('stats.indexes.count', count: @indexes.size) %></span>
-  <span class="badge <%= unused.empty? ? 'text-bg-primary' : 'text-bg-danger' %>"><%= unused.empty? ? t('stats.indexes.none_unused') : t('stats.indexes.unused_summary', count: unused.size, size: human_size.(unused.sum { |index| index[:size] })) %></span>
+  <span class="badge text-bg-dark"><%= t('.count', count: @indexes.size) %></span>
+  <span class="badge <%= unused.empty? ? 'text-bg-primary' : 'text-bg-danger' %>"><%= unused.empty? ? t('.none_unused') : t('.unused_summary', count: unused.size, size: human_size.(unused.sum { |index| index[:size] })) %></span>
 </p>
 
 <table id="indexes-table" class="table table-hr small">
   <thead>
     <tr>
-      <th><%= t('stats.indexes.collection') %></th>
-      <th><%= t('stats.indexes.index') %></th>
-      <th><%= t('stats.indexes.key') %></th>
-      <th><%= t('stats.indexes.options') %></th>
-      <th class="text-end"><%= t('stats.indexes.size') %></th>
-      <th class="text-end"><%= t('stats.indexes.uses') %></th>
-      <th><%= t('stats.indexes.since') %></th>
-      <th><%= t('stats.indexes.keep') %></th>
+      <th><%= t('.collection') %></th>
+      <th><%= t('.index') %></th>
+      <th><%= t('.key') %></th>
+      <th><%= t('.options') %></th>
+      <th class="text-end"><%= t('.size') %></th>
+      <th class="text-end"><%= t('.uses') %></th>
+      <th><%= t('.since') %></th>
+      <th><%= t('.keep') %></th>
     </tr>
   </thead>
   <tbody>
@@ -36,12 +36,12 @@
         <td><code><%= index[:collection] %></code></td>
         <td>
           <code><%= index[:name] %></code>
-          <% if index[:unused] %><span class="badge text-bg-danger"><%= t('stats.indexes.unused') %></span><% end %>
+          <% if index[:unused] %><span class="badge text-bg-danger"><%= t('.unused') %></span><% end %>
         </td>
         <td><code><%= index[:key].to_json %></code></td>
         <td>
-          <% if index[:unique] %><span class="badge text-bg-secondary"><%= t('stats.indexes.unique') %></span><% end %>
-          <% if index[:ttl] %><span class="badge text-bg-secondary"><%= t('stats.indexes.ttl', duration: ttl_duration(index[:ttl])) %></span><% end %>
+          <% if index[:unique] %><span class="badge text-bg-secondary"><%= t('.unique') %></span><% end %>
+          <% if index[:ttl] %><span class="badge text-bg-secondary"><%= t('.ttl', duration: ttl_duration(index[:ttl])) %></span><% end %>
           <% if index[:partial] %><code><%= index[:partial].to_json %></code><% end %>
         </td>
         <td class="text-end" data-order="<%= index[:size] %>"><%= human_size.(index[:size]) %></td>

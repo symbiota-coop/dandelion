@@ -1,19 +1,19 @@
 <div class="main">
   <%== EmailHelper.render(:_greeting) %>
   <p>
-    <%= t('emails.ticket_resale.body_html', name: account.name, email: account.email, event_url: "#{ENV['BASE_URI']}/e/#{event.slug}", event_name: event.name, previous_name: previous_account.name, previous_email: previous_account.email) %>
+    <%= t('.body_html', name: account.name, email: account.email, event_url: "#{ENV['BASE_URI']}/e/#{event.slug}", event_name: event.name, previous_name: previous_account.name, previous_email: previous_account.email) %>
   </p>
   <% if defined?(order_total) && order_total && currency %>
     <p>
-      <%= t('emails.ticket_resale.credit_refund', price: (refund_amount ? t('emails.ticket_resale.credit_refund_price', amount: Money.new(refund_amount * 100, currency).format(no_cents_if_whole: true)) : ''), total: Money.new(order_total * 100, currency).format(no_cents_if_whole: true)) %>
+      <%= t('.credit_refund', price: (refund_amount ? t('.credit_refund_price', amount: Money.new(refund_amount * 100, currency).format(no_cents_if_whole: true)) : ''), total: Money.new(order_total * 100, currency).format(no_cents_if_whole: true)) %>
     </p>
   <% elsif defined?(requires_manual_refund) && requires_manual_refund %>
     <p>
-      <%= t('emails.ticket_resale.manual_refund_intro', amount: (refund_amount && currency ? t('emails.ticket_resale.manual_refund_amount', amount: Money.new(refund_amount * 100, currency).format(no_cents_if_whole: true)) : '')) %>
+      <%= t('.manual_refund_intro', amount: (refund_amount && currency ? t('.manual_refund_amount', amount: Money.new(refund_amount * 100, currency).format(no_cents_if_whole: true)) : '')) %>
       <% if gocardless_instalment %>
-        <%= t('emails.ticket_resale.gocardless_html') %>
+        <%= t('.gocardless_html') %>
       <% else %>
-        <%= t('emails.ticket_resale.refund_separately') %>
+        <%= t('.refund_separately') %>
       <% end %>
     </p>
   <% end %>

@@ -18,31 +18,31 @@
     </li>
   <% else %>
     <li class="nav-item">
-      <a class="nav-link d-flex align-items-center gap-2" href="/accounts/new" data-bs-toggle="tooltip" title="<%= t('root._nav_bottom.sign_up') %>" data-bs-placement="right">
+      <a class="nav-link d-flex align-items-center gap-2" href="/accounts/new" data-bs-toggle="tooltip" title="<%= t('.sign_up') %>" data-bs-placement="right">
         <i class="bi bi-person-fill-add"></i>
-        <span><%= t('root._nav_bottom.sign_up') %></span>
+        <span><%= t('.sign_up') %></span>
       </a>
     </li>
     <li class="nav-item">
-      <a class="nav-link d-flex align-items-center gap-2" href="/accounts/sign_in" data-bs-toggle="tooltip" title="<%= t('root._nav_bottom.sign_in') %>" data-bs-placement="right">
+      <a class="nav-link d-flex align-items-center gap-2" href="/accounts/sign_in" data-bs-toggle="tooltip" title="<%= t('.sign_in') %>" data-bs-placement="right">
         <i class="bi bi-box-arrow-in-right"></i>
-        <span><%= t('root._nav_bottom.sign_in') %></span>
+        <span><%= t('.sign_in') %></span>
       </a>
     </li>
   <% end %>
   <li class="nav-item dropup">
-    <a id="sidebar-more" class="nav-link d-flex align-items-center gap-2 <%= 'active' if more_active %>" href="javascript:;" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' data-mobile-modal="<%= t('root._nav_bottom.more') %>" aria-label="<%= t('root._nav_bottom.more') %>">
+    <a id="sidebar-more" class="nav-link d-flex align-items-center gap-2 <%= 'active' if more_active %>" href="javascript:;" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' data-mobile-modal="<%= t('.more') %>" aria-label="<%= t('.more') %>">
       <i class="bi bi-list"></i>
-      <span><%= t('root._nav_bottom.more') %></span>
+      <span><%= t('.more') %></span>
     </a>
     <ul class="dropdown-menu sidebar-more-menu">
-      <li><a class="dropdown-item" href="/daily"><%= t('root._nav_bottom.daily') %></a></li>
-      <li><a class="dropdown-item" href="/facilitators"><%= t('root._nav_bottom.facilitators') %></a></li>
-      <li><a class="dropdown-item" href="/books"><%= t('root._nav_bottom.library') %></a></li>
-      <li><a class="dropdown-item" href="/docs"><%= t('root._nav_bottom.docs') %></a></li>
-      <li><a class="dropdown-item" href="/contact"><%= t('root._nav_bottom.contact') %></a></li>
-      <li><a class="dropdown-item" href="/code"><%= t('root._nav_bottom.updates') %></a></li>
-      <li><a class="dropdown-item" href="/donate"><%= t('root._nav_bottom.donate') %></a></li>
+      <li><a class="dropdown-item" href="/daily"><%= t('.daily') %></a></li>
+      <li><a class="dropdown-item" href="/facilitators"><%= t('.facilitators') %></a></li>
+      <li><a class="dropdown-item" href="/books"><%= t('.library') %></a></li>
+      <li><a class="dropdown-item" href="/docs"><%= t('.docs') %></a></li>
+      <li><a class="dropdown-item" href="/contact"><%= t('.contact') %></a></li>
+      <li><a class="dropdown-item" href="/code"><%= t('.updates') %></a></li>
+      <li><a class="dropdown-item" href="/donate"><%= t('.donate') %></a></li>
       <li><hr class="dropdown-divider"></li>
       <%# The current language, opening onto the others by their own names (Translation::LOCALES) in a popover beside the menu, or in place on the mobile sheet, which sheets.js copies it into whole (data-sheet-copy) (sidebar.js) %>
       <li>

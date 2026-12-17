@@ -6,14 +6,14 @@
     <%= partial :'organisations/nav', locals: { organisation: local_group.organisation, inline: true } %>
   <% end %>
   <%= dropdown_nav [
-        [t('local_groups._nav.view_local_group'), local_group.path],
-        [t('local_groups._nav.settings'), "#{local_group.path}/edit"],
-        [t('local_groups._nav.followers_html', number: local_group.local_groupships.count), "#{local_group.path}/followers"],
-        [local_group.discount_codes.count.positive? ? t('local_groups._nav.discount_codes_with_count_html', number: local_group.discount_codes.count) : t('local_groups._nav.discount_codes'), "#{local_group.path}/discount_codes"],
-        [t('local_groups._nav.event_stats'), "#{local_group.path}/events/stats"],
-        [t('local_groups._nav.audience_stats'), "#{local_group.path}/stats"],
-        [t('local_groups._nav.feedback'), "#{local_group.path}/feedback"],
-        [t('local_groups._nav.mailer'), "#{local_group.path}/pmails"]
+        [t('.view_local_group'), local_group.path],
+        [t('.settings'), "#{local_group.path}/edit"],
+        [t('.followers_html', number: local_group.local_groupships.count), "#{local_group.path}/followers"],
+        [local_group.discount_codes.count.positive? ? t('.discount_codes_with_count_html', number: local_group.discount_codes.count) : t('.discount_codes'), "#{local_group.path}/discount_codes"],
+        [t('.event_stats'), "#{local_group.path}/events/stats"],
+        [t('.audience_stats'), "#{local_group.path}/stats"],
+        [t('.feedback'), "#{local_group.path}/feedback"],
+        [t('.mailer'), "#{local_group.path}/pmails"]
       ].compact, button_text: %(#{local_group.name}), container_class: "btn-group mb-1#{' nav-crumbs-sibling' if defined?(beside_activity) && beside_activity}" %>
   <% unless defined?(inline) %>
     <%== '</div>' %>

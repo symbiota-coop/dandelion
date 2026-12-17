@@ -6,9 +6,9 @@
   $(function () {
     Chart.register(ChartDataLabels);
 
-    var projectedRemainderLabel = <%== t('stats._contributions_chart.projected_remainder').to_json %>;
-    var monthlyTotalLabel = <%== t('stats._contributions_chart.monthly_total').to_json %>;
-    var projectedTotalLabel = <%== t('stats._contributions_chart.projected_total').to_json %>;
+    var projectedRemainderLabel = <%== t('.projected_remainder').to_json %>;
+    var monthlyTotalLabel = <%== t('.monthly_total').to_json %>;
+    var projectedTotalLabel = <%== t('.projected_total').to_json %>;
     var labels = <%== chart_labels.to_json %>;
     var breakdownValues = <%== chart_breakdown_values.to_json %>;
     var breakdownLabels = <%== chart_breakdown_labels.to_json %>;
@@ -78,7 +78,7 @@
 
     datasets.push({
       type: 'line',
-      label: <%== t('stats._contributions_chart.three_month_average').to_json %>,
+      label: <%== t('.three_month_average').to_json %>,
       data: averageData,
       borderColor: cssColor('var(--color-yellow-500)'),
       backgroundColor: cssColor('oklch(from var(--color-yellow-500) l c h / 0.15)'),

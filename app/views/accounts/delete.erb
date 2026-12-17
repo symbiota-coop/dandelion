@@ -2,18 +2,18 @@
 <div class="container">
 
   <% if @gatherings_as_only_admin.any? %>
-    <p><%= t('accounts.delete.only_admin') %></p>
+    <p><%= t('.only_admin') %></p>
     <ul>
       <% @gatherings_as_only_admin.each do |gathering| %>
         <li><a href="/g/<%= gathering.slug %>/members"><%= gathering.name %></a></li>
       <% end %>
     </ul>
   <% else %>
-    <p><%= t('accounts.delete.instructions', email: @account.email) %></p>
+    <p><%= t('.instructions', email: @account.email) %></p>
     <% form_tag '/accounts/destroy' do %>
       <div class="input-group d-inline-flex w-auto">
-        <%= email_field_tag :email, class: 'form-control', 'aria-label': t('accounts.delete.email') %>
-        <button type="submit" class="btn btn-danger"><%= t('accounts.delete.delete_account') %></button>
+        <%= email_field_tag :email, class: 'form-control', 'aria-label': t('.email') %>
+        <button type="submit" class="btn btn-danger"><%= t('.delete_account') %></button>
       </div>
     <% end %>
   <% end %>

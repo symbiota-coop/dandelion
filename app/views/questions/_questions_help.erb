@@ -1,14 +1,14 @@
 <ul class="text-body-secondary">
-  <li><%= t('questions._questions_help.one_per_line') %></li>
-  <li><%= t('questions._questions_help.text_fields') %></li>
-  <li><%= t('questions._questions_help.checkboxes') %></li>
-  <li><%= t('questions._questions_help.multiple_checkboxes') %></li>
-  <li><%= t('questions._questions_help.select_fields') %></li>
-  <li><%= t('questions._questions_help.date_fields') %></li>
-  <li><%= t('questions._questions_help.headers') %></li>
-  <li><%= t('questions._questions_help.standard_text') %></li>
-  <li><%= t('questions._questions_help.required') %></li>
+  <li><%= t('.one_per_line') %></li>
+  <li><%= t('.text_fields') %></li>
+  <li><%= t('.checkboxes') %></li>
+  <li><%= t('.multiple_checkboxes') %></li>
+  <li><%= t('.select_fields') %></li>
+  <li><%= t('.date_fields') %></li>
+  <li><%= t('.headers') %></li>
+  <li><%= t('.standard_text') %></li>
+  <li><%= t('.required') %></li>
   <% if defined?(answers_url) && answers_url %>
-    <li><%= t('questions._questions_help.view_answers_html', url: answers_url) %></li>
+    <li><%= t('.view_answers_html', url: answers_url) %></li>
   <% end %>
 </ul>

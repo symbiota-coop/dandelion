@@ -5,9 +5,9 @@
     <% date = @date.strftime('%Y-%m-%d') %>
     <h1 class="newspaper-title">
       <% if @location %>
-        <a href="/daily<%= "?date=#{date}" if Daily.edition(@date) %>"><%= t('root.daily.title') %></a>
+        <a href="/daily<%= "?date=#{date}" if Daily.edition(@date) %>"><%= t('.title') %></a>
       <% else %>
-        <%= t('root.daily.title') %>
+        <%= t('.title') %>
       <% end %>
     </h1>
     <%# Under the title, the location editions out on the date, this one unlinked, or with none, the motto %>
@@ -15,7 +15,7 @@
     <% locations << @location if @location && !locations.include?(@location) %>
     <% if locations.any? %>
       <nav class="newspaper-motto newspaper-editions">
-        <%= t('root.daily.editions') %>
+        <%= t('.editions') %>
         <% locations.each_with_index do |location, index| %>
           <%= '·' if index.positive? %>
           <% if location == @location %>
@@ -26,17 +26,17 @@
         <% end %>
       </nav>
     <% else %>
-      <p class="newspaper-motto"><%= t('root.daily.motto') %></p>
+      <p class="newspaper-motto"><%= t('.motto') %></p>
     <% end %>
     <div class="newspaper-dateline">
       <span class="newspaper-dateline-side">
         <% if @edition && !@location && (number = Daily.number(@date)) %>
-          <%= t('root.daily.number', number: number) %>
+          <%= t('.number', number: number) %>
         <% end %>
       </span>
       <span class="newspaper-dateline-date">
         <% if (previous_date = Daily.previous_date(@date, location: @location)) %>
-          <a href="<%= @daily_path %>?date=<%= previous_date.strftime('%Y-%m-%d') %>" class="nav-arrow" title="<%= t('root.daily.previous_edition') %>" data-bs-toggle="tooltip">
+          <a href="<%= @daily_path %>?date=<%= previous_date.strftime('%Y-%m-%d') %>" class="nav-arrow" title="<%= t('.previous_edition') %>" data-bs-toggle="tooltip">
             <i class="bi bi-arrow-left"></i>
           </a>
         <% else %>
@@ -46,7 +46,7 @@
         <% end %>
         <span><%= I18n.l(@date, format: '%A, %B %-d, %Y') %></span>
         <% if (next_date = Daily.next_date(@date, location: @location)) %>
-          <a href="<%= @daily_path %>?date=<%= next_date.strftime('%Y-%m-%d') %>" class="nav-arrow" title="<%= t('root.daily.next_edition') %>" data-bs-toggle="tooltip">
+          <a href="<%= @daily_path %>?date=<%= next_date.strftime('%Y-%m-%d') %>" class="nav-arrow" title="<%= t('.next_edition') %>" data-bs-toggle="tooltip">
             <i class="bi bi-arrow-right"></i>
           </a>
         <% else %>
@@ -55,7 +55,7 @@
           </span>
         <% end %>
       </span>
-      <span class="newspaper-dateline-side text-end"><%= t('root.daily.price') %></span>
+      <span class="newspaper-dateline-side text-end"><%= t('.price') %></span>
     </div>
   </header>
 
@@ -67,20 +67,20 @@
       <div class="empty-notice-icon">
         <i class="bi <%= out_soon ? 'bi-printer' : 'bi-newspaper' %>"></i>
       </div>
-      <h2 class="empty-notice-title"><%= out_soon ? t('root.daily.still_at_printers') : t('root.daily.not_available') %></h2>
+      <h2 class="empty-notice-title"><%= out_soon ? t('.still_at_printers') : t('.not_available') %></h2>
       <p class="text-body-secondary">
         <% if out_soon %>
           <% if @location %>
-            <%= t('root.daily.not_out_location', location: @location.name) %>
+            <%= t('.not_out_location', location: @location.name) %>
           <% else %>
-            <%= t('root.daily.not_out') %>
+            <%= t('.not_out') %>
           <% end %>
         <% else %>
-          <%= t('root.daily.no_daily') %>
+          <%= t('.no_daily') %>
         <% end %>
       </p>
       <% if Daily.latest_date(location: @location) %>
-        <a class="btn btn-outline-primary" href="<%= @daily_path %>"><%= t('root.daily.read_latest') %></a>
+        <a class="btn btn-outline-primary" href="<%= @daily_path %>"><%= t('.read_latest') %></a>
       <% end %>
     </div>
   <% end %>

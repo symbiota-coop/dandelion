@@ -1,14 +1,14 @@
 <div class="main">
   <%== EmailHelper.render(:_greeting) %>
   <p>
-    <%= t('emails.refund.issued_html', amount: amount, url: "#{ENV['BASE_URI']}/e/#{event.slug}", event: event.name, provider: provider) %>
+    <%= t('.issued_html', amount: amount, url: "#{ENV['BASE_URI']}/e/#{event.slug}", event: event.name, provider: provider) %>
   </p>
   <p class="action">
-    <a href="<%= ENV['BASE_URI'] %>/e/<%= event.slug %>"><%= t('emails.refund.view_event') %></a>
+    <a href="<%= ENV['BASE_URI'] %>/e/<%= event.slug %>"><%= t('.view_event') %></a>
   </p>
 </div>
 <div class="footer">
   <a href="<%= ENV['BASE_URI'] %>">
-    <img alt="<%= t('emails.refund.logo_alt') %>" class="footer-logo" src="<%= ENV['BASE_URI'] %>/images/logos/logo-text.png">
+    <img alt="<%= t('.logo_alt') %>" class="footer-logo" src="<%= ENV['BASE_URI'] %>/images/logos/logo-text.png">
   </a>
 </div>

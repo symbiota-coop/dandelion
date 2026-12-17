@@ -2,7 +2,7 @@
 
   <h2>
     <span class="text-body-secondary fw-normal">
-      <%= t('emails.reminder.reminder_about') %>
+      <%= t('.reminder_about') %>
     </span>
     <br>
     <%= event.name %>
@@ -24,11 +24,11 @@
 
   <% if defined?(include_cancel_rsvp) && include_cancel_rsvp %>
     <p>
-      <%= t('emails.reminder.cancel_rsvp_html') %>
+      <%= t('.cancel_rsvp_html') %>
     </p>
   <% end %>
 
 </div>
 <div class="footer">
-  <a href="<%= ENV['BASE_URI'] %>/accounts/subscriptions?link_token=%recipient.token%"><%= t('emails.reminder.opt_out') %></a>
+  <a href="<%= ENV['BASE_URI'] %>/accounts/subscriptions?link_token=%recipient.token%"><%= t('.opt_out') %></a>
 </div>

@@ -25,8 +25,8 @@
 <div class="lavender-wash content-padding-x">
   <%# Sign up and sign in, at the top right where the top bar had them %>
   <div class="d-flex gap-2 justify-content-end pt-3">
-    <a class="btn btn-outline-primary" href="/accounts/sign_in"><%= t('root.home_not_signed_in.sign_in') %></a>
-    <a class="btn btn-primary" href="/accounts/new"><%= t('root.home_not_signed_in.sign_up') %></a>
+    <a class="btn btn-outline-primary" href="/accounts/sign_in"><%= t('.sign_in') %></a>
+    <a class="btn btn-primary" href="/accounts/new"><%= t('.sign_up') %></a>
   </div>
   <div class="row justify-content-center mx-0 pb-5 pt-3">
     <script>
@@ -71,14 +71,14 @@
       <p id="strapline" class="mb-3 strapline">
         <%# The typewriter types the adjectives in place of the word, which screen readers read instead %>
         <% word = content_tag(:span, @adjectives[1], class: 'visually-hidden') + content_tag(:strong, '', class: 'gradient-text typewriter', 'aria-hidden': 'true') + content_tag(:span, '|', class: 'typewriter-cursor', 'aria-hidden': 'true', style: 'display: none') %>
-        <%= t('root.home_not_signed_in.strapline_html', word: word) %>
+        <%= t('.strapline_html', word: word) %>
       </p>
       <p class="text-lg-center readable">
-        <%= t('root.home_not_signed_in.learn_html') %>
+        <%= t('.learn_html') %>
       </p>
       <div class="d-flex flex-wrap gap-2 justify-content-lg-center mb-3">
-        <a class="btn btn-primary btn-lg" href="/events/new"><%= t('root.home_not_signed_in.list_an_event') %></a>
-        <a class="btn btn-outline-primary btn-lg" href="/features"><%= t('root.home_not_signed_in.features') %></a>
+        <a class="btn btn-primary btn-lg" href="/events/new"><%= t('.list_an_event') %></a>
+        <a class="btn btn-outline-primary btn-lg" href="/features"><%= t('.features') %></a>
       </div>
     </div>
   </div>
@@ -114,9 +114,9 @@
   <div class="mt-lg-5">
     <%# The search at the top of /search, for events %>
     <form action="/search">
-      <%= partial :search_input, locals: { input_class: 'mb-1 mx-auto', placeholder: t('root.home_not_signed_in.search_placeholder') } %>
+      <%= partial :search_input, locals: { input_class: 'mb-1 mx-auto', placeholder: t('.search_placeholder') } %>
       <input type="hidden" name="type" value="events">
-      <p class="mb-3 text-center"><a href="/events?search=1"><%= t('root.home_not_signed_in.precise') %></a> &middot; <a href="/events?display=map"><%= t('root.home_not_signed_in.map_view') %></a></p>
+      <p class="mb-3 text-center"><a href="/events?search=1"><%= t('.precise') %></a> &middot; <a href="/events?display=map"><%= t('.map_view') %></a></p>
     </form>
 
     <div data-with-placeholder data-pagelet-url="/events?home=1&images=1&order=trending">

@@ -9,8 +9,8 @@
         $(this).siblings('.remove-role-toggle').hide()"><i class="bi bi-plus-square-fill"></i></a>
     <div style="display: none">
       <% form_for new_object, new_url, class: 'add-block bg-white shadow-sm p-3 mt-2 mb-3 rounded' do |f| %>
-        <%= f.lookup_block :account_id, lookup_url: '/accounts.json', placeholder: t('accounts._add.search_accounts') %>
-        <%= f.submit_block button_text: t('accounts._add.add', role: role) %>
+        <%= f.lookup_block :account_id, lookup_url: '/accounts.json', placeholder: t('.search_accounts') %>
+        <%= f.submit_block button_text: t('.add', role: role) %>
       <% end %>
     </div>
     <% if accounts.count > (defined?(min_accounts) ? min_accounts : 0) %>
@@ -19,7 +19,7 @@
       <div style="display: none">
         <% form_tag destroy_url, class: 'add-block bg-white shadow-sm p-3 mt-2 mb-3 rounded' do |f| %>
           <%= select_tag :account_id, options: accounts.map { |account| ["#{account.name} (#{account.username})", account.id] }, class: 'form-select mb-1' %>
-          <%= submit_tag t('accounts._add.remove', role: role), class: 'btn btn-danger', 'data-confirm' => t('accounts._add.confirm_remove', role: role) %>
+          <%= submit_tag t('.remove', role: role), class: 'btn btn-danger', 'data-confirm' => t('.confirm_remove', role: role) %>
         <% end %>
       </div>
     <% end %>

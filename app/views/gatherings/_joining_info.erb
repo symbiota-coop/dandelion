@@ -1,10 +1,10 @@
 <% case @gathering.privacy %>
 <% when 'open' %>
 <p class="lead">
-  <%= t('gatherings._joining_info.join_html', url: "#{ENV['BASE_URI']}/g/#{@gathering.slug}/join") %>
+  <%= t('.join_html', url: "#{ENV['BASE_URI']}/g/#{@gathering.slug}/join") %>
 </p>
 <% when 'closed' %>
 <p class="lead">
-  <%= t('gatherings._joining_info.apply_html', url: "#{ENV['BASE_URI']}/g/#{@gathering.slug}/apply") %>
+  <%= t('.apply_html', url: "#{ENV['BASE_URI']}/g/#{@gathering.slug}/apply") %>
 </p>
 <% end %>

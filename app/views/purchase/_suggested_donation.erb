@@ -7,7 +7,7 @@
     <td></td>
     <td>
       <strong>
-        <%= t('purchase._suggested_donation.add_to_dandelion') %>
+        <%= t('.add_to_dandelion') %>
       </strong>
 
       <div>
@@ -28,23 +28,23 @@
             <div class="modal-dialog" role="document">
               <div class="modal-content">
                 <div class="modal-header">
-                  <h3 class="modal-title" id="donation-cleared-modal-title"><%= t('purchase._suggested_donation.modal_title', amount: m(dandelion_suggested_min, @event.currency)) %></h3>
-                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t('purchase._suggested_donation.close') %>"></button>
+                  <h3 class="modal-title" id="donation-cleared-modal-title"><%= t('.modal_title', amount: m(dandelion_suggested_min, @event.currency)) %></h3>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t('.close') %>"></button>
                 </div>
                 <div class="modal-body">
                   <p>
-                    <%= t('purchase._suggested_donation.about_dandelion') %>
+                    <%= t('.about_dandelion') %>
                   </p>
                   <p>
-                    <%= t('purchase._suggested_donation.small_donation') %>
+                    <%= t('.small_donation') %>
                   </p>
                   <%= partial :badges, locals: { columns: true } %>
                 </div>
                 <div class="modal-footer justify-content-between flex-wrap">
-                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="donation-cleared-nothing"><%= t('purchase._suggested_donation.donate_nothing') %></button>
+                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="donation-cleared-nothing"><%= t('.donate_nothing') %></button>
                   <div>
-                    <button type="button" class="btn btn-secondary d-none d-md-inline-block" id="donation-cleared-another"><%= t('purchase._suggested_donation.donate_another') %></button>
-                    <button type="button" class="btn btn-primary ms-md-2" id="donation-cleared-one"><%= t('purchase._suggested_donation.donate_amount', amount: m(dandelion_suggested_min, @event.currency)) %></button>
+                    <button type="button" class="btn btn-secondary d-none d-md-inline-block" id="donation-cleared-another"><%= t('.donate_another') %></button>
+                    <button type="button" class="btn btn-primary ms-md-2" id="donation-cleared-one"><%= t('.donate_amount', amount: m(dandelion_suggested_min, @event.currency)) %></button>
                   </div>
                 </div>
               </div>
@@ -58,15 +58,15 @@
   <tr>
     <td colspan="2">
       <% if @event.add_a_donation_to || @event.organisation.add_a_donation_to %>
-        <%== Sanitize.fragment(@event.add_a_donation_to || @event.organisation.add_a_donation_to || t('purchase._suggested_donation.add_to', name: @event.organisation.name), Sanitize::Config::DANDELION) %>
-        <%= t('purchase._suggested_donation.minimum', amount: m(donation[:minimum], @event.currency)) if donation[:minimum] %>
+        <%== Sanitize.fragment(@event.add_a_donation_to || @event.organisation.add_a_donation_to || t('.add_to', name: @event.organisation.name), Sanitize::Config::DANDELION) %>
+        <%= t('.minimum', amount: m(donation[:minimum], @event.currency)) if donation[:minimum] %>
       <% end %>
     </td>
     <td>
       <% if !@event.add_a_donation_to && !@event.organisation.add_a_donation_to %>
         <strong>
-          <%= t('purchase._suggested_donation.add_to', name: donation[:name]) %>
-          <%= t('purchase._suggested_donation.minimum', amount: m(donation[:minimum], @event.currency)) if donation[:minimum] %>
+          <%= t('.add_to', name: donation[:name]) %>
+          <%= t('.minimum', amount: m(donation[:minimum], @event.currency)) if donation[:minimum] %>
         </strong>
       <% end %>
       <div class="input-group my-1">

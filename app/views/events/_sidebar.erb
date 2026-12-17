@@ -8,26 +8,26 @@
       <div class="card mb-3">
         <h3 class="card-header text-bg-primary">
           <% if @event.past? %>
-            <%= t('events._sidebar.thanks_for_attending') %>
+            <%= t('.thanks_for_attending') %>
           <% else %>
-            <%= orders.exists? ? t('events._sidebar.your_orders') : t('events._sidebar.your_tickets') %>
+            <%= orders.exists? ? t('.your_orders') : t('.your_tickets') %>
           <% end %>
         </h3>
         <div class="card-body">
           <% if @event.past? %>
             <% if (event_feedback = @event.event_feedbacks.find_by(account: current_account)) %>
               <% if event_feedback.rating %>
-                <p><%= t('events._sidebar.your_rating') %> <% event_feedback.rating.times do %><i class="bi bi-star-fill"></i><% end %></p>
+                <p><%= t('.your_rating') %> <% event_feedback.rating.times do %><i class="bi bi-star-fill"></i><% end %></p>
               <% end %>
             <% else %>
-              <p><a href="/e/<%= @event.slug %>/give_feedback"><%= t('events._sidebar.give_feedback') %></a></p>
+              <p><a href="/e/<%= @event.slug %>/give_feedback"><%= t('.give_feedback') %></a></p>
             <% end %>
           <% end %>
           <%= partial :'events/orders', locals: { event: @event, orders: orders, tickets: tickets } %>
         </div>
         <% pmails = @event.pmails_as_mailable.and(:sent_at.ne => nil).order('sent_at desc') %>
         <% if pmails.exists? %>
-          <h3 class="card-header text-bg-primary"><%= t('events._sidebar.messages_from_facilitators') %></h3>
+          <h3 class="card-header text-bg-primary"><%= t('.messages_from_facilitators') %></h3>
           <div class="card-body">
             <ul class="list-unstyled">
               <% pmails.each { |pmail| %>
@@ -43,20 +43,20 @@
     <% end %>
     <% if @event.purchase_url %>
       <div class="card d-none d-lg-block">
-        <h3 class="card-header text-bg-primary"><%= @event.select_tickets_title || t('events._sidebar.select_tickets') %></h3>
+        <h3 class="card-header text-bg-primary"><%= @event.select_tickets_title || t('.select_tickets') %></h3>
         <div class="card-body">
           <p><%= @event.select_tickets_intro %></p>
-          <a target="_blank" href="<%= @event.purchase_url %>" class="btn btn-outline-primary w-100 mb-3"><%= @event.rsvp_button_text || t('events._sidebar.book_via', host: HttpUrl.host(@event.purchase_url)) %></a>
+          <a target="_blank" href="<%= @event.purchase_url %>" class="btn btn-outline-primary w-100 mb-3"><%= @event.rsvp_button_text || t('.book_via', host: HttpUrl.host(@event.purchase_url)) %></a>
           <p><%= @event.select_tickets_outro %></p>
         </div>
       </div>
     <% elsif @event.shows_event_waitlist? && !params[:ticket_type_id] %>
       <% if params[:added_to_waitlist] %>
         <div class="card">
-          <h3 class="card-header text-bg-primary"><%= t('events._sidebar.thanks') %></h3>
+          <h3 class="card-header text-bg-primary"><%= t('.thanks') %></h3>
           <div class="card-body">
             <p class="lead mb-0">
-              <%= t('events._sidebar.be_in_touch') %>
+              <%= t('.be_in_touch') %>
             </p>
           </div>
         </div>
@@ -74,9 +74,9 @@
   <div id="get-tickets-sidebar" class="d-none d-md-none sticky-under-header">
     <a href="<%= @event.purchase_url || 'javascript:;' %>" <% if @event.purchase_url %> target="_blank"<% else %> onclick="$(window).scrollTop($('#purchase').offset()['top'] - fixedHeaderHeight() - 17)"<% end %> class="btn btn-primary w-100">
       <% if @event.purchase_url %>
-        <%= @event.rsvp_button_text || t('events._sidebar.book_via', host: HttpUrl.host(@event.purchase_url)) %>
+        <%= @event.rsvp_button_text || t('.book_via', host: HttpUrl.host(@event.purchase_url)) %>
       <% else %>
-        <%= t('events._sidebar.get_tickets') %>
+        <%= t('.get_tickets') %>
       <% end %>
     </a>
   </div>

@@ -1,6 +1,6 @@
 <% if (event_tag_options = @organisation.listing_event_tag_options).length > 1 %>
   <div class="form-group col-12 col-sm-auto">
-    <label><%= t('organisations._search_event_tags.tagged') %></label>
+    <label><%= t('.tagged') %></label>
     <%= select_tag :event_tag_id, options: [''] + event_tag_options, selected: params[:event_tag_id], class: 'form-select' %>
   </div>
 <% end %>

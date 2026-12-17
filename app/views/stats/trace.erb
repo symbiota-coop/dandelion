@@ -1,11 +1,11 @@
 <link rel="stylesheet" href="<%= cachebust('/stylesheets/traces.css') %>">
 <script src="<%= cachebust('/javascripts/span_tree.js') %>"></script>
 
-<p><a href="/stats/traces"><i class="bi bi-arrow-left"></i> <%= t('stats.trace.back') %></a></p>
+<p><a href="/stats/traces"><i class="bi bi-arrow-left"></i> <%= t('.back') %></a></p>
 
 <%# Plain text throughout, the links in the meta line muted like the rest of it. The URL shows only when it says
     more than the transaction's name: its path and query, for routes with params, linked for GETs %>
-<h2><%= @trace.name %> · <%= @trace.started_at.to_fs(:short_no_year) %><% if @trace.xhr %> <span class="badge mb-1 text-bg-secondary"><%= t('stats.trace.xhr') %></span><% end %></h2>
+<h2><%= @trace.name %> · <%= @trace.started_at.to_fs(:short_no_year) %><% if @trace.xhr %> <span class="badge mb-1 text-bg-secondary"><%= t('.xhr') %></span><% end %></h2>
 <% path = @trace.url && @trace.url.sub(%r{\A[a-z]+://[^/]+}, '') %>
 <% if path && path != @trace.name.split(' ', 2).last %>
   <p class="text-body-secondary text-break mb-1">
@@ -17,7 +17,7 @@
   </p>
 <% end %>
 <p class="text-body-secondary">
-  <%= t('stats.trace.ms', ms: @trace.duration_ms.round) %>
+  <%= t('.ms', ms: @trace.duration_ms.round) %>
   <% if @trace.failure %>
     · <%= partial :'stats/trace_status', locals: { trace: @trace } %>
   <% end %>
@@ -37,16 +37,16 @@
 <% end %>
 
 <% if @span_tree.empty? %>
-  <p class="text-body-secondary"><%= t('stats.trace.no_spans') %></p>
+  <p class="text-body-secondary"><%= t('.no_spans') %></p>
 <% else %>
   <%# Spans and self time by op, most self time first. Self times don't overlap, so they add up across ops %>
   <div class="table-responsive">
     <table class="table table-sm w-auto">
       <thead>
         <tr>
-          <th><%= t('stats.trace.op') %></th>
-          <th class="text-end"><%= t('stats.trace.spans') %></th>
-          <th class="text-end"><%= t('stats.trace.self_time') %></th>
+          <th><%= t('.op') %></th>
+          <th class="text-end"><%= t('.spans') %></th>
+          <th class="text-end"><%= t('.self_time') %></th>
         </tr>
       </thead>
       <tbody>
@@ -54,7 +54,7 @@
           <tr>
             <td><code><%= op %></code></td>
             <td class="text-end"><%= count %></td>
-            <td class="text-end text-nowrap"><%= t('stats.trace.ms', ms: self_ms.round(1)) %></td>
+            <td class="text-end text-nowrap"><%= t('.ms', ms: self_ms.round(1)) %></td>
           </tr>
         <% end %>
       </tbody>
@@ -69,10 +69,10 @@
       <thead>
         <tr>
           <% [
-               ['name', t('stats.trace.span'), nil, nil],
-               ['ms', t('stats.trace.time'), 'text-end', nil],
-               ['self', t('stats.trace.self_time'), 'text-end d-none d-md-table-cell', t('stats.trace.self_time_tooltip')],
-               ['start', t('stats.trace.start'), 'w-25 d-none d-md-table-cell', nil]
+               ['name', t('.span'), nil, nil],
+               ['ms', t('.time'), 'text-end', nil],
+               ['self', t('.self_time'), 'text-end d-none d-md-table-cell', t('.self_time_tooltip')],
+               ['start', t('.start'), 'w-25 d-none d-md-table-cell', nil]
              ].each do |key, title, th_class, tooltip| %>
             <th class="<%= th_class %> dt-orderable-asc dt-orderable-desc" data-sort="<%= key %>">
               <div class="dt-column-header">
@@ -103,8 +103,8 @@
                 </span>
               </div>
             </td>
-            <td class="text-end text-nowrap"><%= t('stats.trace.ms', ms: row[:ms].round(1)) %></td>
-            <td class="text-end text-nowrap d-none d-md-table-cell"><%= t('stats.trace.ms', ms: row[:self_ms].round(1)) %></td>
+            <td class="text-end text-nowrap"><%= t('.ms', ms: row[:ms].round(1)) %></td>
+            <td class="text-end text-nowrap d-none d-md-table-cell"><%= t('.ms', ms: row[:self_ms].round(1)) %></td>
             <td class="align-middle d-none d-md-table-cell">
               <div class="progress position-relative" role="presentation">
                 <div class="progress-bar position-absolute h-100 <%= 'bg-secondary' if row[:op].to_s.start_with?('db.') %>" style="inset-inline-start: <%= (100.0 * row[:offset_ms] / total_ms).round(2) %>%; width: <%= [100.0 * row[:ms] / total_ms, 0.3].max.round(2) %>%"></div>

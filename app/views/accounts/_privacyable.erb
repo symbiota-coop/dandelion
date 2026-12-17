@@ -2,22 +2,22 @@
   <a class="dropdown-toggle text-body" type="button" data-bs-toggle="dropdown" href="javascript:;">
     <% case @account.privacy_level(p) %>
     <% when 'Only me' %>
-      <i class="bi bi-lock"></i> <%= t('accounts._privacyable.only_me') %>
+      <i class="bi bi-lock"></i> <%= t('.only_me') %>
     <% when 'People I follow' %>
-      <i class="bi bi-people-fill"></i> <%= t('accounts._privacyable.people_i_follow') %>
+      <i class="bi bi-people-fill"></i> <%= t('.people_i_follow') %>
     <% else %>
-      <i class="bi bi-globe-europe-africa"></i> <%= t('accounts._privacyable.public') %>
+      <i class="bi bi-globe-europe-africa"></i> <%= t('.public') %>
     <% end %>
   </a>
   <div class="dropdown-menu">
     <a class="dropdown-item pagelet-trigger" data-method="post" href="/accounts/set_privacyable/<%= p %>?level=Only%20me">
-      <i class="bi bi-lock"></i> <%= t('accounts._privacyable.only_me') %>
+      <i class="bi bi-lock"></i> <%= t('.only_me') %>
     </a>
     <a class="dropdown-item pagelet-trigger" data-method="post" href="/accounts/set_privacyable/<%= p %>?level=People%20I%20follow">
-      <i class="bi bi-people-fill"></i> <%= t('accounts._privacyable.people_i_follow') %>
+      <i class="bi bi-people-fill"></i> <%= t('.people_i_follow') %>
     </a>
     <a class="dropdown-item pagelet-trigger" data-method="post" href="/accounts/set_privacyable/<%= p %>?level=Public">
-      <i class="bi bi-globe-europe-africa"></i> <%= t('accounts._privacyable.public') %>
+      <i class="bi bi-globe-europe-africa"></i> <%= t('.public') %>
     </a>
   </div>
 </div>

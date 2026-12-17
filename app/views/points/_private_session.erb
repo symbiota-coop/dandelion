@@ -1,4 +1,4 @@
-<h4 class="mt-0"><a target="_parent" href="<%= private_session.path %>"><%= private_session.title %></a> <small class="text-body-secondary"><%= t('points._private_session.with_html', path: "/u/#{private_session.account.username}", name: private_session.account.name) %></small></h4>
+<h4 class="mt-0"><a target="_parent" href="<%= private_session.path %>"><%= private_session.title %></a> <small class="text-body-secondary"><%= t('.with_html', path: "/u/#{private_session.account.username}", name: private_session.account.name) %></small></h4>
 <div class="mb-2">
   <%= partial :'private_sessions/badges', locals: { private_session: private_session, target: '_parent' } %>
 </div>

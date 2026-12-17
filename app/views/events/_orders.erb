@@ -1,22 +1,22 @@
 <% orders.each_with_index { |order, index| %>
 <div class="<%= 'mb-4' unless index == orders.count - 1 %>">
   <% if orders.count > 1 %>
-    <h5 class="mb-1"><%= t('events._orders.order_number', number: index + 1) %></h5>
+    <h5 class="mb-1"><%= t('.order_number', number: index + 1) %></h5>
   <% end %>
 
   <span class="text-nowrap">
-    <a target="_blank" href="/orders/<%= order.public_id %>"><%= t('events._orders.view_confirmation') %></a>
+    <a target="_blank" href="/orders/<%= order.public_id %>"><%= t('.view_confirmation') %></a>
     &middot;
   </span>
   <span class="text-nowrap">
-    <a href="/e/<%= event.slug %>?order_id=<%= order.public_id %>"><%= t('events._orders.edit_ticketholders') %></a>
+    <a href="/e/<%= event.slug %>?order_id=<%= order.public_id %>"><%= t('.edit_ticketholders') %></a>
     <% if order.value.nil? || order.value.zero? %>
       &middot;
     <% end %>
   </span>
   <% if order.value.nil? || order.value.zero? %>
     <span class="text-nowrap">
-      <a data-method="post" href="/orders/<%= order.id %>/destroy" data-confirm="<%= t('events._orders.cancel_confirm') %>"><%= t('events._orders.cancel_rsvp') %></a>
+      <a data-method="post" href="/orders/<%= order.id %>/destroy" data-confirm="<%= t('.cancel_confirm') %>"><%= t('.cancel_rsvp') %></a>
     </span>
   <% end %>
   <ul class="icon-list mt-1 mb-0">
@@ -25,14 +25,14 @@
       <i class="bi bi-ticket-detailed-fill"></i>
       <%= ticket_description %>
       <% if ticket.made_available_at %>
-        <span class="badge text-bg-secondary"><%= t('events._orders.on_resale') %></span>
+        <span class="badge text-bg-secondary"><%= t('.on_resale') %></span>
       <% end %>
       <% if event.enable_resales? %>
         &middot;
         <% if ticket.made_available_at %>
-          <a data-method="post" href="/tickets/<%= ticket.id %>/toggle_resale"><%= t('events._orders.remove_resale') %></a>
+          <a data-method="post" href="/tickets/<%= ticket.id %>/toggle_resale"><%= t('.remove_resale') %></a>
         <% else %>
-          <a data-method="post" href="/tickets/<%= ticket.id %>/toggle_resale"><%= t('events._orders.mark_resale') %></a>
+          <a data-method="post" href="/tickets/<%= ticket.id %>/toggle_resale"><%= t('.mark_resale') %></a>
         <% end %>
       <% end %>
     </li>
@@ -42,15 +42,15 @@
 <% } %>
 <% if defined?(tickets) && tickets.exists? %>
 <div class="<%= 'mt-4' if orders.exists? %>">
-  <h5 class="mb-1"><%= t('events._orders.complimentary', count: tickets.count) %></h5>
+  <h5 class="mb-1"><%= t('.complimentary', count: tickets.count) %></h5>
   <ul class="icon-list mt-1 mb-0">
     <% tickets.each { |ticket| %>
     <li>
       <i class="bi bi-ticket-detailed-fill"></i>
-      <%= ticket.ticket_type.try(:name) || t('events._orders.ticket') %>
+      <%= ticket.ticket_type.try(:name) || t('.ticket') %>
       <% if ticket.cancellable? %>
         &middot;
-        <a data-method="post" href="/tickets/<%= ticket.id %>/destroy" data-confirm="<%= t('events._orders.cancel_confirm') %>"><%= t('events._orders.cancel_rsvp') %></a>
+        <a data-method="post" href="/tickets/<%= ticket.id %>/destroy" data-confirm="<%= t('.cancel_confirm') %>"><%= t('.cancel_rsvp') %></a>
       <% end %>
     </li>
     <% } %>

@@ -1,5 +1,5 @@
 <% if notifications.empty? %>
-  <p class="text-center lead mb-3"><%= t('root._newsfeed.empty') %></p>
+  <p class="text-center lead mb-3"><%= t('.empty') %></p>
 <% else %>
   <%# Notifications in one feed mostly name the same few accounts, teams, posts and gatherings %>
   <% with_query_cache do %>

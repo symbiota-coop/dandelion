@@ -5,7 +5,7 @@
   <% if @event.orders.exists? %>
     <div class="alert alert-warning">
       <p class="mb-0">
-        <%= t('events.delete.contact_html', path: "/pmails/new?event_id=#{@event.id}") %>
+        <%= t('.contact_html', path: "/pmails/new?event_id=#{@event.id}") %>
       </p>
     </div>
   <% end %>
@@ -16,19 +16,19 @@
         <div class="form-check mb-3">
           <input class="form-check-input" type="radio" name="outcome" value="cancel" id="outcome_cancel" checked>
           <label class="form-check-label" for="outcome_cancel">
-            <%= t('events.delete.cancel_event') %>
-            <span class="form-text d-block"><%= t('events.delete.cancel_hint') %></span>
+            <%= t('.cancel_event') %>
+            <span class="form-text d-block"><%= t('.cancel_hint') %></span>
           </label>
         </div>
         <div class="form-check mb-3">
           <input class="form-check-input" type="radio" name="outcome" value="delete" id="outcome_delete">
           <label class="form-check-label" for="outcome_delete">
-            <%= t('events.delete.delete_event') %>
-            <span class="form-text d-block"><%= t('events.delete.delete_hint') %></span>
+            <%= t('.delete_event') %>
+            <span class="form-text d-block"><%= t('.delete_hint') %></span>
           </label>
         </div>
         <div class="mb-3" id="cancellation-message-field">
-          <label class="form-label" for="cancellation_message"><%= t('events.delete.cancellation_notice') %></label>
+          <label class="form-label" for="cancellation_message"><%= t('.cancellation_notice') %></label>
           <textarea class="form-control" id="cancellation_message" name="cancellation_message" rows="3"></textarea>
         </div>
         <% if @event.orders.exists? %>
@@ -36,12 +36,12 @@
             <input type="hidden" name="refund" value="0">
             <input class="form-check-input" type="checkbox" name="refund" value="1" id="refund" checked>
             <label class="form-check-label" for="refund">
-              <%= t('events.delete.refund_all') %>
-              <span class="form-text d-block"><%= t('events.delete.refund_hint') %></span>
+              <%= t('.refund_all') %>
+              <span class="form-text d-block"><%= t('.refund_hint') %></span>
             </label>
           </div>
         <% end %>
-        <button type="submit" class="btn btn-danger" id="cancel-or-delete-submit" data-confirm="<%= t('events.delete.confirm') %>" data-confirm-label="<%= t('events.delete.confirm_label') %>"><%= t('events.delete.cancel_event') %></button>
+        <button type="submit" class="btn btn-danger" id="cancel-or-delete-submit" data-confirm="<%= t('.confirm') %>" data-confirm-label="<%= t('.confirm_label') %>"><%= t('.cancel_event') %></button>
       <% end %>
     </div>
   </div>
@@ -53,15 +53,15 @@
         const cancel = form.find('input[name=outcome]:checked').val() === 'cancel'
         const refundBox = form.find('#refund')
         form.find('#cancellation-message-field').toggle(cancel)
-        button.text(cancel ? <%== t('events.delete.cancel_event').to_json %> : <%== t('events.delete.delete_event').to_json %>)
-        button.attr('data-confirm-label', cancel ? <%== t('events.delete.confirm_label').to_json %> : <%== t('events.delete.confirm_label_delete').to_json %>)
+        button.text(cancel ? <%== t('.cancel_event').to_json %> : <%== t('.delete_event').to_json %>)
+        button.attr('data-confirm-label', cancel ? <%== t('.confirm_label').to_json %> : <%== t('.confirm_label_delete').to_json %>)
         const questions = {
-          cancel: <%== t('events.delete.confirm').to_json %>,
-          cancel_refund: <%== t('events.delete.confirm_cancel_refund').to_json %>,
-          cancel_no_refund: <%== t('events.delete.confirm_cancel_no_refund').to_json %>,
-          delete: <%== t('events.delete.confirm_delete').to_json %>,
-          delete_refund: <%== t('events.delete.confirm_delete_refund').to_json %>,
-          delete_no_refund: <%== t('events.delete.confirm_delete_no_refund').to_json %>
+          cancel: <%== t('.confirm').to_json %>,
+          cancel_refund: <%== t('.confirm_cancel_refund').to_json %>,
+          cancel_no_refund: <%== t('.confirm_cancel_no_refund').to_json %>,
+          delete: <%== t('.confirm_delete').to_json %>,
+          delete_refund: <%== t('.confirm_delete_refund').to_json %>,
+          delete_no_refund: <%== t('.confirm_delete_no_refund').to_json %>
         }
         let question = cancel ? 'cancel' : 'delete'
         if (refundBox.length) question += refundBox.is(':checked') ? '_refund' : '_no_refund'
@@ -73,6 +73,6 @@
   </script>
 <% else %>
   <div class="alert alert-warning">
-    <%= t('events.delete.ask_admin_html', path: "/o/#{@event.organisation.slug}", name: @event.organisation.name) %>
+    <%= t('.ask_admin_html', path: "/o/#{@event.organisation.slug}", name: @event.organisation.name) %>
   </div>
 <% end %>

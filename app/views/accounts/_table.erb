@@ -4,7 +4,7 @@
   <% privacy_col_class = defined?(modal) && modal ? 'col-12' : 'col-12 col-sm-auto' %>
   <% if (defined?(include_email) && include_email) || viewable?(account, :email, viewer_in_network: viewer_in_network) %>
     <tr>
-      <td><%= t('accounts._table.email') %></td>
+      <td><%= t('.email') %></td>
       <td>
         <div class="row justify-content-between g-0">
           <div class="col">
@@ -21,7 +21,7 @@
   <% end %>
   <% if viewable?(account, :phone, viewer_in_network: viewer_in_network) %>
     <tr>
-      <td><%= t('accounts._table.phone') %></td>
+      <td><%= t('.phone') %></td>
       <td>
         <div class="row justify-content-between g-0">
           <div class="col">
@@ -38,7 +38,7 @@
   <% end %>
   <% if viewable?(account, :website, viewer_in_network: viewer_in_network) %>
     <tr>
-      <td><%= t('accounts._table.website') %></td>
+      <td><%= t('.website') %></td>
       <td>
         <div class="row justify-content-between g-0">
           <div class="col">
@@ -55,7 +55,7 @@
   <% end %>
   <% if viewable?(account, :date_of_birth, viewer_in_network: viewer_in_network) %>
     <tr>
-      <td><%= t('accounts._table.age') %></td>
+      <td><%= t('.age') %></td>
       <td>
         <div class="row justify-content-between g-0">
           <div class="col">
@@ -71,7 +71,7 @@
     </tr>
     <% if defined?(birthday) && account.next_birthday %>
       <tr>
-        <td><%= t('accounts._table.birthday') %></td>
+        <td><%= t('.birthday') %></td>
         <td>
           <div class="row justify-content-between g-0">
             <div class="col">
@@ -85,7 +85,7 @@
   <% end %>
   <% if viewable?(account, :gender, viewer_in_network: viewer_in_network) %>
     <tr>
-      <td><%= t('accounts._table.gender') %></td>
+      <td><%= t('.gender') %></td>
       <td>
         <div class="row justify-content-between g-0">
           <div class="col">
@@ -102,7 +102,7 @@
   <% end %>
   <% if viewable?(account, :location, viewer_in_network: viewer_in_network) && !account.location.match(/[0-9]/) %>
     <tr>
-      <td><%= t('accounts._table.location') %></td>
+      <td><%= t('.location') %></td>
       <td>
         <div class="row justify-content-between g-0">
           <div class="col">
@@ -119,11 +119,11 @@
   <% end %>
   <% if viewable?(account, :last_active, viewer_in_network: viewer_in_network) %>
     <tr>
-      <td><%= t('accounts._table.last_active') %></td>
+      <td><%= t('.last_active') %></td>
       <td>
         <div class="row justify-content-between g-0">
           <div class="col">
-            <%= t('accounts._table.last_active_ago', time: time_ago_in_words(account.last_active)) %>
+            <%= t('.last_active_ago', time: time_ago_in_words(account.last_active)) %>
           </div>
           <% if current_account && current_account.id == account.id %>
             <div class="<%= privacy_col_class %>">

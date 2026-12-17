@@ -1,14 +1,14 @@
 <%= context_nav %>
 <% if @event || @_organisation.mailgun_enabled? %>
-  <a href="/pmails/new?<%= @scope %>" class="btn btn-primary"><i class="bi bi-pencil-fill"></i> <%= t('pmails.pmails.new_message') %></a>
+  <a href="/pmails/new?<%= @scope %>" class="btn btn-primary"><i class="bi bi-pencil-fill"></i> <%= t('.new_message') %></a>
 <% elsif !@_organisation.mailgun_api_key %>
   <div class="alert alert-warning">
     <% recent_pmail = @_organisation.pmails.and(:mailable_type.ne => 'Event', :requested_send_at.gte => 1.month.ago).first %>
     <% if recent_pmail&.sent_at %>
-      <%= t('pmails.pmails.free_gift', limit: ENV['MAILGUN_FREE_SUBSCRIBER_LIMIT'].to_i) %>
-      <a href="/o/<%= @_organisation.slug %>/edit#tab-mailgun"><%= t('pmails.pmails.link_mailgun') %></a>
+      <%= t('.free_gift', limit: ENV['MAILGUN_FREE_SUBSCRIBER_LIMIT'].to_i) %>
+      <a href="/o/<%= @_organisation.slug %>/edit#tab-mailgun"><%= t('.link_mailgun') %></a>
     <% elsif recent_pmail %>
-      <%= t('pmails.pmails.being_sent') %>
+      <%= t('.being_sent') %>
     <% end %>
   </div>
 <% end %>
@@ -19,25 +19,25 @@
       <%= hidden_field_tag :order, value: params[:order] %>
       <div class="row gx-2 align-items-end">
         <div class="form-group col-12 col-sm-auto">
-          <label><%= t('pmails.pmails.to') %></label>
+          <label><%= t('.to') %></label>
           <%= select_tag :to, class: 'form-select', selected: params[:to], options: [
             [],
-            [t('pmails.pmails.everyone', name: @organisation.name), 'everyone'],
-            [t('pmails.pmails.monthly_donors'), 'monthly_donors'],
-            [t('pmails.pmails.not_monthly_donors'), 'not_monthly_donors'],
-            [t('pmails.pmails.facilitators'), 'facilitators'],
-            [t('pmails.pmails.activities'), 'activity'],
-            [t('pmails.pmails.local_groups'), 'local_group'],
-            [t('pmails.pmails.events'), 'event'],
-            [t('pmails.pmails.waitlists'), 'waitlist']
+            [t('.everyone', name: @organisation.name), 'everyone'],
+            [t('.monthly_donors'), 'monthly_donors'],
+            [t('.not_monthly_donors'), 'not_monthly_donors'],
+            [t('.facilitators'), 'facilitators'],
+            [t('.activities'), 'activity'],
+            [t('.local_groups'), 'local_group'],
+            [t('.events'), 'event'],
+            [t('.waitlists'), 'waitlist']
           ] %>
         </div>
         <div class="form-group col-12 col-sm-auto">
-          <label><%= t('pmails.pmails.subject') %></label>
+          <label><%= t('.subject') %></label>
           <%= text_field_tag :q, class: 'form-control', value: params[:q] %>
         </div>
         <div class="form-group col-12 col-sm-auto">
-          <%= submit_tag t('pmails.pmails.search'), class: 'btn btn-primary mb-0' %>
+          <%= submit_tag t('.search'), class: 'btn btn-primary mb-0' %>
         </div>
       </div>
     <% end %>
@@ -48,11 +48,11 @@
   <table class="table table-hover table-striped mt-3">
     <thead>
       <tr>
-        <th><%= t('pmails.pmails.to') %></th>
-        <th><%= t('pmails.pmails.subject') %></th>
-        <th><%= t('pmails.pmails.from') %></th>
-        <th><%= t('pmails.pmails.created_by') %></th>
-        <th style="width: 33%"><%= t('pmails.pmails.status') %></th>
+        <th><%= t('.to') %></th>
+        <th><%= t('.subject') %></th>
+        <th><%= t('.from') %></th>
+        <th><%= t('.created_by') %></th>
+        <th style="width: 33%"><%= t('.status') %></th>
       </tr>
     </thead>
     <tbody>
@@ -76,34 +76,34 @@
         <td>
           <% if pmail.sent_at %>
             <a class="btn btn-primary text-nowrap me-1 mb-1" href="<%= edit_url %>">
-              <i class="bi bi-check-lg"></i> <%= t('pmails.pmails.sent') %>
+              <i class="bi bi-check-lg"></i> <%= t('.sent') %>
             </a>
             <div class="mt-1">
-              <%= t('pmails.pmails.created_at', time: pmail.created_at) %><br>
-              <%= t('pmails.pmails.last_saved_at', time: pmail.updated_at) %><br>
-              <%= t('pmails.pmails.queued_for_sending_at', time: pmail.requested_send_at) %> <br>
-              <%= t('pmails.pmails.sent_at', time: pmail.sent_at) %>
+              <%= t('.created_at', time: pmail.created_at) %><br>
+              <%= t('.last_saved_at', time: pmail.updated_at) %><br>
+              <%= t('.queued_for_sending_at', time: pmail.requested_send_at) %> <br>
+              <%= t('.sent_at', time: pmail.sent_at) %>
             </div>
           <% elsif pmail.requested_send_at %>
             <a class="btn btn-secondary text-nowrap me-1 mb-1" href="<%= edit_url %>">
-              <i class="bi bi-spin bi-slash-lg"></i> <%= t('pmails.pmails.sending') %>
+              <i class="bi bi-spin bi-slash-lg"></i> <%= t('.sending') %>
             </a>
             <div class="mt-1">
-              <%= t('pmails.pmails.created_at', time: pmail.created_at) %><br>
-              <%= t('pmails.pmails.last_saved_at', time: pmail.updated_at) %><br>
-              <%= t('pmails.pmails.queued_for_sending_at', time: pmail.requested_send_at) %>
+              <%= t('.created_at', time: pmail.created_at) %><br>
+              <%= t('.last_saved_at', time: pmail.updated_at) %><br>
+              <%= t('.queued_for_sending_at', time: pmail.requested_send_at) %>
             </div>
           <% elsif pmail.delayed_job %>
-            <%= t('pmails.pmails.created_at', time: pmail.created_at) %><br>
-            <%= t('pmails.pmails.last_saved_at', time: pmail.updated_at) %><br>
-            <%= t('pmails.pmails.will_be_sent_at', time: pmail.delayed_job.run_at) %>
+            <%= t('.created_at', time: pmail.created_at) %><br>
+            <%= t('.last_saved_at', time: pmail.updated_at) %><br>
+            <%= t('.will_be_sent_at', time: pmail.delayed_job.run_at) %>
           <% else %>
             <a class="btn btn-secondary text-nowrap" href="<%= edit_url %>">
-              <i class="bi bi-pencil-fill"></i> <%= t('pmails.pmails.edit') %>
+              <i class="bi bi-pencil-fill"></i> <%= t('.edit') %>
             </a>
             <div class="mt-1">
-              <%= t('pmails.pmails.created_at', time: pmail.created_at) %><br>
-              <%= t('pmails.pmails.last_saved_at', time: pmail.updated_at) %>
+              <%= t('.created_at', time: pmail.created_at) %><br>
+              <%= t('.last_saved_at', time: pmail.updated_at) %>
             </div>
           <% end %>
         </td>

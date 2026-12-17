@@ -1,9 +1,9 @@
 <% if current_account %>
   <% resourceship ||= current_account.send(:"#{resourceship_name.pluralize}").find_by(:"#{resource.class.name.underscore}" => resource)
      state_options = {
-       'not_following' => t('activities_and_local_groups._resourceship.follow'),
-       'follow_without_subscribing' => t('activities_and_local_groups._resourceship.following'),
-       'follow_and_subscribe' => t('activities_and_local_groups._resourceship.following_with_email_updates_html')
+       'not_following' => t('.follow'),
+       'follow_without_subscribing' => t('.following'),
+       'follow_and_subscribe' => t('.following_with_email_updates_html')
      }
      current_state = if resourceship
                        resourceship.unsubscribed ? 'follow_without_subscribing' : 'follow_and_subscribe'
@@ -11,21 +11,21 @@
                        'not_following'
                      end
      text = state_options[current_state]
-     noun = t("activities_and_local_groups._resourceship.nouns.#{resource.class.name.underscore}")
+     noun = t(".nouns.#{resource.class.name.underscore}")
      state_tooltips = {
-       'follow_without_subscribing' => t('activities_and_local_groups._resourceship.tooltip_follow_without_subscribing', noun: noun),
-       'follow_and_subscribe' => t('activities_and_local_groups._resourceship.tooltip_follow_and_subscribe', noun: noun)
+       'follow_without_subscribing' => t('.tooltip_follow_without_subscribing', noun: noun),
+       'follow_and_subscribe' => t('.tooltip_follow_and_subscribe', noun: noun)
      }
      action_options = {
-       'not_following' => t('activities_and_local_groups._resourceship.unfollow'),
-       'follow_without_subscribing' => t('activities_and_local_groups._resourceship.follow'),
-       'follow_and_subscribe' => t('activities_and_local_groups._resourceship.follow_with_email_updates_html')
+       'not_following' => t('.unfollow'),
+       'follow_without_subscribing' => t('.follow'),
+       'follow_and_subscribe' => t('.follow_with_email_updates_html')
      }
 
      action_options.delete('not_following') if resourceship && resourceship.admin? %>
   <% if resourceship || !resource.respond_to?(:privacy) || resource.privacy == 'open' %>
     <% if current_state == 'not_following' %>
-      <a class="pagelet-trigger btn btn-outline-primary <%= btn_class if defined?(btn_class) %>" data-method="post" href="<%= resource_path %>/<%= resourceship_name %>?f=follow_and_subscribe" data-bs-toggle="tooltip" title="<%= t('activities_and_local_groups._resourceship.follow_tooltip', noun: noun) %>"><%= t('activities_and_local_groups._resourceship.follow') %></a>
+      <a class="pagelet-trigger btn btn-outline-primary <%= btn_class if defined?(btn_class) %>" data-method="post" href="<%= resource_path %>/<%= resourceship_name %>?f=follow_and_subscribe" data-bs-toggle="tooltip" title="<%= t('.follow_tooltip', noun: noun) %>"><%= t('.follow') %></a>
     <% else %>
       <div class="dropdown d-inline-block" data-bs-toggle="tooltip" title="<%= state_tooltips[current_state] %>">
         <button class="btn mb-1 <%= btn_class if defined?(btn_class) %> <%= current_state == 'not_following' ? 'btn-outline-primary' : 'btn-primary' %> dropdown-toggle" type="button" data-bs-toggle="dropdown">
@@ -40,27 +40,27 @@
 
       <% if resourceship.admin? %>
         <% if resourceship.receive_feedback? %>
-          <a class="btn mb-1 btn-primary" data-method="post" href="<%= resource_path %>/receive_feedback/0" data-bs-toggle="tooltip" title="<%= t('activities_and_local_groups._resourceship.receiving_feedback_tooltip') %>"><%= t('activities_and_local_groups._resourceship.receiving_feedback') %></a>
+          <a class="btn mb-1 btn-primary" data-method="post" href="<%= resource_path %>/receive_feedback/0" data-bs-toggle="tooltip" title="<%= t('.receiving_feedback_tooltip') %>"><%= t('.receiving_feedback') %></a>
         <% else %>
-          <a class="btn mb-1 btn-outline-primary" data-method="post" href="<%= resource_path %>/receive_feedback/1" data-bs-toggle="tooltip" title="<%= t('activities_and_local_groups._resourceship.not_receiving_feedback_tooltip') %>"><%= t('activities_and_local_groups._resourceship.not_receiving_feedback') %></a>
+          <a class="btn mb-1 btn-outline-primary" data-method="post" href="<%= resource_path %>/receive_feedback/1" data-bs-toggle="tooltip" title="<%= t('.not_receiving_feedback_tooltip') %>"><%= t('.not_receiving_feedback') %></a>
         <% end %>
       <% end %>
 
       <% if defined?(membership_toggle) && membership_toggle %>
         <% if !resourceship.hide_membership? %>
-          <a class="btn mb-1 btn-primary" data-method="post" href="<%= resource_path %>/hide_membership" data-bs-toggle="tooltip" title="<%= t('activities_and_local_groups._resourceship.showing_tooltip', noun: noun) %>"><%= t('activities_and_local_groups._resourceship.showing') %></a>
+          <a class="btn mb-1 btn-primary" data-method="post" href="<%= resource_path %>/hide_membership" data-bs-toggle="tooltip" title="<%= t('.showing_tooltip', noun: noun) %>"><%= t('.showing') %></a>
         <% else %>
-          <a class="btn mb-1 btn-outline-primary" data-method="post" href="<%= resource_path %>/show_membership" data-bs-toggle="tooltip" title="<%= t('activities_and_local_groups._resourceship.not_showing_tooltip', noun: noun) %>"><%= t('activities_and_local_groups._resourceship.not_showing') %></a>
+          <a class="btn mb-1 btn-outline-primary" data-method="post" href="<%= resource_path %>/show_membership" data-bs-toggle="tooltip" title="<%= t('.not_showing_tooltip', noun: noun) %>"><%= t('.not_showing') %></a>
         <% end %>
       <% end %>
 
     <% end %>
   <% elsif resource.respond_to?(:privacy) && resource.privacy == 'closed'; activity = resource %>
     <% if (existing_application = activity.activity_applications.and(account: current_account).first) %>
-      <a class="btn mb-1 btn-outline-primary" href="<%= activity.path %>/activity_applications/latest"><%= t('activities_and_local_groups._resourceship.view_latest_application') %></a>
+      <a class="btn mb-1 btn-outline-primary" href="<%= activity.path %>/activity_applications/latest"><%= t('.view_latest_application') %></a>
     <% end %>
-    <a class="btn mb-1 btn-primary" href="<%= activity.path %>/apply"><%= existing_application ? t('activities_and_local_groups._resourceship.apply_again') : t('activities_and_local_groups._resourceship.apply') %></a>
+    <a class="btn mb-1 btn-primary" href="<%= activity.path %>/apply"><%= existing_application ? t('.apply_again') : t('.apply') %></a>
   <% elsif resource.respond_to?(:privacy) && resource.privacy == 'secret' %>
-    <span class="btn mb-1 btn-outline-primary"><%= t('activities_and_local_groups._resourceship.invitation_only') %></span>
+    <span class="btn mb-1 btn-outline-primary"><%= t('.invitation_only') %></span>
   <% end %>
 <% end %>

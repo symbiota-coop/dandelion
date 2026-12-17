@@ -1,5 +1,5 @@
 <div class="main">
-  <p class="mb-0" style="color: white; font-size: 1px"><%= t('emails.comment.reply_above') %></p>
+  <p class="mb-0" style="color: white; font-size: 1px"><%= t('.reply_above') %></p>
   <% if comment.post.comments.count == 1 %>
     <p><%= comment.description %></p>
     <h1 class="mt-0">
@@ -15,20 +15,20 @@
   <% if comment.file %>
     <p>
       <% if comment.file_image? %>
-        <img alt="<%= t('emails.comment.attached_image') %>" style="max-width: 100%;" src="<%= comment.file.url %>">
+        <img alt="<%= t('.attached_image') %>" style="max-width: 100%;" src="<%= comment.file.url %>">
       <% else %>
         <a href="<%= comment.file.url %>"><%= comment.file.url.split('/').last %></a>
       <% end %>
     </p>
   <% end %>
   <% close_divs = ''; comment.post.comments.order_by(:created_at.desc)[1..].each { |comment| next if comment.body.nil? %>
-  <p><%= t('emails.comment.wrote', date: comment.created_at, name: comment.account.name) %></p>
+  <p><%= t('.wrote', date: comment.created_at, name: comment.account.name) %></p>
   <%== '<div class="quoted">' %>
   <p><%= comment.body_with_additions %></p>
   <% if comment.file %>
     <p>
       <% if comment.file_image? %>
-        <img alt="<%= t('emails.comment.attached_image') %>" style="max-width: 100%;" src="<%= comment.file.url %>">
+        <img alt="<%= t('.attached_image') %>" style="max-width: 100%;" src="<%= comment.file.url %>">
       <% else %>
         <a href="<%= comment.file.url %>"><%= comment.file.url.split('/').last %></a>
       <% end %>
@@ -37,24 +37,24 @@
   <% close_divs << '</div>' %>
   <% } %>
   <%== close_divs %>
-  <p><%= t('emails.comment.continue_html', url: "#{comment.post.url}?link_token=%recipient.token%") %></p>
+  <p><%= t('.continue_html', url: "#{comment.post.url}?link_token=%recipient.token%") %></p>
 </div>
 <div class="footer">
   <a href="<%= ENV['BASE_URI'] %>/posts/<%= comment.post_id %>/unsubscribe?token=%recipient.post_unsubscribe_token%">
-    <%= t('emails.comment.unsubscribe_post') %>
+    <%= t('.unsubscribe_post') %>
   </a>
   <% if comment.commentable.is_a?(Team) %>
     <% gathering = comment.commentable.gathering %>
     &middot;
     <a href="<%= ENV['BASE_URI'] %>/g/<%= gathering.slug %>/teams/<%= comment.commentable_id %>/unsubscribe?token=%recipient.team_unsubscribe_token%">
-      <%= t('emails.comment.unsubscribe_team') %>
+      <%= t('.unsubscribe_team') %>
     </a>
   <% end %>
   <% if comment.commentable.respond_to?(:gathering) && comment.commentable.gathering %>
     <% gathering = comment.commentable.gathering %>
     &middot;
     <a href="<%= ENV['BASE_URI'] %>/g/<%= gathering.slug %>/unsubscribe?token=%recipient.gathering_unsubscribe_token%">
-      <%= t('emails.comment.unsubscribe_gathering') %>
+      <%= t('.unsubscribe_gathering') %>
     </a>
   <% end %>
 </div>

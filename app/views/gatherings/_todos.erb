@@ -3,7 +3,7 @@
   <% if @gathering.enable_contributions? && @gathering.options.exists? %>
     <tr>
       <th>
-        <%= t('gatherings._todos.your_options') %>
+        <%= t('.your_options') %>
       </th>
       <td>
         <% if @membership && @membership.optionships.exists? %>
@@ -14,7 +14,7 @@
           <% } %>
         <% else %>
           <a href="/g/<%= @gathering.slug %>/options">
-            <%= @gathering.choose_and_pay_label || t('gatherings._todos.choose_and_pay') %>
+            <%= @gathering.choose_and_pay_label || t('.choose_and_pay') %>
           </a>
         <% end %>
       </td>
@@ -23,7 +23,7 @@
   <% if @gathering.enable_teams? && @gathering.teams.exists? %>
     <tr>
       <th>
-        <%= t('gatherings._todos.your_teams') %>
+        <%= t('.your_teams') %>
       </th>
       <td>
         <% if @membership && @membership.teamships.exists? %>
@@ -33,7 +33,7 @@
           </a>
           <% } %>
         <% else %>
-          <a href="/g/<%= @gathering.slug %>/teams"><%= t('gatherings._todos.join_teams') %></a>
+          <a href="/g/<%= @gathering.slug %>/teams"><%= t('.join_teams') %></a>
         <% end %>
       </td>
     </tr>
@@ -41,7 +41,7 @@
   <% if @membership %>
     <tr>
       <th>
-        <%= t('gatherings._todos.what_you_share') %>
+        <%= t('.what_you_share') %>
       </th>
       <td>
         <%# Asked until they choose: nothing is shared by being in a gathering, as anyone can be added to one by email %>
@@ -49,7 +49,7 @@
           <% shared = Membership::SHARED_DETAILS.select { |detail| @membership.send("#{detail}_shared_with") } %>
           <a href="/g/<%= @gathering.slug %>/sharing">
             <% if shared.empty? %>
-              <%= t('gatherings._todos.nothing_shared') %>
+              <%= t('.nothing_shared') %>
             <% end %>
             <% shared.each do |detail| %>
               <% unless detail == shared.first %><br><% end %>
@@ -57,7 +57,7 @@
             <% end %>
           </a>
         <% else %>
-          <a href="/g/<%= @gathering.slug %>/sharing"><%= t('gatherings._todos.choose_what_you_share') %></a>
+          <a href="/g/<%= @gathering.slug %>/sharing"><%= t('.choose_what_you_share') %></a>
         <% end %>
       </td>
     </tr>
@@ -65,13 +65,13 @@
   <% if @gathering.enable_rotas? && @gathering.rotas.exists? %>
     <tr>
       <th>
-        <%= t('gatherings._todos.your_shifts') %>
+        <%= t('.your_shifts') %>
       </th>
       <td>
         <% if @membership && @membership.shifts.exists? %>
           <%= partial :'rotas/shift_summary', locals: {membership: @membership} %>
         <% else %>
-          <a href="/g/<%= @gathering.slug %>/rotas"><%= t('gatherings._todos.sign_up_to_shifts') %></a>
+          <a href="/g/<%= @gathering.slug %>/rotas"><%= t('.sign_up_to_shifts') %></a>
         <% end %>
       </td>
     </tr>

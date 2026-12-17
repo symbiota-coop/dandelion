@@ -8,7 +8,7 @@
     <%= f.check_box_block :unsubscribed_feedback %>
     <%= f.check_box_block :unsubscribed_reminders %>
     <%= f.check_box_block :unsubscribed %>
-    <%= f.submit_block button_text: t('accounts.subscriptions.save_preferences') %>
+    <%= f.submit_block button_text: t('.save_preferences') %>
   <% end %>
   <style>
     .subscription-cards .card { margin-bottom: var(--space-base) }
@@ -26,8 +26,8 @@
 
   <div id="subscriptions" class="mt-5">
     <% if @organisationships.any? || @memberships.any? %>
-      <h2 class="mb-3"><%= t('accounts.subscriptions.following') %></h2>
-      <input type="search" class="form-control mb-3" id="subscriptions-filter" autocomplete="off" placeholder="<%= t('accounts.subscriptions.filter_by_name') %>" style="max-width: 20rem">
+      <h2 class="mb-3"><%= t('.following') %></h2>
+      <input type="search" class="form-control mb-3" id="subscriptions-filter" autocomplete="off" placeholder="<%= t('.filter_by_name') %>" style="max-width: 20rem">
       <script>
         $(function () {
           $('#subscriptions-filter').on('input', function () {
@@ -62,7 +62,7 @@
     </script>
     <% if @organisationships.any? %>
       <div class="subscription-section">
-        <h3 class="my-3"><%= t('accounts.subscriptions.organisations') %></h3>
+        <h3 class="my-3"><%= t('.organisations') %></h3>
         <div class="subscription-cards">
           <% @organisationships.each { |organisationship| organisation = organisationship.organisation %>
           <div class="card">
@@ -76,7 +76,7 @@
                    local_groupships = @local_groupships_by_organisation_id[organisation.id] || [] %>
                 <% if activityships.any? || local_groupships.any? %>
                   <a href="javascript:;" class="subscription-toggle w-100">
-                    <%= [(t('accounts.subscriptions.activities', count: activityships.length) if activityships.any?), (t('accounts.subscriptions.local_groups', count: local_groupships.length) if local_groupships.any?)].compact.join(', ') %>
+                    <%= [(t('.activities', count: activityships.length) if activityships.any?), (t('.local_groups', count: local_groupships.length) if local_groupships.any?)].compact.join(', ') %>
                     <i class="bi bi-chevron-down"></i>
                   </a>
                 <% end %>
@@ -105,7 +105,7 @@
     <% end %>
     <% if @memberships.any? %>
       <div class="subscription-section">
-        <h3 class="my-3"><%= t('accounts.subscriptions.gatherings') %></h3>
+        <h3 class="my-3"><%= t('.gatherings') %></h3>
         <div class="subscription-cards">
           <% @memberships.each { |membership| gathering = membership.gathering %>
           <div class="card">
@@ -118,7 +118,7 @@
                 <% teamships = @teamships_by_gathering_id[gathering.id] || [] %>
                 <% if teamships.any? %>
                   <a href="javascript:;" class="subscription-toggle w-100">
-                    <%= t('accounts.subscriptions.teams', count: teamships.length) %>
+                    <%= t('.teams', count: teamships.length) %>
                     <i class="bi bi-chevron-down"></i>
                   </a>
                 <% end %>

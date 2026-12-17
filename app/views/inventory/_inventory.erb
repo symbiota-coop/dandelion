@@ -1,13 +1,13 @@
 <div class="d-flex flex-wrap gap-2 mb-3">
-  <a class="btn btn-sm btn-primary" href="javascript:;" data-bs-toggle="modal" data-bs-target="#add-inventory-item"><i class="bi bi-plus-lg"></i> <%= t('inventory._inventory.list_item') %></a>
+  <a class="btn btn-sm btn-primary" href="javascript:;" data-bs-toggle="modal" data-bs-target="#add-inventory-item"><i class="bi bi-plus-lg"></i> <%= t('.list_item') %></a>
 </div>
-<%= partial :form_modal, locals: { id: 'add-inventory-item', title: t('inventory._inventory.list_an_item'), form: :'inventory/build' } %>
+<%= partial :form_modal, locals: { id: 'add-inventory-item', title: t('.list_an_item'), form: :'inventory/build' } %>
 <table class="table">
   <tr>
-    <th><%= t('inventory._inventory.item') %></th>
-    <th><%= t('inventory._inventory.team') %></th>
-    <th><%= t('inventory._inventory.listed_by') %></th>
-    <th><%= t('inventory._inventory.responsible_person') %></th>
+    <th><%= t('.item') %></th>
+    <th><%= t('.team') %></th>
+    <th><%= t('.listed_by') %></th>
+    <th><%= t('.responsible_person') %></th>
   </tr>
   <% @gathering.inventory_items(true).sort_by { |inventory_item| inventory_item.team.try(:name) || '' }.each { |inventory_item| %>
   <tr>
@@ -32,7 +32,7 @@
     </td>
     <td>
       <% form_tag "/g/#{@gathering.slug}/inventory_items/#{inventory_item.id}/provided" do %>
-        <%= select_tag :responsible_id, class: 'form-select form-select-sm', 'aria-label': t('inventory._inventory.responsible'), options: [''] + @gathering.members.order('name asc').map { |account| [account.name, account.id] }, selected: inventory_item.responsible.try(:id), onchange: '$(this.form).submit()' %>
+        <%= select_tag :responsible_id, class: 'form-select form-select-sm', 'aria-label': t('.responsible'), options: [''] + @gathering.members.order('name asc').map { |account| [account.name, account.id] }, selected: inventory_item.responsible.try(:id), onchange: '$(this.form).submit()' %>
       <% end %>
     </td>
   </tr>

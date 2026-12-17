@@ -1,26 +1,26 @@
-<h2 class="mb-3"><%= t('root.referrals.title') %></h2>
+<h2 class="mb-3"><%= t('.title') %></h2>
 
 <div class="readable">
   <p>
-    <%= t('root.referrals.intro') %>
+    <%= t('.intro') %>
   </p>
   <p>
     <% reward = m(Organisation::REFERRAL_REWARD_THRESHOLD, Organisation::REFERRAL_REWARD_THRESHOLD.currency.iso_code) %>
-    <%= t('root.referrals.reward_explainer', reward: reward) %>
+    <%= t('.reward_explainer', reward: reward) %>
   </p>
   <p>
-    <%= t('root.referrals.share') %>
+    <%= t('.share') %>
   </p>
 </div>
 
 <% referral_link = "#{ENV['BASE_URI']}/invite/#{current_account.username}" %>
 <div class="card mb-4">
   <div class="card-body">
-    <h5 class="card-title"><%= t('root.referrals.your_link') %></h5>
+    <h5 class="card-title"><%= t('.your_link') %></h5>
     <div class="input-group">
       <input type="text" class="form-control" id="organisation-referrer-link" value="<%= referral_link %>" readonly>
       <button class="btn btn-outline-secondary copy-referrer-link" type="button" data-url="<%= referral_link %>">
-        <i class="bi bi-clipboard"></i> <%= t('root.referrals.copy') %>
+        <i class="bi bi-clipboard"></i> <%= t('.copy') %>
       </button>
     </div>
     <div class="mt-3">
@@ -34,7 +34,7 @@
       navigator.clipboard.writeText($(this).data('url')).then(() => {
         const btn = $(this);
         const original = btn.html();
-        btn.html('<i class="bi bi-clipboard-check"></i> ').append(document.createTextNode(<%== t('root.referrals.copied').to_json %>));
+        btn.html('<i class="bi bi-clipboard-check"></i> ').append(document.createTextNode(<%== t('.copied').to_json %>));
         setTimeout(() => btn.html(original), 2000);
       });
     });

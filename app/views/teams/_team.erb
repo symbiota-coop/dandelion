@@ -7,7 +7,7 @@
 <% end %>
 <% if @team.budget %>
   <div class="mb-3">
-    <i class="bi bi-cash-coin"></i> <%= t('teams._team.budget', spent: m(@team.spent, @gathering.currency), budget: m(@team.budget, @gathering.currency)) %>
+    <i class="bi bi-cash-coin"></i> <%= t('.budget', spent: m(@team.spent, @gathering.currency), budget: m(@team.budget, @gathering.currency)) %>
   </div>
 <% end %>
 <div data-pagelet-url="/commentable?commentable_type=Team&commentable_id=<%= @team.id %>">

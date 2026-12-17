@@ -1,8 +1,8 @@
 <div class="card mb-3" id="payment-paypal">
-  <h3 class="card-header text-bg-primary"><%= t('organisations.payments._paypal.title') %></h3>
+  <h3 class="card-header text-bg-primary"><%= t('.title') %></h3>
   <div class="card-body">
     <p>
-      <%= t('organisations.payments._paypal.setup_html') %>
+      <%= t('.setup_html') %>
     </p>
     <%= f.text_block :paypal_client_id %>
     <%= f.secret_block :paypal_secret %>

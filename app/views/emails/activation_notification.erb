@@ -1,12 +1,12 @@
 <div class="main">
   <%== EmailHelper.render(:_greeting) %>
   <p>
-    <%= t('emails.activation_notification.welcome') %>
+    <%= t('.welcome') %>
   </p>
   <p>
-    <%= t('emails.activation_notification.privacy_html', url: "#{ENV['BASE_URI']}/accounts/edit?link_token=%recipient.token%") %>
+    <%= t('.privacy_html', url: "#{ENV['BASE_URI']}/accounts/edit?link_token=%recipient.token%") %>
   </p>
   <p>
-    <%= t('emails.activation_notification.best_wishes_html') %>
+    <%= t('.best_wishes_html') %>
   </p>
 </div>

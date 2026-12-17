@@ -14,6 +14,7 @@ require 'yaml'
 require 'cgi'
 require 'open3'
 require 'tmpdir'
+require_relative '../lib/relative_translation_keys'
 
 base = 'HEAD'
 if (i = ARGV.index('--base'))
@@ -161,8 +162,10 @@ ARGV.each do |path|
     next
   end
   problems = []
-  now = inline(File.read(File.join(ROOT, relative), encoding: 'UTF-8'), problems)
-  before = normalise(original.force_encoding('UTF-8'))
+  # Relative keys (t('.title')) are written out as the template compiles them; the base's t(...) calls are put
+  # back too, so a template whose keys moved or became relative compares as its English
+  now = inline(RelativeTranslationKeys.expand(File.read(File.join(ROOT, relative), encoding: 'UTF-8'), File.join(ROOT, relative)), problems)
+  before = normalise(inline(RelativeTranslationKeys.expand(original.force_encoding('UTF-8'), File.join(ROOT, relative)), []))
   after = normalise(now)
   if before == after && problems.empty?
     puts "#{relative}: OK"

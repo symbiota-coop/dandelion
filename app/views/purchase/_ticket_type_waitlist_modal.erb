@@ -3,17 +3,17 @@
     <div class="modal-content">
       <form id="ticket-type-waitlist-form">
         <div class="modal-header">
-          <h3 class="modal-title" id="ticket-type-waitlist-modal-title"><%= t('purchase._ticket_type_waitlist_modal.title') %></h3>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t('purchase._ticket_type_waitlist_modal.close') %>"></button>
+          <h3 class="modal-title" id="ticket-type-waitlist-modal-title"><%= t('.title') %></h3>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t('.close') %>"></button>
         </div>
         <div class="modal-body">
           <input type="hidden" id="ticket-type-waitlist-ticket-type-id">
           <div class="mb-3">
-            <label for="ticket-type-waitlist-name"><%= t('purchase._ticket_type_waitlist_modal.name') %></label>
+            <label for="ticket-type-waitlist-name"><%= t('.name') %></label>
             <input type="text" class="form-control" id="ticket-type-waitlist-name" value="<%= current_account.try(:name) %>" required>
           </div>
           <div class="mb-3">
-            <label for="ticket-type-waitlist-email"><%= t('purchase._ticket_type_waitlist_modal.email') %></label>
+            <label for="ticket-type-waitlist-email"><%= t('.email') %></label>
             <input type="email" class="form-control" id="ticket-type-waitlist-email" value="<%= current_account.try(:email) %>" required>
           </div>
           <% if ENV['RECAPTCHA_SITE_KEY'] %>
@@ -22,8 +22,8 @@
           <div class="alert alert-danger mb-0" id="ticket-type-waitlist-error" style="display: none"></div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><%= t('purchase._ticket_type_waitlist_modal.cancel') %></button>
-          <button type="submit" class="btn btn-primary" id="ticket-type-waitlist-submit"><%= t('purchase._ticket_type_waitlist_modal.join_waitlist') %></button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><%= t('.cancel') %></button>
+          <button type="submit" class="btn btn-primary" id="ticket-type-waitlist-submit"><%= t('.join_waitlist') %></button>
         </div>
       </form>
     </div>

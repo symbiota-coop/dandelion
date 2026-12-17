@@ -1,11 +1,11 @@
 <% if defined?(starred) && !starred.empty? %>
-  <h3><%= t('accounts._following.starred') %></h3>
+  <h3><%= t('.starred') %></h3>
   <div class="image-wall">
     <% starred.each { |account| %>
     <%= partial :'accounts/square', locals: { account: account } %>
     <% } %>
   </div>
-  <h3 class="mt-2"><%= t('accounts._following.everyone') %></h3>
+  <h3 class="mt-2"><%= t('.everyone') %></h3>
 <% end %>
 
 <div class="image-wall">

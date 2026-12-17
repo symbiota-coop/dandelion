@@ -3,8 +3,8 @@
   <div class="modal-dialog modal-xl modal-dialog-scrollable">
     <div class="modal-content">
       <div class="modal-header">
-        <h3 class="modal-title" id="admin-modal-title"><%= t('stats._nav.title') %></h3>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t('stats._nav.close') %>"></button>
+        <h3 class="modal-title" id="admin-modal-title"><%= t('.title') %></h3>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t('.close') %>"></button>
       </div>
       <div class="modal-body">
         <% if request.path == '/' && (contribution_data = MonthlyContributionsCalculator.contribution_data) %>
@@ -15,45 +15,45 @@
         <% end %>
         <div class="row row-cols-2 row-cols-md-4 g-3">
           <% {
-  t('stats._nav.performance') => [
-    [t('stats._nav.transactions'), 'transactions', 'speedometer2'],
-    [t('stats._nav.traces'), 'traces', 'bar-chart-steps'],
-    [t('stats._nav.spans'), 'sentry_spans', 'activity']
+  t('.performance') => [
+    [t('.transactions'), 'transactions', 'speedometer2'],
+    [t('.traces'), 'traces', 'bar-chart-steps'],
+    [t('.spans'), 'sentry_spans', 'activity']
   ],
-  t('stats._nav.growth') => [
-    [t('stats._nav.orders'), 'orders', 'cart-fill'],
-    [t('stats._nav.organisations'), 'organisations', 'flag-fill'],
-    [t('stats._nav.donations'), 'donations', 'gift-fill'],
-    [t('stats._nav.referrals'), 'referrals', 'people-fill'],
-    [t('stats._nav.contributions'), 'contributions', 'coin'],
-    [t('stats._nav.charts'), 'charts', 'bar-chart-line-fill']
+  t('.growth') => [
+    [t('.orders'), 'orders', 'cart-fill'],
+    [t('.organisations'), 'organisations', 'flag-fill'],
+    [t('.donations'), 'donations', 'gift-fill'],
+    [t('.referrals'), 'referrals', 'people-fill'],
+    [t('.contributions'), 'contributions', 'coin'],
+    [t('.charts'), 'charts', 'bar-chart-line-fill']
   ],
-  t('stats._nav.community') => [
-    [t('stats._nav.feedback'), 'feedback', 'chat-left-quote'],
-    [t('stats._nav.comments'), 'comments', 'chat-left-text'],
-    [t('stats._nav.messages'), 'messages', 'chat-left']
+  t('.community') => [
+    [t('.feedback'), 'feedback', 'chat-left-quote'],
+    [t('.comments'), 'comments', 'chat-left-text'],
+    [t('.messages'), 'messages', 'chat-left']
   ],
-  t('stats._nav.operations') => [
-    [t('stats._nav.delivery'), 'delivery', 'envelope-check'],
-    [t('stats._nav.asns'), 'asns', 'shield-check'],
-    [t('stats._nav.openrouter'), 'openrouter', 'robot']
+  t('.operations') => [
+    [t('.delivery'), 'delivery', 'envelope-check'],
+    [t('.asns'), 'asns', 'shield-check'],
+    [t('.openrouter'), 'openrouter', 'robot']
   ],
-  t('stats._nav.mongo') => [
-    [t('stats._nav.collections'), 'collections', 'collection'],
-    [t('stats._nav.indexes'), 'indexes', 'list-ol'],
-    [t('stats._nav.spring_clean'), 'spring_clean', 'stars']
+  t('.mongo') => [
+    [t('.collections'), 'collections', 'collection'],
+    [t('.indexes'), 'indexes', 'list-ol'],
+    [t('.spring_clean'), 'spring_clean', 'stars']
   ],
   # Pages that check, live, what CI can't on this server: Atlas's search, the caches' agreement, libvips
-  t('stats._nav.server_checks') => [
-    [t('stats._nav.atlas'), 'atlas', 'search'],
-    [t('stats._nav.caches'), 'caches', 'database-check'],
-    [t('stats._nav.images'), 'images', 'image']
+  t('.server_checks') => [
+    [t('.atlas'), 'atlas', 'search'],
+    [t('.caches'), 'caches', 'database-check'],
+    [t('.images'), 'images', 'image']
   ],
-  t('stats._nav.code') => [
-    [t('stats._nav.routes'), 'routes', 'diagram-3'],
-    [t('stats._nav.files'), 'files', 'file-earmark'],
-    [t('stats._nav.packages'), 'packages', 'box-seam'],
-    [t('stats._nav.icons'), 'icons', 'back']
+  t('.code') => [
+    [t('.routes'), 'routes', 'diagram-3'],
+    [t('.files'), 'files', 'file-earmark'],
+    [t('.packages'), 'packages', 'box-seam'],
+    [t('.icons'), 'icons', 'back']
   ]
           }.each do |header, links| %>
             <div class="col">
@@ -71,18 +71,18 @@
             </div>
           <% end %>
           <div class="col">
-            <h4 class="h6 text-body-secondary mb-1"><%= t('stats._nav.tools') %></h4>
+            <h4 class="h6 text-body-secondary mb-1"><%= t('.tools') %></h4>
             <ul class="list-unstyled mb-0">
               <li>
                 <a class="admin-modal-link <%= 'active' if request.path.start_with?('/dadmin') %>" href="/dadmin">
                   <i class="bi bi-database-gear"></i>
-                  <span><%= t('stats._nav.admin') %></span>
+                  <span><%= t('.admin') %></span>
                 </a>
               </li>
               <% [
-  [t('stats._nav.mongodb'), ENV['NAV_MONGODB_URL'], 'database'],
-  [t('stats._nav.cloudflare'), ENV['NAV_CLOUDFLARE_URL'], 'cloud'],
-  [t('stats._nav.mailgun'), 'https://app.eu.mailgun.com/mg/sending/domains', 'envelope-fill']
+  [t('.mongodb'), ENV['NAV_MONGODB_URL'], 'database'],
+  [t('.cloudflare'), ENV['NAV_CLOUDFLARE_URL'], 'cloud'],
+  [t('.mailgun'), 'https://app.eu.mailgun.com/mg/sending/domains', 'envelope-fill']
               ].each do |title, url, icon| %>
                 <li>
                   <a class="admin-modal-link" href="<%= url %>" target="_blank">

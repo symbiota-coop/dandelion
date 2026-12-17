@@ -3,7 +3,7 @@
 <div class="row mb-2">
   <div class="col-12 col-lg">
     <div class="input-group">
-      <span class="input-group-text"><%= t('events_build._ticket_type_fields.name') %></span>
+      <span class="input-group-text"><%= t('.name') %></span>
       <%= form_or_tag_field(form, :text_field, :name, class: 'form-control', required: true) %>
     </div>
   </div>
@@ -12,7 +12,7 @@
 <div class="row mb-2">
   <div class="col-12 col-lg">
     <div class="input-group">
-      <span class="input-group-text"><%= t('events_build._ticket_type_fields.description') %></span>
+      <span class="input-group-text"><%= t('.description') %></span>
       <%= form_or_tag_field(form, :text_field, :description, class: 'form-control') %>
     </div>
   </div>
@@ -22,7 +22,7 @@
   <div class="col-12 col-lg mb-2 mb-lg-0">
     <div class="input-group">
       <span class="input-group-text money-symbol"><%= money_symbol(currency) %></span>
-      <% price_tooltip = t('events_build._ticket_type_fields.price_tooltip') %>
+      <% price_tooltip = t('.price_tooltip') %>
       <%= form_or_tag_field(form, :text_field, :price_or_range, class: 'form-control', 'data-bs-toggle': 'tooltip', title: price_tooltip) %>
       <%= form_or_tag_field(form, :hidden_field, :price_or_range_submitted, value: true) %>
     </div>
@@ -30,20 +30,20 @@
 
   <div class="col-12 col-lg mb-2 mb-lg-0">
     <div class="input-group">
-      <span class="input-group-text"><%= t('events_build._ticket_type_fields.quantity') %></span>
-      <% quantity_tooltip = t('events_build._ticket_type_fields.quantity_tooltip') %>
+      <span class="input-group-text"><%= t('.quantity') %></span>
+      <% quantity_tooltip = t('.quantity_tooltip') %>
       <%= form_or_tag_field(form, :number_field, :quantity, class: 'form-control', 'data-bs-toggle': 'tooltip', title: quantity_tooltip, required: true) %>
     </div>
   </div>
 
   <div class="col-12 col-lg">
     <div class="input-group">
-      <span class="input-group-text"><%= t('events_build._ticket_type_fields.takes_up') %></span>
-      <% slots_tooltip = t('events_build._ticket_type_fields.slots_tooltip') %>
+      <span class="input-group-text"><%= t('.takes_up') %></span>
+      <% slots_tooltip = t('.slots_tooltip') %>
       <% slots = form ? form.object.slots : 1 %>
       <% slots_other = TicketType.slots_choices.none? { |_, value| value == slots } %>
-      <%= select_tag nil, options: TicketType.slots_choices + [[t('events_build._ticket_type_fields.other'), 'other']], value: slots_other ? 'other' : slots, class: 'form-select slots-choice', 'aria-label': t('events_build._ticket_type_fields.takes_up'), 'data-bs-toggle': 'tooltip', title: slots_tooltip %>
-      <%= form_or_tag_field(form, :number_field, :slots, value: slots, class: 'form-control slots-other', min: 0, step: 1, 'aria-label': t('events_build._ticket_type_fields.number_of_places'), style: ('display: none' unless slots_other)) %>
+      <%= select_tag nil, options: TicketType.slots_choices + [[t('.other'), 'other']], value: slots_other ? 'other' : slots, class: 'form-select slots-choice', 'aria-label': t('.takes_up'), 'data-bs-toggle': 'tooltip', title: slots_tooltip %>
+      <%= form_or_tag_field(form, :number_field, :slots, value: slots, class: 'form-control slots-other', min: 0, step: 1, 'aria-label': t('.number_of_places'), style: ('display: none' unless slots_other)) %>
     </div>
   </div>
 </div>
@@ -53,7 +53,7 @@
     <div class="col-12 col-lg">
       <div class="input-group">
         <span class="input-group-text">
-          <span class="me-1"><%= t('events_build._ticket_type_fields.min_monthly_donation') %></span>
+          <span class="me-1"><%= t('.min_monthly_donation') %></span>
           <span class="money-symbol"><%= money_symbol(currency) %></span>
         </span>
         <%= form_or_tag_field(form, :number_field, :minimum_monthly_donation, class: 'form-control', step: 'any') %>
@@ -66,7 +66,7 @@
   <% if persisted_ticket_groups.length > 0 %>
     <div class="col-12 col-lg mb-2">
       <div class="input-group">
-        <span class="input-group-text"><%= t('events_build._ticket_type_fields.group') %></span>
+        <span class="input-group-text"><%= t('.group') %></span>
         <%= form_or_tag_field(form, :select, :ticket_group_id, options: [''] + persisted_ticket_groups.map { |ticket_group| [ticket_group.name, ticket_group.id] }, class: 'form-select') %>
       </div>
     </div>
@@ -74,7 +74,7 @@
 
   <div class="col-12 col-lg mb-2">
     <div class="input-group">
-      <span class="input-group-text"><%= t('events_build._ticket_type_fields.sales_end') %></span>
+      <span class="input-group-text"><%= t('.sales_end') %></span>
       <% sales_end_value = form.object.sales_end&.strftime('%Y-%m-%d %H:%M') if form %>
       <%= form_or_tag_field(form, :text_field, :sales_end, class: 'form-control datetimepicker', value: sales_end_value) %>
     </div>
@@ -82,21 +82,21 @@
 
   <div class="col col-lg mb-2">
     <div class="input-group">
-      <span class="input-group-text"><%= t('events_build._ticket_type_fields.limit_per_order') %></span>
-      <% max_quantity_tooltip = t('events_build._ticket_type_fields.max_quantity_tooltip') %>
+      <span class="input-group-text"><%= t('.limit_per_order') %></span>
+      <% max_quantity_tooltip = t('.max_quantity_tooltip') %>
       <%= form_or_tag_field(form, :number_field, :max_quantity_per_transaction, class: 'form-control', 'data-bs-toggle': 'tooltip', title: max_quantity_tooltip, min: 0) %>
     </div>
   </div>
 
   <div class="col-auto col-lg-auto mb-2">
     <div class="input-group">
-      <span class="input-group-text"><%= t('events_build._ticket_type_fields.secret') %></span>
-      <% secret_tooltip = t('events_build._ticket_type_fields.secret_tooltip') %>
+      <span class="input-group-text"><%= t('.secret') %></span>
+      <% secret_tooltip = t('.secret_tooltip') %>
       <div class="input-group-text">
         <%= form_or_tag_field(form, :check_box, :hidden, value: '1', checked: false, onclick: "$(this).tooltip('hide')", 'data-bs-toggle': 'tooltip', title: secret_tooltip, class: 'form-check-input mt-0') %>
       </div>
       <% if form && form.object.hidden? %>
-        <a target="_blank" data-bs-toggle="tooltip" title="<%= t('events_build._ticket_type_fields.secret_link') %>" class="input-group-text text-body" href="/e/<%= @event.slug %>?ticket_type_id=<%= form.object.public_id %>"><i class="bi bi-box-arrow-up-right"></i></a>
+        <a target="_blank" data-bs-toggle="tooltip" title="<%= t('.secret_link') %>" class="input-group-text text-body" href="/e/<%= @event.slug %>?ticket_type_id=<%= form.object.public_id %>"><i class="bi bi-box-arrow-up-right"></i></a>
       <% end %>
     </div>
   </div>

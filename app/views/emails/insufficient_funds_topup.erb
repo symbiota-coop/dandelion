@@ -1,12 +1,12 @@
 <div class="main">
   <%== EmailHelper.render(:_greeting) %>
   <p>
-    <%= t('emails.insufficient_funds_topup.declined', organisation: organisation.name) %>
+    <%= t('.declined', organisation: organisation.name) %>
   </p>
   <p>
-    <%= t('emails.insufficient_funds_topup.retry_html', url: "#{ENV['BASE_URI']}/o/#{organisation.slug}/contribute") %>
+    <%= t('.retry_html', url: "#{ENV['BASE_URI']}/o/#{organisation.slug}/contribute") %>
   </p>
   <p>
-    <%= t('emails.insufficient_funds_topup.thanks') %>
+    <%= t('.thanks') %>
   </p>
 </div>

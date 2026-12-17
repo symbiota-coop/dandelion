@@ -8,7 +8,7 @@
   <div class="mb-3 popular-locations filter-buttons">
     <% popular_locations = Location.order('events_count desc').to_a %>
     <% show_more_limit = @location ? popular_locations.size : 10 %>
-    <span class="d-inline-block mb-1"><%= t('events._search_form.popular_locations') %></span>
+    <span class="d-inline-block mb-1"><%= t('.popular_locations') %></span>
     <span class="popular-locations-container">
       <% popular_locations.each_with_index do |location, index| %>
         <span class="location-item"<% if index >= show_more_limit %> style="display: none"<% end %>>
@@ -34,28 +34,28 @@
       <%= hidden_field_tag :order, value: params[:order] %>
       <div class="row gx-2 align-items-end">
         <div class="form-group col-12 col-sm-auto">
-          <label><%= t('events._search_form.events_between') %></label>
+          <label><%= t('.events_between') %></label>
           <%= text_field_tag :from, class: 'form-control datepicker', value: (@from.to_fs(:db_local) if @from) %>
         </div>
         <div class="form-group col-12 col-sm-auto">
-          <label><%= t('events._search_form.and') %></label>
+          <label><%= t('.and') %></label>
           <%= text_field_tag :to, class: 'form-control datepicker', value: (@to.to_fs(:db_local) if @to) %>
         </div>
         <div class="form-group col-12 col-sm-auto">
-          <label><%= t('events._search_form.containing_the_word') %></label>
+          <label><%= t('.containing_the_word') %></label>
           <%= text_field_tag :q, class: 'form-control', value: params[:q] %>
         </div>
         <div class="form-group col-12 col-sm-auto">
-          <label><%= t('events._search_form.near') %></label>
+          <label><%= t('.near') %></label>
           <%= text_field_tag :near, class: 'form-control', value: params[:near], id: 'events-search-near', placeholder: '' %>
         </div>
         <%= partial :'events/search_event_tags' %>
       </div>
       <div class="row gx-2 align-items-end mt-1">
-        <%= checkbox t('events._search_form.online'), slug: 'online', form_group_class: 'col-auto col-sm-auto either-or' %>
-        <%= checkbox t('events._search_form.in_person'), slug: 'in_person', form_group_class: 'col-auto col-sm-auto either-or' %>
+        <%= checkbox t('.online'), slug: 'online', form_group_class: 'col-auto col-sm-auto either-or' %>
+        <%= checkbox t('.in_person'), slug: 'in_person', form_group_class: 'col-auto col-sm-auto either-or' %>
         <div class="form-group col-12 col-sm-auto">
-          <%= submit_tag t('events._search_form.search'), class: 'btn btn-primary' %>
+          <%= submit_tag t('.search'), class: 'btn btn-primary' %>
         </div>
       </div>
       <%= hidden_field_tag :search, value: 1 %>

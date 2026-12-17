@@ -150,7 +150,7 @@ module EmailHelper
   # Escaping at output is what keeps user-supplied text (names, subjects, answers) inert
   # once Premailer/Nokogiri re-parses the body, regardless of how the text was stored.
   def self.render_erb(path, context)
-    src = Padrino::Rendering::SafeErubi.new(File.read(path), bufval: 'EmailHelper::SafeBuffer.new', bufvar: '@_out_buf').src
+    src = Padrino::Rendering::SafeErubi.new(RelativeTranslationKeys.expand(File.read(path), path), bufval: 'EmailHelper::SafeBuffer.new', bufvar: '@_out_buf').src
     context.instance_eval(src, path)
   end
 

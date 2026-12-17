@@ -1,8 +1,8 @@
 <% d = account.days_until_next_birthday %>
 <% if d == 0 %>
-  <span class="badge text-bg-yellow"><i class="bi bi-cake2-fill"></i> <%= t('accounts._birthday_when.today') %></span>
+  <span class="badge text-bg-yellow"><i class="bi bi-cake2-fill"></i> <%= t('.today') %></span>
 <% elsif d == 1 %>
-  <span class="badge text-bg-primary"><%= t('accounts._birthday_when.tomorrow') %></span>
+  <span class="badge text-bg-primary"><%= t('.tomorrow') %></span>
 <% else %>
-  <span class="badge text-bg-secondary"><%= t('accounts._birthday_when.in_days', count: d) %></span>
+  <span class="badge text-bg-secondary"><%= t('.in_days', count: d) %></span>
 <% end %>

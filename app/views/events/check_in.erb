@@ -7,16 +7,16 @@
 <% end %>
 
 <p class="text-center">
-  <%= t('events.check_in.assistants_html', url: @check_in_url) %>
+  <%= t('.assistants_html', url: @check_in_url) %>
 </p>
 
 <div class="row justify-content-center">
   <div class="col-12 col-lg-8">
-    <div id="loadingMessage"><%= t('events.check_in.no_video') %></div>
+    <div id="loadingMessage"><%= t('.no_video') %></div>
     <canvas class="w-100" id="canvas" hidden></canvas>
     <div id="output" hidden class="text-center">
-      <div id="outputMessage"><%= t('events.check_in.no_qr') %></div>
-      <div hidden><b><%= t('events.check_in.ticket_id') %></b>
+      <div id="outputMessage"><%= t('.no_qr') %></div>
+      <div hidden><b><%= t('.ticket_id') %></b>
         <span id="outputData"></span>
       </div>
     </div>
@@ -53,14 +53,14 @@
           return
         checkingIn = true
         $.post(<%== "/e/#{@event.slug}/check_in/".to_json %> + code, {checked_in: true}, function(accountName) {
-          alert(<%== t('events.check_in.checked_in', name: '%{name}', code: '%{code}').to_json %>.replace('%{name}', function () { return accountName }).replace('%{code}', function () { return code }))
+          alert(<%== t('.checked_in', name: '%{name}', code: '%{code}').to_json %>.replace('%{name}', function () { return accountName }).replace('%{code}', function () { return code }))
         }).fail(function(data) {
           switch (data.status) {
           case 403:
-            alert(<%== t('events.check_in.ticket_not_found').to_json %>)
+            alert(<%== t('.ticket_not_found').to_json %>)
             break
           case 409:
-            alert(<%== t('events.check_in.already_checked_in').to_json %>)
+            alert(<%== t('.already_checked_in').to_json %>)
             break
         }
         }).always(function() {
@@ -71,7 +71,7 @@
       // Resolved on first use, as cssColor comes from utils.js, which is deferred and so not loaded while this runs
       var scanLineColor;
       function tick() {
-        loadingMessage.innerText = '⌛ ' + <%== t('events.check_in.loading_video').to_json %>
+        loadingMessage.innerText = '⌛ ' + <%== t('.loading_video').to_json %>
         if (video.readyState === video.HAVE_ENOUGH_DATA) {
           loadingMessage.hidden = true;
           canvasElement.hidden = false;

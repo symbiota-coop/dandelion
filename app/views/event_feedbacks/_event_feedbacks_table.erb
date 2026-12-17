@@ -1,7 +1,7 @@
 <% if @event %>
   <div class="row justify-content-end mb-2">
     <div class="col-auto">
-      <a class="btn btn-primary" href="/e/<%= @event.slug %>/feedback.csv?<%= request.query_string %>"><i class="bi bi-download"></i> <%= t('event_feedbacks._event_feedbacks_table.csv') %></a>
+      <a class="btn btn-primary" href="/e/<%= @event.slug %>/feedback.csv?<%= request.query_string %>"><i class="bi bi-download"></i> <%= t('.csv') %></a>
     </div>
   </div>
 <% end %>
@@ -82,17 +82,17 @@
   <thead>
     <tr>
       <th class="control"></th>
-      <th><%= t('event_feedbacks._event_feedbacks_table.name') %></th>
+      <th><%= t('.name') %></th>
       <% if defined?(event_name) %>
-        <th><%= t('event_feedbacks._event_feedbacks_table.event') %></th>
+        <th><%= t('.event') %></th>
       <% end %>
       <% if defined?(activity_name) %>
-        <th class="desktop"><%= t('event_feedbacks._event_feedbacks_table.activity') %></th>
+        <th class="desktop"><%= t('.activity') %></th>
       <% end %>
-      <th><%= t('event_feedbacks._event_feedbacks_table.rating') %></th>
-      <th class="desktop answers-col"><%= t('event_feedbacks._event_feedbacks_table.answers') %></th>
-      <th class="desktop" style="min-width: 20em"><%= t('event_feedbacks._event_feedbacks_table.response') %></th>
-      <th><%= t('event_feedbacks._event_feedbacks_table.date') %></th>
+      <th><%= t('.rating') %></th>
+      <th class="desktop answers-col"><%= t('.answers') %></th>
+      <th class="desktop" style="min-width: 20em"><%= t('.response') %></th>
+      <th><%= t('.date') %></th>
       <th class="desktop"></th>
     </tr>
   </thead>
@@ -102,11 +102,11 @@
   event_feedbacks.each { |event_feedback| account = event_feedback.account %>
   <tr>
     <td class="control">
-      <button type="button" class="btn btn-link text-body p-0 feedback-toggle" aria-expanded="false" aria-label="<%= t('event_feedbacks._event_feedbacks_table.show_details') %>"><i class="bi bi-chevron-right"></i></button>
+      <button type="button" class="btn btn-link text-body p-0 feedback-toggle" aria-expanded="false" aria-label="<%= t('.show_details') %>"><i class="bi bi-chevron-right"></i></button>
     </td>
     <td>
       <% if !account || event_feedback.anonymous? %>
-        <%= t('event_feedbacks._event_feedbacks_table.anonymous') %>
+        <%= t('.anonymous') %>
       <% else %>
         <%= partial :'accounts/account', locals: { account: account, show_email: (v || (event_feedback.event ? event_email_viewer?(event_feedback.event) : false)) } %>
       <% end %>
@@ -169,7 +169,7 @@
     </td>
     <% if organisation_admin?(event_feedback.event.try(:organisation)) %>
       <td class="desktop">
-        <a data-method="post" class="btn btn-danger" href="/event_feedbacks/<%= event_feedback.id %>/destroy" data-confirm="<%= t('event_feedbacks._event_feedbacks_table.delete_confirm') %>"><i class="bi bi-x-lg"></i></a>
+        <a data-method="post" class="btn btn-danger" href="/event_feedbacks/<%= event_feedback.id %>/destroy" data-confirm="<%= t('.delete_confirm') %>"><i class="bi bi-x-lg"></i></a>
       </td>
     <% else %>
       <td class="desktop">

@@ -1,14 +1,14 @@
 <div class="main">
   <%== EmailHelper.render(:_greeting) %>
   <p>
-    <%= t('emails.ticket_resale_previous_ticketholder.resold_html', event_url: "#{ENV['BASE_URI']}/e/#{event.slug}", event_name: event.name) %>
+    <%= t('.resold_html', event_url: "#{ENV['BASE_URI']}/e/#{event.slug}", event_name: event.name) %>
     <% if defined?(requires_manual_refund) && requires_manual_refund %>
-      <%= t('emails.ticket_resale_previous_ticketholder.organiser_notified') %>
+      <%= t('.organiser_notified') %>
       <% if defined?(gocardless_instalment) && gocardless_instalment %>
-        <%= t('emails.ticket_resale_previous_ticketholder.gocardless') %>
+        <%= t('.gocardless') %>
       <% end %>
     <% else %>
-      <%= t('emails.ticket_resale_previous_ticketholder.refund_shortly') %>
+      <%= t('.refund_shortly') %>
     <% end %>
   </p>
 </div>

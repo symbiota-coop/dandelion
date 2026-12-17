@@ -2,7 +2,7 @@
 
   <h2>
     <span class="text-body-secondary fw-normal">
-      <%= t('emails.reminder_starred.reminder_about') %>
+      <%= t('.reminder_about') %>
     </span>
     <br>
     <%= event.name %>
@@ -15,13 +15,13 @@
   <hr>
 
   <%== EmailHelper.render(:_greeting) %>
-  <p><%= t('emails.reminder_starred.starred_html', url: "#{ENV['BASE_URI']}/e/#{event.slug}", event: event.name) %></p>
+  <p><%= t('.starred_html', url: "#{ENV['BASE_URI']}/e/#{event.slug}", event: event.name) %></p>
   <p>
-    <%= t('emails.reminder_starred.best_wishes') %>
+    <%= t('.best_wishes') %>
     <br>
-    <%= t('emails.reminder_starred.signature') %>
+    <%= t('.signature') %>
   </p>
 </div>
 <div class="footer">
-  <a href="<%= ENV['BASE_URI'] %>/accounts/subscriptions?link_token=%recipient.token%"><%= t('emails.reminder_starred.opt_out') %></a>
+  <a href="<%= ENV['BASE_URI'] %>/accounts/subscriptions?link_token=%recipient.token%"><%= t('.opt_out') %></a>
 </div>

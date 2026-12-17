@@ -1,6 +1,6 @@
 <div id="events-grid" class="<%= 'mt-5' if @carousels %>">
   <% if @carousels %>
-    <h2 class="text-center"><%= t('events._grid.all_events') %></h2>
+    <h2 class="text-center"><%= t('.all_events') %></h2>
   <% end %>
   <% events, more_events = capped_events(@events) %>
   <% prefetch_fragments(events.map { |event| event_block_carousel_cache_key(event) }) %>
@@ -16,15 +16,15 @@
     <% previous_event = event } %>
   </div>
   <% if event_count == 0 %>
-    <p class="text-body-secondary"><%= t('events._grid.no_events') %></p>
+    <p class="text-body-secondary"><%= t('.no_events') %></p>
   <% elsif params[:show_more] && event_count > 6 %>
     <div class="text-center mt-3">
-      <a onclick="$('.event-block').show(); $(this).hide();" href="javascript:;"><%= t('events._grid.show_more') %></a>
+      <a onclick="$('.event-block').show(); $(this).hide();" href="javascript:;"><%= t('.show_more') %></a>
     </div>
   <% end %>
   <% if more_events %>
     <div class="text-center mt-3">
-      <a href="<%= all_events_url(@organisation) %>" target="<%= params[:minimal] ? '_blank' : '_self' %>"><%= t('events._grid.see_all_html') %></a>
+      <a href="<%= all_events_url(@organisation) %>" target="<%= params[:minimal] ? '_blank' : '_self' %>"><%= t('.see_all_html') %></a>
     </div>
   <% end %>
 </div>

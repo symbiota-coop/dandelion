@@ -1,7 +1,7 @@
 <% if !current_account %>
-  <h1><%= t('organisations.organisations.title') %></h1>
+  <h1><%= t('.title') %></h1>
 <% end %>
-<a class="btn btn-primary mt-1 mt-lg-0 mb-3" href="/o/new"><i class="bi bi-plus-lg"></i> <%= t('organisations.organisations.create') %></a>
+<a class="btn btn-primary mt-1 mt-lg-0 mb-3" href="/o/new"><i class="bi bi-plus-lg"></i> <%= t('.create') %></a>
 
 <% form_tag '/organisations', method: 'get', class: 'submitOnChange searchForm form-inline mb-3' do %>
   <%= hidden_field_tag :display, value: params[:display] %>
@@ -9,20 +9,20 @@
   <%= hidden_field_tag :following, value: params[:following] %>
   <%= hidden_field_tag :admin, value: params[:admin] %>
   <% if current_account %>
-    <%= partial :scope_toggle, locals: { path: '/organisations', page_param: :organisations_page, scopes: [[t('organisations.organisations.following'), :following, current_account.organisationships.count], [t('organisations.organisations.admin'), :admin, current_account.organisationships.and(admin: true).count]] } %>
+    <%= partial :scope_toggle, locals: { path: '/organisations', page_param: :organisations_page, scopes: [[t('.following'), :following, current_account.organisationships.count], [t('.admin'), :admin, current_account.organisationships.and(admin: true).count]] } %>
   <% end %>
   <div class="form-group">
-    <%= text_field_tag :q, class: 'form-control', value: params[:q], placeholder: t('organisations.organisations.search_organisations'), 'aria-label': t('organisations.organisations.search_organisations') %>
+    <%= text_field_tag :q, class: 'form-control', value: params[:q], placeholder: t('.search_organisations'), 'aria-label': t('.search_organisations') %>
   </div>
-  <%= submit_tag t('organisations.organisations.search'), class: 'btn btn-primary' %>
+  <%= submit_tag t('.search'), class: 'btn btn-primary' %>
   <%= hidden_field_tag :search, value: 1 %>
 <% end %>
 
 <%
   view_options = [
-    { key: 'blocks', label: t('organisations.organisations.blocks'), icon: 'bi-grid-fill', active: !params[:display] || params[:display] == 'blocks' },
-    { key: 'network', label: t('organisations.organisations.network'), icon: 'bi-share', active: params[:display] == 'network' },
-    { key: 'map', label: t('organisations.organisations.map'), icon: 'bi-geo-alt-fill', active: params[:display] == 'map' }
+    { key: 'blocks', label: t('.blocks'), icon: 'bi-grid-fill', active: !params[:display] || params[:display] == 'blocks' },
+    { key: 'network', label: t('.network'), icon: 'bi-share', active: params[:display] == 'network' },
+    { key: 'map', label: t('.map'), icon: 'bi-geo-alt-fill', active: params[:display] == 'map' }
   ]
 %>
 <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-3">
@@ -34,8 +34,8 @@
           <%= hidden_field_tag k, value: v %>
         <% end %>
         <%= hidden_field_tag :search, value: 1 %>
-        <label class="me-sm-2"><%= t('organisations.organisations.sort_by') %></label>
-        <%= select_tag :order, options: { t('organisations.organisations.most_followers') => 'followers_count', t('organisations.organisations.most_recent') => 'created_at' }, selected: params[:order], class: 'form-select' %>
+        <label class="me-sm-2"><%= t('.sort_by') %></label>
+        <%= select_tag :order, options: { t('.most_followers') => 'followers_count', t('.most_recent') => 'created_at' }, selected: params[:order], class: 'form-select' %>
       <% end %>
     </div>
   <% end %>
@@ -45,13 +45,13 @@
   <%= partial :'maps/map', locals: { url: "/organisations", fill_screen: true } %>
 <% elsif params[:display] == 'network' %>
   <p>
-    <%= t('organisations.organisations.network_help') %>
+    <%= t('.network_help') %>
   </p>
   <%= partial :'organisations/network', locals: { organisations: @organisations } %>
 <% elsif params[:following] && @organisations.empty? && !params[:q] %>
-  <p class="text-body-secondary"><%= t('organisations.organisations.not_following_html') %></p>
+  <p class="text-body-secondary"><%= t('.not_following_html') %></p>
 <% elsif params[:admin] && @organisations.empty? && !params[:q] %>
-  <p class="text-body-secondary"><%= t('organisations.organisations.not_admin_html') %></p>
+  <p class="text-body-secondary"><%= t('.not_admin_html') %></p>
 <% else %>
   <%= partial :'organisations/blocks', locals: { organisations: @organisations } %>
   <%= will_paginate @organisations, param_name: 'organisations_page', page_links: false, renderer: WillPaginate::ViewHelpers::BootstrapRenderer %>

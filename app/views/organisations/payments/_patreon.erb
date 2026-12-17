@@ -1,12 +1,12 @@
 <div class="card mb-3" id="payment-patreon">
-  <h3 class="card-header text-bg-primary"><%= t('organisations.payments._patreon.title') %></h3>
+  <h3 class="card-header text-bg-primary"><%= t('.title') %></h3>
   <div class="card-body">
     <p>
-      <%= t('organisations.payments._patreon.setup_html', base_uri: ENV['BASE_URI']) %>
-      <%= t('organisations.payments._patreon.nightly') %>
+      <%= t('.setup_html', base_uri: ENV['BASE_URI']) %>
+      <%= t('.nightly') %>
     </p>
     <% if @organisation.patreon_sync_error %>
-      <div class="alert alert-danger"><i class="bi bi-exclamation-triangle-fill"></i> <%= t('organisations.payments._patreon.sync_failed', error: @organisation.patreon_sync_error) %></div>
+      <div class="alert alert-danger"><i class="bi bi-exclamation-triangle-fill"></i> <%= t('.sync_failed', error: @organisation.patreon_sync_error) %></div>
     <% end %>
     <%= f.text_block :patreon_client_id %>
     <%= f.secret_block :patreon_client_secret %>

@@ -1,8 +1,8 @@
 <%= partial :'gatherings/nav', locals: { gathering: @gathering, membership: @membership } %>
 <div class="row justify-content-center">
   <div class="col-lg-8">
-    <%= partial :back, locals: { to: t('inventory.build.back_to'), path: "/g/#{@gathering.slug}/inventory" } %>
-    <h2><%= @inventory_item.new_record? ? t('inventory.build.add_an_item') : @inventory_item.name_was %></h2>
+    <%= partial :back, locals: { to: t('.back_to'), path: "/g/#{@gathering.slug}/inventory" } %>
+    <h2><%= @inventory_item.new_record? ? t('.add_an_item') : @inventory_item.name_was %></h2>
     <%= partial :'inventory/build' %>
   </div>
 </div>

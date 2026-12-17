@@ -1,7 +1,7 @@
 <%# shifts: the membership's shifts, when they've been fetched already (Membership.preload_rows) %>
 <% shifts ||= defined?(rota) ? membership.shifts.and(rota: rota) : membership.shifts %>
 <% if defined?(show_title) && show_title && shifts.any? %>
-  <h3><%= t('rotas._shift_summary.your_shifts') %></h3>
+  <h3><%= t('.your_shifts') %></h3>
 <% end %>
 <%# On one line, wrapping where they don't fit, each shift's badges kept together %>
 <div class="d-flex flex-wrap column-gap-3">
@@ -9,13 +9,13 @@
     <span class="text-nowrap">
       <% points = capture do %>
         <% if @gathering.enable_shift_worth %>
-          <span class="badge text-bg-secondary mb-1"><%= t('rotas._shift_summary.points', count: shift.worth, number: sprintf('%g', shift.worth)) %></span>
+          <span class="badge text-bg-secondary mb-1"><%= t('.points', count: shift.worth, number: sprintf('%g', shift.worth)) %></span>
         <% end %>
       <% end %>
       <% if defined?(show_title) && show_title %>
         <a class="badge text-bg-primary mb-1" href="/g/<%= @gathering.slug %>/shifts/<%= shift.id %>/edit"><%= shift.description %></a>
         <%= points %>
-        <a data-method="post" data-confirm="<%= shift.account_id == current_account.id ? t('rotas._shift_summary.resign_confirm') : t('rotas._shift_summary.remove_confirm') %>" class="pagelet-trigger badge text-bg-danger mb-1" href="/g/<%= @gathering.slug %>/shifts/<%= shift.id %>/destroy">
+        <a data-method="post" data-confirm="<%= shift.account_id == current_account.id ? t('.resign_confirm') : t('.remove_confirm') %>" class="pagelet-trigger badge text-bg-danger mb-1" href="/g/<%= @gathering.slug %>/shifts/<%= shift.id %>/destroy">
           <i class="bi bi-x-lg"></i>
         </a>
       <% else %>

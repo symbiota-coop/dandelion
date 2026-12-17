@@ -1,7 +1,7 @@
 <div class="main">
   <%== EmailHelper.render(:_greeting) %>
   <p>
-    <%= t('emails.feedback_summary.intro') %>
+    <%= t('.intro') %>
   </p>
   <p>
     <blockquote>
@@ -9,12 +9,12 @@
     </blockquote>
   </p>
   <p>
-    <%= t('emails.feedback_summary.visible_html', profile_url: "#{ENV['BASE_URI']}/u/#{account.username}#feedback", directory_url: "#{ENV['BASE_URI']}/facilitators") %>
+    <%= t('.visible_html', profile_url: "#{ENV['BASE_URI']}/u/#{account.username}#feedback", directory_url: "#{ENV['BASE_URI']}/facilitators") %>
   </p>
   <p>
-    <%= t('emails.feedback_summary.questions') %>
+    <%= t('.questions') %>
   </p>
   <p>
-    <%= t('emails.feedback_summary.best_wishes_html') %>
+    <%= t('.best_wishes_html') %>
   </p>
 </div>

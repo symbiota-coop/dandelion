@@ -3,12 +3,12 @@
     <div class="card">
       <div class="card-img-top" style="height: 40vh; background: url(/images/ethereum.webp) center / cover"></div>
       <div class="card-body text-center">
-        <h2 id="siwe-status"><%= t('accounts.ethereum.title') %></h2>
+        <h2 id="siwe-status"><%= t('.title') %></h2>
         <form action="/auth/ethereum/callback" method="post" id="siwe-form">
           <input type="hidden" id="siwe_template" value="<%= @siwe_template %>" data-placeholder="<%= OmniAuth::Strategies::Ethereum::ADDRESS_PLACEHOLDER %>">
           <input type="hidden" id="siwe_message" name="siwe_message">
           <input type="hidden" id="siwe_signature" name="siwe_signature">
-          <button type="submit" class="btn btn-primary"><%= t('accounts.ethereum.sign_in') %></button>
+          <button type="submit" class="btn btn-primary"><%= t('.sign_in') %></button>
         </form>
       </div>
     </div>

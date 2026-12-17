@@ -1,11 +1,11 @@
 <% form_tag '', method: 'get', class: 'submitOnChange searchForm form-inline mb-3' do %>
   <div class="form-group">
-    <label><%= t('stats.feedback.search_feedback') %></label>
+    <label><%= t('.search_feedback') %></label>
     <%= text_field_tag :q, class: 'form-control', value: params[:q] %>
   </div>
-  <%= checkbox t('stats.feedback.hide_5_stars'), slug: 'hide_5_stars' %>
+  <%= checkbox t('.hide_5_stars'), slug: 'hide_5_stars' %>
   <%= hidden_field_tag :search, value: 1 %>
-  <%= submit_tag t('stats.feedback.search'), class: 'btn btn-primary' %>
+  <%= submit_tag t('.search'), class: 'btn btn-primary' %>
 <% end %>
 
 <%= partial :'event_feedbacks/event_feedbacks_table', locals: { event_feedbacks: @event_feedbacks, event_name: true, organisation_name: true } %>

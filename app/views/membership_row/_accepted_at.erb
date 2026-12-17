@@ -11,6 +11,6 @@
   <%= membership.created_at %>
 <% end %>
 <% if mapplication %>
-  <span title="<%= t('membership_row._accepted_at.accepted_at', number: membership.vouchers_count, vouchers: @gathering.vouchers) %>" class="badge text-bg-primary mb-1"><%= membership.vouchers_count %></span>
+  <span title="<%= t('.accepted_at', number: membership.vouchers_count, vouchers: @gathering.vouchers) %>" class="badge text-bg-primary mb-1"><%= membership.vouchers_count %></span>
 <% end %>
 </td>

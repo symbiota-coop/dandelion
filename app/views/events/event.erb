@@ -16,11 +16,11 @@
 
         introJs.tour().setOptions({
           steps: [{
-            title: <%== t('events.event.nice_one').to_json %>,
-            intro: <%== t('events.event.first_event').to_json %>
+            title: <%== t('.nice_one').to_json %>,
+            intro: <%== t('.first_event').to_json %>
           }, {
             element: $('#content button.dropdown-toggle').last()[0],
-            intro: <%== t('events.event.admin_dropdown').to_json %>
+            intro: <%== t('.admin_dropdown').to_json %>
           }]
         }).start();
 
@@ -35,11 +35,11 @@
       <%= partial :'events/success' %>
     <% elsif @pending_order %>
       <div class="card mb-3">
-        <h3 class="card-header text-bg-primary"><%= t('events.event.confirming_title') %></h3>
+        <h3 class="card-header text-bg-primary"><%= t('.confirming_title') %></h3>
         <div class="card-body readable">
-          <p class="mb-0"><%= @pending_order.payment_provider ? t('events.event.confirming_with', provider: @pending_order.payment_provider) : t('events.event.confirming') %> <i class="bi bi-spin bi-slash-lg"></i></p>
+          <p class="mb-0"><%= @pending_order.payment_provider ? t('.confirming_with', provider: @pending_order.payment_provider) : t('.confirming') %> <i class="bi bi-spin bi-slash-lg"></i></p>
           <% if @pending_order.gocardless_payment_request_id %>
-            <p class="mb-0 mt-3"><%= t('events.event.takes_a_minute') %></p>
+            <p class="mb-0 mt-3"><%= t('.takes_a_minute') %></p>
           <% end %>
         </div>
       </div>
@@ -65,7 +65,7 @@
   <% get_tickets_fixed_bottom_style = 'class="fixed-bottom bg-white p-3 w-100 d-md-none" style="z-index: 1019; box-shadow: 0px -2px 4px 0px rgba(var(--bs-black-rgb), 0.3);"' %>
   <% if @event.purchase_url %>
     <div id="get-tickets-fixed-bottom" <%== get_tickets_fixed_bottom_style %>>
-      <a target="_blank" href="<%= @event.purchase_url %>" class="btn btn-primary w-100"><%= @event.rsvp_button_text || t('events.event.book_via', host: HttpUrl.host(@event.purchase_url)) %></a>
+      <a target="_blank" href="<%= @event.purchase_url %>" class="btn btn-primary w-100"><%= @event.rsvp_button_text || t('.book_via', host: HttpUrl.host(@event.purchase_url)) %></a>
     </div>
     <style>
       @media (max-width: 767.98px) { #content { padding-bottom: 5.5rem } }
@@ -75,7 +75,7 @@
     <div id="get-tickets-fixed-bottom" <%== get_tickets_fixed_bottom_style %>>
       <a href="javascript:;" onclick="$(this).parent().hide();
             $(window).scrollTop($('#purchase').offset()['top'] - fixedHeaderHeight() - 17)
-           " class="btn btn-primary w-100"><%= @event.sold_out? && @event.ticket_type_waitlists_available? ? t('events.event.join_waitlist') : t('events.event.get_tickets') %></a>
+           " class="btn btn-primary w-100"><%= @event.sold_out? && @event.ticket_type_waitlists_available? ? t('.join_waitlist') : t('.get_tickets') %></a>
     </div>
     <script>
       $(function () {
@@ -107,7 +107,7 @@
           <h1 class="ms-2 mb-0">
             <%= @event.name %>
             <% if n > 1 %>
-              <span class="badge text-bg-primary"><%= t('events.event.dates', count: n) %></span>
+              <span class="badge text-bg-primary"><%= t('.dates', count: n) %></span>
             <% end %>
           </h1>
         </div>

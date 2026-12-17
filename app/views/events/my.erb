@@ -5,20 +5,20 @@
     <div class="nav-wrapper mb-0">
       <ul class="nav nav-tabs" role="tablist">
         <li role="presentation" class="nav-item">
-          <a class="nav-link <%= 'active' if tab == 'upcoming' %>" href="/events/my?tab=upcoming"><%= t('events.my.upcoming') %></a>
+          <a class="nav-link <%= 'active' if tab == 'upcoming' %>" href="/events/my?tab=upcoming"><%= t('.upcoming') %></a>
         </li>
         <li role="presentation" class="nav-item">
-          <a class="nav-link <%= 'active' if tab == 'starred' %>" href="/events/my?tab=starred"><%= t('events.my.starred') %></a>
+          <a class="nav-link <%= 'active' if tab == 'starred' %>" href="/events/my?tab=starred"><%= t('.starred') %></a>
         </li>
         <li role="presentation" class="nav-item">
-          <a class="nav-link <%= 'active' if tab == 'past' %>" href="/events/my?tab=past"><%= t('events.my.past') %></a>
+          <a class="nav-link <%= 'active' if tab == 'past' %>" href="/events/my?tab=past"><%= t('.past') %></a>
         </li>
       </ul>
     </div>
   </div>
   <% if tab == 'upcoming' %>
     <div class="col-auto pb-2">
-      <a data-bs-toggle="tooltip" title="<%= t('events.my.ical_feed') %>" class="text-primary fs-4" id="ical" href="/accounts/api_key#calendar-feeds">
+      <a data-bs-toggle="tooltip" title="<%= t('.ical_feed') %>" class="text-primary fs-4" id="ical" href="/accounts/api_key#calendar-feeds">
         <i class="bi bi-rss-fill"></i>
       </a>
     </div>
@@ -33,7 +33,7 @@
       <%= will_paginate events, page_links: false, renderer: WillPaginate::ViewHelpers::BootstrapRenderer, params: { 'tab' => 'upcoming' } %>
     </div>
   <% else %>
-    <span class="text-body-secondary"><%= t('events.my.no_upcoming') %></span>
+    <span class="text-body-secondary"><%= t('.no_upcoming') %></span>
   <% end %>
 
 <% elsif tab == 'starred' %>
@@ -44,7 +44,7 @@
       <%= will_paginate events, page_links: false, renderer: WillPaginate::ViewHelpers::BootstrapRenderer, params: { 'tab' => 'starred' } %>
     </div>
   <% else %>
-    <span class="text-body-secondary"><%= t('events.my.no_starred') %></span>
+    <span class="text-body-secondary"><%= t('.no_starred') %></span>
   <% end %>
 
 <% elsif tab == 'past' %>
@@ -90,8 +90,8 @@
                                     <% } if event_feedback.answers %>
                                   </div>
                                 <% else %>
-                                  <i data-bs-toggle="tooltip" title="<%= t('events.my.give_feedback') %>" class="bi bi-star"></i>
-                                  <a href="/e/<%= event.slug %>/give_feedback"><%= t('events.my.give_feedback_link') %></a>
+                                  <i data-bs-toggle="tooltip" title="<%= t('.give_feedback') %>" class="bi bi-star"></i>
+                                  <a href="/e/<%= event.slug %>/give_feedback"><%= t('.give_feedback_link') %></a>
                                 <% end %>
                               </li>
                             <% end %>
@@ -113,6 +113,6 @@
     <%= will_paginate events, page_links: false, renderer: WillPaginate::ViewHelpers::BootstrapRenderer, params: { 'tab' => 'past' } %>
   </div>
 <% else %>
-  <span class="text-body-secondary"><%= t('events.my.no_past') %></span>
+  <span class="text-body-secondary"><%= t('.no_past') %></span>
 <% end %>
 <% end %>

@@ -2,7 +2,7 @@
   <h4 class="h3 fw-semibold">
     <a class="text-body" target="_blank" href="<%= "/pmails/#{pmail.public_id}" %>" onclick="event.stopPropagation();"><%= pmail.subject %></a>
     <small>
-      <%= t('pmails._block.ago', time: time_ago_in_words(pmail.sent_at)) %>
+      <%= t('.ago', time: time_ago_in_words(pmail.sent_at)) %>
     </small>
   </h4>
 </div>

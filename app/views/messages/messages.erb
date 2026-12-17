@@ -29,7 +29,7 @@
     <% form_tag '/search', method: :get, class: 'mb-3' do %>
       <%= hidden_field_tag :message, value: true %>
       <%= hidden_field_tag :type, value: 'accounts' %>
-      <%= text_field_tag :q, placeholder: t('messages.messages.search_for_someone'), id: 'messages-search', class: 'form-control' %>
+      <%= text_field_tag :q, placeholder: t('.search_for_someone'), id: 'messages-search', class: 'form-control' %>
     <% end %>
 
     <div data-pagelet-scroll="false" data-pagelet-url="/messages_index" data-pagelet-refresh="10">
@@ -41,7 +41,7 @@
       <% if @account %>
         <div class="message-thread-breadcrumbs d-block d-lg-none">
           <ul id="message-breadcrumbs" class="breadcrumb">
-            <li class="breadcrumb-item"><a href="javascript:;" onclick="$('#thread-panel').hide(); $(this).closest('.messages-thread-open').removeClass('messages-thread-open')"><%= t('messages.messages.messages') %></a></li>
+            <li class="breadcrumb-item"><a href="javascript:;" onclick="$('#thread-panel').hide(); $(this).closest('.messages-thread-open').removeClass('messages-thread-open')"><%= t('.messages') %></a></li>
             <li class="breadcrumb-item active"><%= @account.name %></li>
           </ul>
         </div>
@@ -52,7 +52,7 @@
           <%= partial :'messages/send' %>
         </div>
       <% elsif current_account.messages.empty? %>
-        <p class="text-center"><em><%= t('messages.messages.no_messages') %></em></p>
+        <p class="text-center"><em><%= t('.no_messages') %></em></p>
       <% end %>
     </div>
   </div>

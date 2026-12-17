@@ -1,22 +1,22 @@
-<div id="cookie-consent" class="cookie-consent" style="display: none" role="dialog" aria-live="polite" aria-label="<%= t('layouts._cookie_consent.cookie_preferences') %>" data-marketing-cookies='<%= AnalyticsProvider.expire_cookies_for(:marketing).to_json %>'>
+<div id="cookie-consent" class="cookie-consent" style="display: none" role="dialog" aria-live="polite" aria-label="<%= t('.cookie_preferences') %>" data-marketing-cookies='<%= AnalyticsProvider.expire_cookies_for(:marketing).to_json %>'>
   <div class="cookie-consent__copy">
-    <h2><%= t('layouts._cookie_consent.title') %></h2>
-    <p><%= t('layouts._cookie_consent.intro') %></p>
+    <h2><%= t('.title') %></h2>
+    <p><%= t('.intro') %></p>
     <p>
-      <a href="/cookies"><%= t('layouts._cookie_consent.cookie_policy') %></a>
+      <a href="/cookies"><%= t('.cookie_policy') %></a>
       <span aria-hidden="true">&middot;</span>
-      <a href="/privacy"><%= t('layouts._cookie_consent.privacy_policy') %></a>
+      <a href="/privacy"><%= t('.privacy_policy') %></a>
     </p>
   </div>
   <div class="cookie-consent__settings" style="display: none">
-    <div class="form-check mb-0"><input class="form-check-input" type="checkbox" id="cookie-consent-necessary" checked disabled><label class="form-check-label" for="cookie-consent-necessary"><%= t('layouts._cookie_consent.necessary') %></label></div>
-    <div class="form-check mb-0"><input class="form-check-input" type="checkbox" id="cookie-consent-analytics" data-cookie-choice="analytics"><label class="form-check-label" for="cookie-consent-analytics"><%= t('layouts._cookie_consent.analytics') %></label></div>
-    <div class="form-check mb-0"><input class="form-check-input" type="checkbox" id="cookie-consent-marketing" data-cookie-choice="marketing"><label class="form-check-label" for="cookie-consent-marketing"><%= t('layouts._cookie_consent.marketing') %></label></div>
+    <div class="form-check mb-0"><input class="form-check-input" type="checkbox" id="cookie-consent-necessary" checked disabled><label class="form-check-label" for="cookie-consent-necessary"><%= t('.necessary') %></label></div>
+    <div class="form-check mb-0"><input class="form-check-input" type="checkbox" id="cookie-consent-analytics" data-cookie-choice="analytics"><label class="form-check-label" for="cookie-consent-analytics"><%= t('.analytics') %></label></div>
+    <div class="form-check mb-0"><input class="form-check-input" type="checkbox" id="cookie-consent-marketing" data-cookie-choice="marketing"><label class="form-check-label" for="cookie-consent-marketing"><%= t('.marketing') %></label></div>
   </div>
   <div class="cookie-consent__actions">
-    <button type="button" class="btn btn-outline-primary" data-cookie-action="reject"><%= t('layouts._cookie_consent.necessary_only') %></button>
-    <button type="button" class="btn btn-outline-primary" data-cookie-action="customize"><%= t('layouts._cookie_consent.customise') %></button>
-    <button type="button" class="btn btn-outline-primary" data-cookie-action="save"><%= t('layouts._cookie_consent.save_choices') %></button>
-    <button type="button" class="btn btn-primary" data-cookie-action="accept"><%= t('layouts._cookie_consent.accept_all') %></button>
+    <button type="button" class="btn btn-outline-primary" data-cookie-action="reject"><%= t('.necessary_only') %></button>
+    <button type="button" class="btn btn-outline-primary" data-cookie-action="customize"><%= t('.customise') %></button>
+    <button type="button" class="btn btn-outline-primary" data-cookie-action="save"><%= t('.save_choices') %></button>
+    <button type="button" class="btn btn-primary" data-cookie-action="accept"><%= t('.accept_all') %></button>
   </div>
 </div>

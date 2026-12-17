@@ -4,10 +4,10 @@
       <div class="card my-4">
         <div class="card-body p-4">
           <p class="lead mb-3">
-            <%= t('root.donate.thanks_html') %>
+            <%= t('.thanks_html') %>
           </p>
           <p class="mb-0">
-            <%= t('root.donate.thanks_body') %>
+            <%= t('.thanks_body') %>
           </p>
         </div>
       </div>
@@ -22,7 +22,7 @@
       <div class="card my-4">
         <div class="card-body p-4">
           <% if account&.stripe_subscription_id %>
-            <p class="mb-0"><%= t('root.donate.monthly_html') %></p>
+            <p class="mb-0"><%= t('.monthly_html') %></p>
           <% else %>
             <%= partial :'accounts/pay', locals: { account: account, source: params[:event_feedback_id] ? "event_feedback:#{params[:event_feedback_id]}" : 'donate', force: true } %>
           <% end %>

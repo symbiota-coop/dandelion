@@ -26,7 +26,7 @@ connected_gatherings_by_id = Gathering.and(:id.in => connection_ids.call('Gather
 <%= partial :'recommendations/nav' %>
 
 <% if recommended_events.empty? %>
-  <span class="text-body-secondary"><%= t('recommendations.events.none') %></span>
+  <span class="text-body-secondary"><%= t('.none') %></span>
 <% else %>
   <div class="mb-3">
     <div class="row" id="events">
@@ -53,12 +53,12 @@ connected_gatherings_by_id = Gathering.and(:id.in => connection_ids.call('Gather
                           <% private_count = private_account_ids.count %>
                           <% private_events_count = people.select { |k, _v| private_account_ids.include?(k.to_s) }.sum { |_k, v| v.count } %>
                           <% public_count = people_accounts.count - private_count %>
-                          <li><i data-bs-toggle="tooltip" title="<%= t('recommendations.events.people') %>" class="bi bi-person-fill"></i>
+                          <li><i data-bs-toggle="tooltip" title="<%= t('.people') %>" class="bi bi-person-fill"></i>
                             <% people.each { |k,v| account = accounts_by_id[k.to_s]; next unless account;
                             next if account.private? %>
                             <a href="/u/<%= account.username %>"><%= account.name %></a>,
                             <span data-bs-toggle="tooltip">
-                              <%= t('recommendations.events.in_common', count: v.count) %>
+                              <%= t('.in_common', count: v.count) %>
                             </span>
                             <span class="d-none">
                               <%
@@ -79,9 +79,9 @@ connected_gatherings_by_id = Gathering.and(:id.in => connection_ids.call('Gather
                             <% } %>
                             <% if private_count > 0 %>
                               <% if public_count > 0 %>
-                                <%= t('recommendations.events.and_others_in_common', people: t('recommendations.events.other_people', count: private_count), events: t('recommendations.events.events', count: private_events_count)) %>
+                                <%= t('.and_others_in_common', people: t('.other_people', count: private_count), events: t('.events', count: private_events_count)) %>
                               <% else %>
-                                <%= t('recommendations.events.people_in_common', people: t('recommendations.events.persons', count: private_count), events: t('recommendations.events.events', count: private_events_count)) %>
+                                <%= t('.people_in_common', people: t('.persons', count: private_count), events: t('.events', count: private_events_count)) %>
                               <% end %>
                             <% end %>
                           </li>

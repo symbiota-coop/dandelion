@@ -14,7 +14,7 @@
 
     $('#pmail-form').submit(function() {
       if($('#pmail_to_option').val().length == 0) {
-        alert(<%== t('pmails.build.set_to_field').to_json %>)
+        alert(<%== t('.set_to_field').to_json %>)
         return false
       }
     })
@@ -36,7 +36,7 @@
     <%= partial :'pmails/exclude', locals: { f: f, organisation: organisation } %>
 
     <% if @pmail.persisted? %>
-      <span class="mb-3 badge text-bg-primary"><%= t('pmails.build.people', count: pmail_send_count) %></span>
+      <span class="mb-3 badge text-bg-primary"><%= t('.people', count: pmail_send_count) %></span>
     <% end %>
 
     <%= f.text_block :from %>
@@ -52,7 +52,7 @@
 
     <%= f.text_block :link_params %>
     <% if !@pmail.sent_at %>
-      <%= f.submit_block destroy_url: "/pmails/#{@pmail.id}/destroy?#{@scope}", button_text: @pmail.new_record? ? t('pmails.build.save_and_continue') : t('pmails.build.save') %>
+      <%= f.submit_block destroy_url: "/pmails/#{@pmail.id}/destroy?#{@scope}", button_text: @pmail.new_record? ? t('.save_and_continue') : t('.save') %>
     <% end %>
 
     <% if organisation %>

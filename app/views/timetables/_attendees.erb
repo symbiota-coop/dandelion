@@ -5,17 +5,17 @@
   <span data-bs-toggle="tooltip" title="<%= attendances.map { |attendance| attendance.account.name }.join('<br />') %>">
     <% if interested %>
       <% if attendances.size == 1 %>
-        <%= t('timetables._attendees.you') %>
+        <%= t('.you') %>
       <% else %>
-        <%= t('timetables._attendees.you_and_others', count: attendances.size - 1) %>
+        <%= t('.you_and_others', count: attendances.size - 1) %>
       <% end %>
     <% else %>
-      <%= t('timetables._attendees.people', count: attendances.size) %>
+      <%= t('.people', count: attendances.size) %>
     <% end %>
   </span>
 <% end %>
 <% if interested %>
-  <a class="pagelet-trigger" title="<%= t('timetables._attendees.no_longer') %>" data-method="post" href="/g/<%= @gathering.slug %>/tactivities/<%= tactivity.id %>/unattend"><i class="bi bi-x-lg"></i></a>
+  <a class="pagelet-trigger" title="<%= t('.no_longer') %>" data-method="post" href="/g/<%= @gathering.slug %>/tactivities/<%= tactivity.id %>/unattend"><i class="bi bi-x-lg"></i></a>
 <% else %>
-  <a class="pagelet-trigger" title="<%= t('timetables._attendees.interested') %>" data-method="post" href="/g/<%= @gathering.slug %>/tactivities/<%= tactivity.id %>/attend"><i class="bi bi-hand-thumbs-up"></i></a>
+  <a class="pagelet-trigger" title="<%= t('.interested') %>" data-method="post" href="/g/<%= @gathering.slug %>/tactivities/<%= tactivity.id %>/attend"><i class="bi bi-hand-thumbs-up"></i></a>
 <% end %>

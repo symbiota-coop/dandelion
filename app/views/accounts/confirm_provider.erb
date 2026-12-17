@@ -1,14 +1,14 @@
 <%= partial :'accounts/nav' %>
 <div class="container">
   <p>
-    <%= t('accounts.confirm_provider.confirm_html', provider: @provider.display_name, nickname: @nickname, email: @account.email) %>
+    <%= t('.confirm_html', provider: @provider.display_name, nickname: @nickname, email: @account.email) %>
   </p>
   <div class="d-flex">
     <% form_tag '/accounts/providers/confirm', class: 'me-2' do %>
-      <button type="submit" class="btn btn-primary"><i class="<%= @provider.icon %>"></i> <%= t('accounts.confirm_provider.connect') %></button>
+      <button type="submit" class="btn btn-primary"><i class="<%= @provider.icon %>"></i> <%= t('.connect') %></button>
     <% end %>
     <% form_tag '/accounts/providers/cancel' do %>
-      <button type="submit" class="btn btn-secondary"><%= t('accounts.confirm_provider.cancel') %></button>
+      <button type="submit" class="btn btn-secondary"><%= t('.cancel') %></button>
     <% end %>
   </div>
 </div>

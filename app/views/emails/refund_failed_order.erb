@@ -1,12 +1,12 @@
 <div class="main">
   <%== EmailHelper.render(:_greeting) %>
   <p>
-    <%= t('emails.refund_failed_order.tried_html', name: account.name, email: account.email, url: "#{ENV['BASE_URI']}/e/#{event.slug}", event: event.name, provider: provider) %>
+    <%= t('.tried_html', name: account.name, email: account.email, url: "#{ENV['BASE_URI']}/e/#{event.slug}", event: event.name, provider: provider) %>
   </p>
   <blockquote>
     <%== Rinku.auto_link(h(error.message)) %>
   </blockquote>
   <p>
-    <%= t('emails.refund_failed_order.retry', provider: provider) %>
+    <%= t('.retry', provider: provider) %>
   </p>
 </div>

@@ -5,15 +5,15 @@
     <a href="<%= "/e/#{event.slug}#{if organisation && organisation != event.organisation; "?cohost=#{organisation.slug}"; end }" %>"><%= event.name %></a>
   <% end %>
   <% if event.locked? %>
-    <span class="badge text-bg-warning"><%= t('event_stats_row._name.locked') %></span>
+    <span class="badge text-bg-warning"><%= t('.locked') %></span>
   <% end %>
   <% if event.secret? %>
-    <span class="badge text-bg-secondary"><%= t('event_stats_row._name.secret') %></span>
+    <span class="badge text-bg-secondary"><%= t('.secret') %></span>
   <% end %>
   <% if event.monthly_donors_only? %>
-    <span class="badge text-bg-secondary"><%= t('event_stats_row._name.monthly_donors_only') %></span>
+    <span class="badge text-bg-secondary"><%= t('.monthly_donors_only') %></span>
   <% end %>
   <% if organisation && organisation != event.organisation %>
-    <span class="badge text-bg-yellow"><%= t('event_stats_row._name.co_host') %></span>
+    <span class="badge text-bg-yellow"><%= t('.co_host') %></span>
   <% end %>
 </td>

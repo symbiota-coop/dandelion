@@ -1,11 +1,11 @@
 <%= partial :'events/nav', locals: { event: @event } %>
 <% form_tag '', method: 'get', class: 'submitOnChange searchForm form-inline mb-3' do %>
   <div class="form-group">
-    <label><%= t('events.waitlist.search_waitlist') %></label>
+    <label><%= t('.search_waitlist') %></label>
     <%= text_field_tag :q, class: 'form-control', value: params[:q] %>
   </div>
   <%= hidden_field_tag :search, value: 1 %>
-  <%= submit_tag t('events.waitlist.search'), class: 'btn btn-primary' %>
+  <%= submit_tag t('.search'), class: 'btn btn-primary' %>
 <% end %>
 <% if event_email_viewer? %>
   <pre>
@@ -19,8 +19,8 @@
 <table class="table">
   <thead>
     <tr>
-      <th><%= t('events.waitlist.name') %></th>
-      <th><%= t('events.waitlist.joined') %></th>
+      <th><%= t('.name') %></th>
+      <th><%= t('.joined') %></th>
     </tr>
   </thead>
   <% @waitships.each { |waitship| %>

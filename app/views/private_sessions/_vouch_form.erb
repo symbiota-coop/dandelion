@@ -2,12 +2,12 @@
     in #modal to be read, not to vouch (app.js) %>
 <% form_tag "#{private_session.path}/vouch", method: 'post', class: 'mb-3', 'data-no-autofocus': true do %>
   <div class="mb-3">
-    <label class="form-label" for="vouch-testimonial"><%= t('private_sessions._vouch_form.testimonial') %></label>
+    <label class="form-label" for="vouch-testimonial"><%= t('.testimonial') %></label>
     <%= text_area_tag :testimonial, value: own_vouch&.testimonial, class: 'form-control', rows: 3, id: 'vouch-testimonial', maxlength: PrivateSessionVouch::TESTIMONIAL_MAX_LENGTH %>
-    <small class="form-text"><%= t('private_sessions._vouch_form.name_and_picture') %></small>
+    <small class="form-text"><%= t('.name_and_picture') %></small>
   </div>
-  <button type="submit" class="btn btn-primary"><%= own_vouch ? t('private_sessions._vouch_form.save') : t('private_sessions._vouch_form.vouch') %></button>
+  <button type="submit" class="btn btn-primary"><%= own_vouch ? t('.save') : t('.vouch') %></button>
   <% if own_vouch %>
-    <a class="btn btn-outline-danger" data-method="post" data-confirm="<%= t('private_sessions._vouch_form.remove_confirm') %>" href="<%= private_session.path %>/unvouch"><%= t('private_sessions._vouch_form.remove') %></a>
+    <a class="btn btn-outline-danger" data-method="post" data-confirm="<%= t('.remove_confirm') %>" href="<%= private_session.path %>/unvouch"><%= t('.remove') %></a>
   <% end %>
 <% end %>

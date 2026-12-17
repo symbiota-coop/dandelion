@@ -25,8 +25,8 @@
       <p><%== pagination_details orders, model: 'Order' %></p>
     </div>
     <div class="col-auto">
-      <a class="btn btn-primary" href="/e/<%= @event.slug %>/orders.csv?<%= request.query_string %>"><i class="bi bi-download"></i> <%= t('events._orders_table.csv') %></a>
-      <a class="btn btn-primary" href="/e/<%= @event.slug %>/orders.pdf?<%= request.query_string %>"><i class="bi bi-download"></i> <%= t('events._orders_table.pdf') %></a>
+      <a class="btn btn-primary" href="/e/<%= @event.slug %>/orders.csv?<%= request.query_string %>"><i class="bi bi-download"></i> <%= t('.csv') %></a>
+      <a class="btn btn-primary" href="/e/<%= @event.slug %>/orders.pdf?<%= request.query_string %>"><i class="bi bi-download"></i> <%= t('.pdf') %></a>
     </div>
   </div>
 <% elsif @organisation %>
@@ -35,7 +35,7 @@
       <p><%== pagination_details orders, model: 'Order' %></p>
     </div>
     <div class="col-auto">
-      <a class="btn btn-primary" href="/o/<%= @organisation.slug %>/orders.csv?<%= request.query_string %>"><i class="bi bi-download"></i> <%= t('events._orders_table.csv') %></a>
+      <a class="btn btn-primary" href="/o/<%= @organisation.slug %>/orders.csv?<%= request.query_string %>"><i class="bi bi-download"></i> <%= t('.csv') %></a>
     </div>
   </div>
 <% else %>
@@ -61,41 +61,41 @@
 <table class="table" id="orders">
   <thead>
     <tr>
-      <th><%= t('events._orders_table.name') %></th>
+      <th><%= t('.name') %></th>
       <% if defined?(event_name) %>
-        <th><%= t('events._orders_table.event') %></th>
+        <th><%= t('.event') %></th>
       <% end %>
       <% if defined?(organisation_name) %>
-        <th><%= t('events._orders_table.organisation') %></th>
+        <th><%= t('.organisation') %></th>
       <% end %>
-      <th><%= t('events._orders_table.value') %></th>
+      <th><%= t('.value') %></th>
       <% if defined?(donation_to_dandelion) %>
-        <th><%= t('events._orders_table.donation_to_dandelion') %></th>
+        <th><%= t('.donation_to_dandelion') %></th>
       <% end %>
-      <th><%= t('events._orders_table.via') %></th>
+      <th><%= t('.via') %></th>
       <% if @event %>
         <th class="answers-col">
-          <%= t('events._orders_table.answers') %>
+          <%= t('.answers') %>
           <% if orders.unscoped.and(:answers.ne => nil).exists? %>
-            <a data-method="post" data-confirm="<%= t('events._orders_table.clear_answers_confirm') %>" href="/e/<%= @event.slug %>/orders/clear_answers"><i class="bi bi-x-lg"></i></a>
+            <a data-method="post" data-confirm="<%= t('.clear_answers_confirm') %>" href="/e/<%= @event.slug %>/orders/clear_answers"><i class="bi bi-x-lg"></i></a>
           <% end %>
         </th>
-        <th><%= t('events._orders_table.updates_organisation') %></th>
-        <th><%= t('events._orders_table.updates_facilitator') %></th>
+        <th><%= t('.updates_organisation') %></th>
+        <th><%= t('.updates_facilitator') %></th>
       <% end %>
-      <th data-col-name="created-at"><%= t('events._orders_table.created_at') %></th>
+      <th data-col-name="created-at"><%= t('.created_at') %></th>
       <% if params[:deleted] %>
-        <th><%= t('events._orders_table.deleted_at') %></th>
+        <th><%= t('.deleted_at') %></th>
       <% end %>
       <% if @event %>
         <th>
-          <%= t('events._orders_table.feedback') %>
+          <%= t('.feedback') %>
           <% if @event.started? && @event.organisation && !@event.evergreen? && @event.feedback_questions.present? %>
-            <a data-method="post" data-confirm="<%= @event.finished? ? t('events._orders_table.resend_feedback_confirm') : t('events._orders_table.send_feedback_confirm') %>" href="/e/<%= @event.slug %>/resend_all_feedback_emails"><i class="bi bi-send"></i></a>
+            <a data-method="post" data-confirm="<%= @event.finished? ? t('.resend_feedback_confirm') : t('.send_feedback_confirm') %>" href="/e/<%= @event.slug %>/resend_all_feedback_emails"><i class="bi bi-send"></i></a>
           <% end %>
         </th>
       <% end %>
-      <th><%= t('events._orders_table.actions') %></th>
+      <th><%= t('.actions') %></th>
     </tr>
   </thead>
   <% orders_on_page.each { |order| %>
@@ -104,7 +104,7 @@
       <% if order.account %>
         <%= partial :'accounts/account', locals: { account: order.account, show_email: ((defined?(show_emails) && show_emails) || order_email_viewer?(order)) } %>
       <% else %>
-        <em class="text-body-secondary"><%= t('events._orders_table.deleted_account') %></em>
+        <em class="text-body-secondary"><%= t('.deleted_account') %></em>
       <% end %>
     </td>
     <% if defined?(event_name) %>
@@ -112,7 +112,7 @@
         <a href="/e/<%= order.event.slug %>"><%= order.event.name %></a>
         <div class="text-nowrap">
           <% if order.event.start_time %>
-            <span data-bs-toggle="tooltip" title="<%= d = (order.event.start_time.to_date - Time.zone.today).to_i; t('events._orders_table.to_go', time: distance_of_time_in_words(order.event.start_time.to_date, Time.zone.today)) %>" class="text-primary">
+            <span data-bs-toggle="tooltip" title="<%= d = (order.event.start_time.to_date - Time.zone.today).to_i; t('.to_go', time: distance_of_time_in_words(order.event.start_time.to_date, Time.zone.today)) %>" class="text-primary">
               <% [d, 28].min.times do |i| %>
                 <% if i == 27 && d > 28 %>
                   <i class="bi bi-plus-square-fill me-1"></i>
@@ -154,41 +154,41 @@
       <% if order.application_fee_amount && !order.application_fee_paid_to_dandelion %>
         <% paid = m ((order.value || 0) - (order.application_fee_amount || 0)), order.currency %>
         <% if order.revenue_sharer %>
-          <%= t('events._orders_table.paid_to_html', amount: paid, link: link_to(order.revenue_sharer.name, "/u/#{order.revenue_sharer.username}")) %>
+          <%= t('.paid_to_html', amount: paid, link: link_to(order.revenue_sharer.name, "/u/#{order.revenue_sharer.username}")) %>
         <% else %>
-          <%= t('events._orders_table.paid_to_sharer', amount: paid) %>
+          <%= t('.paid_to_sharer', amount: paid) %>
         <% end %>
       <% end %>
       <% if order.transferred? %>
-        <span class="badge text-bg-secondary"><%= t('events._orders_table.transferred') %></span>
+        <span class="badge text-bg-secondary"><%= t('.transferred') %></span>
       <% end %>
       <% if order.credit_applied %>
-        <span class="badge text-bg-secondary"><%= t('events._orders_table.credit_applied', amount: m(order.credit_applied, order.currency)) %></span>
+        <span class="badge text-bg-secondary"><%= t('.credit_applied', amount: m(order.credit_applied, order.currency)) %></span>
       <% end %>
       <% if order.fixed_discount_applied %>
-        <span class="badge text-bg-secondary me-1"><%= t('events._orders_table.discount_amount', name: order.discount_code ? order.discount_code.code : t('events._orders_table.discount'), amount: m(order.fixed_discount_applied, order.currency)) %></span>
+        <span class="badge text-bg-secondary me-1"><%= t('.discount_amount', name: order.discount_code ? order.discount_code.code : t('.discount'), amount: m(order.fixed_discount_applied, order.currency)) %></span>
       <% end %>
       <% if order.percentage_discount %>
-        <span class="badge text-bg-secondary me-1"><%= t('events._orders_table.discount_amount', name: order.discount_code ? order.discount_code.code : t('events._orders_table.discount'), amount: "#{order.percentage_discount}%") %></span>
+        <span class="badge text-bg-secondary me-1"><%= t('.discount_amount', name: order.discount_code ? order.discount_code.code : t('.discount'), amount: "#{order.percentage_discount}%") %></span>
       <% end %>
       <% if order.percentage_discount_monthly_donor %>
-        <span class="badge text-bg-secondary me-1"><%= t('events._orders_table.monthly_donor', percentage: "#{order.percentage_discount_monthly_donor}%") %></span>
+        <span class="badge text-bg-secondary me-1"><%= t('.monthly_donor', percentage: "#{order.percentage_discount_monthly_donor}%") %></span>
       <% end %>
       <%= partial :'events/payment_badge', locals: { record: order } %>
       <% if order.incomplete? %>
         <% if order.deleted? %>
-          <i data-bs-toggle="tooltip" title="<%= t('events._orders_table.timed_out') %>" class="bi bi-exclamation-triangle-fill"></i>
+          <i data-bs-toggle="tooltip" title="<%= t('.timed_out') %>" class="bi bi-exclamation-triangle-fill"></i>
         <% else %>
-          <i data-bs-toggle="tooltip" title="<%= t('events._orders_table.incomplete') %>" class="bi bi-spin bi-arrow-repeat"></i>
+          <i data-bs-toggle="tooltip" title="<%= t('.incomplete') %>" class="bi bi-spin bi-arrow-repeat"></i>
         <% end %>
       <% elsif order.deleted? %>
-        <i data-bs-toggle="tooltip" title="<%= t('events._orders_table.deleted') %>" class="bi bi-trash"></i>
+        <i data-bs-toggle="tooltip" title="<%= t('.deleted') %>" class="bi bi-trash"></i>
       <% end %>
     </td>
     <% if defined?(donation_to_dandelion) %>
       <td>
         <% if order.application_fee_paid_to_dandelion? && order.donation_revenue > 0 %>
-          <%= m order.donation_revenue, order.currency %> <% if order.donation_via_modal? %><span class="badge text-bg-secondary"><%= t('events._orders_table.via_modal') %></span><% end %>
+          <%= m order.donation_revenue, order.currency %> <% if order.donation_via_modal? %><span class="badge text-bg-secondary"><%= t('.via_modal') %></span><% end %>
         <% end %>
       </td>
     <% end %>
@@ -247,16 +247,16 @@
     <td nowrap>
       <% if order.deleted? %>
         <%= dropdown_nav [
-        [t('events._orders_table.restore_and_complete'), "/e/#{order.event.slug}/orders/#{order.id}/restore_and_complete", { 'data-method' => 'post' }],
-      ].compact, button_text: t('events._orders_table.actions'), container_class: 'btn-group mb-1' %>
+        [t('.restore_and_complete'), "/e/#{order.event.slug}/orders/#{order.id}/restore_and_complete", { 'data-method' => 'post' }],
+      ].compact, button_text: t('.actions'), container_class: 'btn-group mb-1' %>
       <% else %>
         <%= dropdown_nav [
-        [t('events._orders_table.link_to_confirmation'), "/orders/#{order.public_id}"],
-        [t('events._orders_table.resend_confirmation'), "/orders/#{order.id}/send_tickets", { 'data-method' => 'post' }],
-        [t('events._orders_table.transfer'), "/orders/#{order.id}/transfer"],
-        ([t('events._orders_table.remove_and_refund'), "/e/#{order.event.slug}/orders/#{order.id}/refund_and_destroy", { 'data-method' => 'post' }] if order.refundable?),
-        [t('events._orders_table.remove'), "/e/#{order.event.slug}/orders/#{order.id}/destroy", { 'data-method' => 'post' }],
-      ].compact, button_text: t('events._orders_table.actions'), container_class: 'btn-group mb-1' %>
+        [t('.link_to_confirmation'), "/orders/#{order.public_id}"],
+        [t('.resend_confirmation'), "/orders/#{order.id}/send_tickets", { 'data-method' => 'post' }],
+        [t('.transfer'), "/orders/#{order.id}/transfer"],
+        ([t('.remove_and_refund'), "/e/#{order.event.slug}/orders/#{order.id}/refund_and_destroy", { 'data-method' => 'post' }] if order.refundable?),
+        [t('.remove'), "/e/#{order.event.slug}/orders/#{order.id}/destroy", { 'data-method' => 'post' }],
+      ].compact, button_text: t('.actions'), container_class: 'btn-group mb-1' %>
       <% end %>
     </td>
   </tr>
