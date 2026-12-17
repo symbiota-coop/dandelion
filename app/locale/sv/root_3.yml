@@ -96,6 +96,8 @@ sv:
       learn_html: <a href="/docs/events#creating-an-event">Se instruktionsvideon på 1 minut</a> eller <a href="/docs/gatherings">läs mer om sammankomster</a>
       list_an_event: Lägg upp ett evenemang
       features: Funktioner
+      sign_up: Registrera dig
+      sign_in: Logga in
     home_signed_in:
       your_upcoming: Dina kommande evenemang
       upcoming_birthdays: Kommande födelsedagar

@@ -96,6 +96,8 @@ es:
       learn_html: <a href="/docs/events#creating-an-event">Mira el vídeo tutorial de 1 minuto</a> o <a href="/docs/gatherings">descubre más sobre los encuentros</a>
       list_an_event: Publicar un evento
       features: Funciones
+      sign_up: Registrarse
+      sign_in: Iniciar sesión
     home_signed_in:
       your_upcoming: Tus próximos eventos
       upcoming_birthdays: Próximos cumpleaños

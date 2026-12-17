@@ -23,7 +23,12 @@
 </style>
 
 <div class="lavender-wash content-padding-x">
-  <div class="row justify-content-center mx-0 py-5">
+  <%# Sign up and sign in, at the top right where the top bar had them %>
+  <div class="d-flex gap-2 justify-content-end pt-3">
+    <a class="btn btn-outline-primary" href="/accounts/sign_in"><%= t('root.home_not_signed_in.sign_in') %></a>
+    <a class="btn btn-primary" href="/accounts/new"><%= t('root.home_not_signed_in.sign_up') %></a>
+  </div>
+  <div class="row justify-content-center mx-0 pb-5 pt-3">
     <script>
       $(function () {
         const $word = $('.typewriter')

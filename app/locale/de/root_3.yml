@@ -96,6 +96,8 @@ de:
       learn_html: <a href="/docs/events#creating-an-event">Sehen Sie sich das einminütige Anleitungsvideo an</a> oder <a href="/docs/gatherings">erfahren Sie mehr über Zusammenkünfte</a>
       list_an_event: Veranstaltung eintragen
       features: Funktionen
+      sign_up: Registrieren
+      sign_in: Anmelden
     home_signed_in:
       your_upcoming: Ihre bevorstehenden Veranstaltungen
       upcoming_birthdays: Bevorstehende Geburtstage
