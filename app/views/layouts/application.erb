@@ -16,6 +16,13 @@
           <a href="/" class="navbar-brand">
             <img alt="<%= t('.dandelion') %>" class="position-relative" style="max-height: 1.75rem; top: -0.25rem" src="/images/logos/white-on-transparent.png">
           </a>
+          <%# Signed out, on the home page and the sign in and sign up pages, Sign in and Sign up beside the menu, as the menu keeps them at its bottom where they're easily missed %>
+          <% if !current_account && ['/', '/accounts/sign_in', '/accounts/new'].include?(request.path) %>
+            <div class="d-flex gap-2 ms-auto">
+              <a class="btn btn-outline-light btn-sm" href="/accounts/sign_in"><%= t('common.sign_in') %></a>
+              <a class="btn btn-light btn-sm" href="/accounts/new"><%= t('common.sign_up') %></a>
+            </div>
+          <% end %>
           <%# Carries a dot while there are unread notifications or messages (app.js) %>
           <button type="button" class="navbar-toggler" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="<%= t('.menu') %>">
             <span class="icon-bar"></span>

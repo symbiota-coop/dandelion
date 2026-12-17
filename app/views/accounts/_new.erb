@@ -1,8 +1,5 @@
 <% unless env['omniauth.auth'] %>
   <div class="text-center">
-    <div class="mb-3">
-      <a href="/accounts/sign_in"><%= t('.sign_in') %></a>
-    </div>
     <% if !Provider.all.empty? %>
       <div class="row g-2 mb-3 provider-buttons">
         <% Provider.all.each do |provider| %>
@@ -46,5 +43,12 @@
 <% if ENV['RECAPTCHA_SITE_KEY'] %>
   <div class="g-recaptcha mb-3" data-sitekey="<%= ENV['RECAPTCHA_SITE_KEY'] %>"></div>
 <% end %>
-<%= f.submit_block button_text: t('common.sign_up') %>
+<%= f.submit_block button_text: t('common.sign_up'), div_class: 'd-grid' %>
+<% end %>
+<% unless env['omniauth.auth'] %>
+  <hr class="my-3">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+    <span><%= t('.already_member') %></span>
+    <a class="btn btn-outline-primary btn-sm" href="/accounts/sign_in"><%= t('common.sign_in') %></a>
+  </div>
 <% end %>

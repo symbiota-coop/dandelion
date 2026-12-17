@@ -6,5 +6,5 @@ sv:
       password: Lösenord
       forgot_password: Glömt lösenordet, eller har du inget lösenord?
       get_code: Få en inloggningskod till din e-post
-      sign_up: Inte registrerad än? Registrera dig här
+      not_registered: Inte registrerad än?
       get_code_button: Få kod

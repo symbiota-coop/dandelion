@@ -6,5 +6,5 @@ en:
       password: Password
       forgot_password: Forgot your password, or no password?
       get_code: Get a sign in code to your email
-      sign_up: Not yet registered? Sign up here
+      not_registered: Not yet registered?
       get_code_button: Get code

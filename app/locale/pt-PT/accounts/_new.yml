@@ -1,6 +1,6 @@
 pt-PT:
   accounts:
     _new:
-      sign_in: Já é membro? Inicie sessão
+      already_member: Já é membro?
       sign_up_with: Registar-se com
       confirm_not_robot: "Confirme que não é um robô"

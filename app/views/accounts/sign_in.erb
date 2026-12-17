@@ -38,12 +38,13 @@
             <%= t('.forgot_password') %>
             <br class="d-block d-lg-none">
             <a href="javascript:;" onclick="$('#t1').hide();$('#t2').show().find('input').focus()"><%= t('.get_code') %></a>
-            <br class="d-block d-lg-none">
-            <br>
-            <a href="/accounts/new">
-              <%= t('.sign_up') %>
-            </a>
           </p>
+
+          <hr class="my-3">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <span><%= t('.not_registered') %></span>
+            <a class="btn btn-outline-primary btn-sm" href="/accounts/new"><%= t('common.sign_up') %></a>
+          </div>
 
         </div>
         <div id="t2" style="display: none">

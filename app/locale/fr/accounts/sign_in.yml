@@ -6,5 +6,5 @@ fr:
       password: Mot de passe
       forgot_password: Mot de passe oublié, ou pas de mot de passe ?
       get_code: Recevoir un code de connexion par e-mail
-      sign_up: Pas encore inscrit ? Inscrivez-vous ici
+      not_registered: 'Pas encore inscrit ?'
       get_code_button: Recevoir le code

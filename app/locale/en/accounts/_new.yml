@@ -1,6 +1,6 @@
 en:
   accounts:
     _new:
-      sign_in: Already a member? Sign in
+      already_member: Already a member?
       sign_up_with: Sign up with
       confirm_not_robot: "Please confirm you are not a robot"

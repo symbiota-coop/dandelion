@@ -6,5 +6,5 @@ de:
       password: Passwort
       forgot_password: Passwort vergessen oder kein Passwort?
       get_code: Anmeldecode per E-Mail erhalten
-      sign_up: Noch nicht registriert? Hier registrieren
+      not_registered: Noch nicht registriert?
       get_code_button: Code anfordern

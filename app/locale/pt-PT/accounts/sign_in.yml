@@ -6,5 +6,5 @@ pt-PT:
       password: Palavra-passe
       forgot_password: Esqueceu-se da palavra-passe, ou não tem palavra-passe?
       get_code: Receber um código de início de sessão no seu email
-      sign_up: Ainda não está registado? Registe-se aqui
+      not_registered: Ainda não está registado?
       get_code_button: Receber código

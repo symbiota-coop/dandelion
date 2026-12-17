@@ -1,6 +1,6 @@
 de:
   accounts:
     _new:
-      sign_in: Schon Mitglied? Anmelden
+      already_member: Schon Mitglied?
       sign_up_with: Registrieren mit
       confirm_not_robot: "Bitte bestätigen Sie, dass Sie kein Roboter sind"
