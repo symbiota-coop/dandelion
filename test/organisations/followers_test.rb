@@ -242,7 +242,7 @@ class OrganisationFollowersTest < ActiveSupport::TestCase
     # The webhook's save waits while geocoding the new postcode, until the sync tries to clear the returning donor
     pausing_search = lambda do |*args, **options|
       geocoding << true
-      release.pop
+      flunk 'the sync never tried to take the returning donor\'s lock' unless release.pop(timeout: 10)
       search.call(*args, **options)
     end
     acquire = RecordLock.method(:acquire)
@@ -257,7 +257,7 @@ class OrganisationFollowersTest < ActiveSupport::TestCase
     client.customers.define_singleton_method(:get) do |id|
       if id == 'MD1' && !webhook
         webhook = Thread.new { Organisation.find(organisation_id).gocardless_subscribe(subscription_id: 'SB2') }
-        geocoding.pop
+        raise 'the webhook never reached geocoding' unless geocoding.pop(timeout: 10) || !webhook.alive?
       end
       get.call(id)
     end
@@ -269,7 +269,7 @@ class OrganisationFollowersTest < ActiveSupport::TestCase
             @organisation.sync_with_gocardless
             # Without the lock the sync never waits for the webhook, which saves after the sync clears the donor
             release << true
-            webhook.join
+            assert webhook.join(30), 'the webhook never finished'
           end
         end
       end
@@ -282,6 +282,41 @@ class OrganisationFollowersTest < ActiveSupport::TestCase
     assert event.monthly_donor?(returning.account)
     assert_nil event.booking_restriction(returning.account)
     assert_empty emails.map(&:subject_line).grep(/ended/)
+  end
+
+  test "a GoCardless sync skips a lapsed donor whose lock it can't get, and clears the others" do
+    create_organisation(currency: 'GBP', gocardless_access_token: 'token', gocardless_subscriptions: true)
+    held, lapsed = %w[held lapsed].map do |name|
+      @organisation.organisationships.create!(account: FactoryBot.create(:account, name: name.capitalize, email: "#{name}@example.com"), monthly_donation_method: 'GoCardless',
+                                              monthly_donation_amount: 5, monthly_donation_currency: 'GBP', sent_monthly_donation_welcome: true)
+    end
+    client = gocardless_client([[gocardless_subscription(1, amount: 1000, currency: 'GBP'),
+                                 api_object(given_name: 'Listed', family_name: 'Donor', email: 'listed@example.com', postal_code: nil)]])
+    # Another request holds the first donor's lock for the whole sync
+    taken = Queue.new
+    release = Queue.new
+    holder = Thread.new { RecordLock.hold(held) { taken << true; release.pop(timeout: 30) } }
+    assert taken.pop(timeout: 5)
+    reported = []
+
+    emails = recorded_emails do
+      GoCardlessPro::Client.stub(:new, client) do
+        RecordLock.stub(:wait, 0.2) do
+          ErrorReporting.stub(:capture_exception, ->(error, context: nil, **) { reported << [error.class, context[:organisationship_id]] }) do
+            @organisation.sync_with_gocardless
+          end
+        end
+      end
+    end
+    release << true
+    holder.join
+
+    assert_equal [[RecordLock::Busy, held.id.to_s]], reported
+    assert_equal ['GoCardless', 5.0], [held.reload.monthly_donation_method, held.monthly_donation_amount]
+    assert_nil lapsed.reload.monthly_donation_method
+    assert_equal 'GoCardless', @organisation.organisationships.find_by(account: Account.find_by(email: 'listed@example.com')).monthly_donation_method
+    assert_nil @organisation.reload.gocardless_sync_error
+    assert_equal ["Monthly donation ended for #{@organisation.name}: Lapsed"], emails.map(&:subject_line).grep(/ended/)
   end
 
   test 'syncing GoCardless records active subscribers as monthly donors and clears those who stopped' do
