@@ -1099,7 +1099,7 @@ class LintTest < Minitest::Test
 
   # The helpers test classes and helper modules define: [name, file, line, body], the body without its def line or
   # comments and with its whitespace squeezed, for the methods written with an end (endless ones are a line each)
-  def test_helper_definitions
+  def helper_definitions
     Dir[File.join(ROOT, 'test/**/*.rb')].flat_map do |path|
       owner = nil
       lines = File.readlines(path, encoding: 'UTF-8')
@@ -1120,7 +1120,7 @@ class LintTest < Minitest::Test
   # (test_test_helpers_are_defined_once), so no two helpers have the same body. Bodies too short to be worth sharing
   # (a line calling another helper, say) don't count
   def test_test_helper_bodies_are_written_once
-    repeated = test_helper_definitions.reject { |_, _, _, body| body.length < 40 }.group_by(&:last).values.select { |defs| defs.size > 1 }
+    repeated = helper_definitions.reject { |_, _, _, body| body.length < 40 }.group_by(&:last).values.select { |defs| defs.size > 1 }
     assert_empty repeated, "Write each helper once, sharing it in a module in test/helpers, rather than copying it under another name:\n" \
                            "#{repeated.map { |defs| defs.map { |name, path, line| "#{name} (#{path}:#{line})" }.join(', ') }.join("\n")}"
   end
