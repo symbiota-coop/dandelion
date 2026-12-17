@@ -552,9 +552,10 @@
   --bs-nav-link-hover-color: var(--bs-white);
   --bs-nav-pills-border-radius: var(--bs-border-radius);
   --bs-nav-pills-link-active-color: var(--bs-white);
-  /* On the left, enough that the icons are centred where the minified sidebar centres them, so they stay put when it
-     minifies or expands, like the logo */
-  padding: 0 0.5em 0 calc(var(--sidebar-width-minified) / 2 - var(--bs-nav-link-padding-x) - 1.1875rem / 2);
+  /* On the left, enough that the icons are centred where the minified sidebar centres them, so they and the links'
+     backgrounds stay put when it minifies or expands, like the logo */
+  --sidebar-nav-inset: calc(var(--sidebar-width-minified) / 2 - var(--bs-nav-link-padding-x) - 1.1875rem / 2);
+  padding: 0 0.5em 0 var(--sidebar-nav-inset);
   flex-wrap: nowrap;
 }
 
@@ -670,7 +671,7 @@
     z-index: 1020;
   }
   .page-sidebar-minified .sidebar .nav {
-    padding-left: 0.5em;
+    padding-right: var(--sidebar-nav-inset);
   }
   .page-sidebar-minified .sidebar .nav-link {
     justify-content: center;
