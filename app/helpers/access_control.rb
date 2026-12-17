@@ -342,6 +342,14 @@ Dandelion::App.helpers do
     kick! unless commentable_viewer?
   end
 
+  # A comment is edited or deleted by its author, while they can still see the discussion, and by site admins
+  def own_comment_or_admin_only!(comment = @comment)
+    return if admin?
+
+    halt 403 unless comment.account_id == current_account.id
+    commentable_viewers_only!
+  end
+
   def can_add_photo_to?(photoable, account = current_account)
     return false unless account && photoable
 

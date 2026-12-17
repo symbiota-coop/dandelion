@@ -59,7 +59,7 @@ class MessagesCommentRoutesTest < ActiveSupport::TestCase
     assert_nil Post.find(@post.id)
   end
 
-  test "no one but a comment's author deletes it: not another member, the gathering's admin or an outsider" do
+  test "no one but a comment's author or a site admin deletes it: not another member, the gathering's admin or an outsider" do
     team_thread
     reply = @post.comments.create!(account: @member, body: 'And another thing')
 
@@ -74,6 +74,23 @@ class MessagesCommentRoutesTest < ActiveSupport::TestCase
     assert Comment.find(reply.id)
     assert Comment.find(@comment.id)
     assert Post.find(@post.id)
+  end
+
+  test 'site admins delete anyone\'s comment, even in a discussion they aren\'t in' do
+    team_thread
+    reply = @post.comments.create!(account: @member, body: 'And another thing')
+    admin = site_admin
+    assert_equal false, Post.viewer?(@team, admin)
+    sign_in_with_rack(admin)
+
+    xhr :post, "/comments/#{reply.id}/destroy"
+    assert last_response.ok?
+    assert_nil Comment.find(reply.id)
+    assert Post.find(@post.id)
+
+    xhr :post, "/comments/#{@comment.id}/destroy"
+    assert last_response.ok?
+    assert_nil Post.find(@post.id)
   end
 
   test "a comment's author who has left the discussion can't delete it" do
@@ -130,7 +147,7 @@ class MessagesCommentRoutesTest < ActiveSupport::TestCase
 
   # Editing comments
 
-  test "only a comment's author edits it, not another member of the discussion" do
+  test "a comment's author and site admins edit it, not another member of the discussion" do
     covers_route 'POST /comments/:id/edit'
     team_thread
     other_member = create_gathering_member(name: 'Other Member')
@@ -143,6 +160,10 @@ class MessagesCommentRoutesTest < ActiveSupport::TestCase
     post "/comments/#{@comment.id}/edit", body: 'Rewritten'
     assert last_response.ok?
     assert_equal 'Rewritten', @comment.reload.body
+    sign_in_with_rack(site_admin)
+    post "/comments/#{@comment.id}/edit", body: 'Moderated'
+    assert last_response.ok?
+    assert_equal 'Moderated', @comment.reload.body
   end
 
   # Subscribing and unsubscribing

@@ -66,8 +66,7 @@ Dandelion::App.controller do
     sign_in_required!
     @comment = Comment.find(params[:id]) || not_found
     @commentable = @comment.commentable
-    halt 403 unless @comment.account.id == current_account.id
-    commentable_viewers_only!
+    own_comment_or_admin_only!
     halt 400 if @comment.chat? && !params[:body]
     @comment.set(body: params[:body])
     200
@@ -103,8 +102,7 @@ Dandelion::App.controller do
     sign_in_required!
     @comment = Comment.find(params[:id]) || not_found
     @commentable = @comment.commentable
-    halt 403 unless @comment.account.id == current_account.id
-    commentable_viewers_only!
+    own_comment_or_admin_only!
     if @comment.first_in_post?
       @comment.post.destroy
     else
