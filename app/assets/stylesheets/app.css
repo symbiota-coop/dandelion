@@ -1048,6 +1048,22 @@ p.action a {
   font-size: var(--font-size-base)
 }
 
+/* Until the dots are clicked, one line of locations, the rest cut off below it: a button's height and its mb-1 */
+.popular-locations.collapsed {
+  display: flex;
+  align-items: baseline;
+}
+
+.popular-locations.collapsed .popular-locations-list {
+  flex: 1;
+  max-height: calc(var(--font-size-base) * var(--bs-body-line-height) + 2 * var(--space-2xs) + 2 * var(--bs-border-width) + var(--space-2xs));
+  overflow: hidden;
+}
+
+.popular-locations:not(.collapsed) .popular-locations-more {
+  display: none;
+}
+
 /* ==========================================================================
    Breadcrumb
    ========================================================================== */

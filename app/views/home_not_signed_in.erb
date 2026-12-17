@@ -1,6 +1,11 @@
 <style>
   #content { padding-left: 0; padding-right: 0; padding-top: 0; }
 
+  /* Popular locations wrap at about the width their first ten take, rather than the page's, once the rest are shown */
+  .home-popular-locations {
+    max-width: 46rem;
+  }
+
   .typewriter {
     background-size: 7.5em 100%;
     background-repeat: no-repeat;
@@ -112,7 +117,7 @@
 
 <div class="px-4">
   <div class="mt-lg-5">
-    <%= partial :'events/popular_locations', locals: { container_class: 'text-center' } %>
+    <%= partial :'events/popular_locations', locals: { container_class: 'text-center mx-auto home-popular-locations' } %>
 
     <%# The search at the top of /search, for events %>
     <form action="/search">
