@@ -272,6 +272,11 @@ class Account
     provider_links.update_all(before_email_confirmed: true) if previous_changes['email'] && previous_changes['email'][0]
   end
 
+  # Private sessions keep their account's name, which the search page searches them by
+  after_save do
+    private_sessions.update_all(account_name_cache: name) if previous_changes.key?('name')
+  end
+
   def link_token_expired?
     Account.link_token_expired?(link_token)
   end

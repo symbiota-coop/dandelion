@@ -153,6 +153,23 @@ class SearchTest < ActiveSupport::TestCase
     assert page.has_no_link?('Deep tissue massage')
   end
 
+  test 'the private sessions tab finds private sessions by the name of whoever gives them, as it changes' do
+    sky = practitioner
+    create_private_session(sky, title: 'Deep tissue massage')
+    create_private_session(FactoryBot.create(:account, name: 'Rowan Gardener'), title: 'Somatic coaching')
+
+    visit '/search?q=Practitioner&type=private_sessions'
+    assert page.has_link?('Deep tissue massage')
+    assert page.has_no_link?('Somatic coaching')
+
+    sky.update!(name: 'Sky Wanderer')
+    visit '/search?q=Wanderer&type=private_sessions'
+    assert page.has_link?('Deep tissue massage')
+    visit '/search?q=Practitioner&type=private_sessions'
+    assert page.has_selector?('.nav-tabs .nav-link.active', text: 'Private sessions')
+    assert page.has_no_link?('Deep tissue massage')
+  end
+
   test 'the quick search suggests listed private sessions by title' do
     create_private_session(practitioner, title: 'Breathwork for grief')
     create_private_session(practitioner(email: 'other@example.com'), title: 'Breathwork in secret', secret: true)

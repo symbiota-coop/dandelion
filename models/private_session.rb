@@ -41,6 +41,9 @@ class PrivateSession
   field :image_uid, type: String
   field :has_image, type: Boolean
   field :secret, type: Boolean
+  # Its account's name, kept here so the search page finds sessions by who gives them (search_fields): Atlas Search
+  # indexes only a collection's own fields. Account updates it when its name changes
+  field :account_name_cache, type: String
   # How many people have vouched for it, kept by PrivateSessionVouch, so lists needn't count each session's
   field :vouches_count, type: Integer, default: 0
 
@@ -57,6 +60,7 @@ class PrivateSession
   validates_inclusion_of :currency, in: FIAT_CURRENCIES
 
   before_validation do
+    self.account_name_cache = account&.name
     self.currency ||= default_currency
     self.location = nil if delivery == 'online'
     assign_duration_or_range if @duration_or_range_given
@@ -83,7 +87,7 @@ class PrivateSession
 
   def self.protected_attributes
     # Length and price are set through duration_or_range and price_or_range
-    %w[coordinates has_image tag_names_cache vouches_count duration_min duration_max price price_min price_max]
+    %w[coordinates has_image tag_names_cache account_name_cache vouches_count duration_min duration_max price price_min price_max]
   end
 
   # Length and price as the form takes them, a number or a range (TicketType's price_or_range does the same): stored
@@ -130,7 +134,7 @@ class PrivateSession
   # Searched by the search page's Private sessions tab and its quick search, through the private_sessions Atlas Search
   # index (Searchable), which maps title and slug as autocomplete too
   def self.search_fields
-    %w[title slug description tag_names_cache]
+    %w[title slug description tag_names_cache account_name_cache]
   end
 
   def self.autocomplete_fields
