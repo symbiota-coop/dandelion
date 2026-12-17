@@ -33,7 +33,7 @@ module EmailHelper
   # ::SafeBuffer is Padrino::SafeBuffer when Padrino loads before ActiveSupport's output_safety (as it currently does),
   # whose #concat calls html_escape_interpolated_argument. If the load order changes it becomes ActiveSupport::SafeBuffer,
   # whose #concat (8.1+) calls implicit_html_escape_interpolated_argument instead, so both are overridden. See issue #249
-  class SafeBuffer < ::SafeBuffer
+  class SafeBuffer < Padrino::SafeBuffer
     private
 
     def html_escape_interpolated_argument(arg)

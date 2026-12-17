@@ -54,6 +54,10 @@ module Dandelion
     # order pages), so people were signed out by our own forms and POST links. A request the browser itself marks
     # Sec-Fetch-Site: same-origin came from our own pages, whatever its Origin says, and no page can set that header
     set :protection, except: :frame_options, allow_if: ->(env) { env['HTTP_SEC_FETCH_SITE'] == 'same-origin' }
+    # No CSRF tokens: the SameSite=Lax session cookie and Rack::Protection's origin checks above are our CSRF
+    # defence, so forms, data-method links and scripts' POSTs carry no token. Set explicitly, as Padrino warns
+    # (and from 1.0 turns tokens on) when sessions are on and this is left at its default
+    disable :protect_from_csrf
 
     before do
       # Each request starts in English: the thread may have served another viewer's language
