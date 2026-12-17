@@ -1,7 +1,6 @@
 en:
   events:
     _search_form:
-      popular_locations: "Popular locations:"
       events_between: Events between
       and: "and"
       containing_the_word: containing the word

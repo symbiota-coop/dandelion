@@ -1,7 +1,6 @@
 sv:
   events:
     _search_form:
-      popular_locations: "Populära platser:"
       events_between: Evenemang mellan
       and: "och"
       containing_the_word: som innehåller ordet
