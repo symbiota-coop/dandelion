@@ -76,11 +76,4 @@ class Tactivity
   def circle
     timetable.gathering
   end
-
-  def self.human_attribute_name(attr, options = {})
-    {
-      name: I18n.t('models.tactivity.label_name'),
-      tslot_id: I18n.t('models.tactivity.label_tslot_id')
-    }[attr.to_sym] || super
-  end
 end

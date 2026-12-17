@@ -101,21 +101,4 @@ class LocalGroup
     end
   end
   handle_asynchronously :add_organisation_members_within
-
-  def self.human_attribute_name(attr, options = {})
-    {
-      slug: I18n.t('models.local_group.label_slug'),
-      hide_members: I18n.t('models.local_group.label_hide_members')
-    }[attr.to_sym] || super
-  end
-
-  def self.new_hints
-    {
-      geometry: I18n.t('models.local_group.new_hint_geometry')
-    }
-  end
-
-  def self.edit_hints
-    {}.merge(new_hints)
-  end
 end

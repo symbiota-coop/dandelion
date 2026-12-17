@@ -57,19 +57,6 @@ class Activity
     "Provide a one-paragraph summary of the feedback on this activity (family of events), #{name}, hosted by #{organisation.name}. Focus on the positives. #{FeedbackSummaries::SUMMARY_INSTRUCTIONS} The feedback:\n\n#{feedback_summaries_source.joined}"
   end
 
-  def self.new_hints
-    {
-      locked: I18n.t('models.activity.new_hint_locked'),
-      thank_you_message: I18n.t('models.activity.new_hint_thank_you_message'),
-      extra_info_for_application_form: I18n.t('models.activity.new_hint_extra_info_for_application_form'),
-      extra_info_for_acceptance_email: I18n.t('models.activity.new_hint_extra_info_for_acceptance_email')
-    }
-  end
-
-  def self.edit_hints
-    {}.merge(new_hints)
-  end
-
   has_many :discount_codes, class_name: 'DiscountCode', as: :codeable, dependent: :destroy
 
   has_many :events, dependent: :nullify
@@ -142,18 +129,6 @@ class Activity
 
   def self.privacies
     { I18n.t('models.activity.privacy_open') => 'open', I18n.t('models.activity.privacy_closed') => 'closed', I18n.t('models.activity.privacy_secret') => 'secret' }
-  end
-
-  def self.human_attribute_name(attr, options = {})
-    {
-      privacy: I18n.t('models.activity.label_privacy'),
-      email: I18n.t('models.activity.label_email'),
-      slug: I18n.t('models.activity.label_slug'),
-      hide_image: I18n.t('models.activity.label_hide_image'),
-      hide_location: I18n.t('models.activity.label_hide_location'),
-      hide_date_of_birth: I18n.t('models.activity.label_hide_date_of_birth'),
-      hide_gender: I18n.t('models.activity.label_hide_gender')
-    }[attr.to_sym] || super
   end
 
   def send_applications_csv(account)

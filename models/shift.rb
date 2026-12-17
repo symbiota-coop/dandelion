@@ -59,10 +59,4 @@ class Shift
   def role_ids
     [''] + rota.roles.map { |role| [role.name, role.id] }
   end
-
-  def self.human_attribute_name(attr, options = {})
-    {
-      rslot_id: I18n.t('models.shift.label_rslot_id')
-    }[attr.to_sym] || super
-  end
 end

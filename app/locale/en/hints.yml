@@ -1,0 +1,181 @@
+# Hints under form fields (CoreExtensions.field_hint, lib/form_builder.rb): hints.<model>.<field>, or new: and
+# edit: under it where the new and edit forms differ
+en:
+  hints:
+    account:
+      location: Used for connecting you with events near you. Never displayed publicly without your consent.
+      date_of_birth: Never displayed publicly, though you can choose to show your age.
+      username: Letters, numbers, underscores and periods
+      phone: Enter your phone number with +country code to receive your order confirmation via Signal
+      password:
+        edit: Leave blank to keep existing password
+    activity:
+      locked: Make the activity visible to admins only
+      thank_you_message: Shown to applicants after they apply
+      extra_info_for_application_form: Shown at the top of the application form
+      extra_info_for_acceptance_email: Included in the email to accepted applicants
+    carousel:
+      weeks: Show events up to this many weeks from now
+    discount_code:
+      description: Private description, visible only to admins
+      maximum_uses: The maximum number of times this code can be used. Leave blank for unlimited uses
+      percentage_discount: The percentage discount to apply to the order e.g. 50 for 50%
+      fixed_discount_amount: The fixed discount to apply to the order e.g. 10 for £10
+      filter: Only apply the discount to ticket types where the name contains this term/these terms. Use commas to separate multiple terms
+    event:
+      slug: Lowercase letters, numbers and dashes only (no spaces)
+      image: At least 992px wide, and more wide than high. Use JPEG for best results (will be converted to JPEG if necessary)
+      start_time: in &hellip; (your profile's time zone)
+      end_time: in &hellip; (your profile's time zone)
+      add_a_donation_to: Text to display beside the 'Add a donation' field (leave blank to use organisation default)
+      location: Determines what time zone to display the event in. Make sure the country is part of the location
+      oc_slug: Event slug for taking payments via Open Collective
+      donation_text: Text to display below the 'Add a donation' field  (leave blank to use organisation default)
+      carousel_text: Text to show on event listings or when hovering over the event in a carousel
+      page_image: Shown on the event page in place of the image above, which listings and carousels keep showing. At least 992px wide, and more wide than high
+      select_tickets_title: 'Title of the Select Tickets panel (default: Select tickets)'
+      select_tickets_intro: Text to show at the top of the Select Tickets panel
+      select_tickets_outro: Text to show at the bottom of the Select Tickets panel
+      rsvp_button_text: Title of the RSVP button for free tickets
+      thank_you_text: Shown on the thank you page after a successful booking
+      ask_hear_about: Ask people how they heard about the event on the order form
+      suggested_donation: If this is blank, the donation field will not be shown
+      extra_info_for_ticket_email: This is the place to enter Zoom links, directions to the venue, etc.
+      extra_info_for_recording_email: This is the place to enter the link to the recording.
+      featured: Feature the event in a carousel on the organisation's events page
+      secret: Hide the event from all public listings
+      locked: Make the event visible to admins only
+      hide_discussion: Hide the private discussion for attendees and facilitators
+      hide_from_carousels: Hide the event from carousels
+      show_emails: Allow all event admins to view attendee emails (by default, only organisation admins and event managers see them)
+      opt_in_organisation: Allow people to opt in to receive emails from host organisation(s)
+      opt_in_facilitator: Allow people to opt in to receive emails from any facilitators' personal lists
+      monthly_donors_only: Only allow people making a monthly donation to the organisation to purchase tickets
+      no_discounts: Don't apply usual discounts for the organisation's monthly donors
+      redirect_url: Optional http(s) URL. By default people will be shown a thank you page on Dandelion.
+      purchase_url: URL where people can buy tickets (if you're not selling tickets on Dandelion)
+      capacity: Caps the total number of places across all ticket types. Each ticket type can take up a different number of places. Optional
+      send_order_notifications: Send email notifications of orders and waitlist registrations to event facilitators
+      reminder_hours_before: Number of hours before the event to send the reminder email. Leave blank to skip the reminder.
+      stripe_revenue_adjustment: Positive or negative adjustment to the revenue reported by Stripe, e.g. +20 or -10
+      enable_resales: Allow ticketholders to resell tickets via the event when it, or their ticket type or group, sells out
+      hide_few_left: Hide the 'few tickets left' labels at checkout when tickets are running low
+      hide_organisation_footer: Hide the organisation footer in the event confirmation email
+      no_tickets_pdf: Skip the PDF attachment in the confirmation email
+      send_ticketholder_confirmation: When someone provides a ticketholder email on the order confirmation page, also email that person the order confirmation
+      tax_rate_id: Stripe tax rate ID to apply to ticket purchases
+      gocardless_instalment_count: Split the ticket price into this many monthly Direct Debit payments (2–24). Shown at checkout for GBP and EUR events. Tickets are emailed when the mandate and payment schedule are set up. Leave blank to hide this option.
+      hide_unavailable_tickets: Hide tickets that have sold out or where sales have ended
+      match_phrase: Create a dropdown on the event page with future events containing this term
+      blank_price_for_free_tickets: Show a blank price for free tickets instead of zero
+      theme_color: Theme color for the event page
+      hide_waitlist: Don't show a waitlist when the event is sold out
+      allow_ticket_type_waitlists: Allow people to join waitlists for each ticket type, once the ticket type is sold out
+      no_sales_after_end_time: Prevent ticket sales after the event end time, regardless of individual ticket type settings
+      always_show_full_ticket_form: Always show the full ticket form, even if there is only one free ticket type
+      show_after_start_time: Keep showing the event in listings after the start time has passed
+      evergreen: Mark as evergreen/on-demand, with no dates or location
+      terms_and_conditions_url: Link to this event's terms and conditions of sale (leave blank to use organisation default)
+      terms_and_conditions: Terms and conditions to display on the ticket purchase page (leave blank to use organisation default)
+      terms_and_conditions_check_box: Require attendees to check a box to confirm they have read and agree to the terms and conditions (applies when event-level terms are set)
+      ticket_email_title: Custom subject line for the order confirmation email.
+      ticket_email_greeting: Custom greeting for the order confirmation email.
+      recording_email_title: Custom subject line for the order confirmation email for the recording of the event.
+      recording_email_greeting: Custom greeting for the order confirmation email for the recording of the event.
+      reminder_email_title: Custom subject line for the reminder email.
+      reminder_email_body: Custom body for the reminder email.
+      feedback_email_title: Custom subject line for the feedback request email.
+      feedback_email_body: Custom body for the feedback request email. If you want attendees to be able to leave feedback on Dandelion, include the magic tag <code>[feedback_url]</code>, which we replace with a real URL unique to each attendee.
+      facebook_pixel_id: Your Facebook Pixel ID for tracking sales
+      google_ads_conversion_id: From Google Ads tag setup (digits only, or AW-1234567890). Required with the conversion label.
+      google_ads_conversion_label: From Google Ads tag setup (not always the same as the conversion name). Required with the conversion ID.
+      google_ads_enhanced_conversions: Send hashed email and phone with the purchase so Google can match conversions more accurately
+    gathering:
+      slug: Lowercase letters, numbers and dashes only (no spaces)
+      application_questions: Questions to ask applicants. One question per line.
+      joining_questions: Questions to ask people joining the gathering. One question per line.
+      currency: This cannot be changed, choose wisely
+      fixed_threshold: Automatically accept applications with this number of proposers + supporters (with at least one proposer)
+      proposing_delay: Accept proposers on applications only once the application is this many hours old
+      stripe_pk: "<code>Developers</code> > <code>API keys</code> > <code>Publishable key</code>. Starts <code>pk_live_</code>"
+      stripe_sk: "<code>Developers</code> > <code>API keys</code> > <code>Secret key</code>. Starts <code>sk_live_</code>"
+      stripe_endpoint_secret: "<code>Developers</code> > <code>Webhooks</code> > <code>Signing secret</code>. Starts <code>whsec_</code>"
+      redirect_on_acceptance: Experimental
+      enable_teams: Create Slack/Facebook-like channels to organise different aspects of the gathering
+      enable_timetables: Co-create unconference-style timetables of workshops and activities
+      enable_rotas: Allow people to sign up for shifts, for example cooking, washing or community care
+      enable_contributions: Allow people to select and pay for core costs, accommodation and transport
+      enable_inventory: Allow people to list useful items and take responsibility for bringing them
+      enable_budget: Show a live and transparent budget of the gathering's finances
+      enable_partial_payments: Allow people to pay just a part of any outstanding payment requests
+      enable_shift_worth: Show the points value of shifts
+      clear_up_optionships: Remove people from any unpaid tiers, accommodation and transport options every hour
+      hide_paid: Hides the Requested contribution/Paid columns in the member list from non-admins
+    local_group:
+      geometry: Accepts a GeoJSON Polygon or MultiPolygon created via https://geojson.io/ (copy and paste the contents of the box on the right)
+    organisation:
+      slug: Lowercase letters, numbers and dashes only (no spaces)
+      image: Square images look best
+      mailgun_api_key: "<code>Settings</code> > <code>API security</code> > <code>Mailgun API keys</code>"
+      mailgun_domain: "<code>Sending</code> > <code>Domains</code> > <code>Add new domain</code>"
+      mailgun_webhook_signing_key: "<code>Settings</code> > <code>API security</code> > <code>HTTP webhook signing key</code>"
+      calendar_import_urls: One iCal URL per line from Luma, Google Calendar, Outlook, or iCloud. Dandelion imports upcoming events when you save and keeps them in sync.
+      affiliate_credit_percentage: When set, attendees receive a personal affiliate link in the order confirmation email. For each order made via the link, the source receives credit towards future events equal to this % of the order value.
+      add_a_donation_to: Text to display beside the 'Add a donation' field
+      donation_text: Text to display below the 'Add a donation' field
+      become_a_member_url: Link to direct non-members to when they attempt to buy tickets to a members-only event
+      terms_and_conditions_url: Link to the organisation's terms and conditions of sale
+      terms_and_conditions: Terms and conditions to be displayed on the ticket purchase page
+      terms_and_conditions_check_box: Require attendees to check a box to confirm they have read and agree to the terms and conditions
+      event_footer: Included at the end of all public event descriptions
+      banned_emails: One per line
+      event_image_required_width: Required width for event images in px
+      event_image_required_height: Required height for event images in px
+      restrict_cohosting: When checked, only this organisation's admins and event managers can add it as a co-host of events
+      hide_ticket_revenue: Hide ticket revenue in event stats
+      collect_location: Request the location of ticket buyers at checkout
+      collect_phone: Request the phone number of ticket buyers at checkout
+      referrer_id: Credit someone for referring you to Dandelion
+      minimal_head: Custom CSS/JS to include in the &lt;head&gt; when embedding your events page
+      allow_event_submissions: When enabled, any signed-in user can submit an event. Submissions are initially visible only to admins, who receive an email notification.
+      ticket_email_title: Custom subject line for the order confirmation email.
+      ticket_email_greeting: Custom greeting for the order confirmation email.
+      recording_email_title: Custom subject line for the order confirmation email for recordings of past events.
+      recording_email_greeting: Custom greeting for the order confirmation email for recordings of past events.
+      reminder_email_title: Custom subject line for the reminder email.
+      reminder_email_body: Custom body for the reminder email.
+      feedback_email_title: Custom subject line for the feedback request email.
+      feedback_email_body: Custom body for the feedback request email. If you want attendees to be able to leave feedback on Dandelion, include the magic tag <code>[feedback_url]</code>, which we replace with a real URL unique to each attendee.
+      stripe_pk: "<code>Developers</code> > <code>API keys</code> > <code>Publishable key</code>. Starts <code>pk_live_</code>"
+      stripe_sk: "<code>Developers</code> > <code>API keys</code> > <code>Secret key</code>. Starts <code>sk_live_</code>"
+      stripe_endpoint_secret: "<code>Developers</code> > <code>Webhooks</code> > <code>Signing secret</code>. Starts <code>whsec_</code>"
+      stripe_client_id: Used for automated revenue sharing. <code>Settings</code> > <code>Connect</code> > <code>Live mode client ID</code>. Starts <code>ca_</code>
+      mollie_api_key: "<code>Developers</code> > <code>API keys</code>. Starts <code>live_</code>. Dandelion sends a webhook URL with each payment, so you do not need to add a webhook in the Mollie Dashboard."
+      paypal_client_id: "<code>Apps & Credentials</code> > your app > <code>Client ID</code>. Dandelion registers the webhook when you save."
+      paypal_secret: "<code>Apps & Credentials</code> > your app > <code>Secret</code>"
+      paypal_sandbox: Use the sandbox API. You must paste sandbox client ID and secret from the Sandbox tab of Apps & Credentials — live credentials will fail.
+      gocardless_instant_bank_pay: Shown at checkout for GBP and EUR events only (UK and supported Eurozone countries)
+      gocardless_instalments: Shown at checkout for GBP and EUR events only. Set the number of instalments on each event.
+      patreon_refresh_token: Dandelion renews it each night, so it won't match the one Patreon shows after the first sync
+      evm_address: Ethereum-compatible wallet address for receiving tokens via Gnosis, Celo or Base
+      oc_slug: Open Collective organisation slug
+      tax_rate_id: Stripe tax rate ID to apply to ticket purchases
+      facebook_pixel_id: Your Facebook Pixel ID for tracking sales
+      google_ads_conversion_id: From Google Ads tag setup (digits only, or AW-1234567890). Required with the conversion label.
+      google_ads_conversion_label: From Google Ads tag setup (not always the same as the conversion name). Required with the conversion ID.
+      google_ads_enhanced_conversions: Send hashed email and phone with the purchase so Google can match conversions more accurately
+    pmail:
+      link_params: 'For example: utm_source=newsletter&utm_medium=email&utm_campaign=launch'
+      preview_text: Appears alongside the subject line in some email clients
+    private_session:
+      slug: Lowercase letters, numbers and dashes only (no spaces)
+      how_to_book: Your email address, phone number or booking link, and anything people should know when booking
+      description: What happens in a session, who it suits and anything people should know beforehand
+      location: 'Where you offer it: a town or area is enough'
+      max_participants: 1 for one-to-one sessions, or the most you'll see at once. Leave it blank if there's no maximum
+      duration_or_range: A number of minutes, like 60, or a range, like 60-90
+      price_or_range: A price, like 60, or a sliding scale, like 40-80
+      image: 'Square images work best: images of other sizes will be cropped to a square. Defaults to your profile image'
+      secret: 'Leave it off the list of private sessions and your profile: only people with the link see it'
+    timetable:
+      scheduling_by_all: By default, only admins can schedule activities

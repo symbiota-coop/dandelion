@@ -69,36 +69,6 @@ module AccountFields
   GENDERS = ['Woman', 'Man', 'Agender', 'Androgynous', 'Bigender', 'Cis Man', 'Cis Woman', 'Genderfluid', 'Genderqueer', 'Gender Nonconforming', 'Hijra', 'Intersex', 'Non-binary', 'Other', 'Pangender', 'Transfeminine', 'Transgender', 'Transmasculine', 'Transsexual', 'Trans Man', 'Trans Woman', 'Two Spirit'].freeze
 
   class_methods do
-    def human_attribute_name(attr, options = {})
-      {
-        name: I18n.t('models.account_fields.attribute_names.name'),
-        image: I18n.t('models.account_fields.attribute_names.image'),
-        phone: I18n.t('models.account_fields.attribute_names.phone'),
-        unsubscribed: I18n.t('models.account_fields.attribute_names.unsubscribed'),
-        unsubscribed_messages: I18n.t('models.account_fields.attribute_names.unsubscribed_messages'),
-        unsubscribed_feedback: I18n.t('models.account_fields.attribute_names.unsubscribed_feedback'),
-        unsubscribed_reminders: I18n.t('models.account_fields.attribute_names.unsubscribed_reminders'),
-        hidden: I18n.t('models.account_fields.attribute_names.hidden'),
-        hear_about: I18n.t('models.account_fields.attribute_names.hear_about'),
-        locale: I18n.t('models.account_fields.attribute_names.locale')
-      }[attr.to_sym] || super
-    end
-
-    def new_hints
-      {
-        location: I18n.t('models.account_fields.hints.location'),
-        date_of_birth: I18n.t('models.account_fields.hints.date_of_birth'),
-        username: I18n.t('models.account_fields.hints.username'),
-        phone: I18n.t('models.account_fields.hints.phone')
-      }
-    end
-
-    def edit_hints
-      {
-        password: I18n.t('models.account_fields.edit_hints.password')
-      }.merge(new_hints)
-    end
-
     # Each country's English name (which is stored, and geocoded), named in the page's language
     def countries
       locale = I18n.locale.to_s.split('-').first

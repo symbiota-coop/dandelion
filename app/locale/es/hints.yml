@@ -1,0 +1,181 @@
+# Hints under form fields (CoreExtensions.field_hint, lib/form_builder.rb): hints.<model>.<field>, or new: and
+# edit: under it where the new and edit forms differ
+es:
+  hints:
+    account:
+      location: Se usa para ponerte en contacto con eventos cercanos. Nunca se muestra públicamente sin tu consentimiento.
+      date_of_birth: Nunca se muestra públicamente, aunque puedes elegir mostrar tu edad.
+      username: Letras, números, guiones bajos y puntos
+      phone: Introduce tu número de teléfono con el prefijo +país para recibir la confirmación de tu pedido por Signal
+      password:
+        edit: Déjalo en blanco para conservar la contraseña actual
+    activity:
+      locked: Hacer que la actividad sea visible solo para los administradores
+      thank_you_message: Se muestra a quienes solicitan unirse después de enviar la solicitud
+      extra_info_for_application_form: Se muestra en la parte superior del formulario de solicitud
+      extra_info_for_acceptance_email: Se incluye en el correo electrónico a las solicitudes aceptadas
+    carousel:
+      weeks: Mostrar los eventos de hasta este número de semanas a partir de hoy
+    discount_code:
+      description: Descripción privada, visible solo para los administradores
+      maximum_uses: El número máximo de veces que se puede usar este código. Déjalo en blanco para usos ilimitados
+      percentage_discount: El porcentaje de descuento que se aplica al pedido, p. ej. 50 para un 50 %
+      fixed_discount_amount: El descuento fijo que se aplica al pedido, p. ej. 10 para 10 £
+      filter: Aplicar el descuento solo a los tipos de entrada cuyo nombre contenga este término o estos términos. Separa varios términos con comas
+    event:
+      slug: Solo letras minúsculas, números y guiones (sin espacios)
+      image: Al menos 992 px de ancho, y más ancha que alta. Usa JPEG para obtener mejores resultados (se convertirá a JPEG si es necesario)
+      start_time: en &hellip; (la zona horaria de tu perfil)
+      end_time: en &hellip; (la zona horaria de tu perfil)
+      add_a_donation_to: Texto que se mostrará junto al campo «Añadir una donación» (déjalo en blanco para usar el de la organización)
+      location: Determina en qué zona horaria se muestra el evento. Asegúrate de que el país forme parte de la ubicación
+      oc_slug: Slug del evento para recibir pagos a través de Open Collective
+      donation_text: Texto que se mostrará bajo el campo «Añadir una donación» (déjalo en blanco para usar el de la organización)
+      carousel_text: Texto que se mostrará en los listados de eventos o al pasar el cursor sobre el evento en un carrusel
+      page_image: Se muestra en la página del evento en lugar de la imagen de arriba, que los listados y carruseles siguen mostrando. Al menos 992 px de ancho, y más ancha que alta
+      select_tickets_title: 'Título del panel Seleccionar entradas (por defecto: Seleccionar entradas)'
+      select_tickets_intro: Texto que se mostrará en la parte superior del panel Seleccionar entradas
+      select_tickets_outro: Texto que se mostrará en la parte inferior del panel Seleccionar entradas
+      rsvp_button_text: Título del botón de confirmar asistencia para entradas gratuitas
+      thank_you_text: Se muestra en la página de agradecimiento tras una reserva correcta
+      ask_hear_about: Preguntar a las personas en el formulario del pedido cómo han conocido el evento
+      suggested_donation: Si está en blanco, no se mostrará el campo de donación
+      extra_info_for_ticket_email: Aquí puedes poner enlaces de Zoom, indicaciones para llegar al lugar, etc.
+      extra_info_for_recording_email: Aquí puedes poner el enlace a la grabación.
+      featured: Destacar el evento en un carrusel de la página de eventos de la organización
+      secret: Ocultar el evento de todos los listados públicos
+      locked: Hacer el evento visible solo para los administradores
+      hide_discussion: Ocultar el debate privado para asistentes y facilitadores
+      hide_from_carousels: Ocultar el evento de los carruseles
+      show_emails: Permitir que todos los administradores del evento vean los emails de las personas asistentes (por defecto, solo los ven los administradores de la organización y los gestores del evento)
+      opt_in_organisation: Permitir que las personas se suscriban para recibir correos de las organizaciones anfitrionas
+      opt_in_facilitator: Permitir que las personas se suscriban para recibir correos de las listas personales de cualquier facilitador
+      monthly_donors_only: Permitir comprar entradas solo a las personas que hagan una donación mensual a la organización
+      no_discounts: No aplicar los descuentos habituales para los donantes mensuales de la organización
+      redirect_url: URL http(s) opcional. Por defecto, se mostrará a las personas una página de agradecimiento en Dandelion.
+      purchase_url: URL donde las personas pueden comprar entradas (si no vendes entradas en Dandelion)
+      capacity: Limita el número total de plazas entre todos los tipos de entrada. Cada tipo de entrada puede ocupar un número distinto de plazas. Opcional
+      send_order_notifications: Enviar notificaciones por correo de pedidos y registros en la lista de espera a los facilitadores del evento
+      reminder_hours_before: Número de horas antes del evento para enviar el correo de recordatorio. Déjalo en blanco para no enviar recordatorio.
+      stripe_revenue_adjustment: Ajuste positivo o negativo de los ingresos que indica Stripe, p. ej. +20 o -10
+      enable_resales: Permitir que los titulares de entradas las revendan a través del evento cuando este, su tipo de entrada o su grupo se agote
+      hide_few_left: Ocultar las etiquetas de «quedan pocas entradas» al pagar cuando las entradas se están agotando
+      hide_organisation_footer: Ocultar el pie de la organización en el correo de confirmación del evento
+      no_tickets_pdf: Omitir el PDF adjunto en el correo de confirmación
+      send_ticketholder_confirmation: Cuando alguien indique el email de un titular de entrada en la página de confirmación del pedido, enviar también la confirmación del pedido a esa persona
+      tax_rate_id: ID del tipo impositivo de Stripe que se aplicará a las compras de entradas
+      gocardless_instalment_count: Divide el precio de la entrada en este número de pagos mensuales por domiciliación (2–24). Se muestra al pagar en eventos en GBP y EUR. Las entradas se envían por correo cuando se configuran el mandato y el calendario de pagos. Déjalo en blanco para ocultar esta opción.
+      hide_unavailable_tickets: Ocultar las entradas agotadas o cuya venta ha terminado
+      match_phrase: Crear en la página del evento un desplegable con los eventos futuros que contengan este término
+      blank_price_for_free_tickets: Mostrar un precio en blanco para las entradas gratuitas en lugar de cero
+      theme_color: Color del tema para la página del evento
+      hide_waitlist: No mostrar una lista de espera cuando el evento esté agotado
+      allow_ticket_type_waitlists: Permitir que las personas se apunten a listas de espera por tipo de entrada, cuando el tipo de entrada esté agotado
+      no_sales_after_end_time: Impedir la venta de entradas después de la hora de fin del evento, sea cual sea la configuración de cada tipo de entrada
+      always_show_full_ticket_form: Mostrar siempre el formulario completo de entradas, aunque solo haya un tipo de entrada gratuita
+      show_after_start_time: Seguir mostrando el evento en los listados una vez pasada la hora de inicio
+      evergreen: Marcar como evento permanente/bajo demanda, sin fechas ni ubicación
+      terms_and_conditions_url: Enlace a los términos y condiciones de venta de este evento (déjalo en blanco para usar los de la organización)
+      terms_and_conditions: Términos y condiciones que se mostrarán en la página de compra de entradas (déjalo en blanco para usar los de la organización)
+      terms_and_conditions_check_box: Exigir a las personas asistentes que marquen una casilla para confirmar que han leído y aceptan los términos y condiciones (se aplica cuando hay términos a nivel de evento)
+      ticket_email_title: Asunto personalizado para el correo de confirmación del pedido.
+      ticket_email_greeting: Saludo personalizado para el correo de confirmación del pedido.
+      recording_email_title: Asunto personalizado para el correo de confirmación del pedido de la grabación del evento.
+      recording_email_greeting: Saludo personalizado para el correo de confirmación del pedido de la grabación del evento.
+      reminder_email_title: Asunto personalizado para el correo de recordatorio.
+      reminder_email_body: Cuerpo personalizado para el correo de recordatorio.
+      feedback_email_title: Asunto personalizado para el correo de solicitud de opiniones.
+      feedback_email_body: Cuerpo personalizado para el correo de solicitud de opiniones. Si quieres que las personas asistentes puedan dejar sus opiniones en Dandelion, incluye la etiqueta mágica <code>[feedback_url]</code>, que sustituimos por una URL real única para cada asistente.
+      facebook_pixel_id: Tu ID del píxel de Facebook para el seguimiento de ventas
+      google_ads_conversion_id: De la configuración de la etiqueta de Google Ads (solo dígitos, o AW-1234567890). Obligatorio con la etiqueta de conversión.
+      google_ads_conversion_label: De la configuración de la etiqueta de Google Ads (no siempre coincide con el nombre de la conversión). Obligatoria con el ID de conversión.
+      google_ads_enhanced_conversions: Envía el email y el teléfono con hash junto con la compra para que Google pueda asociar las conversiones con más precisión
+    gathering:
+      slug: Solo letras minúsculas, números y guiones (sin espacios)
+      application_questions: Preguntas para quienes soliciten unirse. Una pregunta por línea.
+      joining_questions: Preguntas para quienes se unan al encuentro. Una pregunta por línea.
+      currency: No se puede cambiar, elige con cuidado
+      fixed_threshold: Aceptar automáticamente las solicitudes con este número de proponentes + apoyos (con al menos un proponente)
+      proposing_delay: Aceptar proponentes en las solicitudes solo cuando la solicitud tenga esta cantidad de horas
+      stripe_pk: "<code>Developers</code> > <code>API keys</code> > <code>Publishable key</code>. Empieza por <code>pk_live_</code>"
+      stripe_sk: "<code>Developers</code> > <code>API keys</code> > <code>Secret key</code>. Empieza por <code>sk_live_</code>"
+      stripe_endpoint_secret: "<code>Developers</code> > <code>Webhooks</code> > <code>Signing secret</code>. Empieza por <code>whsec_</code>"
+      redirect_on_acceptance: Experimental
+      enable_teams: Crear canales al estilo de Slack/Facebook para organizar distintos aspectos del encuentro
+      enable_timetables: Crear entre todos programas de talleres y actividades al estilo unconference
+      enable_rotas: Permitir que las personas se apunten a turnos, por ejemplo de cocina, limpieza o cuidado de la comunidad
+      enable_contributions: Permitir que las personas elijan y paguen los costes básicos, el alojamiento y el transporte
+      enable_inventory: Permitir que las personas listen objetos útiles y se encarguen de llevarlos
+      enable_budget: Mostrar un presupuesto transparente y en tiempo real de las finanzas del encuentro
+      enable_partial_payments: Permitir que las personas paguen solo una parte de cualquier solicitud de pago pendiente
+      enable_shift_worth: Mostrar el valor en puntos de los turnos
+      clear_up_optionships: Quitar cada hora a las personas de los niveles, alojamientos y opciones de transporte sin pagar
+      hide_paid: Oculta a quienes no son administradores las columnas Contribución solicitada/Pagado de la lista de miembros
+    local_group:
+      geometry: Admite un Polygon o MultiPolygon de GeoJSON creado en https://geojson.io/ (copia y pega el contenido del recuadro de la derecha)
+    organisation:
+      slug: Solo letras minúsculas, números y guiones (sin espacios)
+      image: Las imágenes cuadradas quedan mejor
+      mailgun_api_key: "<code>Settings</code> > <code>API security</code> > <code>Mailgun API keys</code>"
+      mailgun_domain: "<code>Sending</code> > <code>Domains</code> > <code>Add new domain</code>"
+      mailgun_webhook_signing_key: "<code>Settings</code> > <code>API security</code> > <code>HTTP webhook signing key</code>"
+      calendar_import_urls: Una URL de iCal por línea de Luma, Google Calendar, Outlook o iCloud. Dandelion importa los próximos eventos al guardar y los mantiene sincronizados.
+      affiliate_credit_percentage: Si se indica, las personas asistentes reciben un enlace de afiliado personal en el correo de confirmación del pedido. Por cada pedido hecho con el enlace, quien lo ha compartido recibe un crédito para futuros eventos igual a este % del valor del pedido.
+      add_a_donation_to: Texto que se mostrará junto al campo «Añadir una donación»
+      donation_text: Texto que se mostrará bajo el campo «Añadir una donación»
+      become_a_member_url: Enlace al que dirigir a quienes no son miembros cuando intenten comprar entradas de un evento solo para miembros
+      terms_and_conditions_url: Enlace a los términos y condiciones de venta de la organización
+      terms_and_conditions: Términos y condiciones que se mostrarán en la página de compra de entradas
+      terms_and_conditions_check_box: Exigir a las personas asistentes que marquen una casilla para confirmar que han leído y aceptan los términos y condiciones
+      event_footer: Se incluye al final de todas las descripciones públicas de eventos
+      banned_emails: Uno por línea
+      event_image_required_width: Ancho requerido para las imágenes de eventos, en px
+      event_image_required_height: Alto requerido para las imágenes de eventos, en px
+      restrict_cohosting: Si está marcado, solo los administradores y gestores de eventos de esta organización pueden añadirla como coanfitriona de eventos
+      hide_ticket_revenue: Ocultar los ingresos por entradas en las estadísticas del evento
+      collect_location: Pedir la ubicación de quienes compran entradas al pagar
+      collect_phone: Pedir el número de teléfono de quienes compran entradas al pagar
+      referrer_id: Dar crédito a quien te ha recomendado Dandelion
+      minimal_head: CSS/JS personalizado para incluir en &lt;head&gt; al incrustar tu página de eventos
+      allow_event_submissions: Si está activado, cualquier usuario con sesión iniciada puede enviar un evento. Los envíos solo son visibles al principio para los administradores, que reciben una notificación por correo.
+      ticket_email_title: Asunto personalizado para el correo de confirmación del pedido.
+      ticket_email_greeting: Saludo personalizado para el correo de confirmación del pedido.
+      recording_email_title: Asunto personalizado para el correo de confirmación del pedido de grabaciones de eventos pasados.
+      recording_email_greeting: Saludo personalizado para el correo de confirmación del pedido de grabaciones de eventos pasados.
+      reminder_email_title: Asunto personalizado para el correo de recordatorio.
+      reminder_email_body: Cuerpo personalizado para el correo de recordatorio.
+      feedback_email_title: Asunto personalizado para el correo de solicitud de opiniones.
+      feedback_email_body: Cuerpo personalizado para el correo de solicitud de opiniones. Si quieres que las personas asistentes puedan dejar sus opiniones en Dandelion, incluye la etiqueta mágica <code>[feedback_url]</code>, que sustituimos por una URL real única para cada asistente.
+      stripe_pk: "<code>Developers</code> > <code>API keys</code> > <code>Publishable key</code>. Empieza por <code>pk_live_</code>"
+      stripe_sk: "<code>Developers</code> > <code>API keys</code> > <code>Secret key</code>. Empieza por <code>sk_live_</code>"
+      stripe_endpoint_secret: "<code>Developers</code> > <code>Webhooks</code> > <code>Signing secret</code>. Empieza por <code>whsec_</code>"
+      stripe_client_id: Se usa para el reparto automático de ingresos. <code>Settings</code> > <code>Connect</code> > <code>Live mode client ID</code>. Empieza por <code>ca_</code>
+      mollie_api_key: "<code>Developers</code> > <code>API keys</code>. Empieza por <code>live_</code>. Dandelion envía una URL de webhook con cada pago, así que no necesitas añadir un webhook en el panel de Mollie."
+      paypal_client_id: "<code>Apps & Credentials</code> > tu aplicación > <code>Client ID</code>. Dandelion registra el webhook al guardar."
+      paypal_secret: "<code>Apps & Credentials</code> > tu aplicación > <code>Secret</code>"
+      paypal_sandbox: 'Usa la API del sandbox. Debes pegar el ID de cliente y el secreto del sandbox desde la pestaña Sandbox de Apps & Credentials: las credenciales reales fallarán.'
+      gocardless_instant_bank_pay: Se muestra al pagar solo en eventos en GBP y EUR (Reino Unido y países de la zona euro compatibles)
+      gocardless_instalments: Se muestra al pagar solo en eventos en GBP y EUR. Indica el número de cuotas en cada evento.
+      patreon_refresh_token: Dandelion lo renueva cada noche, así que no coincidirá con el que muestra Patreon tras la primera sincronización
+      evm_address: Dirección de monedero compatible con Ethereum para recibir tokens a través de Gnosis, Celo o Base
+      oc_slug: Slug de la organización en Open Collective
+      tax_rate_id: ID del tipo impositivo de Stripe que se aplicará a las compras de entradas
+      facebook_pixel_id: Tu ID del píxel de Facebook para el seguimiento de ventas
+      google_ads_conversion_id: De la configuración de la etiqueta de Google Ads (solo dígitos, o AW-1234567890). Obligatorio con la etiqueta de conversión.
+      google_ads_conversion_label: De la configuración de la etiqueta de Google Ads (no siempre coincide con el nombre de la conversión). Obligatoria con el ID de conversión.
+      google_ads_enhanced_conversions: Envía el email y el teléfono con hash junto con la compra para que Google pueda asociar las conversiones con más precisión
+    pmail:
+      link_params: 'Por ejemplo: utm_source=newsletter&utm_medium=email&utm_campaign=launch'
+      preview_text: Aparece junto al asunto en algunos clientes de correo
+    private_session:
+      slug: Solo letras minúsculas, números y guiones (sin espacios)
+      how_to_book: Tu correo electrónico, número de teléfono o enlace de reserva, y todo lo que deba saber la gente al reservar
+      description: Qué ocurre en una sesión, a quién le conviene y qué conviene saber de antemano
+      location: 'Dónde la ofreces: basta con una ciudad o una zona'
+      max_participants: 1 para sesiones individuales, o el máximo de personas que atenderás a la vez. Déjalo en blanco si no hay máximo
+      duration_or_range: Un número de minutos, como 60, o un rango, como 60-90
+      price_or_range: Un precio, como 60, o una escala variable, como 40-80
+      image: 'Las imágenes cuadradas quedan mejor: las de otros tamaños se recortarán a un cuadrado. Por defecto, tu imagen de perfil'
+      secret: 'No aparece en la lista de sesiones privadas ni en tu perfil: solo la ven quienes tengan el enlace'
+    timetable:
+      scheduling_by_all: Por defecto, solo los administradores pueden programar actividades

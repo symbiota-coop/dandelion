@@ -83,49 +83,4 @@ module OrganisationPaymentMethods
       self.gocardless_sync_error = nil if gocardless_access_token_changed?
     end
   end
-
-  class_methods do
-    def payment_human_attribute_names
-      {
-        stripe_client_id: I18n.t('models.organisation_payment_methods.attribute_names.stripe_client_id'),
-        stripe_endpoint_secret: I18n.t('models.organisation_payment_methods.attribute_names.stripe_endpoint_secret'),
-        stripe_pk: I18n.t('models.organisation_payment_methods.attribute_names.stripe_pk'),
-        stripe_sk: I18n.t('models.organisation_payment_methods.attribute_names.stripe_sk'),
-        mollie_api_key: I18n.t('models.organisation_payment_methods.attribute_names.mollie_api_key'),
-        paypal_client_id: I18n.t('models.organisation_payment_methods.attribute_names.paypal_client_id'),
-        paypal_secret: I18n.t('models.organisation_payment_methods.attribute_names.paypal_secret'),
-        paypal_sandbox: I18n.t('models.organisation_payment_methods.attribute_names.paypal_sandbox'),
-        gocardless_access_token: I18n.t('models.organisation_payment_methods.attribute_names.gocardless_access_token'),
-        gocardless_endpoint_secret: I18n.t('models.organisation_payment_methods.attribute_names.gocardless_endpoint_secret'),
-        gocardless_instant_bank_pay: I18n.t('models.organisation_payment_methods.attribute_names.gocardless_instant_bank_pay'),
-        gocardless_instalments: I18n.t('models.organisation_payment_methods.attribute_names.gocardless_instalments'),
-        gocardless_subscriptions: I18n.t('models.organisation_payment_methods.attribute_names.gocardless_subscriptions'),
-        patreon_client_id: I18n.t('models.organisation_payment_methods.attribute_names.patreon_client_id'),
-        patreon_client_secret: I18n.t('models.organisation_payment_methods.attribute_names.patreon_client_secret'),
-        patreon_refresh_token: I18n.t('models.organisation_payment_methods.attribute_names.patreon_refresh_token'),
-        evm_address: I18n.t('models.organisation_payment_methods.attribute_names.evm_address'),
-        oc_slug: I18n.t('models.organisation_payment_methods.attribute_names.oc_slug'),
-        tax_rate_id: I18n.t('models.organisation_payment_methods.attribute_names.tax_rate_id')
-      }
-    end
-
-    def payment_hints
-      {
-        stripe_pk: I18n.t('models.organisation_payment_methods.hints.stripe_pk'),
-        stripe_sk: I18n.t('models.organisation_payment_methods.hints.stripe_sk'),
-        stripe_endpoint_secret: I18n.t('models.organisation_payment_methods.hints.stripe_endpoint_secret'),
-        stripe_client_id: I18n.t('models.organisation_payment_methods.hints.stripe_client_id'),
-        mollie_api_key: I18n.t('models.organisation_payment_methods.hints.mollie_api_key'),
-        paypal_client_id: I18n.t('models.organisation_payment_methods.hints.paypal_client_id'),
-        paypal_secret: I18n.t('models.organisation_payment_methods.hints.paypal_secret'),
-        paypal_sandbox: I18n.t('models.organisation_payment_methods.hints.paypal_sandbox'),
-        gocardless_instant_bank_pay: I18n.t('models.organisation_payment_methods.hints.gocardless_instant_bank_pay'),
-        gocardless_instalments: I18n.t('models.organisation_payment_methods.hints.gocardless_instalments'),
-        patreon_refresh_token: I18n.t('models.organisation_payment_methods.hints.patreon_refresh_token'),
-        evm_address: I18n.t('models.organisation_payment_methods.hints.evm_address'),
-        oc_slug: I18n.t('models.organisation_payment_methods.hints.oc_slug'),
-        tax_rate_id: I18n.t('models.organisation_payment_methods.hints.tax_rate_id')
-      }
-    end
-  end
 end

@@ -1,3 +1,4 @@
+---
 de:
   mongoid:
     attributes:
@@ -49,10 +50,10 @@ de:
         email_confirmed: E-Mail bestätigt
         updated_profile: Profil aktualisiert
         admin: Administrator
-        unsubscribed: Keine E-Mails von Dandelion mehr erhalten
-        unsubscribed_messages: Keine E-Mail-Benachrichtigungen über Direktnachrichten erhalten
-        unsubscribed_feedback: Keine Feedback-Anfragen erhalten
-        unsubscribed_reminders: Keine Veranstaltungserinnerungen erhalten
+        unsubscribed: Alle E-Mails von Dandelion abbestellen
+        unsubscribed_messages: E-Mail-Benachrichtigungen über Direktnachrichten abbestellen
+        unsubscribed_feedback: Feedback-Anfragen abbestellen
+        unsubscribed_reminders: Veranstaltungserinnerungen abbestellen
         block_reply_by_email: Antworten per E-Mail blockieren
         hidden: Mein Profil privat und nur für mich sichtbar machen
         seen_intro_tour: Einführungstour gesehen
@@ -74,6 +75,9 @@ de:
         gatherings_privacy: Datenschutz der Zusammenkünfte
         following_privacy: Datenschutz der Gefolgten
         followers_privacy: Datenschutz der Follower
+        image: Foto
+        hear_about: Wie haben Sie von dieser Veranstaltung erfahren?
+        locale: Sprache
       account_contribution:
         amount: Betrag
         currency: Währung
@@ -102,7 +106,7 @@ de:
         feedback_summary_failed_at: Feedback-Zusammenfassung fehlgeschlagen am
         slug: URL
         hide_image: Nicht nach einem Foto fragen
-        hide_location: Nicht nach dem Ort fragen
+        hide_location: Nicht nach dem Standort fragen
         hide_date_of_birth: Nicht nach dem Geburtsdatum fragen
         hide_gender: Nicht nach dem Geschlecht fragen
       activity_application:
@@ -123,8 +127,8 @@ de:
         name: Name
         weeks: Wochen
         o: O
-        hidden: Verborgen
-        button: Schaltfläche
+        hidden: Karussell ausblenden
+        button: Button anzeigen
         tag_names: Tag-Namen
         update_tag_names: Tag-Namen aktualisieren
       cohostship:
@@ -135,7 +139,7 @@ de:
       comment:
         commentable_type: Typ des kommentierten Objekts
         body: Text
-        force: An Personen senden, die Dandelion-E-Mails abbestellt haben (mit Bedacht verwenden!)
+        force: An Personen senden, die Dandelion-E-Mails abbestellt haben (mit Vorsicht verwenden!)
         sent_at: Gesendet am
       comment_reaction:
         commentable_type: Typ des kommentierten Objekts
@@ -179,8 +183,8 @@ de:
         feedback_email_body: Text der Feedback-Anfrage
         name: Titel der Veranstaltung
         slug: Kurz-URL
-        start_time: Startdatum/-uhrzeit
-        end_time: Enddatum/-uhrzeit
+        start_time: Startdatum/-zeit
+        end_time: Enddatum/-zeit
         location: Ort
         coordinates: Koordinaten
         image_width_unmagic: Bildbreite (nicht magisch)
@@ -196,8 +200,8 @@ de:
         suggested_donation: Vorgeschlagene Spende
         minimum_donation: Mindestspende
         capacity: Gesamtkapazität
-        extra_info_for_ticket_email: Zusätzliche Informationen für die Bestellbestätigung
-        extra_info_for_recording_email: Zusätzliche Informationen für die Bestellbestätigung
+        extra_info_for_ticket_email: Zusätzliche Infos für die Bestellbestätigung
+        extra_info_for_recording_email: Zusätzliche Infos für die Bestellbestätigung
         notes: Private Notizen
         cancelled: Abgesagt
         cancellation_message: Nachricht zur Absage
@@ -212,14 +216,14 @@ de:
         select_tickets_intro: Einleitung zur Ticketauswahl
         select_tickets_outro: Abschluss der Ticketauswahl
         select_tickets_title: Titel der Ticketauswahl
-        rsvp_button_text: Schaltfläche für die Anmeldung
+        rsvp_button_text: Zusage-Schaltfläche
         thank_you_text: Dankestext
         fixed_contribution_gbp: Fester Beitrag in GBP
         cap_gbp: Obergrenze in GBP
         promotion_fee_gbp: Werbegebühr in GBP
         oc_slug: Open-Collective-Slug der Veranstaltung
         gocardless_instalment_count: GoCardless-Raten
-        match_phrase: Treffer-Phrase für die Auswahlliste
+        match_phrase: Suchbegriff für das Dropdown
         theme_color: Designfarbe
         voyage_embedding: Voyage-Embedding
         atproto_uri: ATProto-URI
@@ -239,24 +243,24 @@ de:
         profit_share_to_category_steward: Gewinnbeteiligung für den Kategorie-Betreuer
         profit_share_to_social_media: Gewinnbeteiligung für Social Media
         stripe_revenue_adjustment: Stripe-Umsatzanpassung
-        no_discounts: Keine Rabatte für monatliche Spender
+        no_discounts: Keine Rabatte für monatliche Spendende
         hide_deleted_filters: Gelöschte Filter verbergen
         hide_discussion: Diskussion verbergen
         monthly_donors_only: Nur für monatliche Spender
         locked: Gesperrt
         secret: Geheim
-        show_emails: Allen Administratoren der Veranstaltung die E-Mail-Adressen der Teilnehmenden anzeigen
+        show_emails: Allen Veranstaltungsadministratoren erlauben, die E-Mail-Adressen der Teilnehmenden einzusehen
         featured: Hervorgehoben
         opt_in_organisation: Personen erlauben, E-Mails der gastgebenden Organisation(en) zu abonnieren
         opt_in_facilitator: Personen erlauben, E-Mails von Facilitators zu abonnieren
-        hide_few_left: Hinweise „Nur noch wenige Tickets“ verbergen
+        hide_few_left: Hinweise „Nur noch wenige Tickets“ ausblenden
         hide_organisation_footer: Fußzeile der Organisation verbergen
-        ask_hear_about: Fragen, wie die Personen von der Veranstaltung erfahren haben
+        ask_hear_about: Personen fragen, wie sie von der Veranstaltung erfahren haben
         send_order_notifications: E-Mail-Benachrichtigungen über Bestellungen und Wartelisteneinträge senden
         raw_description: Rohbeschreibung
         trending: Im Trend
         hide_from_carousels: In Karussells verbergen
-        no_tickets_pdf: Ticket-PDF nicht in die Bestätigungs-E-Mail einfügen
+        no_tickets_pdf: Tickets-PDF nicht in die Bestätigungs-E-Mail aufnehmen
         send_ticketholder_confirmation: Bestellbestätigung an weitere Ticketinhaber senden
         enable_resales: Weiterverkäufe aktivieren
         donations_to_organisation: Spenden an die Organisation
@@ -266,13 +270,13 @@ de:
         blank_price_for_free_tickets: Leerer Preis für kostenlose Tickets
         ai_tagged: Von KI mit Tags versehen
         has_organisation: Hat Organisation
-        minimal_only: Nur in Einbettungen anzeigen
+        minimal_only: Nur in eingebetteten Ansichten anzeigen
         direct_charges: Direkte Abbuchungen
         no_sales_after_end_time: Kein Verkauf nach Ende der Veranstaltung
         always_show_full_ticket_form: Immer das vollständige Ticketformular anzeigen
-        show_after_start_time: Nach Beginn anzeigen
+        show_after_start_time: Nach der Startzeit anzeigen
         has_recording: Hat Aufzeichnung
-        hide_waitlist: Warteliste verbergen
+        hide_waitlist: Warteliste ausblenden
         allow_ticket_type_waitlists: Wartelisten für Tickettypen
         evergreen: Dauerveranstaltung
         terms_and_conditions_check_box: Kontrollkästchen für die Geschäftsbedingungen
@@ -283,7 +287,12 @@ de:
         google_ads_enhanced_conversions: Google Ads Enhanced Conversions
         tag_names: Tag-Namen
         update_tag_names: Tag-Namen aktualisieren
-        update_activity_events: Alle künftigen Veranstaltungen dieser Aktivität mit denselben Kerninformationen aktualisieren
+        update_activity_events: Alle künftigen Veranstaltungen dieser Aktivität mit denselben wichtigen Angaben aktualisieren
+        gathering_id: Personen, die Tickets kaufen, dieser Zusammenkunft hinzufügen
+        tax_rate_id: Stripe-Steuersatz-ID
+        page_image: Bild der Veranstaltungsseite
+        facebook_pixel_id: Facebook-Pixel-ID
+        google_ads_conversion_id: Google-Ads-Conversion-ID
       event_boost:
         start_time: Startzeit
         end_time: Endzeit
@@ -325,7 +334,7 @@ de:
         intro_for_members: Einleitung für Mitglieder
         welcome_email: Willkommens-E-Mail
         privacy: Zugang
-        intro_for_non_members: Einleitung für Nichtmitglieder
+        intro_for_non_members: Einführung für Nicht-Mitglieder
         application_questions: Bewerbungsfragen
         joining_questions: Beitrittsfragen
         fixed_threshold: Magische Zahl
@@ -335,7 +344,7 @@ de:
         balance: Guthaben
         paypal_email: PayPal-E-Mail
         currency: Währung
-        invitations_granted: Standardmäßig dürfen Personen so viele weitere einladen
+        invitations_granted: Personen dürfen standardmäßig so viele weitere einladen
         stripe_endpoint_secret: Stripe-Endpoint-Secret
         stripe_pk: Öffentlicher Stripe-Schlüssel
         stripe_sk: Geheimer Stripe-Schlüssel
@@ -344,7 +353,7 @@ de:
         redirect_home: Zur Startseite weiterleiten
         choose_and_pay_label: Bezeichnung für „Wählen und bezahlen“
         membership_count: Anzahl der Mitgliedschaften
-        enable_contributions: „Wählen und bezahlen“ aktivieren
+        enable_contributions: Choose & Pay aktivieren
         enable_teams: Teams aktivieren
         enable_timetables: Programme aktivieren
         enable_rotas: Schichten aktivieren
@@ -356,21 +365,21 @@ de:
         clear_up_optionships: Personen regelmäßig aus unbezahlten Optionen entfernen
         anonymise_supporters: Unterstützer anonymisieren
         democratic_threshold: Allen Mitgliedern der Zusammenkunft erlauben, eine magische Zahl vorzuschlagen, und den Median verwenden
-        require_reason_proposer: Vorschlagende müssen eine Begründung angeben
+        require_reason_proposer: Befürwortende müssen eine Begründung angeben
         require_reason_supporter: Unterstützende müssen eine Begründung angeben
         hide_members_on_application_form: Bestehende Mitglieder im Bewerbungsformular nicht anzeigen
-        hide_invitations: Die Zahl der gewährten Einladungen nur für Administratoren sichtbar machen
+        hide_invitations: Die Anzahl der gewährten Einladungen nur für Administratoren sichtbar machen
         listed: Diese Zusammenkunft öffentlich auflisten
-        hide_paid: Finanzspalten in der Mitgliederliste verbergen
+        hide_paid: Finanzspalten in der Mitgliederliste ausblenden
       inventory_item:
-        name: Artikelname
+        name: Gegenstandsname
         description: Beschreibung
       local_group:
         name: Name
         intro_text: Einleitungstext
         geometry: Geometrie
         area: Gebiet
-        hide_members: Mitgliederkarte verbergen
+        hide_members: Mitgliederkarte ausblenden
         type: Typ
         slug: URL
       local_groupship:
@@ -471,7 +480,7 @@ de:
         slug: URL
         website: Website
         reply_to: Antwortadresse für Ticket-E-Mails
-        intro_text: Einleitungstext für die Startseite der Organisation
+        intro_text: Einführungstext für die Startseite der Organisation
         image_width_unmagic: Bildbreite (nicht magisch)
         image_height_unmagic: Bildhöhe (nicht magisch)
         has_image: Hat Bild
@@ -488,10 +497,10 @@ de:
         calendar_import_feed_calendar_names: Kalendernamen des Kalenderimport-Feeds
         location: Ort
         coordinates: Koordinaten
-        collect_location: Nach dem Ort der Ticketkäufer fragen
+        collect_location: Nach dem Standort der Ticketkäufer fragen
         collect_phone: Nach der Telefonnummer der Ticketkäufer fragen
         post_url: Beitrags-URL
-        extra_info_for_ticket_email: Zusätzliche Informationen für die Bestellbestätigung
+        extra_info_for_ticket_email: Zusätzliche Infos für die Bestellbestätigung
         event_footer: Fußzeile der Veranstaltung
         minimal_head: Zusätzlicher Inhalt für &lt;head&gt; beim Einbetten der Veranstaltungsseite
         theme_color: Designfarbe
@@ -506,9 +515,9 @@ de:
         welcome_from: Absender der Willkommens-E-Mail
         welcome_subject: Betreff der Willkommens-E-Mail
         welcome_body: Text der Willkommens-E-Mail
-        monthly_donation_welcome_from: Absender der Willkommens-E-Mail für neue monatliche Spender
-        monthly_donation_welcome_subject: Betreff der Willkommens-E-Mail für neue monatliche Spender
-        monthly_donation_welcome_body: Text der Willkommens-E-Mail für neue monatliche Spender
+        monthly_donation_welcome_from: Absender der Willkommens-E-Mail für neue monatliche Spendende
+        monthly_donation_welcome_subject: Betreff der Willkommens-E-Mail für neue monatliche Spendende
+        monthly_donation_welcome_body: Text der Willkommens-E-Mail für neue monatliche Spendende
         add_a_donation_to: Text neben dem Spendenfeld
         donation_text: Text unter dem Spendenfeld
         become_a_member_url: URL zum Mitgliedwerden
@@ -518,7 +527,7 @@ de:
         paid_up_fraction: Bezahlter Anteil
         send_ticket_emails_from_organisation: Ticket-E-Mails im Namen der Organisation senden
         show_sign_in_link_in_ticket_emails: Anmelde-Link in Ticket-E-Mails anzeigen
-        show_ticketholder_link_in_ticket_emails: Link zur Angabe der Ticketinhaber-Daten in Ticket-E-Mails anzeigen
+        show_ticketholder_link_in_ticket_emails: Link in Ticket-E-Mails anzeigen, über den Personen Angaben zu Ticketinhabern machen können
         experimental: Experimentell
         unsanitized_ok: Unbereinigt zulässig
         can_set_contribution: Kann Beitrag festlegen
@@ -528,7 +537,7 @@ de:
         change_select_tickets_title: Titel der Ticketauswahl ändern
         event_image_required_height: Höhe des Veranstaltungsbilds
         event_image_required_width: Breite des Veranstaltungsbilds
-        restrict_cohosting: Mitgastgeben auf Administratoren und Veranstaltungsmanager beschränken
+        restrict_cohosting: Mitgastgeberschaft auf Administratoren und Veranstaltungsmanager beschränken
         psychedelic: Psychedelisch
         hide_few_left: Hinweis „Nur noch wenige“ verbergen
         terms_and_conditions_url: URL der Geschäftsbedingungen
@@ -549,11 +558,11 @@ de:
         start_date_placeholder: Platzhalter für das Startdatum
         end_date_placeholder: Platzhalter für das Enddatum
         event_types_placeholder: Platzhalter für Veranstaltungstypen
-        show_details_table_in_ticket_emails: Kopfbereich mit Datums- und Ortssymbolen in Ticket-E-Mails anzeigen
+        show_details_table_in_ticket_emails: Kopfzeile mit Datums- und Ortssymbolen in Ticket-E-Mails anzeigen
         hide_from_homepage: Auf der Startseite verbergen
         event_questions_to_include_in_metadata: Veranstaltungsfragen, die in die Metadaten aufgenommen werden
-        atproto_handle: Bluesky-/ATProto-Handle
-        atproto_app_password: Bluesky-/ATProto-App-Passwort
+        atproto_handle: Bluesky/ATProto-Handle
+        atproto_app_password: Bluesky/ATProto-App-Passwort
         atproto_did: ATProto-DID
         no_referrer: Kein Referrer
         referred_at: Empfohlen am
@@ -573,8 +582,8 @@ de:
         gocardless_endpoint_secret: GoCardless-Webhook-Secret
         gocardless_filter: GoCardless-Filter
         gocardless_instant_bank_pay: GoCardless Instant Bank Pay aktivieren
-        gocardless_instalments: GoCardless-Ratenzahlungen aktivieren
-        gocardless_subscriptions: Personen mit aktiven GoCardless-Abonnements als monatliche Spender registrieren
+        gocardless_instalments: GoCardless-Ratenzahlung aktivieren
+        gocardless_subscriptions: Personen mit aktiven GoCardless-Abonnements als monatliche Spendende registrieren
         gocardless_sync_error: GoCardless-Synchronisierungsfehler
         patreon_client_secret: Patreon-Client-Secret
         patreon_refresh_token: Refresh-Token des Patreon-Creators
@@ -583,6 +592,12 @@ de:
         oc_slug: Open-Collective-Slug
         google_ads_conversion_label: Google-Ads-Conversion-Label
         google_ads_enhanced_conversions: Google Ads Enhanced Conversions
+        stripe_client_id: Stripe-Client-ID
+        paypal_client_id: PayPal-Client-ID
+        patreon_client_id: Patreon-Client-ID
+        tax_rate_id: Stripe-Steuersatz-ID
+        facebook_pixel_id: Facebook-Pixel-ID
+        google_ads_conversion_id: Google-Ads-Conversion-ID
       organisation_contribution:
         amount: Betrag
         currency: Währung
@@ -595,6 +610,7 @@ de:
         description: Beschreibung
         threshold: Schwelle
         discount: Rabatt
+        gc_plan_id: GoCardless-Plan-ID
       organisationship:
         stripe_connect_json: Stripe-Connect-JSON
         stripe_account_json: Stripe-Konto-JSON
@@ -649,6 +665,9 @@ de:
         gift: Geschenk
         file: Datei
         to_option: An
+        event_id: Personen ausschließen, die an dieser Veranstaltung teilnehmen
+        activity_id: Personen ausschließen, die an bevorstehenden Veranstaltungen dieser Aktivität teilnehmen
+        local_group_id: Personen in dieser Lokalgruppe ausschließen
       pmail_link:
         url: URL
         clicks: Klicks
@@ -672,7 +691,7 @@ de:
         coordinates: Koordinaten
         duration_min: Mindestdauer
         duration_max: Höchstdauer
-        max_participants: Höchstzahl der Personen
+        max_participants: Maximale Personenzahl
         price: Preis
         price_min: Mindestpreis
         price_max: Höchstpreis
@@ -708,6 +727,8 @@ de:
         name: Name
         o: O
         worth: Wert
+      shift:
+        rslot_id: Slot
       sign_in:
         path: Pfad
         query_string: Query-String
@@ -724,6 +745,7 @@ de:
         item: Artikel
         amount: Kosten
         reimbursed: Erstattet
+        account_id: Bezahlt von
       stash:
         key: Schlüssel
         value: Wert
@@ -765,6 +787,7 @@ de:
         name: Name der Aktivität
         description: Beschreibung
         has_image: Hat Bild
+        tslot_id: Slot
       team:
         name: Name
         intro: Einleitung
@@ -813,7 +836,7 @@ de:
         name: Name
         description: Beschreibung
         hide_schedule: Zeitplan verbergen
-        scheduling_by_all: Allen Mitgliedern erlauben, Aktivitäten zu planen
+        scheduling_by_all: Allen Mitgliedern erlauben, Aktivitäten einzuplanen
       trace:
         name: Name
         status: Status

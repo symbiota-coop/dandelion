@@ -50,10 +50,10 @@ sv:
         email_confirmed: E-post bekräftad
         updated_profile: Uppdaterad profil
         admin: Administratör
-        unsubscribed: Avstå från alla mejl från Dandelion
-        unsubscribed_messages: Avstå från e-postnotiser om direktmeddelanden
-        unsubscribed_feedback: Avstå från förfrågningar om feedback
-        unsubscribed_reminders: Avstå från evenemangspåminnelser
+        unsubscribed: Avregistrera mig från all e-post från Dandelion
+        unsubscribed_messages: Avregistrera mig från e-postaviseringar om direktmeddelanden
+        unsubscribed_feedback: Avregistrera mig från förfrågningar om feedback
+        unsubscribed_reminders: Avregistrera mig från evenemangspåminnelser
         block_reply_by_email: Blockera svar via e-post
         hidden: Gör min profil privat och synlig bara för mig
         seen_intro_tour: Har sett introduktionsrundan
@@ -75,6 +75,9 @@ sv:
         gatherings_privacy: Sekretess för sammankomster
         following_privacy: Sekretess för följer
         followers_privacy: Sekretess för följare
+        image: Foto
+        hear_about: Hur hörde du talas om det här evenemanget?
+        locale: Språk
       account_contribution:
         amount: Belopp
         currency: Valuta
@@ -87,7 +90,7 @@ sv:
         recommended_at: Rekommenderad
       activity:
         name: Namn
-        email: Kontaktmejl
+        email: Kontakt-e-post
         website: Webbplats
         intro_text: Introduktionstext
         has_image: Har bild
@@ -102,10 +105,10 @@ sv:
         feedback_summary_requested_at: Sammanfattning av feedback begärd
         feedback_summary_failed_at: Sammanfattning av feedback misslyckades
         slug: URL
-        hide_image: Fråga inte efter foto
-        hide_location: Fråga inte efter plats
-        hide_date_of_birth: Fråga inte efter födelsedatum
-        hide_gender: Fråga inte efter kön
+        hide_image: Be inte om foto
+        hide_location: Be inte om plats
+        hide_date_of_birth: Be inte om födelsedatum
+        hide_gender: Be inte om kön
       activity_application:
         answers: Svar
         status: Status
@@ -124,8 +127,8 @@ sv:
         name: Namn
         weeks: Veckor
         o: O
-        hidden: Dold
-        button: Knapp
+        hidden: Dölj karusell
+        button: Visa knapp
         tag_names: Taggnamn
         update_tag_names: Uppdatera taggnamn
       cohostship:
@@ -136,7 +139,7 @@ sv:
       comment:
         commentable_type: Typ av kommenterbart objekt
         body: Text
-        force: Skicka till personer som har avprenumererat från Dandelions mejl (använd med försiktighet!)
+        force: Skicka till personer som har avregistrerat sig från e-post från Dandelion (använd med försiktighet!)
         sent_at: Skickat
       comment_reaction:
         commentable_type: Typ av kommenterbart objekt
@@ -170,26 +173,26 @@ sv:
         uid: UID
       event:
         deleted_at: Borttagen
-        ticket_email_title: Ämnesrad i orderbekräftelsen
-        ticket_email_greeting: Hälsning i orderbekräftelsen
-        recording_email_title: Ämnesrad i orderbekräftelsen för inspelningen av evenemanget
-        recording_email_greeting: Hälsning i orderbekräftelsen för inspelningen av evenemanget
-        reminder_email_title: Ämnesrad i påminnelsemejlet
-        reminder_email_body: Text i påminnelsemejlet
-        feedback_email_title: Ämnesrad i mejlet med begäran om feedback
-        feedback_email_body: Text i mejlet med begäran om feedback
+        ticket_email_title: Ämne för beställningsbekräftelsen
+        ticket_email_greeting: Hälsning i beställningsbekräftelsen
+        recording_email_title: Ämne för beställningsbekräftelsen för evenemangets inspelning
+        recording_email_greeting: Hälsning i beställningsbekräftelsen för evenemangets inspelning
+        reminder_email_title: Ämne för påminnelsemejlet
+        reminder_email_body: Innehåll i påminnelsemejlet
+        feedback_email_title: Ämne för feedbackförfrågan
+        feedback_email_body: Innehåll i feedbackförfrågan
         name: Evenemangets titel
-        slug: Kort URL
-        start_time: Startdatum och starttid
-        end_time: Slutdatum och sluttid
+        slug: Kort webbadress
+        start_time: Startdatum/-tid
+        end_time: Slutdatum/-tid
         location: Plats
         coordinates: Koordinater
         image_width_unmagic: Bildbredd (omagisk)
         image_height_unmagic: Bildhöjd (omagisk)
         has_image: Har bild
-        description: Offentlig beskrivning av evenemanget
-        email: Kontaktmejl
-        facebook_event_url: URL till Facebook-evenemang
+        description: Offentlig evenemangsbeskrivning
+        email: Kontakt-e-post
+        facebook_event_url: Webbadress till Facebook-evenemanget
         feedback_questions: Feedbackfrågor
         sent_feedback_requests_at: Förfrågningar om feedback skickade
         sent_reminders_at: Påminnelser skickade
@@ -197,19 +200,19 @@ sv:
         suggested_donation: Föreslagen donation
         minimum_donation: Lägsta donation
         capacity: Total kapacitet
-        extra_info_for_ticket_email: Extra information i orderbekräftelsen
-        extra_info_for_recording_email: Extra information i orderbekräftelsen
+        extra_info_for_ticket_email: Extra information för beställningsbekräftelsen
+        extra_info_for_recording_email: Extra information för beställningsbekräftelsen
         notes: Privata anteckningar
         cancelled: Inställt
         cancellation_message: Meddelande om inställt evenemang
-        redirect_url: URL att skickas vidare till efter lyckad betalning
-        purchase_url: URL för biljettköp
+        redirect_url: Webbadress att skickas till efter lyckad betalning
+        purchase_url: Webbadress för biljettköp
         currency: Valuta
         time_zone: Tidszon
-        questions: Fler frågor i beställningsformuläret
+        questions: Fler frågor att ställa i beställningsformuläret
         add_a_donation_to: Text bredvid donationsfältet
         donation_text: Text under donationsfältet
-        carousel_text: Förhandsgranskningstext
+        carousel_text: Förhandsvisningstext
         select_tickets_intro: Inledning till biljettval
         select_tickets_outro: Avslutning på biljettval
         select_tickets_title: Rubrik för biljettval
@@ -218,18 +221,18 @@ sv:
         fixed_contribution_gbp: Fast bidrag (GBP)
         cap_gbp: Tak (GBP)
         promotion_fee_gbp: Marknadsföringsavgift (GBP)
-        oc_slug: Evenemangets slug på Open Collective
-        gocardless_instalment_count: Delbetalningar med GoCardless
-        match_phrase: Matchningsfras i rullgardinen
+        oc_slug: Open Collective-evenemangets slug
+        gocardless_instalment_count: GoCardless-delbetalningar
+        match_phrase: Matchningsfras för rullgardinsmeny
         theme_color: Temafärg
         voyage_embedding: Voyage-inbäddning
         atproto_uri: ATProto-URI
         calendar_import_feed_url: Feed-URL för kalenderimport
         calendar_import_source_url: Käll-URL för kalenderimport
         calendar_import_last_synced_at: Kalenderimport senast synkroniserad
-        reminder_hours_before: Timmar före evenemanget då påminnelsemejlet skickas
-        feedback_hours_after: Timmar efter evenemanget då mejlet med begäran om feedback skickas
-        terms_and_conditions_url: URL till villkor
+        reminder_hours_before: Antal timmar före evenemanget som påminnelsemejlet skickas
+        feedback_hours_after: Antal timmar efter evenemanget som feedbackförfrågan skickas
+        terms_and_conditions_url: Webbadress till villkoren
         terms_and_conditions: Villkor
         locked_error: Låsningsfel
         locked_error_provider: Leverantör av låsningsfel
@@ -248,17 +251,17 @@ sv:
         secret: Hemlig
         show_emails: Låt alla evenemangsadministratörer se deltagarnas e-postadresser
         featured: Utvald
-        opt_in_organisation: Låt människor välja att få mejl från värdorganisationen eller värdorganisationerna
-        opt_in_facilitator: Låt människor välja att få mejl från facilitatorer
-        hide_few_left: Dölj etiketter som visar att få biljetter återstår
+        opt_in_organisation: Låt folk välja att få e-post från värdorganisationerna
+        opt_in_facilitator: Låt folk välja att få e-post från facilitatorer
+        hide_few_left: Dölj etiketten ”få biljetter kvar”
         hide_organisation_footer: Dölj organisationens sidfot
-        ask_hear_about: Fråga människor hur de hörde talas om evenemanget
-        send_order_notifications: Skicka e-postnotiser om beställningar och anmälningar till väntelistan
+        ask_hear_about: Fråga folk hur de hörde talas om evenemanget
+        send_order_notifications: Skicka e-postaviseringar om beställningar och registreringar på väntelistan
         raw_description: Obehandlad beskrivning
         trending: Trendande
         hide_from_carousels: Dölj från karuseller
         no_tickets_pdf: Bifoga inte biljett-PDF i bekräftelsemejlet
-        send_ticketholder_confirmation: Skicka orderbekräftelse till andra biljettinnehavare
+        send_ticketholder_confirmation: Skicka beställningsbekräftelse till andra biljettinnehavare
         enable_resales: Aktivera återförsäljning
         donations_to_organisation: Donationer till organisationen
         browsable: Sökbar
@@ -269,22 +272,27 @@ sv:
         has_organisation: Har organisation
         minimal_only: Visa bara i inbäddningar
         direct_charges: Direkta debiteringar
-        no_sales_after_end_time: Ingen försäljning efter att evenemanget har slutat
+        no_sales_after_end_time: Ingen försäljning efter evenemangets slut
         always_show_full_ticket_form: Visa alltid hela biljettformuläret
-        show_after_start_time: Visa efter starttid
+        show_after_start_time: Visa efter starttiden
         has_recording: Har inspelning
-        hide_waitlist: Dölj väntelista
+        hide_waitlist: Dölj väntelistan
         allow_ticket_type_waitlists: Väntelistor för biljettyper
         evergreen: Återkommande
         terms_and_conditions_check_box: Kryssruta för villkor
         refund_deleted_orders: Återbetala borttagna beställningar
         page_image_width_unmagic: Sidbildens bredd (omagisk)
         page_image_height_unmagic: Sidbildens höjd (omagisk)
-        google_ads_conversion_label: Konverteringsetikett för Google Ads
-        google_ads_enhanced_conversions: Förbättrade konverteringar i Google Ads
+        google_ads_conversion_label: Google Ads-konverteringsetikett
+        google_ads_enhanced_conversions: Google Ads Enhanced Conversions
         tag_names: Taggnamn
         update_tag_names: Uppdatera taggnamn
         update_activity_events: Uppdatera alla kommande evenemang i den här aktiviteten med samma nyckelinformation
+        gathering_id: Lägg till personer som köper biljetter i den här sammankomsten
+        tax_rate_id: Stripe-skattesats-ID
+        page_image: Bild på evenemangssidan
+        facebook_pixel_id: Facebook Pixel-ID
+        google_ads_conversion_id: Google Ads-konverterings-ID
       event_boost:
         start_time: Starttid
         end_time: Sluttid
@@ -317,7 +325,7 @@ sv:
         expires: Går ut
       gathering:
         name: Namn
-        slug: URL
+        slug: Webbadress
         location: Plats
         coordinates: Koordinater
         image_width_unmagic: Bildbredd (omagisk)
@@ -334,18 +342,18 @@ sv:
         proposing_delay: Fördröjning av förslag
         processed_via_dandelion: Hanterad via Dandelion
         balance: Saldo
-        paypal_email: PayPal-mejl
+        paypal_email: PayPal-e-post
         currency: Valuta
-        invitations_granted: Så många andra får människor bjuda in som standard
-        stripe_endpoint_secret: Hemlig Stripe-endpoint
-        stripe_pk: Offentlig Stripe-nyckel
-        stripe_sk: Hemlig Stripe-nyckel
+        invitations_granted: Folk får bjuda in så här många andra som standard
+        stripe_endpoint_secret: Stripe-endpointhemlighet
+        stripe_pk: Stripe-publik nyckel
+        stripe_sk: Stripe-hemlig nyckel
         evm_address: EVM-adress
         redirect_on_acceptance: Skicka vidare vid godkännande
         redirect_home: Skicka vidare till startsidan
         choose_and_pay_label: Etikett för välj och betala
         membership_count: Antal medlemskap
-        enable_contributions: Aktivera Välj och betala
+        enable_contributions: Aktivera Välj & betala
         enable_teams: Aktivera team
         enable_timetables: Aktivera scheman
         enable_rotas: Aktivera pass
@@ -354,24 +362,24 @@ sv:
         enable_budget: Aktivera budget
         enable_partial_payments: Aktivera delbetalningar
         enable_supporters: Aktivera stödjare
-        clear_up_optionships: Ta regelbundet bort människor från obetalda alternativ
+        clear_up_optionships: Ta regelbundet bort personer från obetalda alternativ
         anonymise_supporters: Anonymisera stödjare
-        democratic_threshold: Låt alla medlemmar i sammankomsten föreslå ett magiskt tal och använd medianen
-        require_reason_proposer: Den som föreslår måste ange en anledning
+        democratic_threshold: Låt alla medlemmar i sammankomsten föreslå ett magiskt tal, och använd medianen
+        require_reason_proposer: Förslagsställare måste ange en anledning
         require_reason_supporter: Stödjare måste ange en anledning
         hide_members_on_application_form: Visa inte befintliga medlemmar i ansökningsformuläret
-        hide_invitations: Gör antalet beviljade inbjudningar synligt endast för administratörer
+        hide_invitations: Gör antalet beviljade inbjudningar synligt bara för administratörer
         listed: Lista den här sammankomsten offentligt
         hide_paid: Dölj ekonomikolumner i medlemslistan
       inventory_item:
-        name: Namn på föremål
+        name: Föremålets namn
         description: Beskrivning
       local_group:
         name: Namn
         intro_text: Introduktionstext
         geometry: Geometri
         area: Område
-        hide_members: Dölj medlemskartan
+        hide_members: Dölj medlemskarta
         type: Typ
         slug: URL
       local_groupship:
@@ -460,41 +468,41 @@ sv:
         oc_secret: Open Collective-hemlighet
         affiliate_type: Typ av affiliate
       organisation:
-        ticket_email_title: Ämnesrad i orderbekräftelsen
-        ticket_email_greeting: Hälsning i orderbekräftelsen
-        recording_email_title: Ämnesrad i orderbekräftelsen för inspelningar av tidigare evenemang
-        recording_email_greeting: Hälsning i orderbekräftelsen för inspelningar av tidigare evenemang
-        reminder_email_title: Ämnesrad i påminnelsemejlet
-        reminder_email_body: Text i påminnelsemejlet
-        feedback_email_title: Ämnesrad i mejlet med begäran om feedback
-        feedback_email_body: Text i mejlet med begäran om feedback
+        ticket_email_title: Ämne för beställningsbekräftelsen
+        ticket_email_greeting: Hälsning i beställningsbekräftelsen
+        recording_email_title: Ämne för beställningsbekräftelsen för inspelningar av tidigare evenemang
+        recording_email_greeting: Hälsning i beställningsbekräftelsen för inspelningar av tidigare evenemang
+        reminder_email_title: Ämne för påminnelsemejlet
+        reminder_email_body: Innehåll i påminnelsemejlet
+        feedback_email_title: Ämne för feedbackförfrågan
+        feedback_email_body: Innehåll i feedbackförfrågan
         name: Organisationens namn
-        slug: URL
+        slug: Webbadress
         website: Webbplats
         reply_to: Svarsadress för biljettmejl
         intro_text: Introduktionstext för organisationens startsida
         image_width_unmagic: Bildbredd (omagisk)
         image_height_unmagic: Bildhöjd (omagisk)
         has_image: Har bild
-        plausible_analytics_domain: Domän för Plausible Analytics
-        simple_analytics_domain: Domän för Simple Analytics
+        plausible_analytics_domain: Plausible Analytics-domän
+        simple_analytics_domain: Simple Analytics-domän
         mailgun_api_key: Mailgun API-nyckel
         mailgun_domain: Mailgun-domän
         mailgun_region: Mailgun-region
-        mailgun_webhook_signing_key: Mailgun-nyckel för signering av webhooks
+        mailgun_webhook_signing_key: Mailgun-webhooknyckel för signering
         mailgun_sto: Mailgun STO
-        calendar_import_urls: iCal-URL:er
+        calendar_import_urls: iCal-webbadresser
         calendar_import_last_synced_at: Kalenderimport senast synkroniserad
         calendar_import_last_sync_error: Senaste synkroniseringsfel vid kalenderimport
         calendar_import_feed_calendar_names: Kalendernamn i feeden för kalenderimport
         location: Plats
         coordinates: Koordinater
-        collect_location: Fråga biljettköpare efter plats
-        collect_phone: Fråga biljettköpare efter telefonnummer
+        collect_location: Fråga efter biljettköpares plats
+        collect_phone: Fråga efter biljettköpares telefonnummer
         post_url: Inläggs-URL
-        extra_info_for_ticket_email: Extra information i orderbekräftelsen
+        extra_info_for_ticket_email: Extra information för beställningsbekräftelsen
         event_footer: Evenemangens sidfot
-        minimal_head: Extra innehåll i &lt;head&gt; när evenemangssidan bäddas in
+        minimal_head: Extra innehåll för &lt;head&gt; när evenemangssidan bäddas in
         theme_color: Temafärg
         theme_background_color: Temats bakgrundsfärg
         near_select_suffix: Suffix för val av närhet
@@ -503,23 +511,23 @@ sv:
         monthly_donors_count: Antal månadsgivare
         monthly_donations_count: Antal månadsdonationer
         currency: Valuta
-        affiliate_credit_percentage: Belöning per beställning (%)
-        welcome_from: Avsändare av välkomstmejl
-        welcome_subject: Ämnesrad i välkomstmejl
-        welcome_body: Text i välkomstmejl
-        monthly_donation_welcome_from: Avsändare av välkomstmejl till nya månadsgivare
-        monthly_donation_welcome_subject: Ämnesrad i välkomstmejl till nya månadsgivare
-        monthly_donation_welcome_body: Text i välkomstmejl till nya månadsgivare
+        affiliate_credit_percentage: Belöning för beställning, %
+        welcome_from: Avsändare för välkomstmejlet
+        welcome_subject: Ämne för välkomstmejlet
+        welcome_body: Innehåll i välkomstmejlet
+        monthly_donation_welcome_from: Avsändare för välkomstmejlet till nya månadsgivare
+        monthly_donation_welcome_subject: Ämne för välkomstmejlet till nya månadsgivare
+        monthly_donation_welcome_body: Innehåll i välkomstmejlet till nya månadsgivare
         add_a_donation_to: Text bredvid donationsfältet
         donation_text: Text under donationsfältet
-        become_a_member_url: URL för att bli medlem
+        become_a_member_url: Webbadress för att bli medlem
         events_banner: Banner för evenemang
         banned_emails: Spärrade e-postadresser
         paid_up: Betalat
         paid_up_fraction: Betald andel
         send_ticket_emails_from_organisation: Skicka biljettmejl från organisationen
         show_sign_in_link_in_ticket_emails: Visa inloggningslänk i biljettmejl
-        show_ticketholder_link_in_ticket_emails: Visa länk i biljettmejl där människor kan ange uppgifter om biljettinnehavare
+        show_ticketholder_link_in_ticket_emails: Visa länk i biljettmejl där folk kan ange uppgifter om biljettinnehavare
         experimental: Experimentell
         unsanitized_ok: Osanerat är OK
         can_set_contribution: Kan ange bidrag
@@ -527,12 +535,12 @@ sv:
         ical_full: Fullständig iCal
         allow_purchase_url: Tillåt köp-URL
         change_select_tickets_title: Ändra rubrik för biljettval
-        event_image_required_height: Evenemangsbildens höjd
-        event_image_required_width: Evenemangsbildens bredd
+        event_image_required_height: Höjd på evenemangsbild
+        event_image_required_width: Bredd på evenemangsbild
         restrict_cohosting: Begränsa medvärdskap till administratörer och evenemangsansvariga
         psychedelic: Psykedelisk
         hide_few_left: Dölj "få kvar"
-        terms_and_conditions_url: URL till villkor
+        terms_and_conditions_url: Webbadress till villkoren
         terms_and_conditions: Villkor
         terms_and_conditions_check_box: Kryssruta för villkor
         require_organiser_or_revenue_sharer: Kräv arrangör eller intäktsdelare
@@ -553,7 +561,7 @@ sv:
         show_details_table_in_ticket_emails: Visa rubrik med datum- och platsikoner i biljettmejl
         hide_from_homepage: Dölj från startsidan
         event_questions_to_include_in_metadata: Evenemangsfrågor att ta med i metadata
-        atproto_handle: Bluesky/ATProto-handtag
+        atproto_handle: Bluesky/ATProto-handle
         atproto_app_password: Bluesky/ATProto-applösenord
         atproto_did: ATProto DID
         no_referrer: Ingen referent
@@ -562,28 +570,34 @@ sv:
         disable_new_account_form: Inaktivera formuläret för nya konton
         stripe_connect_json: Stripe Connect-JSON
         stripe_account_json: Stripe-konto-JSON
-        stripe_endpoint_secret: Hemlig Stripe-endpoint
-        stripe_pk: Offentlig Stripe-nyckel
-        stripe_sk: Hemlig Stripe-nyckel
+        stripe_endpoint_secret: Stripe-endpointhemlighet
+        stripe_pk: Stripe-publik nyckel
+        stripe_sk: Stripe-hemlig nyckel
         card_last4: Kortets fyra sista siffror
         billing_address_collection: Insamling av faktureringsadress
         mollie_api_key: Mollie API-nyckel
         paypal_secret: PayPal-hemlighet
-        paypal_sandbox: Använd PayPals sandlåda
+        paypal_sandbox: Använd PayPal-sandbox
         gocardless_access_token: GoCardless-åtkomsttoken
-        gocardless_endpoint_secret: GoCardless-hemlighet för webhooks
+        gocardless_endpoint_secret: GoCardless-webhookhemlighet
         gocardless_filter: GoCardless-filter
         gocardless_instant_bank_pay: Aktivera GoCardless Instant Bank Pay
-        gocardless_instalments: Aktivera GoCardless-delbetalningar
+        gocardless_instalments: Aktivera GoCardless Instalments
         gocardless_subscriptions: Registrera personer med aktiva GoCardless-prenumerationer som månadsgivare
         gocardless_sync_error: GoCardless-synkroniseringsfel
         patreon_client_secret: Patreon-klienthemlighet
         patreon_refresh_token: Patreon-skaparens uppdateringstoken
         patreon_sync_error: Patreon-synkroniseringsfel
         evm_address: EVM-adress
-        oc_slug: Slug på Open Collective
-        google_ads_conversion_label: Konverteringsetikett för Google Ads
-        google_ads_enhanced_conversions: Förbättrade konverteringar i Google Ads
+        oc_slug: Open Collective-slug
+        google_ads_conversion_label: Google Ads-konverteringsetikett
+        google_ads_enhanced_conversions: Google Ads Enhanced Conversions
+        stripe_client_id: Stripe-klient-ID
+        paypal_client_id: PayPal-klient-ID
+        patreon_client_id: Patreon-klient-ID
+        tax_rate_id: Stripe-skattesats-ID
+        facebook_pixel_id: Facebook Pixel-ID
+        google_ads_conversion_id: Google Ads-konverterings-ID
       organisation_contribution:
         amount: Belopp
         currency: Valuta
@@ -596,6 +610,7 @@ sv:
         description: Beskrivning
         threshold: Tröskel
         discount: Rabatt
+        gc_plan_id: GoCardless-plan-ID
       organisationship:
         stripe_connect_json: Stripe Connect-JSON
         stripe_account_json: Stripe-konto-JSON
@@ -650,6 +665,9 @@ sv:
         gift: Gåva
         file: Fil
         to_option: Till
+        event_id: Utesluta personer som deltar i det här evenemanget
+        activity_id: Utesluta personer som deltar i kommande evenemang i den här aktiviteten
+        local_group_id: Utesluta personer i den här lokalgruppen
       pmail_link:
         url: URL
         clicks: Klick
@@ -709,6 +727,8 @@ sv:
         name: Namn
         o: O
         worth: Värde
+      shift:
+        rslot_id: Tidslucka
       sign_in:
         path: Sökväg
         query_string: Frågesträng
@@ -725,6 +745,7 @@ sv:
         item: Föremål
         amount: Kostnad
         reimbursed: Ersatt
+        account_id: Betalat av
       stash:
         key: Nyckel
         value: Värde
@@ -766,6 +787,7 @@ sv:
         name: Aktivitetens namn
         description: Beskrivning
         has_image: Har bild
+        tslot_id: Tidslucka
       team:
         name: Namn
         intro: Introduktion

@@ -251,13 +251,7 @@ module Padrino
           "
                      end
 
-          hint = if hint
-                   hint
-                 elsif object.new_record? && model.respond_to?(:new_hints) && model.new_hints[fieldname]
-                   model.new_hints[fieldname]
-                 elsif !object.new_record? && model.respond_to?(:edit_hints) && model.edit_hints[fieldname]
-                   model.edit_hints[fieldname]
-                 end
+          hint ||= model.field_hint(fieldname, new_record: object.new_record?) if model.respond_to?(:field_hint)
           hint_html = if hint
                         %(
                 <small class="form-text">#{hint}</small>

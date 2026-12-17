@@ -465,6 +465,16 @@ class LintTest < Minitest::Test
                             'opened by a button with data-bs-toggle="modal" data-bs-target="#create-tier"'
   end
 
+  # Field labels are in app/locale's mongoid.attributes.<model>.<field> and hints in hints.<model>.<field>, which
+  # ActiveModel and CoreExtensions.field_hint read, so models don't name them in Ruby (AGENTS.md, Translation)
+  def test_labels_and_hints_in_locale
+    offenders = Dir[File.join(ROOT, 'models/**/*.rb')].flat_map do |file|
+      File.read(file, encoding: 'UTF-8').scan(/^\s*def (?:self\.)?(human_attribute_name|\w*_?hints|\w+_human_attribute_names)\b/).flatten.map { |name| "#{file.delete_prefix("#{ROOT}/")}: #{name}" }
+    end
+    assert_empty offenders, 'Put field labels in app/locale/*/mongoid.yml (mongoid.attributes.<model>.<field>) and hints in hints.yml ' \
+                            '(hints.<model>.<field>); a hint built from values in code goes in the model\'s computed_hint(field)'
+  end
+
   # A key missing from app/locale raises only when its page renders (and in production shows the key), so a mistyped
   # key in a branch no test takes would go unnoticed: every literal key the code passes to t or I18n.t must exist, and
   # every one JavaScript passes to its t, under js (AGENTS.md, Translation)

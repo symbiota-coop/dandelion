@@ -126,36 +126,6 @@ class PrivateSession
     self.and(secret: false)
   end
 
-  def self.human_attribute_name(attr, options = {})
-    {
-      title: I18n.t('models.private_session.label_title'),
-      slug: I18n.t('models.private_session.label_slug'),
-      delivery: I18n.t('models.private_session.label_delivery'),
-      duration_or_range: I18n.t('models.private_session.label_duration_or_range'),
-      price_or_range: I18n.t('models.private_session.label_price_or_range'),
-      max_participants: I18n.t('models.private_session.label_max_participants'),
-      secret: I18n.t('models.private_session.label_secret')
-    }[attr.to_sym] || super
-  end
-
-  def self.new_hints
-    {
-      slug: I18n.t('models.private_session.new_hint_slug'),
-      how_to_book: I18n.t('models.private_session.new_hint_how_to_book'),
-      description: I18n.t('models.private_session.new_hint_description'),
-      location: I18n.t('models.private_session.new_hint_location'),
-      max_participants: I18n.t('models.private_session.new_hint_max_participants'),
-      duration_or_range: I18n.t('models.private_session.new_hint_duration_or_range'),
-      price_or_range: I18n.t('models.private_session.new_hint_price_or_range'),
-      image: I18n.t('models.private_session.new_hint_image'),
-      secret: I18n.t('models.private_session.new_hint_secret')
-    }
-  end
-
-  def self.edit_hints
-    new_hints
-  end
-
   def path
     "/ps/#{slug}"
   end

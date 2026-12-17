@@ -86,32 +86,4 @@ module EmailFields
     field :feedback_email_title, type: String
     field :feedback_email_body, type: String
   end
-
-  class_methods do
-    def email_human_attribute_names
-      {
-        ticket_email_title: I18n.t('models.email_fields.attribute_names.ticket_email_title'),
-        ticket_email_greeting: I18n.t('models.email_fields.attribute_names.ticket_email_greeting'),
-        recording_email_title: I18n.t('models.email_fields.attribute_names.recording_email_title'),
-        recording_email_greeting: I18n.t('models.email_fields.attribute_names.recording_email_greeting'),
-        reminder_email_title: I18n.t('models.email_fields.attribute_names.reminder_email_title'),
-        reminder_email_body: I18n.t('models.email_fields.attribute_names.reminder_email_body'),
-        feedback_email_title: I18n.t('models.email_fields.attribute_names.feedback_email_title'),
-        feedback_email_body: I18n.t('models.email_fields.attribute_names.feedback_email_body')
-      }
-    end
-
-    def email_hints
-      {
-        ticket_email_title: I18n.t('models.email_fields.hints.ticket_email_title'),
-        ticket_email_greeting: I18n.t('models.email_fields.hints.ticket_email_greeting'),
-        recording_email_title: I18n.t('models.email_fields.hints.recording_email_title'),
-        recording_email_greeting: I18n.t('models.email_fields.hints.recording_email_greeting'),
-        reminder_email_title: I18n.t('models.email_fields.hints.reminder_email_title'),
-        reminder_email_body: I18n.t('models.email_fields.hints.reminder_email_body'),
-        feedback_email_title: I18n.t('models.email_fields.hints.feedback_email_title'),
-        feedback_email_body: I18n.t('models.email_fields.hints.feedback_email_body')
-      }
-    end
-  end
 end

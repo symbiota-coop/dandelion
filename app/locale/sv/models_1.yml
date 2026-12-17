@@ -5,17 +5,6 @@ sv:
       pronoun_her: sin
       pronoun_their: sin
     activity:
-      new_hint_locked: Gör aktiviteten synlig endast för administratörer
-      new_hint_thank_you_message: Visas för sökande efter att de har ansökt
-      new_hint_extra_info_for_application_form: Visas överst i ansökningsformuläret
-      new_hint_extra_info_for_acceptance_email: Ingår i e-postmeddelandet till antagna sökande
-      label_privacy: Åtkomst
-      label_email: Kontakt-e-post
-      label_slug: URL
-      label_hide_image: Be inte om foto
-      label_hide_location: Be inte om plats
-      label_hide_date_of_birth: Be inte om födelsedatum
-      label_hide_gender: Be inte om kön
       privacy_open: Vem som helst kan gå med
       privacy_closed: Man måste ansöka för att gå med
       privacy_secret: Endast med inbjudan
@@ -30,10 +19,6 @@ sv:
         rejected_contacted: "Avslagen, kontaktad"
       application_subject: Ansökan till %{activity_name}
       accepted_subject: Du har blivit antagen till %{activity_name}
-    carousel:
-      new_hint_weeks: Visa evenemang upp till så här många veckor framåt
-      label_button: Visa knapp
-      label_hidden: Dölj karusell
     cohostship:
       organisation_is_already_the_host: är redan värd
       image_must_be_at_least_992px_wide: måste vara minst 992 px bred
@@ -46,7 +31,6 @@ sv:
         commented_html: "<strong>%{name}</strong> kommenterade"
         replied_html: "<strong>%{name}</strong> svarade"
       body_cannot_be_a_duplicate: får inte vara en dubblett
-      label_force: Skicka till personer som har avregistrerat sig från e-post från Dandelion (använd med försiktighet!)
       mapplication_subject: "%{name}s ansökan"
       reply_subject: 'Sv: %{subject}'
     discount_code:
@@ -57,11 +41,6 @@ sv:
       fixed_discount_currency_must_be_present_if_there_is_a: måste anges om det finns ett fast rabattbelopp
       fixed_discount_amount_must_be_positive: måste vara positivt
       maximum_uses_must_be_at_least_1_or_blank: måste vara minst 1, eller tomt för obegränsad användning
-      new_hint_description: Privat beskrivning, synlig endast för administratörer
-      new_hint_maximum_uses: Det högsta antal gånger som koden kan användas. Lämna tomt för obegränsad användning
-      new_hint_percentage_discount: Procentrabatten som ges på beställningen, t.ex. 50 för 50 %
-      new_hint_fixed_discount_amount: Den fasta rabatten som ges på beställningen, t.ex. 10 för 10 £
-      new_hint_filter: Ge bara rabatt på biljettyper vars namn innehåller dessa ord. Separera flera ord med kommatecken
     donation:
       amount_minimum_is_0_01: lägsta belopp är 0,01
       amount_is_insufficient: är för lågt
@@ -120,15 +99,10 @@ sv:
       filter_unknown_gender: Kön ej angivet
       filter_admins: Administratörer
       filter_threshold: Föreslår magiskt tal
-    inventory_item:
-      label_name: Föremålets namn
     local_group:
       geometry_must_be_a_geojson_polygon_or_multipolygon: måste vara en GeoJSON-polygon eller multipolygon
       geometry_is_invalid_unable_to_create_valid_polygons: är ogiltig – det gick inte att skapa giltiga polygoner
       geometry_is_not_a_valid_shape_check_for: är inte en giltig form (kontrollera korsande kanter och oslutna ringar)
-      label_slug: URL
-      label_hide_members: Dölj medlemskarta
-      new_hint_geometry: Godtar en GeoJSON-polygon eller multipolygon skapad via https://geojson.io/ (kopiera och klistra in innehållet i rutan till höger)
     membership:
       sign_in_html: "<a href=\"%{url}\">Logga in för att vara med i samskapandet!</a>"
       finish_setting_up_html: "<a href=\"%{url}\">Klicka här för att göra klart ditt konto och vara med i samskapandet!</a>"
@@ -224,7 +198,6 @@ sv:
         transport: "Transport"
         food: "Mat"
         extra: "Extra"
-      label_split_cost: Dela kostnaden mellan deltagarna
     optionship:
       option_is_full: är full
     order:
@@ -248,8 +221,6 @@ sv:
       recording_email_greeting_default: "<p>Hej [firstname],</p>\n<p>Tack för att du köpte inspelningen av [event_name], [event_when] [at_event_location_if_not_online].</p>"
       feedback_email_body_default: "<p>Hej [firstname],</p>\n<p>Tack för att du deltog i [event_name].</p>\n<p>Har du en minut att <a href=\"[feedback_url]\">besöka den här sidan och ge oss feedback på evenemanget</a>, så att vi kan fortsätta förbättras?</p>\n<p>Med tack,<br>[organisation_name]</p>"
       reminder_email_body_default: "<p>Hej [firstname],</p>\n  <p>Bara en påminnelse om att [event_name] snart är här.</p>\n  <p>\n    Du bör ha fått ett bekräftelsemejl med din biljett eller dina biljetter strax efter köpet. (Om du inte hittar något i inkorgen, titta i skräpposten.)\n  </p>\n  [key_information_again]"
-    organisation_tier:
-      label_gc_plan_id: GoCardless-plan-ID
     pmail:
       new_hint_from_html: "I formatet <em>Maria Sabina &lt;maria.sabina@%{domain}&gt;</em>"
       to_option_is_not_permitted: är inte tillåtet
@@ -259,13 +230,6 @@ sv:
       to_option_is_invalid: är ogiltigt
       base_this_mail_cannot_be_duplicated_because_its: Det här nyhetsbrevet kan inte dupliceras eftersom dess biljettgrupp inte längre finns.
       base_this_mail_cannot_be_duplicated_because_its_x: Det här nyhetsbrevet kan inte dupliceras eftersom dess biljettyp inte längre finns.
-      new_hint_link_params: 'Till exempel: utm_source=newsletter&utm_medium=email&utm_campaign=launch'
-      new_hint_preview_text: Visas bredvid ämnesraden i vissa e-postprogram
-      label_to_option: Till
-      label_event_id: Utesluta personer som deltar i det här evenemanget
-      label_activity_id: Utesluta personer som deltar i kommande evenemang i den här aktiviteten
-      label_local_group_id: Utesluta personer i den här lokalgruppen
-      label_link_params: Parametrar att lägga till i länkar
       firstname_fallback: du
       view_your_profile: Visa din profil
       activate_your_account: Aktivera ditt konto
@@ -285,22 +249,6 @@ sv:
       price_or_range_must_be_a_price_or_a_range: måste vara ett pris eller ett intervall, inte båda
       duration_or_range_must_be_a_number_of_minutes_like: måste vara ett antal minuter, som 60, eller ett intervall, som 60-90
       price_or_range_must_be_a_number_like_60_or: måste vara ett tal, som 60, eller ett intervall, som 40-80
-      label_title: Sessionens namn
-      label_slug: URL
-      label_delivery: På plats eller online
-      label_duration_or_range: Längd (minuter)
-      label_price_or_range: Pris
-      label_max_participants: Högsta antal personer
-      label_secret: Hemlig
-      new_hint_slug: Endast små bokstäver, siffror och bindestreck (inga mellanslag)
-      new_hint_how_to_book: Din e-postadress, ditt telefonnummer eller din bokningslänk, och sådant som folk bör veta när de bokar
-      new_hint_description: Vad som händer under en session, vem den passar och sådant som folk bör veta i förväg
-      new_hint_location: 'Var du erbjuder den: en ort eller ett område räcker'
-      new_hint_max_participants: 1 för enskilda sessioner, eller det högsta antal du tar emot samtidigt. Lämna tomt om det inte finns något tak
-      new_hint_duration_or_range: Ett antal minuter, som 60, eller ett intervall, som 60-90
-      new_hint_price_or_range: Ett pris, som 60, eller en glidande skala, som 40-80
-      new_hint_image: 'Kvadratiska bilder fungerar bäst: bilder i andra format beskärs till en kvadrat. Använder som standard din profilbild'
-      new_hint_secret: 'Utelämnas från listan över privata sessioner och från din profil: bara personer med länken ser den'
       delivery_in_person: På plats
       delivery_online: Online
       delivery_either: På plats eller online
@@ -310,15 +258,9 @@ sv:
       title: "%{name}s pass (%{rota})"
       title_not_needed: "Pass i %{rota} (behövs inte)"
       account_must_be_a_member_of_the_same: måste vara medlem i samma sammankomst
-      label_rslot_id: Tidslucka
-    spend:
-      label_amount: Kostnad
-      label_account_id: Betalat av
     tactivity:
       space_must_belong_to_the_same_timetable: måste tillhöra samma schema
       tslot_must_belong_to_the_same_timetable: måste tillhöra samma schema
-      label_name: Aktivitetens namn
-      label_tslot_id: Tidslucka
     ticket:
       price_must_be_a_number: måste vara ett tal
       price_is_too_low: är för lågt
@@ -346,9 +288,6 @@ sv:
       base_sales_are_closed_for_this_ticket: Försäljningen av den här biljetten har stängts.
       base_this_ticket_type_is_not_sold_out: Den här biljettypen är inte slutsåld.
       waitlist_subject: Ny registrering på väntelistan för %{event_name}
-    timetable:
-      new_hint_scheduling_by_all: Som standard kan bara administratörer schemalägga aktiviteter
-      label_scheduling_by_all: Låt alla medlemmar schemalägga aktiviteter
     verdict:
       type_is_restricted_by_gathering_proposing_delay: begränsas av gathering.proposing_delay
       type_requires_a_reason: kräver en anledning

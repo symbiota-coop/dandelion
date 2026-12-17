@@ -16,23 +16,6 @@ class Carousel
 
   validates_presence_of :name
 
-  def self.new_hints
-    {
-      weeks: I18n.t('models.carousel.new_hint_weeks')
-    }
-  end
-
-  def self.edit_hints
-    {}.merge(new_hints)
-  end
-
-  def self.human_attribute_name(attr, options = {})
-    {
-      button: I18n.t('models.carousel.label_button'),
-      hidden: I18n.t('models.carousel.label_hidden')
-    }[attr] || super
-  end
-
   has_many :carouselships, dependent: :destroy
   has_many_through :event_tags, through: :carouselships
 
