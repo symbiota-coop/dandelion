@@ -13,7 +13,6 @@ fr:
         Cordialement,
         Stephen et l'équipe Dandelion
     insufficient_funds_topup:
-      greeting: Bonjour %recipient.firstname%,
       declined: Nous avons essayé de recharger automatiquement la contribution pour %{organisation} avec votre carte enregistrée, mais le paiement a été refusé en raison de fonds insuffisants.
       retry_html: Nous réessaierons demain, au cas où il s'agirait d'un problème temporaire. Vous pouvez aussi <a href="%{url}">consulter votre page de contribution</a> pour mettre à jour votre moyen de paiement.
       thanks: Merci de soutenir Dandelion !
@@ -27,22 +26,16 @@ fr:
     notification:
       unsubscribe: Se désabonner de ce rassemblement
     order:
-      greeting: Bonjour %recipient.firstname%,
       booked: "%{name} a réservé pour %{description}"
       view_all: Voir toutes les commandes
-    purchase_failed:
-      greeting: Bonjour %recipient.firstname%,
     refund:
       logo_alt: Dandelion
-      greeting: Bonjour %recipient.firstname%,
       issued_html: Un remboursement de %{amount} a été effectué pour <a href="%{url}">%{event}</a> via %{provider}. Il peut falloir quelques jours pour qu'il apparaisse sur votre relevé.
       view_event: Voir l'événement
     refund_failed_order:
-      greeting: Bonjour %recipient.firstname%,
       tried_html: "Nous avons essayé de rembourser la commande de %{name} (<a href=\"mailto:%{email}\">%{email}</a>) pour l'événement <a href=\"%{url}\">%{event}</a> via %{provider}, mais nous avons reçu une erreur :"
       retry: Vous pouvez retenter le remboursement depuis votre tableau de bord %{provider}.
     refund_failed_ticket:
-      greeting: Bonjour %recipient.firstname%,
       tried_html: "Nous avons essayé de rembourser le billet de %{name} (<a href=\"mailto:%{email}\">%{email}</a>) pour l'événement <a href=\"%{url}\">%{event}</a> via %{provider}, mais nous avons reçu une erreur :"
       retry: Vous pouvez retenter le remboursement depuis votre tableau de bord %{provider}.
     reminder:
@@ -51,19 +44,16 @@ fr:
       opt_out: Ne plus recevoir de rappels
     reminder_starred:
       reminder_about: Rappel concernant
-      greeting: Bonjour %recipient.firstname%,
       starred_html: "Petit rappel : votre événement favori <a href=\"%{url}\">%{event}</a> a lieu dans une semaine."
       best_wishes: Cordialement,
       signature: Dandelion
       opt_out: Ne plus recevoir de rappels
     rsvp_cancelled:
       logo_alt: Dandelion
-      greeting: Bonjour %recipient.firstname%,
       cancelled_html: Votre réponse pour <a href="%{url}">%{event}</a> a été annulée.
       mistake: Si c'était une erreur, vous pouvez répondre à nouveau depuis la page de l'événement.
       view_event: Voir l'événement
     sign_in_code:
-      greeting: Bonjour %recipient.firstname%,
       requested: "Quelqu'un (vous, on l'espère) a demandé un code de connexion pour Dandelion :"
       best_wishes: Cordialement,
       signature: L'équipe Dandelion

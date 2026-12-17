@@ -1,10 +1,8 @@
 pt-PT:
   emails:
     ticket_email_update:
-      greeting: "Olá %recipient.firstname%,"
       body_html: 'Para sua informação, %{name} (<a href="mailto:%{email}">%{email}</a>) atualizou o endereço de email de um bilhete para o evento <a href="%{event_url}">%{event_name}</a>. O novo endereço de email é <a href="mailto:%{new_email}">%{new_email}</a>.'
     ticket_resale:
-      greeting: "Olá %recipient.firstname%,"
       body_html: 'Para sua informação, %{name} (<a href="mailto:%{email}">%{email}</a>) comprou um bilhete de revenda para o evento <a href="%{event_url}">%{event_name}</a> a %{previous_name} (<a href="mailto:%{previous_email}">%{previous_email}</a>).'
       credit_refund_price: " (%{amount})"
       credit_refund: "O Dandelion não reembolsou este bilhete automaticamente. Foi comprado numa encomenda que utilizou crédito ou um desconto fixo, pelo que o seu preço%{price} pode ser superior ao que foi pago: a encomenda pagou %{total} no total. Reembolse o primeiro titular do bilhete pelo valor que pagou por este bilhete."
@@ -13,7 +11,6 @@ pt-PT:
       gocardless_html: 'Foi pago em prestações através do GoCardless, pelo que deve reembolsar os pagamentos já cobrados e cancelar as prestações restantes no <a href="https://manage.gocardless.com/">painel do GoCardless</a>.'
       refund_separately: "Reembolse o primeiro titular do bilhete separadamente."
     ticket_resale_previous_ticketholder:
-      greeting: "Olá %recipient.firstname%,"
       resold_html: 'O seu bilhete para <a href="%{event_url}">%{event_name}</a> foi revendido.'
       organiser_notified: "O organizador foi notificado e irá processar o seu reembolso."
       gocardless: "Como pagou em prestações através do GoCardless, também será necessário reembolsar os pagamentos já cobrados e cancelar as prestações restantes."
@@ -33,12 +30,10 @@ pt-PT:
       download_pdf_one: "Transferir PDF do bilhete"
       download_pdf_many: "Transferir PDF dos bilhetes"
     waitlist:
-      greeting: "Olá %recipient.firstname%,"
       joined_ticket_type: "%{name} entrou na lista de espera de bilhetes %{ticket_type} para %{event}"
       joined_event: "%{name} entrou na lista de espera de %{event}"
       view_waitlist_html: '<a href="%{url}">Ver lista de espera</a>'
     waitlist_tickets_available:
-      greeting: "Olá %recipient.firstname%,"
       previously_ticket_type_html: 'Entrou anteriormente na lista de espera de bilhetes %{ticket_type} para <a href="%{url}">%{event}</a>.'
       previously_event_html: 'Entrou anteriormente na lista de espera de <a href="%{url}">%{event}</a>.'
       good_news_html: 'Boas notícias! Já há bilhetes disponíveis. <a href="%{url}">Reserve agora antes que voltem a esgotar</a>.'

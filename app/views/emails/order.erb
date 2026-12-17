@@ -1,5 +1,5 @@
 <div class="main">
-  <p><%= t('emails.order.greeting') %></p>
+  <%== EmailHelper.render(:_greeting) %>
   <p>
     <%= t('emails.order.booked', name: account.name, description: order.original_description) %>
   </p>

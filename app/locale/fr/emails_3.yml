@@ -1,10 +1,8 @@
 fr:
   emails:
     ticket_email_update:
-      greeting: "Bonjour %recipient.firstname%,"
       body_html: 'Pour information, %{name} (<a href="mailto:%{email}">%{email}</a>) a modifié l''adresse e-mail d''un billet pour l''événement <a href="%{event_url}">%{event_name}</a>. La nouvelle adresse e-mail est <a href="mailto:%{new_email}">%{new_email}</a>.'
     ticket_resale:
-      greeting: "Bonjour %recipient.firstname%,"
       body_html: 'Pour information, %{name} (<a href="mailto:%{email}">%{email}</a>) a acheté un billet revendu pour l''événement <a href="%{event_url}">%{event_name}</a> à %{previous_name} (<a href="mailto:%{previous_email}">%{previous_email}</a>).'
       credit_refund_price: " (%{amount})"
       credit_refund: "Dandelion n'a pas remboursé ce billet automatiquement. Il a été acheté dans une commande qui utilisait du crédit ou une réduction fixe, son prix%{price} peut donc être supérieur à ce qui a été payé : la commande a payé %{total} au total. Veuillez rembourser au premier détenteur du billet ce qu'il a payé pour ce billet."
@@ -13,7 +11,6 @@ fr:
       gocardless_html: 'Il a été payé en plusieurs fois via GoCardless, veuillez donc rembourser les paiements déjà prélevés et annuler les échéances restantes depuis le <a href="https://manage.gocardless.com/">tableau de bord GoCardless</a>.'
       refund_separately: "Veuillez rembourser séparément le premier détenteur du billet."
     ticket_resale_previous_ticketholder:
-      greeting: "Bonjour %recipient.firstname%,"
       resold_html: 'Votre billet pour <a href="%{event_url}">%{event_name}</a> a été revendu.'
       organiser_notified: "L'organisateur a été informé et traitera votre remboursement."
       gocardless: "Comme vous avez payé en plusieurs fois via GoCardless, il devra aussi rembourser les paiements déjà prélevés et annuler les échéances restantes."
@@ -33,12 +30,10 @@ fr:
       download_pdf_one: "Télécharger le billet en PDF"
       download_pdf_many: "Télécharger les billets en PDF"
     waitlist:
-      greeting: "Bonjour %recipient.firstname%,"
       joined_ticket_type: "%{name} s'est inscrit sur la liste d'attente pour les billets %{ticket_type} de %{event}"
       joined_event: "%{name} s'est inscrit sur la liste d'attente de %{event}"
       view_waitlist_html: '<a href="%{url}">Voir la liste d''attente</a>'
     waitlist_tickets_available:
-      greeting: "Bonjour %recipient.firstname%,"
       previously_ticket_type_html: 'Vous vous étiez inscrit sur la liste d''attente pour les billets %{ticket_type} de <a href="%{url}">%{event}</a>.'
       previously_event_html: 'Vous vous étiez inscrit sur la liste d''attente de <a href="%{url}">%{event}</a>.'
       good_news_html: 'Bonne nouvelle ! Des billets sont à nouveau disponibles. <a href="%{url}">Réservez maintenant avant qu''ils ne soient de nouveau épuisés</a>.'

@@ -1,5 +1,5 @@
 <div class="main">
-  <p><%= t('emails.ticket_resale.greeting') %></p>
+  <%== EmailHelper.render(:_greeting) %>
   <p>
     <%= t('emails.ticket_resale.body_html', name: account.name, email: account.email, event_url: "#{ENV['BASE_URI']}/e/#{event.slug}", event_name: event.name, previous_name: previous_account.name, previous_email: previous_account.email) %>
   </p>

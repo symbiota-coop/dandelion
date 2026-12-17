@@ -13,7 +13,6 @@ sv:
         Allt gott,
         Stephen och Dandelion-teamet
     insufficient_funds_topup:
-      greeting: Hej %recipient.firstname%,
       declined: Vi försökte automatiskt fylla på bidraget för %{organisation} med ditt sparade kort, men betalningen nekades eftersom det inte fanns tillräckligt med pengar på kortet.
       retry_html: Vi försöker igen i morgon ifall det är ett tillfälligt problem. Du kan också <a href="%{url}">besöka din bidragssida</a> för att uppdatera din betalningsmetod.
       thanks: Tack för att du stöttar Dandelion!
@@ -27,22 +26,16 @@ sv:
     notification:
       unsubscribe: Avsluta prenumerationen på den här sammankomsten
     order:
-      greeting: Hej %recipient.firstname%,
       booked: "%{name} bokade %{description}"
       view_all: Visa alla beställningar
-    purchase_failed:
-      greeting: Hej %recipient.firstname%,
     refund:
       logo_alt: Dandelion
-      greeting: Hej %recipient.firstname%,
       issued_html: En återbetalning på %{amount} har gjorts för <a href="%{url}">%{event}</a> via %{provider}. Det kan ta några dagar innan den syns på ditt kontoutdrag.
       view_event: Visa evenemang
     refund_failed_order:
-      greeting: Hej %recipient.firstname%,
       tried_html: "Vi försökte återbetala beställningen från %{name} (<a href=\"mailto:%{email}\">%{email}</a>) för evenemanget <a href=\"%{url}\">%{event}</a> via %{provider}, men fick ett felmeddelande:"
       retry: Du kan försöka återbetala igen via din %{provider}-översikt.
     refund_failed_ticket:
-      greeting: Hej %recipient.firstname%,
       tried_html: "Vi försökte återbetala biljetten från %{name} (<a href=\"mailto:%{email}\">%{email}</a>) för evenemanget <a href=\"%{url}\">%{event}</a> via %{provider}, men fick ett felmeddelande:"
       retry: Du kan försöka återbetala igen via din %{provider}-översikt.
     reminder:
@@ -51,19 +44,16 @@ sv:
       opt_out: Avsluta påminnelser
     reminder_starred:
       reminder_about: Påminnelse om
-      greeting: Hej %recipient.firstname%,
       starred_html: En påminnelse om att ditt stjärnmärkta evenemang <a href="%{url}">%{event}</a> äger rum om en vecka.
       best_wishes: Allt gott,
       signature: Dandelion
       opt_out: Avsluta påminnelser
     rsvp_cancelled:
       logo_alt: Dandelion
-      greeting: Hej %recipient.firstname%,
       cancelled_html: Din anmälan till <a href="%{url}">%{event}</a> har avbokats.
       mistake: Om det var ett misstag kan du anmäla dig igen från evenemangssidan.
       view_event: Visa evenemang
     sign_in_code:
-      greeting: Hej %recipient.firstname%,
       requested: "Någon (förhoppningsvis du) har begärt en inloggningskod till Dandelion:"
       best_wishes: Allt gott,
       signature: Dandelion-teamet

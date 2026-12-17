@@ -1,5 +1,5 @@
 <div class="main">
-  <p><%= t('emails.event_submission.greeting') %></p>
+  <%== EmailHelper.render(:_greeting) %>
   <p>
     <%= t('emails.event_submission.submitted', name: account.name, event: event.name, organisation: event.organisation.name) %>
   </p>

@@ -1,10 +1,8 @@
 en:
   emails:
     ticket_email_update:
-      greeting: "Hi %recipient.firstname%,"
       body_html: 'FYI, %{name} (<a href="mailto:%{email}">%{email}</a>) updated the email address for a ticket to the event <a href="%{event_url}">%{event_name}</a>. The new email address is <a href="mailto:%{new_email}">%{new_email}</a>.'
     ticket_resale:
-      greeting: "Hi %recipient.firstname%,"
       body_html: 'FYI, %{name} (<a href="mailto:%{email}">%{email}</a>) purchased a resale ticket for the event <a href="%{event_url}">%{event_name}</a> from %{previous_name} (<a href="mailto:%{previous_email}">%{previous_email}</a>).'
       credit_refund_price: " (%{amount})"
       credit_refund: "Dandelion did not refund this ticket automatically. It was bought in an order that used credit or a fixed discount, so its price%{price} may be more than was paid for it: the order paid %{total} in all. Please refund the original ticketholder what they paid for this ticket."
@@ -13,7 +11,6 @@ en:
       gocardless_html: 'It was paid by GoCardless instalments, so please refund any collected payments and cancel remaining instalments from the <a href="https://manage.gocardless.com/">GoCardless dashboard</a>.'
       refund_separately: "Please refund the original ticketholder separately."
     ticket_resale_previous_ticketholder:
-      greeting: "Hi %recipient.firstname%,"
       resold_html: 'Your ticket to <a href="%{event_url}">%{event_name}</a> was resold.'
       organiser_notified: "The organiser has been notified and will process your refund."
       gocardless: "Because you paid by GoCardless instalments, they will also need to refund any payments already collected and cancel remaining instalments."
@@ -33,12 +30,10 @@ en:
       download_pdf_one: "Download ticket PDF"
       download_pdf_many: "Download tickets PDF"
     waitlist:
-      greeting: "Hi %recipient.firstname%,"
       joined_ticket_type: "%{name} joined the waitlist for %{ticket_type} tickets for %{event}"
       joined_event: "%{name} joined the waitlist for %{event}"
       view_waitlist_html: '<a href="%{url}">View waitlist</a>'
     waitlist_tickets_available:
-      greeting: "Hi %recipient.firstname%,"
       previously_ticket_type_html: 'You previously joined the waitlist for %{ticket_type} tickets to <a href="%{url}">%{event}</a>.'
       previously_event_html: 'You previously joined the waitlist for <a href="%{url}">%{event}</a>.'
       good_news_html: 'Well, good news! Tickets are now available. <a href="%{url}">Book now before it sells out again</a>.'

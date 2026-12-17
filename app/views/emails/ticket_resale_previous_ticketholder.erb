@@ -1,5 +1,5 @@
 <div class="main">
-  <p><%= t('emails.ticket_resale_previous_ticketholder.greeting') %></p>
+  <%== EmailHelper.render(:_greeting) %>
   <p>
     <%= t('emails.ticket_resale_previous_ticketholder.resold_html', event_url: "#{ENV['BASE_URI']}/e/#{event.slug}", event_name: event.name) %>
     <% if defined?(requires_manual_refund) && requires_manual_refund %>

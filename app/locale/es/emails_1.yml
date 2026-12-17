@@ -3,6 +3,8 @@ es:
     _design_preview:
       title: Tus entradas para Full moon gathering
       body: Gracias por reservar, Maya. Tus entradas van adjuntas.
+    _greeting:
+      greeting: "Hola %recipient.firstname%:"
     _purchase_error:
       account_error_from_html: 'Hemos recibido un error de %{provider} cuando %{name} (<a href="mailto:%{email}">%{email}</a>) ha intentado comprar entradas para el evento <a href="%{event_url}">%{event_name}</a>:'
       account_error_html: 'Hemos recibido un error cuando %{name} (<a href="mailto:%{email}">%{email}</a>) ha intentado comprar entradas para el evento <a href="%{event_url}">%{event_name}</a>:'
@@ -13,15 +15,12 @@ es:
       log_in: Inicia sesión en tu cuenta de %{provider} y resuelve las advertencias o notificaciones que veas allí.
       unlock_html: Cuando lo hayas hecho, puedes <a href="%{url}">editar el evento</a>, desmarcar la casilla Bloqueado y guardar para volver a permitir las compras.
     accepted:
-      greeting: "Hola %recipient.firstname%:"
       body_html: Te han aceptado en la actividad %{activity} y ya puedes <a href="%{url}">reservar entradas para los eventos de %{activity}</a>.
     activation_notification:
-      greeting: "Hola %recipient.firstname%:"
       welcome: ¡Te damos la bienvenida a Dandelion! Este mensaje confirma que acabas de activar tu cuenta.
       privacy_html: <strong>Tu privacidad es importante para nosotros.</strong> Puedes <a href="%{url}">visitar la página de edición del perfil</a> para elegir lo que compartes, hacer tu perfil privado y visible solo para ti, o eliminar tu cuenta.
       best_wishes_html: Un saludo,<br> Dandelion
     activity_application:
-      greeting: "Hola %recipient.firstname%:"
       applied_html: '%{name} ha solicitado unirse a %{activity}. <a href="%{url}">Ver la solicitud</a>'
     comment:
       reply_above: Responde por encima de esta línea
@@ -32,7 +31,6 @@ es:
       unsubscribe_team: Darte de baja de este equipo
       unsubscribe_gathering: Darte de baja de este encuentro
     confirm_email:
-      greeting: "Hola %recipient.firstname%:"
       welcome: ¡Te damos la bienvenida a Dandelion!
     csv:
       attached: Aquí tienes tu CSV adjunto.
@@ -51,13 +49,11 @@ es:
       responded_html: '%{organisation} ha respondido a tu opinión sobre <a href="%{url}">%{event}</a>:'
       replied: "%{organisation} ha respondido"
     event_submission:
-      greeting: "Hola %recipient.firstname%:"
       submitted: '%{name} ha enviado un nuevo evento «%{event}» a %{organisation}.'
       review_html: El evento está bloqueado y necesita tu revisión. <a href="%{url}">Revisar el evento</a>
     feedback:
       opt_out: Dejar de recibir solicitudes de opiniones
     feedback_summary:
-      greeting: "Hola %recipient.firstname%:"
       intro: "Hay un nuevo resumen generado por IA de las opiniones sobre los eventos que has facilitado:"
       visible_html: 'Es visible en tu <a href="%{profile_url}">página de perfil</a> y en el <a href="%{directory_url}">directorio de facilitadores</a>. Puedes actualizarlo o quitarlo desde los enlaces de tu página de perfil.'
       questions: Si tienes alguna pregunta, responde a este email.

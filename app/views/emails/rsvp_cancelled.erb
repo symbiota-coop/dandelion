@@ -1,5 +1,5 @@
 <div class="main">
-  <p><%= t('emails.rsvp_cancelled.greeting') %></p>
+  <%== EmailHelper.render(:_greeting) %>
   <p>
     <%= t('emails.rsvp_cancelled.cancelled_html', url: "#{ENV['BASE_URI']}/e/#{event.slug}", event: event.name) %>
   </p>
