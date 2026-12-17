@@ -9,21 +9,12 @@
   })
 </script>
 <ul class="nav nav-pills flex-column">
-  <% if current_account %>
-    <li class="nav-item has-sub">
-      <a class="nav-link d-flex align-items-center gap-2" href="#sidebar-account" role="button" aria-expanded="false">
-        <%# Only an uploaded image: the generated avatar doesn't sit well in the dark sidebar %>
-        <% if current_account.image %>
-          <img alt="" class="sidebar-avatar" src="<%= u current_account.image_thumb_or_gravatar_url %>">
-        <% else %>
-          <i class="bi bi-person-fill"></i>
-        <% end %>
-        <span class="flex-grow-1"><%= current_account.name %></span>
-        <i class="bi bi-chevron-down caret"></i>
-      </a>
-      <%= partial :nav_profile, locals: { ul_class: 'sub-menu list-unstyled collapse', ul_id: 'sidebar-account' } %>
-    </li>
-  <% end %>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path == '/' %>" href="/" data-bs-toggle="tooltip" title="<%= t('root._nav.home') %>" data-bs-placement="right">
+      <i class="bi bi-house"></i>
+      <span><%= t('root._nav.home') %></span>
+    </a>
+  </li>
   <li class="nav-item">
     <a class="nav-link d-flex align-items-center gap-2" href="javascript:;" data-bs-toggle="offcanvas" data-bs-target="#header-search-bar" aria-controls="header-search-bar" aria-label="<%= t('root._nav.search') %>">
       <i class="bi bi-search"></i>
@@ -47,32 +38,6 @@
       <div id="messages" class="dropdown-menu dropdown-lg p-0" data-pagelet-url="/messages" data-pagelet-refresh="60">
         <%= cp(:'messages/dropdown', key: "/messages?account_id=#{current_account.id}", expires: 1.minute.from_now) %>
       </div>
-    </li>
-  <% end %>
-  <li class="nav-item">
-    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path == '/' %>" href="/" data-bs-toggle="tooltip" title="<%= t('root._nav.home') %>" data-bs-placement="right">
-      <i class="bi bi-house"></i>
-      <span><%= t('root._nav.home') %></span>
-    </a>
-  </li>
-  <li class="nav-item">
-    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path == '/daily' || request.path.start_with?('/daily/') %>" href="/daily" data-bs-toggle="tooltip" title="<%= t('root._nav.daily') %>" data-bs-placement="right">
-      <i class="bi bi-newspaper"></i>
-      <span><%= t('root._nav.daily') %></span>
-    </a>
-  </li>
-  <% if !current_account %>
-    <li class="nav-item">
-      <a class="nav-link d-flex align-items-center gap-2" href="/accounts/new" data-bs-toggle="tooltip" title="<%= t('root._nav.sign_up') %>" data-bs-placement="right">
-        <i class="bi bi-person-fill-add"></i>
-        <span><%= t('root._nav.sign_up') %></span>
-      </a>
-    </li>
-    <li class="nav-item">
-      <a class="nav-link d-flex align-items-center gap-2" href="/accounts/sign_in" data-bs-toggle="tooltip" title="<%= t('root._nav.sign_in') %>" data-bs-placement="right">
-        <i class="bi bi-box-arrow-in-right"></i>
-        <span><%= t('root._nav.sign_in') %></span>
-      </a>
     </li>
   <% end %>
   <li class="nav-item">
@@ -110,18 +75,6 @@
                  a_active_class: '' %>
     </li>
   <% end %>
-  <li class="nav-item">
-    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path == '/facilitators' %>" href="/facilitators" data-bs-toggle="tooltip" title="<%= t('root._nav.facilitators') %>" data-bs-placement="right">
-      <i class="bi bi-person-circle"></i>
-      <span><%= t('root._nav.facilitators') %></span>
-    </a>
-  </li>
-  <li class="nav-item">
-    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if ['/private_sessions', '/ps/'].any? { |path| request.path.starts_with?(path) } %>" href="/private_sessions" data-bs-toggle="tooltip" title="<%= t('root._nav.private_sessions') %>" data-bs-placement="right">
-      <i class="bi bi-person-hearts"></i>
-      <span><%= t('root._nav.private_sessions') %></span>
-    </a>
-  </li>
   <% if !current_account %>
     <li class="nav-item">
       <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if ['/gatherings', '/g/'].any? { |path| request.path.starts_with?(path) } %>" href="/gatherings" data-bs-toggle="tooltip" title="<%= t('root._nav.gatherings') %>" data-bs-placement="right">
@@ -151,71 +104,54 @@
     </li>
   <% end %>
   <li class="nav-item">
-    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path == '/books' || request.path == '/films' %>" href="/books" data-bs-toggle="tooltip" title="<%= t('root._nav.library') %>" data-bs-placement="right">
-      <i class="bi bi-book"></i>
-      <span><%= t('root._nav.library') %></span>
+    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if ['/private_sessions', '/ps/'].any? { |path| request.path.starts_with?(path) } %>" href="/private_sessions" data-bs-toggle="tooltip" title="<%= t('root._nav.private_sessions') %>" data-bs-placement="right">
+      <i class="bi bi-person-hearts"></i>
+      <span><%= t('root._nav.private_sessions') %></span>
     </a>
-  </li>
-  <li class="nav-item">
-    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path.starts_with?('/docs') %>" href="/docs" data-bs-toggle="tooltip" title="<%= t('root._nav.docs') %>" data-bs-placement="right">
-      <i class="bi bi-question-circle-fill"></i>
-      <span><%= t('root._nav.docs') %></span>
-    </a>
-  </li>
-  <li class="nav-item">
-    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path == '/contact' %>" href="/contact" data-bs-toggle="tooltip" title="<%= t('root._nav.contact') %>" data-bs-placement="right">
-      <i class="bi bi-envelope-fill"></i>
-      <span><%= t('root._nav.contact') %></span>
-    </a>
-  </li>
-  <li class="nav-item">
-    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path == '/code' %>" href="/code" data-bs-toggle="tooltip" title="<%= t('root._nav.updates') %>" data-bs-placement="right">
-      <i class="bi bi-code-slash"></i>
-      <span><%= t('root._nav.updates') %></span>
-    </a>
-  </li>
-  <li class="nav-item">
-    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path == '/donate' %>" href="/donate" data-bs-toggle="tooltip" title="<%= t('root._nav.donate') %>" data-bs-placement="right">
-      <i class="bi bi-cash-coin"></i>
-      <span><%= t('root._nav.donate') %></span>
-    </a>
-  </li>
-  <%
-    sabbat_date, sabbat = next_sabbat
-    sabbat_plain = sabbat_date == Time.zone.today ? t('root._nav.happy_sabbat', name: sabbat[:name]) : t('root._nav.until_sabbat', distance: distance_of_time_in_words(Time.zone.today, sabbat_date), name: sabbat[:name])
-  %>
-  <li class="nav-item">
-    <a class="nav-link d-flex align-items-center gap-2" href="/wheel-of-the-year" target="_blank" data-bs-toggle="tooltip" title="<%= moon_name %> · <%= sabbat_plain %>" data-bs-placement="right">
-      <i class="almanac-moon"><%= moon_icon %></i>
-      <span><%= sabbat_plain %></span>
-    </a>
-  </li>
-  <%# The language switcher: the current language, opening onto every language by its own name (Translation::LOCALES) %>
-  <li class="nav-item has-sub">
-    <a class="nav-link d-flex align-items-center gap-2" href="#sidebar-languages" role="button" aria-expanded="false">
-      <i class="bi bi-translate"></i>
-      <span class="flex-grow-1"><%= Translation::LOCALES[I18n.locale.to_s] %></span>
-      <i class="bi bi-chevron-down caret"></i>
-    </a>
-    <ul class="sub-menu list-unstyled collapse" id="sidebar-languages">
-      <% Translation::LOCALES.each do |locale, name| %>
-        <% if locale == I18n.locale.to_s %>
-          <li class="active"><a href="#" aria-current="true" lang="<%= locale %>"><%= name %></a></li>
-        <% else %>
-          <li><a href="/locale?<%= Rack::Utils.build_query(locale: locale, return_to: request.fullpath) %>" data-method="post" lang="<%= locale %>" hreflang="<%= locale %>"><%= name %></a></li>
-        <% end %>
-      <% end %>
-    </ul>
   </li>
   <% if admin? %>
-    <% if request.path == '/' && (contribution_data = MonthlyContributionsCalculator.contribution_data) %>
+    <%# The admin pages and tools open in a modal (stats/_nav.erb, in the layout) %>
+    <li class="nav-item">
+      <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if ['/stats/', '/dadmin'].any? { |path| request.path.starts_with?(path) } %>" href="javascript:;" onclick="bootstrap.Modal.getOrCreateInstance('#admin-modal').show()" data-bs-toggle="tooltip" title="<%= t('root._nav.admin') %>" data-bs-placement="right">
+        <i class="bi bi-shield-lock-fill"></i>
+        <span><%= t('root._nav.admin') %></span>
+      </a>
+    </li>
+    <%# The build's state and the running commit, always in view %>
+    <li><hr class="my-2"></li>
+    <li class="nav-item" id="git-badge">
+      <a class="nav-link" target="_blank" href="https://github.com/symbiota-coop/dandelion/actions">
+        <img alt="<%= t('root._nav.ci_status') %>" src="https://github.com/symbiota-coop/dandelion/actions/workflows/ruby.yml/badge.svg">
+      </a>
+    </li>
+    <%# In development there's no RENDER_GIT_COMMIT, so the local HEAD stands in for it %>
+    <% if (commit = ENV['RENDER_GIT_COMMIT'] || (`git -C #{Padrino.root} rev-parse HEAD 2>/dev/null`.strip if Padrino.env == :development)) %>
+      <% committed_at = Trace.commit_time(commit) %>
       <li class="nav-item">
-        <span class="nav-link d-flex align-items-center gap-2 opacity-50">
-          <i class="bi bi-graph-up"></i>
-          <span><%= contribution_data[:current].format(no_cents: true) %> (<%= m contribution_data[:projected], contribution_data[:currency] %>)</span>
+        <a id="running-commit" class="nav-link d-flex align-items-center gap-2" target="_blank" href="<%= commit_url(commit) %>">
+          <i class="bi bi-git"></i>
+          <% if committed_at %>
+            <span>
+              <span class="badge text-bg-dark"><%= short_time_ago(committed_at) %></span>
+              <span class="badge text-bg-dark running-commit-hash" style="display: none"><%= commit[0..6] %></span>
+            </span>
+          <% else %>
+            <span><span class="badge text-bg-dark"><%= commit[0..6] %></span></span>
+          <% end %>
+        </a>
+        <script>
+          // The hash shows beside the age while the link is hovered or focused
+          $('#running-commit').on('mouseenter focus', function () { $(this).find('.running-commit-hash').show() })
+            .on('mouseleave blur', function () { $(this).find('.running-commit-hash').hide() })
+        </script>
+      </li>
+    <% elsif Padrino.env != :production %>
+      <li class="nav-item">
+        <span class="nav-link d-flex align-items-center gap-2">
+          <i class="bi bi-git"></i>
+          <span translate="no"><span class="badge text-bg-dark"><%= Padrino.env == :development ? 'dev' : Padrino.env %></span></span>
         </span>
       </li>
     <% end %>
-    <%= partial :'stats/nav' %>
   <% end %>
 </ul>

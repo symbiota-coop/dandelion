@@ -19,17 +19,20 @@ class AccountLanguagesTest < ActiveSupport::TestCase
     account = FactoryBot.create(:account)
     sign_in account
     visit '/contact'
+    find('#sidebar-more').click
     assert page.has_link?('Contact us')
-    find('#sidebar a[href="#sidebar-languages"]', text: 'English').click
+    find('.sidebar-languages-toggle', text: 'English').click
     click_on 'Português'
-    assert page.has_link?('Contacte-nos')
-    assert page.has_current_path?('/contact')
     assert page.has_css?('html[lang="pt-PT"]', visible: false) # for screen readers and the browser's translation offer
+    assert page.has_current_path?('/contact')
+    find('#sidebar-more').click
+    assert page.has_link?('Contacte-nos')
     assert_equal 'pt-PT', account.reload.locale
-    find('#sidebar a[href="#sidebar-languages"]', text: 'Português').click
-    within('#sidebar-languages') { click_on 'English' }
-    assert page.has_link?('Contact us')
+    find('.sidebar-languages-toggle', text: 'Português').click
+    click_on 'English'
     assert page.has_css?('html[lang="en"]', visible: false)
+    find('#sidebar-more').click
+    assert page.has_link?('Contact us')
     assert_equal 'en', account.reload.locale
   end
 

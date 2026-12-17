@@ -69,7 +69,8 @@ de:
       override: Override
       override_tooltip: "Ein Override: legt diese Version überall fest, wo ein anderes Paket davon abhängt"
     _nav:
-      ci_status: CI-Status
+      close: Schließen
+      title: Administration
       tools: Werkzeuge
       admin: Administration
       performance: Performance

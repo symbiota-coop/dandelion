@@ -47,6 +47,7 @@
             if (sidebarScrollPosition) document.currentScript.previousElementSibling.scrollTop = parseInt(sidebarScrollPosition)
           } catch {}
         </script>
+        <%= partial :nav_bottom %>
         <button type="button" aria-label="<%= t('layouts.application.collapse_sidebar') %>" onclick="$.post('/sidebar', {minified: $('#page-container').hasClass('page-sidebar-minified') ? false : true});
             $('#sidebar ul.nav li a[data-bs-toggle=tooltip]').tooltip($('#page-container').hasClass('page-sidebar-minified') ? 'disable' : 'enable')
            " class="sidebar-minify-btn" data-click="sidebar-minify"><i class="bi bi-arrow-left"></i></button>
@@ -68,6 +69,10 @@
         </div>
       </div>
     </div>
+
+    <% if admin? %>
+      <%= partial :'stats/nav' %>
+    <% end %>
 
     <!-- On mobile the sidebar's notifications and messages dropdowns open in this bottom sheet instead -->
     <div class="offcanvas offcanvas-bottom nav-dropdown-sheet" tabindex="-1" id="nav-dropdown-sheet" aria-labelledby="nav-dropdown-sheet-title">

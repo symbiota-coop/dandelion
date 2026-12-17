@@ -402,12 +402,9 @@
   border-radius: var(--bs-border-radius-pill);
 }
 
-/* The moon's phase, an emoji, in grey like the icons */
-.sidebar .nav-link i.almanac-moon {
-  font-style: normal;
-  font-size: var(--font-size-base);
+/* The moon's phase, an emoji, in grey */
+.almanac-moon {
   filter: grayscale(1);
-  opacity: 0.6;
 }
 
 /* The unread notifications or messages dot (.with-label), at the icon's top right */
@@ -428,6 +425,41 @@
 .page-sidebar-fixed .sidebar {
   position: fixed;
   bottom: 0;
+}
+
+/* A column: the scrolling links, then the account and More (_nav_bottom.erb) */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-bottom {
+  flex-shrink: 0;
+  padding-top: var(--space-xs);
+  padding-bottom: var(--space-sm);
+}
+
+/* Clear of the minify button, which sits at the bottom right while the sidebar is expanded */
+@media (min-width: 768px) {
+  #page-container:not(.page-sidebar-minified) .sidebar-bottom > .nav-item:last-child {
+    margin-right: 1.375rem;
+  }
+}
+
+/* More's menu: its links, the moon, then the current language, which opens onto the others (.languages-popover) */
+.sidebar-more-menu {
+  min-width: 15rem;
+}
+
+/* Their links lead away, so pressing one keeps the hover colours rather than flashing the theme colour first */
+.sidebar-bottom .dropdown-menu,
+.languages-popover {
+  --bs-dropdown-link-active-color: var(--bs-dropdown-link-hover-color);
+  --bs-dropdown-link-active-bg: var(--bs-dropdown-link-hover-bg);
+}
+
+.nav-dropdown-sheet .sidebar-languages-list .list-group-item {
+  padding-left: calc(var(--bs-list-group-item-padding-x) + 1.5rem);
 }
 
 /* The menu is Bootstrap's nav nav-pills flex-column, restyled through its variables */
@@ -1160,12 +1192,14 @@ p.action a {
 
 /* A chevron on something that opens in place (a sidebar group, the search options) turns to point up while it's open */
 .sidebar .nav-link .caret,
-.search-toggle .caret {
+.search-toggle .caret,
+.nav-dropdown-sheet .sidebar-languages-toggle .caret {
   transition: rotate var(--transition-fast);
 }
 
 .sidebar .nav-link[aria-expanded="true"] .caret,
-.search-toggle[aria-expanded="true"] .caret {
+.search-toggle[aria-expanded="true"] .caret,
+.nav-dropdown-sheet .sidebar-languages-toggle[aria-expanded="true"] .caret {
   rotate: 180deg;
 }
 
@@ -1210,6 +1244,23 @@ p.action a {
 
 /* The popover confirm.js shows to confirm [data-confirm] elements and destroy links: a floating panel like a dropdown menu
    (hairline border, base shadow, radius lg, no arrow), above dropdown menus (z-index 9999) so it can ask beside their items */
+/* The More menu's languages (sidebar.js): a popover that looks like a dropdown menu, its items dropdown-items, opening
+   to the right of the menu */
+.languages-popover {
+  --bs-popover-zindex: 10000;
+  --bs-popover-border-radius: var(--bs-dropdown-border-radius, var(--bs-border-radius-lg));
+  --bs-popover-inner-border-radius: var(--bs-popover-border-radius);
+  --bs-popover-body-padding-x: 0;
+  --bs-popover-body-padding-y: var(--space-xs);
+  --bs-dropdown-item-padding-x: var(--space-base);
+  --bs-dropdown-item-padding-y: var(--space-2xs);
+  --bs-dropdown-link-color: var(--bs-body-color);
+  --bs-dropdown-link-hover-color: var(--bs-emphasis-color);
+  --bs-dropdown-link-hover-bg: var(--bs-tertiary-bg);
+  min-width: 10rem;
+  box-shadow: var(--bs-box-shadow);
+}
+
 .confirm-popover {
   --bs-popover-zindex: 10000;
   --bs-popover-max-width: 18.75rem;
@@ -2591,6 +2642,31 @@ a.ui-menu-item-wrapper:hover {
   background: var(--gradient-active) !important;
 }
 
+/* The admin modal's links (stats/_nav.erb), in columns under their headings */
+.admin-modal-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-2xs) 0;
+  color: var(--bs-body-color);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.admin-modal-link i {
+  color: var(--bs-secondary-color);
+}
+
+.admin-modal-link:hover,
+.admin-modal-link:focus,
+.admin-modal-link.active {
+  color: var(--bs-emphasis-color);
+}
+
+.admin-modal-link.active {
+  font-weight: 600;
+}
+
 /* ==========================================================================
    Base: html, body and typography
    ========================================================================== */
@@ -2786,8 +2862,10 @@ body[contenteditable] {
    Sidebar scroll container
    ========================================================================== */
 
+/* The main links scroll, above the account and More, pinned to the bottom (.sidebar-bottom) */
 .sidebar-scroll {
-  height: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;

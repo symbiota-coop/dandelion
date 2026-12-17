@@ -52,6 +52,59 @@ $(function () {
   syncGroupToggles()
   desktop.addEventListener('change', syncGroupToggles)
 
+  // More's language item opens the other languages in a menu to its right, its foot level with the item: a Bootstrap
+  // popover built like confirm.js's (no arrow, 4px off), styled as a dropdown menu. Handled on the sidebar, not the
+  // document, so stopping the click keeps Bootstrap from closing the More menu
+  $('#sidebar').on('click', '.sidebar-languages-toggle', function (e) {
+    e.stopPropagation()
+    let popover = bootstrap.Popover.getInstance(this)
+    if (!popover) {
+      const $list = $('<div></div>')
+      $(this).siblings('.sidebar-languages-list').find('a').each(function () {
+        $list.append($(this).clone())
+      })
+      popover = new bootstrap.Popover(this, {
+        content: $list[0],
+        html: true,
+        template: '<div class="popover" role="dialog"><div class="popover-body"></div></div>',
+        sanitize: false,
+        trigger: 'manual',
+        placement: 'right',
+        // Its foot level with the item, and never flipped over the More menu
+        fallbackPlacements: ['right'],
+        popperConfig: function (config) { return { ...config, placement: 'right-end' } },
+        container: 'body',
+        // The sidebar would otherwise be its boundary, with no room to its right, so it would flip over the menu
+        boundary: document.body,
+        customClass: 'languages-popover',
+        offset: [0, 4]
+      })
+    }
+    const open = $(this).attr('aria-expanded') !== 'true'
+    $(this).attr('aria-expanded', open)
+    popover[open ? 'show' : 'hide']()
+  })
+
+  // It shuts with the More menu, as clicking outside the menu (or on a language, which posts) shuts that
+  $('#sidebar').on('hide.bs.dropdown', function () {
+    $(this).find('.sidebar-languages-toggle[aria-expanded="true"]').each(function () {
+      $(this).attr('aria-expanded', false)
+      bootstrap.Popover.getInstance(this)?.hide()
+    })
+  })
+
+  // On the mobile sheet, which sheets.js copies the item into, the languages open in place instead. The sheet is usually
+  // full height, so they'd open below its fold: it scrolls with them as they slide open, keeping their foot in view
+  $('#nav-dropdown-sheet').on('click', '.sidebar-languages-toggle', function () {
+    const open = $(this).attr('aria-expanded') !== 'true'
+    const $list = $(this).attr('aria-expanded', open).siblings('.sidebar-languages-list')
+    if (!open) return $list.stop(true).slideUp(175)
+    $list.stop(true).slideDown({
+      duration: 175,
+      progress: function () { this.scrollIntoView({ block: 'nearest' }) }
+    })
+  })
+
   $('#sidebar').on('show.bs.dropdown', 'li.has-sub', function () {
     const $li = $(this)
     $li.children('.sidebar-dropdown').html($li.children('.sub-menu').html()).find('a').addClass('dropdown-item')

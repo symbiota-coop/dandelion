@@ -69,7 +69,8 @@ sv:
       override: Override
       override_tooltip: "En override: fäster den här versionen överallt där ett annat paket beror på den"
     _nav:
-      ci_status: CI-status
+      close: Stäng
+      title: Administration
       tools: Verktyg
       admin: Administration
       performance: Prestanda

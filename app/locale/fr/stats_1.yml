@@ -69,7 +69,8 @@ fr:
       override: Surcharge
       override_tooltip: "Une surcharge : épingle cette version partout où un autre paquet en dépend"
     _nav:
-      ci_status: Statut de la CI
+      close: Fermer
+      title: Administration
       tools: Outils
       admin: Administration
       performance: Performances

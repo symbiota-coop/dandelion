@@ -26,19 +26,25 @@ sv:
     _modal_content:
       close: Stäng
     _nav:
+      admin: Administration
+      ci_status: CI-status
       home: Hem
-      daily: Dandelion Daily
-      sign_up: Registrera dig
-      sign_in: Logga in
       events: Evenemang
       organisations: Organisationer
       create_organisation: Skapa en organisation
       all_organisations: Alla organisationer
-      facilitators: Facilitatorer
       private_sessions: Privata sessioner
       gatherings: Sammankomster
       create_gathering: Skapa en sammankomst
       all_gatherings: Alla sammankomster
+      search: Sök
+      notifications: Notiser
+      messages: Meddelanden
+    _nav_bottom:
+      daily: Dandelion Daily
+      sign_up: Registrera dig
+      sign_in: Logga in
+      facilitators: Facilitatorer
       library: Bibliotek
       docs: Så använder du Dandelion
       contact: Kontakta oss
@@ -46,9 +52,7 @@ sv:
       donate: Donera
       happy_sabbat: Glad %{name}!
       until_sabbat: "%{distance} till %{name}"
-      search: Sök
-      notifications: Notiser
-      messages: Meddelanden
+      more: Mer
     _nav_library:
       books: Böcker
       films: Filmer

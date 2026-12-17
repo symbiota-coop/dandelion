@@ -69,7 +69,8 @@ pt-PT:
       override: Override
       override_tooltip: "Um override: fixa esta versão sempre que outro pacote dependa dele"
     _nav:
-      ci_status: Estado do CI
+      close: Fechar
+      title: Administração
       tools: Ferramentas
       admin: Administração
       performance: Desempenho

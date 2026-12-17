@@ -69,7 +69,8 @@ en:
       override: Override
       override_tooltip: "An override: pins this version wherever another package depends on it"
     _nav:
-      ci_status: CI status
+      close: Close
+      title: Admin
       tools: Tools
       admin: Admin
       performance: Performance

@@ -26,19 +26,25 @@ de:
     _modal_content:
       close: Schließen
     _nav:
+      admin: Administration
+      ci_status: CI-Status
       home: Startseite
-      daily: Dandelion Daily
-      sign_up: Registrieren
-      sign_in: Anmelden
       events: Veranstaltungen
       organisations: Organisationen
       create_organisation: Organisation erstellen
       all_organisations: Alle Organisationen
-      facilitators: Facilitators
       private_sessions: Einzelsitzungen
       gatherings: Zusammenkünfte
       create_gathering: Zusammenkunft erstellen
       all_gatherings: Alle Zusammenkünfte
+      search: Suchen
+      notifications: Benachrichtigungen
+      messages: Nachrichten
+    _nav_bottom:
+      daily: Dandelion Daily
+      sign_up: Registrieren
+      sign_in: Anmelden
+      facilitators: Facilitators
       library: Bibliothek
       docs: So nutzen Sie Dandelion
       contact: Kontakt
@@ -46,9 +52,7 @@ de:
       donate: Spenden
       happy_sabbat: Frohes %{name}!
       until_sabbat: "%{distance} bis %{name}"
-      search: Suchen
-      notifications: Benachrichtigungen
-      messages: Nachrichten
+      more: Mehr
     _nav_library:
       books: Bücher
       films: Filme

@@ -69,7 +69,8 @@ es:
       override: Sustitución
       override_tooltip: "Una sustitución: fija esta versión allí donde otro paquete depende de él"
     _nav:
-      ci_status: Estado de CI
+      close: Cerrar
+      title: Administración
       tools: Herramientas
       admin: Administración
       performance: Rendimiento

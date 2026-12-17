@@ -1,0 +1,69 @@
+<%# Pinned to the bottom of the sidebar (layouts/application.erb): the account menu, or Sign up and Sign in, then More, both menus opening upwards, fixed so the sidebar doesn't clip them. On mobile they open in #nav-dropdown-sheet (sheets.js) %>
+<%
+  more_active = ['/daily', '/facilitators', '/books', '/films', '/docs', '/contact', '/code', '/donate'].any? { |path| request.path.starts_with?(path) }
+  sabbat_date, sabbat = next_sabbat
+  sabbat_plain = sabbat_date == Time.zone.today ? t('root._nav_bottom.happy_sabbat', name: sabbat[:name]) : t('root._nav_bottom.until_sabbat', distance: distance_of_time_in_words(Time.zone.today, sabbat_date), name: sabbat[:name])
+%>
+<ul class="nav nav-pills flex-column sidebar-bottom">
+  <% if current_account %>
+    <li class="nav-item dropup">
+      <a id="sidebar-account" class="nav-link d-flex align-items-center gap-2" href="javascript:;" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' data-mobile-modal="<%= current_account.name %>" aria-label="<%= current_account.name %>">
+        <%# Only an uploaded image: the generated avatar doesn't sit well in the dark sidebar %>
+        <% if current_account.image %>
+          <img alt="" class="sidebar-avatar" src="<%= u current_account.image_thumb_or_gravatar_url %>">
+        <% else %>
+          <i class="bi bi-person-fill"></i>
+        <% end %>
+        <span><%= current_account.name %></span>
+      </a>
+      <%= partial :nav_profile, locals: { ul_class: 'dropdown-menu', a_class: 'dropdown-item' } %>
+    </li>
+  <% else %>
+    <li class="nav-item">
+      <a class="nav-link d-flex align-items-center gap-2" href="/accounts/new" data-bs-toggle="tooltip" title="<%= t('root._nav_bottom.sign_up') %>" data-bs-placement="right">
+        <i class="bi bi-person-fill-add"></i>
+        <span><%= t('root._nav_bottom.sign_up') %></span>
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link d-flex align-items-center gap-2" href="/accounts/sign_in" data-bs-toggle="tooltip" title="<%= t('root._nav_bottom.sign_in') %>" data-bs-placement="right">
+        <i class="bi bi-box-arrow-in-right"></i>
+        <span><%= t('root._nav_bottom.sign_in') %></span>
+      </a>
+    </li>
+  <% end %>
+  <li class="nav-item dropup">
+    <a id="sidebar-more" class="nav-link d-flex align-items-center gap-2 <%= 'active' if more_active %>" href="javascript:;" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' data-mobile-modal="<%= t('root._nav_bottom.more') %>" aria-label="<%= t('root._nav_bottom.more') %>">
+      <i class="bi bi-list"></i>
+      <span><%= t('root._nav_bottom.more') %></span>
+    </a>
+    <ul class="dropdown-menu sidebar-more-menu">
+      <li><a class="dropdown-item" href="/daily"><%= t('root._nav_bottom.daily') %></a></li>
+      <li><a class="dropdown-item" href="/facilitators"><%= t('root._nav_bottom.facilitators') %></a></li>
+      <li><a class="dropdown-item" href="/books"><%= t('root._nav_bottom.library') %></a></li>
+      <li><a class="dropdown-item" href="/docs"><%= t('root._nav_bottom.docs') %></a></li>
+      <li><a class="dropdown-item" href="/contact"><%= t('root._nav_bottom.contact') %></a></li>
+      <li><a class="dropdown-item" href="/code"><%= t('root._nav_bottom.updates') %></a></li>
+      <li><a class="dropdown-item" href="/donate"><%= t('root._nav_bottom.donate') %></a></li>
+      <li><hr class="dropdown-divider"></li>
+      <li><a class="dropdown-item" href="/wheel-of-the-year" target="_blank" title="<%= moon_name %>"><span class="almanac-moon"><%= moon_icon %></span> <%= sabbat_plain %></a></li>
+      <li><hr class="dropdown-divider"></li>
+      <%# The current language, opening onto the others by their own names (Translation::LOCALES) in a popover beside the menu, or in place on the mobile sheet, which sheets.js copies it into whole (data-sheet-copy) (sidebar.js) %>
+      <li>
+        <div class="sidebar-languages" data-sheet-copy>
+          <button type="button" class="dropdown-item d-flex align-items-center gap-2 sidebar-languages-toggle" aria-expanded="false">
+            <i class="bi bi-translate"></i>
+            <span class="flex-grow-1"><%= Translation::LOCALES[I18n.locale.to_s] %></span>
+            <i class="bi bi-chevron-right caret"></i>
+          </button>
+          <ul class="list-unstyled mb-0 sidebar-languages-list" style="display: none;">
+            <% Translation::LOCALES.each do |locale, name| %>
+              <% next if locale == I18n.locale.to_s %>
+              <li><a class="dropdown-item" href="/locale?<%= Rack::Utils.build_query(locale: locale, return_to: request.fullpath) %>" data-method="post" lang="<%= locale %>" hreflang="<%= locale %>"><%= name %></a></li>
+            <% end %>
+          </ul>
+        </div>
+      </li>
+    </ul>
+  </li>
+</ul>
