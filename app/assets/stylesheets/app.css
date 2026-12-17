@@ -1300,6 +1300,12 @@ p.action a {
   margin-top: var(--space-2xs) !important;
 }
 
+/* The sidebar's menus that open to its right (notifications, messages, and groups while minified) start clear of its
+   edge rather than at their link's, which the sidebar's side padding (.sidebar .nav) keeps short of it */
+.sidebar .dropend > .dropdown-menu.show {
+  margin-left: var(--space-xs) !important;
+}
+
 /* Menus fade in, dropping --space-2xs into place, and shut at once. translate rather than transform, which Popper uses to
    position them */
 .dropdown-menu.show {
