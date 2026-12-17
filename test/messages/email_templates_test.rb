@@ -77,7 +77,8 @@ class MessagesEmailTemplatesTest < ActiveSupport::TestCase
   ENGLISH_ONLY = {
     'Only the founder and site admins read them, like the staff pages' => [
       'question to the founder', 'feedback to the founder', 'account contribution', 'organisation contribution', 'stripe subscription created',
-      'stripe subscription deleted', 'event boost', 'referral reward claim', 'mailgun delivery stats', 'ASN blocked'
+      'stripe subscription deleted', 'event boost', 'referral reward claim', 'mailgun delivery stats', 'ASN blocked',
+      'site limit reached'
     ]
   }.values.flatten.freeze
   # Text in emails that comes from outside, in English: Stripe's error messages
@@ -515,6 +516,11 @@ class MessagesEmailTemplatesTest < ActiveSupport::TestCase
       end
       assert_equal 2 * Translation::LOCALES.size, @sent_emails.length
     end
+  end
+
+  email 'site limit reached', source: 'lib/security/site_limit.rb' do
+    admin
+    sent { SiteLimit.alert(:voice_note, SiteLimit::LIMITS[:voice_note]) }
   end
 
   email 'ASN blocked', source: 'lib/security/asn.rb' do

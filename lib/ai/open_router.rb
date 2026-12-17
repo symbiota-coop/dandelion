@@ -96,7 +96,8 @@ class OpenRouter
         result = response.body
       else
         r = response.body.dig('choices', 0, 'message', 'content')
-        result = schema ? JSON.parse(r) : r
+        # No answer (OpenRouter's error) is nil, with a schema too
+        result = schema && r ? JSON.parse(r) : r
       end
 
       break if result

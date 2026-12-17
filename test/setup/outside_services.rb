@@ -1,4 +1,4 @@
-# What tests don't reach outside: Mailgun, Redis, DNS for email domains, geocoding and exchange rates
+# What tests don't reach outside: Mailgun, OpenRouter, Redis, DNS for email domains, geocoding and exchange rates
 
 # No test reaches Mailgun: Mailer sends through an organisation's own account whenever it has an API key, even here, so
 # an email a test doesn't record (recorded_email, recorded_emails) would otherwise really be sent
@@ -8,6 +8,19 @@ module RefuseMailgunInTests
   end
 end
 Mailgun::Client.prepend(RefuseMailgunInTests)
+
+# Nor OpenRouter: a test fakes what it needs (OpenRouter.chat, .embedding or .transcribe). Anything else gets the error
+# OpenRouter gives without a key, as tests had before without a network request, so chat and transcribe answer nil
+# and embedding nil. Splitting a search's words (SearchQuerySplitter) asks it for any search of events of two words
+module RefuseOpenRouterInTests
+  private
+
+  def api_post(_endpoint, _payload, **)
+    Faraday::Response.new(status: 401, body: { 'error' => { 'message' => "Tests don't reach OpenRouter: fake OpenRouter.chat, .embedding or .transcribe" } },
+                          response_headers: {})
+  end
+end
+OpenRouter.prepend(RefuseOpenRouterInTests)
 
 # Rack::Attack's counts (RecipientLimit, the blocklists) are kept in memory rather than Redis, which tests don't have:
 # without it the store counts nothing. reset! clears them between tests
