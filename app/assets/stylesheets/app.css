@@ -471,6 +471,11 @@
   padding-left: calc(var(--bs-list-group-item-padding-x) + 1.5rem);
 }
 
+/* A button doesn't inherit the body's weight, and list-group-item (which the sheet makes it) sets none, so it would be lighter than the links */
+.nav-dropdown-sheet .sidebar-languages-toggle {
+  font-weight: inherit;
+}
+
 /* The menu is Bootstrap's nav nav-pills flex-column, restyled through its variables */
 .sidebar .nav {
   --bs-nav-link-padding-x: var(--space-sm);
