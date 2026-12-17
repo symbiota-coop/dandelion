@@ -152,7 +152,7 @@ class TicketType
 
   def floaty?(obj)
     !Float(obj).nil?
-  rescue StandardError
+  rescue ArgumentError, TypeError
     false
   end
 

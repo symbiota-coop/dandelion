@@ -55,7 +55,7 @@ module Searchable
       embedding = OpenRouter.embedding(query, input_type: 'search_query', timeout: VECTOR_EMBEDDING_TIMEOUT_SECONDS)
       query_embedding_cache.write(key, embedding, expires_in: QUERY_EMBEDDING_TTL) if embedding.present?
       embedding
-    rescue StandardError
+    rescue StandardError # rubocop:disable Dandelion/SwallowedError -- search goes on by text when the embedding can't be had (OpenRouter down or slow), which would otherwise report on every search; /stats/atlas checks vector search works
       nil
     end
   end

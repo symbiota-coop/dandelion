@@ -44,7 +44,10 @@ Dandelion::App.helpers do
   def search_result_image_url(model_class, config, item)
     url = model_class == Account ? item.image_thumb_or_gravatar_url : config[:image]&.call(item)&.url
     u(url)
-  rescue StandardError, Dragonfly::Shell::CommandFailed
+  rescue Dragonfly::Shell::CommandFailed
+    nil
+  rescue StandardError => e
+    ErrorReporting.capture_exception(e)
     nil
   end
 

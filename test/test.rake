@@ -40,7 +40,7 @@ task 'test:parallel' do
   # Stopped (a timeout, Ctrl-C), stop the runs too
   %w[INT TERM].each do |signal|
     trap(signal) do
-      runs.each { |run| Process.kill(signal, run[:pid]) rescue nil } # rubocop:disable Style/RescueModifier -- a run that's already finished has no process to stop
+      runs.each { |run| Process.kill(signal, run[:pid]) rescue nil } # rubocop:disable Style/RescueModifier, Dandelion/SwallowedError -- a run that's already finished has no process to stop
       exit 1
     end
   end

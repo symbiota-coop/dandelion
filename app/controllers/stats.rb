@@ -273,7 +273,8 @@ Dandelion::App.controller do
         { name: route[:name], file: filename, start_line: route[:start] + 1,
           end_line: end_idx, loc: end_idx - route[:start] }
       end.compact
-    rescue StandardError
+    rescue StandardError => e
+      ErrorReporting.capture_exception(e, context: { file: filename })
       []
     end.sort_by { |m| -m[:loc] }
 
