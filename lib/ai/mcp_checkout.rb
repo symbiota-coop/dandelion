@@ -5,7 +5,7 @@ module Dandelion
 
     # With an API key, books as that account. Without one, books as the buyer given, as the checkout form does for
     # someone signed out: finding the account with their email, or creating one
-    def self.perform_create_checkout(server_context: nil, slug: nil, id: nil, quantities: nil, prices: nil, answers: nil, accept_terms: false, idempotency_key: nil,
+    def self.perform_create_checkout(server_context: nil, slug: nil, id: nil, quantities: nil, prices: nil, answers: nil, accept_terms: false, idempotency_key: nil, # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/ParameterLists, Metrics/PerceivedComplexity -- came in over the limit: split it rather than add to it
                                      buyer: nil, opt_ins: nil, discount_code: nil, payment_method: nil, secret_ticket_type_id: nil, donation_amount: nil,
                                      confirm_duplicate: false, confirm_email: false, attribution: nil)
       return tool_error('Provide event slug or id') if slug.blank? && id.blank?

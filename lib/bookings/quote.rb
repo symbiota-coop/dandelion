@@ -34,7 +34,7 @@ class Quote
   # secret_ticket_type_id: the public_id in a hidden ticket type's secret link
   # default_dandelion_donation: without a donation_amount, add the smallest donation to Dandelion there can be
   # (Event#default_dandelion_donation)
-  def initialize(event:, quantities:, prices: {}, account: nil, credit: false, discount_code: nil, donation_amount: nil,
+  def initialize(event:, quantities:, prices: {}, account: nil, credit: false, discount_code: nil, donation_amount: nil, # rubocop:disable Metrics/ParameterLists -- came in over the limit: split it rather than add to it
                  payment_method: nil, secret_ticket_type_id: nil, default_dandelion_donation: false)
     @event = event
     @quantities = self.class.quantities_from(quantities)

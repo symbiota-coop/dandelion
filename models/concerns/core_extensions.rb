@@ -96,7 +96,7 @@ module CoreExtensions
       auto_admin_fields
     end
 
-    def auto_admin_fields
+    def auto_admin_fields # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength, Metrics/PerceivedComplexity -- came in over the limit: split it rather than add to it
       result = {}
 
       # 1. Add all identifying fields at top (before checkboxes)

@@ -71,7 +71,7 @@ module ImageChecks
     end
 
     # What ImageWithValidation and Upload do with an upload: thumb('1920x1920>', 'format' => 'jpeg')
-    def upload_checks
+    def upload_checks # rubocop:disable Metrics/AbcSize -- came in over the limit: split it rather than add to it
       [check('Uploads', 'PNG with transparency stored as a JPEG on white') do
         image = vips(Dragonfly.app.create(sample('png', 400, 300, alpha: true)).thumb('1920x1920>', 'format' => 'jpeg'))
         corner = image.getpoint(5, 5).map(&:round)

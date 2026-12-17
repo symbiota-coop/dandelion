@@ -73,7 +73,7 @@ Dandelion::App.helpers do
 
   # One of the index's search criteria as a condition on the model's ids, or nil if it can't be applied.
   # fieldname can be a has-many collection's field, as collection.field
-  def dadmin_criterion(model, fieldname, operator, value)
+  def dadmin_criterion(model, fieldname, operator, value) # rubocop:disable Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity -- came in over the limit: split it rather than add to it
     if fieldname.include?('.')
       collection, fieldname = fieldname.split('.', 2)
       collection_assoc = dadmin_assoc(model, collection, relationship: :has_many)

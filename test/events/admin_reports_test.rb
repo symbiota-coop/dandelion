@@ -7,7 +7,7 @@ class EventAdminReportsTest < ActiveSupport::TestCase
   include Rack::Test::Methods
 
   # A charge as Stripe's search gives it, with its balance transaction expanded, in cents of currency
-  def stripe_report_charge(id:, amount:, fee:, name:, email:, order: nil, application_fee: 0, application_fee_id: nil, refunded: 0, disputed: false, created: Time.utc(2026, 10, 1, 12))
+  def stripe_report_charge(id:, amount:, fee:, name:, email:, order: nil, application_fee: 0, application_fee_id: nil, refunded: 0, disputed: false, created: Time.utc(2026, 10, 1, 12)) # rubocop:disable Metrics/ParameterLists -- came in over the limit: split it rather than add to it
     fee_details = [{ type: 'stripe_fee', amount: fee }]
     fee_details << { type: 'application_fee', amount: application_fee } if application_fee.positive?
     Stripe::Charge.construct_from(

@@ -226,7 +226,7 @@ class OrderBuilder
   # signed_in_account: whoever is signed in, if anyone; only they can update their profile or spend their credit
   # default_dandelion_donation: without a donation_amount, add the smallest donation to Dandelion there can be
   # (Event#default_dandelion_donation)
-  def initialize(event:, buyer:, quantities:, payment_method:, prices: {}, signed_in_account: nil, new_account_currency: nil,
+  def initialize(event:, buyer:, quantities:, payment_method:, prices: {}, signed_in_account: nil, new_account_currency: nil, # rubocop:disable Metrics/ParameterLists -- came in over the limit: split it rather than add to it
                  secret_ticket_type_id: nil, answers: nil, accepted_terms: false, donation_amount: nil, donation_via_modal: false,
                  discount_code: nil, cohost: nil, affiliate_type: nil, affiliate_id: nil,
                  opt_in_organisation: false, opt_in_facilitator: false, hear_about: nil, via: nil, http_referrer: nil,

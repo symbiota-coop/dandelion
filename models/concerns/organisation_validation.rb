@@ -72,7 +72,7 @@ module OrganisationValidation
           if coordinates
             self.time_zone = begin
               Timezone.lookup(*coordinates.reverse)
-            rescue Timezone::Error::InvalidZone, Timezone::Error::InvalidConfig, Timezone::Error::Google
+            rescue Timezone::Error::InvalidZone, Timezone::Error::InvalidConfig, Timezone::Error::Google # rubocop:disable Metrics/BlockNesting -- came in over the limit: split it rather than add to it
               nil
             end
           end

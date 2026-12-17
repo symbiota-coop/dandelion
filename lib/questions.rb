@@ -44,7 +44,7 @@ module Questions
   # a hash of the ticked options), or as true/false and an array of options.
   # Returns the [question, answer] pairs orders store, with the questions' own text, or an error saying which answers
   # are wrong: to questions there aren't, options there aren't, or required questions left unanswered
-  def self.answer_pairs(questions, answers)
+  def self.answer_pairs(questions, answers) # rubocop:disable Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity -- came in over the limit: split it rather than add to it
     answers = (answers || {}).to_h.transform_keys(&:to_s)
     fields = parse(questions).reject { |field| %w[heading info].include?(field[:type]) }
     unknown = answers.keys - fields.map { |field| field[:index].to_s }
