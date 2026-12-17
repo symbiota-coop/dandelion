@@ -26,7 +26,7 @@ module DIDKit
       end
 
       nil
-    rescue StandardError
+    rescue Faraday::Error, JSON::ParserError
       nil
     end
 

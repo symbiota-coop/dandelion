@@ -423,7 +423,7 @@ class Account
     next_birthday = Date.new(now.year + 1, date_of_birth.month, date_of_birth.day) if now > next_birthday
 
     next_birthday
-  rescue StandardError
+  rescue Date::Error # February 29 in a year without one
     nil
   end
 

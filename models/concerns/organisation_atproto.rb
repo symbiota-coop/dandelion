@@ -27,7 +27,7 @@ module OrganisationAtproto
 
     set(atproto_did: did, atproto_handle: handle, atproto_app_password: atproto_app_password)
     true
-  rescue StandardError
+  rescue Faraday::Error
     false
   end
 

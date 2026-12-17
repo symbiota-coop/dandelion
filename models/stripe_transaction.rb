@@ -71,11 +71,10 @@ class StripeTransaction
                  transaction[f]
                end
       end
-      # puts t['created_utc']
       begin
         organisation.stripe_transactions.create(t)
-      rescue StandardError
-        # puts "error creating transaction #{t['balance_transaction_id']}"
+      rescue Mongo::Error::OperationFailure
+        # Transferred already: its id is taken
       end
     end
   end

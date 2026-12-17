@@ -52,7 +52,8 @@ module ImportFromCsv
       begin
         account.save! unless account.persisted?
         send(association).create account: account
-      rescue StandardError
+      rescue Mongoid::Errors::Validations, Mongo::Error::OperationFailure
+        # An email that isn't valid, or someone already a member
         next
       end
     end

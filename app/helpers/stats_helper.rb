@@ -191,7 +191,8 @@ Dandelion::App.helpers do
         description: sentry_span_keyword_value(snippet, 'description')
       }
     end
-  rescue StandardError
+  rescue StandardError => e
+    ErrorReporting.capture_exception(e, context: { file: file_path })
     []
   end
 
@@ -377,7 +378,8 @@ Dandelion::App.helpers do
       source_code: data.dig('repository', 'url')&.sub(/\Agit\+/, '')&.sub(%r{\A(git|ssh)://(git@)?}, 'https://')&.sub(/\.git\z/, ''),
       info: data['description']&.split('.')&.first
     }
-  rescue StandardError
+  rescue StandardError => e
+    ErrorReporting.capture_exception(e, context: { package: name })
     { name: name, version: version, source: 'npm' }
   end
 
@@ -385,7 +387,7 @@ Dandelion::App.helpers do
   def fetch_npm_weekly_downloads(name)
     response = Faraday.get("https://api.npmjs.org/downloads/point/last-week/#{name.gsub('/', '%2F')}")
     JSON.parse(response.body)['downloads'] if response.status == 200
-  rescue StandardError
+  rescue Faraday::Error, JSON::ParserError
     nil
   end
 
@@ -421,7 +423,7 @@ Dandelion::App.helpers do
     return nil unless response.status == 200
 
     JSON.parse(response.body).reject { |entry| entry['prerelease'] }
-  rescue StandardError
+  rescue Faraday::Error, JSON::ParserError
     nil
   end
 
