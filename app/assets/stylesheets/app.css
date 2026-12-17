@@ -1298,7 +1298,8 @@ p.action a {
 
 /* The sidebar's menus that open to its right (notifications, messages, and groups while minified) start clear of its
    edge rather than at their link's, which the sidebar's side padding (.sidebar .nav) keeps short of it */
-.sidebar .dropend > .dropdown-menu.show {
+.sidebar .dropend > .dropdown-menu.show,
+.page-sidebar-minified .sidebar .sidebar-bottom .dropdown-menu.show {
   margin-left: var(--space-xs) !important;
 }
 

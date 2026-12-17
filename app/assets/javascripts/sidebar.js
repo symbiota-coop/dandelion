@@ -48,6 +48,13 @@ $(function () {
     } else {
       $groupLinks.removeAttr('data-bs-toggle')
     }
+    // The account menu and More (_nav_bottom.erb) open upwards, but while minified to the right like the groups, their
+    // foot level with their icon. Bootstrap reads the config when it makes the dropdown, so drop any it's made
+    $('#sidebar-account, #sidebar-more').each(function () {
+      const dropdown = bootstrap.Dropdown.getInstance(this)
+      if (dropdown) dropdown.dispose()
+      $(this).attr('data-bs-popper-config', JSON.stringify(sidebarMinified() ? { strategy: 'fixed', placement: 'right-end' } : { strategy: 'fixed' }))
+    })
   }
   syncGroupToggles()
   desktop.addEventListener('change', syncGroupToggles)
