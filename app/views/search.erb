@@ -1,8 +1,8 @@
 <form action="/search" id="search-form">
   <%# Each tab's own listing, with its filters, for the same words. People have no listing, so their tab keeps the line, hidden, and the tabs don't move as you switch %>
-  <%# Someone signed in has the words split among the listing's fields (POST /search/precise) %>
-  <% precise_url = precise_search_url(@type, { 'q' => @q.to_s }) %>
-  <% split_precise = current_account && SearchQuerySplitter::FIELDS.key?(@type) && @q.present? %>
+  <%# Someone signed in has the words split among the listing's fields (POST /search/precise), or, where this search split them already (@split), the listing has them %>
+  <% precise_url = precise_search_url(@type, @split ? split_listing_params(@split) : { 'q' => @q.to_s }) %>
+  <% split_precise = current_account && !@split && SearchQuerySplitter::FIELDS.key?(@type) && @q.present? %>
   <%= partial :search_input, locals: { q: @q, input_class: 'mb-1' } %>
   <p class="mb-3">
     <% if precise_url %>
@@ -42,6 +42,17 @@
     </ul>
     <%= will_paginate @accounts, page_links: false, renderer: WillPaginate::ViewHelpers::BootstrapRenderer %>
   <% when 'events' %>
+    <% if @split %>
+      <%# What the words were split into (split_events_search), and the search for all of them %>
+      <% whole_url = "/search?#{Rack::Utils.build_query(type: 'events', q: @q, whole: 1)}" %>
+      <p class="mt-4 mb-0" id="search-split">
+        <% if @split['q'].length >= 3 %>
+          <%= t('.split_html', q: @split['q'], filters: split_filters_text(@split), url: whole_url) %>
+        <% else %>
+          <%= t('.split_all_html', filters: split_filters_text(@split), url: whole_url) %>
+        <% end %>
+      </p>
+    <% end %>
     <div class="mt-4">
       <%= partial 'events/blocks', locals: { events: @events } %>
     </div>

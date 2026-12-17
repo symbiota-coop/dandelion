@@ -106,11 +106,85 @@ Dandelion::App.helpers do
     results
   end
 
+  # The words split among the listing's fields (SearchQuerySplitter) for someone signed in: the answer kept for them, or
+  # a new one while the account is within its limit, as each costs an OpenRouter request. Nil when they can't be split
+  def split_search(q, type)
+    return unless current_account
+
+    today = Time.zone.today
+    SearchQuerySplitter.cached(q, type: type, today: today) ||
+      (SearchQuerySplitter.split(q, type: type, today: today) if AccountLimit.allow?(:precise_search, current_account))
+  end
+
+  # /search's events for someone signed in, when the words name a place, dates or online or in person: those narrow the
+  # events and the rest of the words are searched for among them ('yoga in devon' is yoga among the events in Devon).
+  # One word is a topic or a name, so isn't split. Sets @split to what was applied, which the page shows
+  def split_events_search(q)
+    return if params[:whole] || !q.is_a?(String) || q.split.length < 2 || q.length > 200
+    return unless (fields = split_search(q, 'events'))
+
+    @split = { 'q' => fields['q'] }
+    # The dates go into the search's own start_time range, which Atlas filters both its text and vector searches on
+    from = parse_date(fields['from'])
+    to = parse_date(fields['to'])
+    start_time = { '$gte' => [from&.in_time_zone, 1.week.ago].compact.max }
+    start_time['$lt'] = (to + 1).in_time_zone if to
+    @split['from'] = from if from
+    @split['to'] = to if to
+    # The place and online or in person aren't in the Atlas indexes, so go in an $and, which Searchable matches after the
+    # search: there are few enough events that its top results hold those near anywhere
+    conditions = []
+    if fields['near'] && (bounding_box = Location.bounds_for(fields['near']))
+      conditions << { coordinates: { '$geoWithin' => { '$box' => bounding_box } } }
+      @split['near'] = fields['near']
+    end
+    if fields['online']
+      conditions << { location: 'Online' }
+      @split['online'] = true
+    elsif fields['in_person']
+      conditions << { location: { '$ne' => 'Online' } }
+      @split['in_person'] = true
+    end
+    return @split = nil if @split.keys == ['q']
+
+    scope = Event.live.publicly_visible.browsable.and(start_time: start_time)
+    scope = scope.and('$and' => conditions) if conditions.any?
+    scope
+  end
+
+  # What split_events_search applied besides the words, for the line above the results: near devon, from Sat 9th Jan
+  # to Mon 11th Jan, online
+  def split_filters_text(split)
+    from = split['from']&.to_s(:short_no_year)
+    to = split['to']&.to_s(:short_no_year)
+    filters = []
+    filters << t('helpers.search_helper.split_near', place: split['near']) if split['near']
+    filters << if from && to
+                 from == to ? t('helpers.search_helper.split_on', date: from) : t('helpers.search_helper.split_from_to', from: from, to: to)
+               elsif from
+                 t('helpers.search_helper.split_from', date: from)
+               elsif to
+                 t('helpers.search_helper.split_to', date: to)
+               end
+    filters << t('helpers.search_helper.split_online') if split['online']
+    filters << t('helpers.search_helper.split_in_person') if split['in_person']
+    filters.compact.join(', ')
+  end
+
+  # The events listing's params for what split_events_search applied, for the precise search options link
+  def split_listing_params(split)
+    split.transform_values { |value| value == true ? '1' : (value.respond_to?(:iso8601) ? value.iso8601 : value) }
+  end
+
   def perform_full_search(q, model_class)
     config = search_type_config[model_class]
     return unless config
 
     scope = model_class.search_scope
+    if model_class == Event && (split_scope = split_events_search(q))
+      scope = split_scope
+      q = @split['q']
+    end
     prefix = search_prefix(model_class)
     var_name = "@#{model_to_search_type(model_class)}"
 
@@ -121,8 +195,18 @@ Dandelion::App.helpers do
     end
 
     pipeline_metadata = {}
-    results = model_class.search(q, scope, limit: 100, build_records: true, phrase_boost: 1.5, fuzzy_text: true, vector_weight: 0.5,
-                                 pipeline_metadata: pipeline_metadata)
+    results = if @split && q.length < 3
+                # Nothing left to search for but the place or dates ('events in devon'): those events, soonest first
+                scope.order('start_time asc').limit(100).to_a
+              else
+                # Narrowed by a place or online or in person, which Atlas matches after taking its top results (twice the
+                # limit from each of its text and vector searches), so more of them: 'yoga' is in 247 of the ~1000 events
+                # searched (Dec 2026), and its top 200 missed some in Devon. 250 is the most whose vector search's
+                # candidates (20 times its results) Atlas allows, 10,000
+                limit = @split ? 250 : 100
+                model_class.search(q, scope, limit: limit, build_records: true, phrase_boost: 1.5, fuzzy_text: true, vector_weight: 0.5,
+                                             pipeline_metadata: pipeline_metadata)
+              end
     @search_pipeline = pipeline_metadata[:pipeline]
 
     results = results.uniq { |e| [e.name, e.location] } if model_class == Event

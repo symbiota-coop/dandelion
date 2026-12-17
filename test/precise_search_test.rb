@@ -25,17 +25,24 @@ class PreciseSearchTest < ActiveSupport::TestCase
     { 'q' => 'yoga', 'near' => 'devon', 'from' => nil, 'to' => nil, 'online' => false, 'in_person' => false }
   end
 
-  test "someone signed in has the words of their search split among the events listing's fields" do
+  test "someone signed in has the words of their search split among the private sessions listing's fields" do
     covers_route 'POST /search/precise'
     sign_in(FactoryBot.create(:account))
-    calls = stub_chat(yoga_in_devon) do
-      visit '/search?q=yoga+in+devon&type=events'
+    answer = { 'q' => 'massage', 'near' => 'Lisbon', 'online' => false, 'in_person' => false }
+    calls = stub_chat(answer) do
+      visit '/search?q=massage+in+Lisbon&type=private_sessions'
       click_link 'See precise search options'
-      assert page.has_field?('near', with: 'devon')
-      within('#events-search-form') { assert page.has_field?('q', with: 'yoga') }
+      assert page.has_field?('near', with: 'Lisbon')
+      assert page.has_field?('private-sessions-search-q', with: 'massage')
     end
     assert_equal 1, calls.length
-    assert_includes calls[0][:prompt], 'Search: yoga in devon'
+    assert_includes calls[0][:prompt], 'Search: massage in Lisbon'
+    assert_equal %w[q near online in_person], calls[0][:options][:schema][:required]
+  end
+
+  test 'the prompt gives the AI today, so it can find dates in the words' do
+    sign_in_with_rack(FactoryBot.create(:account))
+    calls = stub_chat(yoga_in_devon) { post '/search/precise', type: 'events', q: 'yoga in devon this weekend' }
     assert_match(/Today is \w+day \d{4}-\d\d-\d\d/, calls[0][:prompt])
     assert_equal %w[q near from to online in_person], calls[0][:options][:schema][:required]
   end
@@ -154,5 +161,100 @@ class PreciseSearchTest < ActiveSupport::TestCase
       assert_equal 400, last_response.status
     end
     assert_empty calls
+  end
+
+  # Devon's box, as geocoding would give it, and a point in it
+  DEVON = [[-4.7, 50.2], [-2.9, 51.25]].freeze
+  IN_DEVON = [-3.5, 50.7].freeze
+
+  # An event at coordinates (Gamla Stan, where test geocoding puts every place, unless given)
+  def event_at(name, coordinates: nil, **attrs)
+    create_event(name: name, prices: [0], **attrs).tap { |event| event.set(coordinates: coordinates) if coordinates }
+  end
+
+  test "someone signed in searching events with a place has the rest of the words searched for among the place's events" do
+    covers_route 'GET /search'
+    event_at('Yoga by the sea', coordinates: IN_DEVON)
+    event_at('Yoga in the old town')
+    event_at('Dance by the sea', coordinates: IN_DEVON)
+    sign_in(FactoryBot.create(:account))
+    calls = Location.stub(:bounds_for, ->(place) { place == 'devon' ? DEVON : nil }) do
+      stub_chat(yoga_in_devon) do
+        visit '/search?q=yoga+in+devon&type=events'
+        assert page.has_selector?('#search-split', text: 'Events matching yoga, near devon.')
+        assert page.has_content?('Yoga by the sea')
+        assert page.has_no_content?('Yoga in the old town')
+        assert page.has_no_content?('Dance by the sea')
+        assert page.has_link?('See precise search options', href: '/events?search=1&q=yoga&near=devon')
+
+        click_link 'Search for all the words instead'
+        assert page.has_field?('q', with: 'yoga in devon')
+        assert page.has_no_selector?('#search-split')
+      end
+    end
+    assert_equal 1, calls.length
+  end
+
+  test 'the dates and online or in person the words name narrow the events searched' do
+    covers_route 'GET /search'
+    weekend = Time.zone.today + 30
+    event_at('Breathwork online', location: 'Online', start_time: weekend.in_time_zone + 10.hours, end_time: weekend.in_time_zone + 11.hours)
+    event_at('Breathwork online later', location: 'Online', start_time: (weekend + 10).in_time_zone + 10.hours, end_time: (weekend + 10).in_time_zone + 11.hours)
+    event_at('Breathwork in person', start_time: weekend.in_time_zone + 10.hours, end_time: weekend.in_time_zone + 11.hours)
+    answer = { 'q' => 'breathwork', 'near' => nil, 'from' => weekend.iso8601, 'to' => (weekend + 1).iso8601, 'online' => true, 'in_person' => false }
+    sign_in(FactoryBot.create(:account))
+    stub_chat(answer) do
+      visit '/search?q=online+breathwork+that+weekend&type=events'
+      assert page.has_selector?('#search-split', text: "Events matching breathwork, from #{weekend.to_s(:short_no_year)} to #{(weekend + 1).to_s(:short_no_year)}, online.")
+      assert page.has_content?('Breathwork online')
+      assert page.has_no_content?('Breathwork online later')
+      assert page.has_no_content?('Breathwork in person')
+    end
+  end
+
+  test 'words that name only a place list the events there, soonest first' do
+    covers_route 'GET /search'
+    event_at('Later by the sea', coordinates: IN_DEVON, start_time: 40.days.from_now, end_time: 41.days.from_now)
+    event_at('Sooner by the sea', coordinates: IN_DEVON, start_time: 35.days.from_now, end_time: 36.days.from_now)
+    event_at('In the old town')
+    sign_in(FactoryBot.create(:account))
+    Location.stub(:bounds_for, DEVON) do
+      stub_chat(yoga_in_devon.merge('q' => '')) do
+        visit '/search?q=events+in+devon&type=events'
+        assert page.has_selector?('#search-split', text: 'All events near devon.')
+        assert page.has_content?('Sooner by the sea')
+        assert page.has_no_content?('In the old town')
+        assert_operator page.text.index('Sooner by the sea'), :<, page.text.index('Later by the sea')
+      end
+    end
+  end
+
+  test "the words aren't split for someone signed out, for one word, or when the AI gives nothing but the words" do
+    event_at('Yoga in devon')
+    calls = stub_chat(yoga_in_devon.merge('near' => nil)) do
+      visit '/search?q=yoga+in+devon&type=events'
+      assert page.has_content?('Yoga in devon')
+
+      sign_in(FactoryBot.create(:account))
+      visit '/search?q=yoga&type=events'
+      assert page.has_content?('Yoga in devon')
+
+      visit '/search?q=yoga+in+devon&type=events'
+      assert page.has_content?('Yoga in devon')
+      assert page.has_no_selector?('#search-split')
+      # Not split, so the link splits them when clicked
+      assert page.has_selector?('a[data-method="post"]', text: 'See precise search options')
+    end
+    assert_equal 1, calls.length
+  end
+
+  test 'a search whose words the AI fails to split searches for all of them' do
+    event_at('Yoga in devon')
+    sign_in(FactoryBot.create(:account))
+    stub_chat(Faraday::TimeoutError) do
+      visit '/search?q=yoga+in+devon&type=events'
+      assert page.has_content?('Yoga in devon')
+      assert page.has_no_selector?('#search-split')
+    end
   end
 end

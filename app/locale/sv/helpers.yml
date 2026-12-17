@@ -1,6 +1,13 @@
 sv:
   helpers:
     search_helper:
+      split_near: nära %{place}
+      split_from_to: "%{from}–%{to}"
+      split_from: från %{date}
+      split_to: till och med %{date}
+      split_on: den %{date}
+      split_online: online
+      split_in_person: på plats
       followers:
         one: 1 följare
         other: "%{count} följare"

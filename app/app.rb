@@ -431,10 +431,7 @@ module Dandelion
       q = params[:q]
       halt 400 unless SearchQuerySplitter::FIELDS.key?(type) && q.is_a?(String) && q.strip.present? && q.length <= 200
 
-      today = Time.zone.today
-      fields = SearchQuerySplitter.cached(q, type: type, today: today)
-      fields ||= SearchQuerySplitter.split(q, type: type, today: today) if AccountLimit.allow?(:precise_search, current_account)
-      redirect precise_search_url(type, fields || { 'q' => q })
+      redirect precise_search_url(type, split_search(q, type) || { 'q' => q })
     end
 
     # The same link opened in a new tab, which a browser asks for with a GET: all the words, as a GET doesn't ask the AI

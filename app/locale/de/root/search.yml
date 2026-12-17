@@ -5,3 +5,5 @@ de:
       precise_html: Genaue Suchoptionen ansehen &rarr;
       people: Personen
       private_sessions: Einzelsitzungen
+      split_html: Veranstaltungen zu <strong>%{q}</strong>, %{filters}. <a href="%{url}">Stattdessen nach allen Wörtern suchen</a>
+      split_all_html: Alle Veranstaltungen %{filters}. <a href="%{url}">Stattdessen nach allen Wörtern suchen</a>

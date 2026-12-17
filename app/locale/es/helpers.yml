@@ -1,6 +1,13 @@
 es:
   helpers:
     search_helper:
+      split_near: cerca de %{place}
+      split_from_to: del %{from} al %{to}
+      split_from: desde el %{date}
+      split_to: hasta el %{date}
+      split_on: el %{date}
+      split_online: en línea
+      split_in_person: presenciales
       followers:
         one: 1 seguidor
         other: "%{count} seguidores"
