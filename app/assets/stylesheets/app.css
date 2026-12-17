@@ -2563,6 +2563,11 @@ a.ui-menu-item-wrapper:hover {
   margin-bottom: var(--space-base);
 }
 
+/* Links under a search field and what follows it, as wide as the field so they start at its left edge */
+.search-input-links {
+  max-width: 32.5rem;
+}
+
 /* A bi-x icon, centred in its circle by flex rather than by the font's line height */
 .search-close {
   position: absolute;

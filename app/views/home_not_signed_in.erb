@@ -1,9 +1,9 @@
 <style>
   #content { padding-left: 0; padding-right: 0; padding-top: 0; }
 
-  /* Popular locations wrap at about the width their first ten take, rather than the page's, once the rest are shown */
+  /* Popular locations are as wide as the search field above them, and start at its left edge, as do the links under them */
   .home-popular-locations {
-    max-width: 46rem;
+    max-width: 32.5rem;
   }
 
   .typewriter {
@@ -117,14 +117,15 @@
 
 <div class="px-4">
   <div class="mt-lg-5">
-    <%= partial :'events/popular_locations', locals: { container_class: 'text-center mx-auto home-popular-locations' } %>
-
     <%# The search at the top of /search, for events %>
     <form action="/search">
-      <%= partial :search_input, locals: { input_class: 'mb-1 mx-auto', clear: false, placeholder: t('.search_placeholder') } %>
+      <%= partial :search_input, locals: { input_class: 'mb-2 mx-auto', clear: false, placeholder: t('.search_placeholder') } %>
       <input type="hidden" name="type" value="events">
-      <p class="mb-3 text-center"><a href="/events"><%= t('.precise') %></a> &middot; <a href="/events?display=map&search=1"><%= t('.map_view') %></a></p>
     </form>
+
+    <%= partial :'events/popular_locations', locals: { container_class: 'mb-1 mx-auto home-popular-locations' } %>
+
+    <p class="mb-3 mx-auto search-input-links"><a href="/events"><%= t('.precise') %></a> &middot; <a href="/events?display=map&search=1"><%= t('.map_view') %></a></p>
 
     <div data-with-placeholder data-pagelet-url="/events?home=1&images=1&order=trending">
       <%= partial :'events/blocks_placeholder' %>
