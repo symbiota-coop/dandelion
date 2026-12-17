@@ -38,11 +38,17 @@ $(function () {
   // Fixed, so the menu isn't clipped by the sidebar's scroll container
   $groupLinks.attr('data-bs-popper-config', '{"strategy":"fixed"}')
 
+  // Shut before it's disposed, as disposing leaves an open menu on the page with nothing to shut it (toggling the
+  // sidebar's size would otherwise leave a group's menu floating beside the expanded sidebar)
+  function disposeDropdown (el) {
+    const dropdown = bootstrap.Dropdown.getInstance(el)
+    if (!dropdown) return
+    dropdown.hide()
+    dropdown.dispose()
+  }
+
   function syncGroupToggles () {
-    $groupLinks.each(function () {
-      const dropdown = bootstrap.Dropdown.getInstance(this)
-      if (dropdown) dropdown.dispose()
-    })
+    $groupLinks.each(function () { disposeDropdown(this) })
     if (sidebarMinified()) {
       $groupLinks.attr('data-bs-toggle', 'dropdown')
     } else {
@@ -51,8 +57,7 @@ $(function () {
     // The account menu and More (_nav_bottom.erb) open upwards, but while minified to the right like the groups, their
     // foot level with their icon. Bootstrap reads the config when it makes the dropdown, so drop any it's made
     $('#sidebar-account, #sidebar-more').each(function () {
-      const dropdown = bootstrap.Dropdown.getInstance(this)
-      if (dropdown) dropdown.dispose()
+      disposeDropdown(this)
       $(this).attr('data-bs-popper-config', JSON.stringify(sidebarMinified() ? { strategy: 'fixed', placement: 'right-end' } : { strategy: 'fixed' }))
     })
   }
