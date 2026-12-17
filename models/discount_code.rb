@@ -20,10 +20,10 @@ class DiscountCode
   before_validation do
     errors.add(:percentage_discount, I18n.t('models.discount_code.percentage_discount_or_fixed_discount_must_be_present')) if !percentage_discount && !fixed_discount_amount
     errors.add(:percentage_discount, I18n.t('models.discount_code.percentage_discount_cannot_be_present_if_there_is_a')) if percentage_discount && fixed_discount_amount
-    errors.add(:percentage_discount, I18n.t('models.discount_code.percentage_discount_must_be_positive')) if percentage_discount && percentage_discount <= 0
+    errors.add(:percentage_discount, :not_positive) if percentage_discount && percentage_discount <= 0
     errors.add(:percentage_discount, I18n.t('models.discount_code.percentage_discount_must_be_less_or_equal_to_100')) if percentage_discount && percentage_discount > 100
     errors.add(:fixed_discount_currency, I18n.t('models.discount_code.fixed_discount_currency_must_be_present_if_there_is_a')) if fixed_discount_amount && !fixed_discount_currency
-    errors.add(:fixed_discount_amount, I18n.t('models.discount_code.fixed_discount_amount_must_be_positive')) if fixed_discount_amount && fixed_discount_amount <= 0
+    errors.add(:fixed_discount_amount, :not_positive) if fixed_discount_amount && fixed_discount_amount <= 0
     errors.add(:maximum_uses, I18n.t('models.discount_code.maximum_uses_must_be_at_least_1_or_blank')) if maximum_uses && maximum_uses < 1
   end
 

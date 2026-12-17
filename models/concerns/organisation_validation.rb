@@ -30,12 +30,12 @@ module OrganisationValidation
       end
       errors.add(:mailgun_domain, I18n.t('models.organisation_validation.errors.mailgun_domain_must_not_be_a_sandbox_domain')) if mailgun_domain && mailgun_domain.starts_with?('sandbox') && mailgun_domain.ends_with?('mailgun.org')
 
-      errors.add(:mailgun_domain, I18n.t('models.organisation_validation.errors.mailgun_domain_must_be_provided_if_other_mailgun')) if (mailgun_api_key || mailgun_region) && !mailgun_domain
-      errors.add(:mailgun_api_key, I18n.t('models.organisation_validation.errors.mailgun_api_key_must_be_provided_if_other_mailgun')) if (mailgun_domain || mailgun_region) && !mailgun_api_key
-      errors.add(:mailgun_region, I18n.t('models.organisation_validation.errors.mailgun_region_must_be_provided_if_other_mailgun')) if (mailgun_domain || mailgun_api_key) && !mailgun_region
+      errors.add(:mailgun_domain, :mailgun_incomplete) if (mailgun_api_key || mailgun_region) && !mailgun_domain
+      errors.add(:mailgun_api_key, :mailgun_incomplete) if (mailgun_domain || mailgun_region) && !mailgun_api_key
+      errors.add(:mailgun_region, :mailgun_incomplete) if (mailgun_domain || mailgun_api_key) && !mailgun_region
 
-      errors.add(:event_image_required_width, I18n.t('models.organisation_validation.errors.event_image_required_width_must_be_greater_than_0')) if event_image_required_width && event_image_required_width <= 0
-      errors.add(:event_image_required_height, I18n.t('models.organisation_validation.errors.event_image_required_height_must_be_greater_than_0')) if event_image_required_height && event_image_required_height <= 0
+      errors.add(:event_image_required_width, :greater_than, count: 0) if event_image_required_width && event_image_required_width <= 0
+      errors.add(:event_image_required_height, :greater_than, count: 0) if event_image_required_height && event_image_required_height <= 0
 
       self.referrer_id = nil if referrer_id && account_id && referrer_id == account_id
       self.referred_at = Time.now if referrer_id && referrer_id_changed?
@@ -51,7 +51,7 @@ module OrganisationValidation
         if theme_color_normalized.match?(/\A#[0-9A-Fa-f]{6}\z/)
           self.theme_color = theme_color_normalized
         else
-          errors.add(:theme_color, I18n.t('models.organisation_validation.errors.theme_color_must_be_a_valid_hex_color'))
+          errors.add(:theme_color, :hex_color)
         end
       end
 
@@ -60,7 +60,7 @@ module OrganisationValidation
           self.image_width_unmagic = image.width
           self.image_height_unmagic = image.height
         rescue StandardError, Dragonfly::Shell::CommandFailed
-          errors.add(:image, I18n.t('models.organisation_validation.errors.image_is_not_supported_or_corrupted'))
+          errors.add(:image, :image_unsupported)
         end
       end
     end

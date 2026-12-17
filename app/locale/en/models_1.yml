@@ -21,9 +21,6 @@ en:
       accepted_subject: You've been accepted to %{activity_name}
     cohostship:
       organisation_is_already_the_host: is already the host
-      image_must_be_at_least_992px_wide: must be at least 992px wide
-      image_must_be_more_wide_than_high: must be more wide than high
-      image_is_not_supported_or_corrupted: is not supported or corrupted
     comment:
       description:
         commented_on_application_html: "<strong>%{name}</strong> commented on <strong>%{owner}</strong>'s application"
@@ -36,10 +33,8 @@ en:
     discount_code:
       percentage_discount_or_fixed_discount_must_be_present: or fixed discount must be present
       percentage_discount_cannot_be_present_if_there_is_a: cannot be present if there is a fixed discount
-      percentage_discount_must_be_positive: must be positive
       percentage_discount_must_be_less_or_equal_to_100: must be less or equal to 100%
       fixed_discount_currency_must_be_present_if_there_is_a: must be present if there is a fixed discount amount
-      fixed_discount_amount_must_be_positive: must be positive
       maximum_uses_must_be_at_least_1_or_blank: must be at least 1, or blank for unlimited uses
     donation:
       amount_minimum_is_0_01: minimum is 0.01
@@ -63,16 +58,11 @@ en:
     event_session:
       start_time_must_be_after_event_start_time: must be after event start time
       end_time_must_be_before_event_end_time: must be before event end time
-      end_time_must_be_after_the_start_time: must be after the start time
     follow:
       followee_cannot_be_the_same_as_follower: cannot be the same as follower
     gathering:
-      fixed_threshold_cannot_be_negative: cannot be negative
-      member_limit_must_be_positive: must be positive
       stripe_sk_must_start_with_sk: must start with sk_
       stripe_pk_must_start_with_pk: must start with pk_
-      stripe_sk_must_be_present_if_stripe_public_key: must be present if Stripe public key is present
-      image_is_not_supported_or_corrupted: is not supported or corrupted
       welcome_email_default: "<p>Hi %recipient.firstname%,</p>\n\n<p>You're now a member of [gathering_name] on Dandelion.</p>\n\n<p>\n  [sign_in_details]\n</p>"
       filter_payment: Payment
       filter_paid_something: Paid something
@@ -108,7 +98,6 @@ en:
       finish_setting_up_html: "<a href=\"%{url}\">Click here to finish setting up your account and get involved with the co-creation!</a>"
       shared_with_admins: The gathering's admins
       shared_with_members: Everyone in the gathering
-      gathering_is_full: is full
       welcome_subject: You're now a member of %{gathering_name}
     message:
       messenger_is_not_able_to_message: is not able to message
@@ -198,8 +187,6 @@ en:
         transport: "Transport"
         food: "Food"
         extra: "Extras"
-    optionship:
-      option_is_full: is full
     order:
       receipt_title: DONATION RECEIPT
       receipt_no: Receipt no.
@@ -239,7 +226,6 @@ en:
       event_must_belong_to_the_same_organisation: must belong to the same organisation
       link_params_cannot_contain_spaces: cannot contain spaces
       cannot_contain_a_link_token_link_token: cannot contain a link token (link_token= or sign_in_token=)
-      to_option_is_invalid: is invalid
       base_this_mail_cannot_be_duplicated_because_its: This mail cannot be duplicated because its ticket group no longer exists.
       base_this_mail_cannot_be_duplicated_because_its_x: This mail cannot be duplicated because its ticket type no longer exists.
       firstname_fallback: there
@@ -250,15 +236,11 @@ en:
 
         View the message ''%{subject}'' at %{url}'
     pmail_link:
-      url_is_invalid: is invalid
       url_cannot_contain_a_link_token: cannot contain a link token
     private_session_vouch:
       own_session: "can't vouch for their own session"
     private_session:
       duration_or_range_must_be_more_than_0_minutes: must be more than 0 minutes
-      price_or_range_must_not_be_below_0: must not be below 0
-      duration_or_range_must_go_from_the_lower_to_the: must go from the lower to the higher number
-      price_or_range_must_go_from_the_lower_to_the: must go from the lower to the higher number
       duration_or_range_must_give_the_lower_number_of_a: must give the lower number of a range
       price_or_range_must_give_both_ends_of_a_range: must give both ends of a range
       price_or_range_must_be_a_price_or_a_range: must be a price or a range, not both
@@ -273,31 +255,17 @@ en:
       title: "%{name}'s %{rota} shift"
       title_not_needed: "%{rota} shift (not needed)"
       account_must_be_a_member_of_the_same: must be a member of the same gathering
-    tactivity:
-      space_must_belong_to_the_same_timetable: must belong to the same timetable
-      tslot_must_belong_to_the_same_timetable: must belong to the same timetable
     ticket:
       price_must_be_a_number: must be a number
       price_is_too_low: is too low
-      ticket_type_is_full: is full
       ticket_type_is_not_available_as_sales_have_ended: is not available as sales have ended
       ticket_type_is_not_available_to_someone_donating_this: is not available to someone donating this amount
       email_error: '- %{error}'
-    ticket_group:
-      event_cannot_be_changed: cannot be changed
-      capacity_must_not_be_0: must not be < 0
     ticket_type:
       slots_add_on: 0 places (add-on, not counted towards capacity)
       slots_standard: 1 place (standard)
       slots_couple: 2 places (couple)
-      event_cannot_be_changed: cannot be changed
-      range_min_must_not_be_0: must not be < 0
-      range_max_must_not_be_0: must not be < 0
       range_max_must_be_range_min: must be > range min
-      price_must_not_be_0: must not be < 0
-      quantity_must_not_be_0: must not be < 0
-      max_quantity_per_transaction_must_not_be_0: must not be < 0
-      slots_must_not_be_0: must not be < 0
     ticket_type_waitship:
       base_ticket_type_waitlists_are_not_enabled_for: Ticket type waitlists are not enabled for this event.
       base_sales_are_closed_for_this_ticket: Sales are closed for this ticket.

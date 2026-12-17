@@ -15,7 +15,7 @@ class EventSession
   before_validation do
     errors.add(:start_time, I18n.t('models.event_session.start_time_must_be_after_event_start_time')) if event && start_time && start_time < event.start_time
     errors.add(:end_time, I18n.t('models.event_session.end_time_must_be_before_event_end_time')) if event && end_time && end_time > event.end_time
-    errors.add(:end_time, I18n.t('models.event_session.end_time_must_be_after_the_start_time')) if end_time && start_time && end_time <= start_time
+    errors.add(:end_time, :before_start_time) if end_time && start_time && end_time <= start_time
   end
 
   def name

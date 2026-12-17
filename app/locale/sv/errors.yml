@@ -1,0 +1,40 @@
+# Validation messages that errors.add(:field, :name) gives: errors.messages.<name> for any model, or
+# mongoid.errors.models.<model>.<name> for one (ActiveModel looks there first), rather than a key per message
+# A language whose words agree with the field (gender, number) can say it for one: errors.attributes.<field>.<name>,
+# or mongoid.errors.models.<model>.attributes.<field>.<name>
+sv:
+  errors:
+    messages:
+      before_start_time: måste vara efter starttiden
+      full: är full
+      hex_color: 'måste vara en giltig hex-färg (t.ex. #ABCDEF)'
+      image_format: måste vara en %{formats}-bild
+      image_not_landscape: måste vara bredare än den är hög
+      image_too_large: måste vara mindre än 20 MB
+      image_too_narrow: måste vara minst 992 px bred
+      image_unsupported: stöds inte eller är skadad
+      negative: får inte vara negativt
+      not_an_image: måste vara en bild
+      not_positive: måste vara positivt
+      required_with_stripe_pk: måste anges om Stripe-publik nyckel är angiven
+      tax_rate_id: måste börja med txr_
+      unchangeable: kan inte ändras
+    attributes:
+      percentage_discount:
+        not_positive: måste vara positiv
+      url:
+        invalid: är ogiltig
+  mongoid:
+    errors:
+      models:
+        event:
+          has_orders: kan inte ändras eftersom evenemanget har beställningar
+          locked_setting: "– du kan inte ändra den här inställningen"
+          other_organisation: måste tillhöra den här organisationen
+        organisation:
+          gocardless_webhook_secret_required: kräver GoCardless-webhookhemlighet
+          mailgun_incomplete: måste anges om andra Mailgun-uppgifter har angetts
+        private_session:
+          range_order: måste gå från det lägre till det högre talet
+        tactivity:
+          other_timetable: måste tillhöra samma schema

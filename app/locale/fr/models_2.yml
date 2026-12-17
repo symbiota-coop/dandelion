@@ -31,7 +31,6 @@ fr:
         phone_must_start_with_the_country_code: "doit commencer par l'indicatif du pays, avec le + (+33 pour la France)"
         bio_cannot_contain_links_yet_as_an: "ne peut pas encore contenir de liens, par mesure anti-spam : utilisez d'abord Dandelion pendant un certain temps  !"
         name_must_not_contain_digits: "ne doit pas contenir de chiffres"
-        date_of_birth_is_invalid: "n'est pas valide"
     email_fields:
       ticket_or_tickets:
         one: "Billet"
@@ -46,14 +45,6 @@ fr:
       hints:
         feedback_hours_after: "Nombre d'heures après la fin de l'événement pour envoyer l'e-mail de demande d'avis (maximum : %{max}, soit 30 jours). Laissez vide pour l'envoyer à la fin de l'événement."
         update_activity_events: "S'applique à %{fields}"
-    event_page_image:
-      errors:
-        page_image_format_not_allowed: "doit être une image %{formats}"
-        page_image_must_be_smaller_than_20_mb: "doit faire moins de 20 Mo"
-        page_image_must_be_an_image: "doit être une image"
-        page_image_must_be_at_least_992px_wide: "doit faire au moins 992 px de large"
-        page_image_must_be_more_wide_than_high: "doit être plus large que haute"
-        page_image_is_not_supported_or_corrupted: "n'est pas prise en charge ou est corrompue"
     event_validation:
       errors:
         name_duplicate_event: "n'est pas valide : un événement avec ce titre et cette heure de début existe déjà pour cette organisation"
@@ -62,38 +53,22 @@ fr:
         profit_share_too_large: "avec les autres parts de bénéfices, ne doit pas dépasser %{percentage}%"
         image_required_width: "doit faire %{width} px de large"
         image_required_height: "doit faire %{height} px de haut"
-        activity_must_belong_to_this_organisation: "doit appartenir à cette organisation"
-        local_group_must_belong_to_this_organisation: "doit appartenir à cette organisation"
         organisation_you_don_t_have_permission_to: "- vous n'avez pas la permission de créer des événements pour cette organisation"
         activity_you_don_t_have_permission_to: "- vous n'avez pas la permission de créer des événements pour cette activité"
         local_group_you_don_t_have_permission_to: "- vous n'avez pas la permission de créer des événements pour ce groupe local"
         update_activity_events_you_don_t_have_permission_to: "- vous n'avez pas la permission de mettre à jour tous les événements de cette activité"
-        attr_you_cannot_change_this_setting: "- vous ne pouvez pas modifier ce paramètre"
         revenue_share_to_revenue_sharer_must_be_present_if_a_revenue: "doit être renseigné si un partenaire de partage des revenus est défini"
         organiser_or_revenue_sharer_must_be_set: "ou le partenaire de partage des revenus doit être défini"
-        organisation_cannot_be_changed: "ne peut pas être modifiée"
-        account_cannot_be_changed: "ne peut pas être modifié"
-        revenue_sharer_cannot_be_changed_as_the_event: "ne peut pas être modifié car l'événement a des commandes"
-        revenue_share_to_revenue_sharer_cannot_be_changed_as_the_event: "ne peut pas être modifiée car l'événement a des commandes"
-        tax_rate_id_must_start_with_txr: "doit commencer par txr_"
-        theme_color_must_be_a_valid_hex_color: "doit être une couleur hexadécimale valide (par ex. #ABCDEF)"
         revenue_sharer_cannot_be_set_if_organiser_is: "ne peut pas être défini si un organisateur est défini"
         revenue_sharer_or_organiser_must_be_set_for: "ou l'organisateur doit être défini pour cette organisation"
         revenue_sharer_is_not_connected_to_this_organisation: "n'est pas lié à cette organisation"
         revenue_share_to_revenue_sharer_must_be_between_0_and_100: "doit être compris entre 0 et 100"
         revenue_share_to_revenue_sharer_can_t_be_0_with_direct: "ne peut pas être 0 avec les paiements directs, car le partenaire de partage des revenus paierait les frais de Stripe sur de l'argent qu'il ne conserve pas"
-        capacity_must_be_greater_than_0: "doit être supérieure à 0"
         suggested_donation_cannot_be_less_than_the_minimum: "ne peut pas être inférieur au don minimum"
         oc_slug_cannot_be_set_until_the_organisation: "ne peut pas être défini tant que l'identifiant Open Collective de l'organisation n'est pas défini"
         gocardless_instalment_count_must_be_between_2_and_24: "doit être compris entre 2 et 24"
-        end_time_must_be_after_the_start_time: "doit être postérieure à l'heure de début"
-        feedback_hours_after_cannot_be_negative: "ne peut pas être négatif"
         profit_share_to_role_must_be_between_0_and_100: "doit être compris entre 0 % et 100 %"
-        k_you_cannot_change_this_setting: "- vous ne pouvez pas modifier ce paramètre"
         gathering_you_don_t_have_permission_to: "- vous n'avez pas la permission d'ajouter des participants à ce rassemblement"
-        image_must_be_at_least_992px_wide: "doit faire au moins 992 px de large"
-        image_must_be_more_wide_than_high: "doit être plus large que haute"
-        image_is_not_supported_or_corrupted: "n'est pas prise en charge ou est corrompue"
     evm_transactions:
       errors:
         evm_address_doesn_t_match_its_checksum_so: "ne correspond pas à sa somme de contrôle, un caractère a peut-être été mal saisi : copiez-la à nouveau depuis votre portefeuille"
@@ -101,25 +76,15 @@ fr:
       privacy_secret: "Sur invitation uniquement"
       privacy_closed: "Les personnes doivent candidater pour rejoindre"
       privacy_open: "Toute personne disposant du lien peut rejoindre"
-    image_with_validation:
-      errors:
-        image_format_not_allowed: "doit être une image %{formats}"
-        image_must_be_smaller_than_20_mb: "doit faire moins de 20 Mo"
-        image_must_be_an_image: "doit être une image"
-        image_is_not_supported_or_corrupted: "n'est pas prise en charge ou est corrompue"
     organisation_payment_methods:
       errors:
-        tax_rate_id_must_start_with_txr: "doit commencer par txr_"
         stripe_sk_must_start_with_sk_live: "doit commencer par sk_live_"
         stripe_pk_must_start_with_pk_live: "doit commencer par pk_live_"
-        stripe_sk_must_be_present_if_stripe_public: "doit être renseignée si la clé publique Stripe est renseignée"
         mollie_api_key_must_start_with_live_or_test: "doit commencer par live_ ou test_"
         mollie_api_key_must_start_with_live: "doit commencer par live_"
         paypal_secret_must_be_present_if_paypal_client: "doit être renseigné si l'ID client PayPal est renseigné"
         paypal_client_id_must_be_present_if_paypal_secret: "doit être renseigné si le secret PayPal est renseigné"
         paypal_sandbox_cannot_be_used_in_production: "ne peut pas être utilisé en production"
-        gocardless_instant_bank_pay_requires_gocardless_webhook_secret: "nécessite le secret de webhook GoCardless"
-        gocardless_instalments_requires_gocardless_webhook_secret: "nécessitent le secret de webhook GoCardless"
         f_must_be_provided_if_other_patreon: "doit être renseigné si d'autres informations Patreon ont été renseignées"
     organisation_validation:
       errors:
@@ -127,20 +92,9 @@ fr:
         mailgun_domain_must_be_a_domain_like_mg: "doit être un domaine comme mg.example.com"
         mailgun_domain_must_be_your_sending_domain_from: "doit être votre domaine d'envoi indiqué sur la page Domains de Mailgun, et non l'adresse de l'API Mailgun"
         mailgun_domain_must_not_be_a_sandbox_domain: "ne doit pas être un domaine bac à sable"
-        mailgun_domain_must_be_provided_if_other_mailgun: "doit être renseigné si d'autres informations Mailgun ont été renseignées"
-        mailgun_api_key_must_be_provided_if_other_mailgun: "doit être renseignée si d'autres informations Mailgun ont été renseignées"
-        mailgun_region_must_be_provided_if_other_mailgun: "doit être renseignée si d'autres informations Mailgun ont été renseignées"
-        event_image_required_width_must_be_greater_than_0: "doit être supérieure à 0"
-        event_image_required_height_must_be_greater_than_0: "doit être supérieure à 0"
-        theme_color_must_be_a_valid_hex_color: "doit être une couleur hexadécimale valide (par ex. #ABCDEF)"
-        image_is_not_supported_or_corrupted: "n'est pas prise en charge ou est corrompue"
     rejects_active_content:
       errors:
         file_type_is_not_allowed: "le type n'est pas autorisé"
-    subgroup:
-      errors:
-        organisation_cannot_be_changed: "ne peut pas être modifiée"
-        account_cannot_be_changed: "ne peut pas être modifié"
     account_notifications:
       activation_subject: "Vous avez activé votre compte Dandelion"
       confirm_email_subject: "Confirmez votre adresse e-mail"

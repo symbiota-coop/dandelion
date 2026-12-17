@@ -87,7 +87,7 @@ class AccountPrivateSessionsTest < ActiveSupport::TestCase
     [{ price: -1 }, { price_min: -10, price_max: 20 }, { price_min: -20, price_max: -10 }].each do |prices|
       private_session = build_private_session(account, **prices)
       refute private_session.save, prices.inspect
-      assert_includes private_session.errors[:price_or_range], 'must not be below 0', prices.inspect
+      assert_includes private_session.errors[:price_or_range], 'cannot be negative', prices.inspect
     end
     assert_equal 0, account.private_sessions.count
 

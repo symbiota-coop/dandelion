@@ -76,7 +76,7 @@ class Ticket
     self.discounted_price = calculate_discounted_price if reprice || percentage_discount_changed? || percentage_discount_monthly_donor_changed?
 
     if new_record? && !complimentary
-      errors.add(:ticket_type, I18n.t('models.ticket.ticket_type_is_full')) if ticket_type && (ticket_type.number_of_tickets_available_in_single_purchase < 1)
+      errors.add(:ticket_type, :full) if ticket_type && (ticket_type.number_of_tickets_available_in_single_purchase < 1)
       errors.add(:ticket_type, I18n.t('models.ticket.ticket_type_is_not_available_as_sales_have_ended')) if (ticket_type && ticket_type.sales_ended?) || (event && event.sales_closed_due_to_event_end?)
       errors.add(:ticket_type, I18n.t('models.ticket.ticket_type_is_not_available_to_someone_donating_this')) if ticket_type&.monthly_donation_too_low?(account)
     end

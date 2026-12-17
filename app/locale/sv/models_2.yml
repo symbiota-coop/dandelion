@@ -31,7 +31,6 @@ sv:
         phone_must_start_with_the_country_code: "måste börja med +landskod (+46 för Sverige)"
         bio_cannot_contain_links_yet_as_an: "får inte innehålla länkar än, som skydd mot skräppost. Använd Dandelion ett tag först!"
         name_must_not_contain_digits: "får inte innehålla siffror"
-        date_of_birth_is_invalid: "är ogiltigt"
     email_fields:
       ticket_or_tickets:
         one: "Biljett"
@@ -46,14 +45,6 @@ sv:
       hints:
         feedback_hours_after: "Antal timmar efter att evenemanget slutat som feedbackförfrågan skickas (högst: %{max}, eller 30 dagar). Lämna tomt för att skicka när evenemanget slutar."
         update_activity_events: "Gäller %{fields}"
-    event_page_image:
-      errors:
-        page_image_format_not_allowed: "måste vara en %{formats}-bild"
-        page_image_must_be_smaller_than_20_mb: "måste vara mindre än 20 MB"
-        page_image_must_be_an_image: "måste vara en bild"
-        page_image_must_be_at_least_992px_wide: "måste vara minst 992 px bred"
-        page_image_must_be_more_wide_than_high: "måste vara bredare än den är hög"
-        page_image_is_not_supported_or_corrupted: "stöds inte eller är skadad"
     event_validation:
       errors:
         name_duplicate_event: "är ogiltig: det finns redan ett evenemang med den här titeln och starttiden för den här organisationen"
@@ -62,38 +53,22 @@ sv:
         profit_share_too_large: "tillsammans med andra vinstandelar får inte vara större än %{percentage}%"
         image_required_width: "måste vara %{width} px bred"
         image_required_height: "måste vara %{height} px hög"
-        activity_must_belong_to_this_organisation: "måste tillhöra den här organisationen"
-        local_group_must_belong_to_this_organisation: "måste tillhöra den här organisationen"
         organisation_you_don_t_have_permission_to: "– du har inte behörighet att skapa evenemang för den här organisationen"
         activity_you_don_t_have_permission_to: "– du har inte behörighet att skapa evenemang för den här aktiviteten"
         local_group_you_don_t_have_permission_to: "– du har inte behörighet att skapa evenemang för den här lokalgruppen"
         update_activity_events_you_don_t_have_permission_to: "– du har inte behörighet att uppdatera alla evenemang i den här aktiviteten"
-        attr_you_cannot_change_this_setting: "– du kan inte ändra den här inställningen"
         revenue_share_to_revenue_sharer_must_be_present_if_a_revenue: "måste anges om en intäktsdelare är vald"
         organiser_or_revenue_sharer_must_be_set: "eller intäktsdelare måste anges"
-        organisation_cannot_be_changed: "kan inte ändras"
-        account_cannot_be_changed: "kan inte ändras"
-        revenue_sharer_cannot_be_changed_as_the_event: "kan inte ändras eftersom evenemanget har beställningar"
-        revenue_share_to_revenue_sharer_cannot_be_changed_as_the_event: "kan inte ändras eftersom evenemanget har beställningar"
-        tax_rate_id_must_start_with_txr: "måste börja med txr_"
-        theme_color_must_be_a_valid_hex_color: "måste vara en giltig hex-färg (t.ex. #ABCDEF)"
         revenue_sharer_cannot_be_set_if_organiser_is: "kan inte anges om organisatör är angiven"
         revenue_sharer_or_organiser_must_be_set_for: "eller organisatör måste anges för den här organisationen"
         revenue_sharer_is_not_connected_to_this_organisation: "är inte kopplad till den här organisationen"
         revenue_share_to_revenue_sharer_must_be_between_0_and_100: "måste vara mellan 0 och 100"
         revenue_share_to_revenue_sharer_can_t_be_0_with_direct: "kan inte vara 0 vid direkta debiteringar, eftersom intäktsdelaren då skulle betala Stripes avgifter på pengar de inte behåller"
-        capacity_must_be_greater_than_0: "måste vara större än 0"
         suggested_donation_cannot_be_less_than_the_minimum: "får inte vara lägre än minimidonationen"
         oc_slug_cannot_be_set_until_the_organisation: "kan inte anges förrän organisationens Open Collective-slug är angiven"
         gocardless_instalment_count_must_be_between_2_and_24: "måste vara mellan 2 och 24"
-        end_time_must_be_after_the_start_time: "måste vara efter starttiden"
-        feedback_hours_after_cannot_be_negative: "får inte vara negativt"
         profit_share_to_role_must_be_between_0_and_100: "måste vara mellan 0 % och 100 %"
-        k_you_cannot_change_this_setting: "– du kan inte ändra den här inställningen"
         gathering_you_don_t_have_permission_to: "– du har inte behörighet att lägga till deltagare i den här sammankomsten"
-        image_must_be_at_least_992px_wide: "måste vara minst 992 px bred"
-        image_must_be_more_wide_than_high: "måste vara bredare än den är hög"
-        image_is_not_supported_or_corrupted: "stöds inte eller är skadad"
     evm_transactions:
       errors:
         evm_address_doesn_t_match_its_checksum_so: "stämmer inte med sin kontrollsumma, så ett tecken kan vara felskrivet: kopiera den från din plånbok igen"
@@ -101,25 +76,15 @@ sv:
       privacy_secret: "Endast med inbjudan"
       privacy_closed: "Man måste ansöka för att gå med"
       privacy_open: "Alla med länken kan gå med"
-    image_with_validation:
-      errors:
-        image_format_not_allowed: "måste vara en %{formats}-bild"
-        image_must_be_smaller_than_20_mb: "måste vara mindre än 20 MB"
-        image_must_be_an_image: "måste vara en bild"
-        image_is_not_supported_or_corrupted: "stöds inte eller är skadad"
     organisation_payment_methods:
       errors:
-        tax_rate_id_must_start_with_txr: "måste börja med txr_"
         stripe_sk_must_start_with_sk_live: "måste börja med sk_live_"
         stripe_pk_must_start_with_pk_live: "måste börja med pk_live_"
-        stripe_sk_must_be_present_if_stripe_public: "måste anges om Stripe-publik nyckel är angiven"
         mollie_api_key_must_start_with_live_or_test: "måste börja med live_ eller test_"
         mollie_api_key_must_start_with_live: "måste börja med live_"
         paypal_secret_must_be_present_if_paypal_client: "måste anges om PayPal-klient-ID är angivet"
         paypal_client_id_must_be_present_if_paypal_secret: "måste anges om PayPal-hemlighet är angiven"
         paypal_sandbox_cannot_be_used_in_production: "kan inte användas i produktion"
-        gocardless_instant_bank_pay_requires_gocardless_webhook_secret: "kräver GoCardless-webhookhemlighet"
-        gocardless_instalments_requires_gocardless_webhook_secret: "kräver GoCardless-webhookhemlighet"
         f_must_be_provided_if_other_patreon: "måste anges om andra Patreon-uppgifter har angetts"
     organisation_validation:
       errors:
@@ -127,20 +92,9 @@ sv:
         mailgun_domain_must_be_a_domain_like_mg: "måste vara en domän som mg.example.com"
         mailgun_domain_must_be_your_sending_domain_from: "måste vara din sändardomän från Mailguns sida Domains, inte Mailguns API-adress"
         mailgun_domain_must_not_be_a_sandbox_domain: "får inte vara en sandbox-domän"
-        mailgun_domain_must_be_provided_if_other_mailgun: "måste anges om andra Mailgun-uppgifter har angetts"
-        mailgun_api_key_must_be_provided_if_other_mailgun: "måste anges om andra Mailgun-uppgifter har angetts"
-        mailgun_region_must_be_provided_if_other_mailgun: "måste anges om andra Mailgun-uppgifter har angetts"
-        event_image_required_width_must_be_greater_than_0: "måste vara större än 0"
-        event_image_required_height_must_be_greater_than_0: "måste vara större än 0"
-        theme_color_must_be_a_valid_hex_color: "måste vara en giltig hex-färg (t.ex. #ABCDEF)"
-        image_is_not_supported_or_corrupted: "stöds inte eller är skadad"
     rejects_active_content:
       errors:
         file_type_is_not_allowed: "typen är inte tillåten"
-    subgroup:
-      errors:
-        organisation_cannot_be_changed: "kan inte ändras"
-        account_cannot_be_changed: "kan inte ändras"
     account_notifications:
       activation_subject: "Du har aktiverat ditt Dandelion-konto"
       confirm_email_subject: "Bekräfta din e-postadress"
