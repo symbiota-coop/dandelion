@@ -76,7 +76,7 @@ class Location
   end
 
   def self.bounds_cache
-    @bounds_cache ||= ActiveSupport::Cache::RedisCacheStore.new(url: ENV['REDIS_URL'])
+    RedisCache.store
   end
 
   def online?
