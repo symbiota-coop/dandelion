@@ -1316,6 +1316,9 @@ p.action a {
 
 .dropdown-menu.dropdown-lg {
   width: 18.75rem;
+  /* No taller than the window (Popper moves it up to fit), scrolling inside, so long titles can't push its last link off screen */
+  max-height: calc(100dvh - 2 * var(--space-sm));
+  overflow-y: auto;
 }
 
 /* The popover confirm.js shows to confirm [data-confirm] elements and destroy links: a floating panel like a dropdown menu
@@ -1541,7 +1544,14 @@ p.action a {
   --bs-list-group-item-padding-y: var(--space-sm);
   --bs-list-group-action-color: var(--bs-body-color);
   border-radius: inherit;
-  overflow: hidden;
+  /* clip rather than hidden, which would make it the scroll container its sticky last link sticks in */
+  overflow: clip;
+}
+
+/* The "View all" link at the foot of the notifications and messages dropdowns stays in sight as the list scrolls */
+.notification-list > a:last-child {
+  position: sticky;
+  bottom: 0;
 }
 
 /* Shared by the newsfeed and the notifications dropdown (_notification_summary.erb) */
