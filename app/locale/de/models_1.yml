@@ -21,9 +21,6 @@ de:
       accepted_subject: Sie wurden für %{activity_name} angenommen
     cohostship:
       organisation_is_already_the_host: ist bereits Gastgeber
-      image_must_be_at_least_992px_wide: muss mindestens 992 px breit sein
-      image_must_be_more_wide_than_high: muss breiter als hoch sein
-      image_is_not_supported_or_corrupted: wird nicht unterstützt oder ist beschädigt
     comment:
       description:
         commented_on_application_html: "<strong>%{name}</strong> hat die Bewerbung von <strong>%{owner}</strong> kommentiert"
@@ -36,10 +33,8 @@ de:
     discount_code:
       percentage_discount_or_fixed_discount_must_be_present: oder fester Rabatt muss angegeben sein
       percentage_discount_cannot_be_present_if_there_is_a: darf nicht angegeben sein, wenn es einen festen Rabatt gibt
-      percentage_discount_must_be_positive: muss positiv sein
       percentage_discount_must_be_less_or_equal_to_100: darf höchstens 100 % betragen
       fixed_discount_currency_must_be_present_if_there_is_a: muss angegeben sein, wenn es einen festen Rabattbetrag gibt
-      fixed_discount_amount_must_be_positive: muss positiv sein
       maximum_uses_must_be_at_least_1_or_blank: muss mindestens 1 sein, oder leer für unbegrenzte Verwendungen
     donation:
       amount_minimum_is_0_01: Minimum ist 0,01
@@ -63,16 +58,11 @@ de:
     event_session:
       start_time_must_be_after_event_start_time: muss nach dem Beginn der Veranstaltung liegen
       end_time_must_be_before_event_end_time: muss vor dem Ende der Veranstaltung liegen
-      end_time_must_be_after_the_start_time: muss nach der Startzeit liegen
     follow:
       followee_cannot_be_the_same_as_follower: darf nicht dasselbe sein wie der Follower
     gathering:
-      fixed_threshold_cannot_be_negative: darf nicht negativ sein
-      member_limit_must_be_positive: muss positiv sein
       stripe_sk_must_start_with_sk: muss mit sk_ beginnen
       stripe_pk_must_start_with_pk: muss mit pk_ beginnen
-      stripe_sk_must_be_present_if_stripe_public_key: muss angegeben sein, wenn ein öffentlicher Stripe-Schlüssel angegeben ist
-      image_is_not_supported_or_corrupted: wird nicht unterstützt oder ist beschädigt
       welcome_email_default: "<p>Hallo %recipient.firstname%,</p>\n\n<p>Sie sind jetzt Mitglied von [gathering_name] auf Dandelion.</p>\n\n<p>\n  [sign_in_details]\n</p>"
       filter_payment: Zahlung
       filter_paid_something: Etwas bezahlt
@@ -108,7 +98,6 @@ de:
       finish_setting_up_html: "<a href=\"%{url}\">Klicken Sie hier, um Ihr Konto fertig einzurichten und bei der Ko-Kreation mitzumachen!</a>"
       shared_with_admins: Die Administratoren der Zusammenkunft
       shared_with_members: Alle in der Zusammenkunft
-      gathering_is_full: ist voll
       welcome_subject: Sie sind jetzt Mitglied von %{gathering_name}
     message:
       messenger_is_not_able_to_message: kann keine Nachrichten senden
@@ -198,8 +187,6 @@ de:
         transport: "Transport"
         food: "Verpflegung"
         extra: "Extras"
-    optionship:
-      option_is_full: ist voll
     order:
       receipt_title: SPENDENQUITTUNG
       receipt_no: Quittungsnr.
@@ -239,7 +226,6 @@ de:
       event_must_belong_to_the_same_organisation: muss zur selben Organisation gehören
       link_params_cannot_contain_spaces: darf keine Leerzeichen enthalten
       cannot_contain_a_link_token_link_token: darf kein Link-Token enthalten (link_token= oder sign_in_token=)
-      to_option_is_invalid: ist ungültig
       base_this_mail_cannot_be_duplicated_because_its: Dieser Newsletter kann nicht dupliziert werden, weil seine Ticketgruppe nicht mehr existiert.
       base_this_mail_cannot_be_duplicated_because_its_x: Dieser Newsletter kann nicht dupliziert werden, weil sein Tickettyp nicht mehr existiert.
       firstname_fallback: zusammen
@@ -250,15 +236,11 @@ de:
 
         Sehen Sie sich die Nachricht ''%{subject}'' unter %{url} an'
     pmail_link:
-      url_is_invalid: ist ungültig
       url_cannot_contain_a_link_token: darf kein Link-Token enthalten
     private_session_vouch:
       own_session: "kann die eigene Einzelsitzung nicht empfehlen"
     private_session:
       duration_or_range_must_be_more_than_0_minutes: muss mehr als 0 Minuten betragen
-      price_or_range_must_not_be_below_0: darf nicht unter 0 liegen
-      duration_or_range_must_go_from_the_lower_to_the: muss von der niedrigeren zur höheren Zahl gehen
-      price_or_range_must_go_from_the_lower_to_the: muss von der niedrigeren zur höheren Zahl gehen
       duration_or_range_must_give_the_lower_number_of_a: muss die niedrigere Zahl eines Bereichs angeben
       price_or_range_must_give_both_ends_of_a_range: muss beide Enden eines Bereichs angeben
       price_or_range_must_be_a_price_or_a_range: muss ein Preis oder ein Bereich sein, nicht beides
@@ -273,31 +255,17 @@ de:
       title: "Schicht von %{name} (%{rota})"
       title_not_needed: "Schicht (%{rota}, nicht benötigt)"
       account_must_be_a_member_of_the_same: muss Mitglied derselben Zusammenkunft sein
-    tactivity:
-      space_must_belong_to_the_same_timetable: muss zum selben Programm gehören
-      tslot_must_belong_to_the_same_timetable: muss zum selben Programm gehören
     ticket:
       price_must_be_a_number: muss eine Zahl sein
       price_is_too_low: ist zu niedrig
-      ticket_type_is_full: ist voll
       ticket_type_is_not_available_as_sales_have_ended: ist nicht verfügbar, da der Verkauf beendet ist
       ticket_type_is_not_available_to_someone_donating_this: ist für jemanden, der diesen Betrag spendet, nicht verfügbar
       email_error: '- %{error}'
-    ticket_group:
-      event_cannot_be_changed: kann nicht geändert werden
-      capacity_must_not_be_0: darf nicht < 0 sein
     ticket_type:
       slots_add_on: 0 Plätze (Zusatzangebot, zählt nicht zur Kapazität)
       slots_standard: 1 Platz (Standard)
       slots_couple: 2 Plätze (Paar)
-      event_cannot_be_changed: kann nicht geändert werden
-      range_min_must_not_be_0: darf nicht < 0 sein
-      range_max_must_not_be_0: darf nicht < 0 sein
       range_max_must_be_range_min: muss > Bereichsminimum sein
-      price_must_not_be_0: darf nicht < 0 sein
-      quantity_must_not_be_0: darf nicht < 0 sein
-      max_quantity_per_transaction_must_not_be_0: darf nicht < 0 sein
-      slots_must_not_be_0: darf nicht < 0 sein
     ticket_type_waitship:
       base_ticket_type_waitlists_are_not_enabled_for: Tickettyp-Wartelisten sind für diese Veranstaltung nicht aktiviert.
       base_sales_are_closed_for_this_ticket: Der Verkauf für dieses Ticket ist geschlossen.

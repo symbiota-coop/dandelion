@@ -51,13 +51,13 @@ module OrganisationPaymentMethods
         send("#{f}=", send(f).strip) if send(f)
       end
 
-      errors.add(:tax_rate_id, I18n.t('models.organisation_payment_methods.errors.tax_rate_id_must_start_with_txr')) if tax_rate_id && !tax_rate_id.starts_with?('txr_')
+      errors.add(:tax_rate_id, :tax_rate_id) if tax_rate_id && !tax_rate_id.starts_with?('txr_')
 
       if Padrino.env == :production && account && !account.admin?
         errors.add(:stripe_sk, I18n.t('models.organisation_payment_methods.errors.stripe_sk_must_start_with_sk_live')) if stripe_sk && !stripe_sk.starts_with?('sk_live_')
         errors.add(:stripe_pk, I18n.t('models.organisation_payment_methods.errors.stripe_pk_must_start_with_pk_live')) if stripe_pk && !stripe_pk.starts_with?('pk_live_')
       end
-      errors.add(:stripe_sk, I18n.t('models.organisation_payment_methods.errors.stripe_sk_must_be_present_if_stripe_public')) if stripe_pk && !stripe_sk
+      errors.add(:stripe_sk, :required_with_stripe_pk) if stripe_pk && !stripe_sk
 
       if mollie_api_key.present? && !mollie_api_key.match?(/\A(live|test)_[A-Za-z0-9]+\z/)
         errors.add(:mollie_api_key, I18n.t('models.organisation_payment_methods.errors.mollie_api_key_must_start_with_live_or_test'))
@@ -72,8 +72,8 @@ module OrganisationPaymentMethods
         errors.add(:paypal_sandbox, I18n.t('models.organisation_payment_methods.errors.paypal_sandbox_cannot_be_used_in_production'))
       end
 
-      errors.add(:gocardless_instant_bank_pay, I18n.t('models.organisation_payment_methods.errors.gocardless_instant_bank_pay_requires_gocardless_webhook_secret')) if gocardless_instant_bank_pay && !gocardless_endpoint_secret
-      errors.add(:gocardless_instalments, I18n.t('models.organisation_payment_methods.errors.gocardless_instalments_requires_gocardless_webhook_secret')) if gocardless_instalments && !gocardless_endpoint_secret
+      errors.add(:gocardless_instant_bank_pay, :gocardless_webhook_secret_required) if gocardless_instant_bank_pay && !gocardless_endpoint_secret
+      errors.add(:gocardless_instalments, :gocardless_webhook_secret_required) if gocardless_instalments && !gocardless_endpoint_secret
 
       patreon_fields = %i[patreon_client_id patreon_client_secret patreon_refresh_token]
       if patreon_fields.any? { |f| send(f) }

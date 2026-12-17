@@ -78,8 +78,8 @@ class BookingsTicketValidationsTest < ActiveSupport::TestCase
     {
       { price_or_range: '10-5' } => [:range_max, 'must be > range min'],
       { price_or_range: '10-10' } => [:range_max, 'must be > range min'],
-      { quantity: -1 } => [:quantity, 'must not be < 0'],
-      { max_quantity_per_transaction: -1 } => [:max_quantity_per_transaction, 'must not be < 0']
+      { quantity: -1 } => [:quantity, 'cannot be negative'],
+      { max_quantity_per_transaction: -1 } => [:max_quantity_per_transaction, 'cannot be negative']
     }.each do |attrs, (attribute, message)|
       tt = TicketType.find(ticket_type.id)
       tt.assign_attributes(price_or_range_submitted: true, price_or_range: tt.price.to_s, **attrs)
@@ -92,7 +92,7 @@ class BookingsTicketValidationsTest < ActiveSupport::TestCase
       tt = TicketType.find(ticket_type.id)
       tt.assign_attributes(price: price, range_min: min, range_max: max)
       refute tt.save
-      assert_includes tt.errors[attribute], 'must not be < 0'
+      assert_includes tt.errors[attribute], 'cannot be negative'
     end
 
     ticket_type = TicketType.find(ticket_type.id)
@@ -125,7 +125,7 @@ class BookingsTicketValidationsTest < ActiveSupport::TestCase
     negative = TicketGroup.find(ticket_group.id)
     negative.capacity = -1
     refute negative.save
-    assert_equal ['must not be < 0'], negative.errors[:capacity]
+    assert_equal ['cannot be negative'], negative.errors[:capacity]
     assert_equal 10, TicketGroup.find(ticket_group.id).capacity
 
     assert TicketGroup.find(ticket_group.id).update(capacity: 0)

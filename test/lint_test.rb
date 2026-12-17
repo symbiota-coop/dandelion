@@ -475,6 +475,26 @@ class LintTest < Minitest::Test
                             '(hints.<model>.<field>); a hint built from values in code goes in the model\'s computed_hint(field)'
   end
 
+  # A validation message that's said once in app/locale/*/errors.yml (errors.messages, or a model's under
+  # mongoid.errors.models) is added by its name, errors.add(:capacity, :negative), not copied into a key of its own
+  def test_validation_messages_shared
+    errors = YAML.safe_load_file(File.join(ROOT, 'app/locale/en/errors.yml')).fetch('en')
+    shared = errors.dig('errors', 'messages').to_h { |name, text| [text, ":#{name}"] }
+    errors.dig('mongoid', 'errors', 'models').each { |model, messages| messages.each { |name, text| shared[text] ||= ":#{name} (#{model})" if text.is_a?(String) } }
+    english = Dir[File.join(ROOT, 'app/locale/en/**/*.yml')].each_with_object({}) do |file, all|
+      flatten = lambda do |hash, prefix|
+        hash.each { |key, value| value.is_a?(Hash) ? flatten.(value, "#{prefix}#{key}.") : all["#{prefix}#{key}"] = value }
+      end
+      flatten.(YAML.safe_load_file(file).fetch('en'), '')
+    end
+    offenders = Dir[File.join(ROOT, '{app,models,lib}/**/*.rb')].flat_map do |file|
+      File.read(file, encoding: 'UTF-8').scan(/errors\.add\([^,]+, I18n\.t\('([\w.]+)'/).flatten.filter_map do |key|
+        "#{file.delete_prefix("#{ROOT}/")}: #{key} is #{shared[english[key]]}" if shared.key?(english[key])
+      end
+    end
+    assert_empty offenders, 'Add these validation messages by name: errors.add(:field, :name)'
+  end
+
   # A key missing from app/locale raises only when its page renders (and in production shows the key), so a mistyped
   # key in a branch no test takes would go unnoticed: every literal key the code passes to t or I18n.t must exist, and
   # every one JavaScript passes to its t, under js (AGENTS.md, Translation)

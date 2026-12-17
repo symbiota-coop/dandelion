@@ -21,9 +21,6 @@ sv:
       accepted_subject: Du har blivit antagen till %{activity_name}
     cohostship:
       organisation_is_already_the_host: är redan värd
-      image_must_be_at_least_992px_wide: måste vara minst 992 px bred
-      image_must_be_more_wide_than_high: måste vara bredare än den är hög
-      image_is_not_supported_or_corrupted: stöds inte eller är skadad
     comment:
       description:
         commented_on_application_html: "<strong>%{name}</strong> kommenterade <strong>%{owner}</strong>s ansökan"
@@ -36,10 +33,8 @@ sv:
     discount_code:
       percentage_discount_or_fixed_discount_must_be_present: eller fast rabatt måste anges
       percentage_discount_cannot_be_present_if_there_is_a: får inte anges om det finns en fast rabatt
-      percentage_discount_must_be_positive: måste vara positiv
       percentage_discount_must_be_less_or_equal_to_100: får vara högst 100 %
       fixed_discount_currency_must_be_present_if_there_is_a: måste anges om det finns ett fast rabattbelopp
-      fixed_discount_amount_must_be_positive: måste vara positivt
       maximum_uses_must_be_at_least_1_or_blank: måste vara minst 1, eller tomt för obegränsad användning
     donation:
       amount_minimum_is_0_01: lägsta belopp är 0,01
@@ -63,16 +58,11 @@ sv:
     event_session:
       start_time_must_be_after_event_start_time: måste vara efter evenemangets starttid
       end_time_must_be_before_event_end_time: måste vara före evenemangets sluttid
-      end_time_must_be_after_the_start_time: måste vara efter starttiden
     follow:
       followee_cannot_be_the_same_as_follower: får inte vara samma som följaren
     gathering:
-      fixed_threshold_cannot_be_negative: får inte vara negativt
-      member_limit_must_be_positive: måste vara positivt
       stripe_sk_must_start_with_sk: måste börja med sk_
       stripe_pk_must_start_with_pk: måste börja med pk_
-      stripe_sk_must_be_present_if_stripe_public_key: måste anges om Stripes publika nyckel anges
-      image_is_not_supported_or_corrupted: stöds inte eller är skadad
       welcome_email_default: "<p>Hej %recipient.firstname%,</p>\n\n<p>Du är nu medlem i [gathering_name] på Dandelion.</p>\n\n<p>\n  [sign_in_details]\n</p>"
       filter_payment: Betalning
       filter_paid_something: Har betalat något
@@ -108,7 +98,6 @@ sv:
       finish_setting_up_html: "<a href=\"%{url}\">Klicka här för att göra klart ditt konto och vara med i samskapandet!</a>"
       shared_with_admins: Sammankomstens administratörer
       shared_with_members: Alla i sammankomsten
-      gathering_is_full: är full
       welcome_subject: Du är nu medlem i %{gathering_name}
     message:
       messenger_is_not_able_to_message: kan inte skicka meddelanden
@@ -198,8 +187,6 @@ sv:
         transport: "Transport"
         food: "Mat"
         extra: "Extra"
-    optionship:
-      option_is_full: är full
     order:
       receipt_title: KVITTO PÅ DONATION
       receipt_no: Kvittonr
@@ -227,7 +214,6 @@ sv:
       event_must_belong_to_the_same_organisation: måste tillhöra samma organisation
       link_params_cannot_contain_spaces: får inte innehålla mellanslag
       cannot_contain_a_link_token_link_token: får inte innehålla en länktoken (link_token= eller sign_in_token=)
-      to_option_is_invalid: är ogiltigt
       base_this_mail_cannot_be_duplicated_because_its: Det här nyhetsbrevet kan inte dupliceras eftersom dess biljettgrupp inte längre finns.
       base_this_mail_cannot_be_duplicated_because_its_x: Det här nyhetsbrevet kan inte dupliceras eftersom dess biljettyp inte längre finns.
       firstname_fallback: du
@@ -235,15 +221,11 @@ sv:
       activate_your_account: Aktivera ditt konto
       signal_message: "Nytt meddelande om %{name}\n\nLäs meddelandet '%{subject}' på %{url}"
     pmail_link:
-      url_is_invalid: är ogiltig
       url_cannot_contain_a_link_token: får inte innehålla en länktoken
     private_session_vouch:
       own_session: "kan inte rekommendera sin egen privata session"
     private_session:
       duration_or_range_must_be_more_than_0_minutes: måste vara mer än 0 minuter
-      price_or_range_must_not_be_below_0: får inte vara under 0
-      duration_or_range_must_go_from_the_lower_to_the: måste gå från det lägre till det högre talet
-      price_or_range_must_go_from_the_lower_to_the: måste gå från det lägre till det högre talet
       duration_or_range_must_give_the_lower_number_of_a: måste ange det lägre talet i ett intervall
       price_or_range_must_give_both_ends_of_a_range: måste ange båda ändarna av ett intervall
       price_or_range_must_be_a_price_or_a_range: måste vara ett pris eller ett intervall, inte båda
@@ -258,31 +240,17 @@ sv:
       title: "%{name}s pass (%{rota})"
       title_not_needed: "Pass i %{rota} (behövs inte)"
       account_must_be_a_member_of_the_same: måste vara medlem i samma sammankomst
-    tactivity:
-      space_must_belong_to_the_same_timetable: måste tillhöra samma schema
-      tslot_must_belong_to_the_same_timetable: måste tillhöra samma schema
     ticket:
       price_must_be_a_number: måste vara ett tal
       price_is_too_low: är för lågt
-      ticket_type_is_full: är full
       ticket_type_is_not_available_as_sales_have_ended: är inte tillgänglig eftersom försäljningen har avslutats
       ticket_type_is_not_available_to_someone_donating_this: är inte tillgänglig för någon som donerar detta belopp
       email_error: '- %{error}'
-    ticket_group:
-      event_cannot_be_changed: kan inte ändras
-      capacity_must_not_be_0: får inte vara < 0
     ticket_type:
       slots_add_on: 0 platser (tillägg, räknas inte mot kapaciteten)
       slots_standard: 1 plats (standard)
       slots_couple: 2 platser (par)
-      event_cannot_be_changed: kan inte ändras
-      range_min_must_not_be_0: får inte vara < 0
-      range_max_must_not_be_0: får inte vara < 0
       range_max_must_be_range_min: måste vara > intervallets lägsta värde
-      price_must_not_be_0: får inte vara < 0
-      quantity_must_not_be_0: får inte vara < 0
-      max_quantity_per_transaction_must_not_be_0: får inte vara < 0
-      slots_must_not_be_0: får inte vara < 0
     ticket_type_waitship:
       base_ticket_type_waitlists_are_not_enabled_for: Väntelistor för biljettyper är inte aktiverade för det här evenemanget.
       base_sales_are_closed_for_this_ticket: Försäljningen av den här biljetten har stängts.

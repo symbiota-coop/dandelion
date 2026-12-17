@@ -31,7 +31,6 @@ pt-PT:
         phone_must_start_with_the_country_code: tem de começar com o indicativo do país, com + (+351 para Portugal)
         bio_cannot_contain_links_yet_as_an: ainda não pode conter ligações, como medida antispam. Utilize primeiro o Dandelion durante algum tempo!
         name_must_not_contain_digits: não pode conter algarismos
-        date_of_birth_is_invalid: é inválida
     email_fields:
       ticket_or_tickets:
         one: "Bilhete"
@@ -47,17 +46,13 @@ pt-PT:
       privacy_open: Qualquer pessoa com a ligação pode participar
     organisation_payment_methods:
       errors:
-        tax_rate_id_must_start_with_txr: tem de começar por txr_
         stripe_sk_must_start_with_sk_live: tem de começar por sk_live_
         stripe_pk_must_start_with_pk_live: tem de começar por pk_live_
-        stripe_sk_must_be_present_if_stripe_public: tem de estar preenchida se a chave pública do Stripe estiver preenchida
         mollie_api_key_must_start_with_live_or_test: tem de começar por live_ ou test_
         mollie_api_key_must_start_with_live: tem de começar por live_
         paypal_secret_must_be_present_if_paypal_client: tem de estar preenchido se o ID de cliente do PayPal estiver preenchido
         paypal_client_id_must_be_present_if_paypal_secret: tem de estar preenchido se o segredo do PayPal estiver preenchido
         paypal_sandbox_cannot_be_used_in_production: não pode ser usada em produção
-        gocardless_instant_bank_pay_requires_gocardless_webhook_secret: requer o segredo do webhook do GoCardless
-        gocardless_instalments_requires_gocardless_webhook_secret: requer o segredo do webhook do GoCardless
         f_must_be_provided_if_other_patreon: tem de ser indicado se os outros dados do Patreon tiverem sido indicados
     organisation_validation:
       errors:
@@ -65,13 +60,6 @@ pt-PT:
         mailgun_domain_must_be_a_domain_like_mg: tem de ser um domínio como mg.example.com
         mailgun_domain_must_be_your_sending_domain_from: tem de ser o seu domínio de envio, da página Domains do Mailgun, e não o endereço da API do Mailgun
         mailgun_domain_must_not_be_a_sandbox_domain: não pode ser um domínio sandbox
-        mailgun_domain_must_be_provided_if_other_mailgun: tem de ser indicado se os outros dados do Mailgun tiverem sido indicados
-        mailgun_api_key_must_be_provided_if_other_mailgun: tem de ser indicada se os outros dados do Mailgun tiverem sido indicados
-        mailgun_region_must_be_provided_if_other_mailgun: tem de ser indicada se os outros dados do Mailgun tiverem sido indicados
-        event_image_required_width_must_be_greater_than_0: tem de ser superior a 0
-        event_image_required_height_must_be_greater_than_0: tem de ser superior a 0
-        theme_color_must_be_a_valid_hex_color: "tem de ser uma cor hexadecimal válida (por exemplo, #ABCDEF)"
-        image_is_not_supported_or_corrupted: não é suportada ou está corrompida
     account_notifications:
       activation_subject: Ativou a sua conta do Dandelion
       confirm_email_subject: Confirme o seu endereço de email

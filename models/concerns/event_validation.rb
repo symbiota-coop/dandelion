@@ -53,8 +53,8 @@ module EventValidation
         end
       end
 
-      errors.add(:activity, I18n.t('models.event_validation.errors.activity_must_belong_to_this_organisation')) if activity && organisation && activity.organisation_id != organisation.id && (new_record? || activity_id_changed?)
-      errors.add(:local_group, I18n.t('models.event_validation.errors.local_group_must_belong_to_this_organisation')) if local_group && organisation && local_group.organisation_id != organisation.id && (new_record? || local_group_id_changed?)
+      errors.add(:activity, :other_organisation) if activity && organisation && activity.organisation_id != organisation.id && (new_record? || activity_id_changed?)
+      errors.add(:local_group, :other_organisation) if local_group && organisation && local_group.organisation_id != organisation.id && (new_record? || local_group_id_changed?)
 
       if !duplicate && (new_record? || activity_id_changed? || local_group_id_changed?)
         actor = new_record? ? account : last_saved_by
@@ -81,7 +81,7 @@ module EventValidation
       end
       # Cohost admins deliberately don't count here (see Event.revenue_settings_admin?).
       if changed_revenue_settings.any? && !duplicate && !Event.revenue_settings_admin?(self, last_saved_by || account)
-        changed_revenue_settings.each { |attr| errors.add(attr, I18n.t('models.event_validation.errors.attr_you_cannot_change_this_setting')) }
+        changed_revenue_settings.each { |attr| errors.add(attr, :locked_setting) }
       end
 
       # rubocop:disable Dandelion/CallbackDefault -- a form can blank them, which means the default
@@ -93,19 +93,19 @@ module EventValidation
       errors.add(:revenue_share_to_revenue_sharer, I18n.t('models.event_validation.errors.revenue_share_to_revenue_sharer_must_be_present_if_a_revenue')) if revenue_sharer && !revenue_share_to_revenue_sharer
       errors.add(:organiser, I18n.t('models.event_validation.errors.organiser_or_revenue_sharer_must_be_set')) if !revenue_sharer && !organiser && organisation && organisation.stripe_client_id
 
-      errors.add(:organisation, I18n.t('models.event_validation.errors.organisation_cannot_be_changed')) if persisted? && organisation_id_changed?
-      errors.add(:account, I18n.t('models.event_validation.errors.account_cannot_be_changed')) if persisted? && account_id_changed?
-      errors.add(:revenue_sharer, I18n.t('models.event_validation.errors.revenue_sharer_cannot_be_changed_as_the_event')) if persisted? && revenue_sharer_id_changed? && orders.any?
-      errors.add(:revenue_share_to_revenue_sharer, I18n.t('models.event_validation.errors.revenue_share_to_revenue_sharer_cannot_be_changed_as_the_event')) if persisted? && revenue_share_to_revenue_sharer_changed? && orders.any?
+      errors.add(:organisation, :unchangeable) if persisted? && organisation_id_changed?
+      errors.add(:account, :unchangeable) if persisted? && account_id_changed?
+      errors.add(:revenue_sharer, :has_orders) if persisted? && revenue_sharer_id_changed? && orders.any?
+      errors.add(:revenue_share_to_revenue_sharer, :has_orders) if persisted? && revenue_share_to_revenue_sharer_changed? && orders.any?
 
-      errors.add(:tax_rate_id, I18n.t('models.event_validation.errors.tax_rate_id_must_start_with_txr')) if tax_rate_id && !tax_rate_id.starts_with?('txr_')
+      errors.add(:tax_rate_id, :tax_rate_id) if tax_rate_id && !tax_rate_id.starts_with?('txr_')
 
       if theme_color.present?
         theme_color_normalized = theme_color.start_with?('#') ? theme_color : "##{theme_color}"
         if theme_color_normalized.match?(/\A#[0-9A-Fa-f]{6}\z/)
           self.theme_color = theme_color_normalized
         else
-          errors.add(:theme_color, I18n.t('models.event_validation.errors.theme_color_must_be_a_valid_hex_color'))
+          errors.add(:theme_color, :hex_color)
         end
       end
 
@@ -116,13 +116,13 @@ module EventValidation
       errors.add(:revenue_share_to_revenue_sharer, I18n.t('models.event_validation.errors.revenue_share_to_revenue_sharer_must_be_between_0_and_100')) if revenue_share_to_revenue_sharer && (revenue_share_to_revenue_sharer.negative? || revenue_share_to_revenue_sharer > 100)
       # With direct charges the charge is on the revenue sharer's own account, so Stripe takes its fee from them
       errors.add(:revenue_share_to_revenue_sharer, I18n.t('models.event_validation.errors.revenue_share_to_revenue_sharer_can_t_be_0_with_direct')) if revenue_sharer && direct_charges && revenue_share_to_revenue_sharer&.zero?
-      errors.add(:capacity, I18n.t('models.event_validation.errors.capacity_must_be_greater_than_0')) if capacity && capacity < 1
+      errors.add(:capacity, :greater_than, count: 0) if capacity && capacity < 1
       errors.add(:suggested_donation, I18n.t('models.event_validation.errors.suggested_donation_cannot_be_less_than_the_minimum')) if suggested_donation && minimum_donation && suggested_donation < minimum_donation
       errors.add(:oc_slug, I18n.t('models.event_validation.errors.oc_slug_cannot_be_set_until_the_organisation')) if oc_slug && organisation && !organisation.oc_slug
       self.gocardless_instalment_count = nil unless gocardless_instalment_count&.positive?
       errors.add(:gocardless_instalment_count, I18n.t('models.event_validation.errors.gocardless_instalment_count_must_be_between_2_and_24')) if gocardless_instalment_count && (gocardless_instalment_count < 2 || gocardless_instalment_count > 24)
-      errors.add(:end_time, I18n.t('models.event_validation.errors.end_time_must_be_after_the_start_time')) if end_time && start_time && end_time <= start_time
-      errors.add(:feedback_hours_after, I18n.t('models.event_validation.errors.feedback_hours_after_cannot_be_negative')) if feedback_hours_after&.negative?
+      errors.add(:end_time, :before_start_time) if end_time && start_time && end_time <= start_time
+      errors.add(:feedback_hours_after, :negative) if feedback_hours_after&.negative?
       errors.add(:feedback_hours_after, I18n.t('models.event_validation.errors.feedback_hours_after_too_large', max: Event::MAX_FEEDBACK_HOURS_AFTER)) if feedback_hours_after && feedback_hours_after > Event::MAX_FEEDBACK_HOURS_AFTER
 
       # Category stewards and social media no longer take a share: only events from before keep one
@@ -148,7 +148,7 @@ module EventValidation
           if new_record?
             send("#{k}=", v)
           elsif send("#{k}_changed?")
-            errors.add(:"#{k}", I18n.t('models.event_validation.errors.k_you_cannot_change_this_setting'))
+            errors.add(:"#{k}", :locked_setting)
           end
         end
       end
@@ -167,13 +167,13 @@ module EventValidation
             self.image_width_unmagic = image.width
             self.image_height_unmagic = image.height
           end
-          errors.add(:image, I18n.t('models.event_validation.errors.image_must_be_at_least_992px_wide')) if image_width_unmagic < 800 # legacy images are 800px
-          errors.add(:image, I18n.t('models.event_validation.errors.image_must_be_more_wide_than_high')) if image_height_unmagic > image_width_unmagic
+          errors.add(:image, :image_too_narrow) if image_width_unmagic < 800 # legacy images are 800px
+          errors.add(:image, :image_not_landscape) if image_height_unmagic > image_width_unmagic
 
           errors.add(:image, I18n.t('models.event_validation.errors.image_required_width', width: organisation.event_image_required_width)) if organisation && organisation.event_image_required_width && image_width_unmagic != organisation.event_image_required_width
           errors.add(:image, I18n.t('models.event_validation.errors.image_required_height', height: organisation.event_image_required_height)) if organisation && organisation.event_image_required_height && image_height_unmagic != organisation.event_image_required_height
         rescue StandardError, Dragonfly::Shell::CommandFailed
-          errors.add(:image, I18n.t('models.event_validation.errors.image_is_not_supported_or_corrupted'))
+          errors.add(:image, :image_unsupported)
         end
       end
     end

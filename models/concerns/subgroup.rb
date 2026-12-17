@@ -16,8 +16,8 @@ module Subgroup
     validates_format_of :slug, with: /\A[a-z0-9-]+\z/
 
     before_validation do
-      errors.add(:organisation, I18n.t('models.subgroup.errors.organisation_cannot_be_changed')) if persisted? && organisation_id_changed?
-      errors.add(:account, I18n.t('models.subgroup.errors.account_cannot_be_changed')) if persisted? && account_id_changed?
+      errors.add(:organisation, :unchangeable) if persisted? && organisation_id_changed?
+      errors.add(:account, :unchangeable) if persisted? && account_id_changed?
     end
   end
 

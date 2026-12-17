@@ -31,7 +31,6 @@ en:
         phone_must_start_with_the_country_code: "must start with the + country code (+44 for UK)"
         bio_cannot_contain_links_yet_as_an: "cannot contain links yet as an anti-spam measure, use Dandelion for a while first!"
         name_must_not_contain_digits: "must not contain digits"
-        date_of_birth_is_invalid: "is invalid"
     email_fields:
       ticket_or_tickets:
         one: "Ticket"
@@ -46,14 +45,6 @@ en:
       hints:
         feedback_hours_after: "Number of hours after the event ends to send the feedback request email (maximum: %{max}, or 30 days). Leave blank to send when the event ends."
         update_activity_events: "Applies to %{fields}"
-    event_page_image:
-      errors:
-        page_image_format_not_allowed: "must be a %{formats} image"
-        page_image_must_be_smaller_than_20_mb: "must be smaller than 20 MB"
-        page_image_must_be_an_image: "must be an image"
-        page_image_must_be_at_least_992px_wide: "must be at least 992px wide"
-        page_image_must_be_more_wide_than_high: "must be more wide than high"
-        page_image_is_not_supported_or_corrupted: "is not supported or corrupted"
     event_validation:
       errors:
         name_duplicate_event: "is invalid: an event with this title and start time already exists for this organisation"
@@ -62,38 +53,22 @@ en:
         profit_share_too_large: "along with other profit shares must not be greater than %{percentage}%"
         image_required_width: "must be %{width}px wide"
         image_required_height: "must be %{height}px high"
-        activity_must_belong_to_this_organisation: "must belong to this organisation"
-        local_group_must_belong_to_this_organisation: "must belong to this organisation"
         organisation_you_don_t_have_permission_to: "- you don't have permission to create events for this organisation"
         activity_you_don_t_have_permission_to: "- you don't have permission to create events for this activity"
         local_group_you_don_t_have_permission_to: "- you don't have permission to create events for this local group"
         update_activity_events_you_don_t_have_permission_to: "- you don't have permission to update all events in this activity"
-        attr_you_cannot_change_this_setting: "- you cannot change this setting"
         revenue_share_to_revenue_sharer_must_be_present_if_a_revenue: "must be present if a revenue sharer is set"
         organiser_or_revenue_sharer_must_be_set: "or revenue sharer must be set"
-        organisation_cannot_be_changed: "cannot be changed"
-        account_cannot_be_changed: "cannot be changed"
-        revenue_sharer_cannot_be_changed_as_the_event: "cannot be changed as the event has orders"
-        revenue_share_to_revenue_sharer_cannot_be_changed_as_the_event: "cannot be changed as the event has orders"
-        tax_rate_id_must_start_with_txr: "must start with txr_"
-        theme_color_must_be_a_valid_hex_color: "must be a valid hex color (e.g. #ABCDEF)"
         revenue_sharer_cannot_be_set_if_organiser_is: "cannot be set if organiser is set"
         revenue_sharer_or_organiser_must_be_set_for: "or organiser must be set for this organisation"
         revenue_sharer_is_not_connected_to_this_organisation: "is not connected to this organisation"
         revenue_share_to_revenue_sharer_must_be_between_0_and_100: "must be between 0 and 100"
         revenue_share_to_revenue_sharer_can_t_be_0_with_direct: "can't be 0 with direct charges, as the revenue sharer would pay Stripe's fees on money they don't keep"
-        capacity_must_be_greater_than_0: "must be greater than 0"
         suggested_donation_cannot_be_less_than_the_minimum: "cannot be less than the minimum donation"
         oc_slug_cannot_be_set_until_the_organisation: "cannot be set until the organisation's Open Collective slug is set"
         gocardless_instalment_count_must_be_between_2_and_24: "must be between 2 and 24"
-        end_time_must_be_after_the_start_time: "must be after the start time"
-        feedback_hours_after_cannot_be_negative: "cannot be negative"
         profit_share_to_role_must_be_between_0_and_100: "must be between 0% and 100%"
-        k_you_cannot_change_this_setting: "- you cannot change this setting"
         gathering_you_don_t_have_permission_to: "- you don't have permission to add attendees to this gathering"
-        image_must_be_at_least_992px_wide: "must be at least 992px wide"
-        image_must_be_more_wide_than_high: "must be more wide than high"
-        image_is_not_supported_or_corrupted: "is not supported or corrupted"
     evm_transactions:
       errors:
         evm_address_doesn_t_match_its_checksum_so: "doesn't match its checksum, so a character may be mistyped: copy it from your wallet again"
@@ -101,25 +76,15 @@ en:
       privacy_secret: "Invitation-only"
       privacy_closed: "People must apply to join"
       privacy_open: "Anyone with the link can join"
-    image_with_validation:
-      errors:
-        image_format_not_allowed: "must be a %{formats} image"
-        image_must_be_smaller_than_20_mb: "must be smaller than 20 MB"
-        image_must_be_an_image: "must be an image"
-        image_is_not_supported_or_corrupted: "is not supported or corrupted"
     organisation_payment_methods:
       errors:
-        tax_rate_id_must_start_with_txr: "must start with txr_"
         stripe_sk_must_start_with_sk_live: "must start with sk_live_"
         stripe_pk_must_start_with_pk_live: "must start with pk_live_"
-        stripe_sk_must_be_present_if_stripe_public: "must be present if Stripe public key is present"
         mollie_api_key_must_start_with_live_or_test: "must start with live_ or test_"
         mollie_api_key_must_start_with_live: "must start with live_"
         paypal_secret_must_be_present_if_paypal_client: "must be present if PayPal client ID is present"
         paypal_client_id_must_be_present_if_paypal_secret: "must be present if PayPal secret is present"
         paypal_sandbox_cannot_be_used_in_production: "cannot be used in production"
-        gocardless_instant_bank_pay_requires_gocardless_webhook_secret: "requires GoCardless webhook secret"
-        gocardless_instalments_requires_gocardless_webhook_secret: "requires GoCardless webhook secret"
         f_must_be_provided_if_other_patreon: "must be provided if other Patreon details have been provided"
     organisation_validation:
       errors:
@@ -127,20 +92,9 @@ en:
         mailgun_domain_must_be_a_domain_like_mg: "must be a domain like mg.example.com"
         mailgun_domain_must_be_your_sending_domain_from: "must be your sending domain from Mailgun's Domains page, not Mailgun's API address"
         mailgun_domain_must_not_be_a_sandbox_domain: "must not be a sandbox domain"
-        mailgun_domain_must_be_provided_if_other_mailgun: "must be provided if other Mailgun details have been provided"
-        mailgun_api_key_must_be_provided_if_other_mailgun: "must be provided if other Mailgun details have been provided"
-        mailgun_region_must_be_provided_if_other_mailgun: "must be provided if other Mailgun details have been provided"
-        event_image_required_width_must_be_greater_than_0: "must be greater than 0"
-        event_image_required_height_must_be_greater_than_0: "must be greater than 0"
-        theme_color_must_be_a_valid_hex_color: "must be a valid hex color (e.g. #ABCDEF)"
-        image_is_not_supported_or_corrupted: "is not supported or corrupted"
     rejects_active_content:
       errors:
         file_type_is_not_allowed: "type is not allowed"
-    subgroup:
-      errors:
-        organisation_cannot_be_changed: "cannot be changed"
-        account_cannot_be_changed: "cannot be changed"
     account_notifications:
       activation_subject: "You've activated your Dandelion account"
       confirm_email_subject: "Confirm your email address"

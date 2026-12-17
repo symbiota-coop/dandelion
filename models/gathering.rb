@@ -77,12 +77,12 @@ class Gathering
   validates_format_of :slug, with: /\A[a-z0-9-]+\z/
 
   before_validation do
-    errors.add(:fixed_threshold, I18n.t('models.gathering.fixed_threshold_cannot_be_negative')) if fixed_threshold && fixed_threshold.negative?
-    errors.add(:member_limit, I18n.t('models.gathering.member_limit_must_be_positive')) if member_limit && !member_limit.positive?
+    errors.add(:fixed_threshold, :negative) if fixed_threshold && fixed_threshold.negative?
+    errors.add(:member_limit, :not_positive) if member_limit && !member_limit.positive?
 
     errors.add(:stripe_sk, I18n.t('models.gathering.stripe_sk_must_start_with_sk')) if stripe_sk && !stripe_sk.starts_with?('sk_')
     errors.add(:stripe_pk, I18n.t('models.gathering.stripe_pk_must_start_with_pk')) if stripe_pk && !stripe_pk.starts_with?('pk_')
-    errors.add(:stripe_sk, I18n.t('models.gathering.stripe_sk_must_be_present_if_stripe_public_key')) if stripe_pk && !stripe_sk
+    errors.add(:stripe_sk, :required_with_stripe_pk) if stripe_pk && !stripe_sk
 
     self.currency = currency_was if persisted? && currency_changed?
 
@@ -98,7 +98,7 @@ class Gathering
         self.image_width_unmagic = image.width
         self.image_height_unmagic = image.height
       rescue StandardError, Dragonfly::Shell::CommandFailed
-        errors.add(:image, I18n.t('models.gathering.image_is_not_supported_or_corrupted'))
+        errors.add(:image, :image_unsupported)
       end
     end
 

@@ -60,7 +60,7 @@ module AccountValidation
       # (see Account#encrypt_password)
       self.password = @unused_password = Account.generate_password if !password && !crypted_password
 
-      errors.add(:date_of_birth, I18n.t('models.account_validation.errors.date_of_birth_is_invalid')) if age && age <= 0
+      errors.add(:date_of_birth, :invalid) if age && age <= 0
     end
 
     after_validation do

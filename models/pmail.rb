@@ -149,7 +149,7 @@ class Pmail
       self.mailable = organisation&.events&.find(ticket_type.event_id) if ticket_type
     end
 
-    errors.add(:to_option, I18n.t('models.pmail.to_option_is_invalid')) unless mailable
+    errors.add(:to_option, :invalid) unless mailable
   end
 
   def to_selected

@@ -53,8 +53,8 @@ class Tactivity
     self.space = nil if tslot.nil?
     self.tslot = nil if space.nil?
 
-    errors.add(:space, I18n.t('models.tactivity.space_must_belong_to_the_same_timetable')) if space && timetable && space.timetable_id != timetable_id
-    errors.add(:tslot, I18n.t('models.tactivity.tslot_must_belong_to_the_same_timetable')) if tslot && timetable && tslot.timetable_id != timetable_id
+    errors.add(:space, :other_timetable) if space && timetable && space.timetable_id != timetable_id
+    errors.add(:tslot, :other_timetable) if tslot && timetable && tslot.timetable_id != timetable_id
   end
 
   validates_presence_of :name

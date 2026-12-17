@@ -317,7 +317,7 @@ class TicketTypesTest < ActiveSupport::TestCase
     ticket_type.slots = -1
 
     refute ticket_type.valid?
-    assert_includes ticket_type.errors[:slots], 'must not be < 0'
+    assert_includes ticket_type.errors[:slots], 'cannot be negative'
   end
 
   test 'availability of every ticket type reads the ticket types once rather than once per type sold' do

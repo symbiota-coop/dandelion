@@ -61,9 +61,9 @@ class PrivateSession
     assign_duration_or_range if @duration_or_range_given
     assign_price_or_range if @price_or_range_given
     errors.add(:duration_or_range, I18n.t('models.private_session.duration_or_range_must_be_more_than_0_minutes')) if (duration_min && duration_min < 1) || (duration_max && duration_max < 1)
-    errors.add(:price_or_range, I18n.t('models.private_session.price_or_range_must_not_be_below_0')) if [price, price_min, price_max].compact.any?(&:negative?)
-    errors.add(:duration_or_range, I18n.t('models.private_session.duration_or_range_must_go_from_the_lower_to_the')) if duration_min && duration_max && duration_max <= duration_min
-    errors.add(:price_or_range, I18n.t('models.private_session.price_or_range_must_go_from_the_lower_to_the')) if price_min && price_max && price_max <= price_min
+    errors.add(:price_or_range, :negative) if [price, price_min, price_max].compact.any?(&:negative?)
+    errors.add(:duration_or_range, :range_order) if duration_min && duration_max && duration_max <= duration_min
+    errors.add(:price_or_range, :range_order) if price_min && price_max && price_max <= price_min
     # However they were set: a range has both ends, and isn't beside a single price
     errors.add(:duration_or_range, I18n.t('models.private_session.duration_or_range_must_give_the_lower_number_of_a')) if duration_max && !duration_min
     errors.add(:price_or_range, I18n.t('models.private_session.price_or_range_must_give_both_ends_of_a_range')) if price_min.nil? != price_max.nil?

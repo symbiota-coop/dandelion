@@ -36,10 +36,10 @@ class Cohostship
           self.image_width_unmagic = image.width
           self.image_height_unmagic = image.height
         end
-        errors.add(:image, I18n.t('models.cohostship.image_must_be_at_least_992px_wide')) if image_width_unmagic < 800 # legacy images are 800px
-        errors.add(:image, I18n.t('models.cohostship.image_must_be_more_wide_than_high')) if image_height_unmagic > image_width_unmagic
+        errors.add(:image, :image_too_narrow) if image_width_unmagic < 800 # legacy images are 800px
+        errors.add(:image, :image_not_landscape) if image_height_unmagic > image_width_unmagic
       rescue StandardError, Dragonfly::Shell::CommandFailed
-        errors.add(:image, I18n.t('models.cohostship.image_is_not_supported_or_corrupted'))
+        errors.add(:image, :image_unsupported)
       end
     end
   end
