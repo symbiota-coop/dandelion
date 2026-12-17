@@ -7,8 +7,6 @@ en:
       containing_the_word: containing the word
       near: near
       online: Online
-      in_person: In person
-      search: Search
     _sessions_box:
       sessions:
         one: "%{count} session"
@@ -29,9 +27,7 @@ en:
       star: Star this event (shows in your upcoming events)
       unstar: Unstar this event
     _stripe_charges_table:
-      name: Name
       charge_id: Charge ID
-      description: Description
       original_amount: Original amount
       paid_to_revenue_sharer: Paid to revenue sharer
       application_fee: Application fee
@@ -54,7 +50,6 @@ en:
       revenue: Revenue
       stripe_fees: Stripe fees
       net: Net
-      date: Date
       customer: Customer
       charges_heading: Charges
       stripe_error: "Stripe returned an error: %{error}"
@@ -92,7 +87,6 @@ en:
     _ticket_price:
       transferred: Transferred
       discount: "%{code}: %{percentage}%"
-      discount_default: Discount
       monthly_donor: "Monthly donor: %{percentage}%"
       incomplete: This person is in the process of completing the order. If they don't complete it soon, the order will be removed.
     _ticket_type:

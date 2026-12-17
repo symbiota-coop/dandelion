@@ -518,6 +518,32 @@ class LintTest < Minitest::Test
     assert_empty offenders, "A template writes its own keys relatively: t('.title') for t('events.show.title') in events/show.erb"
   end
 
+  # Keys a page builds from a name (t("...columns.#{column}")), so they can't be common.<label>
+  COMMON_LABEL_EXCEPTIONS = /\A(helpers\.(events|gatherings)_helper\.columns\.|js\.|lib\.form_builder\.things\.)/
+
+  # app/locale/*/common.yml holds short labels that need no context (Search, Close, Events): a key whose text is one
+  # of them in every language uses common.<label> instead. Where a language words it differently, its context
+  # differs, so it keeps a key of its own (AGENTS.md, Translation)
+  def test_common_labels
+    flatten = lambda do |hash, prefix, out|
+      hash.each { |key, value| value.is_a?(Hash) && !value.key?('other') ? flatten.(value, "#{prefix}#{key}.", out) : out["#{prefix}#{key}"] = value }
+      out
+    end
+    languages = Translation::LOCALES.keys.to_h do |locale|
+      [locale, Dir[File.join(ROOT, "app/locale/#{locale}/**/*.yml")].each_with_object({}) { |file, all| flatten.(YAML.safe_load_file(file).fetch(locale), '', all) }]
+    end
+    common = languages['en'].select { |key, _| key.start_with?('common.') }.keys
+    long = common.reject { |key| languages['en'][key].is_a?(String) && languages['en'][key].split.size <= 3 && !languages['en'][key].match?(/[%<]/) }
+    assert_empty long, 'common.yml is for short labels (three words at most, no values or HTML): give a sentence a key of its own'
+    labels = common.to_h { |key| [Translation::LOCALES.keys.map { |locale| languages[locale][key] }, key] }
+    framework = /\A(date|time|datetime|number|errors|support|mongoid|will_paginate|hints|attributes|common)\./
+    duplicates = languages['en'].keys.grep_v(framework).grep_v(COMMON_LABEL_EXCEPTIONS).filter_map do |key|
+      label = labels[Translation::LOCALES.keys.map { |locale| languages[locale][key] }]
+      "#{key}: #{label}" if label
+    end
+    assert_empty duplicates, 'These keys say what a common label says, in every language: use t(\'common.<label>\') instead'
+  end
+
   # A key missing from app/locale raises only when its page renders (and in production shows the key), so a mistyped
   # key in a branch no test takes would go unnoticed: every literal key the code passes to t or I18n.t must exist, and
   # every one JavaScript passes to its t, under js (AGENTS.md, Translation)

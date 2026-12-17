@@ -23,7 +23,6 @@ es:
       change_email: Cambiar email
     ethereum:
       title: Iniciar sesión con Ethereum
-      sign_in: Iniciar sesión
     new:
       title: Únete
     password:
@@ -48,8 +47,6 @@ es:
     sign_in:
       title: Iniciar sesión
       sign_in_with: 'Iniciar sesión con '
-      sign_in: Iniciar sesión
-      email: Email
       password: Contraseña
       forgot_password: ¿Has olvidado tu contraseña o no tienes una?
       get_code: Recibir un código de inicio de sesión por email
@@ -68,5 +65,3 @@ es:
       teams:
         one: "%{count} equipo"
         other: "%{count} equipos"
-      organisations: Organizaciones
-      gatherings: Encuentros

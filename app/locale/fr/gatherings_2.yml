@@ -16,14 +16,10 @@ fr:
       leave: Quitter le rassemblement
       leave_confirm: Voulez-vous vraiment quitter le rassemblement ?
     gatherings:
-      title: Rassemblements
       create: Créer un rassemblement
       my_gatherings: Mes rassemblements
       search_gatherings: Rechercher des rassemblements
-      search: Rechercher
       blocks: Blocs
-      map: Carte
-      sort_by: Trier par
       most_recent: Créés le plus récemment
       most_members: Plus de membres
       none_yet_html: Vous n'êtes dans aucun rassemblement pour l'instant. <a href="/gatherings">Parcourir tous les rassemblements</a>
@@ -35,18 +31,14 @@ fr:
     members:
       search_members: Rechercher des membres
       any: "%{label} (tous)"
-      search: Rechercher
       details: Détails
       pictures: Photos
       dietary_requirements: Régimes alimentaires
-      map: Carte
       add_member: Ajouter un membre
       invitations_remaining:
         one: "%{count} invitation restante"
         other: "%{count} invitations restantes"
-      email: E-mail
       csv: CSV
-      name: Nom
       no_dietary_requirements: Aucun régime alimentaire
     sharing:
       lead: Que souhaitez-vous partager avec %{name} ?
@@ -56,4 +48,3 @@ fr:
       profile_option: Seulement les personnes auxquelles votre profil le montre (%{level})
       not_added_html: 'Vous n''en avez pas ajouté : <a href="/accounts/edit">modifiez votre profil</a>'
       location_note: Affichée comme une zone sur la carte des membres, pas votre adresse
-      save: Enregistrer

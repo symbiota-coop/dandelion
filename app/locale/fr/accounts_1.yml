@@ -35,13 +35,9 @@ fr:
         other: A animé %{count} événements
       follows_you: Vous suit
     _minimal_subscribe:
-      name: Nom
-      email: E-mail
       location: Lieu (le code postal fonctionne le mieux)
       subscribe: S'abonner
       confirm_not_robot: "Veuillez confirmer que vous n'êtes pas un robot"
-    _modal:
-      close: Fermer
     _nav:
       edit_profile: Modifier le profil
       subscriptions: Abonnements
@@ -53,14 +49,11 @@ fr:
     _new:
       sign_in: Déjà membre ? Connectez-vous
       sign_up_with: S'inscrire avec
-      sign_up: S'inscrire
       confirm_not_robot: "Veuillez confirmer que vous n'êtes pas un robot"
     _new_compact:
       subscribe: S'abonner
       get_updates_from: Recevoir les actualités de %{name} par e-mail
       get_updates_from_and_organisation: Recevoir les actualités de %{name} et de %{organisation} par e-mail
-      name: Nom
-      email: E-mail
       postcode: Code postal
       country: Pays
       confirm_not_robot: "Veuillez confirmer que vous n'êtes pas un robot"
@@ -84,6 +77,5 @@ fr:
       public: Public
     _private:
       title: Ce profil est privé
-      close: Fermer
     _search_result:
       ai_summary: Résumé généré par IA ✨

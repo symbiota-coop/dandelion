@@ -3,7 +3,6 @@ es:
     _attachments:
       copy_url: Copiar URL
       confirm_delete: ¿Seguro?
-      delete: Eliminar
     _block:
       ago: "hace %{time}"
     _clicks:
@@ -46,7 +45,6 @@ es:
       everyone: Todas las personas de %{name}
       monthly_donors: Donantes mensuales
       not_monthly_donors: Personas que no son donantes mensuales
-      facilitators: Facilitadores
       activity_html: 'Actividad: <a href="%{path}">%{name}</a>'
       activity_tag: Una etiqueta de actividad (ya no disponible)
       local_group_html: 'Grupo local: <a href="%{path}">%{name}</a>'
@@ -68,7 +66,6 @@ es:
       everyone: Todas las personas de %{name}
       monthly_donors: Donantes mensuales
       not_monthly_donors: Personas que no son donantes mensuales
-      facilitators: Facilitadores
       activity: "Actividad: %{name}"
       local_group: "Grupo local: %{name}"
     build:
@@ -76,7 +73,6 @@ es:
         one: "%{count} persona"
         other: "%{count} personas"
       save_and_continue: Guardar y continuar
-      save: Guardar
       set_to_field: "Indica el campo Para"
     pmails:
       new_message: Nuevo mensaje
@@ -87,19 +83,13 @@ es:
       everyone: Todas las personas de %{name}
       monthly_donors: Donantes mensuales
       not_monthly_donors: Personas que no son donantes mensuales
-      facilitators: Facilitadores
-      activities: Actividades
-      local_groups: Grupos locales
-      events: Eventos
       waitlists: Listas de espera
       subject: Asunto
-      search: Buscar
       from: De
       created_by: Creado por
       status: Estado
       sent: Enviado
       sending: Enviando
-      edit: Editar
       created_at: Creado el %{time}
       last_saved_at: Guardado por última vez el %{time}
       queued_for_sending_at: En cola para enviarse el %{time}

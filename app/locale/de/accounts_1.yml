@@ -35,13 +35,9 @@ de:
         other: "%{count} Veranstaltungen geleitet"
       follows_you: Folgt Ihnen
     _minimal_subscribe:
-      name: Name
-      email: E-Mail
       location: Ort (Postleitzahl funktioniert am besten)
       subscribe: Abonnieren
       confirm_not_robot: "Bitte bestätigen Sie, dass Sie kein Roboter sind"
-    _modal:
-      close: Schließen
     _nav:
       edit_profile: Profil bearbeiten
       subscriptions: Abonnements
@@ -53,14 +49,11 @@ de:
     _new:
       sign_in: Schon Mitglied? Anmelden
       sign_up_with: Registrieren mit
-      sign_up: Registrieren
       confirm_not_robot: "Bitte bestätigen Sie, dass Sie kein Roboter sind"
     _new_compact:
       subscribe: Abonnieren
       get_updates_from: E-Mail-Neuigkeiten von %{name} erhalten
       get_updates_from_and_organisation: E-Mail-Neuigkeiten von %{name} und %{organisation} erhalten
-      name: Name
-      email: E-Mail
       postcode: Postleitzahl
       country: Land
       confirm_not_robot: "Bitte bestätigen Sie, dass Sie kein Roboter sind"
@@ -84,6 +77,5 @@ de:
       public: Öffentlich
     _private:
       title: Dieses Profil ist privat
-      close: Schließen
     _search_result:
       ai_summary: KI-generierte Zusammenfassung ✨

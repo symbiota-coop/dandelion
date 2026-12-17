@@ -10,20 +10,15 @@ fr:
       discount_codes_with_count_html: Codes de réduction <span class='badge text-bg-primary'>%{number}</span>
       event_stats: Statistiques des événements
       audience_stats: Statistiques d'audience
-      feedback: Avis
       mailer: Newsletter
     activity:
       preview_application_form: Aperçu du formulaire de candidature
-      organisation: Organisation
       admins: Administrateurs
       contact_email: E-mail de contact
       website: Site web
       qr_code: QR code
       qr_code_alt: QR code
       apply: Postuler
-      events: Événements
-      all_events: Tous les événements
-      create_an_event: Créer un événement
       upcoming_events: Événements à venir
       no_upcoming_events: Aucun événement à venir
       past_events: Événements passés

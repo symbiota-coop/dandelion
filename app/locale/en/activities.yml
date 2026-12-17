@@ -10,20 +10,15 @@ en:
       discount_codes_with_count_html: Discount codes <span class='badge text-bg-primary'>%{number}</span>
       event_stats: Event stats
       audience_stats: Audience stats
-      feedback: Feedback
       mailer: Mailer
     activity:
       preview_application_form: Preview application form
-      organisation: Organisation
       admins: Admins
       contact_email: Contact email
       website: Website
       qr_code: QR code
       qr_code_alt: QR code
       apply: Apply
-      events: Events
-      all_events: All events
-      create_an_event: Create an event
       upcoming_events: Upcoming events
       no_upcoming_events: No upcoming events
       past_events: Past events

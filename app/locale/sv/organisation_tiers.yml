@@ -8,5 +8,4 @@ sv:
       create: Skapa en nivå
       tier_name: Nivåns namn
       threshold: Tröskel
-      discount: Rabatt
       gocardless_id: GoCardless-ID

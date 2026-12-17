@@ -1,31 +1,21 @@
 sv:
   organisations:
-    local_groups:
-      title: Lokalgrupper
     orders:
       search_between: Sök beställningar mellan
       and: och
       containing: som innehåller ordet
       via_affiliate: via affiliate
       deleted: Borttagen
-      search: Sök
     organisation:
       latest_newsletters: Senaste nyhetsbreven
-      events: Evenemang
-      activities: Aktiviteter
-      local_groups: Lokalgrupper
       feedback: Feedback på evenemang av %{name}
     organisations:
-      title: Organisationer
       create: Skapa en organisation
       following: Följer
       admin: Administratör
       search_organisations: Sök organisationer
-      search: Sök
       blocks: Block
       network: Nätverk
-      map: Karta
-      sort_by: Sortera efter
       most_followers: Flest följare
       most_recent: Senast skapade
       network_help: Nodstorlek ~ antal följare, kanttjocklek ~ antal ömsesidiga följare.

@@ -31,11 +31,9 @@ sv:
     _block_main:
       host_facilitators: Värd/facilitatorer
       dates_times: Datum/tider
-      location: Plats
     _blocks:
       boosted_by_html: Lyft av <a class="text-body-secondary" href="%{path}">%{name}</a>
     _check_in_list_table:
-      name: Namn
       ticket_type: Biljettyp
       ticket_id: Biljett-ID
       created_at: Skapad
@@ -48,8 +46,6 @@ sv:
     _details:
       in_distance: om %{distance}
       distance_ago: '%{distance} sedan'
-      online: Online
-      location: Plats
       event_url: Evenemangets URL (klicka för att kopiera)
       click_to_copy: Klicka för att kopiera
     _discussion:
@@ -71,7 +67,6 @@ sv:
       resend: Skicka feedbackmejlet igen
       send: Skicka feedbackmejl
     _grid:
-      all_events: Alla evenemang
       no_events: Inga evenemang
       show_more: Visa fler
       see_all_html: Se alla evenemang <i class="bi bi-arrow-right"></i>
@@ -81,8 +76,6 @@ sv:
       revenue_sharer_not_connected: Intäktsdelaren är inte kopplad till den här organisationen
       activity: Aktivitet
       local_group: Lokalgrupp
-      facilitators: Facilitatorer
       facebook_event: Facebook-evenemang
       enquiries_to: Frågor till
       add_to_calendar: Lägg till i kalendern
-      qr_code: QR-kod

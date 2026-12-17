@@ -8,5 +8,4 @@ en:
       create: Create a tier
       tier_name: Tier name
       threshold: Threshold
-      discount: Discount
       gocardless_id: GoCardless ID

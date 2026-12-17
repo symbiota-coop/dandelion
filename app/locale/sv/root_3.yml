@@ -75,9 +75,7 @@ sv:
       item_12_desc: Håll koll på gemensamma resurser, utrustning och budgetar, öppet för alla arrangörer.
       item_13_title: Organisationsprofiler
       item_13_desc: Skapa en offentlig profil för din organisation med evenemang, medlemmar och en egen landningssida.
-      item_14_title: Aktiviteter
       item_14_desc: Samla serier av liknande evenemang. Styr åtkomsten med ansökningsformulär för att kurera din publik.
-      item_15_title: Lokalgrupper
       item_15_desc: Nå lokala gemenskapsgrupper för att få deltagare nära dina evenemang.
       item_16_title: E-postkampanjer
       item_16_desc: Skicka riktade e-postmeddelanden till dina deltagare och medlemmar direkt från plattformen.
@@ -96,8 +94,6 @@ sv:
       learn_html: <a href="/docs/events#creating-an-event">Se instruktionsvideon på 1 minut</a> eller <a href="/docs/gatherings">läs mer om sammankomster</a>
       list_an_event: Lägg upp ett evenemang
       features: Funktioner
-      sign_up: Registrera dig
-      sign_in: Logga in
       precise: Se avancerade sökalternativ
       search_placeholder: Sök evenemang
       map_view: Kartvy
@@ -117,10 +113,7 @@ sv:
     search:
       ai_search_html: AI-sökning efter senaste och kommande evenemang. <br class="d-sm-none">
       precise_html: Se avancerade sökalternativ &rarr;
-      events: Evenemang
       people: Personer
-      organisations: Organisationer
-      gatherings: Sammankomster
       private_sessions: Privata sessioner
     _search_input:
       clear: Rensa

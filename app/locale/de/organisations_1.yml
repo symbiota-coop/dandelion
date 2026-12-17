@@ -23,9 +23,7 @@ de:
       disconnect: Trennen
       connect: Stripe verbinden
     _carousel_buttons:
-      location: Ort
       anywhere: Überall
-      online: Online
     _event_manager:
       admin: Administrator
       event_manager: Veranstaltungsmanager
@@ -33,12 +31,8 @@ de:
       none: Keine Veranstaltungen
       see_all: Alle Veranstaltungen ansehen
     _events_block:
-      all_events: Alle Veranstaltungen
-      create: Veranstaltung erstellen
       submit: Veranstaltung zur Prüfung einreichen
     _events_block_placeholder:
-      all_events: Alle Veranstaltungen
-      create: Veranstaltung erstellen
       submit: Veranstaltung zur Prüfung einreichen
     _events_search_form:
       between: Veranstaltungen zwischen
@@ -46,9 +40,6 @@ de:
       containing: mit dem Wort
       near: in der Nähe von
       event_type: Veranstaltungsart
-      search: Suchen
-      online: Online
-      in_person: Vor Ort
       members_events: Veranstaltungen von Mitgliedern
     _local_groups:
       create: Lokalgruppe erstellen
@@ -71,8 +62,6 @@ de:
       ical_html: <i class="bi bi-calendar-plus"></i> iCal-Synchronisierung
       bluesky_html: <i class="bi bi-bluesky"></i> Bluesky/ATProto
       mailer_html: <i class="bi bi-envelope-fill"></i> Newsletter
-      activities: Aktivitäten
-      local_groups: Lokalgruppen
       carousels: Karussells
       tiers: Stufen
       welcome_emails: Willkommens-E-Mails
@@ -93,7 +82,6 @@ de:
       tooltip_following_email: Sie folgen dieser Organisation und erhalten ihre E-Mails. Klicken zum Ändern
       tooltip_follow: Dieser Organisation folgen und ihre E-Mails erhalten
       submit: Veranstaltung zur Prüfung einreichen
-      create: Veranstaltung erstellen
       receiving_feedback: Sie erhalten Feedback
       not_receiving_feedback: Sie erhalten kein Feedback
       showing: In Ihrem Profil angezeigt

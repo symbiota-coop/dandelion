@@ -4,13 +4,10 @@ fr:
       star: Ajouter aux favoris
       starred: Favori
     _table:
-      email: E-mail
       phone: Téléphone
       website: Site web
       age: Âge
       birthday: Anniversaire
-      gender: Genre
-      location: Lieu
       last_active: Dernière activité
       last_active_ago: "il y a %{time}"
     _unhide:
@@ -20,10 +17,6 @@ fr:
       upcoming_events_featuring: Événements à venir avec %{name} et les personnes que %{name} a mises en favori
       private_sessions: Séances privées
       feedback: Avis sur les événements de %{name}
-      organisations: Organisations
-      local_groups: Groupes locaux
-      activities: Activités
-      gatherings: Rassemblements
       following: Abonnements
       followers: Abonnés
     api_key:
@@ -50,5 +43,4 @@ fr:
     delete:
       only_admin: "Vous êtes le seul administrateur de ces rassemblements. Nommez un autre administrateur pour chacun, ou supprimez-le, avant de supprimer votre compte :"
       instructions: Pour supprimer complètement votre compte, saisissez votre adresse e-mail (%{email}) dans le champ ci-dessous et cliquez sur « Supprimer le compte ».
-      email: E-mail
       delete_account: Supprimer le compte

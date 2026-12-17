@@ -20,8 +20,6 @@ pt-PT:
       until_sabbat: "Faltam %{distance} para %{name}"
       dandelion: Dandelion
       menu: Menu
-      search: Pesquisar
-      close: Fechar
       collapse_sidebar: Recolher ou expandir a barra lateral
     pmail:
       read_in_browser: Leia e partilhe este email no navegador

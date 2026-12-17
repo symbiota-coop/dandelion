@@ -8,14 +8,10 @@ sv:
       discount_codes_with_count_html: Rabattkoder <span class='badge text-bg-primary'>%{number}</span>
       event_stats: Evenemangsstatistik
       audience_stats: Publikstatistik
-      feedback: Feedback
       mailer: Nyhetsbrev
     local_group:
       group_of_html: '%{name}-grupp i <a href="%{path}">%{organisation}</a>'
       admins: Administratörer
-      events: Evenemang
-      all_events: Alla evenemang
-      create_an_event: Skapa ett evenemang
       no_upcoming_events: Inga kommande evenemang
       past_events: Tidigare evenemang
     stats:

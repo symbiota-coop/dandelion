@@ -1,31 +1,21 @@
 pt-PT:
   organisations:
-    local_groups:
-      title: Grupos locais
     orders:
       search_between: Pesquisar encomendas entre
       and: e
       containing: contendo a palavra
       via_affiliate: via afiliado
       deleted: Eliminadas
-      search: Pesquisar
     organisation:
       latest_newsletters: Últimas newsletters
-      events: Eventos
-      activities: Atividades
-      local_groups: Grupos locais
       feedback: Feedback sobre os eventos de %{name}
     organisations:
-      title: Organizações
       create: Criar uma organização
       following: A seguir
       admin: Administrador
       search_organisations: Pesquisar organizações
-      search: Pesquisar
       blocks: Blocos
       network: Rede
-      map: Mapa
-      sort_by: Ordenar por
       most_followers: Mais seguidores
       most_recent: Criadas mais recentemente
       network_help: Tamanho do nó ~ número de seguidores, peso da ligação ~ número de seguidores em comum.

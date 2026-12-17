@@ -7,7 +7,6 @@ es:
       comment: Comentario
       created_at: Creado el
     messages:
-      title: Mensajes
       from: De
       to: Para
       message: Mensaje
@@ -34,7 +33,6 @@ es:
     donations:
       donations_between: Donaciones entre
       and: y
-      search: Buscar
       raised: "%{events} han recaudado %{total} en %{donations} para Dandelion al finalizar la compra"
       events:
         one: "%{count} evento"
@@ -43,16 +41,12 @@ es:
         one: "%{count} donación"
         other: "%{count} donaciones"
       top_listed: Se muestran los %{count} eventos principales
-      event: Evento
-      organisation: Organización
       start_time: Hora de inicio
-      donations: Donaciones
       amount: Importe
       deleted: Eliminado
     feedback:
       search_feedback: Buscar opiniones
       hide_5_stars: Ocultar 5 estrellas
-      search: Buscar
     files:
       showing_html: Mostrando <strong>%{files}</strong> archivos
       totaling_html: con un total de <strong>%{size}</strong>
@@ -102,7 +96,6 @@ es:
     organisations:
       events_between: Eventos entre
       and: y
-      search: Buscar
       sold: "%{organisations} han vendido %{tickets} por valor de %{total}"
       organisations_count:
         one: "%{count} organización"
@@ -111,9 +104,6 @@ es:
         one: "%{count} entrada"
         other: "%{count} entradas"
       top_listed: Se muestran las %{count} organizaciones principales
-      organisation: Organización
-      events: Eventos
-      tickets: Entradas
       value: Valor
       created_at: Creada el
       suggested_contribution: Contribución sugerida

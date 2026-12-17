@@ -18,7 +18,7 @@
   <%= checkbox t('.discounted'), slug: 'discounted' %>
   <%= checkbox t('.deleted'), slug: 'deleted' %>
   <%= hidden_field_tag :search, value: 1 %>
-  <%= submit_tag t('.search'), class: 'btn btn-primary' %>
+  <%= submit_tag t('common.search'), class: 'btn btn-primary' %>
 <% end %>
 
 <div id="tickets-table" data-pagelet-url="/e/<%= @event.slug %>/check_in_list">

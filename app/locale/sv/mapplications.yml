@@ -6,7 +6,6 @@ sv:
       discussion: Diskussion (syns bara för medlemmar)
     _mapplication_modal:
       title_html: "%{link}s ansökan till %{gathering}"
-      close: Stäng
     _mapplication_row:
       accepted: Godkänd!
       paused_by: Pausad av %{name}
@@ -14,9 +13,7 @@ sv:
       unpause: Återuppta
       pause: Pausa
       confirm_delete: Är du säker på att du vill ta bort den här ansökan?
-      delete: Ta bort
     _mapplications:
-      name: Namn
       applied_on: Ansökte den
       proposers_and_supporters: Förslagsställare och stödjare
     _threshold:
@@ -59,7 +56,6 @@ sv:
       title: Pausade ansökningar
     pending:
       search_applicants: Sök sökande
-      search: Sök
       details: Detaljer
       pictures: Bilder
       view_paused:

@@ -4,19 +4,15 @@ fr:
       secret_ticket_type: Type de billet secret
     _ticketholder_email:
       email: E-mail
-    _ticketholder_name:
-      name: Nom
     _tickets_table:
       csv: CSV
       pdf: PDF
-      name: Nom
       ticket_type: Type de billet
       ticket_id: ID du billet
       price: Prix
       created_at: Créé le
       deleted_at: Supprimé le
       checked_in: Enregistré
-      feedback: Avis
       resend_feedback_confirm: Renvoyer l'e-mail de demande d'avis à tous les participants éligibles ?
       send_feedback_confirm: Envoyer l'e-mail de demande d'avis à tous les participants éligibles ?
       actions: Actions
@@ -39,9 +35,7 @@ fr:
     _view_options:
       list: Liste
       grid: Grille
-      map: Carte
       calendar: Calendrier
-      sort_by: Trier par
       event_date: Date de l'événement
       most_recently_created: Créés le plus récemment
       random: Aléatoire
@@ -77,7 +71,6 @@ fr:
       incomplete: Incomplets
       discounted: Avec réduction
       deleted: Supprimés
-      search: Rechercher
     check_in_secret_error:
       title: Oups, votre secret est incorrect
       enter: Saisissez le bon secret d'enregistrement de l'événement
@@ -107,9 +100,7 @@ fr:
       confirm_delete_no_refund: "Supprimer cet événement sans rembourser ses commandes ?"
     donations:
       search_donations: Rechercher des dons
-      search: Rechercher
       received_html: <strong>%{amount}</strong> de dons reçus pour cet événement.
-      name: Nom
       donation: Don
       created_at: Créé le
       deleted_account: (compte supprimé)

@@ -5,7 +5,6 @@ pt-PT:
       saved_ago: guardado há %{time}
       delete_draft: Eliminar rascunho
     _ticket_group_fields:
-      name: Nome
       capacity: Capacidade
       capacity_tooltip: Lugares neste grupo. Cada tipo de bilhete pode ocupar um número diferente de lugares
     _ticket_groups:
@@ -44,9 +43,7 @@ pt-PT:
       time_zone_suffix: em %{zone} (UTC %{offset}) (o fuso horário do seu perfil)
       tab_basics: Essencial
       tab_description: Descrição e confirmação
-      tab_tickets: Bilhetes
       tab_questions: Perguntas
-      tab_donations: Donativos
       tab_appearance: Aspeto
       tab_emails: Emails
       tab_integrations: Integrações
@@ -60,7 +57,6 @@ pt-PT:
       view_account: Ver conta
       view_activity: Ver atividade
       view_local_group: Ver grupo local
-      organisation: Organização
       questions_placeholder: "p. ex. Tem restrições alimentares?\n[Marque esta caixa para aceitar os termos e condições]"
       questions_help: Perguntas a fazer aos participantes no momento da reserva.
       feedback_questions_help: Perguntas a fazer aos participantes no formulário de feedback pós-evento.

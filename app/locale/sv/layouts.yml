@@ -20,8 +20,6 @@ sv:
       until_sabbat: "%{distance} till %{name}"
       dandelion: Dandelion
       menu: Meny
-      search: Sök
-      close: Stäng
       collapse_sidebar: Fäll ihop eller visa sidofältet
     pmail:
       read_in_browser: Läs och dela det här e-postmeddelandet i din webbläsare

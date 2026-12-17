@@ -4,19 +4,15 @@ en:
       secret_ticket_type: Secret ticket type
     _ticketholder_email:
       email: Email
-    _ticketholder_name:
-      name: Name
     _tickets_table:
       csv: CSV
       pdf: PDF
-      name: Name
       ticket_type: Ticket type
       ticket_id: Ticket ID
       price: Price
       created_at: Created at
       deleted_at: Deleted at
       checked_in: Checked in
-      feedback: Feedback
       resend_feedback_confirm: Resend the feedback email to all eligible attendees?
       send_feedback_confirm: Send the feedback email to all eligible attendees?
       actions: Actions
@@ -39,9 +35,7 @@ en:
     _view_options:
       list: List
       grid: Grid
-      map: Map
       calendar: Calendar
-      sort_by: Sort by
       event_date: Event date
       most_recently_created: Most recently created
       random: Random
@@ -77,7 +71,6 @@ en:
       incomplete: Incomplete
       discounted: Discounted
       deleted: Deleted
-      search: Search
     check_in_secret_error:
       title: Oops, your secret is wrong
       enter: Enter the correct check-in secret for the event
@@ -107,9 +100,7 @@ en:
       confirm_delete_no_refund: "Delete this event without refunding its orders?"
     donations:
       search_donations: Search donations
-      search: Search
       received_html: Received <strong>%{amount}</strong> in donations from this event.
-      name: Name
       donation: Donation
       created_at: Created at
       deleted_account: (deleted account)

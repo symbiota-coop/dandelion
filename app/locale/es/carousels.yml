@@ -2,7 +2,6 @@ es:
   carousels:
     carousels:
       create_a_carousel: Crear un carrusel
-      name: Nombre
       duration: Duración
       tags: Etiquetas
       button: Botón

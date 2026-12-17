@@ -16,14 +16,10 @@ sv:
       leave: Lämna sammankomsten
       leave_confirm: Är du säker på att du vill lämna sammankomsten?
     gatherings:
-      title: Sammankomster
       create: Skapa en sammankomst
       my_gatherings: Mina sammankomster
       search_gatherings: Sök sammankomster
-      search: Sök
       blocks: Block
-      map: Karta
-      sort_by: Sortera efter
       most_recent: Senast skapade
       most_members: Flest medlemmar
       none_yet_html: Du är inte med i några sammankomster ännu. <a href="/gatherings">Bläddra bland alla sammankomster</a>
@@ -35,18 +31,14 @@ sv:
     members:
       search_members: Sök medlemmar
       any: Valfri %{label}
-      search: Sök
       details: Detaljer
       pictures: Bilder
       dietary_requirements: Kostönskemål
-      map: Karta
       add_member: Lägg till medlem
       invitations_remaining:
         one: "%{count} inbjudan kvar"
         other: "%{count} inbjudningar kvar"
-      email: E-post
       csv: CSV
-      name: Namn
       no_dietary_requirements: Inga kostönskemål
     sharing:
       lead: Vad vill du dela med %{name}?
@@ -56,4 +48,3 @@ sv:
       profile_option: Bara de som din profil visar det för (%{level})
       not_added_html: 'Du har inte lagt till något: <a href="/accounts/edit">redigera din profil</a>'
       location_note: Visas som ett område på medlemskartan, inte din adress
-      save: Spara

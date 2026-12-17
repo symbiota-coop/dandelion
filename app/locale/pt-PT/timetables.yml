@@ -17,7 +17,6 @@ pt-PT:
         other: "%{count} comentários"
       unschedule_confirm: Tem a certeza de que quer remover esta atividade do horário?
       unschedule: Remover do horário
-      edit: Editar
     _tactivity_form:
       create: Criar atividade
       update: Atualizar atividade

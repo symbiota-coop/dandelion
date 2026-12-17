@@ -1,6 +1,6 @@
 <div id="events-grid" class="<%= 'mt-5' if @carousels %>">
   <% if @carousels %>
-    <h2 class="text-center"><%= t('.all_events') %></h2>
+    <h2 class="text-center"><%= t('common.all_events') %></h2>
   <% end %>
   <% events, more_events = capped_events(@events) %>
   <% prefetch_fragments(events.map { |event| event_block_carousel_cache_key(event) }) %>

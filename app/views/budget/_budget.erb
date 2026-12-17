@@ -4,14 +4,14 @@
     <table class="table">
       <tr>
         <th class="w-50"><%= t('.item') %></th>
-        <th><%= t('.amount') %></th>
+        <th><%= t('common.amount') %></th>
       </tr>
       <% Option.types.each { |type| %>
       <% options = @gathering.options.and(type: type).select { |option| option.optionships.exists? } %>
       <% if options.exists? %>
         <tr>
           <td colspan="2">
-            <em><%= type == 'Ticket' ? t('.tickets') : type %></em>
+            <em><%= type == 'Ticket' ? t('common.tickets') : type %></em>
           </td>
         </tr>
       <% end %>

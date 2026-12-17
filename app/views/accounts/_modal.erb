@@ -3,7 +3,7 @@
     <a class="text-body" href="/u/<%= @account.username %>"><%= @account.name %></a>
     <small class="text-body-secondary">@<%= @account.username %></small>
   </h3>
-  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t('.close') %>"></button>
+  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t('common.close') %>"></button>
 </div>
 <div class="modal-body">
   <%= partial :'accounts/top', locals: { account: @account, modal: true } %>

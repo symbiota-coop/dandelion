@@ -1,31 +1,21 @@
 en:
   organisations:
-    local_groups:
-      title: Local groups
     orders:
       search_between: Search orders between
       and: and
       containing: containing the word
       via_affiliate: via affiliate
       deleted: Deleted
-      search: Search
     organisation:
       latest_newsletters: Latest newsletters
-      events: Events
-      activities: Activities
-      local_groups: Local groups
       feedback: Feedback on %{name} events
     organisations:
-      title: Organisations
       create: Create an organisation
       following: Following
       admin: Admin
       search_organisations: Search organisations
-      search: Search
       blocks: Blocks
       network: Network
-      map: Map
-      sort_by: Sort by
       most_followers: Most followers
       most_recent: Most recently created
       network_help: Node size ~ number of followers, edge weight ~ number of mutual followers.

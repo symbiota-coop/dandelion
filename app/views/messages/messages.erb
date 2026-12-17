@@ -41,7 +41,7 @@
       <% if @account %>
         <div class="message-thread-breadcrumbs d-block d-lg-none">
           <ul id="message-breadcrumbs" class="breadcrumb">
-            <li class="breadcrumb-item"><a href="javascript:;" onclick="$('#thread-panel').hide(); $(this).closest('.messages-thread-open').removeClass('messages-thread-open')"><%= t('.messages') %></a></li>
+            <li class="breadcrumb-item"><a href="javascript:;" onclick="$('#thread-panel').hide(); $(this).closest('.messages-thread-open').removeClass('messages-thread-open')"><%= t('common.messages') %></a></li>
             <li class="breadcrumb-item active"><%= @account.name %></li>
           </ul>
         </div>

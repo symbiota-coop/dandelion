@@ -8,9 +8,9 @@
         <%= blurred_image_tag(photo.image, full_size: '1920x1920', css_class: 'w-100') %>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><%= t('.close') %></button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><%= t('common.close') %></button>
         <% if current_account && photo.account_id == current_account.id %>
-          <a data-method="post" class="btn btn-danger" data-confirm="<%= t('.delete_confirm') %>" href="/photos/<%= photo.id %>/destroy"><%= t('.delete') %></a>
+          <a data-method="post" class="btn btn-danger" data-confirm="<%= t('.delete_confirm') %>" href="/photos/<%= photo.id %>/destroy"><%= t('common.delete') %></a>
         <% end %>
       </div>
     </div>

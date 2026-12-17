@@ -4,19 +4,15 @@ es:
       secret_ticket_type: Tipo de entrada secreto
     _ticketholder_email:
       email: Email
-    _ticketholder_name:
-      name: Nombre
     _tickets_table:
       csv: CSV
       pdf: PDF
-      name: Nombre
       ticket_type: Tipo de entrada
       ticket_id: ID de entrada
       price: Precio
       created_at: Creada el
       deleted_at: Eliminada el
       checked_in: Check-in hecho
-      feedback: Opiniones
       resend_feedback_confirm: ¿Reenviar el email de opiniones a todos los asistentes que cumplan los requisitos?
       send_feedback_confirm: ¿Enviar el email de opiniones a todos los asistentes que cumplan los requisitos?
       actions: Acciones
@@ -39,9 +35,7 @@ es:
     _view_options:
       list: Lista
       grid: Cuadrícula
-      map: Mapa
       calendar: Calendario
-      sort_by: Ordenar por
       event_date: Fecha del evento
       most_recently_created: Creados más recientemente
       random: Aleatorio
@@ -77,7 +71,6 @@ es:
       incomplete: Incompletas
       discounted: Con descuento
       deleted: Eliminadas
-      search: Buscar
     check_in_secret_error:
       title: Vaya, tu clave secreta no es correcta
       enter: Introduce la clave secreta de check-in correcta del evento
@@ -107,9 +100,7 @@ es:
       confirm_delete_no_refund: "¿Eliminar este evento sin reembolsar sus pedidos?"
     donations:
       search_donations: Buscar donaciones
-      search: Buscar
       received_html: Se han recibido <strong>%{amount}</strong> en donaciones de este evento.
-      name: Nombre
       donation: Donación
       created_at: Creada el
       deleted_account: (cuenta eliminada)

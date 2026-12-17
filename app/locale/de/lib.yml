@@ -37,14 +37,12 @@ de:
         timetable: "Programm"
         ticket_type: "Tickettyp"
         event_session: "Veranstaltungssitzung"
-      remove: Entfernen
       leave_blank_to_keep: Leer lassen, um den gespeicherten Wert beizubehalten
       click_to_copy: Zum Kopieren klicken
       rotate_by: Drehen um
       create: "%{thing} erstellen"
       update: "%{thing} aktualisieren"
       confirm_delete: Sind Sie sicher, dass Sie dieses Objekt (%{thing}) löschen möchten?
-      delete: Löschen
     event_payment_method:
       rsvp: Zusagen
       pay: Bezahlen

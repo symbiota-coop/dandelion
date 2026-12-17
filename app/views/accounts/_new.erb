@@ -13,7 +13,7 @@
           <% end %>
         <% end %>
       </div>
-      <%= partial :'accounts/atproto_form', locals: { id: 'atproto-signup-form', form_class: 'd-flex justify-content-center', button_text: t('.sign_up') } %>
+      <%= partial :'accounts/atproto_form', locals: { id: 'atproto-signup-form', form_class: 'd-flex justify-content-center', button_text: t('common.sign_up') } %>
     <% end %>
   </div>
 <% end %>
@@ -46,5 +46,5 @@
 <% if ENV['RECAPTCHA_SITE_KEY'] %>
   <div class="g-recaptcha mb-3" data-sitekey="<%= ENV['RECAPTCHA_SITE_KEY'] %>"></div>
 <% end %>
-<%= f.submit_block button_text: t('.sign_up') %>
+<%= f.submit_block button_text: t('common.sign_up') %>
 <% end %>

@@ -6,7 +6,6 @@ en:
       discussion: Discussion (visible only to members)
     _mapplication_modal:
       title_html: "%{link}'s application to %{gathering}"
-      close: Close
     _mapplication_row:
       accepted: Accepted!
       paused_by: Paused by %{name}
@@ -14,9 +13,7 @@ en:
       unpause: Unpause
       pause: Pause
       confirm_delete: Are you sure you want to delete this application?
-      delete: Delete
     _mapplications:
-      name: Name
       applied_on: Applied on
       proposers_and_supporters: Proposers and supporters
     _threshold:
@@ -59,7 +56,6 @@ en:
       title: Paused applications
     pending:
       search_applicants: Search applicants
-      search: Search
       details: Details
       pictures: Pictures
       view_paused:

@@ -62,7 +62,7 @@
     </script>
     <% if @organisationships.any? %>
       <div class="subscription-section">
-        <h3 class="my-3"><%= t('.organisations') %></h3>
+        <h3 class="my-3"><%= t('common.organisations') %></h3>
         <div class="subscription-cards">
           <% @organisationships.each { |organisationship| organisation = organisationship.organisation %>
           <div class="card">
@@ -105,7 +105,7 @@
     <% end %>
     <% if @memberships.any? %>
       <div class="subscription-section">
-        <h3 class="my-3"><%= t('.gatherings') %></h3>
+        <h3 class="my-3"><%= t('common.gatherings') %></h3>
         <div class="subscription-cards">
           <% @memberships.each { |membership| gathering = membership.gathering %>
           <div class="card">

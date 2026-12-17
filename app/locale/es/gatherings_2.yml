@@ -16,14 +16,10 @@ es:
       leave: Salir del encuentro
       leave_confirm: "¿Seguro que quieres salir del encuentro?"
     gatherings:
-      title: Encuentros
       create: Crear un encuentro
       my_gatherings: Mis encuentros
       search_gatherings: Buscar encuentros
-      search: Buscar
       blocks: Bloques
-      map: Mapa
-      sort_by: Ordenar por
       most_recent: Creados más recientemente
       most_members: Más miembros
       none_yet_html: Todavía no estás en ningún encuentro. <a href="/gatherings">Explora todos los encuentros</a>
@@ -35,18 +31,14 @@ es:
     members:
       search_members: Buscar miembros
       any: Cualquier %{label}
-      search: Buscar
       details: Detalles
       pictures: Fotos
       dietary_requirements: Requisitos dietéticos
-      map: Mapa
       add_member: Añadir miembro
       invitations_remaining:
         one: "Queda %{count} invitación"
         other: "Quedan %{count} invitaciones"
-      email: Email
       csv: CSV
-      name: Nombre
       no_dietary_requirements: Sin requisitos dietéticos
     sharing:
       lead: "¿Qué quieres compartir con %{name}?"
@@ -56,4 +48,3 @@ es:
       profile_option: Solo a quienes se lo muestra tu perfil (%{level})
       not_added_html: 'No has añadido ninguno: <a href="/accounts/edit">edita tu perfil</a>'
       location_note: Se muestra como una zona en el mapa de miembros, no tu dirección
-      save: Guardar

@@ -23,6 +23,6 @@
       <a class="pagelet-trigger" data-confirm="<%= t('.unschedule_confirm') %>" title="<%= t('.unschedule') %>" data-method="post" href="/g/<%= @gathering.slug %>/tactivities/<%= tactivity.id %>/unschedule"><i class="bi bi-calendar-minus"></i></a>
       &middot;
     <% end %>
-    <a title="<%= t('.edit') %>" href="/g/<%= @gathering.slug %>/tactivities/<%= tactivity.id %>/edit" data-open-in-modal><i class="bi bi-pencil-fill"></i></a>
+    <a title="<%= t('common.edit') %>" href="/g/<%= @gathering.slug %>/tactivities/<%= tactivity.id %>/edit" data-open-in-modal><i class="bi bi-pencil-fill"></i></a>
   </div>
 </div>

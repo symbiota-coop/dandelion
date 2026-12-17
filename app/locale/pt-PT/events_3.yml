@@ -7,8 +7,6 @@ pt-PT:
       containing_the_word: que contenham a palavra
       near: perto de
       online: Online
-      in_person: Presencial
-      search: Pesquisar
     _sessions_box:
       sessions:
         one: "%{count} sessão"
@@ -29,9 +27,7 @@ pt-PT:
       star: Marcar este evento com estrela (aparece nos seus próximos eventos)
       unstar: Remover a estrela deste evento
     _stripe_charges_table:
-      name: Nome
       charge_id: ID do pagamento
-      description: Descrição
       original_amount: Montante original
       paid_to_revenue_sharer: Pago ao parceiro de partilha de receitas
       application_fee: Taxa de aplicação
@@ -54,7 +50,6 @@ pt-PT:
       revenue: Receitas
       stripe_fees: Taxas do Stripe
       net: Líquido
-      date: Data
       customer: Cliente
       charges_heading: Pagamentos
       stripe_error: "O Stripe devolveu um erro: %{error}"
@@ -92,7 +87,6 @@ pt-PT:
     _ticket_price:
       transferred: Transferido
       discount: "%{code}: %{percentage}%"
-      discount_default: Desconto
       monthly_donor: "Doador mensal: %{percentage}%"
       incomplete: Esta pessoa está a concluir a encomenda. Se não a concluir em breve, a encomenda será removida.
     _ticket_type:

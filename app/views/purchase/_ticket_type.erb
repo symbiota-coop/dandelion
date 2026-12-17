@@ -103,7 +103,7 @@
           <%= t('.monthly_donors_only', amount: m(ticket_type.minimum_monthly_donation, @event.currency)) %>
         <% end %>
       <% else %>
-        <a href="/accounts/sign_in"><%= t('.sign_in') %></a>
+        <a href="/accounts/sign_in"><%= t('common.sign_in') %></a>
       <% end %>
     <% else %>
       <div class="quantity-select-container">

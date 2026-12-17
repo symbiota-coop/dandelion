@@ -1,7 +1,5 @@
 en:
   root:
-    _alert:
-      close: Close
     _back:
       return_html: '<i class="bi bi-arrow-left"></i> Return to %{to}'
     _badges:
@@ -19,32 +17,18 @@ en:
       placeholder: Send your thoughts, praise, suggestions or report an issue
       record_voice_note: Record a voice note
       send: Send feedback
-    _flash:
-      close: Close
-    _form_modal:
-      close: Close
-    _modal_content:
-      close: Close
     _nav:
       admin: Admin
       ci_status: CI status
       home: Home
-      events: Events
-      organisations: Organisations
       create_organisation: Create an organisation
       all_organisations: All organisations
       private_sessions: Private sessions
-      gatherings: Gatherings
       create_gathering: Create a gathering
       all_gatherings: All gatherings
-      search: Search
       notifications: Notifications
-      messages: Messages
     _nav_bottom:
       daily: Dandelion Daily
-      sign_up: Sign up
-      sign_in: Sign in
-      facilitators: Facilitators
       library: Library
       docs: How to use Dandelion
       contact: Contact us

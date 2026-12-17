@@ -41,21 +41,21 @@
 <% end %>
 
 <% if can_create_events_for_organisation? || @organisation.allow_event_submissions? || @organisation.events_including_cohosted.hinted(Event::HOSTS_INDEX).live.publicly_visible.future_current_evergreen.exists? %>
-  <h2 class="mt-5"><%= t('.events') %></h2>
+  <h2 class="mt-5"><%= t('common.events') %></h2>
   <div data-with-placeholder data-pagelet-url="/o/<%= @organisation.slug %>/events_block">
     <%= partial :'organisations/events_block_placeholder' %>
   </div>
 <% end %>
 
 <% if organisation_admin? || @organisation.activities.and(locked: false).exists? %>
-  <h2 class="mt-5"><%= t('.activities') %></h2>
+  <h2 class="mt-5"><%= t('common.activities') %></h2>
   <div data-with-placeholder data-pagelet-url="/o/<%= @organisation.slug %>/activities">
     <%= partial :placeholder %>
   </div>
 <% end %>
 
 <% if organisation_admin? || @organisation.local_groups.exists? %>
-  <h2 class="mt-5"><%= t('.local_groups') %></h2>
+  <h2 class="mt-5"><%= t('common.local_groups') %></h2>
   <div data-with-placeholder data-pagelet-url="/o/<%= @organisation.slug %>/local_groups">
     <%= partial :placeholder %>
   </div>

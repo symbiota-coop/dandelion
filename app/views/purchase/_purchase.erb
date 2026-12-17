@@ -79,7 +79,7 @@ discount_code_used_up = discount_code_problem == :used_up
 
             <% if discount_code && discount_code.fixed_discount %>
               <% show_balance = true %>
-              <%== currency_input_row(label: t('.discount'), field_name: 'fixed_discount', field_id: 'fixed-discount', value: format('%.2f', (discount_code.fixed_discount.exchange_to(@event.currency).cents.to_f / 100))) %>
+              <%== currency_input_row(label: t('common.discount'), field_name: 'fixed_discount', field_id: 'fixed-discount', value: format('%.2f', (discount_code.fixed_discount.exchange_to(@event.currency).cents.to_f / 100))) %>
             <% end %>
 
             <% if show_balance %>

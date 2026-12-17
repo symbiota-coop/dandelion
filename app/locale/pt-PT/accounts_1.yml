@@ -35,13 +35,9 @@ pt-PT:
         other: Facilitou %{count} eventos
       follows_you: Segue-o
     _minimal_subscribe:
-      name: Nome
-      email: Email
       location: Localização (o código postal funciona melhor)
       subscribe: Subscrever
       confirm_not_robot: "Confirme que não é um robô"
-    _modal:
-      close: Fechar
     _nav:
       edit_profile: Editar perfil
       subscriptions: Subscrições
@@ -53,14 +49,11 @@ pt-PT:
     _new:
       sign_in: Já é membro? Inicie sessão
       sign_up_with: Registar-se com
-      sign_up: Registar-se
       confirm_not_robot: "Confirme que não é um robô"
     _new_compact:
       subscribe: Subscrever
       get_updates_from: Receba atualizações por email de %{name}
       get_updates_from_and_organisation: Receba atualizações por email de %{name} e %{organisation}
-      name: Nome
-      email: Email
       postcode: Código postal
       country: País
       confirm_not_robot: "Confirme que não é um robô"
@@ -84,6 +77,5 @@ pt-PT:
       public: Público
     _private:
       title: Este perfil é privado
-      close: Fechar
     _search_result:
       ai_summary: Resumo gerado por IA ✨

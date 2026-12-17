@@ -11,7 +11,6 @@ en:
       add: Add payment
       add_title: Add payment
       role: Role
-      amount: Amount
       notes: Notes
       logged: Logged
       by_html: by %{link}

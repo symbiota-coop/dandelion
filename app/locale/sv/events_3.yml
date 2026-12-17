@@ -7,8 +7,6 @@ sv:
       containing_the_word: som innehåller ordet
       near: nära
       online: Online
-      in_person: På plats
-      search: Sök
     _sessions_box:
       sessions:
         one: "%{count} session"
@@ -29,9 +27,7 @@ sv:
       star: Stjärnmärk det här evenemanget (visas bland dina kommande evenemang)
       unstar: Ta bort stjärnmärkningen
     _stripe_charges_table:
-      name: Namn
       charge_id: Debiterings-ID
-      description: Beskrivning
       original_amount: Ursprungligt belopp
       paid_to_revenue_sharer: Betalt till intäktsdelare
       application_fee: Applikationsavgift
@@ -54,7 +50,6 @@ sv:
       revenue: Intäkter
       stripe_fees: Stripe-avgifter
       net: Netto
-      date: Datum
       customer: Kund
       charges_heading: Debiteringar
       stripe_error: "Stripe returnerade ett fel: %{error}"
@@ -92,7 +87,6 @@ sv:
     _ticket_price:
       transferred: Överförd
       discount: "%{code}: %{percentage}%"
-      discount_default: Rabatt
       monthly_donor: "Månatlig givare: %{percentage}%"
       incomplete: Den här personen håller på att slutföra beställningen. Om den inte slutförs snart tas beställningen bort.
     _ticket_type:

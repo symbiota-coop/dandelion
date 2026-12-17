@@ -49,7 +49,6 @@ fr:
       placeholder: "Réponse publique de %{name} à cet avis"
       organiser: L'organisateur
       send: Envoyer
-      save: Enregistrer
     _stars:
       out_of_5: "%{rating} sur 5"
     build:
@@ -64,22 +63,17 @@ fr:
       submit: Envoyer l'avis
       provide_rating: "Veuillez attribuer une note en étoiles"
     event_feedback:
-      event: Événement
       attendee: Participant
       anonymous: Anonyme
       rating: Note
       your_response: Votre réponse
-      delete: Supprimer
       delete_confirm: Êtes-vous sûr de vouloir supprimer définitivement cet avis ? Cette action est irréversible.
     _event_feedbacks_table:
       csv: CSV
-      name: Nom
-      event: Événement
       activity: Activité
       rating: Note
       answers: Réponses
       response: Réponse
-      date: Date
       show_details: Afficher les détails
       anonymous: Anonyme
       delete_confirm: Êtes-vous sûr de vouloir supprimer cet avis ? Il disparaîtra des pages d'administration, mais restera visible comme supprimé sur les pages publiques.

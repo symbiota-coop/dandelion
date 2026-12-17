@@ -23,9 +23,7 @@ sv:
       disconnect: Koppla från
       connect: Anslut Stripe
     _carousel_buttons:
-      location: Plats
       anywhere: Var som helst
-      online: Online
     _event_manager:
       admin: Administratör
       event_manager: Evenemangsansvarig
@@ -33,12 +31,8 @@ sv:
       none: Inga evenemang
       see_all: Se alla evenemang
     _events_block:
-      all_events: Alla evenemang
-      create: Skapa ett evenemang
       submit: Skicka in ett evenemang för granskning
     _events_block_placeholder:
-      all_events: Alla evenemang
-      create: Skapa ett evenemang
       submit: Skicka in ett evenemang för granskning
     _events_search_form:
       between: Evenemang mellan
@@ -46,9 +40,6 @@ sv:
       containing: som innehåller ordet
       near: nära
       event_type: Typ av evenemang
-      search: Sök
-      online: Online
-      in_person: På plats
       members_events: Medlemmarnas evenemang
     _local_groups:
       create: Skapa en lokalgrupp
@@ -71,8 +62,6 @@ sv:
       ical_html: <i class="bi bi-calendar-plus"></i> iCal-synk
       bluesky_html: <i class="bi bi-bluesky"></i> Bluesky/ATProto
       mailer_html: <i class="bi bi-envelope-fill"></i> Nyhetsbrev
-      activities: Aktiviteter
-      local_groups: Lokalgrupper
       carousels: Karuseller
       tiers: Nivåer
       welcome_emails: Välkomstmejl
@@ -93,7 +82,6 @@ sv:
       tooltip_following_email: Du följer den här organisationen och får dess mejl. Klicka för att ändra
       tooltip_follow: Följ den här organisationen och få dess mejl
       submit: Skicka in ett evenemang för granskning
-      create: Skapa ett evenemang
       receiving_feedback: Får feedback
       not_receiving_feedback: Får inte feedback
       showing: Visas på din profil

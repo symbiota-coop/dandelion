@@ -11,7 +11,6 @@ sv:
       add: Lägg till betalning
       add_title: Lägg till betalning
       role: Roll
-      amount: Belopp
       notes: Anteckningar
       logged: Registrerad
       by_html: av %{link}

@@ -3,34 +3,28 @@ en:
     _badges:
       secret: Secret
       location_and_online: "%{location} & Online"
-      in_person: In person
       in_person_and_online: In person & Online
       online: Online
       vouched_by:
         one: Vouched for by %{count} person
         other: Vouched for by %{count} people
     _details:
-      edit: Edit
       how_to_book: How to book
     _form:
       change_currency: Change currency
     _modal:
       with_html: with <a class="text-reset" href="%{path}">%{name}</a>
-      edit: Edit
-      close: Close
     _search_result:
       with_html: with <a class="text-reset" href="%{path}">%{name}</a>
     _vouch_form:
       testimonial: Testimonial (optional)
       name_and_picture: Your name and picture show with your vouch
-      save: Save
       vouch: Vouch
       remove_confirm: Remove your vouch for this service?
       remove: Remove my vouch
     _vouches:
       vouches: Vouches
       none: No one has vouched for this service yet
-      edit: Edit
       vouch_for_this_service: Vouch for this service
       vouch: Vouch
     build:
@@ -39,7 +33,6 @@ en:
     private_session:
       private_sessions: private sessions
       with_html: with <a class="text-reset" href="%{path}">%{name}</a>
-      edit: Edit
     private_sessions:
       title: Private sessions
       intro: "One-to-one and small group sessions people offer by arrangement: bodywork, meditation, coaching and more."
@@ -49,11 +42,7 @@ en:
       near: near
       tagged: tagged
       online: Online
-      in_person: In person
-      search_button: Search
       list: List
-      map: Map
-      sort_by: Sort by
       most_vouches: Most vouches
       most_recent: Most recently created
       none_found: No private sessions found.

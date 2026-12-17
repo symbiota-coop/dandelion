@@ -10,14 +10,11 @@ en:
       status_passed: Passed
       status_failed: Failed
     _frontend_dependencies:
-      version: Version
       major: Major
       minor: Minor
       patch: Patch
       release_date: Release date
       latest_release_date: Latest release date
-      description: Description
-      links: Links
       package: Package
       size: Size
       loaded_on: Loaded on
@@ -25,27 +22,21 @@ en:
       weekly_downloads_tooltip: npm downloads in the last week
       every_page: Every page
     _gems:
-      version: Version
       major: Major
       minor: Minor
       patch: Patch
       release_date: Release date
       latest_release_date: Latest release date
-      description: Description
-      links: Links
       gem: Gem
       downloads: Downloads
       gemfile_badge: "Gemfile: %{version}"
       gemfile_tooltip: The Gemfile asks for %{version}
     _github_actions:
-      version: Version
       major: Major
       minor: Minor
       patch: Patch
       release_date: Release date
       latest_release_date: Latest release date
-      description: Description
-      links: Links
       action: Action
       stars: Stars
       used_in: Used in
@@ -54,14 +45,11 @@ en:
         one: "%{count} version"
         other: "%{count} versions"
     _npm_packages:
-      version: Version
       major: Major
       minor: Minor
       patch: Patch
       release_date: Release date
       latest_release_date: Latest release date
-      description: Description
-      links: Links
       package: Package
       pinned_in: Pinned in
       weekly_downloads: Weekly downloads
@@ -69,7 +57,6 @@ en:
       override: Override
       override_tooltip: "An override: pins this version wherever another package depends on it"
     _nav:
-      close: Close
       title: Admin
       tools: Tools
       admin: Admin
@@ -84,14 +71,10 @@ en:
       traces: Traces
       spans: Spans
       orders: Orders
-      organisations: Organisations
-      donations: Donations
       referrals: Referrals
       contributions: Contributions
       charts: Charts
-      feedback: Feedback
       comments: Comments
-      messages: Messages
       delivery: Delivery
       asns: ASNs
       openrouter: OpenRouter

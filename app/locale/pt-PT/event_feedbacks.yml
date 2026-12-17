@@ -49,7 +49,6 @@ pt-PT:
       placeholder: "Resposta pública de %{name} a este feedback"
       organiser: O organizador
       send: Enviar
-      save: Guardar
     _stars:
       out_of_5: "%{rating} em 5"
     build:
@@ -64,22 +63,17 @@ pt-PT:
       submit: Enviar feedback
       provide_rating: "Indique uma avaliação por estrelas"
     event_feedback:
-      event: Evento
       attendee: Participante
       anonymous: Anónimo
       rating: Avaliação
       your_response: A sua resposta
-      delete: Eliminar
       delete_confirm: Tem a certeza de que quer eliminar permanentemente este feedback? Esta ação não pode ser anulada.
     _event_feedbacks_table:
       csv: CSV
-      name: Nome
-      event: Evento
       activity: Atividade
       rating: Avaliação
       answers: Respostas
       response: Resposta
-      date: Data
       show_details: Mostrar detalhes
       anonymous: Anónimo
       delete_confirm: Tem a certeza de que quer eliminar este feedback? Deixará de aparecer nas páginas de administração, mas continuará visível como Removido nas páginas públicas.

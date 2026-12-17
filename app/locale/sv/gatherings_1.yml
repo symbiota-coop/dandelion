@@ -3,9 +3,7 @@ sv:
     _avatar_menu:
       aria_edit: "%{name}: redigera"
       aria_edit_or_remove: "%{name}: redigera eller ta bort"
-      edit: Redigera
       remove_confirm: Ta bort?
-      remove: Ta bort
     _cocreators:
       title: Medskapare
     _explain:
@@ -17,7 +15,6 @@ sv:
       apply_html: Icke-medlemmar kan ansöka via <a href="%{url}">%{url}</a>
     _membership_modal:
       title_html: <a href="/u/%{username}">%{name}</a> i %{gathering}
-      close: Stäng
     _names_toggle:
       show_pictures: "Visa bilder"
       show_names: Visa namn
@@ -41,7 +38,6 @@ sv:
       owe: "Du är skyldig %{owed}. (Du har betalat %{paid} av ett begärt bidrag på %{requested}.)"
       pay_with: Betala med %{chain}
       qr: "eller använd den här QR-koden med Valora:"
-      qr_alt: QR-kod
       manual: Gör du en manuell transaktion? Det blir enklare att klistra in de här uppgifterna om du först väljer ”Expand view”.
       looking: Letar efter din transaktion...
     _subscribe:

@@ -17,13 +17,9 @@ de:
       sales_closed: Verkauf beendet
       become_a_member: Mitglied werden
       monthly_donors_only: "Verfügbar für Personen, die %{amount}+/Monat spenden"
-      sign_in: Anmelden
       join_waitlist: Auf die Warteliste
       sold_out: Ausverkauft
     _ticket_type_waitlist_modal:
       title: Auf die Warteliste
-      close: Schließen
-      name: Name
-      email: E-Mail
       cancel: Abbrechen
       join_waitlist: Auf die Warteliste

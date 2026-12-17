@@ -2,7 +2,6 @@ de:
   carousels:
     carousels:
       create_a_carousel: Karussell erstellen
-      name: Name
       duration: Dauer
       tags: Tags
       button: Schaltfläche

@@ -75,9 +75,7 @@ pt-PT:
       item_12_desc: Acompanhe recursos, equipamento e orçamentos partilhados com total transparência para todos os organizadores.
       item_13_title: Perfis de organização
       item_13_desc: Crie um perfil público para a sua organização com eventos, membros e uma página de destino personalizada.
-      item_14_title: Atividades
       item_14_desc: Agrupe famílias de eventos semelhantes. Controle o acesso com formulários de candidatura para selecionar o seu público.
-      item_15_title: Grupos locais
       item_15_desc: Aproveite grupos comunitários locais para chegar a participantes perto dos seus eventos.
       item_16_title: Campanhas de email
       item_16_desc: Envie emails segmentados aos seus participantes e membros da comunidade diretamente a partir da plataforma.
@@ -96,8 +94,6 @@ pt-PT:
       learn_html: <a href="/docs/events#creating-an-event">Veja o vídeo de 1 minuto</a> ou <a href="/docs/gatherings">saiba mais sobre os Encontros</a>
       list_an_event: Publicar um evento
       features: Funcionalidades
-      sign_up: Registar-se
-      sign_in: Iniciar sessão
       precise: Ver opções de pesquisa avançada
       search_placeholder: Pesquisar eventos
       map_view: Vista de mapa
@@ -117,10 +113,7 @@ pt-PT:
     search:
       ai_search_html: Pesquisa com IA de eventos recentes e futuros. <br class="d-sm-none">
       precise_html: Ver opções de pesquisa avançada &rarr;
-      events: Eventos
       people: Pessoas
-      organisations: Organizações
-      gatherings: Encontros
       private_sessions: Sessões privadas
     _search_input:
       clear: Limpar

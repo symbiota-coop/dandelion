@@ -20,6 +20,6 @@
   <% end %>
   <%= checkbox t('.deleted'), slug: 'deleted' %>
   <%= hidden_field_tag :search, value: 1 %>
-  <%= submit_tag t('.search'), class: 'btn btn-primary' %>
+  <%= submit_tag t('common.search'), class: 'btn btn-primary' %>
 <% end %>
 <%= partial :'events/orders_table', locals: { orders: @orders, event_name: true, show_emails: true } %>

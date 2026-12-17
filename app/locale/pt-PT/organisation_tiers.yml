@@ -8,5 +8,4 @@ pt-PT:
       create: Criar um nível
       tier_name: Nome do nível
       threshold: Limiar
-      discount: Desconto
       gocardless_id: ID do GoCardless

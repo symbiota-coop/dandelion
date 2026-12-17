@@ -75,9 +75,7 @@ fr:
       item_12_desc: Suivez en toute transparence les ressources, le matériel et les budgets partagés avec tous les organisateurs.
       item_13_title: Profils d'organisation
       item_13_desc: Créez un profil public pour votre organisation, avec événements, membres et page d'accueil personnalisée.
-      item_14_title: Activités
       item_14_desc: Regroupez des familles d'événements similaires. Limitez l'accès avec des formulaires de candidature pour composer votre public.
-      item_15_title: Groupes locaux
       item_15_desc: Appuyez-vous sur les groupes locaux pour toucher des participants près de vos événements.
       item_16_title: Campagnes d'e-mails
       item_16_desc: Envoyez des e-mails ciblés à vos participants et aux membres de votre communauté directement depuis la plateforme.
@@ -96,8 +94,6 @@ fr:
       learn_html: <a href="/docs/events#creating-an-event">Regardez la vidéo explicative d'une minute</a> ou <a href="/docs/gatherings">en savoir plus sur les rassemblements</a>
       list_an_event: Publier un événement
       features: Fonctionnalités
-      sign_up: S'inscrire
-      sign_in: Se connecter
       precise: Voir les options de recherche précise
       search_placeholder: Rechercher des événements
       map_view: Vue carte
@@ -117,10 +113,7 @@ fr:
     search:
       ai_search_html: Recherche par IA des événements récents et à venir. <br class="d-sm-none">
       precise_html: Voir les options de recherche précise &rarr;
-      events: Événements
       people: Personnes
-      organisations: Organisations
-      gatherings: Rassemblements
       private_sessions: Séances privées
     _search_input:
       clear: Effacer

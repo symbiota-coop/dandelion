@@ -5,13 +5,10 @@ en:
     _followers:
       search_people: Search people
       subscribed_to_mailer: Subscribed to mailer
-      search: Search
       upload_csv: Upload CSV
       download_csv: Download CSV
       add_a_follower: Add a follower
-      email: Email
       add_follower: Add follower
-      name: Name
       subscribed: Subscribed
       following_since: Following since
       remove_confirm: Are you sure you want to remove this person?

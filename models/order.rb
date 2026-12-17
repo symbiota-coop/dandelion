@@ -360,7 +360,7 @@ class Order
                   [I18n.t('models.order.receipt_payment_reference'), order.payment_intent || order.id.to_s]
                 ], cell_style: { borders: [], size: 10, padding: [3, 12, 3, 0] }, column_widths: [130]) { column(0).font_style = :bold }
       pdf.move_down 24
-      rows = [[I18n.t('models.order.receipt_description'), I18n.t('models.order.receipt_amount')]]
+      rows = [[I18n.t('common.description'), I18n.t('models.order.receipt_amount')]]
       order.donations.each do |donation|
         rows << [I18n.t('models.order.receipt_donation_line', event_name: order.event.name, url: "#{ENV['BASE_URI']}/e/#{order.event.slug}"), Money.new(donation.amount * 100, order.currency).format]
       end

@@ -16,9 +16,9 @@
     </a>
   </li>
   <li class="nav-item">
-    <a class="nav-link d-flex align-items-center gap-2" href="javascript:;" data-bs-toggle="offcanvas" data-bs-target="#header-search-bar" aria-controls="header-search-bar" aria-label="<%= t('.search') %>">
+    <a class="nav-link d-flex align-items-center gap-2" href="javascript:;" data-bs-toggle="offcanvas" data-bs-target="#header-search-bar" aria-controls="header-search-bar" aria-label="<%= t('common.search') %>">
       <i class="bi bi-search"></i>
-      <span><%= t('.search') %></span>
+      <span><%= t('common.search') %></span>
     </a>
   </li>
   <% if current_account %>
@@ -31,9 +31,9 @@
       <div id="notifications" class="dropdown-menu dropdown-lg p-0" data-pagelet-url="/notifications" data-pagelet-refresh="60"></div>
     </li>
     <li class="nav-item dropend">
-      <a id="messages-a" class="nav-link d-flex align-items-center gap-2" href="javascript:;" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' data-mobile-modal="<%= t('.messages') %>" data-check-url="/checked_messages" aria-label="<%= t('.messages') %>">
+      <a id="messages-a" class="nav-link d-flex align-items-center gap-2" href="javascript:;" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' data-mobile-modal="<%= t('common.messages') %>" data-check-url="/checked_messages" aria-label="<%= t('common.messages') %>">
         <i class="bi bi-chat-left"></i>
-        <span><%= t('.messages') %></span>
+        <span><%= t('common.messages') %></span>
       </a>
       <div id="messages" class="dropdown-menu dropdown-lg p-0" data-pagelet-url="/messages" data-pagelet-refresh="60">
         <%= cp(:'messages/dropdown', key: "/messages?account_id=#{current_account.id}", expires: 1.minute.from_now) %>
@@ -41,16 +41,16 @@
     </li>
   <% end %>
   <li class="nav-item">
-    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if ['/events', '/e/'].any? { |path| request.path.starts_with?(path) } %>" href="/events" data-bs-toggle="tooltip" title="<%= t('.events') %>" data-bs-placement="right">
+    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if ['/events', '/e/'].any? { |path| request.path.starts_with?(path) } %>" href="/events" data-bs-toggle="tooltip" title="<%= t('common.events') %>" data-bs-placement="right">
       <i class="bi bi-calendar-event"></i>
-      <span><%= t('.events') %></span>
+      <span><%= t('common.events') %></span>
     </a>
   </li>
   <% if !current_account || current_account.organisationships.count > 20 %>
     <li class="nav-item">
-      <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path == '/organisations' %>" href="/organisations" data-bs-toggle="tooltip" title="<%= t('.organisations') %>" data-bs-placement="right">
+      <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path == '/organisations' %>" href="/organisations" data-bs-toggle="tooltip" title="<%= t('common.organisations') %>" data-bs-placement="right">
         <i class="bi bi-flag-fill"></i>
-        <span><%= t('.organisations') %></span>
+        <span><%= t('common.organisations') %></span>
       </a>
     </li>
   <% else %>
@@ -58,7 +58,7 @@
     <li class="nav-item has-sub">
       <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if active %>" href="#sidebar-organisations" role="button" aria-expanded="<%= active %>">
         <i class="bi bi-flag-fill"></i>
-        <span class="flex-grow-1"><%= t('.organisations') %></span>
+        <span class="flex-grow-1"><%= t('common.organisations') %></span>
         <i class="bi bi-chevron-down caret"></i>
       </a>
       <%= ul_nav ([
@@ -77,9 +77,9 @@
   <% end %>
   <% if !current_account %>
     <li class="nav-item">
-      <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if ['/gatherings', '/g/'].any? { |path| request.path.starts_with?(path) } %>" href="/gatherings" data-bs-toggle="tooltip" title="<%= t('.gatherings') %>" data-bs-placement="right">
+      <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if ['/gatherings', '/g/'].any? { |path| request.path.starts_with?(path) } %>" href="/gatherings" data-bs-toggle="tooltip" title="<%= t('common.gatherings') %>" data-bs-placement="right">
         <i class="bi bi-moon-fill"></i>
-        <span><%= t('.gatherings') %></span>
+        <span><%= t('common.gatherings') %></span>
       </a>
     </li>
   <% else %>
@@ -87,7 +87,7 @@
     <li class="nav-item has-sub">
       <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if active %>" href="#sidebar-gatherings" role="button" aria-expanded="<%= active %>">
         <i class="bi bi-moon-fill"></i>
-        <span class="flex-grow-1"><%= t('.gatherings') %></span>
+        <span class="flex-grow-1"><%= t('common.gatherings') %></span>
         <i class="bi bi-chevron-down caret"></i>
       </a>
       <%= ul_nav ([

@@ -4,19 +4,15 @@ sv:
       secret_ticket_type: Hemlig biljettyp
     _ticketholder_email:
       email: E-postadress
-    _ticketholder_name:
-      name: Namn
     _tickets_table:
       csv: CSV
       pdf: PDF
-      name: Namn
       ticket_type: Biljettyp
       ticket_id: Biljett-ID
       price: Pris
       created_at: Skapad
       deleted_at: Borttagen
       checked_in: Incheckad
-      feedback: Feedback
       resend_feedback_confirm: Skicka feedbackmejlet igen till alla berättigade deltagare?
       send_feedback_confirm: Skicka feedbackmejlet till alla berättigade deltagare?
       actions: Åtgärder
@@ -39,9 +35,7 @@ sv:
     _view_options:
       list: Lista
       grid: Rutnät
-      map: Karta
       calendar: Kalender
-      sort_by: Sortera efter
       event_date: Evenemangsdatum
       most_recently_created: Senast skapade
       random: Slumpmässigt
@@ -77,7 +71,6 @@ sv:
       incomplete: Ej slutförda
       discounted: Med rabatt
       deleted: Borttagna
-      search: Sök
     check_in_secret_error:
       title: Hoppsan, din hemliga kod är fel
       enter: Ange rätt hemlig incheckningskod för evenemanget
@@ -107,9 +100,7 @@ sv:
       confirm_delete_no_refund: "Ta bort det här evenemanget utan att återbetala dess beställningar?"
     donations:
       search_donations: Sök donationer
-      search: Sök
       received_html: Tog emot <strong>%{amount}</strong> i donationer från det här evenemanget.
-      name: Namn
       donation: Donation
       created_at: Skapad
       deleted_account: (borttaget konto)

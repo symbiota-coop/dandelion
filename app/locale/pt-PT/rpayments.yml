@@ -11,7 +11,6 @@ pt-PT:
       add: Adicionar pagamento
       add_title: Adicionar pagamento
       role: Função
-      amount: Valor
       notes: Notas
       logged: Registado
       by_html: por %{link}

@@ -5,13 +5,10 @@ de:
     _followers:
       search_people: Personen suchen
       subscribed_to_mailer: Newsletter abonniert
-      search: Suchen
       upload_csv: CSV hochladen
       download_csv: CSV herunterladen
       add_a_follower: Follower hinzufügen
-      email: E-Mail
       add_follower: Follower hinzufügen
-      name: Name
       subscribed: Abonniert
       following_since: Folgt seit
       remove_confirm: Möchten Sie diese Person wirklich entfernen?

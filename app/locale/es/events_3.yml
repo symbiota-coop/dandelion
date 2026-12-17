@@ -7,8 +7,6 @@ es:
       containing_the_word: que contengan la palabra
       near: cerca de
       online: En línea
-      in_person: Presencial
-      search: Buscar
     _sessions_box:
       sessions:
         one: "%{count} sesión"
@@ -29,9 +27,7 @@ es:
       star: Marcar este evento con una estrella (aparece en tus próximos eventos)
       unstar: Quitar la estrella de este evento
     _stripe_charges_table:
-      name: Nombre
       charge_id: ID del cargo
-      description: Descripción
       original_amount: Importe original
       paid_to_revenue_sharer: Pagado a quien comparte ingresos
       application_fee: Comisión de la aplicación
@@ -54,7 +50,6 @@ es:
       revenue: Ingresos
       stripe_fees: Comisiones de Stripe
       net: Neto
-      date: Fecha
       customer: Cliente
       charges_heading: Cargos
       stripe_error: "Stripe ha devuelto un error: %{error}"
@@ -92,7 +87,6 @@ es:
     _ticket_price:
       transferred: Transferido
       discount: "%{code}: %{percentage}%"
-      discount_default: Descuento
       monthly_donor: "Donante mensual: %{percentage}%"
       incomplete: Esta persona está completando el pedido. Si no lo completa pronto, el pedido se eliminará.
     _ticket_type:

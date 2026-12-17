@@ -7,7 +7,6 @@ en:
       comment: Comment
       created_at: Created at
     messages:
-      title: Messages
       from: From
       to: To
       message: Message
@@ -34,7 +33,6 @@ en:
     donations:
       donations_between: Donations between
       and: and
-      search: Search
       raised: "%{events} raised %{total} in %{donations} to Dandelion at checkout"
       events:
         one: "%{count} event"
@@ -43,16 +41,12 @@ en:
         one: "%{count} donation"
         other: "%{count} donations"
       top_listed: The top %{count} events are listed
-      event: Event
-      organisation: Organisation
       start_time: Start time
-      donations: Donations
       amount: Amount
       deleted: Deleted
     feedback:
       search_feedback: Search feedback
       hide_5_stars: Hide 5 stars
-      search: Search
     files:
       showing_html: Showing <strong>%{files}</strong> files
       totaling_html: totaling <strong>%{size}</strong>
@@ -102,7 +96,6 @@ en:
     organisations:
       events_between: Events between
       and: and
-      search: Search
       sold: "%{organisations} sold %{tickets} worth %{total}"
       organisations_count:
         one: "%{count} organisation"
@@ -111,9 +104,6 @@ en:
         one: "%{count} ticket"
         other: "%{count} tickets"
       top_listed: The top %{count} organisations are listed
-      organisation: Organisation
-      events: Events
-      tickets: Tickets
       value: Value
       created_at: Created at
       suggested_contribution: Suggested contribution

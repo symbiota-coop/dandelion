@@ -31,11 +31,9 @@ en:
     _block_main:
       host_facilitators: Host/facilitators
       dates_times: Dates/times
-      location: Location
     _blocks:
       boosted_by_html: Boosted by <a class="text-body-secondary" href="%{path}">%{name}</a>
     _check_in_list_table:
-      name: Name
       ticket_type: Ticket type
       ticket_id: Ticket ID
       created_at: Created at
@@ -48,8 +46,6 @@ en:
     _details:
       in_distance: in %{distance}
       distance_ago: '%{distance} ago'
-      online: Online
-      location: Location
       event_url: Event URL (click to copy)
       click_to_copy: Click to copy
     _discussion:
@@ -71,7 +67,6 @@ en:
       resend: Resend feedback email
       send: Send feedback email
     _grid:
-      all_events: All events
       no_events: No events
       show_more: Show more
       see_all_html: See all events <i class="bi bi-arrow-right"></i>
@@ -81,8 +76,6 @@ en:
       revenue_sharer_not_connected: Revenue sharer not connect to this organisation
       activity: Activity
       local_group: Local group
-      facilitators: Facilitators
       facebook_event: Facebook event
       enquiries_to: Enquiries to
       add_to_calendar: Add to calendar
-      qr_code: QR code

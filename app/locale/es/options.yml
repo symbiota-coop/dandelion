@@ -4,7 +4,6 @@ es:
       admin_only_paid: Solo los administradores pueden añadir opciones de pago
     _option_modal:
       people_selected: Personas que han elegido %{name}
-      close: Cerrar
     _options:
       option: Opción
       cost: Coste

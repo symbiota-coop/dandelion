@@ -33,24 +33,19 @@ en:
       carousel: Carousel
       featured: Featured
       co_host: Co-host
-      online: Online
-      in_person: In person
       no_coordinator: No coordinator
       no_facilitators: No facilitators
       evergreen: Evergreen
       exclude_co_hosted: Exclude co-hosted
       discrepancy: Discrepancy
       deleted: Deleted
-      search: Search
       events:
         one: "%{count} event"
         other: "%{count} events"
       csv: CSV
     events:
-      title: Events
       list_an_event: List an event
       want_to_list_html: Want to list an event? First you'll need to <a href="/o/new">create an organisation</a>
-      create_an_event: Create an event
       create_under: Create an event under
       or_create_organisation_html: or <a href="/o/new">create a new organisation</a>
       view_your_events: View your upcoming and past events
@@ -72,7 +67,6 @@ en:
       give_feedback_link: Give feedback
     orders:
       search_orders: Search orders
-      search: Search
       complete: Complete
       incomplete: Incomplete
       discounted: Discounted
@@ -80,7 +74,6 @@ en:
       create_a_ticket: Create a ticket
     tickets:
       search_tickets: Search tickets
-      search: Search
       complete: Complete
       incomplete: Incomplete
       discounted: Discounted
@@ -90,17 +83,12 @@ en:
       view_answers_html: View answers to booking questions on the <a href="%{path}">Orders</a> page
     stripe_charges:
       search_charges: Search charges
-      search: Search
     waitlist:
       search_waitlist: Search waitlist
-      search: Search
-      name: Name
       joined: Joined
     ticket_type_waitlists:
       search_waitlists: Search ticket type waitlists
-      search: Search
       ticket_type: Ticket type
-      name: Name
       joined: Joined
     ticket_types:
       ticket_type: Ticket type

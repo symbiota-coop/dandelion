@@ -4,7 +4,7 @@
     <div class="modal-content">
       <div class="modal-header">
         <h3 class="modal-title" id="admin-modal-title"><%= t('.title') %></h3>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t('.close') %>"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t('common.close') %>"></button>
       </div>
       <div class="modal-body">
         <% if request.path == '/' && (contribution_data = MonthlyContributionsCalculator.contribution_data) %>
@@ -22,16 +22,16 @@
   ],
   t('.growth') => [
     [t('.orders'), 'orders', 'cart-fill'],
-    [t('.organisations'), 'organisations', 'flag-fill'],
-    [t('.donations'), 'donations', 'gift-fill'],
+    [t('common.organisations'), 'organisations', 'flag-fill'],
+    [t('common.donations'), 'donations', 'gift-fill'],
     [t('.referrals'), 'referrals', 'people-fill'],
     [t('.contributions'), 'contributions', 'coin'],
     [t('.charts'), 'charts', 'bar-chart-line-fill']
   ],
   t('.community') => [
-    [t('.feedback'), 'feedback', 'chat-left-quote'],
+    [t('common.feedback'), 'feedback', 'chat-left-quote'],
     [t('.comments'), 'comments', 'chat-left-text'],
-    [t('.messages'), 'messages', 'chat-left']
+    [t('common.messages'), 'messages', 'chat-left']
   ],
   t('.operations') => [
     [t('.delivery'), 'delivery', 'envelope-check'],

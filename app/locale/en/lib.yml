@@ -37,14 +37,12 @@ en:
         timetable: "timetable"
         ticket_type: "ticket type"
         event_session: "event session"
-      remove: Remove
       leave_blank_to_keep: Leave blank to keep the saved value
       click_to_copy: Click to copy
       rotate_by: Rotate by
       create: Create %{thing}
       update: Update %{thing}
       confirm_delete: Are you sure you want to delete this %{thing}?
-      delete: Delete
     event_payment_method:
       rsvp: RSVP
       pay: Pay

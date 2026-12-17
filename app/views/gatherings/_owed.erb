@@ -20,7 +20,7 @@
         <% if @gathering.chain.name == 'Celo' %>
           <div class="qr mb-3">
             <p class="mb-1"><%= t('.qr') %></p>
-            <img src="/qr.png?url=<%= CGI.escape("celo://wallet/pay?address=#{@gathering.evm_address}") %>" alt="<%= t('.qr_alt') %>" style="width: 16rem">
+            <img src="/qr.png?url=<%= CGI.escape("celo://wallet/pay?address=#{@gathering.evm_address}") %>" alt="<%= t('common.qr_code') %>" style="width: 16rem">
           </div>
         <% end %>
         <p><%= t('.manual') %></p>

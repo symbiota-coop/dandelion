@@ -4,10 +4,7 @@ sv:
       subscribed: Prenumererar
     _table:
       website: Webbplats
-      location: Plats
       admins: Administratörer
-    activities:
-      title: Aktiviteter
     atproto_connect:
       intro_html: Som standard publicerar Dandelion evenemang på ATProto under <a href="https://www.atproto-browser.dev/at/did:plc:l4fwwgqgc5gdvtebisdumf4x" target="_blank">@dandelion.events</a>.
       connect_own: Här kan du koppla din organisations Bluesky-/ATProto-konto för att publicera evenemang på ATProto under din egen identitet.
@@ -51,12 +48,10 @@ sv:
       save_and_sync: Spara och synkronisera
     contribute:
       suggested_contributions: Föreslagna bidrag
-      event: Evenemang
       suggested_contribution: Föreslaget bidrag
       promotion_fee: Marknadsföringsavgift
       capped: Begränsad
       contributions: Bidrag
-      date: Datum
       amount: Belopp
     credit_balance:
       heading_html: <a href="/u/%{username}">%{name}s</a> tillgodohavande hos %{organisation}

@@ -17,13 +17,9 @@ sv:
       sales_closed: Försäljningen är stängd
       become_a_member: Bli medlem
       monthly_donors_only: "Tillgänglig för dem som donerar %{amount}+/månad"
-      sign_in: Logga in
       join_waitlist: Gå med i väntelistan
       sold_out: Slutsåld
     _ticket_type_waitlist_modal:
       title: Gå med i väntelistan
-      close: Stäng
-      name: Namn
-      email: E-post
       cancel: Avbryt
       join_waitlist: Gå med i väntelistan

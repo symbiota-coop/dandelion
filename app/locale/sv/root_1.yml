@@ -1,7 +1,5 @@
 sv:
   root:
-    _alert:
-      close: Stäng
     _back:
       return_html: '<i class="bi bi-arrow-left"></i> Tillbaka till %{to}'
     _badges:
@@ -19,32 +17,18 @@ sv:
       placeholder: Skicka dina tankar, beröm, förslag eller rapportera ett problem
       record_voice_note: Spela in ett röstmeddelande
       send: Skicka feedback
-    _flash:
-      close: Stäng
-    _form_modal:
-      close: Stäng
-    _modal_content:
-      close: Stäng
     _nav:
       admin: Administration
       ci_status: CI-status
       home: Hem
-      events: Evenemang
-      organisations: Organisationer
       create_organisation: Skapa en organisation
       all_organisations: Alla organisationer
       private_sessions: Privata sessioner
-      gatherings: Sammankomster
       create_gathering: Skapa en sammankomst
       all_gatherings: Alla sammankomster
-      search: Sök
       notifications: Notiser
-      messages: Meddelanden
     _nav_bottom:
       daily: Dandelion Daily
-      sign_up: Registrera dig
-      sign_in: Logga in
-      facilitators: Facilitatorer
       library: Bibliotek
       docs: Så använder du Dandelion
       contact: Kontakta oss

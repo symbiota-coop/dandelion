@@ -1,7 +1,5 @@
 sv:
   events:
-    _location:
-      online: Online
     _locked:
       duplicate_unlock_html: "Det här är en kopia av %{original} som just nu bara är synlig för evenemangets administratörer: gör dina ändringar, avmarkera sedan rutan Låst och spara för att låsa upp den."
       duplicate_unlock_edit_html: "Det här är en kopia av %{original} som just nu bara är synlig för evenemangets administratörer: <a href=\"%{path}\">gör dina ändringar</a>, avmarkera sedan rutan Låst och spara för att låsa upp den."
@@ -65,9 +63,6 @@ sv:
     _orders_table:
       csv: CSV
       pdf: PDF
-      name: Namn
-      event: Evenemang
-      organisation: Organisation
       value: Värde
       donation_to_dandelion: Donation till Dandelion
       via: Via
@@ -77,7 +72,6 @@ sv:
       updates_facilitator: Uppdateringar från facilitatorn?
       created_at: Skapad
       deleted_at: Borttagen
-      feedback: Feedback
       resend_feedback_confirm: Skicka feedbackmejlet igen till alla berättigade deltagare?
       send_feedback_confirm: Skicka feedbackmejlet till alla berättigade deltagare?
       actions: Åtgärder
@@ -87,7 +81,6 @@ sv:
       paid_to_sharer: "(%{amount} betalades till intäktsdelare)"
       transferred: Överförd
       credit_applied: "%{amount} i tillgodohavande tillämpades"
-      discount: Rabatt
       discount_amount: "%{name}: %{amount}"
       monthly_donor: "Månatlig givare: %{percentage}"
       timed_out: Tiden gick ut

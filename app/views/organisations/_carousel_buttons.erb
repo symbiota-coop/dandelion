@@ -61,9 +61,9 @@
       <% end %>
       <% local_group_options = local_group_names.map { |name| [@organisation.near_select_option(name), @organisation.near_select_option(name)] } %>
       <%= select_tag :near, options: ([
-          [t('.location'), '', {disabled: true, selected: !params[:near]}],
+          [t('common.location'), '', {disabled: true, selected: !params[:near]}],
           [t('.anywhere'), ''],
-          [t('.online'), 'online'],
+          [t('common.online'), 'online'],
           ([params[:near], params[:near]] if params[:near] && params[:near] != 'online' &&!local_group_options.map(&:last).include?(params[:near]))
         ].compact + local_group_options).uniq,
         selected: params[:near], class: 'form-select d-inline-block select-placeholder', style: 'width: auto' %>

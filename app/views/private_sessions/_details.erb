@@ -4,7 +4,7 @@
 </div>
 <%# Below 576px, Edit is here, under the badges, rather than beside the title (on its page and in #modal) %>
 <% if private_session_admin?(private_session) %>
-  <a class="btn btn-sm btn-outline-primary d-sm-none mb-3" href="<%= private_session.path %>/edit" data-open-in-modal data-modal-size="lg"><i class="bi bi-pencil"></i> <%= t('.edit') %></a>
+  <a class="btn btn-sm btn-outline-primary d-sm-none mb-3" href="<%= private_session.path %>/edit" data-open-in-modal data-modal-size="lg"><i class="bi bi-pencil"></i> <%= t('common.edit') %></a>
 <% end %>
 
 <% if private_session.description.present? %>

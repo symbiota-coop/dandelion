@@ -19,7 +19,6 @@ sv:
       rule: Regel
       baseline: Baslinje
       asn: ASN
-      description: Beskrivning
       country: Land
       bot_pct: "Bot-%"
       count: Antal
@@ -35,7 +34,6 @@ sv:
         one: "Inga ASN:er över tröskeln den senaste %{count} timmen"
         other: "Inga ASN:er över tröskeln de senaste %{count} timmarna"
       blocked_asns: Blockerade ASN:er
-      name: Namn
       no_blocked: Inga blockerade ASN:er
       rule_fetch_failed: Det gick inte att hämta regeln från Cloudflares API.
       legit_asns: Legitima ASN:er
@@ -57,7 +55,6 @@ sv:
       in_sync: Synkroniserad
       out_of_sync: "%{count} osynkroniserade"
       account: Konto
-      event: Evenemang
       field: Fält
       current: Nuvarande
       expected: Förväntat
@@ -65,10 +62,8 @@ sv:
       ms: "%{ms} ms"
       and_more: "och %{count} till"
     charts:
-      events: Evenemang
       active_organisations: Aktiva organisationer
       orders: Beställningar
-      tickets: Biljetter
       accounts: Konton
       dominance: Ledande organisations dominans
     collections:

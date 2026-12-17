@@ -33,24 +33,19 @@ de:
       carousel: Karussell
       featured: Hervorgehoben
       co_host: Mitgastgeber
-      online: Online
-      in_person: Vor Ort
       no_coordinator: Kein Koordinator
       no_facilitators: Keine Facilitators
       evergreen: Dauerveranstaltung
       exclude_co_hosted: Mitgastgeber-Veranstaltungen ausschließen
       discrepancy: Abweichung
       deleted: Gelöscht
-      search: Suchen
       events:
         one: "%{count} Veranstaltung"
         other: "%{count} Veranstaltungen"
       csv: CSV
     events:
-      title: Veranstaltungen
       list_an_event: Veranstaltung eintragen
       want_to_list_html: Möchten Sie eine Veranstaltung eintragen? Dazu müssen Sie zuerst <a href="/o/new">eine Organisation erstellen</a>
-      create_an_event: Veranstaltung erstellen
       create_under: Veranstaltung erstellen unter
       or_create_organisation_html: oder <a href="/o/new">eine neue Organisation erstellen</a>
       view_your_events: Ihre bevorstehenden und vergangenen Veranstaltungen ansehen
@@ -72,7 +67,6 @@ de:
       give_feedback_link: Feedback geben
     orders:
       search_orders: Bestellungen suchen
-      search: Suchen
       complete: Abgeschlossen
       incomplete: Unvollständig
       discounted: Rabattiert
@@ -80,7 +74,6 @@ de:
       create_a_ticket: Ticket erstellen
     tickets:
       search_tickets: Tickets suchen
-      search: Suchen
       complete: Abgeschlossen
       incomplete: Unvollständig
       discounted: Rabattiert
@@ -90,17 +83,12 @@ de:
       view_answers_html: Antworten auf Buchungsfragen sehen Sie auf der Seite <a href="%{path}">Bestellungen</a>
     stripe_charges:
       search_charges: Zahlungen suchen
-      search: Suchen
     waitlist:
       search_waitlist: Warteliste durchsuchen
-      search: Suchen
-      name: Name
       joined: Beigetreten
     ticket_type_waitlists:
       search_waitlists: Wartelisten der Tickettypen durchsuchen
-      search: Suchen
       ticket_type: Tickettyp
-      name: Name
       joined: Beigetreten
     ticket_types:
       ticket_type: Tickettyp

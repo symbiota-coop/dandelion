@@ -21,7 +21,7 @@
             <div class="d-flex align-items-center justify-content-between gap-3">
               <a href="/u/<%= vouch.account.username %>"><%= vouch.account.name %></a>
               <% if vouch == own_vouch %>
-                <button type="button" class="btn btn-sm btn-outline-primary" id="edit-vouch"><i class="bi bi-pencil"></i> <%= t('.edit') %></button>
+                <button type="button" class="btn btn-sm btn-outline-primary" id="edit-vouch"><i class="bi bi-pencil"></i> <%= t('common.edit') %></button>
               <% end %>
             </div>
             <% if vouch.testimonial %>

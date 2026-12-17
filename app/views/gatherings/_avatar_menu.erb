@@ -25,10 +25,10 @@
     </a>
     <div class="dropdown-menu">
       <% if edit_url %>
-        <a class="dropdown-item" href="<%= edit_url %>"><i class="bi bi-pencil"></i> <%= t('.edit') %></a>
+        <a class="dropdown-item" href="<%= edit_url %>"><i class="bi bi-pencil"></i> <%= t('common.edit') %></a>
       <% end %>
       <% if remove_url %>
-        <a class="pagelet-trigger dropdown-item" data-method="post" data-confirm="<%= defined?(remove_confirm) && remove_confirm ? remove_confirm : t('.remove_confirm') %>" href="<%= remove_url %>"><i class="bi bi-trash"></i> <%= t('.remove') %></a>
+        <a class="pagelet-trigger dropdown-item" data-method="post" data-confirm="<%= defined?(remove_confirm) && remove_confirm ? remove_confirm : t('.remove_confirm') %>" href="<%= remove_url %>"><i class="bi bi-trash"></i> <%= t('common.remove') %></a>
       <% end %>
     </div>
   </div>

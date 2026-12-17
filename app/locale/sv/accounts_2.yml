@@ -4,13 +4,10 @@ sv:
       star: Stjärnmärk
       starred: Stjärnmärkt
     _table:
-      email: E-post
       phone: Telefon
       website: Webbplats
       age: Ålder
       birthday: Födelsedag
-      gender: Kön
-      location: Plats
       last_active: Senast aktiv
       last_active_ago: "för %{time} sedan"
     _unhide:
@@ -20,10 +17,6 @@ sv:
       upcoming_events_featuring: Kommande evenemang med %{name} och personer som %{name} har stjärnmärkt
       private_sessions: Privata sessioner
       feedback: Feedback på %{name}s evenemang
-      organisations: Organisationer
-      local_groups: Lokalgrupper
-      activities: Aktiviteter
-      gatherings: Sammankomster
       following: Följer
       followers: Följare
     api_key:
@@ -50,5 +43,4 @@ sv:
     delete:
       only_admin: "Du är den enda administratören för de här sammankomsterna. Gör någon annan till administratör för var och en, eller ta bort dem, innan du tar bort ditt konto:"
       instructions: För att ta bort ditt konto helt skriver du din e-postadress (%{email}) i rutan nedan och klickar på 'Ta bort konto'.
-      email: E-post
       delete_account: Ta bort konto

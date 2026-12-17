@@ -5,7 +5,6 @@ sv:
       saved_ago: sparades för %{time} sedan
       delete_draft: Ta bort utkast
     _ticket_group_fields:
-      name: Namn
       capacity: Kapacitet
       capacity_tooltip: Platser i den här gruppen. Varje biljettyp kan ta upp ett olika antal platser
     _ticket_groups:
@@ -44,9 +43,7 @@ sv:
       time_zone_suffix: i %{zone} (UTC %{offset}) (tidszonen i din profil)
       tab_basics: Grunder
       tab_description: Beskrivning och bekräftelse
-      tab_tickets: Biljetter
       tab_questions: Frågor
-      tab_donations: Donationer
       tab_appearance: Utseende
       tab_emails: E-post
       tab_integrations: Integrationer
@@ -60,7 +57,6 @@ sv:
       view_account: Visa konto
       view_activity: Visa aktivitet
       view_local_group: Visa lokalgrupp
-      organisation: Organisation
       questions_placeholder: "t.ex. Har du några kostrestriktioner?\n[Kryssa i den här rutan för att godkänna villkoren]"
       questions_help: Frågor att ställa till deltagare vid bokning.
       feedback_questions_help: Frågor att ställa till deltagare i feedbackformuläret efter evenemanget.

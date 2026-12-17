@@ -12,7 +12,7 @@
     <p><%= t('.instructions', email: @account.email) %></p>
     <% form_tag '/accounts/destroy' do %>
       <div class="input-group d-inline-flex w-auto">
-        <%= email_field_tag :email, class: 'form-control', 'aria-label': t('.email') %>
+        <%= email_field_tag :email, class: 'form-control', 'aria-label': t('common.email') %>
         <button type="submit" class="btn btn-danger"><%= t('.delete_account') %></button>
       </div>
     <% end %>

@@ -49,7 +49,6 @@ sv:
       placeholder: "%{name}s offentliga svar på den här feedbacken"
       organiser: Arrangören
       send: Skicka
-      save: Spara
     _stars:
       out_of_5: "%{rating} av 5"
     build:
@@ -64,22 +63,17 @@ sv:
       submit: Skicka feedback
       provide_rating: "Ange ett stjärnbetyg"
     event_feedback:
-      event: Evenemang
       attendee: Deltagare
       anonymous: Anonym
       rating: Betyg
       your_response: Ditt svar
-      delete: Ta bort
       delete_confirm: Är du säker på att du vill ta bort den här feedbacken permanent? Det går inte att ångra.
     _event_feedbacks_table:
       csv: CSV
-      name: Namn
-      event: Evenemang
       activity: Aktivitet
       rating: Betyg
       answers: Svar
       response: Svar
-      date: Datum
       show_details: Visa detaljer
       anonymous: Anonym
       delete_confirm: Är du säker på att du vill ta bort den här feedbacken? Den försvinner från administratörssidorna men visas kvar som Borttagen på offentliga sidor.

@@ -2,11 +2,8 @@ en:
   activity_applications:
     _application_form_preview:
       full_name: Full name
-      email: Email
       photo: Photo
-      location: Location
       date_of_birth: Date of birth
-      gender: Gender
     _set_status:
       statused: by %{name} on %{date}
     _status:
@@ -32,7 +29,6 @@ en:
       applications_between: Applications between
       and: and
       name_email: Name/email
-      gender: Gender
       genders:
         all: All
         woman: Woman
@@ -45,15 +41,9 @@ en:
       min_word_count: Min word count
       max_word_count: Max word count
       photo: Photo
-      location: Location
-      search: Search
-      sort_by: Sort by
       application_date: Application date
       word_count: Word count
       download_csv: Download CSV
       show_map: Show map
-      name: Name
-      email: Email
-      tickets: Tickets
       via: via %{via}
       statused: by %{name} on %{date}

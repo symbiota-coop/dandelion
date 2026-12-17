@@ -52,7 +52,7 @@ module Padrino
             content += %(
               <div class="form-check mt-1">
                 <input class="form-check-input" type="checkbox" name="#{field_name(:clear_secrets)}[]" value="#{fieldname}" id="#{field_id(:clear_secrets, fieldname)}">
-                <label class="form-check-label" for="#{field_id(:clear_secrets, fieldname)}">#{I18n.t('lib.form_builder.remove')}</label>
+                <label class="form-check-label" for="#{field_id(:clear_secrets, fieldname)}">#{I18n.t('common.remove')}</label>
               </div>
             ).html_safe
           end
@@ -121,7 +121,7 @@ module Padrino
                 #{file_field(fieldname, class: 'form-control', required: required, disabled: disabled)}
               </div>
               <label class="remove-file">
-                #{I18n.t('lib.form_builder.remove')} #{check_box(:"remove_#{fieldname}", class: 'form-check-input', disabled: disabled)}
+                #{I18n.t('common.remove')} #{check_box(:"remove_#{fieldname}", class: 'form-check-input', disabled: disabled)}
               </label>
             )
           end
@@ -160,7 +160,7 @@ module Padrino
             end
             content << %(
               <label class="remove-image">
-                #{I18n.t('lib.form_builder.remove')} #{check_box(:"remove_#{fieldname}", class: 'form-check-input', disabled: disabled)}
+                #{I18n.t('common.remove')} #{check_box(:"remove_#{fieldname}", class: 'form-check-input', disabled: disabled)}
               </label>
             )
           end
@@ -223,7 +223,7 @@ module Padrino
               <div class="#{div_class}">
                 <button class="btn btn-primary" type="submit"#{disabled_attr}>#{button_text}</button> )
           if !object.new_record? && destroy_url
-            content << %(<a class="btn btn-danger#{disabled_class}" data-method="post" data-confirm="#{I18n.t('lib.form_builder.confirm_delete', thing: thing)}" href="#{destroy_url}"#{disabled_attr}>#{I18n.t('lib.form_builder.delete')}</a>)
+            content << %(<a class="btn btn-danger#{disabled_class}" data-method="post" data-confirm="#{I18n.t('lib.form_builder.confirm_delete', thing: thing)}" href="#{destroy_url}"#{disabled_attr}>#{I18n.t('common.delete')}</a>)
           end
           content << %(
               </div>

@@ -21,7 +21,7 @@
             <%= checkbox "#{label} #{r.count}", slug: param, form_group_class: 'col-auto' %>
           <% end %>
           <div class="form-group col-12 col-sm-auto">
-            <%= submit_tag t('.search'), class: 'btn btn-primary' %>
+            <%= submit_tag t('common.search'), class: 'btn btn-primary' %>
           </div>
         </div>
       <% end %>
@@ -32,7 +32,7 @@
           { key: 'details', label: t('.details'), icon: 'bi-list-task' },
           { key: 'pictures', label: t('.pictures'), icon: 'bi-person-square' },
           { key: 'dietary_requirements', label: t('.dietary_requirements'), icon: 'bi-fork-knife' },
-          { key: 'map', label: t('.map'), icon: 'bi-geo-alt-fill' }
+          { key: 'map', label: t('common.map'), icon: 'bi-geo-alt-fill' }
         ].map { |opt| opt.merge(active: opt[:key] == display) } } %>
       </div>
     </div>
@@ -49,7 +49,7 @@
         <div style="display:none" id="add-member">
           <% form_tag "/g/#{@gathering.slug}/add_member" do %>
             <div class="input-group d-inline-flex w-auto">
-              <%= email_field_tag :email, class: 'form-control', placeholder: t('.email'), 'aria-label': t('.email') %>
+              <%= email_field_tag :email, class: 'form-control', placeholder: t('common.email'), 'aria-label': t('common.email') %>
               <%= submit_tag t('.add_member'), class: 'btn btn-primary' %>
             </div>
           <% end %>
@@ -84,7 +84,7 @@
     <table class="table table-striped">
       <thead>
         <tr>
-          <th style="width: 1px"><%= t('.name') %></th>
+          <th style="width: 1px"><%= t('common.name') %></th>
           <th><%= t('.dietary_requirements') %></th>
         </tr>
       </thead>

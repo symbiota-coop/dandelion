@@ -42,7 +42,7 @@
   <% end %>
   <% if event_admin? || (@event.event_facilitations.exists? && @event.event_facilitations.any? { |event_facilitation| event_facilitation.account.publicly_visible? }) %>
     <tr>
-      <td><%= t('.facilitators') %></td>
+      <td><%= t('common.facilitators') %></td>
       <td>
         <div data-pagelet-url="/e/<%= @event.slug %>/event_facilitations">
           <%= partial :'events/facilitators_box' %>
@@ -78,9 +78,9 @@
   <% end %>
   <% unless @event.secret? %>
     <tr>
-      <td><%= t('.qr_code') %></td>
+      <td><%= t('common.qr_code') %></td>
       <td>
-        <a target="_blank" href="/qr.png?url=<%= "#{ENV['BASE_URI']}/e/#{@event.slug}" %>"><img alt="<%= t('.qr_code') %>" src="/qr.png?url=<%= "#{ENV['BASE_URI']}/e/#{@event.slug}" %>" style="width: 3.125rem"></a>
+        <a target="_blank" href="/qr.png?url=<%= "#{ENV['BASE_URI']}/e/#{@event.slug}" %>"><img alt="<%= t('common.qr_code') %>" src="/qr.png?url=<%= "#{ENV['BASE_URI']}/e/#{@event.slug}" %>" style="width: 3.125rem"></a>
       </td>
     </tr>
   <% end %>

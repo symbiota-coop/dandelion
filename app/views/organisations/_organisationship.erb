@@ -61,7 +61,7 @@
 
     <% if defined?(create_event) && create_event %>
       <% if can_create_events_for_organisation? %>
-        <a class="btn mb-1 btn-primary" href="/events/new?organisation_id=<%= @organisation.id %>"><%= t('.create') %></a>
+        <a class="btn mb-1 btn-primary" href="/events/new?organisation_id=<%= @organisation.id %>"><%= t('common.create_an_event') %></a>
       <% elsif @organisation.allow_event_submissions %>
         <a class="btn mb-1 btn-primary" href="/events/new?organisation_id=<%= @organisation.id %>"><%= t('.submit') %></a>
       <% end %>

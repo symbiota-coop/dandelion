@@ -1,5 +1,5 @@
 <%= partial :'organisations/nav', locals: { organisation: @organisation } %>
-<h2><%= t('.title') %></h2>
+<h2><%= t('common.activities') %></h2>
 <div data-with-placeholder data-pagelet-url="/o/<%= @organisation.slug %>/activities">
   <%= partial :placeholder %>
 </div>

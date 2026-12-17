@@ -4,7 +4,6 @@ de:
       admin_only_paid: Nur Administratoren können kostenpflichtige Optionen hinzufügen
     _option_modal:
       people_selected: Personen, die %{name} ausgewählt haben
-      close: Schließen
     _options:
       option: Option
       cost: Kosten

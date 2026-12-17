@@ -18,7 +18,7 @@
   </div>
   <%= hidden_field_tag :sort, value: @sort %>
   <%= hidden_field_tag :dir, value: @sort_dir %>
-  <%= submit_tag t('.search'), class: 'btn btn-primary' %>
+  <%= submit_tag t('common.search'), class: 'btn btn-primary' %>
 <% end %>
 
 <%# Every release but the oldest has traces before it to delete %>
@@ -28,7 +28,7 @@
     <% form_tag '/stats/traces/delete_before', method: 'post', class: 'd-flex flex-wrap align-items-center gap-2' do %>
       <label for="delete-traces-release" class="mb-0"><%= t('.delete_before') %></label>
       <%= select_tag :release, options: @releases[0..-2].map { |release, time| ["#{release[0..6]} (#{time.in_time_zone.to_fs(:short_no_year)})", release] }, class: 'form-select w-auto', id: 'delete-traces-release' %>
-      <%= submit_tag t('.delete'), class: 'btn btn-danger', 'data-confirm' => t('.delete_confirm') %>
+      <%= submit_tag t('common.delete'), class: 'btn btn-danger', 'data-confirm' => t('.delete_confirm') %>
     <% end %>
   </div>
 <% end %>

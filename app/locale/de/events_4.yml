@@ -4,19 +4,15 @@ de:
       secret_ticket_type: Geheimer Tickettyp
     _ticketholder_email:
       email: E-Mail
-    _ticketholder_name:
-      name: Name
     _tickets_table:
       csv: CSV
       pdf: PDF
-      name: Name
       ticket_type: Tickettyp
       ticket_id: Ticket-ID
       price: Preis
       created_at: Erstellt am
       deleted_at: Gelöscht am
       checked_in: Eingecheckt
-      feedback: Feedback
       resend_feedback_confirm: Feedback-E-Mail erneut an alle berechtigten Teilnehmenden senden?
       send_feedback_confirm: Feedback-E-Mail an alle berechtigten Teilnehmenden senden?
       actions: Aktionen
@@ -39,9 +35,7 @@ de:
     _view_options:
       list: Liste
       grid: Raster
-      map: Karte
       calendar: Kalender
-      sort_by: Sortieren nach
       event_date: Veranstaltungsdatum
       most_recently_created: Zuletzt erstellt
       random: Zufällig
@@ -77,7 +71,6 @@ de:
       incomplete: Unvollständig
       discounted: Rabattiert
       deleted: Gelöscht
-      search: Suchen
     check_in_secret_error:
       title: Hoppla, Ihr Geheimnis ist falsch
       enter: Geben Sie das richtige Check-in-Geheimnis für die Veranstaltung ein
@@ -107,9 +100,7 @@ de:
       confirm_delete_no_refund: "Diese Veranstaltung löschen, ohne ihre Bestellungen zu erstatten?"
     donations:
       search_donations: Spenden suchen
-      search: Suchen
       received_html: Von dieser Veranstaltung wurden Spenden in Höhe von <strong>%{amount}</strong> eingenommen.
-      name: Name
       donation: Spende
       created_at: Erstellt am
       deleted_account: (gelöschtes Konto)

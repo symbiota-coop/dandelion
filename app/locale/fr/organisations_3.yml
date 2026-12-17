@@ -1,31 +1,21 @@
 fr:
   organisations:
-    local_groups:
-      title: Groupes locaux
     orders:
       search_between: Rechercher des commandes entre le
       and: et le
       containing: contenant le mot
       via_affiliate: via un affilié
       deleted: Supprimées
-      search: Rechercher
     organisation:
       latest_newsletters: Dernières newsletters
-      events: Événements
-      activities: Activités
-      local_groups: Groupes locaux
       feedback: Avis sur les événements de %{name}
     organisations:
-      title: Organisations
       create: Créer une organisation
       following: Abonnements
       admin: Administrateur
       search_organisations: Rechercher des organisations
-      search: Rechercher
       blocks: Blocs
       network: Réseau
-      map: Carte
-      sort_by: Trier par
       most_followers: Plus d'abonnés
       most_recent: Créées le plus récemment
       network_help: Taille du nœud ~ nombre d'abonnés, épaisseur du lien ~ nombre d'abonnés communs.

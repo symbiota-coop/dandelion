@@ -7,7 +7,6 @@ en:
       actions: GitHub Actions
     referrals:
       title: Referrals
-      organisation: Organisation
       referrer: Referrer
       referred: Referred
       revenue: Revenue
@@ -22,18 +21,14 @@ en:
     sentry_spans:
       showing_html: "Showing %{spans} Sentry spans across %{files} files."
       op: Op
-      description: Description
       file: File
       line: Line
     spring_clean:
       title: Spring clean
       intro: Organisations and gatherings that look abandoned, oldest first, for deleting from their own pages. Nothing is deleted here.
-      organisations: Organisations
       organisations_description: Over a year old, with no image, only the follower who made it, and no events, activities, local groups, mailings or anything else
-      gatherings: Gatherings
       gatherings_description: Listed and over a month old, with only the member who made it, and no options, timetables, rotas, payments or anything else but its teams
       none: None
-      name: Name
       created_by: Created by
       created: Created
     trace:
@@ -57,10 +52,8 @@ en:
       yes_option: "Yes"
       no_option: "No"
       at_least: At least (ms)
-      search: Search
       delete_old: Delete old traces
       delete_before: Delete traces from commits before
-      delete: Delete
       delete_confirm: Delete every trace saved by an earlier commit?
       none: No traces saved yet
       time: Time

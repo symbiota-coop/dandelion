@@ -19,7 +19,6 @@ fr:
       rule: Règle
       baseline: Référence
       asn: ASN
-      description: Description
       country: Pays
       bot_pct: "% de bots"
       count: Nombre
@@ -35,7 +34,6 @@ fr:
         one: "Aucun ASN au-dessus du seuil durant la dernière %{count} heure"
         other: "Aucun ASN au-dessus du seuil durant les %{count} dernières heures"
       blocked_asns: ASN bloqués
-      name: Nom
       no_blocked: Aucun ASN bloqué
       rule_fetch_failed: Impossible de récupérer la règle depuis l'API Cloudflare.
       legit_asns: ASN légitimes
@@ -57,7 +55,6 @@ fr:
       in_sync: Synchronisé
       out_of_sync: "%{count} désynchronisé(s)"
       account: Compte
-      event: Événement
       field: Champ
       current: Actuel
       expected: Attendu
@@ -65,10 +62,8 @@ fr:
       ms: "%{ms} ms"
       and_more: "et %{count} de plus"
     charts:
-      events: Événements
       active_organisations: Organisations actives
       orders: Commandes
-      tickets: Billets
       accounts: Comptes
       dominance: Part de l'organisation en tête
     collections:

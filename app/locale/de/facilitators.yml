@@ -3,10 +3,7 @@ de:
     _search_form:
       search_facilitators: Facilitators suchen
       near: in der Nähe von
-      search: Suchen
     _view_options:
       list: Liste
-      map: Karte
     facilitators:
-      title: Facilitators
       intro: Personen, die bei Veranstaltungen als Facilitator hinzugefügt wurden und Feedback erhalten haben.

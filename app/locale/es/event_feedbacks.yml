@@ -49,7 +49,6 @@ es:
       placeholder: "Respuesta pública de %{name} a esta opinión"
       organiser: La organización
       send: Enviar
-      save: Guardar
     _stars:
       out_of_5: "%{rating} de 5"
     build:
@@ -64,22 +63,17 @@ es:
       submit: Enviar opinión
       provide_rating: "Indica una valoración en estrellas"
     event_feedback:
-      event: Evento
       attendee: Asistente
       anonymous: Anónimo
       rating: Valoración
       your_response: Tu respuesta
-      delete: Eliminar
       delete_confirm: ¿Seguro que quieres eliminar esta opinión de forma permanente? No se puede deshacer.
     _event_feedbacks_table:
       csv: CSV
-      name: Nombre
-      event: Evento
       activity: Actividad
       rating: Valoración
       answers: Respuestas
       response: Respuesta
-      date: Fecha
       show_details: Mostrar detalles
       anonymous: Anónimo
       delete_confirm: ¿Seguro que quieres eliminar esta opinión? Desaparecerá de las páginas de administración, pero seguirá visible como Eliminada en las páginas públicas.

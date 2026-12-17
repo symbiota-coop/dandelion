@@ -23,7 +23,6 @@ de:
       change_email: E-Mail-Adresse ändern
     ethereum:
       title: Mit Ethereum anmelden
-      sign_in: Anmelden
     new:
       title: Machen Sie mit
     password:
@@ -48,8 +47,6 @@ de:
     sign_in:
       title: Anmelden
       sign_in_with: 'Anmelden mit '
-      sign_in: Anmelden
-      email: E-Mail
       password: Passwort
       forgot_password: Passwort vergessen oder kein Passwort?
       get_code: Anmeldecode per E-Mail erhalten
@@ -68,5 +65,3 @@ de:
       teams:
         one: "%{count} Team"
         other: "%{count} Teams"
-      organisations: Organisationen
-      gatherings: Zusammenkünfte

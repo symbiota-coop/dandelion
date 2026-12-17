@@ -17,7 +17,6 @@ en:
         other: "%{count} comments"
       unschedule_confirm: Are you sure you want to unschedule this activity?
       unschedule: Unschedule
-      edit: Edit
     _tactivity_form:
       create: Create activity
       update: Update activity

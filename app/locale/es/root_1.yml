@@ -1,7 +1,5 @@
 es:
   root:
-    _alert:
-      close: Cerrar
     _back:
       return_html: '<i class="bi bi-arrow-left"></i> Volver a %{to}'
     _badges:
@@ -19,32 +17,18 @@ es:
       placeholder: Envía tus ideas, elogios, sugerencias o informa de un problema
       record_voice_note: Grabar una nota de voz
       send: Enviar opinión
-    _flash:
-      close: Cerrar
-    _form_modal:
-      close: Cerrar
-    _modal_content:
-      close: Cerrar
     _nav:
       admin: Administración
       ci_status: Estado de CI
       home: Inicio
-      events: Eventos
-      organisations: Organizaciones
       create_organisation: Crear una organización
       all_organisations: Todas las organizaciones
       private_sessions: Sesiones privadas
-      gatherings: Encuentros
       create_gathering: Crear un encuentro
       all_gatherings: Todos los encuentros
-      search: Buscar
       notifications: Notificaciones
-      messages: Mensajes
     _nav_bottom:
       daily: Dandelion Daily
-      sign_up: Registrarse
-      sign_in: Iniciar sesión
-      facilitators: Facilitadores
       library: Biblioteca
       docs: Cómo usar Dandelion
       contact: Contacto

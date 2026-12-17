@@ -1,6 +1,6 @@
 <div class="modal-header">
   <h3 class="modal-title"><%= t('.title_html', link: link_to(mapplication.account.name, "/u/#{mapplication.account.username}"), gathering: mapplication.gathering.name) %></h3>
-  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t('.close') %>"></button>
+  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t('common.close') %>"></button>
 </div>
 <div class="modal-body">
   <%= partial :'mapplications/mapplication', locals: { mapplication: mapplication } %>

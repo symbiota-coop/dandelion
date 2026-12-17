@@ -3,9 +3,7 @@ en:
     _avatar_menu:
       aria_edit: "%{name}: edit"
       aria_edit_or_remove: "%{name}: edit or remove"
-      edit: Edit
       remove_confirm: Remove?
-      remove: Remove
     _cocreators:
       title: Co-creators
     _explain:
@@ -17,7 +15,6 @@ en:
       apply_html: Non-members can apply via <a href="%{url}">%{url}</a>
     _membership_modal:
       title_html: <a href="/u/%{username}">%{name}</a> in %{gathering}
-      close: Close
     _names_toggle:
       show_pictures: "Show pictures"
       show_names: Show names
@@ -41,7 +38,6 @@ en:
       owe: "You owe %{owed}. (You've paid %{paid} of a requested contribution of %{requested}.)"
       pay_with: Pay with %{chain}
       qr: "or use this QR code with Valora:"
-      qr_alt: QR code
       manual: Making a manual transaction? You will find pasting these details easier if you 'Expand view' first.
       looking: Looking for your transaction...
     _subscribe:

@@ -23,9 +23,7 @@ en:
       disconnect: Disconnect
       connect: Connect Stripe
     _carousel_buttons:
-      location: Location
       anywhere: Anywhere
-      online: Online
     _event_manager:
       admin: Admin
       event_manager: Event manager
@@ -33,12 +31,8 @@ en:
       none: No events
       see_all: See all events
     _events_block:
-      all_events: All events
-      create: Create an event
       submit: Submit an event for review
     _events_block_placeholder:
-      all_events: All events
-      create: Create an event
       submit: Submit an event for review
     _events_search_form:
       between: Events between
@@ -46,9 +40,6 @@ en:
       containing: containing the word
       near: near
       event_type: Event type
-      search: Search
-      online: Online
-      in_person: In person
       members_events: Members' events
     _local_groups:
       create: Create a local group
@@ -71,8 +62,6 @@ en:
       ical_html: <i class="bi bi-calendar-plus"></i> iCal sync
       bluesky_html: <i class="bi bi-bluesky"></i> Bluesky/ATProto
       mailer_html: <i class="bi bi-envelope-fill"></i> Mailer
-      activities: Activities
-      local_groups: Local groups
       carousels: Carousels
       tiers: Tiers
       welcome_emails: Welcome emails
@@ -93,7 +82,6 @@ en:
       tooltip_following_email: You follow this organisation and get its emails. Click to change
       tooltip_follow: Follow this organisation and get its emails
       submit: Submit an event for review
-      create: Create an event
       receiving_feedback: Receiving feedback
       not_receiving_feedback: Not receiving feedback
       showing: Showing on your profile

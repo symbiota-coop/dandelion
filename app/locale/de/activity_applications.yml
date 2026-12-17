@@ -2,11 +2,8 @@ de:
   activity_applications:
     _application_form_preview:
       full_name: Vollständiger Name
-      email: E-Mail
       photo: Foto
-      location: Ort
       date_of_birth: Geburtsdatum
-      gender: Geschlecht
     _set_status:
       statused: von %{name} am %{date}
     _status:
@@ -32,7 +29,6 @@ de:
       applications_between: Bewerbungen zwischen
       and: und
       name_email: Name/E-Mail
-      gender: Geschlecht
       genders:
         all: Alle
         woman: Frau
@@ -45,15 +41,9 @@ de:
       min_word_count: Mindestwortzahl
       max_word_count: Höchstwortzahl
       photo: Foto
-      location: Ort
-      search: Suchen
-      sort_by: Sortieren nach
       application_date: Bewerbungsdatum
       word_count: Wortzahl
       download_csv: CSV herunterladen
       show_map: Karte anzeigen
-      name: Name
-      email: E-Mail
-      tickets: Tickets
       via: über %{via}
       statused: von %{name} am %{date}

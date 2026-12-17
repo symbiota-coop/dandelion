@@ -4,16 +4,16 @@
       <form id="ticket-type-waitlist-form">
         <div class="modal-header">
           <h3 class="modal-title" id="ticket-type-waitlist-modal-title"><%= t('.title') %></h3>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t('.close') %>"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t('common.close') %>"></button>
         </div>
         <div class="modal-body">
           <input type="hidden" id="ticket-type-waitlist-ticket-type-id">
           <div class="mb-3">
-            <label for="ticket-type-waitlist-name"><%= t('.name') %></label>
+            <label for="ticket-type-waitlist-name"><%= t('common.name') %></label>
             <input type="text" class="form-control" id="ticket-type-waitlist-name" value="<%= current_account.try(:name) %>" required>
           </div>
           <div class="mb-3">
-            <label for="ticket-type-waitlist-email"><%= t('.email') %></label>
+            <label for="ticket-type-waitlist-email"><%= t('common.email') %></label>
             <input type="email" class="form-control" id="ticket-type-waitlist-email" value="<%= current_account.try(:email) %>" required>
           </div>
           <% if ENV['RECAPTCHA_SITE_KEY'] %>

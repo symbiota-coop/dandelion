@@ -10,14 +10,11 @@ pt-PT:
       status_passed: Aprovada
       status_failed: Falhou
     _frontend_dependencies:
-      version: Versão
       major: Major
       minor: Minor
       patch: Patch
       release_date: Data de lançamento
       latest_release_date: Data do último lançamento
-      description: Descrição
-      links: Ligações
       package: Pacote
       size: Tamanho
       loaded_on: Carregado em
@@ -25,27 +22,21 @@ pt-PT:
       weekly_downloads_tooltip: transferências npm na última semana
       every_page: Todas as páginas
     _gems:
-      version: Versão
       major: Major
       minor: Minor
       patch: Patch
       release_date: Data de lançamento
       latest_release_date: Data do último lançamento
-      description: Descrição
-      links: Ligações
       gem: Gem
       downloads: Transferências
       gemfile_badge: "Gemfile: %{version}"
       gemfile_tooltip: O Gemfile pede %{version}
     _github_actions:
-      version: Versão
       major: Major
       minor: Minor
       patch: Patch
       release_date: Data de lançamento
       latest_release_date: Data do último lançamento
-      description: Descrição
-      links: Ligações
       action: Action
       stars: Estrelas
       used_in: Usado em
@@ -54,14 +45,11 @@ pt-PT:
         one: "%{count} versão"
         other: "%{count} versões"
     _npm_packages:
-      version: Versão
       major: Major
       minor: Minor
       patch: Patch
       release_date: Data de lançamento
       latest_release_date: Data do último lançamento
-      description: Descrição
-      links: Ligações
       package: Pacote
       pinned_in: Fixado em
       weekly_downloads: Transferências semanais
@@ -69,7 +57,6 @@ pt-PT:
       override: Override
       override_tooltip: "Um override: fixa esta versão sempre que outro pacote dependa dele"
     _nav:
-      close: Fechar
       title: Administração
       tools: Ferramentas
       admin: Administração
@@ -84,14 +71,10 @@ pt-PT:
       traces: Traces
       spans: Spans
       orders: Encomendas
-      organisations: Organizações
-      donations: Donativos
       referrals: Referências
       contributions: Contribuições
       charts: Gráficos
-      feedback: Feedback
       comments: Comentários
-      messages: Mensagens
       delivery: Entrega
       asns: ASNs
       openrouter: OpenRouter

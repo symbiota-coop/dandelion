@@ -7,7 +7,6 @@ sv:
       comment: Kommentar
       created_at: Skapad
     messages:
-      title: Meddelanden
       from: Från
       to: Till
       message: Meddelande
@@ -34,7 +33,6 @@ sv:
     donations:
       donations_between: Donationer mellan
       and: och
-      search: Sök
       raised: "%{events} samlade in %{total} i %{donations} till Dandelion vid betalningen"
       events:
         one: "%{count} evenemang"
@@ -43,16 +41,12 @@ sv:
         one: "%{count} donation"
         other: "%{count} donationer"
       top_listed: De %{count} främsta evenemangen visas
-      event: Evenemang
-      organisation: Organisation
       start_time: Starttid
-      donations: Donationer
       amount: Belopp
       deleted: Borttagna
     feedback:
       search_feedback: Sök feedback
       hide_5_stars: Dölj 5 stjärnor
-      search: Sök
     files:
       showing_html: Visar <strong>%{files}</strong> filer
       totaling_html: som tillsammans är <strong>%{size}</strong>
@@ -102,7 +96,6 @@ sv:
     organisations:
       events_between: Evenemang mellan
       and: och
-      search: Sök
       sold: "%{organisations} sålde %{tickets} till ett värde av %{total}"
       organisations_count:
         one: "%{count} organisation"
@@ -111,9 +104,6 @@ sv:
         one: "%{count} biljett"
         other: "%{count} biljetter"
       top_listed: De %{count} främsta organisationerna visas
-      organisation: Organisation
-      events: Evenemang
-      tickets: Biljetter
       value: Värde
       created_at: Skapad
       suggested_contribution: Föreslaget bidrag

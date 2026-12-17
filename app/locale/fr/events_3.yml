@@ -7,8 +7,6 @@ fr:
       containing_the_word: contenant le mot
       near: près de
       online: En ligne
-      in_person: En personne
-      search: Rechercher
     _sessions_box:
       sessions:
         one: "%{count} séance"
@@ -29,9 +27,7 @@ fr:
       star: Mettre cet événement en favori (il apparaît dans vos événements à venir)
       unstar: Retirer cet événement des favoris
     _stripe_charges_table:
-      name: Nom
       charge_id: ID du paiement
-      description: Description
       original_amount: Montant initial
       paid_to_revenue_sharer: Versé au partenaire de partage des revenus
       application_fee: Frais d'application
@@ -54,7 +50,6 @@ fr:
       revenue: Revenus
       stripe_fees: Frais Stripe
       net: Net
-      date: Date
       customer: Client
       charges_heading: Paiements
       stripe_error: "Stripe a renvoyé une erreur : %{error}"
@@ -92,7 +87,6 @@ fr:
     _ticket_price:
       transferred: Transféré
       discount: "%{code} : %{percentage} %"
-      discount_default: Réduction
       monthly_donor: "Donateur mensuel : %{percentage} %"
       incomplete: Cette personne est en train de finaliser la commande. Si elle ne la termine pas rapidement, la commande sera supprimée.
     _ticket_type:

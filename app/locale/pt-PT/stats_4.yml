@@ -7,7 +7,6 @@ pt-PT:
       actions: GitHub Actions
     referrals:
       title: Referências
-      organisation: Organização
       referrer: Referenciador
       referred: Referenciado
       revenue: Receita
@@ -22,18 +21,14 @@ pt-PT:
     sentry_spans:
       showing_html: "A mostrar %{spans} spans do Sentry em %{files} ficheiros."
       op: Op
-      description: Descrição
       file: Ficheiro
       line: Linha
     spring_clean:
       title: Limpeza de primavera
       intro: Organizações e encontros que parecem abandonados, os mais antigos primeiro, para eliminar a partir das suas próprias páginas. Nada é eliminado aqui.
-      organisations: Organizações
       organisations_description: Com mais de um ano, sem imagem, apenas com o seguidor que a criou e sem eventos, atividades, grupos locais, envios de email nem qualquer outra coisa
-      gatherings: Encontros
       gatherings_description: Listados e com mais de um mês, apenas com o membro que o criou e sem opções, horários, escalas, pagamentos nem qualquer outra coisa além das suas equipas
       none: Nenhum
-      name: Nome
       created_by: Criado por
       created: Criado
     trace:
@@ -57,10 +52,8 @@ pt-PT:
       yes_option: "Sim"
       no_option: "Não"
       at_least: Pelo menos (ms)
-      search: Pesquisar
       delete_old: Eliminar traces antigos
       delete_before: Eliminar traces de commits anteriores a
-      delete: Eliminar
       delete_confirm: Eliminar todos os traces guardados por um commit anterior?
       none: Ainda não há traces guardados
       time: Tempo

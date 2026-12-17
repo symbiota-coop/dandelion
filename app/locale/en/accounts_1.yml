@@ -35,13 +35,9 @@ en:
         other: Facilitated %{count} events
       follows_you: Follows you
     _minimal_subscribe:
-      name: Name
-      email: Email
       location: Location (postcode works best)
       subscribe: Subscribe
       confirm_not_robot: "Please confirm you are not a robot"
-    _modal:
-      close: Close
     _nav:
       edit_profile: Edit profile
       subscriptions: Subscriptions
@@ -53,14 +49,11 @@ en:
     _new:
       sign_in: Already a member? Sign in
       sign_up_with: Sign up with
-      sign_up: Sign up
       confirm_not_robot: "Please confirm you are not a robot"
     _new_compact:
       subscribe: Subscribe
       get_updates_from: Get email updates from %{name}
       get_updates_from_and_organisation: Get email updates from %{name} and %{organisation}
-      name: Name
-      email: Email
       postcode: Postcode
       country: Country
       confirm_not_robot: "Please confirm you are not a robot"
@@ -84,6 +77,5 @@ en:
       public: Public
     _private:
       title: This profile is private
-      close: Close
     _search_result:
       ai_summary: AI-generated summary ✨

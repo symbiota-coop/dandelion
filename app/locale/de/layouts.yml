@@ -20,8 +20,6 @@ de:
       until_sabbat: "%{distance} bis %{name}"
       dandelion: Dandelion
       menu: Menü
-      search: Suchen
-      close: Schließen
       collapse_sidebar: Seitenleiste ein- oder ausklappen
     pmail:
       read_in_browser: Diese E-Mail im Browser lesen und teilen

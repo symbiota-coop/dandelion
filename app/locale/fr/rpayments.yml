@@ -11,7 +11,6 @@ fr:
       add: Ajouter un paiement
       add_title: Ajouter un paiement
       role: Rôle
-      amount: Montant
       notes: Notes
       logged: Enregistré
       by_html: par %{link}

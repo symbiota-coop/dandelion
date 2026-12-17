@@ -20,8 +20,6 @@ es:
       until_sabbat: "%{distance} para %{name}"
       dandelion: Dandelion
       menu: Menú
-      search: Buscar
-      close: Cerrar
       collapse_sidebar: Contraer o expandir la barra lateral
     pmail:
       read_in_browser: Lee y comparte este email en tu navegador

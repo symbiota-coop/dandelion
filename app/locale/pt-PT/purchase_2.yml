@@ -17,13 +17,9 @@ pt-PT:
       sales_closed: Vendas encerradas
       become_a_member: Tornar-se membro
       monthly_donors_only: "Disponível para quem doa %{amount}+/mês"
-      sign_in: Iniciar sessão
       join_waitlist: Entrar na lista de espera
       sold_out: Esgotado
     _ticket_type_waitlist_modal:
       title: Entrar na lista de espera
-      close: Fechar
-      name: Nome
-      email: Email
       cancel: Cancelar
       join_waitlist: Entrar na lista de espera

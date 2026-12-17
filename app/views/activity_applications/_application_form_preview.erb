@@ -3,7 +3,7 @@
   <%= text_field_tag 'account[name]', class: 'form-control', disabled: true %>
 </div>
 <div class="mb-3">
-  <label><%= t('.email') %></label>
+  <label><%= t('common.email') %></label>
   <%= email_field_tag 'account[email]', class: 'form-control', disabled: true %>
 </div>
 <% unless activity.hide_image %>
@@ -14,7 +14,7 @@
 <% end %>
 <% unless activity.hide_location %>
   <div class="mb-3">
-    <label><%= t('.location') %></label>
+    <label><%= t('common.location') %></label>
     <%= text_field_tag 'account[location]', class: 'form-control', disabled: true %>
   </div>
 <% end %>
@@ -26,7 +26,7 @@
 <% end %>
 <% unless activity.hide_gender %>
   <div class="mb-3">
-    <label><%= t('.gender') %></label>
+    <label><%= t('common.gender') %></label>
     <%= select_tag 'account[gender]', options: Account.genders, class: 'form-select', disabled: true %>
   </div>
 <% end %>

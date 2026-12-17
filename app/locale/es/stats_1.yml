@@ -10,14 +10,11 @@ es:
       status_passed: Superada
       status_failed: Fallida
     _frontend_dependencies:
-      version: Versión
       major: Mayor
       minor: Menor
       patch: Parche
       release_date: Fecha de lanzamiento
       latest_release_date: Fecha del último lanzamiento
-      description: Descripción
-      links: Enlaces
       package: Paquete
       size: Tamaño
       loaded_on: Cargado en
@@ -25,27 +22,21 @@ es:
       weekly_downloads_tooltip: Descargas de npm en la última semana
       every_page: Todas las páginas
     _gems:
-      version: Versión
       major: Mayor
       minor: Menor
       patch: Parche
       release_date: Fecha de lanzamiento
       latest_release_date: Fecha del último lanzamiento
-      description: Descripción
-      links: Enlaces
       gem: Gema
       downloads: Descargas
       gemfile_badge: "Gemfile: %{version}"
       gemfile_tooltip: El Gemfile pide %{version}
     _github_actions:
-      version: Versión
       major: Mayor
       minor: Menor
       patch: Parche
       release_date: Fecha de lanzamiento
       latest_release_date: Fecha del último lanzamiento
-      description: Descripción
-      links: Enlaces
       action: Acción
       stars: Estrellas
       used_in: Usado en
@@ -54,14 +45,11 @@ es:
         one: "%{count} versión"
         other: "%{count} versiones"
     _npm_packages:
-      version: Versión
       major: Mayor
       minor: Menor
       patch: Parche
       release_date: Fecha de lanzamiento
       latest_release_date: Fecha del último lanzamiento
-      description: Descripción
-      links: Enlaces
       package: Paquete
       pinned_in: Fijado en
       weekly_downloads: Descargas semanales
@@ -69,7 +57,6 @@ es:
       override: Sustitución
       override_tooltip: "Una sustitución: fija esta versión allí donde otro paquete depende de él"
     _nav:
-      close: Cerrar
       title: Administración
       tools: Herramientas
       admin: Administración
@@ -84,14 +71,10 @@ es:
       traces: Trazas
       spans: Spans
       orders: Pedidos
-      organisations: Organizaciones
-      donations: Donaciones
       referrals: Referidos
       contributions: Contribuciones
       charts: Gráficos
-      feedback: Opiniones
       comments: Comentarios
-      messages: Mensajes
       delivery: Entrega
       asns: ASN
       openrouter: OpenRouter
