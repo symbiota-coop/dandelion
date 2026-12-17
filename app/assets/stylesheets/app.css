@@ -2644,6 +2644,24 @@ a.ui-menu-item-wrapper:hover {
   }
 }
 
+/* Private sessions on /private_sessions (private_sessions/_card.erb): a square picture filling the card's top */
+.result-card {
+  overflow: hidden;
+}
+
+/* A long badge, like a place and Online, wraps rather than running out of the card */
+.result-card .badge {
+  white-space: normal;
+  text-align: start;
+}
+
+.result-card-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
 .search {
   background: var(--bs-white);
   box-shadow: var(--bs-box-shadow-sm) !important;

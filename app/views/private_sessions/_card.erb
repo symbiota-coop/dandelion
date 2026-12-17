@@ -1,0 +1,21 @@
+<%# A private session on /private_sessions: its picture
+    across the top (as private_sessions/_image.erb: its image, its creator's picture, or the wash), then its title,
+    who gives it and its badges %>
+<div class="result-card card h-100">
+  <a class="result-card-photo" href="<%= private_session.path %>" data-open-in-modal data-modal-size="lg" data-modal-push-url>
+    <% if (image = private_session.image || private_session.account.image) %>
+      <img alt="<%= private_session.title_with_name %>" loading="lazy" src="<%= u image.thumb('400x400#').url %>">
+    <% else %>
+      <div class="block-fill ratio ratio-1x1"></div>
+    <% end %>
+  </a>
+  <div class="card-body">
+    <h2 class="h4 mb-1">
+      <a class="text-body" href="<%= private_session.path %>" data-open-in-modal data-modal-size="lg" data-modal-push-url><%= private_session.title %></a>
+    </h2>
+    <p class="text-body-secondary mb-2"><%= t('.with_html', path: "/u/#{private_session.account.username}", name: private_session.account.name) %></p>
+    <div class="d-flex flex-wrap gap-1">
+      <%= partial :'private_sessions/badges', locals: { private_session: private_session } %>
+    </div>
+  </div>
+</div>

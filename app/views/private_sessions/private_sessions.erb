@@ -84,13 +84,13 @@
 <% elsif @private_sessions.empty? %>
   <p class="text-body-secondary"><%= t('.none_found') %></p>
 <% else %>
-  <ul class="search-result-list" id="private-sessions">
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xxl-4 g-3" id="private-sessions">
     <% @private_sessions.each do |private_session| %>
-      <li>
-        <%= partial :'private_sessions/search_result', locals: { private_session: private_session } %>
-      </li>
+      <div class="col">
+        <%= partial :'private_sessions/card', locals: { private_session: private_session } %>
+      </div>
     <% end %>
-  </ul>
+  </div>
 
   <div class="mt-3">
     <%= will_paginate @private_sessions, page_links: false, renderer: WillPaginate::ViewHelpers::BootstrapRenderer %>

@@ -1,0 +1,4 @@
+de:
+  private_sessions:
+    _card:
+      with_html: mit <a class="text-reset" href="%{path}">%{name}</a>
