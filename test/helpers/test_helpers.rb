@@ -172,15 +172,21 @@ module TestHelpers
   end
 
   # The commands (BSON documents, like { 'find' => 'events', ... }) the block sends to MongoDB
-  def mongo_commands_during
+  def mongo_commands_during(&)
     commands = []
+    on_mongo_command(->(event) { commands << event.command }, &)
+    commands
+  end
+
+  # Calls on_started with each command's started event (Mongo::Monitoring::Event::CommandStarted) as the block sends
+  # it, in the thread sending it, from any thread, before it reaches MongoDB
+  def on_mongo_command(on_started)
     subscriber = Object.new
-    subscriber.define_singleton_method(:started) { |event| commands << event.command }
+    subscriber.define_singleton_method(:started) { |event| on_started.call(event) }
     subscriber.define_singleton_method(:succeeded) { |_| nil }
     subscriber.define_singleton_method(:failed) { |_| nil }
     Mongoid.default_client.subscribe(Mongo::Monitoring::COMMAND, subscriber)
     yield
-    commands
   ensure
     Mongoid.default_client.unsubscribe(Mongo::Monitoring::COMMAND, subscriber)
   end
