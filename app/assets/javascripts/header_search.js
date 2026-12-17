@@ -16,6 +16,8 @@ $(function () {
   const $input = $('#header-search')
   const $results = $('#search-modal-results')
   if (!$modal.length) return
+  // Each type's heading, in the page's language (layouts/application.erb)
+  const sections = $results.data('sections') || {}
 
   // /search answers only from 3 characters
   const MIN_LENGTH = 3
@@ -67,13 +69,24 @@ $(function () {
       return
     }
     $results.append(row('/search?' + $.param({ q: q }), iconThumb('bi-search'), t('header_search.all_results', { q: q }), null, ''))
+    // The items come a type at a time, each type under its heading. Its type is the prefix of its value (event:"Name")
+    let $section = null
+    let sectionType = null
     items.forEach(function (item) {
       if (typeof item.url !== 'string' || item.url.charAt(0) !== '/' || item.url.charAt(1) === '/') return
+      const type = typeof item.value === 'string' ? item.value.split(':')[0] : ''
+      if (!$section || type !== sectionType) {
+        sectionType = type
+        const id = 'search-modal-section-' + $results.children().length
+        const $heading = $('<div class="search-modal-heading" role="presentation">').attr('id', id).text(sections[type] || '')
+        $section = $('<ul class="list-unstyled mb-0" role="presentation">')
+        $results.append($('<li role="group">').attr('aria-labelledby', id).append($heading, $section))
+      }
       const $thumb = item.image
         ? $('<span class="search-modal-thumb">').append($('<img alt="" loading="lazy">').attr('src', item.image))
         : iconThumb(item.icon)
       if (item.icon === 'bi-person-fill') $thumb.addClass('search-modal-avatar')
-      $results.append(row(item.url, $thumb, item.name || item.label || '', item.subtitle, q))
+      $section.append(row(item.url, $thumb, item.name || item.label || '', item.subtitle, q))
     })
     $results.prop('hidden', false)
     $input.attr('aria-expanded', 'true')

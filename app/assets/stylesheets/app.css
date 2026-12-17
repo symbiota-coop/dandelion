@@ -304,6 +304,13 @@
   overflow-y: auto;
 }
 
+/* Above each type's results */
+.search-modal-heading {
+  padding: var(--space-sm) var(--space-xs) var(--space-2xs);
+  color: var(--bs-secondary-color);
+  font-size: var(--font-size-base);
+}
+
 .search-modal-result {
   display: flex;
   align-items: center;
@@ -447,7 +454,7 @@
 
 /* The moon beside the logo: small and faint until hovered, an easter egg rather than a link to look for */
 .sidebar-moon {
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-base);
   line-height: 1;
   text-decoration: none;
   opacity: 0.4;

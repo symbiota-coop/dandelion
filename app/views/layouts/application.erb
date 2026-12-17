@@ -39,7 +39,7 @@
               <input name="q" type="text" class="form-control" id="header-search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-modal-results" aria-label="<%= t('common.search') %>">
               <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t('common.close') %>"></button>
             </form>
-            <ul id="search-modal-results" class="search-modal-results list-unstyled mb-0" role="listbox" aria-label="<%= t('common.search') %>" hidden></ul>
+            <ul id="search-modal-results" class="search-modal-results list-unstyled mb-0" role="listbox" aria-label="<%= t('common.search') %>" data-sections="<%= { event: t('common.events'), account: t('.search_people'), organisation: t('common.organisations'), gathering: t('common.gatherings'), private_session: t('.search_private_sessions') }.to_json %>" hidden></ul>
           </div>
         </div>
       </div>
