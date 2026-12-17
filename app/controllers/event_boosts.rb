@@ -73,8 +73,9 @@ Dandelion::App.controller do
     stripe_event = stripe_webhook_event(ENV['STRIPE_ENDPOINT_SECRET_EVENT_BOOSTS'])
 
     if (session = StripeCheckout.paid_session(stripe_event))
-      if (event_boost = EventBoost.find_by(session_id: session.id, payment_completed: false))
-        event_boost.set(payment_completed: true)
+      # Claimed atomically, so concurrent deliveries complete it once
+      if (event_boost = EventBoost.and(session_id: session.id, payment_completed: false)
+                                  .find_one_and_update({ '$set' => { payment_completed: true, updated_at: Time.now } }, return_document: :after))
         event_boost.send_admin_notification
       end
     end

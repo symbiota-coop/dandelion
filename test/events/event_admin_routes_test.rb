@@ -461,6 +461,38 @@ class EventAdminRoutesTest < ActiveSupport::TestCase
     deliver_stripe_webhook('/event_boosts/stripe_webhook', payload, secret: secret, env: { 'STRIPE_ENDPOINT_SECRET_EVENT_BOOSTS' => BOOSTS_SECRET })
   end
 
+  # Delivers payload to path twice at once, holding each delivery as it sends its first write to collection until both
+  # have, so a delivery that reads the record before writing it reads it before the other has written: a claim that
+  # isn't atomic then completes twice
+  def deliver_twice_writing_at_once(path, env, secret, payload, collection:)
+    writing = Queue.new
+    hold = lambda do |event|
+      next unless %w[update findAndModify].include?(event.command_name) && event.command[event.command_name] == collection
+      next if Thread.current[:held_at_write]
+
+      Thread.current[:held_at_write] = true
+      writing << true
+      deadline = Time.now + 2
+      sleep 0.01 until writing.size >= 2 || Time.now > deadline
+    end
+    signature = stripe_signature_header(payload, secret)
+    statuses = on_mongo_command(hold) do
+      with_env({ env => secret }) do
+        Array.new(2) do
+          Thread.new do
+            session = Rack::Test::Session.new(app)
+            session.header 'Stripe-Signature', signature
+            session.header 'Content-Type', 'application/json'
+            session.post path, payload
+            session.last_response.status
+          end
+        end.map(&:value)
+      end
+    end
+    assert_equal 2, writing.size, "both deliveries should have written to #{collection}"
+    statuses
+  end
+
   def create_pending_boost
     create_event(prices: [0])
     FactoryBot.create(:account, admin: true)
@@ -481,6 +513,17 @@ class EventAdminRoutesTest < ActiveSupport::TestCase
 
     emails = emails_sent_by_jobs(:send_admin_notification)
     assert_equal ["[Event boost] #{event_boost.account.name} boosted #{@event.name}"], emails.map(&:subject_line)
+  end
+
+  test 'two deliveries of a paid boost at once complete it and tell the admins once' do
+    event_boost = create_pending_boost
+
+    statuses = deliver_twice_writing_at_once('/event_boosts/stripe_webhook', 'STRIPE_ENDPOINT_SECRET_EVENT_BOOSTS', BOOSTS_SECRET,
+                                             checkout_completed_payload(event_boost.session_id), collection: 'event_boosts')
+
+    assert_equal [200, 200], statuses
+    assert event_boost.reload.payment_completed?
+    assert_equal 1, queued_jobs(:send_admin_notification).count
   end
 
   test "the boosts webhook ignores a bad signature, an unpaid checkout, a session that's no boost's and a body that isn't JSON" do
