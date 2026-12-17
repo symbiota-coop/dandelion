@@ -81,12 +81,8 @@ Dandelion::App.controller do
     halt 403 unless @comment.account.id == current_account.id
     commentable_viewers_only!
     @comment.file = params[:file]
-    if @comment.save
-      redirect back
-    else
-      flash[:error] = @comment.errors.full_messages.to_sentence
-      redirect back
-    end
+    flash[:error] = @comment.errors.full_messages.to_sentence unless @comment.save
+    redirect back
   end
 
   post '/comments/:id/file/destroy' do

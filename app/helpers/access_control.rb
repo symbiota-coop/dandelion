@@ -137,14 +137,12 @@ Dandelion::App.helpers do
     return false unless event && account
 
     cached_permission(:@can_delete_event_cache, event, account) do
-      if organisation_admin?(event.organisation, account)
-        true
-      else
+      organisation_admin?(event.organisation, account) || (
         event.account_id == account.id && (
           organisation_admins_or_event_managers?(event.organisation, account) ||
           event.cohosts.any? { |cohost| organisation_admins_or_event_managers?(cohost, account) }
         )
-      end
+      )
     end
   end
 

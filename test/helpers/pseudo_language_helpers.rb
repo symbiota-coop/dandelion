@@ -82,9 +82,9 @@ module PseudoLanguageHelpers
   # Those of texts that still have two plain letters in a row once the records' data, URLs, email addresses, English's
   # formats and codes are out
   def untranslated(texts)
-    texts.map { |text| text.gsub(/\s+/, ' ').strip }.uniq.reject do |text|
+    texts.map { |text| text.gsub(/\s+/, ' ').strip }.uniq.select do |text|
       rest = data.reduce(text.gsub(VARIABLE, '¤')) { |left, value| left.include?(value) ? left.gsub(value, ' ') : left }
-      !rest.gsub(%r{\S+@\S+|\S*://\S*|/\S+|#\h{3,8}\b}, ' ').gsub(ENGLISH_FORMATS, ' ').gsub(CODES, ' ').match?(/[A-Za-z]{2}/)
+      rest.gsub(%r{\S+@\S+|\S*://\S*|/\S+|#\h{3,8}\b}, ' ').gsub(ENGLISH_FORMATS, ' ').gsub(CODES, ' ').match?(/[A-Za-z]{2}/)
     end
   end
 end

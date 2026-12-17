@@ -3,14 +3,12 @@ Dandelion::App.controller do
     @gathering = gathering_from_params
     event = stripe_webhook_event(@gathering.stripe_endpoint_secret)
 
-    if (session = StripeCheckout.paid_session(event))
-      if (payment = @gathering.payments.find_by(session_id: session.id, payment_completed: false))
-        begin
-          payment.payment_completed!
-        rescue StandardError => e
-          ErrorReporting.capture_exception(e)
-          halt 200
-        end
+    session = StripeCheckout.paid_session(event)
+    if session && (payment = @gathering.payments.find_by(session_id: session.id, payment_completed: false))
+      begin
+        payment.payment_completed!
+      rescue StandardError => e
+        ErrorReporting.capture_exception(e)
       end
     end
     halt 200

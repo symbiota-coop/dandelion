@@ -5,7 +5,7 @@ class HowToCreateAnEventTest < ActiveSupport::TestCase
   include Capybara::DSL
   include VideoNarrationHelpers
 
-  test 'how to create an event' do
+  test 'how to create an event' do # rubocop:disable Minitest/NoAssertions -- it makes the how-to video, so only fails if a step can't be done
     account = FactoryBot.build_stubbed(:account, name: 'Maria Sabina', email: 'maria@symbiota.coop', location: nil)
     organisation = FactoryBot.build_stubbed(:organisation, name: 'Mystica')
     event = FactoryBot.build_stubbed(:event, name: 'Introduction to Mystica', start_time: Time.now.tomorrow.change(hour: 19), end_time: Time.now.tomorrow.change(hour: 20), description: 'Join us for an introduction to Mystica!', extra_info_for_ticket_email: 'The Zoom link is https://us06web.zoom.us/j/123456789')
