@@ -1,8 +1,5 @@
 <form action="/search" id="search-form">
-  <div class="search-input <% if @type == 'events' %>mb-1<% end %>">
-    <a href="javascript:;" onclick="$(this).next().val('').focus()" class="search-close">×</a>
-    <input name="q" type="text" class="form-control form-control-lg" value="<%= @q %>">
-  </div>
+  <%= partial :search_input, locals: { q: @q, input_class: ('mb-1' if @type == 'events') } %>
   <% if @type == 'events' %>
     <p class="mb-3">
       <% if @search_pipeline == 'vector' %>

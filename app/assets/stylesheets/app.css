@@ -2420,16 +2420,19 @@ a.ui-menu-item-wrapper:hover {
   margin-bottom: var(--space-base);
 }
 
+/* A bi-x icon, centred in its circle by flex rather than by the font's line height */
 .search-close {
   position: absolute;
   right: 1rem;
   top: 50%;
-  margin-top: -0.6875rem;
+  margin-top: -0.75rem;
   width: 1.5rem;
   height: 1.5rem;
-  text-align: center;
-  line-height: 1.225rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font-size: var(--font-size-lg);
+  line-height: 1;
   color: var(--bs-white);
   background: var(--bs-gray-400);
   border-radius: var(--bs-border-radius-pill);

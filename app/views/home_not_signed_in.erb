@@ -112,7 +112,12 @@
 
 <div class="px-4">
   <div class="mt-lg-5">
-    <%= partial :'events/search_form', locals: { path: '/events' } %>
+    <%# The search at the top of /search, for events %>
+    <form action="/search">
+      <%= partial :search_input, locals: { input_class: 'mb-1 mx-auto', placeholder: t('root.home_not_signed_in.search_placeholder') } %>
+      <input type="hidden" name="type" value="events">
+      <p class="mb-3 text-center"><a href="/events?search=1"><%= t('root.home_not_signed_in.precise') %></a> &middot; <a href="/events?display=map"><%= t('root.home_not_signed_in.map_view') %></a></p>
+    </form>
 
     <div data-with-placeholder data-pagelet-url="/events?home=1&images=1&order=trending">
       <%= partial :'events/blocks_placeholder' %>

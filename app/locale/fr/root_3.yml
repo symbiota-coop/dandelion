@@ -98,6 +98,9 @@ fr:
       features: Fonctionnalités
       sign_up: S'inscrire
       sign_in: Se connecter
+      precise: Voir les options de recherche précise
+      search_placeholder: Rechercher des événements
+      map_view: Vue carte
     home_signed_in:
       your_upcoming: Vos événements à venir
       upcoming_birthdays: Anniversaires à venir
@@ -118,6 +121,8 @@ fr:
       people: Personnes
       organisations: Organisations
       gatherings: Rassemblements
+    _search_input:
+      clear: Effacer
     _intro_tour:
       hi: "Bonjour %{name} !"
       welcome: Bienvenue sur Dandelion !

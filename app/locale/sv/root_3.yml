@@ -98,6 +98,9 @@ sv:
       features: Funktioner
       sign_up: Registrera dig
       sign_in: Logga in
+      precise: Se avancerade sökalternativ
+      search_placeholder: Sök evenemang
+      map_view: Kartvy
     home_signed_in:
       your_upcoming: Dina kommande evenemang
       upcoming_birthdays: Kommande födelsedagar
@@ -118,6 +121,8 @@ sv:
       people: Personer
       organisations: Organisationer
       gatherings: Sammankomster
+    _search_input:
+      clear: Rensa
     _intro_tour:
       hi: "Hej %{name}!"
       welcome: Välkommen till Dandelion!

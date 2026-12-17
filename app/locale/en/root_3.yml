@@ -98,6 +98,9 @@ en:
       features: Features
       sign_up: Sign up
       sign_in: Sign in
+      precise: See precise search options
+      search_placeholder: Search events
+      map_view: Map view
     home_signed_in:
       your_upcoming: Your upcoming events
       upcoming_birthdays: Upcoming birthdays
@@ -118,6 +121,8 @@ en:
       people: People
       organisations: Organisations
       gatherings: Gatherings
+    _search_input:
+      clear: Clear
     _intro_tour:
       hi: "Hi %{name}!"
       welcome: Welcome to Dandelion!
