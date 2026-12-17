@@ -106,17 +106,14 @@ Dandelion::App.helpers do
     results
   end
 
-  # The words split among the listing's fields (SearchQuerySplitter) for someone signed in: the answer kept for them, or
-  # a new one while the account is within its limit, as each costs an OpenRouter request. Nil when they can't be split
+  # The words split among the listing's fields (SearchQuerySplitter): the answer kept for them, or a new one while the
+  # splits are within their hourly cap. Nil when they can't be split
   def split_search(q, type)
-    return unless current_account
-
     today = Time.zone.today
-    SearchQuerySplitter.cached(q, type: type, today: today) ||
-      (SearchQuerySplitter.split(q, type: type, today: today) if AccountLimit.allow?(:precise_search, current_account))
+    SearchQuerySplitter.cached(q, type: type, today: today) || SearchQuerySplitter.split(q, type: type, today: today)
   end
 
-  # /search's events for someone signed in, when the words name a place, dates or online or in person: those narrow the
+  # /search's events, when the words name a place, dates or online or in person: those narrow the
   # events and the rest of the words are searched for among them ('yoga in devon' is yoga among the events in Devon).
   # One word is a topic or a name, so isn't split. Sets @split to what was applied, which the page shows
   def split_events_search(q)

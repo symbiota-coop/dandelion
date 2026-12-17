@@ -52,7 +52,7 @@ module GetWrites
     { collection: 'locations', fields: %w[events_count], route: 'GET /locations/:name', reason: "The location's count of events, cached when it is read" },
     { collection: 'event_boost_impressions', command: 'insert', route: 'GET /events', reason: 'Counting that a boosted event was shown' },
     { collection: 'open_router_generations', command: 'insert', route: 'GET /search',
-      reason: "The log of the AI call that splits an events search's words (split_events_search), made when it's searched and limited per account" },
+      reason: "The log of the AI call that splits an events search's words (split_events_search), made when it's searched, within an hourly cap for everyone" },
     { collection: 'dragonfly_jobs', command: 'insert', reason: "An image URL's job, saved when the URL is first made, so the URL can name it" },
     { collection: 'read_receipts', command: 'insert', reason: 'Seeing a comment is what the "N people read this" it shows counts' },
     { collection: 'message_receipts', route: 'GET /messages/:username', reason: 'Opening a thread is reading its messages, which the sender sees as Read' },

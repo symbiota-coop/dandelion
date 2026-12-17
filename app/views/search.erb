@@ -1,8 +1,8 @@
 <form action="/search" id="search-form">
   <%# Each tab's own listing, with its filters, for the same words. People have no listing, so their tab keeps the line, hidden, and the tabs don't move as you switch %>
-  <%# Someone signed in has the words split among the listing's fields (POST /search/precise), or, where this search split them already (@split), the listing has them %>
+  <%# The words are split among the listing's fields (POST /search/precise), or, where this search split them already (@split), the listing has them %>
   <% precise_url = precise_search_url(@type, @split ? split_listing_params(@split) : { 'q' => @q.to_s }) %>
-  <% split_precise = current_account && !@split && SearchQuerySplitter::FIELDS.key?(@type) && @q.present? %>
+  <% split_precise = !@split && SearchQuerySplitter::FIELDS.key?(@type) && @q.present? %>
   <%= partial :search_input, locals: { q: @q, input_class: 'mb-1' } %>
   <p class="mb-3">
     <% if precise_url %>

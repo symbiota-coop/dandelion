@@ -1,7 +1,8 @@
 require File.expand_path("#{File.dirname(__FILE__)}/test_config.rb")
 
-# /search's precise search options link, which for someone signed in splits the words among the listing's search
-# fields (SearchQuerySplitter), with OpenRouter faked and the splitter's Redis cache kept in memory for each test
+# Searches whose words are split among the listing's search fields by AI (SearchQuerySplitter): /search's events, and
+# its precise search options link. OpenRouter is faked, and the splitter's Redis cache and the count of splits
+# (Rack::Attack's cache) are kept in memory for each test
 class PreciseSearchTest < ActiveSupport::TestCase
   include Capybara::DSL
   include Rack::Test::Methods
@@ -16,7 +17,9 @@ class PreciseSearchTest < ActiveSupport::TestCase
       answer
     end
     SearchQuerySplitter.stub(:cache, ActiveSupport::Cache::MemoryStore.new) do
-      OpenRouter.stub(:chat, chat, &)
+      Rack::Attack.stub(:cache, Rack::Attack::Cache.new(store: ActiveSupport::Cache::MemoryStore.new)) do
+        OpenRouter.stub(:chat, chat, &)
+      end
     end
     calls
   end
@@ -25,9 +28,8 @@ class PreciseSearchTest < ActiveSupport::TestCase
     { 'q' => 'yoga', 'near' => 'devon', 'from' => nil, 'to' => nil, 'online' => false, 'in_person' => false }
   end
 
-  test "someone signed in has the words of their search split among the private sessions listing's fields" do
+  test "the words of a search are split among the private sessions listing's fields" do
     covers_route 'POST /search/precise'
-    sign_in(FactoryBot.create(:account))
     answer = { 'q' => 'massage', 'near' => 'Lisbon', 'online' => false, 'in_person' => false }
     calls = stub_chat(answer) do
       visit '/search?q=massage+in+Lisbon&type=private_sessions'
@@ -41,22 +43,12 @@ class PreciseSearchTest < ActiveSupport::TestCase
   end
 
   test 'the prompt gives the AI today, so it can find dates in the words' do
-    sign_in_with_rack(FactoryBot.create(:account))
     calls = stub_chat(yoga_in_devon) { post '/search/precise', type: 'events', q: 'yoga in devon this weekend' }
     assert_match(/Today is \w+day \d{4}-\d\d-\d\d/, calls[0][:prompt])
     assert_equal %w[q near from to online in_person], calls[0][:options][:schema][:required]
   end
 
-  test 'someone signed out has all the words of their search in the listing, and no AI is asked' do
-    calls = stub_chat(yoga_in_devon) do
-      visit '/search?q=yoga+in+devon&type=events'
-      assert page.has_link?('See precise search options', href: '/events?search=1&q=yoga%20in%20devon')
-    end
-    assert_empty calls
-  end
-
   test "organisations and gatherings have only words to search for, so their link isn't split" do
-    sign_in(FactoryBot.create(:account))
     %w[organisations gatherings].each do |type|
       visit "/search?q=yoga+in+devon&type=#{type}"
       assert page.has_selector?('.nav-tabs .nav-link.active')
@@ -66,7 +58,6 @@ class PreciseSearchTest < ActiveSupport::TestCase
 
   test 'the split takes dates in order and online or in person, not both' do
     covers_route 'POST /search/precise'
-    sign_in_with_rack(FactoryBot.create(:account))
     answer = { 'q' => 'breathwork', 'near' => nil, 'from' => '2027-01-09', 'to' => '2027-01-10', 'online' => true, 'in_person' => false }
     stub_chat(answer) { post '/search/precise', type: 'events', q: 'online breathwork 9-10 jan' }
     assert_equal 302, last_response.status
@@ -83,7 +74,6 @@ class PreciseSearchTest < ActiveSupport::TestCase
 
   test 'private sessions are split among their own fields, which have no dates' do
     covers_route 'POST /search/precise'
-    sign_in_with_rack(FactoryBot.create(:account))
     answer = { 'q' => 'massage', 'near' => 'Bristol', 'from' => '2027-01-09', 'to' => nil, 'online' => false, 'in_person' => false }
     calls = stub_chat(answer) { post '/search/precise', type: 'private_sessions', q: 'massage in Bristol in january' }
     assert_equal '/private_sessions?q=massage&near=Bristol', URI(last_response.location).request_uri
@@ -93,7 +83,6 @@ class PreciseSearchTest < ActiveSupport::TestCase
 
   test "words that can't be split are all searched for, as when the AI fails or times out" do
     covers_route 'POST /search/precise'
-    sign_in_with_rack(FactoryBot.create(:account))
     [Faraday::TimeoutError, JSON::ParserError, TypeError, nil, { 'near' => 'devon' }].each do |answer|
       calls = stub_chat(answer) { post '/search/precise', type: 'events', q: 'yoga in devon' }
       assert_equal 1, calls.length
@@ -103,7 +92,6 @@ class PreciseSearchTest < ActiveSupport::TestCase
 
   test 'a search split once is split from the cache after, until the next day' do
     covers_route 'POST /search/precise'
-    sign_in_with_rack(FactoryBot.create(:account))
     calls = stub_chat(yoga_in_devon) do
       post '/search/precise', type: 'events', q: 'yoga in devon'
       post '/search/precise', type: 'events', q: ' Yoga in Devon '
@@ -113,31 +101,47 @@ class PreciseSearchTest < ActiveSupport::TestCase
     assert_equal 2, calls.length
   end
 
-  test 'each account has a few searches split an hour, and then has all the words searched for' do
+  test 'searches are split up to a cap an hour, shared by everyone, and the admins are emailed when it is reached' do
     covers_route 'POST /search/precise'
-    limit = AccountLimit::LIMITS[:precise_search][:limit]
-    sign_in_with_rack(FactoryBot.create(:account))
+    admin = FactoryBot.create(:account, admin: true)
+    limit = SearchQuerySplitter::HOURLY_LIMIT
+    emails = nil
+    # Counted by the hour, so from the start of one
+    travel_to(Time.zone.now.beginning_of_hour + 1.minute)
     calls = stub_chat(yoga_in_devon) do
-      limit.times { |i| post '/search/precise', type: 'events', q: "yoga in devon #{i}" }
-      post '/search/precise', type: 'events', q: 'yoga in devon'
-      assert_equal '/events?search=1&q=yoga%20in%20devon', URI(last_response.location).request_uri
+      emails = recorded_emails do
+        (limit - 1).times { |i| post '/search/precise', type: 'events', q: "yoga in devon #{i}" }
+        # Signed in or not, it's the same cap
+        sign_in_with_rack(FactoryBot.create(:account))
+        post '/search/precise', type: 'events', q: 'yoga in devon'
+        assert_equal '/events?search=1&q=yoga&near=devon', URI(last_response.location).request_uri
 
-      # Another account isn't held back by the first's
-      sign_in_with_rack(FactoryBot.create(:account))
-      post '/search/precise', type: 'events', q: 'yoga in devon'
-      assert_equal '/events?search=1&q=yoga&near=devon', URI(last_response.location).request_uri
+        clear_cookies
+        post '/search/precise', type: 'events', q: 'yoga by the sea'
+        assert_equal '/events?search=1&q=yoga%20by%20the%20sea', URI(last_response.location).request_uri
+        post '/search/precise', type: 'events', q: 'dance by the sea'
+        assert_equal '/events?search=1&q=dance%20by%20the%20sea', URI(last_response.location).request_uri
+        # What was split before the cap still is
+        post '/search/precise', type: 'events', q: 'yoga in devon'
+        assert_equal '/events?search=1&q=yoga&near=devon', URI(last_response.location).request_uri
+
+        travel 1.hour
+        post '/search/precise', type: 'events', q: 'dance by the sea'
+        assert_equal '/events?search=1&q=yoga&near=devon', URI(last_response.location).request_uri
+      end
     end
     assert_equal limit + 1, calls.length
+    # Once, as the cap is first reached (signing in emails the account that signs in)
+    alerts = emails.select { |email| email.recipients.include?(admin.email) }
+    assert_equal 1, alerts.length
+    assert_equal [admin.email], alerts[0].recipients
+    assert_includes alerts[0].subject_line, 'hourly limit'
+    assert_includes alerts[0].text, "#{limit} searches were split by AI"
   end
 
-  test "the split needs someone signed in, a listing with fields and some words, or the AI isn't asked" do
+  test "the split needs a listing with fields and some words, or the AI isn't asked" do
     covers_route 'POST /search/precise'
     calls = stub_chat(yoga_in_devon) do
-      post '/search/precise', type: 'events', q: 'yoga in devon'
-      assert_equal 302, last_response.status
-      assert_includes last_response.location, '/accounts/new'
-
-      sign_in_with_rack(FactoryBot.create(:account))
       [{ type: 'organisations', q: 'yoga' }, { type: 'accounts', q: 'yoga' }, { type: 'events', q: ' ' }, { type: 'events' },
        { type: 'events', q: ['yoga'] }, { type: 'events', q: 'a' * 201 }].each do |params|
         post '/search/precise', params
@@ -172,12 +176,11 @@ class PreciseSearchTest < ActiveSupport::TestCase
     create_event(name: name, prices: [0], **attrs).tap { |event| event.set(coordinates: coordinates) if coordinates }
   end
 
-  test "someone signed in searching events with a place has the rest of the words searched for among the place's events" do
+  test "a search of events with a place searches the rest of the words among the place's events, signed in or not" do
     covers_route 'GET /search'
     event_at('Yoga by the sea', coordinates: IN_DEVON)
     event_at('Yoga in the old town')
     event_at('Dance by the sea', coordinates: IN_DEVON)
-    sign_in(FactoryBot.create(:account))
     calls = Location.stub(:bounds_for, ->(place) { place == 'devon' ? DEVON : nil }) do
       stub_chat(yoga_in_devon) do
         visit '/search?q=yoga+in+devon&type=events'
@@ -188,6 +191,12 @@ class PreciseSearchTest < ActiveSupport::TestCase
         # In the line under the search box, before the precise search options, which have what it applied
         assert page.has_selector?('#search-form p #search-split + a', text: 'See precise search options')
         assert page.has_link?('See precise search options', href: '/events?search=1&q=yoga&near=devon')
+
+        # Signed in, the same, from the answer kept for the words
+        sign_in(FactoryBot.create(:account))
+        visit '/search?q=yoga+in+devon&type=events'
+        assert page.has_selector?('#search-split', text: 'Events matching yoga, near devon.')
+        assert page.has_no_content?('Yoga in the old town')
       end
     end
     assert_equal 1, calls.length
@@ -200,7 +209,6 @@ class PreciseSearchTest < ActiveSupport::TestCase
     event_at('Breathwork online later', location: 'Online', start_time: (weekend + 10).in_time_zone + 10.hours, end_time: (weekend + 10).in_time_zone + 11.hours)
     event_at('Breathwork in person', start_time: weekend.in_time_zone + 10.hours, end_time: weekend.in_time_zone + 11.hours)
     answer = { 'q' => 'breathwork', 'near' => nil, 'from' => weekend.iso8601, 'to' => (weekend + 1).iso8601, 'online' => true, 'in_person' => false }
-    sign_in(FactoryBot.create(:account))
     stub_chat(answer) do
       visit '/search?q=online+breathwork+that+weekend&type=events'
       assert page.has_selector?('#search-split', text: "Events matching breathwork, from #{weekend.to_s(:short_no_year)} to #{(weekend + 1).to_s(:short_no_year)}, online.")
@@ -215,7 +223,6 @@ class PreciseSearchTest < ActiveSupport::TestCase
     event_at('Later by the sea', coordinates: IN_DEVON, start_time: 40.days.from_now, end_time: 41.days.from_now)
     event_at('Sooner by the sea', coordinates: IN_DEVON, start_time: 35.days.from_now, end_time: 36.days.from_now)
     event_at('In the old town')
-    sign_in(FactoryBot.create(:account))
     Location.stub(:bounds_for, DEVON) do
       stub_chat(yoga_in_devon.merge('q' => '')) do
         visit '/search?q=events+in+devon&type=events'
@@ -227,13 +234,9 @@ class PreciseSearchTest < ActiveSupport::TestCase
     end
   end
 
-  test "the words aren't split for someone signed out, for one word, or when the AI gives nothing but the words" do
+  test "the words aren't split for one word, or when the AI gives nothing but the words" do
     event_at('Yoga in devon')
     calls = stub_chat(yoga_in_devon.merge('near' => nil)) do
-      visit '/search?q=yoga+in+devon&type=events'
-      assert page.has_content?('Yoga in devon')
-
-      sign_in(FactoryBot.create(:account))
       visit '/search?q=yoga&type=events'
       assert page.has_content?('Yoga in devon')
 
@@ -248,7 +251,6 @@ class PreciseSearchTest < ActiveSupport::TestCase
 
   test 'a search whose words the AI fails to split searches for all of them' do
     event_at('Yoga in devon')
-    sign_in(FactoryBot.create(:account))
     stub_chat(Faraday::TimeoutError) do
       visit '/search?q=yoga+in+devon&type=events'
       assert page.has_content?('Yoga in devon')

@@ -422,11 +422,10 @@ module Dandelion
       end
     end
 
-    # /search's precise search options for someone signed in: the words split among the listing's search fields
-    # ('yoga in devon' as yoga, near devon) by SearchQuerySplitter, which costs an OpenRouter request for each new
-    # search, hence the account and its limit. Where they can't be split, the listing searches all the words
+    # /search's precise search options: the words split among the listing's search fields ('yoga in devon' as yoga,
+    # near Devon) by SearchQuerySplitter, which costs an OpenRouter request for each new search, within its hourly cap.
+    # Where they can't be split, the listing searches all the words
     post '/search/precise' do
-      sign_in_required!
       type = params[:type]
       q = params[:q]
       halt 400 unless SearchQuerySplitter::FIELDS.key?(type) && q.is_a?(String) && q.strip.present? && q.length <= 200
