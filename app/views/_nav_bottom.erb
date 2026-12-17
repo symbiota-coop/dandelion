@@ -1,7 +1,4 @@
 <%# Pinned to the bottom of the sidebar (layouts/application.erb): the account menu, or Sign up and Sign in, then More, both menus opening upwards, fixed so the sidebar doesn't clip them. On mobile they open in #nav-dropdown-sheet (sheets.js) %>
-<%
-  more_active = ['/daily', '/facilitators', '/books', '/films', '/docs', '/contact', '/code', '/donate'].any? { |path| request.path.starts_with?(path) }
-%>
 <ul class="nav nav-pills flex-column sidebar-bottom">
   <% if current_account %>
     <li class="nav-item dropup">
@@ -31,7 +28,7 @@
     </li>
   <% end %>
   <li class="nav-item dropup">
-    <a id="sidebar-more" class="nav-link d-flex align-items-center gap-2 <%= 'active' if more_active %>" href="javascript:;" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' data-mobile-modal="<%= t('.more') %>" aria-label="<%= t('.more') %>">
+    <a id="sidebar-more" class="nav-link d-flex align-items-center gap-2" href="javascript:;" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' data-mobile-modal="<%= t('.more') %>" aria-label="<%= t('.more') %>">
       <i class="bi bi-list"></i>
       <span><%= t('.more') %></span>
     </a>
