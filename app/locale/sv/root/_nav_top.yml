@@ -1,7 +1,0 @@
-sv:
-  root:
-    _nav_top:
-      happy_sabbat: Glad %{name}!
-      until_sabbat: "%{distance} till %{name}"
-      referrals_tooltip: Belöningar för att få organisationer att börja använda Dandelion
-      notifications: Notiser

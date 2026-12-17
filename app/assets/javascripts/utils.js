@@ -98,7 +98,7 @@ function onContentLoaded (fn) {
   $(document).on('ajaxComplete', function () { fn() })
 }
 
-// The height of the fixed #header, which sticky elements sit below
+// The height of the fixed #header, which sticky elements sit below: 0 from md up, where it's hidden
 function fixedHeaderHeight () {
   const header = document.getElementById('header')
   return header ? header.getBoundingClientRect().height : 0

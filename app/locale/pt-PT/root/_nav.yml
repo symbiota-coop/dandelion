@@ -1,15 +1,12 @@
 pt-PT:
   root:
     _nav:
+      admin: Administração
+      ci_status: Estado do CI
       home: Início
-      daily: Dandelion Daily
       create_organisation: Criar uma organização
       all_organisations: Todas as organizações
       private_sessions: Sessões privadas
       create_gathering: Criar um encontro
       all_gatherings: Todos os encontros
-      library: Biblioteca
-      docs: Como usar o Dandelion
-      contact: Contacte-nos
-      updates: Novidades
-      donate: Fazer um donativo
+      notifications: Notificações

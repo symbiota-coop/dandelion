@@ -11,7 +11,7 @@
 <% if current_account.unread_notifications?(network_notifications) %>
   <script>
     $(function () {
-      $('#notifications-a').addClass('with-label')
+      $('#notifications-a, #header .navbar-toggler').addClass('with-label')
     })
   </script>
 <% end %>

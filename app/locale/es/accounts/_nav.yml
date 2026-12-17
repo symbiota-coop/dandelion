@@ -2,7 +2,7 @@ es:
   accounts:
     _nav:
       edit_profile: Editar perfil
-      notifications: Notificaciones
+      subscriptions: Suscripciones
       providers: Iniciar sesión con otros servicios
       change_email: Cambiar email
       change_password: Cambiar contraseña

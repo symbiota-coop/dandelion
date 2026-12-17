@@ -74,7 +74,7 @@
     <% sidebar = true %>
     <div id="get-tickets-fixed-bottom" <%== get_tickets_fixed_bottom_style %>>
       <a href="javascript:;" onclick="$(this).parent().hide();
-            $(window).scrollTop($('#purchase').offset()['top'] - $('#header').height() - 17)
+            $(window).scrollTop($('#purchase').offset()['top'] - fixedHeaderHeight() - 17)
            " class="btn btn-primary w-100"><%= @event.sold_out? && @event.ticket_type_waitlists_available? ? t('.join_waitlist') : t('.get_tickets') %></a>
     </div>
     <script>

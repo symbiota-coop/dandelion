@@ -9,7 +9,7 @@ class AccountSignOutTest < ActiveSupport::TestCase
     account = FactoryBot.create(:account)
     sign_in account
     visit '/accounts/edit'
-    find('.navbar a[data-bs-toggle="dropdown"]', text: account.name).click
+    find('#sidebar-account', text: account.name).click
     click_on 'Sign out'
     assert page.has_link?('Sign in')
     visit '/accounts/edit'

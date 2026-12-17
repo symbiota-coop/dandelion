@@ -262,7 +262,7 @@ $(function () {
       // continue
     } else {
       e.preventDefault()
-      $(window).scrollTop($(form).find(':invalid').first().offset().top - $('#header').height() - 36)
+      $(window).scrollTop($(form).find(':invalid').first().offset().top - fixedHeaderHeight() - 36)
       $(form).find(':invalid').first().focus()
     }
   })

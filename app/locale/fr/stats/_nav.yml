@@ -1,7 +1,7 @@
 fr:
   stats:
     _nav:
-      ci_status: Statut de la CI
+      title: Administration
       tools: Outils
       admin: Administration
       performance: Performances

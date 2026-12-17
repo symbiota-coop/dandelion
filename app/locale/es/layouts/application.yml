@@ -1,6 +1,8 @@
 es:
   layouts:
     application:
+      happy_sabbat: ¡Feliz %{name}!
+      until_sabbat: "%{distance} para %{name}"
       dandelion: Dandelion
       menu: Menú
       collapse_sidebar: Contraer o expandir la barra lateral

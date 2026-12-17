@@ -13,7 +13,16 @@ $(function () {
     // Plain dropdown menus (dropdown_nav, ul_nav) become a list group of their items and headers
     if (!$source.length) {
       $list = $('<div class="list-group list-group-flush"></div>')
-      $toggle.siblings('.dropdown-menu').find('.dropdown-item, .dropdown-header, .dropdown-divider').each(function () {
+      $toggle.siblings('.dropdown-menu').find('.dropdown-item, .dropdown-header, .dropdown-divider, [data-sheet-copy]').each(function () {
+        // A [data-sheet-copy] block (the More menu's languages, _nav_bottom.erb) comes whole, its items as list group items
+        if ($(this).is('[data-sheet-copy]')) {
+          const $copy = $(this).clone(true)
+          $copy.find('.dropdown-item').removeClass('dropdown-item').addClass('list-group-item list-group-item-action')
+          // It opens downwards here, rather than into a popover to the right
+          $copy.find('.bi-chevron-right').removeClass('bi-chevron-right').addClass('bi-chevron-down')
+          return $list.append($copy)
+        }
+        if ($(this).closest('[data-sheet-copy]').length) return
         if ($(this).hasClass('dropdown-divider')) return $list.append('<hr class="my-1">')
         const $item = $(this).clone(true)
         if (!$item.hasClass('dropdown-header')) $item.removeClass('dropdown-item').addClass('list-group-item list-group-item-action')

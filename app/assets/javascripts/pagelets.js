@@ -217,8 +217,7 @@ $(function () {
       hideTooltips()
 
       if (pagelet.attr('data-pagelet-scroll') !== 'false') {
-        const headerHeight = $('#header').length ? $('#header').height() : 0
-        const scrollTarget = pagelet.offset().top - headerHeight - 20
+        const scrollTarget = pagelet.offset().top - fixedHeaderHeight() - 20
         window.scrollTo(0, scrollTarget)
       }
     })

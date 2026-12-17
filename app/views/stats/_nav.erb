@@ -1,39 +1,20 @@
-<li><hr class="my-2"></li>
-<li class="nav-item" id="git-badge">
-  <a class="nav-link" target="_blank" href="https://github.com/symbiota-coop/dandelion/actions">
-    <img alt="<%= t('.ci_status') %>" src="https://github.com/symbiota-coop/dandelion/actions/workflows/ruby.yml/badge.svg">
-  </a>
-</li>
-<%# In development there's no RENDER_GIT_COMMIT, so the local HEAD stands in for it %>
-<% if (commit = ENV['RENDER_GIT_COMMIT'] || (`git -C #{Padrino.root} rev-parse HEAD 2>/dev/null`.strip if Padrino.env == :development)) %>
-  <% committed_at = Trace.commit_time(commit) %>
-  <li class="nav-item">
-    <a id="running-commit" class="nav-link d-flex align-items-center gap-2" target="_blank" href="<%= commit_url(commit) %>">
-      <i class="bi bi-git"></i>
-      <% if committed_at %>
-        <span>
-          <span class="badge text-bg-dark"><%= short_time_ago(committed_at) %></span>
-          <span class="badge text-bg-dark running-commit-hash" style="display: none"><%= commit[0..6] %></span>
-        </span>
-      <% else %>
-        <span><span class="badge text-bg-dark"><%= commit[0..6] %></span></span>
-      <% end %>
-    </a>
-    <script>
-      // The hash shows beside the age while the link is hovered or focused
-      $('#running-commit').on('mouseenter focus', function () { $(this).find('.running-commit-hash').show() })
-        .on('mouseleave blur', function () { $(this).find('.running-commit-hash').hide() })
-    </script>
-  </li>
-<% elsif Padrino.env != :production %>
-  <li class="nav-item">
-    <span class="nav-link d-flex align-items-center gap-2">
-      <i class="bi bi-git"></i>
-      <span translate="no"><span class="badge text-bg-dark"><%= Padrino.env == :development ? 'dev' : Padrino.env %></span></span>
-    </span>
-  </li>
-<% end %>
-<% {
+<%# The admin pages and tools, opened from the sidebar's Admin link (_nav.erb) %>
+<div class="modal fade" tabindex="-1" id="admin-modal" aria-labelledby="admin-modal-title">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" id="admin-modal-title"><%= t('.title') %></h3>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t('common.close') %>"></button>
+      </div>
+      <div class="modal-body">
+        <% if request.path == '/' && (contribution_data = MonthlyContributionsCalculator.contribution_data) %>
+          <p class="d-flex align-items-center gap-2 text-body-secondary mb-3">
+            <i class="bi bi-graph-up"></i>
+            <span><%= contribution_data[:current].format(no_cents: true) %> (<%= m contribution_data[:projected], contribution_data[:currency] %>)</span>
+          </p>
+        <% end %>
+        <div class="row row-cols-2 row-cols-md-4 g-3">
+          <% {
   t('.performance') => [
     [t('.transactions'), 'transactions', 'speedometer2'],
     [t('.traces'), 'traces', 'bar-chart-steps'],
@@ -74,33 +55,46 @@
     [t('.packages'), 'packages', 'box-seam'],
     [t('.icons'), 'icons', 'back']
   ]
-}.each do |header, links| %>
-  <li class="nav-header"><span><%= header %></span></li>
-  <% links.each do |title, path, icon| %>
-    <li class="nav-item">
-      <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path == "/stats/#{path}" %>" href="/stats/<%= path %>" data-bs-toggle="tooltip" title="<%= title %>" data-bs-placement="right">
-        <i class="bi bi-<%= icon %>"></i>
-        <span><%= title %></span>
-      </a>
-    </li>
-  <% end %>
-<% end %>
-<li class="nav-header"><span><%= t('.tools') %></span></li>
-<li class="nav-item">
-  <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path.start_with?('/dadmin') %>" href="/dadmin" data-bs-toggle="tooltip" title="<%= t('.admin') %>" data-bs-placement="right">
-    <i class="bi bi-database-gear"></i>
-    <span><%= t('.admin') %></span>
-  </a>
-</li>
-<% [
+          }.each do |header, links| %>
+            <div class="col">
+              <h4 class="h6 text-body-secondary mb-1"><%= header %></h4>
+              <ul class="list-unstyled mb-0">
+                <% links.each do |title, path, icon| %>
+                  <li>
+                    <a class="admin-modal-link <%= 'active' if request.path == "/stats/#{path}" %>" href="/stats/<%= path %>"<% if request.path == "/stats/#{path}" %> aria-current="page"<% end %>>
+                      <i class="bi bi-<%= icon %>"></i>
+                      <span><%= title %></span>
+                    </a>
+                  </li>
+                <% end %>
+              </ul>
+            </div>
+          <% end %>
+          <div class="col">
+            <h4 class="h6 text-body-secondary mb-1"><%= t('.tools') %></h4>
+            <ul class="list-unstyled mb-0">
+              <li>
+                <a class="admin-modal-link <%= 'active' if request.path.start_with?('/dadmin') %>" href="/dadmin">
+                  <i class="bi bi-database-gear"></i>
+                  <span><%= t('.admin') %></span>
+                </a>
+              </li>
+              <% [
   [t('.mongodb'), ENV['NAV_MONGODB_URL'], 'database'],
   [t('.cloudflare'), ENV['NAV_CLOUDFLARE_URL'], 'cloud'],
   [t('.mailgun'), 'https://app.eu.mailgun.com/mg/sending/domains', 'envelope-fill']
-].each do |title, url, icon| %>
-  <li class="nav-item">
-    <a class="nav-link d-flex align-items-center gap-2" href="<%= url %>" target="_blank" data-bs-toggle="tooltip" title="<%= title %>" data-bs-placement="right">
-      <i class="bi bi-<%= icon %>"></i>
-      <span><%= title %></span>
-    </a>
-  </li>
-<% end %>
+              ].each do |title, url, icon| %>
+                <li>
+                  <a class="admin-modal-link" href="<%= url %>" target="_blank">
+                    <i class="bi bi-<%= icon %>"></i>
+                    <span><%= title %></span>
+                  </a>
+                </li>
+              <% end %>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -5,3 +5,6 @@ fr:
       learn_html: <a href="/docs/events#creating-an-event">Regardez la vidéo explicative d'une minute</a> ou <a href="/docs/gatherings">en savoir plus sur les rassemblements</a>
       list_an_event: Publier un événement
       features: Fonctionnalités
+      precise: Voir les options de recherche précise
+      search_placeholder: Rechercher des événements
+      map_view: Vue carte

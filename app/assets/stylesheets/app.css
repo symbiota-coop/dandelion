@@ -88,14 +88,14 @@
      loading indicators running */
   --transition-fast: 0.15s ease-in-out;
   --transition-enter: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-  /* Layout: the fixed header's row height, the sidebar's widths and #content's padding.
-     --header-offset is the height the fixed header covers: one row, two on mobile where its icons wrap below */
+  /* Layout: the mobile header's height, the sidebar's widths and #content's padding.
+     --header-offset is the height the fixed header covers: none from md up, where there's only the sidebar */
   --header-height: 2.8125rem;
-  --header-offset: var(--header-height);
+  --header-offset: 0px;
   --sidebar-width: 14.375rem;
   --sidebar-width-minified: 3.75rem;
   --content-padding: var(--space-lg);
-  /* Where sticky panels sit: just below the header */
+  /* Where sticky panels sit: near the top, below the header on mobile */
   --sticky-top: calc(var(--header-offset) + 1rem);
   /* Our palette: every colour in our stylesheets comes from here or from Bootstrap's variables
      (greys are Bootstrap's --bs-gray-100 to 900), except the marketing pages' rose and magenta, in marketing.css */
@@ -121,7 +121,7 @@
 
 @media (max-width: 767.98px) {
   :root {
-    --header-offset: calc(2 * var(--header-height));
+    --header-offset: var(--header-height);
     --content-padding: var(--space-base);
   }
 }
@@ -189,14 +189,11 @@
    Header
    ========================================================================== */
 
-/* Bootstrap 5's navbar navbar-expand navbar-dark: brand, a toggler for the sidebar on mobile, and navbar-nav */
+/* Only on mobile (d-md-none), where the sidebar is an offcanvas: Bootstrap 5's navbar navbar-dark, with the logo and
+   a toggler for the sidebar. From md up the sidebar holds everything */
 .header.navbar {
   --bs-navbar-padding-x: 0;
   --bs-navbar-padding-y: 0;
-  --bs-navbar-color: var(--bs-white);
-  --bs-navbar-hover-color: var(--bs-white);
-  --bs-navbar-active-color: var(--bs-white);
-  --bs-navbar-nav-link-padding-x: var(--space-sm);
   --bs-navbar-brand-padding-y: var(--space-sm);
   --bs-navbar-brand-margin-end: 0;
   min-height: var(--header-height);
@@ -214,94 +211,11 @@
 }
 
 .header .navbar-brand {
-  width: var(--sidebar-width);
   height: var(--header-height);
   padding-left: var(--space-base);
   padding-right: var(--space-base);
   font-size: var(--font-size-md);
   line-height: 1.25rem;
-}
-
-.header .nav-link {
-  padding-top: var(--space-sm);
-  padding-bottom: var(--space-sm);
-  line-height: 1.25rem;
-  min-height: var(--header-height);
-}
-
-.header .navbar-icon {
-  min-width: 2.625rem;
-  font-size: var(--font-size-lg);
-}
-
-.header .navbar-icon i {
-  display: block;
-  line-height: 1.3125rem;
-}
-
-.header .navbar-user-img {
-  height: 1.75rem;
-  width: 1.75rem;
-  margin-top: calc(-1 * var(--space-2xs));
-  margin-bottom: calc(-1 * var(--space-2xs));
-  float: left;
-  overflow: hidden;
-  border-radius: var(--bs-border-radius-pill);
-}
-
-.header .navbar-user-img + span {
-  margin-left: var(--space-xs);
-}
-
-.header .navbar-user-img img {
-  max-width: 100%;
-  max-height: 100%;
-  display: block;
-}
-
-.header .with-label {
-  position: relative;
-}
-
-.header .with-label:before {
-  content: "";
-  position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: var(--bs-border-radius-pill);
-  z-index: 10;
-}
-
-/* The header's dropdowns hang centred under their link */
-.header .dropdown-menu {
-  left: 50%;
-  right: auto;
-  margin-left: -5rem;
-}
-
-.header .dropdown-menu.dropdown-lg {
-  margin-left: -9.375rem;
-}
-
-/* On mobile the brand and toggler share the top row, and the icons spread across a second row */
-@media (max-width: 767.98px) {
-  .header .container-fluid {
-    flex-wrap: wrap;
-  }
-  /* navbar-expand hides the toggler; we want it until the sidebar shows (d-md-none) */
-  .header .navbar-toggler {
-    display: block;
-  }
-  .header .navbar-nav {
-    width: 100%;
-    justify-content: space-around;
-  }
-  .header .with-label:before {
-    right: 50%;
-    margin-right: calc(-1 * var(--space-xs));
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -326,21 +240,15 @@
 
 @media (min-width: 768px) {
 
-  #header {
-    view-transition-name: header;
-  }
-
   #sidebar {
     view-transition-name: sidebar;
   }
 
-  /* Otherwise flash toasts sit under the header until the transition ends */
+  /* Otherwise flash toasts sit under the sidebar until the transition ends */
   .flash-toasts {
     view-transition-name: flash-toasts;
   }
 
-  ::view-transition-old(header),
-  ::view-transition-new(header),
   ::view-transition-old(sidebar),
   ::view-transition-new(sidebar) {
     animation: none;
@@ -352,12 +260,13 @@
   background: var(--gradient-header) !important;
 }
 
-.header [data-pagelet-url] .bi-spin {
+/* The notifications and messages dropdowns refresh without a spinner */
+.sidebar [data-pagelet-url] .bi-spin {
   display: none
 }
 
 /* ==========================================================================
-   Header search bar
+   Search bar: slides down over the top of the page, from the sidebar's Search
    ========================================================================== */
 
 .header-search-bar {
@@ -414,9 +323,21 @@
    ========================================================================== */
 
 .header .navbar-toggler {
+  position: relative;
   border: none;
   padding: 1.125rem var(--space-base);
   box-shadow: none;
+}
+
+/* The unread notifications or messages dot (.with-label), at the bars' top right */
+.header .navbar-toggler.with-label::before {
+  content: "";
+  position: absolute;
+  top: 0.75rem;
+  right: 0.625rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--bs-border-radius-pill);
 }
 
 .header .navbar-toggler .icon-bar {
@@ -457,12 +378,97 @@
   width: var(--sidebar-width);
   position: absolute;
   left: 0;
-  top: var(--header-height);
+  top: 0;
+}
+
+/* The logo at the top of the sidebar, centred when it's minified */
+.sidebar-brand {
+  align-items: center;
+  height: var(--header-height);
+  margin-bottom: var(--space-xs);
+  padding: 0 var(--space-base);
+}
+
+.sidebar-brand img {
+  max-height: 1.75rem;
+}
+
+/* The moon beside the logo: small and faint until hovered, an easter egg rather than a link to look for */
+.sidebar-moon {
+  font-size: var(--font-size-sm);
+  line-height: 1;
+  text-decoration: none;
+  opacity: 0.4;
+  transition: opacity var(--transition-fast);
+}
+
+.sidebar-moon:hover,
+.sidebar-moon:focus {
+  opacity: 1;
+  text-decoration: none;
+}
+
+/* The account's photo, in place of an icon */
+.sidebar .nav-link .sidebar-avatar {
+  flex-shrink: 0;
+  width: 1.1875rem;
+  height: 1.1875rem;
+  object-fit: cover;
+  border-radius: var(--bs-border-radius-pill);
+}
+
+/* The moon's phase, an emoji, in grey */
+.almanac-moon {
+  filter: grayscale(1);
+}
+
+/* The unread notifications or messages dot (.with-label), at the icon's top right */
+.sidebar .nav-link[data-check-url] {
+  position: relative;
+}
+
+.sidebar .nav-link.with-label::before {
+  content: "";
+  position: absolute;
+  top: var(--space-2xs);
+  left: calc(var(--space-sm) + 0.875rem);
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--bs-border-radius-pill);
 }
 
 .page-sidebar-fixed .sidebar {
   position: fixed;
   bottom: 0;
+}
+
+/* A column: the scrolling links, then the account and More (_nav_bottom.erb) */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+}
+
+/* .nav as well, to outrank .sidebar .nav's padding, which would otherwise leave More touching the minify button */
+.sidebar .nav.sidebar-bottom {
+  flex-shrink: 0;
+  padding-top: var(--space-xs);
+  padding-bottom: var(--space-sm);
+}
+
+/* More's menu: its links, the moon, then the current language, which opens onto the others (.languages-popover) */
+.sidebar-more-menu {
+  min-width: 15rem;
+}
+
+/* Their links lead away, so pressing one keeps the hover colours rather than flashing the theme colour first */
+.sidebar-bottom .dropdown-menu,
+.languages-popover {
+  --bs-dropdown-link-active-color: var(--bs-dropdown-link-hover-color);
+  --bs-dropdown-link-active-bg: var(--bs-dropdown-link-hover-bg);
+}
+
+.nav-dropdown-sheet .sidebar-languages-list .list-group-item {
+  padding-left: calc(var(--bs-list-group-item-padding-x) + 1.5rem);
 }
 
 /* The menu is Bootstrap's nav nav-pills flex-column, restyled through its variables */
@@ -532,6 +538,11 @@
   opacity: 1;
 }
 
+/* Menus opening from the sidebar (More, the account menu) keep their own light dividers */
+.sidebar .dropdown-menu hr {
+  border-color: var(--bs-dropdown-divider-bg);
+}
+
 /* A label over a group of links; a divider when the sidebar is minified */
 .sidebar .nav-header {
   padding: var(--space-base) var(--space-sm) var(--space-2xs);
@@ -563,21 +574,17 @@
    Sidebar group dropdowns (minified)
    ========================================================================== */
 
+/* Like the sidebar's other menus (More, the account menu): white, the current page's item emphasised, and pressing a
+   link keeps the hover colours rather than flashing the theme colour */
 .sidebar .sidebar-dropdown {
-  --bs-dropdown-bg: rgba(var(--bs-black-rgb), 0.8);
-  --bs-dropdown-link-color: var(--bs-gray-500);
-  --bs-dropdown-link-hover-color: var(--bs-white);
-  --bs-dropdown-link-hover-bg: transparent;
-  --bs-dropdown-link-active-color: var(--bs-white);
-  --bs-dropdown-link-active-bg: transparent;
-  --bs-dropdown-padding-y: var(--space-xs);
-  width: var(--sidebar-width);
-  border: 0;
-  border-radius: 0;
+  --bs-dropdown-link-active-color: var(--bs-dropdown-link-hover-color);
+  --bs-dropdown-link-active-bg: var(--bs-dropdown-link-hover-bg);
+  min-width: 15rem;
 }
 
 .sidebar .sidebar-dropdown li.active > .dropdown-item {
-  color: var(--bs-white);
+  color: var(--bs-emphasis-color);
+  font-weight: 600;
 }
 
 @media (min-width: 768px) {
@@ -606,6 +613,16 @@
   .page-sidebar-minified .sidebar .nav-header span {
     display: none;
   }
+  .page-sidebar-minified .sidebar-brand {
+    justify-content: center;
+    padding: 0;
+  }
+  .page-sidebar-minified .sidebar-moon {
+    display: none !important;
+  }
+  .page-sidebar-minified .sidebar .nav-link.with-label::before {
+    left: calc(50% + 0.25rem);
+  }
   .page-sidebar-minified .content {
     margin-left: var(--sidebar-width-minified);
   }
@@ -626,22 +643,26 @@
    Sidebar minify button
    ========================================================================== */
 
+/* A bar across the foot of the sidebar, below More, expanded or minified; only its arrow turns. At rest it's the
+   sidebar's own colour under a divider, its arrow muted; hovered or focused, gray-800 with a white arrow */
 .sidebar .sidebar-minify-btn {
   position: absolute;
   right: 0;
+  left: 0;
   text-decoration: none;
   border: 0;
+  border-top: 1px solid var(--bs-gray-800);
   padding: 0;
-  background: var(--bs-gray-600);
-  color: var(--bs-white);
-  bottom: 1rem;
+  background: transparent;
+  color: var(--bs-gray-500);
+  bottom: 0;
   z-index: 1040;
-  width: 1.625rem;
   height: 1.625rem;
+  font-size: var(--font-size-md);
   border-radius: 0;
   text-align: center;
   line-height: 1.625rem;
-  transition: background-color var(--transition-fast);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
 .sidebar .sidebar-minify-btn i {
@@ -652,18 +673,13 @@
 .sidebar .sidebar-minify-btn:hover,
 .sidebar .sidebar-minify-btn:focus {
   background: var(--bs-gray-800);
+  color: var(--bs-white);
 }
 
-.page-sidebar-minified .sidebar {
-  padding-bottom: 1.625rem;
-}
-
-.page-sidebar-minified .sidebar .sidebar-minify-btn {
-  right: 0;
-  left: 0;
-  bottom: 0;
-  font-size: var(--font-size-md);
-  width: auto;
+@media (min-width: 768px) {
+  .sidebar {
+    padding-bottom: 1.625rem;
+  }
 }
 
 .page-sidebar-minified .sidebar .sidebar-minify-btn i:before {
@@ -689,7 +705,7 @@
 
 @media (max-width: 767.98px) {
   .content,
-  .page-header-fixed.page-sidebar-fixed .content {
+  .page-sidebar-fixed .content {
     margin-left: 0;
     overflow: initial;
     height: auto;
@@ -1188,12 +1204,14 @@ p.action a {
 
 /* A chevron on something that opens in place (a sidebar group, the search options) turns to point up while it's open */
 .sidebar .nav-link .caret,
-.search-toggle .caret {
+.search-toggle .caret,
+.nav-dropdown-sheet .sidebar-languages-toggle .caret {
   transition: rotate var(--transition-fast);
 }
 
 .sidebar .nav-link[aria-expanded="true"] .caret,
-.search-toggle[aria-expanded="true"] .caret {
+.search-toggle[aria-expanded="true"] .caret,
+.nav-dropdown-sheet .sidebar-languages-toggle[aria-expanded="true"] .caret {
   rotate: 180deg;
 }
 
@@ -1227,12 +1245,6 @@ p.action a {
 }
 
 
-/* Items are Bootstrap's dropdown-item, restyled through its variables. Other dropdowns (dropdown_nav etc) keep Bootstrap's roomier item padding */
-.navbar .dropdown-menu {
-  --bs-dropdown-item-padding-x: var(--space-base);
-  --bs-dropdown-item-padding-y: var(--space-2xs);
-}
-
 /* Bootstrap's dropdown items snap to their hover colours; ours fade, like nav links */
 .dropdown-item {
   transition: color var(--transition-fast), background-color var(--transition-fast);
@@ -1244,6 +1256,23 @@ p.action a {
 
 /* The popover confirm.js shows to confirm [data-confirm] elements and destroy links: a floating panel like a dropdown menu
    (hairline border, base shadow, radius lg, no arrow), above dropdown menus (z-index 9999) so it can ask beside their items */
+/* The More menu's languages (sidebar.js): a popover that looks like a dropdown menu, its items dropdown-items, opening
+   to the right of the menu */
+.languages-popover {
+  --bs-popover-zindex: 10000;
+  --bs-popover-border-radius: var(--bs-dropdown-border-radius, var(--bs-border-radius-lg));
+  --bs-popover-inner-border-radius: var(--bs-popover-border-radius);
+  --bs-popover-body-padding-x: 0;
+  --bs-popover-body-padding-y: var(--space-xs);
+  --bs-dropdown-item-padding-x: var(--space-base);
+  --bs-dropdown-item-padding-y: var(--space-2xs);
+  --bs-dropdown-link-color: var(--bs-body-color);
+  --bs-dropdown-link-hover-color: var(--bs-emphasis-color);
+  --bs-dropdown-link-hover-bg: var(--bs-tertiary-bg);
+  min-width: 10rem;
+  box-shadow: var(--bs-box-shadow);
+}
+
 .confirm-popover {
   --bs-popover-zindex: 10000;
   --bs-popover-max-width: 18.75rem;
@@ -1270,6 +1299,13 @@ p.action a {
 .dropdown .dropdown-menu.show {
   display: block;
   margin-top: var(--space-2xs) !important;
+}
+
+/* The sidebar's menus that open to its right (notifications, messages, and groups while minified) start clear of its
+   edge rather than at their link's, which the sidebar's side padding (.sidebar .nav) keeps short of it */
+.sidebar .dropend > .dropdown-menu.show,
+.page-sidebar-minified .sidebar .sidebar-bottom .dropdown-menu.show {
+  margin-left: var(--space-xs) !important;
 }
 
 /* Menus fade in, dropping --space-2xs into place, and shut at once. translate rather than transform, which Popper uses to
@@ -1347,12 +1383,13 @@ p.action a {
   display: none;
 }
 
-/* Through the button variables, so hover, pressed and open keep theme-coloured text on a tint rather than Bootstrap's white on solid */
+/* White with a hairline and the cards' faint shadow, so they stand out on grey pages as on white. Through the button
+   variables, so hover, pressed and open keep theme-coloured text on a tint rather than Bootstrap's white on solid */
 .nav-crumbs .btn {
   /* Body weight: crumbs are navigation, not actions, so they don't take buttons' 600 */
   --bs-btn-font-weight: var(--bs-body-font-weight);
-  --bs-btn-bg: var(--theme-50);
-  --bs-btn-hover-bg: var(--theme-100);
+  --bs-btn-bg: var(--bs-white);
+  --bs-btn-hover-bg: var(--theme-50);
   --bs-btn-hover-color: var(--theme-500);
   --bs-btn-active-bg: var(--theme-100);
   --bs-btn-active-color: var(--theme-500);
@@ -1362,6 +1399,8 @@ p.action a {
   padding: 0.625rem var(--space-base);
   border: 0;
   border-radius: var(--bs-border-radius-pill);
+  /* The hairline as an inset shadow rather than a border, so the pill stays the same size */
+  box-shadow: inset 0 0 0 1px var(--hairline), var(--bs-box-shadow-sm);
   /* Long names (an event's, often) are cut short with an ellipsis, the current item allowed a little more */
   max-width: 20rem;
   white-space: nowrap;
@@ -2454,16 +2493,19 @@ a.ui-menu-item-wrapper:hover {
   margin-bottom: var(--space-base);
 }
 
+/* A bi-x icon, centred in its circle by flex rather than by the font's line height */
 .search-close {
   position: absolute;
   right: 1rem;
   top: 50%;
-  margin-top: -0.6875rem;
+  margin-top: -0.75rem;
   width: 1.5rem;
   height: 1.5rem;
-  text-align: center;
-  line-height: 1.225rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font-size: var(--font-size-lg);
+  line-height: 1;
   color: var(--bs-white);
   background: var(--bs-gray-400);
   border-radius: var(--bs-border-radius-pill);
@@ -2616,9 +2658,35 @@ a.ui-menu-item-wrapper:hover {
    ========================================================================== */
 
 .sidebar .nav-link.active,
-.header .with-label:before {
+.sidebar .nav-link.with-label::before,
+.header .navbar-toggler.with-label::before {
   color: var(--bs-white) !important;
   background: var(--gradient-active) !important;
+}
+
+/* The admin modal's links (stats/_nav.erb), in columns under their headings */
+.admin-modal-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-2xs) 0;
+  color: var(--bs-body-color);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.admin-modal-link i {
+  color: var(--bs-secondary-color);
+}
+
+.admin-modal-link:hover,
+.admin-modal-link:focus,
+.admin-modal-link.active {
+  color: var(--bs-emphasis-color);
+}
+
+.admin-modal-link.active {
+  font-weight: 600;
 }
 
 /* ==========================================================================
@@ -2816,8 +2884,10 @@ body[contenteditable] {
    Sidebar scroll container
    ========================================================================== */
 
+/* The main links scroll, above the account and More, pinned to the bottom (.sidebar-bottom) */
 .sidebar-scroll {
-  height: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;

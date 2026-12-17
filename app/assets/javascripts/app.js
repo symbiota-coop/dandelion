@@ -113,9 +113,10 @@ $(function () {
 
 $(function () {
   // One tooltip handler for the whole page, so content loaded later needs no setup.
-  // Sidebar links have their own, which only show when the sidebar is minified (see _nav.erb)
+  // Sidebar links have their own, which only show when the sidebar is minified (see _nav.erb); the moon beside the
+  // sidebar's logo (layouts/application.erb) always has one
   new bootstrap.Tooltip(document.body, {
-    selector: '[data-bs-toggle="tooltip"]:not(#sidebar *)',
+    selector: '[data-bs-toggle="tooltip"]:not(#sidebar *), .sidebar-moon',
     html: true,
     // The title, or failing that the span after the element. Bootstrap moves title to data-bs-original-title
     title: function (el) {
@@ -278,10 +279,11 @@ $(function () {
     })
   })
 
-  // Opening the notifications or messages dropdown (_nav_top.erb) marks them as checked: the unread dot (.with-label) goes,
-  // and data-check-url records it
+  // Opening the notifications or messages dropdown (_nav.erb) marks them as checked: the unread dot (.with-label) goes,
+  // from the mobile menu button too once neither is unread, and data-check-url records it
   $(document).on('click', '[data-check-url]', function () {
     $(this).removeClass('with-label')
+    if (!$('[data-check-url].with-label').length) $('#header .navbar-toggler').removeClass('with-label')
     $.post($(this).attr('data-check-url'))
   })
 

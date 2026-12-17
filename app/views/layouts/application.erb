@@ -6,26 +6,24 @@
   <%= partial :'layouts/head' %>
   <body class="<%= @body_class %>">
     <!-- BEGIN #page-container -->
-    <div id="page-container" class="page-header-fixed page-sidebar-fixed <% if session[:sidebar_minified] == 'minified' || (!session[:sidebar_minified] && (!current_account || ENV['CREATE_VIDEO'])) %> page-sidebar-minified <% end %>  ">
+    <div id="page-container" class="page-sidebar-fixed <% if session[:sidebar_minified] == 'minified' || (!session[:sidebar_minified] && (!current_account || ENV['CREATE_VIDEO'])) %> page-sidebar-minified <% end %>  ">
       <% unless ENV['CREATE_VIDEO'] %>
         <%= partial :alert %>
       <% end %>
-      <!-- BEGIN #header -->
-      <nav id="header" class="header navbar navbar-expand navbar-dark fixed-top">
+      <%# On mobile, where the sidebar is an offcanvas, a bar with the logo and the button that opens it. From md up there's no bar: everything is in the sidebar %>
+      <nav id="header" class="header navbar navbar-dark fixed-top d-md-none">
         <div class="container-fluid">
           <a href="/" class="navbar-brand">
             <img alt="<%= t('.dandelion') %>" class="position-relative" style="max-height: 1.75rem; top: -0.25rem" src="/images/logos/white-on-transparent.png">
           </a>
-          <!-- Opens the sidebar, which is an offcanvas on mobile -->
-          <button type="button" class="navbar-toggler d-md-none" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="<%= t('.menu') %>">
+          <%# Carries a dot while there are unread notifications or messages (app.js) %>
+          <button type="button" class="navbar-toggler" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="<%= t('.menu') %>">
             <span class="icon-bar"></span>
             <span class="icon-bar"></span>
           </button>
-          <%= partial :nav_top %>
         </div>
       </nav>
-      <!-- END #header -->
-      <!-- Header search: an offcanvas that slides down over the header -->
+      <!-- Search: an offcanvas that slides down over the top of the page -->
       <div id="header-search-bar" class="header-search-bar offcanvas offcanvas-top" tabindex="-1" data-bs-scroll="true" aria-label="<%= t('common.search') %>">
         <form action="/search" name="search_bar_form">
           <div class="left-icon"><i class="bi bi-search"></i></div>
@@ -36,6 +34,15 @@
       <!-- BEGIN #sidebar -->
       <div id="sidebar" class="sidebar sidebar-inverse offcanvas-md offcanvas-start" tabindex="-1" data-bs-backdrop="false" data-bs-scroll="true">
         <div class="sidebar-scroll">
+          <%# The logo, and beside it, quietly, the moon's phase: hovered, it says how long until the next sabbat, and it opens the wheel of the year. On mobile the logo is in #header %>
+          <div class="sidebar-brand d-none d-md-flex">
+            <a href="/"><img alt="<%= t('.dandelion') %>" src="/images/logos/white-on-transparent.png"></a>
+            <%
+              sabbat_date, sabbat = next_sabbat
+              sabbat_text = sabbat_date == Time.zone.today ? t('.happy_sabbat', name: sabbat[:name]) : t('.until_sabbat', distance: distance_of_time_in_words(Time.zone.today, sabbat_date), name: sabbat[:name])
+            %>
+            <a class="sidebar-moon ms-auto" href="/wheel-of-the-year" target="_blank" data-bs-toggle="tooltip" data-bs-placement="right" data-bs-container="body" data-bs-fallback-placements='["right"]' title="<%= moon_name %> · <%= sabbat_text %>" aria-label="<%= sabbat_text %>"><span class="almanac-moon"><%= moon_icon %></span></a>
+          </div>
           <%= partial :nav %>
         </div>
         <script>
@@ -45,6 +52,7 @@
             if (sidebarScrollPosition) document.currentScript.previousElementSibling.scrollTop = parseInt(sidebarScrollPosition)
           } catch {}
         </script>
+        <%= partial :nav_bottom %>
         <button type="button" aria-label="<%= t('.collapse_sidebar') %>" onclick="$.post('/sidebar', {minified: $('#page-container').hasClass('page-sidebar-minified') ? false : true});
             $('#sidebar ul.nav li a[data-bs-toggle=tooltip]').tooltip($('#page-container').hasClass('page-sidebar-minified') ? 'disable' : 'enable')
            " class="sidebar-minify-btn" data-click="sidebar-minify"><i class="bi bi-arrow-left"></i></button>
@@ -67,7 +75,11 @@
       </div>
     </div>
 
-    <!-- On mobile the notifications and messages dropdowns open in this bottom sheet instead -->
+    <% if admin? %>
+      <%= partial :'stats/nav' %>
+    <% end %>
+
+    <!-- On mobile the sidebar's notifications and messages dropdowns open in this bottom sheet instead -->
     <div class="offcanvas offcanvas-bottom nav-dropdown-sheet" tabindex="-1" id="nav-dropdown-sheet" aria-labelledby="nav-dropdown-sheet-title">
       <div class="offcanvas-header">
         <%# sheets.js fills the title in when the sheet opens %>

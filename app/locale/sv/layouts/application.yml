@@ -1,6 +1,8 @@
 sv:
   layouts:
     application:
+      happy_sabbat: Glad %{name}!
+      until_sabbat: "%{distance} till %{name}"
       dandelion: Dandelion
       menu: Meny
       collapse_sidebar: Fäll ihop eller visa sidofältet

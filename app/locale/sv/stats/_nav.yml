@@ -1,7 +1,7 @@
 sv:
   stats:
     _nav:
-      ci_status: CI-status
+      title: Administration
       tools: Verktyg
       admin: Administration
       performance: Prestanda

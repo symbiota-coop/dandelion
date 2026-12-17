@@ -1,7 +1,7 @@
 en:
   stats:
     _nav:
-      ci_status: CI status
+      title: Admin
       tools: Tools
       admin: Admin
       performance: Performance

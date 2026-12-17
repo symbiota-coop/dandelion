@@ -1,7 +1,7 @@
 de:
   stats:
     _nav:
-      ci_status: CI-Status
+      title: Administration
       tools: Werkzeuge
       admin: Administration
       performance: Performance
