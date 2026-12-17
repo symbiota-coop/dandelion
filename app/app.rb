@@ -234,7 +234,7 @@ module Dandelion
       format = File.extname(audio.original_filename.to_s).delete_prefix('.').downcase
       halt 415 unless OpenRouter::TRANSCRIPTION_FORMATS.include?(format)
       # Each costs an OpenRouter request
-      halt 429 unless AccountLimit.allow?(:voice_note, current_account)
+      halt 429 unless SiteLimit.allow?(:voice_note)
 
       text = begin
         OpenRouter.transcribe(audio, format: format, timeout: 60)
@@ -334,7 +334,7 @@ module Dandelion
       sign_in_required!
       halt 400 unless params[:csv].is_a?(Tempfile)
       halt 413, t('controllers.app.csv_too_big') if params[:csv].size > StripeRowSplitter::MAX_UPLOAD_SIZE
-      halt 429 unless AccountLimit.allow?(:stripe_row_splitter, current_account)
+      halt 429 unless SiteLimit.allow?(:stripe_row_splitter)
       StripeRowSplitter.split(File.read(params[:csv].path))
     end
 
@@ -423,7 +423,7 @@ module Dandelion
     end
 
     # /search's precise search options: the words split among the listing's search fields ('yoga in devon' as yoga,
-    # near Devon) by SearchQuerySplitter, which costs an OpenRouter request for each new search, within its hourly cap.
+    # near Devon) by SearchQuerySplitter, which costs an OpenRouter request for each new search, within a cap (SiteLimit).
     # Where they can't be split, the listing searches all the words
     post '/search/precise' do
       type = params[:type]

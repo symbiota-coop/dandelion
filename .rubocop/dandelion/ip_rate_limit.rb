@@ -2,18 +2,18 @@ module RuboCop
   module Cop
     module Dandelion
       # Don't key a rate limit by IP. Serious attacks come through residential proxies, a new IP each request, so a
-      # limit per IP holds back only the people who share one (an office, a university, a mobile network). Limit by what
-      # an attacker can't rotate as cheaply: the account making the request (`AccountLimit`) or the address on the
-      # receiving end (`RecipientLimit`). A blocklist of IPs we've seen misbehave is another matter, and isn't flagged.
+      # limit per IP holds back only the people who share one (an office, a university, a mobile network). Cap what costs
+      # us for everyone at once (`SiteLimit`), or limit by the address on the receiving end (`RecipientLimit`). A
+      # blocklist of IPs we've seen misbehave is another matter, and isn't flagged.
       #
       # @example
       #   # bad
       #   Rack::Attack.throttle('uploads', limit: 10, period: 600) { |request| request.ip if request.post? }
       #
       #   # good
-      #   halt 429 unless AccountLimit.allow?(:upload, current_account)
+      #   halt 429 unless SiteLimit.allow?(:upload)
       class IpRateLimit < Base
-        MSG = "Don't rate limit by IP, which residential proxies rotate: limit by account (`AccountLimit`) or recipient (`RecipientLimit`)."
+        MSG = "Don't rate limit by IP, which residential proxies rotate: cap it for everyone (`SiteLimit`) or limit by recipient (`RecipientLimit`)."
         IP_HEADERS = %w[REMOTE_ADDR HTTP_CF_CONNECTING_IP HTTP_X_FORWARDED_FOR HTTP_X_REAL_IP].freeze
         IP_METHODS = %i[ip remote_ip real_ip].freeze
         RESTRICT_ON_SEND = %i[throttle].freeze

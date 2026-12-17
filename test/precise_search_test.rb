@@ -1,8 +1,7 @@
 require File.expand_path("#{File.dirname(__FILE__)}/test_config.rb")
 
 # Searches whose words are split among the listing's search fields by AI (SearchQuerySplitter): /search's events, and
-# its precise search options link. OpenRouter is faked, and the splitter's Redis cache and the count of splits
-# (Rack::Attack's cache) are kept in memory for each test
+# its precise search options link. OpenRouter is faked, and the splitter's Redis cache kept in memory for each test
 class PreciseSearchTest < ActiveSupport::TestCase
   include Capybara::DSL
   include Rack::Test::Methods
@@ -17,9 +16,7 @@ class PreciseSearchTest < ActiveSupport::TestCase
       answer
     end
     SearchQuerySplitter.stub(:cache, ActiveSupport::Cache::MemoryStore.new) do
-      Rack::Attack.stub(:cache, Rack::Attack::Cache.new(store: ActiveSupport::Cache::MemoryStore.new)) do
-        OpenRouter.stub(:chat, chat, &)
-      end
+      OpenRouter.stub(:chat, chat, &)
     end
     calls
   end
@@ -104,10 +101,10 @@ class PreciseSearchTest < ActiveSupport::TestCase
   test 'searches are split up to a cap an hour, shared by everyone, and the admins are emailed when it is reached' do
     covers_route 'POST /search/precise'
     admin = FactoryBot.create(:account, admin: true)
-    limit = SearchQuerySplitter::HOURLY_LIMIT
+    limit = SiteLimit::LIMITS[:search_split][:limit]
     emails = nil
     # Counted by the hour, so from the start of one
-    travel_to(Time.zone.now.beginning_of_hour + 1.minute)
+    travel_to(Time.zone.at(((Time.now.to_i / 1.hour) * 1.hour) + 1.minute))
     calls = stub_chat(yoga_in_devon) do
       emails = recorded_emails do
         (limit - 1).times { |i| post '/search/precise', type: 'events', q: "yoga in devon #{i}" }
@@ -135,7 +132,7 @@ class PreciseSearchTest < ActiveSupport::TestCase
     alerts = emails.select { |email| email.recipients.include?(admin.email) }
     assert_equal 1, alerts.length
     assert_equal [admin.email], alerts[0].recipients
-    assert_includes alerts[0].subject_line, 'hourly limit'
+    assert_includes alerts[0].subject_line, 'search_split reached its limit'
     assert_includes alerts[0].text, "#{limit} searches were split by AI"
   end
 

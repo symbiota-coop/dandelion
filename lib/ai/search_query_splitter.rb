@@ -15,10 +15,6 @@ class SearchQuerySplitter
   }.freeze
   # The word for what each listing holds, for the prompt's example of a word to leave out
   LISTING_WORDS = { 'events' => 'events', 'private_sessions' => 'sessions' }.freeze
-  # Each split costs an OpenRouter request (about $0.0001 to $0.0002, Dec 2026), and anyone can ask for one, signed in or
-  # not, so there's one cap on them all, an hour at a time: at most about $13 a month, whoever's asking. Past it,
-  # searches take all the words as they are until the hour's up, and the admins are emailed the first time it's reached
-  HOURLY_LIMIT = 100
   # It's a click waiting on the answer: past this, the search takes all the words as they are
   TIMEOUT_SECONDS = 5
   CACHE_PERIOD = 1.day
@@ -33,7 +29,8 @@ class SearchQuerySplitter
     # AI can't be reached or makes no sense of them
     def split(query, type:, today:)
       fields = FIELDS.fetch(type)
-      return unless within_limit?
+      # Each costs an OpenRouter request, within a cap for everyone
+      return unless SiteLimit.allow?(:search_split)
 
       answer = OpenRouter.chat(prompt(query, type, today), schema: schema(fields), timeout: TIMEOUT_SECONDS)
       params = tidy(answer, fields)
@@ -52,26 +49,6 @@ class SearchQuerySplitter
     end
 
     private
-
-    # Counts one more split, in Rack::Attack's cache (Redis), and says whether that's still within the hour's cap; the
-    # first one past it emails the admins. If Redis is down, nothing is counted, so nothing is capped
-    def within_limit?
-      count = Rack::Attack.cache.count('search-query-splitter:splits', 1.hour)
-      alert_limit_reached if count == HOURLY_LIMIT + 1
-      count <= HOURLY_LIMIT
-    end
-
-    def alert_limit_reached
-      Mailer.deliver(
-        to: Account.and(admin: true),
-        subject: '[Dandelion] Search splitting reached its hourly limit',
-        text: "#{HOURLY_LIMIT} searches were split by AI (SearchQuerySplitter) within the hour, so searches take all their words as they are " \
-              "until the hour's up.\n\nIf it's real use, raise SearchQuerySplitter::HOURLY_LIMIT (lib/ai/search_query_splitter.rb). " \
-              'If not, someone is searching to use it up, which costs at most the cap.'
-      )
-    rescue StandardError => e
-      ErrorReporting.capture_exception(e)
-    end
 
     def cache_key(query, type, today)
       "#{type}:#{today.iso8601}:#{query.strip.downcase}"

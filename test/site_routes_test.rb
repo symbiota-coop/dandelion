@@ -408,21 +408,35 @@ class SiteRoutesTest < ActiveSupport::TestCase
     assert_equal 200, last_response.status
   end
 
-  test 'the Stripe row splitter takes a few CSVs at a time from each account, wherever they come from' do
+  test 'the Stripe row splitter takes a few CSVs at a time from everyone at once, and emails the admins when that is reached' do
     covers_route 'POST /stripe_row_splitter'
-    limit = AccountLimit::LIMITS[:stripe_row_splitter][:limit]
-    sign_in_with_rack(FactoryBot.create(:account))
-    limit.times do |i|
-      post '/stripe_row_splitter', { csv: uploaded_file(stripe_row_splitter_csv, 'payments.csv', 'text/csv') }, 'REMOTE_ADDR' => "10.0.0.#{i + 1}"
+    admin = FactoryBot.create(:account, admin: true)
+    limit = SiteLimit::LIMITS[:stripe_row_splitter][:limit]
+    # Counted every 10 minutes, so from the start of an hour, which starts one
+    travel_to(Time.zone.at(((Time.now.to_i / 1.hour) * 1.hour) + 1.minute))
+    emails = recorded_emails do
+      # From two accounts and many IPs, it's the same count
+      sign_in_with_rack(FactoryBot.create(:account))
+      limit.times do |i|
+        sign_in_with_rack(FactoryBot.create(:account)) if i == limit / 2
+        post '/stripe_row_splitter', { csv: uploaded_file(stripe_row_splitter_csv, 'payments.csv', 'text/csv') }, 'REMOTE_ADDR' => "10.0.0.#{i + 1}"
+        assert_equal 200, last_response.status
+      end
+      sign_in_with_rack(FactoryBot.create(:account))
+      2.times do
+        post '/stripe_row_splitter', csv: uploaded_file(stripe_row_splitter_csv, 'payments.csv', 'text/csv')
+        assert_equal 429, last_response.status
+      end
+
+      travel 10.minutes
+      post '/stripe_row_splitter', csv: uploaded_file(stripe_row_splitter_csv, 'payments.csv', 'text/csv')
       assert_equal 200, last_response.status
     end
-    post '/stripe_row_splitter', { csv: uploaded_file(stripe_row_splitter_csv, 'payments.csv', 'text/csv') }, 'REMOTE_ADDR' => '10.0.1.1'
-    assert_equal 429, last_response.status
-
-    # Another account isn't held back by the first's
-    sign_in_with_rack(FactoryBot.create(:account))
-    post '/stripe_row_splitter', csv: uploaded_file(stripe_row_splitter_csv, 'payments.csv', 'text/csv')
-    assert_equal 200, last_response.status
+    # Once, as it's first reached (signing in emails the accounts that sign in)
+    alerts = emails.select { |email| email.recipients.include?(admin.email) }
+    assert_equal 1, alerts.length
+    assert_includes alerts[0].subject_line, 'stripe_row_splitter reached its limit'
+    assert_includes alerts[0].text, "#{limit} Stripe CSVs were split within 10 minutes"
   end
 
   # Feedback, questions and referrals
@@ -507,24 +521,37 @@ class SiteRoutesTest < ActiveSupport::TestCase
     assert_equal 502, last_response.status
   end
 
-  test 'each account has a few voice notes transcribed an hour, wherever they come from' do
+  test 'a few voice notes are transcribed an hour from everyone at once, and the admins are emailed when that is reached' do
     covers_route 'POST /feedback/transcription'
-    limit = AccountLimit::LIMITS[:voice_note][:limit]
-    sign_in_with_rack(FactoryBot.create(:account))
+    admin = FactoryBot.create(:account, admin: true)
+    limit = SiteLimit::LIMITS[:voice_note][:limit]
+    travel_to(Time.zone.at(((Time.now.to_i / 1.hour) * 1.hour) + 1.minute))
+    emails = nil
     calls = stub_transcription do
-      limit.times do |i|
-        post '/feedback/transcription', { audio: uploaded_file('audio', 'voice-note.webm', 'audio/webm') }, 'REMOTE_ADDR' => "10.0.0.#{i + 1}"
+      emails = recorded_emails do
+        # From two accounts and many IPs, it's the same count
+        sign_in_with_rack(FactoryBot.create(:account))
+        limit.times do |i|
+          sign_in_with_rack(FactoryBot.create(:account)) if i == limit / 2
+          post '/feedback/transcription', { audio: uploaded_file('audio', 'voice-note.webm', 'audio/webm') }, 'REMOTE_ADDR' => "10.0.0.#{i + 1}"
+          assert_equal 200, last_response.status
+        end
+        sign_in_with_rack(FactoryBot.create(:account))
+        2.times do
+          post '/feedback/transcription', audio: uploaded_file('audio', 'voice-note.webm', 'audio/webm')
+          assert_equal 429, last_response.status
+        end
+
+        travel 1.hour
+        post '/feedback/transcription', audio: uploaded_file('audio', 'voice-note.webm', 'audio/webm')
         assert_equal 200, last_response.status
       end
-      post '/feedback/transcription', { audio: uploaded_file('audio', 'voice-note.webm', 'audio/webm') }, 'REMOTE_ADDR' => '10.0.1.1'
-      assert_equal 429, last_response.status
-
-      # Another account isn't held back by the first's
-      sign_in_with_rack(FactoryBot.create(:account))
-      post '/feedback/transcription', audio: uploaded_file('audio', 'voice-note.webm', 'audio/webm')
-      assert_equal 200, last_response.status
     end
     assert_equal limit + 1, calls.length
+    alerts = emails.select { |email| email.recipients.include?(admin.email) }
+    assert_equal 1, alerts.length
+    assert_includes alerts[0].subject_line, 'voice_note reached its limit'
+    assert_includes alerts[0].text, "#{limit} voice notes were transcribed within 1 hour"
   end
 
   test "a referral reward can't be claimed by someone else, for too little, or twice" do
