@@ -45,7 +45,7 @@ class SearchQuerySplitter
     end
 
     def cache
-      @cache ||= ActiveSupport::Cache::RedisCacheStore.new(url: ENV['REDIS_URL'], namespace: 'search-query-splitter')
+      RedisCache.store('search-query-splitter')
     end
 
     private

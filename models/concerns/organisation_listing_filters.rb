@@ -13,7 +13,7 @@ module OrganisationListingFilters
     attr_writer :listing_filters_cache
 
     def listing_filters_cache
-      @listing_filters_cache ||= ActiveSupport::Cache::RedisCacheStore.new(url: ENV['REDIS_URL'])
+      @listing_filters_cache ||= RedisCache.store
     end
   end
 
