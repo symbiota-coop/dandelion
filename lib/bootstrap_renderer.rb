@@ -5,10 +5,10 @@ module WillPaginate
       protected
 
       def page_number(page)
-        unless page == current_page
-          tag(:li, link(page, page, :class => "page-link", :rel => rel_value(page)), :class => 'page-item')
-        else
+        if page == current_page
           tag(:li, link(page, '#', :class => "page-link"), :class => 'page-item active')
+        else
+          tag(:li, link(page, page, :class => "page-link", :rel => rel_value(page)), :class => 'page-item')
         end
       end
       

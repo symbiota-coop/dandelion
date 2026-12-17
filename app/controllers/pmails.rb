@@ -83,9 +83,7 @@ Dandelion::App.controller do
 
     if @pmail.update_attributes(mass_assigning(params[:pmail], Pmail))
       # Clear orphaned will_send_at left by saving the date without scheduling
-      unless params[:send] || params[:send_later]
-        @pmail.set(will_send_at: nil) if @pmail.will_send_at && !@pmail.delayed_job
-      end
+      @pmail.set(will_send_at: nil) if !(params[:send] || params[:send_later]) && @pmail.will_send_at && !@pmail.delayed_job
       flash[:notice] = t('controllers.pmails.saved')
       if params[:send_test]
         @pmail.send_batch_message(test_to: Account.and(id: current_account.id))

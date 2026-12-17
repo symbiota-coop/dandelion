@@ -64,6 +64,27 @@ Metrics/BlockNesting:
   Severity: warning
   Max: 3
 
+# Conditionals written the long way round, which hide what they decide: an if inside an if with nothing else, the
+# same line in each branch, x ? x : y, unless with an else, a negated condition with an else, rejecting by a negation
+Style/SoleNestedConditional:
+  Enabled: true
+  Severity: warning
+Style/IdenticalConditionalBranches:
+  Enabled: true
+  Severity: warning
+Style/RedundantCondition:
+  Enabled: true
+  Severity: warning
+Style/UnlessElse:
+  Enabled: true
+  Severity: warning
+Style/NegatedIfElseCondition:
+  Enabled: true
+  Severity: warning
+Style/InverseMethods:
+  Enabled: true
+  Severity: warning
+
 # Eval, YAML.load, Marshal.load, Kernel#open... are convention-level by default; warning, so they fail CI
 Security:
   Severity: warning
@@ -106,6 +127,11 @@ Minitest/UnreachableAssertion:
   Enabled: true
   Severity: warning
 Minitest/UselessAssertion:
+  Enabled: true
+  Severity: warning
+# A test with no assertion passes whatever the code does (a helper named test_ runs as one). One that checks another
+# way (wait_until, a tour that only has to get through its steps) says so with a disable
+Minitest/NoAssertions:
   Enabled: true
   Severity: warning
 Minitest/AssertionInLifecycleHook:
