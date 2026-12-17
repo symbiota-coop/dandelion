@@ -1,15 +1,17 @@
 <form action="/search" id="search-form">
-  <%# Each tab's own listing, with its filters, for the same words. People have no listing %>
+  <%# Each tab's own listing, with its filters, for the same words. People have no listing, so their tab keeps the line, hidden, and the tabs don't move as you switch %>
   <% precise_url = { 'events' => '/events?search=1&', 'organisations' => '/organisations?', 'gatherings' => '/gatherings?', 'private_sessions' => '/private_sessions?' }[@type] %>
-  <%= partial :search_input, locals: { q: @q, input_class: ('mb-1' if precise_url) } %>
-  <% if precise_url %>
-    <p class="mb-3">
+  <%= partial :search_input, locals: { q: @q, input_class: 'mb-1' } %>
+  <p class="mb-3">
+    <% if precise_url %>
       <% if @type == 'events' && @search_pipeline == 'vector' %>
         <%= t('.ai_search_html') %>
       <% end %>
       <a href="<%= precise_url %>q=<%= ERB::Util.url_encode(@q.to_s) %>"><%= t('.precise_html') %></a>
-    </p>
-  <% end %>
+    <% else %>
+      <span class="invisible" aria-hidden="true"><%= t('.precise_html') %></span>
+    <% end %>
+  </p>
   <input type="hidden" name="type" id="type" value="<%= @type %>">
 </form>
 
