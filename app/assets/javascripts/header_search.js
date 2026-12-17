@@ -134,6 +134,12 @@ $(function () {
     if (!$(this).hasClass('active')) select($(this))
   })
 
+  // On mobile the Search link is in the sidebar's offcanvas: close it, so the modal opens over the page rather than the menu
+  $modal.on('show.bs.modal', function () {
+    const sidebar = bootstrap.Offcanvas.getInstance('#sidebar')
+    if (sidebar && $('#sidebar').hasClass('show')) sidebar.hide()
+  })
+
   $modal.on('shown.bs.modal', function () {
     $input.trigger('focus').trigger('select')
   })
