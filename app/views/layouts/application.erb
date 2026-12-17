@@ -34,10 +34,15 @@
       <!-- BEGIN #sidebar -->
       <div id="sidebar" class="sidebar sidebar-inverse offcanvas-md offcanvas-start" tabindex="-1" data-bs-backdrop="false" data-bs-scroll="true">
         <div class="sidebar-scroll">
-          <%# The logo; on mobile it's in #header %>
-          <a href="/" class="sidebar-brand d-none d-md-flex">
-            <img alt="<%= t('layouts.application.dandelion') %>" src="/images/logos/white-on-transparent.png">
-          </a>
+          <%# The logo, and beside it, quietly, the moon's phase: hovered, it says how long until the next sabbat, and it opens the wheel of the year. On mobile the logo is in #header %>
+          <div class="sidebar-brand d-none d-md-flex">
+            <a href="/"><img alt="<%= t('layouts.application.dandelion') %>" src="/images/logos/white-on-transparent.png"></a>
+            <%
+              sabbat_date, sabbat = next_sabbat
+              sabbat_text = sabbat_date == Time.zone.today ? t('layouts.application.happy_sabbat', name: sabbat[:name]) : t('layouts.application.until_sabbat', distance: distance_of_time_in_words(Time.zone.today, sabbat_date), name: sabbat[:name])
+            %>
+            <a class="sidebar-moon ms-auto" href="/wheel-of-the-year" target="_blank" data-bs-toggle="tooltip" data-bs-placement="right" data-bs-container="body" data-bs-fallback-placements='["right"]' title="<%= moon_name %> · <%= sabbat_text %>" aria-label="<%= sabbat_text %>"><span class="almanac-moon"><%= moon_icon %></span></a>
+          </div>
           <%= partial :nav %>
         </div>
         <script>

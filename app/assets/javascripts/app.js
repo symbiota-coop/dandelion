@@ -113,9 +113,10 @@ $(function () {
 
 $(function () {
   // One tooltip handler for the whole page, so content loaded later needs no setup.
-  // Sidebar links have their own, which only show when the sidebar is minified (see _nav.erb)
+  // Sidebar links have their own, which only show when the sidebar is minified (see _nav.erb); the moon beside the
+  // sidebar's logo (layouts/application.erb) always has one
   new bootstrap.Tooltip(document.body, {
-    selector: '[data-bs-toggle="tooltip"]:not(#sidebar *)',
+    selector: '[data-bs-toggle="tooltip"]:not(#sidebar *), .sidebar-moon',
     html: true,
     // The title, or failing that the span after the element. Bootstrap moves title to data-bs-original-title
     title: function (el) {

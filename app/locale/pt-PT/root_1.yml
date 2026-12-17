@@ -50,8 +50,6 @@ pt-PT:
       contact: Contacte-nos
       updates: Novidades
       donate: Fazer um donativo
-      happy_sabbat: Feliz %{name}!
-      until_sabbat: "Faltam %{distance} para %{name}"
       more: Mais
     _nav_library:
       books: Livros
@@ -61,6 +59,6 @@ pt-PT:
       edit_profile: Editar perfil
       facilitator_feedback: Feedback de facilitadores
       referrals: Recomendações
-      notifications: Notificações
+      subscriptions: Subscrições
       monthly_contribution: Contribuição mensal
       sign_out: Terminar sessão

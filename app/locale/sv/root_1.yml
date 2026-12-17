@@ -50,8 +50,6 @@ sv:
       contact: Kontakta oss
       updates: Nyheter
       donate: Donera
-      happy_sabbat: Glad %{name}!
-      until_sabbat: "%{distance} till %{name}"
       more: Mer
     _nav_library:
       books: Böcker
@@ -61,6 +59,6 @@ sv:
       edit_profile: Redigera profil
       facilitator_feedback: Facilitatorfeedback
       referrals: Värvningar
-      notifications: Notiser
+      subscriptions: Prenumerationer
       monthly_contribution: Månatligt bidrag
       sign_out: Logga ut

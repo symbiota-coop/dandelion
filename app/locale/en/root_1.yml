@@ -50,8 +50,6 @@ en:
       contact: Contact us
       updates: Updates
       donate: Donate
-      happy_sabbat: Happy %{name}!
-      until_sabbat: "%{distance} until %{name}"
       more: More
     _nav_library:
       books: Books
@@ -61,6 +59,6 @@ en:
       edit_profile: Edit profile
       facilitator_feedback: Facilitator feedback
       referrals: Referrals
-      notifications: Notifications
+      subscriptions: Subscriptions
       monthly_contribution: Monthly contribution
       sign_out: Sign out

@@ -3,7 +3,7 @@
       [t('root._nav_profile.edit_profile'), '/accounts/edit'],
       ([t('root._nav_profile.facilitator_feedback'), '/event_feedbacks/report'] if current_account.event_feedbacks_as_facilitator.and(:created_at.gte => 1.year.ago, :answers.ne => nil).exists?),
       [t('root._nav_profile.referrals'), '/referrals'],
-      [t('root._nav_profile.notifications'), '/accounts/subscriptions'],
+      [t('root._nav_profile.subscriptions'), '/accounts/subscriptions'],
       ([t('root._nav_profile.monthly_contribution'), 'https://billing.stripe.com/p/login/14kg1O9HD49fg2kcMM'] if current_account.stripe_subscription_id),
       [t('root._nav_profile.sign_out'), '/accounts/sign_out', { 'data-method' => 'post' }]
     ].compact, ul_class: ul_class, ul_id: (defined?(ul_id) ? ul_id : ''), li_class: '', a_class: (defined?(a_class) ? a_class : '') %>

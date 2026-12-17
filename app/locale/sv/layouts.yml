@@ -16,6 +16,8 @@ sv:
     _opengraph:
       site_name: Dandelion
     application:
+      happy_sabbat: Glad %{name}!
+      until_sabbat: "%{distance} till %{name}"
       dandelion: Dandelion
       menu: Meny
       search: Sök

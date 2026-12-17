@@ -393,6 +393,21 @@
   max-height: 1.75rem;
 }
 
+/* The moon beside the logo: small and faint until hovered, an easter egg rather than a link to look for */
+.sidebar-moon {
+  font-size: var(--font-size-sm);
+  line-height: 1;
+  text-decoration: none;
+  opacity: 0.4;
+  transition: opacity var(--transition-fast);
+}
+
+.sidebar-moon:hover,
+.sidebar-moon:focus {
+  opacity: 1;
+  text-decoration: none;
+}
+
 /* The account's photo, in place of an icon */
 .sidebar .nav-link .sidebar-avatar {
   flex-shrink: 0;
@@ -433,17 +448,11 @@
   flex-direction: column;
 }
 
-.sidebar-bottom {
+/* .nav as well, to outrank .sidebar .nav's padding, which would otherwise leave More touching the minify button */
+.sidebar .nav.sidebar-bottom {
   flex-shrink: 0;
   padding-top: var(--space-xs);
   padding-bottom: var(--space-sm);
-}
-
-/* Clear of the minify button, which sits at the bottom right while the sidebar is expanded */
-@media (min-width: 768px) {
-  #page-container:not(.page-sidebar-minified) .sidebar-bottom > .nav-item:last-child {
-    margin-right: 1.375rem;
-  }
 }
 
 /* More's menu: its links, the moon, then the current language, which opens onto the others (.languages-popover) */
@@ -607,6 +616,9 @@
     justify-content: center;
     padding: 0;
   }
+  .page-sidebar-minified .sidebar-moon {
+    display: none !important;
+  }
   .page-sidebar-minified .sidebar .nav-link.with-label::before {
     left: calc(50% + 0.25rem);
   }
@@ -630,22 +642,26 @@
    Sidebar minify button
    ========================================================================== */
 
+/* A bar across the foot of the sidebar, below More, expanded or minified; only its arrow turns. At rest it's the
+   sidebar's own colour under a divider, its arrow muted; hovered or focused, gray-800 with a white arrow */
 .sidebar .sidebar-minify-btn {
   position: absolute;
   right: 0;
+  left: 0;
   text-decoration: none;
   border: 0;
+  border-top: 1px solid var(--bs-gray-800);
   padding: 0;
-  background: var(--bs-gray-600);
-  color: var(--bs-white);
-  bottom: 1rem;
+  background: transparent;
+  color: var(--bs-gray-500);
+  bottom: 0;
   z-index: 1040;
-  width: 1.625rem;
   height: 1.625rem;
+  font-size: var(--font-size-md);
   border-radius: 0;
   text-align: center;
   line-height: 1.625rem;
-  transition: background-color var(--transition-fast);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
 .sidebar .sidebar-minify-btn i {
@@ -656,18 +672,13 @@
 .sidebar .sidebar-minify-btn:hover,
 .sidebar .sidebar-minify-btn:focus {
   background: var(--bs-gray-800);
+  color: var(--bs-white);
 }
 
-.page-sidebar-minified .sidebar {
-  padding-bottom: 1.625rem;
-}
-
-.page-sidebar-minified .sidebar .sidebar-minify-btn {
-  right: 0;
-  left: 0;
-  bottom: 0;
-  font-size: var(--font-size-md);
-  width: auto;
+@media (min-width: 768px) {
+  .sidebar {
+    padding-bottom: 1.625rem;
+  }
 }
 
 .page-sidebar-minified .sidebar .sidebar-minify-btn i:before {

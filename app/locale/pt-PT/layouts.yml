@@ -16,6 +16,8 @@ pt-PT:
     _opengraph:
       site_name: Dandelion
     application:
+      happy_sabbat: Feliz %{name}!
+      until_sabbat: "Faltam %{distance} para %{name}"
       dandelion: Dandelion
       menu: Menu
       search: Pesquisar

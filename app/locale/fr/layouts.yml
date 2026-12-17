@@ -16,6 +16,8 @@ fr:
     _opengraph:
       site_name: Dandelion
     application:
+      happy_sabbat: Joyeux %{name} !
+      until_sabbat: "%{distance} avant %{name}"
       dandelion: Dandelion
       menu: Menu
       search: Rechercher

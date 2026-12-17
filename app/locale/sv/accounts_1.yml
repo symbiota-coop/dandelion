@@ -44,7 +44,7 @@ sv:
       close: Stäng
     _nav:
       edit_profile: Redigera profil
-      notifications: Notiser
+      subscriptions: Prenumerationer
       providers: Logga in med andra tjänster
       change_email: Ändra e-postadress
       change_password: Ändra lösenord

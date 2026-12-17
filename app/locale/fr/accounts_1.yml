@@ -44,7 +44,7 @@ fr:
       close: Fermer
     _nav:
       edit_profile: Modifier le profil
-      notifications: Notifications
+      subscriptions: Abonnements
       providers: Se connecter avec d'autres services
       change_email: Changer d'e-mail
       change_password: Changer de mot de passe

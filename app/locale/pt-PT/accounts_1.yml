@@ -44,7 +44,7 @@ pt-PT:
       close: Fechar
     _nav:
       edit_profile: Editar perfil
-      notifications: Notificações
+      subscriptions: Subscrições
       providers: Iniciar sessão com outros serviços
       change_email: Alterar email
       change_password: Alterar palavra-passe

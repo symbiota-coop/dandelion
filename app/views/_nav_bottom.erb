@@ -1,8 +1,6 @@
 <%# Pinned to the bottom of the sidebar (layouts/application.erb): the account menu, or Sign up and Sign in, then More, both menus opening upwards, fixed so the sidebar doesn't clip them. On mobile they open in #nav-dropdown-sheet (sheets.js) %>
 <%
   more_active = ['/daily', '/facilitators', '/books', '/films', '/docs', '/contact', '/code', '/donate'].any? { |path| request.path.starts_with?(path) }
-  sabbat_date, sabbat = next_sabbat
-  sabbat_plain = sabbat_date == Time.zone.today ? t('root._nav_bottom.happy_sabbat', name: sabbat[:name]) : t('root._nav_bottom.until_sabbat', distance: distance_of_time_in_words(Time.zone.today, sabbat_date), name: sabbat[:name])
 %>
 <ul class="nav nav-pills flex-column sidebar-bottom">
   <% if current_account %>
@@ -45,8 +43,6 @@
       <li><a class="dropdown-item" href="/contact"><%= t('root._nav_bottom.contact') %></a></li>
       <li><a class="dropdown-item" href="/code"><%= t('root._nav_bottom.updates') %></a></li>
       <li><a class="dropdown-item" href="/donate"><%= t('root._nav_bottom.donate') %></a></li>
-      <li><hr class="dropdown-divider"></li>
-      <li><a class="dropdown-item" href="/wheel-of-the-year" target="_blank" title="<%= moon_name %>"><span class="almanac-moon"><%= moon_icon %></span> <%= sabbat_plain %></a></li>
       <li><hr class="dropdown-divider"></li>
       <%# The current language, opening onto the others by their own names (Translation::LOCALES) in a popover beside the menu, or in place on the mobile sheet, which sheets.js copies it into whole (data-sheet-copy) (sidebar.js) %>
       <li>
