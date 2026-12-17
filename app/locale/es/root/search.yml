@@ -5,5 +5,5 @@ es:
       precise_html: Ver opciones de búsqueda avanzada &rarr;
       people: Personas
       private_sessions: Sesiones privadas
-      split_html: Eventos que coinciden con <strong>%{q}</strong>, %{filters}. <a href="%{url}">Buscar todas las palabras en su lugar</a>
-      split_all_html: Todos los eventos %{filters}. <a href="%{url}">Buscar todas las palabras en su lugar</a>
+      split_html: Eventos que coinciden con <strong>%{q}</strong>, %{filters}. <br class="d-sm-none">
+      split_all_html: Todos los eventos %{filters}. <br class="d-sm-none">

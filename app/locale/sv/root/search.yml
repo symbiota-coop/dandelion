@@ -5,5 +5,5 @@ sv:
       precise_html: Se avancerade sökalternativ &rarr;
       people: Personer
       private_sessions: Privata sessioner
-      split_html: Evenemang som matchar <strong>%{q}</strong>, %{filters}. <a href="%{url}">Sök efter alla orden i stället</a>
-      split_all_html: Alla evenemang %{filters}. <a href="%{url}">Sök efter alla orden i stället</a>
+      split_html: Evenemang som matchar <strong>%{q}</strong>, %{filters}. <br class="d-sm-none">
+      split_all_html: Alla evenemang %{filters}. <br class="d-sm-none">

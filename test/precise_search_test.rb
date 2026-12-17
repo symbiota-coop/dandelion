@@ -185,11 +185,9 @@ class PreciseSearchTest < ActiveSupport::TestCase
         assert page.has_content?('Yoga by the sea')
         assert page.has_no_content?('Yoga in the old town')
         assert page.has_no_content?('Dance by the sea')
+        # In the line under the search box, before the precise search options, which have what it applied
+        assert page.has_selector?('#search-form p #search-split + a', text: 'See precise search options')
         assert page.has_link?('See precise search options', href: '/events?search=1&q=yoga&near=devon')
-
-        click_link 'Search for all the words instead'
-        assert page.has_field?('q', with: 'yoga in devon')
-        assert page.has_no_selector?('#search-split')
       end
     end
     assert_equal 1, calls.length

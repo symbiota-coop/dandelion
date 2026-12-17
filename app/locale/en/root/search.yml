@@ -5,5 +5,5 @@ en:
       precise_html: See precise search options &rarr;
       people: People
       private_sessions: Private sessions
-      split_html: Events matching <strong>%{q}</strong>, %{filters}. <a href="%{url}">Search for all the words instead</a>
-      split_all_html: All events %{filters}. <a href="%{url}">Search for all the words instead</a>
+      split_html: Events matching <strong>%{q}</strong>, %{filters}. <br class="d-sm-none">
+      split_all_html: All events %{filters}. <br class="d-sm-none">

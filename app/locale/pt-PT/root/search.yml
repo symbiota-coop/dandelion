@@ -5,5 +5,5 @@ pt-PT:
       precise_html: Ver opções de pesquisa avançada &rarr;
       people: Pessoas
       private_sessions: Sessões privadas
-      split_html: Eventos correspondentes a <strong>%{q}</strong>, %{filters}. <a href="%{url}">Pesquisar antes todas as palavras</a>
-      split_all_html: Todos os eventos %{filters}. <a href="%{url}">Pesquisar antes todas as palavras</a>
+      split_html: Eventos correspondentes a <strong>%{q}</strong>, %{filters}. <br class="d-sm-none">
+      split_all_html: Todos os eventos %{filters}. <br class="d-sm-none">

@@ -56,7 +56,7 @@ class SearchQuerySplitter
       lines = [
         "Someone searched Dandelion, a site listing #{LISTINGS.fetch(type)}, for the words at the end. Split them among the fields of its search form, as they would have filled it in themselves:",
         "- q: what they're looking for, in their own words (like yoga, breathwork or ecstatic dance), without the words that went into another field, only joined them to it or only name what the site lists (like in, near, online, this weekend, events or sessions). Empty if nothing's left",
-        '- near: the place they named (a town, region or country), as they wrote it, or null'
+        '- near: the place they named (a town, region or country), in their language, with the capitals its name has (Devon, Isle of Wight), or null'
       ]
       if fields.include?('from')
         lines << "- from and to: the first and last dates they asked for, as YYYY-MM-DD, or null. Today is #{Date::DAYNAMES[today.wday]} #{today.iso8601}, and a date with no year is the next one to come"
@@ -65,7 +65,7 @@ class SearchQuerySplitter
         '- online: true only if they asked for something online',
         "- in_person: true only if they said in person (naming a place doesn't count)",
         'Leave a field empty rather than guess. The words may be in any language: keep q and near in it.',
-        "For example: yoga in devon is q yoga, near devon. online #{LISTING_WORDS.fetch(type)} is q empty, online. Sunday Sessions Leeds is q Sunday Sessions, near Leeds, as a name keeps all its words.",
+        "For example: yoga in devon is q yoga, near Devon. online #{LISTING_WORDS.fetch(type)} is q empty, online. Sunday Sessions Leeds is q Sunday Sessions, near Leeds, as a name keeps all its words.",
         '',
         "Search: #{query}"
       ]

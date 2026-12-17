@@ -120,7 +120,7 @@ Dandelion::App.helpers do
   # events and the rest of the words are searched for among them ('yoga in devon' is yoga among the events in Devon).
   # One word is a topic or a name, so isn't split. Sets @split to what was applied, which the page shows
   def split_events_search(q)
-    return if params[:whole] || !q.is_a?(String) || q.split.length < 2 || q.length > 200
+    return if !q.is_a?(String) || q.split.length < 2 || q.length > 200
     return unless (fields = split_search(q, 'events'))
 
     @split = { 'q' => fields['q'] }
