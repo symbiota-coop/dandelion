@@ -121,6 +121,7 @@ sv:
       people: Personer
       organisations: Organisationer
       gatherings: Sammankomster
+      private_sessions: Privata sessioner
     _search_input:
       clear: Rensa
     _intro_tour:

@@ -121,6 +121,7 @@ es:
       people: Personas
       organisations: Organizaciones
       gatherings: Encuentros
+      private_sessions: Sesiones privadas
     _search_input:
       clear: Borrar
     _intro_tour:

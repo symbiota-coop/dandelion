@@ -121,6 +121,7 @@ en:
       people: People
       organisations: Organisations
       gatherings: Gatherings
+      private_sessions: Private sessions
     _search_input:
       clear: Clear
     _intro_tour:

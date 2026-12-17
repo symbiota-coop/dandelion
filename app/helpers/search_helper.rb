@@ -20,8 +20,20 @@ Dandelion::App.helpers do
         icon: 'bi-moon-fill',
         redirect_path: ->(item) { "/g/#{item.slug}" },
         label_formatter: ->(item) { item.name }
+      },
+      # Named by title rather than name
+      PrivateSession => {
+        icon: 'bi-person-hearts',
+        name_field: :title,
+        redirect_path: ->(item) { "/ps/#{item.slug}" },
+        label_formatter: ->(item) { item.title }
       }
     }
+  end
+
+  # The field a type's records are named by, which its prefixed searches (gathering:"Name") give
+  def search_name_field(model_class)
+    search_type_config.dig(model_class, :name_field) || :name
   end
 
   def search_type_to_model(type_string)
@@ -51,7 +63,7 @@ Dandelion::App.helpers do
       results += items.map do |item|
         {
           label: config[:label_formatter].call(item),
-          value: %(#{prefix}:"#{item.name}"),
+          value: %(#{prefix}:"#{item.send(search_name_field(config_model_class))}"),
           icon: config[:icon]
         }
       end
@@ -70,7 +82,7 @@ Dandelion::App.helpers do
 
     # Handle exact match redirects (check original params[:q] for prefix)
     if params[:q]&.starts_with?("#{prefix}:")
-      exact_scope = scope.and(name: q)
+      exact_scope = scope.and(search_name_field(model_class) => q)
       redirect config[:redirect_path].call(exact_scope.first) if exact_scope.count == 1
     end
 
@@ -85,6 +97,11 @@ Dandelion::App.helpers do
     # Reload the page's events with their key associations, so event cards missing from the fragment cache
     # don't each query their organisation, tags, facilitators and cohosts
     page.replace(Event.with_key_includes.without(:voyage_embedding).in_id_order(page.map(&:id))) if model_class == Event
+    # and private sessions with their accounts, which each card shows
+    if model_class == PrivateSession
+      by_id = PrivateSession.includes(:account).and(:id.in => page.map(&:id)).index_by(&:id)
+      page.replace(page.map { |private_session| by_id[private_session.id] })
+    end
 
     instance_variable_set(var_name, page)
   end

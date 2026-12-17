@@ -1,8 +1,10 @@
 require File.expand_path("#{File.dirname(__FILE__)}/test_config.rb")
+require_relative 'helpers/private_sessions_helpers'
 
 class SearchTest < ActiveSupport::TestCase
   include Capybara::DSL
   include Rack::Test::Methods
+  include PrivateSessionsHelpers
 
   class CapturingCollection
     attr_reader :pipelines, :kwargs_list
@@ -130,6 +132,40 @@ class SearchTest < ActiveSupport::TestCase
     visit '/search?q=Full&type=gatherings'
     assert page.has_selector?('.nav-tabs .nav-link.active', text: 'Gatherings')
     assert page.has_content?('Full Page Gathering Search')
+  end
+
+  test 'the private sessions tab finds listed private sessions by their title, description or tags' do
+    sky = practitioner
+    create_private_session(sky, title: 'Breathwork for grief')
+    create_private_session(sky, title: 'Somatic coaching', description: 'Gentle breathwork and movement')
+    create_private_session(sky, title: 'Breathwork in secret', secret: true)
+    create_private_session(sky, title: 'Deep tissue massage')
+
+    visit '/search'
+    fill_in 'q', with: 'breathwork'
+    find('#search-form input[name="q"]').send_keys(:enter)
+    assert page.has_selector?('.nav-tabs .nav-link.active', text: 'Events')
+    within('.nav-tabs') { click_on 'Private sessions' }
+    assert page.has_selector?('.nav-tabs .nav-link.active', text: 'Private sessions')
+    assert page.has_link?('Breathwork for grief')
+    assert page.has_link?('Somatic coaching')
+    assert page.has_no_link?('Breathwork in secret')
+    assert page.has_no_link?('Deep tissue massage')
+  end
+
+  test 'the quick search suggests listed private sessions by title' do
+    create_private_session(practitioner, title: 'Breathwork for grief')
+    create_private_session(practitioner(email: 'other@example.com'), title: 'Breathwork in secret', secret: true)
+
+    assert_ajax_includes('Breathwork', 'private_sessions', 'private_session:"Breathwork for grief"')
+    assert_not_includes JSON.parse(ajax_search('Breathwork', 'private_sessions')).pluck('label'), 'Breathwork in secret'
+  end
+
+  test 'search with private session prefix redirects to the private session when exact match' do
+    private_session = create_private_session(practitioner, title: 'Exact Match Session')
+
+    visit '/search?q=private_session:"Exact Match Session"'
+    assert page.has_current_path?("/ps/#{private_session.slug}", ignore_query: true)
   end
 
   test 'search with event prefix redirects to event page when exact match' do
@@ -524,7 +560,7 @@ class SearchTest < ActiveSupport::TestCase
 
   test 'the Atlas checks page checks each searchable model, and fails them on plain MongoDB' do
     covers_route 'GET /stats/atlas'
-    assert_equal %w[Account Activity Event EventFeedback Gathering LocalGroup Organisation Pmail], AtlasChecks.searchable_models.map(&:name)
+    assert_equal %w[Account Activity Event EventFeedback Gathering LocalGroup Organisation Pmail PrivateSession], AtlasChecks.searchable_models.map(&:name)
 
     sign_in_with_rack(FactoryBot.create(:account, admin: true))
     get '/stats/atlas'

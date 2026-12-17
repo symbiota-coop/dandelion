@@ -121,6 +121,7 @@ fr:
       people: Personnes
       organisations: Organisations
       gatherings: Rassemblements
+      private_sessions: Séances privées
     _search_input:
       clear: Effacer
     _intro_tour:

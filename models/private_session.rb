@@ -7,6 +7,7 @@ class PrivateSession
   include SlugLookup
   include Geocoded
   include Taggable
+  include Searchable
 
   extend Dragonfly::Model
   include ImageWithValidation
@@ -124,6 +125,26 @@ class PrivateSession
 
   def self.listed
     self.and(secret: false)
+  end
+
+  # Searched by the search page's Private sessions tab and its quick search, through the private_sessions Atlas Search
+  # index (Searchable), which maps title and slug as autocomplete too
+  def self.search_fields
+    %w[title slug description tag_names_cache]
+  end
+
+  def self.autocomplete_fields
+    %w[title slug]
+  end
+
+  def self.search_scope
+    listed
+  end
+
+  # Those whose title, description or tags contain the text, case ignored: the private sessions list's search
+  def self.matching(text)
+    q = /#{Regexp.escape(text)}/i
+    self.and('$or' => [{ title: q }, { description: q }, { tag_names_cache: q }])
   end
 
   def self.human_attribute_name(attr, options = {})
