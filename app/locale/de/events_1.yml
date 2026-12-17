@@ -31,11 +31,9 @@ de:
     _block_main:
       host_facilitators: Gastgeber/Facilitators
       dates_times: Daten/Zeiten
-      location: Ort
     _blocks:
       boosted_by_html: Hervorgehoben von <a class="text-body-secondary" href="%{path}">%{name}</a>
     _check_in_list_table:
-      name: Name
       ticket_type: Tickettyp
       ticket_id: Ticket-ID
       created_at: Erstellt am
@@ -48,8 +46,6 @@ de:
     _details:
       in_distance: in %{distance}
       distance_ago: vor %{distance}
-      online: Online
-      location: Ort
       event_url: Veranstaltungs-URL (zum Kopieren klicken)
       click_to_copy: Zum Kopieren klicken
     _discussion:
@@ -71,7 +67,6 @@ de:
       resend: Feedback-E-Mail erneut senden
       send: Feedback-E-Mail senden
     _grid:
-      all_events: Alle Veranstaltungen
       no_events: Keine Veranstaltungen
       show_more: Mehr anzeigen
       see_all_html: Alle Veranstaltungen ansehen <i class="bi bi-arrow-right"></i>
@@ -81,8 +76,6 @@ de:
       revenue_sharer_not_connected: Umsatzbeteiligter ist nicht mit dieser Organisation verbunden
       activity: Aktivität
       local_group: Lokalgruppe
-      facilitators: Facilitators
       facebook_event: Facebook-Veranstaltung
       enquiries_to: Anfragen an
       add_to_calendar: Zum Kalender hinzufügen
-      qr_code: QR-Code

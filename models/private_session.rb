@@ -119,7 +119,7 @@ class PrivateSession
   end
 
   def self.deliveries
-    { '' => '', I18n.t('models.private_session.delivery_in_person') => 'in_person', I18n.t('models.private_session.delivery_online') => 'online', I18n.t('models.private_session.delivery_either') => 'either' }
+    { '' => '', I18n.t('common.in_person') => 'in_person', I18n.t('common.online') => 'online', I18n.t('models.private_session.delivery_either') => 'either' }
   end
 
   def self.listed

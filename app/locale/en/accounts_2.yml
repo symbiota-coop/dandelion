@@ -4,13 +4,10 @@ en:
       star: Star
       starred: Starred
     _table:
-      email: Email
       phone: Phone
       website: Website
       age: Age
       birthday: Birthday
-      gender: Gender
-      location: Location
       last_active: Last active
       last_active_ago: "%{time} ago"
     _unhide:
@@ -20,10 +17,6 @@ en:
       upcoming_events_featuring: Upcoming events featuring %{name} and %{pronoun} stars
       private_sessions: Private sessions
       feedback: Feedback on %{name}'s events
-      organisations: Organisations
-      local_groups: Local groups
-      activities: Activities
-      gatherings: Gatherings
       following: Following
       followers: Followers
     api_key:
@@ -50,5 +43,4 @@ en:
     delete:
       only_admin: "You're the only admin of these gatherings. Make someone else an admin of each, or delete it, before you delete your account:"
       instructions: To completely remove your account, type your email address (%{email}) into the box below and click 'Delete account'.
-      email: Email
       delete_account: Delete account

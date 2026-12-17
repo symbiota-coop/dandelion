@@ -4,13 +4,10 @@ pt-PT:
       star: Favoritar
       starred: Favorito
     _table:
-      email: Email
       phone: Telefone
       website: Website
       age: Idade
       birthday: Aniversário
-      gender: Género
-      location: Localização
       last_active: Última atividade
       last_active_ago: "há %{time}"
     _unhide:
@@ -20,10 +17,6 @@ pt-PT:
       upcoming_events_featuring: Próximos eventos com %{name} e as pessoas que %{name} marcou como favoritas
       private_sessions: Sessões privadas
       feedback: Feedback sobre os eventos de %{name}
-      organisations: Organizações
-      local_groups: Grupos locais
-      activities: Atividades
-      gatherings: Encontros
       following: A seguir
       followers: Seguidores
     api_key:
@@ -50,5 +43,4 @@ pt-PT:
     delete:
       only_admin: "É o único administrador destes encontros. Torne outra pessoa administradora de cada um, ou elimine-o, antes de eliminar a sua conta:"
       instructions: Para remover completamente a sua conta, escreva o seu endereço de email (%{email}) na caixa abaixo e clique em 'Eliminar conta'.
-      email: Email
       delete_account: Eliminar conta

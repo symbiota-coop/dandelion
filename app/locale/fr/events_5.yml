@@ -33,24 +33,19 @@ fr:
       carousel: Carrousel
       featured: Mis en avant
       co_host: Co-hôte
-      online: En ligne
-      in_person: En personne
       no_coordinator: Sans coordinateur
       no_facilitators: Sans animateurs
       evergreen: Permanent
       exclude_co_hosted: Exclure les co-organisés
       discrepancy: Écart
       deleted: Supprimés
-      search: Rechercher
       events:
         one: "%{count} événement"
         other: "%{count} événements"
       csv: CSV
     events:
-      title: Événements
       list_an_event: Publier un événement
       want_to_list_html: Vous voulez publier un événement ? Vous devez d'abord <a href="/o/new">créer une organisation</a>
-      create_an_event: Créer un événement
       create_under: Créer un événement pour
       or_create_organisation_html: ou <a href="/o/new">créer une nouvelle organisation</a>
       view_your_events: Voir vos événements à venir et passés
@@ -72,7 +67,6 @@ fr:
       give_feedback_link: Donner votre avis
     orders:
       search_orders: Rechercher des commandes
-      search: Rechercher
       complete: Terminées
       incomplete: Incomplètes
       discounted: Avec réduction
@@ -80,7 +74,6 @@ fr:
       create_a_ticket: Créer un billet
     tickets:
       search_tickets: Rechercher des billets
-      search: Rechercher
       complete: Terminés
       incomplete: Incomplets
       discounted: Avec réduction
@@ -90,17 +83,12 @@ fr:
       view_answers_html: Consultez les réponses aux questions de réservation sur la page <a href="%{path}">Commandes</a>
     stripe_charges:
       search_charges: Rechercher des paiements
-      search: Rechercher
     waitlist:
       search_waitlist: Rechercher dans la liste d'attente
-      search: Rechercher
-      name: Nom
       joined: Inscrit le
     ticket_type_waitlists:
       search_waitlists: Rechercher dans les listes d'attente des types de billet
-      search: Rechercher
       ticket_type: Type de billet
-      name: Nom
       joined: Inscrit le
     ticket_types:
       ticket_type: Type de billet

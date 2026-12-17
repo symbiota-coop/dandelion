@@ -19,7 +19,6 @@ pt-PT:
       rule: Regra
       baseline: Referência
       asn: ASN
-      description: Descrição
       country: País
       bot_pct: "% de bots"
       count: Contagem
@@ -35,7 +34,6 @@ pt-PT:
         one: "Nenhum ASN acima do limite na última %{count} hora"
         other: "Nenhum ASN acima do limite nas últimas %{count} horas"
       blocked_asns: ASN bloqueados
-      name: Nome
       no_blocked: Nenhum ASN bloqueado
       rule_fetch_failed: Não foi possível obter a regra através da API da Cloudflare.
       legit_asns: ASN legítimos
@@ -57,7 +55,6 @@ pt-PT:
       in_sync: Sincronizado
       out_of_sync: "%{count} dessincronizados"
       account: Conta
-      event: Evento
       field: Campo
       current: Atual
       expected: Esperado
@@ -65,10 +62,8 @@ pt-PT:
       ms: "%{ms} ms"
       and_more: "e mais %{count}"
     charts:
-      events: Eventos
       active_organisations: Organizações ativas
       orders: Encomendas
-      tickets: Bilhetes
       accounts: Contas
       dominance: Predominância da organização principal
     collections:

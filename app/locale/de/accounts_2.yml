@@ -4,13 +4,10 @@ de:
       star: Markieren
       starred: Markiert
     _table:
-      email: E-Mail
       phone: Telefon
       website: Website
       age: Alter
       birthday: Geburtstag
-      gender: Geschlecht
-      location: Ort
       last_active: Zuletzt aktiv
       last_active_ago: "vor %{time}"
     _unhide:
@@ -20,10 +17,6 @@ de:
       upcoming_events_featuring: Bevorstehende Veranstaltungen mit %{name} und den von %{name} markierten Personen
       private_sessions: Einzelsitzungen
       feedback: Feedback zu den Veranstaltungen von %{name}
-      organisations: Organisationen
-      local_groups: Lokalgruppen
-      activities: Aktivitäten
-      gatherings: Zusammenkünfte
       following: Folgt
       followers: Follower
     api_key:
@@ -50,5 +43,4 @@ de:
     delete:
       only_admin: "Sie sind der einzige Administrator dieser Zusammenkünfte. Machen Sie jemand anderen zum Administrator jeder Zusammenkunft oder löschen Sie sie, bevor Sie Ihr Konto löschen:"
       instructions: Um Ihr Konto vollständig zu entfernen, geben Sie Ihre E-Mail-Adresse (%{email}) in das Feld unten ein und klicken Sie auf „Konto löschen“.
-      email: E-Mail
       delete_account: Konto löschen

@@ -4,6 +4,6 @@
   <% end %>
   <% form_tag "/event_feedbacks/#{event_feedback.id}/response", style: ('display: none' if !event_feedback.response) do %>
     <%= text_area_tag :response, onclick: '$(this).next().show()', class: 'form-control autosize mb-1', value: event_feedback.response, placeholder: t('.placeholder', name: event_feedback.event.organisation&.name || t('.organiser')) %>
-    <%= submit_tag (event_feedback.publicly_visible ? t('.send') : t('.save')), class: 'btn btn-primary', style: ('display: none' if event_feedback.response) %>
+    <%= submit_tag (event_feedback.publicly_visible ? t('.send') : t('common.save')), class: 'btn btn-primary', style: ('display: none' if event_feedback.response) %>
   <% end %>
 <% end %>

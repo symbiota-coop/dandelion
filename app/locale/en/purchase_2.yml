@@ -17,13 +17,9 @@ en:
       sales_closed: Sales closed
       become_a_member: Become a member
       monthly_donors_only: "Available to those donating %{amount}+/month"
-      sign_in: Sign in
       join_waitlist: Join waitlist
       sold_out: Sold out
     _ticket_type_waitlist_modal:
       title: Join waitlist
-      close: Close
-      name: Name
-      email: Email
       cancel: Cancel
       join_waitlist: Join waitlist

@@ -23,7 +23,6 @@ sv:
       change_email: Ändra e-postadress
     ethereum:
       title: Logga in med Ethereum
-      sign_in: Logga in
     new:
       title: Gå med oss
     password:
@@ -48,8 +47,6 @@ sv:
     sign_in:
       title: Logga in
       sign_in_with: 'Logga in med '
-      sign_in: Logga in
-      email: E-post
       password: Lösenord
       forgot_password: Glömt lösenordet, eller har du inget lösenord?
       get_code: Få en inloggningskod till din e-post
@@ -68,5 +65,3 @@ sv:
       teams:
         one: "%{count} team"
         other: "%{count} team"
-      organisations: Organisationer
-      gatherings: Sammankomster

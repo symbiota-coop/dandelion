@@ -10,14 +10,11 @@ de:
       status_passed: Bestanden
       status_failed: Fehlgeschlagen
     _frontend_dependencies:
-      version: Version
       major: Major
       minor: Minor
       patch: Patch
       release_date: Veröffentlichungsdatum
       latest_release_date: Neuestes Veröffentlichungsdatum
-      description: Beschreibung
-      links: Links
       package: Paket
       size: Größe
       loaded_on: Geladen auf
@@ -25,27 +22,21 @@ de:
       weekly_downloads_tooltip: npm-Downloads in der letzten Woche
       every_page: Jeder Seite
     _gems:
-      version: Version
       major: Major
       minor: Minor
       patch: Patch
       release_date: Veröffentlichungsdatum
       latest_release_date: Neuestes Veröffentlichungsdatum
-      description: Beschreibung
-      links: Links
       gem: Gem
       downloads: Downloads
       gemfile_badge: "Gemfile: %{version}"
       gemfile_tooltip: Das Gemfile verlangt %{version}
     _github_actions:
-      version: Version
       major: Major
       minor: Minor
       patch: Patch
       release_date: Veröffentlichungsdatum
       latest_release_date: Neuestes Veröffentlichungsdatum
-      description: Beschreibung
-      links: Links
       action: Action
       stars: Sterne
       used_in: Verwendet in
@@ -54,14 +45,11 @@ de:
         one: "%{count} Version"
         other: "%{count} Versionen"
     _npm_packages:
-      version: Version
       major: Major
       minor: Minor
       patch: Patch
       release_date: Veröffentlichungsdatum
       latest_release_date: Neuestes Veröffentlichungsdatum
-      description: Beschreibung
-      links: Links
       package: Paket
       pinned_in: Festgelegt in
       weekly_downloads: Wöchentliche Downloads
@@ -83,14 +71,10 @@ de:
       traces: Traces
       spans: Spans
       orders: Bestellungen
-      organisations: Organisationen
-      donations: Spenden
       referrals: Empfehlungen
       contributions: Beiträge
       charts: Diagramme
-      feedback: Feedback
       comments: Kommentare
-      messages: Nachrichten
       delivery: Zustellung
       asns: ASNs
       openrouter: OpenRouter

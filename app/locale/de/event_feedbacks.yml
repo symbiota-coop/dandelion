@@ -49,7 +49,6 @@ de:
       placeholder: "Öffentliche Antwort von %{name} auf dieses Feedback"
       organiser: Der Veranstalter
       send: Senden
-      save: Speichern
     _stars:
       out_of_5: "%{rating} von 5"
     build:
@@ -64,22 +63,17 @@ de:
       submit: Feedback absenden
       provide_rating: "Bitte geben Sie eine Sternebewertung ab"
     event_feedback:
-      event: Veranstaltung
       attendee: Teilnehmende
       anonymous: Anonym
       rating: Bewertung
       your_response: Ihre Antwort
-      delete: Löschen
       delete_confirm: Sind Sie sicher, dass Sie dieses Feedback endgültig löschen möchten? Dies kann nicht rückgängig gemacht werden.
     _event_feedbacks_table:
       csv: CSV
-      name: Name
-      event: Veranstaltung
       activity: Aktivität
       rating: Bewertung
       answers: Antworten
       response: Antwort
-      date: Datum
       show_details: Details anzeigen
       anonymous: Anonym
       delete_confirm: Sind Sie sicher, dass Sie dieses Feedback löschen möchten? Es verschwindet von den Administrationsseiten, bleibt aber auf öffentlichen Seiten als „Entfernt“ sichtbar.

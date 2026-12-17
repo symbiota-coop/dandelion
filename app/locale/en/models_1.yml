@@ -82,7 +82,6 @@ en:
       filter_without_teams: Without teams
       filter_with_option: With %{option}
       filter_without_option: Without %{option}
-      filter_gender: Gender
       filter_women: Women
       filter_men: Men
       filter_other_genders: Other genders
@@ -193,7 +192,6 @@ en:
       receipt_date_of_payment: Date of payment
       receipt_received_from: Received from
       receipt_payment_reference: Payment reference
-      receipt_description: Description
       receipt_amount: Amount
       receipt_donation_line: 'Donation to Dandelion
 
@@ -246,8 +244,6 @@ en:
       price_or_range_must_be_a_price_or_a_range: must be a price or a range, not both
       duration_or_range_must_be_a_number_of_minutes_like: must be a number of minutes, like 60, or a range, like 60-90
       price_or_range_must_be_a_number_like_60_or: must be a number, like 60, or a range, like 40-80
-      delivery_in_person: In person
-      delivery_online: Online
       delivery_either: In person or online
       duration_label: '%{duration} min'
       group_size_label: Up to %{max} people

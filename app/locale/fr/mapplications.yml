@@ -6,7 +6,6 @@ fr:
       discussion: Discussion (visible uniquement par les membres)
     _mapplication_modal:
       title_html: "Candidature de %{link} à %{gathering}"
-      close: Fermer
     _mapplication_row:
       accepted: Acceptée !
       paused_by: Mise en pause par %{name}
@@ -14,9 +13,7 @@ fr:
       unpause: Reprendre
       pause: Mettre en pause
       confirm_delete: Voulez-vous vraiment supprimer cette candidature ?
-      delete: Supprimer
     _mapplications:
-      name: Nom
       applied_on: Candidature du
       proposers_and_supporters: Proposants et soutiens
     _threshold:
@@ -59,7 +56,6 @@ fr:
       title: Candidatures en pause
     pending:
       search_applicants: Rechercher des candidats
-      search: Rechercher
       details: Détails
       pictures: Photos
       view_paused:

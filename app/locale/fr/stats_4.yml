@@ -7,7 +7,6 @@ fr:
       actions: GitHub Actions
     referrals:
       title: Parrainages
-      organisation: Organisation
       referrer: Parrain
       referred: Parrainé
       revenue: Revenus
@@ -22,18 +21,14 @@ fr:
     sentry_spans:
       showing_html: "Affichage de %{spans} spans Sentry dans %{files} fichiers."
       op: Op
-      description: Description
       file: Fichier
       line: Ligne
     spring_clean:
       title: Grand ménage
       intro: Organisations et rassemblements qui semblent abandonnés, du plus ancien au plus récent, à supprimer depuis leurs propres pages. Rien n'est supprimé ici.
-      organisations: Organisations
       organisations_description: Créées il y a plus d'un an, sans image, avec pour seul abonné la personne qui les a créées, et sans événements, activités, groupes locaux, envois ni quoi que ce soit d'autre
-      gatherings: Rassemblements
       gatherings_description: Listés et créés il y a plus d'un mois, avec pour seul membre la personne qui les a créés, et sans options, programmes, plannings, paiements ni quoi que ce soit d'autre que leurs équipes
       none: Aucun
-      name: Nom
       created_by: Créé par
       created: Créé
     trace:
@@ -57,10 +52,8 @@ fr:
       yes_option: "Oui"
       no_option: "Non"
       at_least: Au moins (ms)
-      search: Rechercher
       delete_old: Supprimer les anciennes traces
       delete_before: Supprimer les traces des commits antérieurs à
-      delete: Supprimer
       delete_confirm: Supprimer toutes les traces enregistrées par un commit antérieur ?
       none: Aucune trace enregistrée pour le moment
       time: Temps

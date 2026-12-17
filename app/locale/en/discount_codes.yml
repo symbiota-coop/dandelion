@@ -6,7 +6,6 @@ en:
     discount_codes:
       create: Create a discount code
       code: Code
-      discount: Discount
       uses: Uses
       term: Only applies to tickets containing the term
       created_by: Created by

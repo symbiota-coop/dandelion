@@ -35,13 +35,9 @@ sv:
         other: Har faciliterat %{count} evenemang
       follows_you: Följer dig
     _minimal_subscribe:
-      name: Namn
-      email: E-post
       location: Plats (postnummer fungerar bäst)
       subscribe: Prenumerera
       confirm_not_robot: "Bekräfta att du inte är en robot"
-    _modal:
-      close: Stäng
     _nav:
       edit_profile: Redigera profil
       notifications: Notiser
@@ -53,14 +49,11 @@ sv:
     _new:
       sign_in: Redan medlem? Logga in
       sign_up_with: Registrera dig med
-      sign_up: Registrera dig
       confirm_not_robot: "Bekräfta att du inte är en robot"
     _new_compact:
       subscribe: Prenumerera
       get_updates_from: Få e-postuppdateringar från %{name}
       get_updates_from_and_organisation: Få e-postuppdateringar från %{name} och %{organisation}
-      name: Namn
-      email: E-post
       postcode: Postnummer
       country: Land
       confirm_not_robot: "Bekräfta att du inte är en robot"
@@ -84,6 +77,5 @@ sv:
       public: Offentlig
     _private:
       title: Den här profilen är privat
-      close: Stäng
     _search_result:
       ai_summary: AI-genererad sammanfattning ✨

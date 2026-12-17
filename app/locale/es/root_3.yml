@@ -75,9 +75,7 @@ es:
       item_12_desc: Haz un seguimiento transparente de recursos compartidos, material y presupuestos con todos los organizadores.
       item_13_title: Perfiles de organización
       item_13_desc: Crea un perfil público para tu organización con eventos, miembros y una página de inicio personalizada.
-      item_14_title: Actividades
       item_14_desc: Agrupa familias de eventos similares. Controla el acceso con formularios de solicitud para seleccionar a tu público.
-      item_15_title: Grupos locales
       item_15_desc: Aprovecha los grupos de la comunidad local para llegar a asistentes cerca de tus eventos.
       item_16_title: Campañas de email
       item_16_desc: Envía correos dirigidos a tus asistentes y a los miembros de tu comunidad directamente desde la plataforma.
@@ -112,10 +110,7 @@ es:
     search:
       ai_search_html: Búsqueda con IA de eventos recientes y futuros. <br class="d-sm-none">
       precise_html: Ver opciones de búsqueda avanzada &rarr;
-      events: Eventos
       people: Personas
-      organisations: Organizaciones
-      gatherings: Encuentros
     _intro_tour:
       hi: "¡Hola, %{name}!"
       welcome: ¡Te damos la bienvenida a Dandelion!

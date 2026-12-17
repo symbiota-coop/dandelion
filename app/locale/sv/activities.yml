@@ -10,20 +10,15 @@ sv:
       discount_codes_with_count_html: Rabattkoder <span class='badge text-bg-primary'>%{number}</span>
       event_stats: Evenemangsstatistik
       audience_stats: Publikstatistik
-      feedback: Feedback
       mailer: Nyhetsbrev
     activity:
       preview_application_form: Förhandsgranska ansökningsformulär
-      organisation: Organisation
       admins: Administratörer
       contact_email: Kontakt-e-post
       website: Webbplats
       qr_code: QR-kod
       qr_code_alt: QR-kod
       apply: Ansök
-      events: Evenemang
-      all_events: Alla evenemang
-      create_an_event: Skapa ett evenemang
       upcoming_events: Kommande evenemang
       no_upcoming_events: Inga kommande evenemang
       past_events: Tidigare evenemang

@@ -37,14 +37,12 @@ sv:
         timetable: "schema"
         ticket_type: "biljettyp"
         event_session: "evenemangssession"
-      remove: Ta bort
       leave_blank_to_keep: Lämna tomt för att behålla det sparade värdet
       click_to_copy: Klicka för att kopiera
       rotate_by: Rotera med
       create: Skapa %{thing}
       update: Uppdatera %{thing}
       confirm_delete: Är du säker på att du vill ta bort %{thing}?
-      delete: Ta bort
     event_payment_method:
       rsvp: Svara
       pay: Betala

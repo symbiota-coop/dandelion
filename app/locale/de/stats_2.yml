@@ -19,7 +19,6 @@ de:
       rule: Regel
       baseline: Basiswert
       asn: ASN
-      description: Beschreibung
       country: Land
       bot_pct: "Bot-Anteil %"
       count: Anzahl
@@ -35,7 +34,6 @@ de:
         one: "Keine ASNs über dem Schwellenwert in der letzten %{count} Stunde"
         other: "Keine ASNs über dem Schwellenwert in den letzten %{count} Stunden"
       blocked_asns: Gesperrte ASNs
-      name: Name
       no_blocked: Keine gesperrten ASNs
       rule_fetch_failed: Die Regel konnte nicht von der Cloudflare-API abgerufen werden.
       legit_asns: Legitime ASNs
@@ -57,7 +55,6 @@ de:
       in_sync: Synchron
       out_of_sync: "%{count} nicht synchron"
       account: Konto
-      event: Veranstaltung
       field: Feld
       current: Aktuell
       expected: Erwartet
@@ -65,10 +62,8 @@ de:
       ms: "%{ms} ms"
       and_more: "und %{count} weitere"
     charts:
-      events: Veranstaltungen
       active_organisations: Aktive Organisationen
       orders: Bestellungen
-      tickets: Tickets
       accounts: Konten
       dominance: Dominanz der führenden Organisation
     collections:

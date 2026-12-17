@@ -8,14 +8,10 @@ es:
       discount_codes_with_count_html: Códigos de descuento <span class='badge text-bg-primary'>%{number}</span>
       event_stats: Estadísticas de eventos
       audience_stats: Estadísticas de audiencia
-      feedback: Opiniones
       mailer: Newsletter
     local_group:
       group_of_html: '%{name}, grupo de <a href="%{path}">%{organisation}</a>'
       admins: Administradores
-      events: Eventos
-      all_events: Todos los eventos
-      create_an_event: Crear un evento
       no_upcoming_events: No hay próximos eventos
       past_events: Eventos pasados
     stats:

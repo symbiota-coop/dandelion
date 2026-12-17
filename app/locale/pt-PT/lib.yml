@@ -37,14 +37,12 @@ pt-PT:
         timetable: "horário"
         ticket_type: "tipo de bilhete"
         event_session: "sessão do evento"
-      remove: Remover
       leave_blank_to_keep: Deixe em branco para manter o valor guardado
       click_to_copy: Clique para copiar
       rotate_by: Rodar
       create: Criar %{thing}
       update: Atualizar %{thing}
       confirm_delete: Tem a certeza de que quer eliminar este item (%{thing})?
-      delete: Eliminar
     event_payment_method:
       rsvp: Confirmar presença
       pay: Pagar

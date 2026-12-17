@@ -75,9 +75,7 @@ en:
       item_12_desc: Track shared resources, equipment and budgets transparently with all organisers.
       item_13_title: Organisation profiles
       item_13_desc: Create a public profile for your organisation with events, members and a custom landing page.
-      item_14_title: Activities
       item_14_desc: Bundle families of similar events together. Gate access with application forms to curate your audience.
-      item_15_title: Local groups
       item_15_desc: Tap into local community groups to reach attendees near your events.
       item_16_title: Email campaigns
       item_16_desc: Send targeted emails to your attendees and community members directly from the platform.
@@ -112,10 +110,7 @@ en:
     search:
       ai_search_html: AI search for recent and future events. <br class="d-sm-none">
       precise_html: See precise search options &rarr;
-      events: Events
       people: People
-      organisations: Organisations
-      gatherings: Gatherings
     _intro_tour:
       hi: "Hi %{name}!"
       welcome: Welcome to Dandelion!

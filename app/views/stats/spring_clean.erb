@@ -4,8 +4,8 @@
 </p>
 
 <% [
-  [t('.organisations'), @organisations, t('.organisations_description'), ->(organisation) { "/o/#{organisation.slug}" }],
-  [t('.gatherings'), @gatherings, t('.gatherings_description'), ->(gathering) { "/g/#{gathering.slug}" }]
+  [t('common.organisations'), @organisations, t('.organisations_description'), ->(organisation) { "/o/#{organisation.slug}" }],
+  [t('common.gatherings'), @gatherings, t('.gatherings_description'), ->(gathering) { "/g/#{gathering.slug}" }]
 ].each do |title, records, description, path| %>
   <div class="mb-5">
     <h3 class="d-flex align-items-center gap-2">
@@ -18,7 +18,7 @@
       <table class="table table-hr">
         <thead>
           <tr>
-            <th><%= t('.name') %></th>
+            <th><%= t('common.name') %></th>
             <th><%= t('.created_by') %></th>
             <th><%= t('.created') %></th>
           </tr>

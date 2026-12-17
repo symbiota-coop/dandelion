@@ -2,11 +2,8 @@ sv:
   activity_applications:
     _application_form_preview:
       full_name: Fullständigt namn
-      email: E-post
       photo: Foto
-      location: Plats
       date_of_birth: Födelsedatum
-      gender: Kön
     _set_status:
       statused: av %{name} den %{date}
     _status:
@@ -32,7 +29,6 @@ sv:
       applications_between: Ansökningar mellan
       and: och
       name_email: Namn/e-post
-      gender: Kön
       genders:
         all: Alla
         woman: Kvinna
@@ -45,15 +41,9 @@ sv:
       min_word_count: Minsta antal ord
       max_word_count: Största antal ord
       photo: Foto
-      location: Plats
-      search: Sök
-      sort_by: Sortera efter
       application_date: Ansökningsdatum
       word_count: Antal ord
       download_csv: Ladda ner CSV
       show_map: Visa karta
-      name: Namn
-      email: E-post
-      tickets: Biljetter
       via: via %{via}
       statused: av %{name} den %{date}

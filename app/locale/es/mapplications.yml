@@ -6,7 +6,6 @@ es:
       discussion: Debate (visible solo para miembros)
     _mapplication_modal:
       title_html: "Solicitud de %{link} para %{gathering}"
-      close: Cerrar
     _mapplication_row:
       accepted: ¡Aceptada!
       paused_by: Pausada por %{name}
@@ -14,9 +13,7 @@ es:
       unpause: Reanudar
       pause: Pausar
       confirm_delete: ¿Seguro que quieres eliminar esta solicitud?
-      delete: Eliminar
     _mapplications:
-      name: Nombre
       applied_on: Solicitada el
       proposers_and_supporters: Proponentes y apoyos
     _threshold:
@@ -59,7 +56,6 @@ es:
       title: Solicitudes pausadas
     pending:
       search_applicants: Buscar solicitantes
-      search: Buscar
       details: Detalles
       pictures: Imágenes
       view_paused:

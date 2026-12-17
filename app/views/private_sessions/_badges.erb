@@ -8,7 +8,7 @@
 <% if private_session.location.present? %>
   <span class="badge text-bg-secondary"><i class="bi bi-geo-alt-fill"></i> <% if private_session.online? %><%= t('.location_and_online', location: private_session.location) %><% else %><%= private_session.location %><% end %></span>
 <% elsif private_session.in_person? %>
-  <span class="badge text-bg-secondary"><%= private_session.online? ? t('.in_person_and_online') : t('.in_person') %></span>
+  <span class="badge text-bg-secondary"><%= private_session.online? ? t('.in_person_and_online') : t('common.in_person') %></span>
 <% elsif private_session.online? %>
   <span class="badge text-bg-secondary"><%= t('.online') %></span>
 <% end %>

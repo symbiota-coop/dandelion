@@ -2,7 +2,6 @@ pt-PT:
   purchase:
     _discounts:
       apply_a_code: Aplicar um código
-      remove: Remover
       discount_applied: Desconto aplicado
       code_used_up: O código que introduziu já foi totalmente utilizado
       code_not_valid: O código que introduziu não é válido
@@ -12,7 +11,6 @@ pt-PT:
     _pay_with_evm:
       pay_with: Pagar com %{name}
       qr_valora: "ou utilize este código QR com a Valora:"
-      qr_alt: Código QR
       manual_transaction: Vai fazer uma transação manual? Será mais fácil colar estes detalhes se primeiro clicar em 'Expand view'.
       looking: A procurar a sua transação...
     _pay_with_opencollective:
@@ -22,7 +20,6 @@ pt-PT:
       select_tickets: Selecionar bilhetes
       total: Total
       credit: Crédito
-      discount: Desconto
       balance: Saldo
       register_for_free: Registar-se gratuitamente
       your_details: Os seus dados
@@ -36,7 +33,6 @@ pt-PT:
       monthly_donors_signed_out_html: Tem de ter sessão iniciada e ser doador mensal de %{link} para reservar bilhetes para este evento.
       members_only_html: Tem de ser membro da atividade %{link} para reservar bilhetes para este evento.
       members_only_signed_out_html: Tem de ter sessão iniciada e ser membro da atividade %{link} para reservar bilhetes para este evento.
-      sign_in: Iniciar sessão
       become_a_member: Tornar-se membro
       apply: Candidatar-se
     _started:
@@ -45,7 +41,6 @@ pt-PT:
     _suggested_donation:
       add_to_dandelion: Adicionar um donativo ao Dandelion
       modal_title: Pode incluir um donativo de %{amount}?
-      close: Fechar
       about_dandelion: O Dandelion faz parte de uma cooperativa de trabalhadores sem fins lucrativos. Não cobramos taxas de plataforma e contamos, em vez disso, com a generosidade de pessoas como si.
       small_donation: Pode incluir um pequeno donativo para nos ajudar a manter a plataforma a funcionar?
       donate_nothing: Não doar nada

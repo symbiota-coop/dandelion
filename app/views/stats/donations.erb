@@ -7,7 +7,7 @@
     <label><%= t('.and') %></label>
     <%= text_field_tag :to, class: 'form-control datepicker mx-1', value: (@to.to_fs(:db_local) if @to) %>
   </div>
-  <%= submit_tag t('.search'), class: 'btn btn-primary' %>
+  <%= submit_tag t('common.search'), class: 'btn btn-primary' %>
 <% end %>
 
 <p class="lead mt-3">
@@ -27,10 +27,10 @@
   <table class="table" id="donations">
     <thead>
       <tr>
-        <th><%= t('.event') %></th>
-        <th><%= t('.organisation') %></th>
+        <th><%= t('common.event') %></th>
+        <th><%= t('common.organisation') %></th>
         <th data-col-name="start_time"><%= t('.start_time') %></th>
-        <th data-col-name="donations"><%= t('.donations') %></th>
+        <th data-col-name="donations"><%= t('common.donations') %></th>
         <th data-col-name="amount"><%= t('.amount') %></th>
       </tr>
     </thead>

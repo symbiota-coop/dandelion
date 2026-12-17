@@ -17,5 +17,4 @@ es:
       send: Enviar
     messages:
       search_for_someone: Buscar a alguien
-      messages: Mensajes
       no_messages: Tus mensajes aparecerán aquí.

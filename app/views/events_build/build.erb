@@ -72,9 +72,9 @@
     <ul id="event-build-nav" class="nav nav-tabs" role="tablist">
       <li role="presentation" class="nav-item"><a class="nav-link active" href="#tab-basics" role="tab" data-bs-toggle="tab"><%= t('.tab_basics') %></a></li>
       <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-description" role="tab" data-bs-toggle="tab"><%= t('.tab_description') %></a></li>
-      <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-tickets" role="tab" data-bs-toggle="tab"><%= t('.tab_tickets') %></a></li>
+      <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-tickets" role="tab" data-bs-toggle="tab"><%= t('common.tickets') %></a></li>
       <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-questions" role="tab" data-bs-toggle="tab"><%= t('.tab_questions') %></a></li>
-      <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-donations" role="tab" data-bs-toggle="tab"><%= t('.tab_donations') %></a></li>
+      <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-donations" role="tab" data-bs-toggle="tab"><%= t('common.donations') %></a></li>
       <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-appearance" role="tab" data-bs-toggle="tab"><%= t('.tab_appearance') %> <i class="bi bi-palette"></i></a></li>
       <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-emails" role="tab" data-bs-toggle="tab"><%= t('.tab_emails') %></a></li>
       <li role="presentation" class="nav-item"><a class="nav-link" href="#tab-integrations" role="tab" data-bs-toggle="tab"><%= t('.tab_integrations') %></a></li>
@@ -122,7 +122,7 @@
         <% if @event.organisation.activities.exists? || @event.organisation.local_groups.exists? %>
           <div class="mb-3">
             <label for="event_organisation" class="">
-              <%= t('.organisation') %>
+              <%= t('common.organisation') %>
             </label>
             <div>
               <input type="text" value="<%= @event.organisation.name %>" class="form-control " disabled="disabled">

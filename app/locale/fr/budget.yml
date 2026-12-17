@@ -6,8 +6,6 @@ fr:
       projected_outgoings: Dépenses prévues
       actual_outgoings: Dépenses réelles
       item: Article
-      amount: Montant
-      tickets: Billets
       option_times_count: "%{name} x %{number}"
       processed_via_dandelion: "(%{amount} traités via Dandelion)"
       team: Équipe
@@ -24,6 +22,4 @@ fr:
       list_an_expense: Ajouter une dépense
     payments:
       paid_by: Payé par
-      amount: Montant
-      date: Date
       still_a_member: Toujours membre ?

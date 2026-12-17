@@ -50,16 +50,16 @@
       </div>
       <div class="row gx-2 align-items-end mt-1">
         <%= checkbox t('.online'), slug: 'online', form_group_class: 'col-auto col-sm-auto either-or' %>
-        <%= checkbox t('.in_person'), slug: 'in_person', form_group_class: 'col-auto col-sm-auto either-or' %>
+        <%= checkbox t('common.in_person'), slug: 'in_person', form_group_class: 'col-auto col-sm-auto either-or' %>
         <div class="form-group col-12 col-sm-auto">
-          <%= submit_tag t('.search_button'), class: 'btn btn-primary' %>
+          <%= submit_tag t('common.search'), class: 'btn btn-primary' %>
         </div>
       </div>
     <% end %>
 
     <% view_options = [
          { key: 'list', label: t('.list'), icon: 'bi-list-task', active: !map },
-         { key: 'map', label: t('.map'), icon: 'bi-geo-alt-fill', active: map }
+         { key: 'map', label: t('common.map'), icon: 'bi-geo-alt-fill', active: map }
        ] %>
     <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-3">
       <%= partial :view_as, locals: { view_options: view_options } %>
@@ -69,7 +69,7 @@
             <% view_base_params.reject { |k, _| %w[order page].include?(k) }.each do |k, v| %>
               <%= hidden_field_tag k, value: v %>
             <% end %>
-            <label class="me-sm-2" for="private-sessions-order"><%= t('.sort_by') %></label>
+            <label class="me-sm-2" for="private-sessions-order"><%= t('common.sort_by') %></label>
             <%= select_tag :order, options: { t('.most_vouches') => 'vouches_count', t('.most_recent') => 'created_at' }, selected: params[:order], class: 'form-select', id: 'private-sessions-order' %>
           <% end %>
         </div>

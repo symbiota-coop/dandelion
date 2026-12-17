@@ -85,8 +85,8 @@
     </div>
 
     <div class="row gx-2 align-items-end mt-1">
-      <%= checkbox t('.online'), slug: 'online', form_group_class: 'col-auto col-sm-auto' %>
-      <%= checkbox t('.in_person'), slug: 'in_person', form_group_class: 'col-auto col-sm-auto' %>
+      <%= checkbox t('common.online'), slug: 'online', form_group_class: 'col-auto col-sm-auto' %>
+      <%= checkbox t('common.in_person'), slug: 'in_person', form_group_class: 'col-auto col-sm-auto' %>
       <%= checkbox t('.no_coordinator'), slug: 'no_coordinator', form_group_class: 'col-auto col-sm-auto' %>
       <%= checkbox t('.no_facilitators'), slug: 'no_facilitators', form_group_class: 'col-auto col-sm-auto' %>
       <%= checkbox t('.evergreen'), slug: 'evergreen', form_group_class: 'col-auto col-sm-auto' %>
@@ -98,7 +98,7 @@
         <%= checkbox t('.deleted'), slug: 'deleted', form_group_class: 'col-auto col-sm-auto' %>
       <% end %>
       <div class="form-group col-12 col-sm-auto">
-        <%= submit_tag t('.search'), class: 'btn btn-primary mb-0' %>
+        <%= submit_tag t('common.search'), class: 'btn btn-primary mb-0' %>
       </div>
     </div>
     <%= hidden_field_tag :search, value: 1 %>

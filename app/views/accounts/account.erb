@@ -26,7 +26,7 @@
   <% if viewable?(@account, :organisations, viewer_in_network: viewer_in_network) %>
     <div class="mt-5 row justify-content-between g-0">
       <div class="col">
-        <h2><%= t('.organisations') %></h2>
+        <h2><%= t('common.organisations') %></h2>
       </div>
       <% if current_account && current_account.id == @account.id %>
         <div class="col-auto">
@@ -42,7 +42,7 @@
   <% if viewable?(@account, :local_groups, viewer_in_network: viewer_in_network) %>
     <div class="mt-5 row justify-content-between g-0">
       <div class="col">
-        <h2><%= t('.local_groups') %></h2>
+        <h2><%= t('common.local_groups') %></h2>
       </div>
       <% if current_account && current_account.id == @account.id %>
         <div class="col-auto">
@@ -58,7 +58,7 @@
   <% if viewable?(@account, :activities, viewer_in_network: viewer_in_network) %>
     <div class="mt-5 row justify-content-between g-0">
       <div class="col">
-        <h2><%= t('.activities') %></h2>
+        <h2><%= t('common.activities') %></h2>
       </div>
       <% if current_account && current_account.id == @account.id %>
         <div class="col-auto">
@@ -74,7 +74,7 @@
   <% if viewable?(@account, :gatherings, viewer_in_network: viewer_in_network) %>
     <div class="mt-5 row justify-content-between g-0">
       <div class="col">
-        <h2><%= t('.gatherings') %></h2>
+        <h2><%= t('common.gatherings') %></h2>
       </div>
       <% if current_account && current_account.id == @account.id %>
         <div class="col-auto">

@@ -1,5 +1,5 @@
     <% if event.location == 'Online' %>
-  <%= t('.online') %>
+  <%= t('common.online') %>
 <% elsif HttpUrl.valid?(event.location) %>
   <span class="compact-urls"><a target="_blank" href="<%= event.location %>"><%= event.location %></a></span>
 <% else %>

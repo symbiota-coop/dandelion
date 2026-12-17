@@ -25,10 +25,10 @@
             [t('.everyone', name: @organisation.name), 'everyone'],
             [t('.monthly_donors'), 'monthly_donors'],
             [t('.not_monthly_donors'), 'not_monthly_donors'],
-            [t('.facilitators'), 'facilitators'],
-            [t('.activities'), 'activity'],
-            [t('.local_groups'), 'local_group'],
-            [t('.events'), 'event'],
+            [t('common.facilitators'), 'facilitators'],
+            [t('common.activities'), 'activity'],
+            [t('common.local_groups'), 'local_group'],
+            [t('common.events'), 'event'],
             [t('.waitlists'), 'waitlist']
           ] %>
         </div>
@@ -37,7 +37,7 @@
           <%= text_field_tag :q, class: 'form-control', value: params[:q] %>
         </div>
         <div class="form-group col-12 col-sm-auto">
-          <%= submit_tag t('.search'), class: 'btn btn-primary mb-0' %>
+          <%= submit_tag t('common.search'), class: 'btn btn-primary mb-0' %>
         </div>
       </div>
     <% end %>
@@ -99,7 +99,7 @@
             <%= t('.will_be_sent_at', time: pmail.delayed_job.run_at) %>
           <% else %>
             <a class="btn btn-secondary text-nowrap" href="<%= edit_url %>">
-              <i class="bi bi-pencil-fill"></i> <%= t('.edit') %>
+              <i class="bi bi-pencil-fill"></i> <%= t('common.edit') %>
             </a>
             <div class="mt-1">
               <%= t('.created_at', time: pmail.created_at) %><br>

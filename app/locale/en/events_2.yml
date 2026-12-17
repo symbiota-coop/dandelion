@@ -1,7 +1,5 @@
 en:
   events:
-    _location:
-      online: Online
     _locked:
       duplicate_unlock_html: "This is a duplicate of %{original}, currently visible to event admins only: make your edits, then uncheck the Locked checkbox and save to unlock it."
       duplicate_unlock_edit_html: "This is a duplicate of %{original}, currently visible to event admins only: <a href=\"%{path}\">make your edits</a>, then uncheck the Locked checkbox and save to unlock it."
@@ -65,9 +63,6 @@ en:
     _orders_table:
       csv: CSV
       pdf: PDF
-      name: Name
-      event: Event
-      organisation: Organisation
       value: Value
       donation_to_dandelion: Donation to Dandelion
       via: Via
@@ -77,7 +72,6 @@ en:
       updates_facilitator: Updates from facilitator?
       created_at: Created at
       deleted_at: Deleted at
-      feedback: Feedback
       resend_feedback_confirm: Resend the feedback email to all eligible attendees?
       send_feedback_confirm: Send the feedback email to all eligible attendees?
       actions: Actions
@@ -87,7 +81,6 @@ en:
       paid_to_sharer: "(%{amount} paid to revenue sharer)"
       transferred: Transferred
       credit_applied: "%{amount} credit applied"
-      discount: Discount
       discount_amount: "%{name}: %{amount}"
       monthly_donor: "Monthly donor: %{percentage}"
       timed_out: Timed out

@@ -1,7 +1,5 @@
 pt-PT:
   events:
-    _location:
-      online: Online
     _locked:
       duplicate_unlock_html: "Este evento é um duplicado de %{original}, atualmente visível apenas para os administradores do evento: faça as suas alterações, desmarque a caixa Bloqueado e guarde para o desbloquear."
       duplicate_unlock_edit_html: "Este evento é um duplicado de %{original}, atualmente visível apenas para os administradores do evento: <a href=\"%{path}\">faça as suas alterações</a>, desmarque a caixa Bloqueado e guarde para o desbloquear."
@@ -65,9 +63,6 @@ pt-PT:
     _orders_table:
       csv: CSV
       pdf: PDF
-      name: Nome
-      event: Evento
-      organisation: Organização
       value: Valor
       donation_to_dandelion: Donativo para o Dandelion
       via: Via
@@ -77,7 +72,6 @@ pt-PT:
       updates_facilitator: Novidades do facilitador?
       created_at: Criada em
       deleted_at: Eliminada em
-      feedback: Feedback
       resend_feedback_confirm: Reenviar o email de feedback a todos os participantes elegíveis?
       send_feedback_confirm: Enviar o email de feedback a todos os participantes elegíveis?
       actions: Ações
@@ -87,7 +81,6 @@ pt-PT:
       paid_to_sharer: "(%{amount} pagos ao parceiro de partilha de receitas)"
       transferred: Transferida
       credit_applied: "%{amount} de crédito aplicado"
-      discount: Desconto
       discount_amount: "%{name}: %{amount}"
       monthly_donor: "Doador mensal: %{percentage}"
       timed_out: Expirada

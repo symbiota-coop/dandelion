@@ -10,7 +10,7 @@
         <% else %>
           <%= t('.monthly_donors_signed_out_html', link: organisation_link) %>
         <% end %>
-        <% if !current_account %><a href="/accounts/sign_in"><%= t('.sign_in') %></a> &middot;<% end %>
+        <% if !current_account %><a href="/accounts/sign_in"><%= t('common.sign_in') %></a> &middot;<% end %>
         <% if @event.organisation.become_a_member_url %>
           <a href="<%= @event.organisation.become_a_member_url %>"><%= t('.become_a_member') %></a>
         <% end %>
@@ -28,7 +28,7 @@
         <% else %>
           <%= t('.members_only_signed_out_html', link: activity_link) %>
         <% end %>
-        <% if !current_account %><a href="/accounts/sign_in"><%= t('.sign_in') %></a> &middot; <% end %>
+        <% if !current_account %><a href="/accounts/sign_in"><%= t('common.sign_in') %></a> &middot; <% end %>
         <a href="<%= @event.activity.path %>/apply"><%= t('.apply') %></a>
       </p>
     </div>

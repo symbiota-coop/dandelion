@@ -17,13 +17,9 @@ fr:
       sales_closed: Ventes terminées
       become_a_member: Devenir membre
       monthly_donors_only: "Disponible pour les personnes qui donnent %{amount}+/mois"
-      sign_in: Se connecter
       join_waitlist: Rejoindre la liste d'attente
       sold_out: Complet
     _ticket_type_waitlist_modal:
       title: Rejoindre la liste d'attente
-      close: Fermer
-      name: Nom
-      email: E-mail
       cancel: Annuler
       join_waitlist: Rejoindre la liste d'attente

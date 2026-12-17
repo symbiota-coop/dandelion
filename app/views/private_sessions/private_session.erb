@@ -8,7 +8,7 @@
     <div class="d-flex align-items-start justify-content-between gap-3">
       <h1><%= @private_session.title %> <small class="text-body-secondary"><%= t('.with_html', path: "/u/#{@private_session.account.username}", name: @private_session.account.name) %></small></h1>
       <% if private_session_admin? %>
-        <a class="btn btn-outline-primary flex-shrink-0 mt-1 d-none d-sm-inline-block" href="<%= @private_session.path %>/edit" data-open-in-modal data-modal-size="lg"><i class="bi bi-pencil"></i> <%= t('.edit') %></a>
+        <a class="btn btn-outline-primary flex-shrink-0 mt-1 d-none d-sm-inline-block" href="<%= @private_session.path %>/edit" data-open-in-modal data-modal-size="lg"><i class="bi bi-pencil"></i> <%= t('common.edit') %></a>
       <% end %>
     </div>
     <%= partial :'private_sessions/details', locals: { private_session: @private_session } %>

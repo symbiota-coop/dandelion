@@ -8,7 +8,7 @@
     <%= text_field_tag :to, class: 'form-control datepicker mx-1', value: (@to.to_fs(:db_local) if @to) %>
   </div>
   <%= hidden_field_tag :search, value: 1 %>
-  <%= submit_tag t('.search'), class: 'btn btn-primary' %>
+  <%= submit_tag t('common.search'), class: 'btn btn-primary' %>
 <% end %>
 
 <p class="lead mt-3">
@@ -29,9 +29,9 @@
   <table class="table" id="summary">
     <thead>
       <tr>
-        <th><%= t('.organisation') %></th>
-        <th data-col-name="events"><%= t('.events') %></th>
-        <th data-col-name="tickets"><%= t('.tickets') %></th>
+        <th><%= t('common.organisation') %></th>
+        <th data-col-name="events"><%= t('common.events') %></th>
+        <th data-col-name="tickets"><%= t('common.tickets') %></th>
         <th data-col-name="value"><%= t('.value') %></th>
         <th data-col-name="created_at"><%= t('.created_at') %></th>
         <th data-col-name="contribution"><%= t('.suggested_contribution') %></th>

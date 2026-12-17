@@ -3,9 +3,7 @@ pt-PT:
     _avatar_menu:
       aria_edit: "%{name}: editar"
       aria_edit_or_remove: "%{name}: editar ou remover"
-      edit: Editar
       remove_confirm: Remover?
-      remove: Remover
     _cocreators:
       title: Cocriadores
     _explain:
@@ -17,7 +15,6 @@ pt-PT:
       apply_html: Quem não é membro pode candidatar-se através de <a href="%{url}">%{url}</a>
     _membership_modal:
       title_html: <a href="/u/%{username}">%{name}</a> em %{gathering}
-      close: Fechar
     _names_toggle:
       show_pictures: "Mostrar fotografias"
       show_names: Mostrar nomes
@@ -41,7 +38,6 @@ pt-PT:
       owe: "Deve %{owed}. (Pagou %{paid} de uma contribuição solicitada de %{requested}.)"
       pay_with: Pagar com %{chain}
       qr: "ou utilize este código QR com a Valora:"
-      qr_alt: Código QR
       manual: Vai fazer uma transação manual? Será mais fácil colar estes detalhes se primeiro clicar em 'Expand view'.
       looking: A procurar a sua transação...
     _subscribe:

@@ -12,7 +12,7 @@
         [local_group.discount_codes.count.positive? ? t('.discount_codes_with_count_html', number: local_group.discount_codes.count) : t('.discount_codes'), "#{local_group.path}/discount_codes"],
         [t('.event_stats'), "#{local_group.path}/events/stats"],
         [t('.audience_stats'), "#{local_group.path}/stats"],
-        [t('.feedback'), "#{local_group.path}/feedback"],
+        [t('common.feedback'), "#{local_group.path}/feedback"],
         [t('.mailer'), "#{local_group.path}/pmails"]
       ].compact, button_text: %(#{local_group.name}), container_class: "btn-group mb-1#{' nav-crumbs-sibling' if defined?(beside_activity) && beside_activity}" %>
   <% unless defined?(inline) %>

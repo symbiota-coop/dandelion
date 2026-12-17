@@ -29,7 +29,7 @@
     </div>
     <table class="table table-hr">
       <tr>
-        <td><%= t('.organisation') %></td>
+        <td><%= t('common.organisation') %></td>
         <td>
           <% if @activity.organisation.image %>
             <a href="/o/<%= @activity.organisation.slug %>"><img alt="<%= @activity.organisation.name %>" src="<%= u @activity.organisation.image.thumb('500x500#').url %>" style="width: 3.125rem"></a>
@@ -84,10 +84,10 @@
   </div>
 <% end %>
 
-<h2 class="mt-5"><%= t('.events') %></h2>
-<a class="btn btn-primary mb-3" href="/o/<%= @activity.organisation.slug %>/events?search=1&activity_id=<%= @activity.id %>"><%= t('.all_events') %></a>
+<h2 class="mt-5"><%= t('common.events') %></h2>
+<a class="btn btn-primary mb-3" href="/o/<%= @activity.organisation.slug %>/events?search=1&activity_id=<%= @activity.id %>"><%= t('common.all_events') %></a>
 <% if activity_admin? %>
-  <a class="btn btn-primary mb-3" href="/events/new?activity_id=<%= @activity.id %>"><%= t('.create_an_event') %></a>
+  <a class="btn btn-primary mb-3" href="/events/new?activity_id=<%= @activity.id %>"><%= t('common.create_an_event') %></a>
 <% end %>
 
 <% upcoming_events = @activity.events.live.publicly_visible.future_current_evergreen.with_key_includes.paginate(page: params[:upcoming_events_page], per_page: 5) %>

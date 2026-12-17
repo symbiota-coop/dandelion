@@ -1,9 +1,7 @@
 fr:
   comments:
     _body:
-      save: Enregistrer
       delete_confirm: Voulez-vous vraiment supprimer ce commentaire ?
-      delete: Supprimer
     _chat:
       notifications_on: Notifications par e-mail activées
       notifications_off: Notifications par e-mail désactivées

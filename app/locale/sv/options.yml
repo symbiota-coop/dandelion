@@ -4,7 +4,6 @@ sv:
       admin_only_paid: Bara administratörer kan lägga till betalda alternativ
     _option_modal:
       people_selected: Personer som valde %{name}
-      close: Stäng
     _options:
       option: Alternativ
       cost: Kostnad

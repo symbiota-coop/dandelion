@@ -53,7 +53,7 @@
             </div>
           <% end %>
           <div class="form-group col-12 col-sm-auto">
-            <%= submit_tag t('.search'), class: 'btn btn-primary' %>
+            <%= submit_tag t('common.search'), class: 'btn btn-primary' %>
           </div>
         <% else %>
           <%= partial :'organisations/search_event_tags' %>
@@ -61,13 +61,13 @@
       </div>
       <% if !@carousel_buttons %>
         <div class="row gx-2 align-items-end mt-1">
-          <%= checkbox t('.online'), slug: 'online', form_group_class: 'col-auto col-sm-auto either-or' %>
-          <%= checkbox t('.in_person'), slug: 'in_person', form_group_class: 'col-auto col-sm-auto either-or' %>
+          <%= checkbox t('common.online'), slug: 'online', form_group_class: 'col-auto col-sm-auto either-or' %>
+          <%= checkbox t('common.in_person'), slug: 'in_person', form_group_class: 'col-auto col-sm-auto either-or' %>
           <% if @organisation.organisation_tiers.exists? %>
             <%= checkbox t('.members_events'), slug: 'members_events', form_group_class: 'col-auto col-sm-auto' %>
           <% end %>
           <div class="form-group col-12 col-sm-auto">
-            <%= submit_tag t('.search'), class: 'btn btn-primary' %>
+            <%= submit_tag t('common.search'), class: 'btn btn-primary' %>
           </div>
         </div>
       <% end %>

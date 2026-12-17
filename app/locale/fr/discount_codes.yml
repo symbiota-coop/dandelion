@@ -6,7 +6,6 @@ fr:
     discount_codes:
       create: Créer un code de réduction
       code: Code
-      discount: Réduction
       uses: Utilisations
       term: S'applique uniquement aux billets contenant le terme
       created_by: Créé par

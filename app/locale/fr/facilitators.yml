@@ -3,10 +3,7 @@ fr:
     _search_form:
       search_facilitators: Rechercher des animateurs
       near: près de
-      search: Rechercher
     _view_options:
       list: Liste
-      map: Carte
     facilitators:
-      title: Animateurs
       intro: Personnes ajoutées comme animateurs lors d'événements et ayant reçu des avis.

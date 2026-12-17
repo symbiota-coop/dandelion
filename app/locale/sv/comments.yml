@@ -1,9 +1,7 @@
 sv:
   comments:
     _body:
-      save: Spara
       delete_confirm: Är du säker på att du vill ta bort den här kommentaren?
-      delete: Ta bort
     _chat:
       notifications_on: E-postaviseringar på
       notifications_off: E-postaviseringar av

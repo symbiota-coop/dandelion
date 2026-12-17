@@ -26,11 +26,11 @@
       </nav>
       <!-- END #header -->
       <!-- Header search: an offcanvas that slides down over the header -->
-      <div id="header-search-bar" class="header-search-bar offcanvas offcanvas-top" tabindex="-1" data-bs-scroll="true" aria-label="<%= t('.search') %>">
+      <div id="header-search-bar" class="header-search-bar offcanvas offcanvas-top" tabindex="-1" data-bs-scroll="true" aria-label="<%= t('common.search') %>">
         <form action="/search" name="search_bar_form">
           <div class="left-icon"><i class="bi bi-search"></i></div>
-          <input name="q" type="text" class="form-control" id="header-search" aria-label="<%= t('.search') %>">
-          <a href="javascript:;" data-bs-dismiss="offcanvas" class="right-icon" aria-label="<%= t('.close') %>"><i class="bi bi-x-lg"></i></a>
+          <input name="q" type="text" class="form-control" id="header-search" aria-label="<%= t('common.search') %>">
+          <a href="javascript:;" data-bs-dismiss="offcanvas" class="right-icon" aria-label="<%= t('common.close') %>"><i class="bi bi-x-lg"></i></a>
         </form>
       </div>
       <!-- BEGIN #sidebar -->
@@ -72,7 +72,7 @@
       <div class="offcanvas-header">
         <%# sheets.js fills the title in when the sheet opens %>
         <h3 class="offcanvas-title" id="nav-dropdown-sheet-title"></h3> <%# herb:disable html-no-empty-headings %>
-        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="<%= t('.close') %>"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="<%= t('common.close') %>"></button>
       </div>
       <div class="offcanvas-body p-0"></div>
     </div>

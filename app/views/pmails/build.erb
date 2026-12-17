@@ -52,7 +52,7 @@
 
     <%= f.text_block :link_params %>
     <% if !@pmail.sent_at %>
-      <%= f.submit_block destroy_url: "/pmails/#{@pmail.id}/destroy?#{@scope}", button_text: @pmail.new_record? ? t('.save_and_continue') : t('.save') %>
+      <%= f.submit_block destroy_url: "/pmails/#{@pmail.id}/destroy?#{@scope}", button_text: @pmail.new_record? ? t('.save_and_continue') : t('common.save') %>
     <% end %>
 
     <% if organisation %>

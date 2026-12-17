@@ -1,5 +1,5 @@
 <% if !current_account %>
-  <h1><%= t('.title') %></h1>
+  <h1><%= t('common.events') %></h1>
 <% end %>
 <% if !current_account %>
   <p>
@@ -12,7 +12,7 @@
     </p>
   <% else %>
     <p>
-      <a class="btn btn-primary" href="javascript:;" onclick="$(this).parent().hide().next().show()"><i class="bi bi-plus-lg"></i> <%= t('.create_an_event') %></a>
+      <a class="btn btn-primary" href="javascript:;" onclick="$(this).parent().hide().next().show()"><i class="bi bi-plus-lg"></i> <%= t('common.create_an_event') %></a>
     </p>
     <% form_tag '/events/new', style: 'display: none', method: :get, class: 'mb-3 form-inline' do %>
       <span class="me-1"><%= t('.create_under') %></span>

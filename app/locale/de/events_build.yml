@@ -5,7 +5,6 @@ de:
       saved_ago: vor %{time} gespeichert
       delete_draft: Entwurf löschen
     _ticket_group_fields:
-      name: Name
       capacity: Kapazität
       capacity_tooltip: Plätze in dieser Gruppe. Jeder Tickettyp kann eine unterschiedliche Anzahl an Plätzen belegen
     _ticket_groups:
@@ -44,9 +43,7 @@ de:
       time_zone_suffix: in %{zone} (UTC %{offset}) (die Zeitzone Ihres Profils)
       tab_basics: Grundlagen
       tab_description: Beschreibung und Bestätigung
-      tab_tickets: Tickets
       tab_questions: Fragen
-      tab_donations: Spenden
       tab_appearance: Erscheinungsbild
       tab_emails: E-Mails
       tab_integrations: Integrationen
@@ -60,7 +57,6 @@ de:
       view_account: Konto ansehen
       view_activity: Aktivität ansehen
       view_local_group: Lokalgruppe ansehen
-      organisation: Organisation
       questions_placeholder: "z. B. Gibt es Ernährungsvorgaben?\n[Dieses Kästchen ankreuzen, um den Geschäftsbedingungen zuzustimmen]"
       questions_help: Fragen an die Teilnehmenden bei der Buchung.
       feedback_questions_help: Fragen an die Teilnehmenden im Feedback-Formular nach der Veranstaltung.

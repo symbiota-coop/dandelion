@@ -10,14 +10,11 @@ sv:
       status_passed: Godkänd
       status_failed: Misslyckad
     _frontend_dependencies:
-      version: Version
       major: Major
       minor: Minor
       patch: Patch
       release_date: Releasedatum
       latest_release_date: Senaste releasedatum
-      description: Beskrivning
-      links: Länkar
       package: Paket
       size: Storlek
       loaded_on: Laddas på
@@ -25,27 +22,21 @@ sv:
       weekly_downloads_tooltip: npm-nedladdningar den senaste veckan
       every_page: Varje sida
     _gems:
-      version: Version
       major: Major
       minor: Minor
       patch: Patch
       release_date: Releasedatum
       latest_release_date: Senaste releasedatum
-      description: Beskrivning
-      links: Länkar
       gem: Gem
       downloads: Nedladdningar
       gemfile_badge: "Gemfile: %{version}"
       gemfile_tooltip: Gemfile kräver %{version}
     _github_actions:
-      version: Version
       major: Major
       minor: Minor
       patch: Patch
       release_date: Releasedatum
       latest_release_date: Senaste releasedatum
-      description: Beskrivning
-      links: Länkar
       action: Action
       stars: Stjärnor
       used_in: Används i
@@ -54,14 +45,11 @@ sv:
         one: "%{count} version"
         other: "%{count} versioner"
     _npm_packages:
-      version: Version
       major: Major
       minor: Minor
       patch: Patch
       release_date: Releasedatum
       latest_release_date: Senaste releasedatum
-      description: Beskrivning
-      links: Länkar
       package: Paket
       pinned_in: Fäst i
       weekly_downloads: Nedladdningar per vecka
@@ -83,14 +71,10 @@ sv:
       traces: Traces
       spans: Spans
       orders: Beställningar
-      organisations: Organisationer
-      donations: Donationer
       referrals: Värvningar
       contributions: Bidrag
       charts: Diagram
-      feedback: Feedback
       comments: Kommentarer
-      messages: Meddelanden
       delivery: Leverans
       asns: ASN:er
       openrouter: OpenRouter

@@ -75,9 +75,7 @@ de:
       item_12_desc: Verfolgen Sie gemeinsame Ressourcen, Ausrüstung und Budgets transparent mit allen Organisatoren.
       item_13_title: Organisationsprofile
       item_13_desc: Erstellen Sie ein öffentliches Profil für Ihre Organisation mit Veranstaltungen, Mitgliedern und einer individuellen Startseite.
-      item_14_title: Aktivitäten
       item_14_desc: Bündeln Sie Gruppen ähnlicher Veranstaltungen. Beschränken Sie den Zugang mit Bewerbungsformularen, um Ihr Publikum zusammenzustellen.
-      item_15_title: Lokalgruppen
       item_15_desc: Erreichen Sie Teilnehmende in der Nähe Ihrer Veranstaltungen über lokale Community-Gruppen.
       item_16_title: E-Mail-Kampagnen
       item_16_desc: Senden Sie gezielte E-Mails an Ihre Teilnehmenden und Community-Mitglieder direkt von der Plattform aus.
@@ -112,10 +110,7 @@ de:
     search:
       ai_search_html: KI-Suche für vergangene und künftige Veranstaltungen. <br class="d-sm-none">
       precise_html: Genaue Suchoptionen ansehen &rarr;
-      events: Veranstaltungen
       people: Personen
-      organisations: Organisationen
-      gatherings: Zusammenkünfte
     _intro_tour:
       hi: "Hallo %{name}!"
       welcome: Willkommen bei Dandelion!

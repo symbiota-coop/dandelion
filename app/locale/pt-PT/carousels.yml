@@ -2,7 +2,6 @@ pt-PT:
   carousels:
     carousels:
       create_a_carousel: Criar um carrossel
-      name: Nome
       duration: Duração
       tags: Etiquetas
       button: Botão

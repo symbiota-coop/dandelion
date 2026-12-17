@@ -33,24 +33,19 @@ sv:
       carousel: Karusell
       featured: Utvalda
       co_host: Medvärd
-      online: Online
-      in_person: På plats
       no_coordinator: Ingen koordinator
       no_facilitators: Inga facilitatorer
       evergreen: Återkommande
       exclude_co_hosted: Uteslut medvärdskap
       discrepancy: Avvikelse
       deleted: Borttagna
-      search: Sök
       events:
         one: "%{count} evenemang"
         other: "%{count} evenemang"
       csv: CSV
     events:
-      title: Evenemang
       list_an_event: Lägg upp ett evenemang
       want_to_list_html: Vill du lägga upp ett evenemang? Först behöver du <a href="/o/new">skapa en organisation</a>
-      create_an_event: Skapa ett evenemang
       create_under: Skapa ett evenemang under
       or_create_organisation_html: eller <a href="/o/new">skapa en ny organisation</a>
       view_your_events: Visa dina kommande och tidigare evenemang
@@ -72,7 +67,6 @@ sv:
       give_feedback_link: Ge feedback
     orders:
       search_orders: Sök beställningar
-      search: Sök
       complete: Slutförda
       incomplete: Ej slutförda
       discounted: Med rabatt
@@ -80,7 +74,6 @@ sv:
       create_a_ticket: Skapa en biljett
     tickets:
       search_tickets: Sök biljetter
-      search: Sök
       complete: Slutförda
       incomplete: Ej slutförda
       discounted: Med rabatt
@@ -90,17 +83,12 @@ sv:
       view_answers_html: Se svar på bokningsfrågor på sidan <a href="%{path}">Beställningar</a>
     stripe_charges:
       search_charges: Sök debiteringar
-      search: Sök
     waitlist:
       search_waitlist: Sök i väntelistan
-      search: Sök
-      name: Namn
       joined: Gick med
     ticket_type_waitlists:
       search_waitlists: Sök i biljettypernas väntelistor
-      search: Sök
       ticket_type: Biljettyp
-      name: Namn
       joined: Gick med
     ticket_types:
       ticket_type: Biljettyp

@@ -33,24 +33,19 @@ pt-PT:
       carousel: Carrossel
       featured: Em destaque
       co_host: Coanfitrião
-      online: Online
-      in_person: Presencial
       no_coordinator: Sem coordenador
       no_facilitators: Sem facilitadores
       evergreen: Permanente
       exclude_co_hosted: Excluir coanfitriados
       discrepancy: Discrepância
       deleted: Eliminados
-      search: Pesquisar
       events:
         one: "%{count} evento"
         other: "%{count} eventos"
       csv: CSV
     events:
-      title: Eventos
       list_an_event: Listar um evento
       want_to_list_html: Quer listar um evento? Primeiro terá de <a href="/o/new">criar uma organização</a>
-      create_an_event: Criar um evento
       create_under: Criar um evento em
       or_create_organisation_html: ou <a href="/o/new">criar uma nova organização</a>
       view_your_events: Ver os seus próximos eventos e eventos passados
@@ -72,7 +67,6 @@ pt-PT:
       give_feedback_link: Dar feedback
     orders:
       search_orders: Pesquisar encomendas
-      search: Pesquisar
       complete: Concluídas
       incomplete: Incompletas
       discounted: Com desconto
@@ -80,7 +74,6 @@ pt-PT:
       create_a_ticket: Criar um bilhete
     tickets:
       search_tickets: Pesquisar bilhetes
-      search: Pesquisar
       complete: Concluídos
       incomplete: Incompletos
       discounted: Com desconto
@@ -90,17 +83,12 @@ pt-PT:
       view_answers_html: Veja as respostas às perguntas de reserva na página de <a href="%{path}">Encomendas</a>
     stripe_charges:
       search_charges: Pesquisar cobranças
-      search: Pesquisar
     waitlist:
       search_waitlist: Pesquisar lista de espera
-      search: Pesquisar
-      name: Nome
       joined: Entrou em
     ticket_type_waitlists:
       search_waitlists: Pesquisar listas de espera de tipos de bilhete
-      search: Pesquisar
       ticket_type: Tipo de bilhete
-      name: Nome
       joined: Entrou em
     ticket_types:
       ticket_type: Tipo de bilhete

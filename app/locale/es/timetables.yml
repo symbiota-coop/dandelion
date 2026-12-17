@@ -17,7 +17,6 @@ es:
         other: "%{count} comentarios"
       unschedule_confirm: "¿Seguro que quieres quitar esta actividad del programa?"
       unschedule: Quitar del programa
-      edit: Editar
     _tactivity_form:
       create: Crear actividad
       update: Actualizar actividad

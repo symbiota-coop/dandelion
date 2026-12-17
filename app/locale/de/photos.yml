@@ -2,9 +2,7 @@ de:
   photos:
     _photo:
       photo: Foto
-      close: Schließen
       delete_confirm: Möchten Sie dieses Bild wirklich löschen?
-      delete: Löschen
     _photos:
       add_photo: Foto hinzufügen
       add_a_photo: Ein Foto hinzufügen

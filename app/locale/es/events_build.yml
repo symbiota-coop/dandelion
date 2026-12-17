@@ -5,7 +5,6 @@ es:
       saved_ago: guardado hace %{time}
       delete_draft: Eliminar borrador
     _ticket_group_fields:
-      name: Nombre
       capacity: Aforo
       capacity_tooltip: Plazas de este grupo. Cada tipo de entrada puede ocupar un número distinto de plazas
     _ticket_groups:
@@ -44,9 +43,7 @@ es:
       time_zone_suffix: en %{zone} (UTC %{offset}) (la zona horaria de tu perfil)
       tab_basics: Básicos
       tab_description: Descripción y confirmación
-      tab_tickets: Entradas
       tab_questions: Preguntas
-      tab_donations: Donaciones
       tab_appearance: Apariencia
       tab_emails: Emails
       tab_integrations: Integraciones
@@ -60,7 +57,6 @@ es:
       view_account: Ver cuenta
       view_activity: Ver actividad
       view_local_group: Ver grupo local
-      organisation: Organización
       questions_placeholder: "p. ej. ¿Tienes algún requisito dietético?\n[Marca esta casilla para aceptar los términos y condiciones]"
       questions_help: Preguntas para las personas participantes al hacer la reserva.
       feedback_questions_help: Preguntas para las personas participantes en el formulario de opiniones posterior al evento.

@@ -3,7 +3,6 @@ sv:
     _attachments:
       copy_url: Kopiera URL
       confirm_delete: Är du säker?
-      delete: Ta bort
     _block:
       ago: "%{time} sedan"
     _clicks:
@@ -46,7 +45,6 @@ sv:
       everyone: Alla i %{name}
       monthly_donors: Månatliga givare
       not_monthly_donors: Personer som inte är månatliga givare
-      facilitators: Facilitatorer
       activity_html: 'Aktivitet: <a href="%{path}">%{name}</a>'
       activity_tag: En aktivitetstagg (finns inte längre)
       local_group_html: 'Lokalgrupp: <a href="%{path}">%{name}</a>'
@@ -68,7 +66,6 @@ sv:
       everyone: Alla i %{name}
       monthly_donors: Månatliga givare
       not_monthly_donors: Personer som inte är månatliga givare
-      facilitators: Facilitatorer
       activity: "Aktivitet: %{name}"
       local_group: "Lokalgrupp: %{name}"
     build:
@@ -76,7 +73,6 @@ sv:
         one: "%{count} person"
         other: "%{count} personer"
       save_and_continue: Spara och fortsätt
-      save: Spara
       set_to_field: "Fyll i fältet Till"
     pmails:
       new_message: Nytt meddelande
@@ -87,19 +83,13 @@ sv:
       everyone: Alla i %{name}
       monthly_donors: Månatliga givare
       not_monthly_donors: Personer som inte är månatliga givare
-      facilitators: Facilitatorer
-      activities: Aktiviteter
-      local_groups: Lokalgrupper
-      events: Evenemang
       waitlists: Väntelistor
       subject: Ämne
-      search: Sök
       from: Från
       created_by: Skapad av
       status: Status
       sent: Skickat
       sending: Skickas
-      edit: Redigera
       created_at: Skapad %{time}
       last_saved_at: Senast sparad %{time}
       queued_for_sending_at: Köat för utskick %{time}

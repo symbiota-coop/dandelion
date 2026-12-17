@@ -8,5 +8,4 @@ es:
       create: Crear un nivel
       tier_name: Nombre del nivel
       threshold: Umbral
-      discount: Descuento
       gocardless_id: ID de GoCardless

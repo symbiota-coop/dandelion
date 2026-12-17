@@ -82,7 +82,6 @@ sv:
       filter_without_teams: Utan team
       filter_with_option: Med %{option}
       filter_without_option: Utan %{option}
-      filter_gender: Kön
       filter_women: Kvinnor
       filter_men: Män
       filter_other_genders: Andra kön
@@ -193,7 +192,6 @@ sv:
       receipt_date_of_payment: Betalningsdatum
       receipt_received_from: Mottaget från
       receipt_payment_reference: Betalningsreferens
-      receipt_description: Beskrivning
       receipt_amount: Belopp
       receipt_donation_line: "Donation till Dandelion\nGjord med en beställning för %{event_name} (%{url})"
       receipt_total_received: Totalt mottaget
@@ -231,8 +229,6 @@ sv:
       price_or_range_must_be_a_price_or_a_range: måste vara ett pris eller ett intervall, inte båda
       duration_or_range_must_be_a_number_of_minutes_like: måste vara ett antal minuter, som 60, eller ett intervall, som 60-90
       price_or_range_must_be_a_number_like_60_or: måste vara ett tal, som 60, eller ett intervall, som 40-80
-      delivery_in_person: På plats
-      delivery_online: Online
       delivery_either: På plats eller online
       duration_label: '%{duration} min'
       group_size_label: Upp till %{max} personer

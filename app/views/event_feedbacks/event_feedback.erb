@@ -2,7 +2,7 @@
 <table class="table">
   <tr>
     <th style="width: 20%">
-      <%= t('.event') %>
+      <%= t('common.event') %>
     </th>
     <td>
       <a href="/e/<%= @event_feedback.event.slug %>/feedback"><%= @event_feedback.event.name %> (<%= when_details(@event_feedback.event) %>)</a>
@@ -64,7 +64,7 @@
   <% if admin? %>
     <tr>
       <th>
-        <%= t('.delete') %>
+        <%= t('common.delete') %>
       </th>
       <td>
         <a data-method="post" class="btn btn-danger" href="/event_feedbacks/<%= @event_feedback.id %>/hard_destroy" data-confirm="<%= t('.delete_confirm') %>"><i class="bi bi-x-lg"></i></a>

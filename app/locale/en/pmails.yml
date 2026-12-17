@@ -3,7 +3,6 @@ en:
     _attachments:
       copy_url: Copy URL
       confirm_delete: Are you sure?
-      delete: Delete
     _block:
       ago: "%{time} ago"
     _clicks:
@@ -46,7 +45,6 @@ en:
       everyone: Everyone in %{name}
       monthly_donors: Monthly donors
       not_monthly_donors: People who aren't monthly donors
-      facilitators: Facilitators
       activity_html: 'Activity: <a href="%{path}">%{name}</a>'
       activity_tag: An activity tag (no longer available)
       local_group_html: 'Local group: <a href="%{path}">%{name}</a>'
@@ -68,7 +66,6 @@ en:
       everyone: Everyone in %{name}
       monthly_donors: Monthly donors
       not_monthly_donors: People who aren't monthly donors
-      facilitators: Facilitators
       activity: "Activity: %{name}"
       local_group: "Local group: %{name}"
     build:
@@ -76,7 +73,6 @@ en:
         one: "%{count} person"
         other: "%{count} people"
       save_and_continue: Save and continue
-      save: Save
       set_to_field: "Please set the To field"
     pmails:
       new_message: New message
@@ -87,19 +83,13 @@ en:
       everyone: Everyone in %{name}
       monthly_donors: Monthly donors
       not_monthly_donors: People who aren't monthly donors
-      facilitators: Facilitators
-      activities: Activities
-      local_groups: Local groups
-      events: Events
       waitlists: Waitlists
       subject: Subject
-      search: Search
       from: From
       created_by: Created by
       status: Status
       sent: Sent
       sending: Sending
-      edit: Edit
       created_at: Created at %{time}
       last_saved_at: Last saved at %{time}
       queued_for_sending_at: Queued for sending at %{time}

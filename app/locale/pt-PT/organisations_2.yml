@@ -4,10 +4,7 @@ pt-PT:
       subscribed: Subscrito
     _table:
       website: Website
-      location: Localização
       admins: Administradores
-    activities:
-      title: Atividades
     atproto_connect:
       intro_html: Por defeito, o Dandelion publica eventos no ATProto através de <a href="https://www.atproto-browser.dev/at/did:plc:l4fwwgqgc5gdvtebisdumf4x" target="_blank">@dandelion.events</a>.
       connect_own: Aqui pode ligar a conta Bluesky/ATProto da sua organização para publicar eventos no ATProto com a sua própria identidade.
@@ -51,12 +48,10 @@ pt-PT:
       save_and_sync: Guardar e sincronizar
     contribute:
       suggested_contributions: Contribuições sugeridas
-      event: Evento
       suggested_contribution: Contribuição sugerida
       promotion_fee: Taxa de promoção
       capped: Limitado
       contributions: Contribuições
-      date: Data
       amount: Montante
     credit_balance:
       heading_html: Saldo de crédito de <a href="/u/%{username}">%{name}</a> em %{organisation}

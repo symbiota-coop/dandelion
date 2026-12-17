@@ -1,0 +1,41 @@
+# Short labels that read the same wherever they're used (AGENTS.md, Translation): a key whose text is one of
+# these in every language uses it instead (test_common_labels). Add one only for a label that needs no context
+es:
+  common:
+    search: Buscar
+    name: Nombre
+    close: Cerrar
+    email: Email
+    description: Descripción
+    location: Ubicación
+    delete: Eliminar
+    edit: Editar
+    save: Guardar
+    remove: Quitar
+    sort_by: Ordenar por
+    date: Fecha
+    map: Mapa
+    sign_in: Iniciar sesión
+    sign_up: Registrarse
+    online: Online
+    in_person: Presencial
+    amount: Importe
+    gender: Género
+    events: Eventos
+    event: Evento
+    organisations: Organizaciones
+    organisation: Organización
+    activities: Actividades
+    gatherings: Encuentros
+    local_groups: Grupos locales
+    facilitators: Facilitadores
+    tickets: Entradas
+    feedback: Opiniones
+    discount: Descuento
+    donations: Donaciones
+    messages: Mensajes
+    links: Enlaces
+    all_events: Todos los eventos
+    create_an_event: Crear un evento
+    qr_code: Código QR
+    version: Versión

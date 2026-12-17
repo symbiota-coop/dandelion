@@ -3,9 +3,7 @@ es:
     _avatar_menu:
       aria_edit: "%{name}: editar"
       aria_edit_or_remove: "%{name}: editar o quitar"
-      edit: Editar
       remove_confirm: ¿Quitar?
-      remove: Quitar
     _cocreators:
       title: Cocreadores
     _explain:
@@ -17,7 +15,6 @@ es:
       apply_html: Quienes no son miembros pueden solicitarlo en <a href="%{url}">%{url}</a>
     _membership_modal:
       title_html: <a href="/u/%{username}">%{name}</a> en %{gathering}
-      close: Cerrar
     _names_toggle:
       show_pictures: "Mostrar fotos"
       show_names: Mostrar nombres
@@ -41,7 +38,6 @@ es:
       owe: "Debes %{owed}. (Has pagado %{paid} de una contribución solicitada de %{requested}.)"
       pay_with: Pagar con %{chain}
       qr: "o usa este código QR con Valora:"
-      qr_alt: Código QR
       manual: ¿Vas a hacer una transacción manual? Te será más fácil pegar estos datos si primero pulsas «Ampliar vista».
       looking: Buscando tu transacción...
     _subscribe:

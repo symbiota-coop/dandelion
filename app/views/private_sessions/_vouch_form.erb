@@ -6,7 +6,7 @@
     <%= text_area_tag :testimonial, value: own_vouch&.testimonial, class: 'form-control', rows: 3, id: 'vouch-testimonial', maxlength: PrivateSessionVouch::TESTIMONIAL_MAX_LENGTH %>
     <small class="form-text"><%= t('.name_and_picture') %></small>
   </div>
-  <button type="submit" class="btn btn-primary"><%= own_vouch ? t('.save') : t('.vouch') %></button>
+  <button type="submit" class="btn btn-primary"><%= own_vouch ? t('common.save') : t('.vouch') %></button>
   <% if own_vouch %>
     <a class="btn btn-outline-danger" data-method="post" data-confirm="<%= t('.remove_confirm') %>" href="<%= private_session.path %>/unvouch"><%= t('.remove') %></a>
   <% end %>

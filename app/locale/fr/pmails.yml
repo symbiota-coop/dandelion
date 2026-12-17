@@ -3,7 +3,6 @@ fr:
     _attachments:
       copy_url: Copier l'URL
       confirm_delete: Êtes-vous sûr ?
-      delete: Supprimer
     _block:
       ago: "il y a %{time}"
     _clicks:
@@ -46,7 +45,6 @@ fr:
       everyone: Tous les membres de %{name}
       monthly_donors: Donateurs mensuels
       not_monthly_donors: Personnes qui ne font pas de don mensuel
-      facilitators: Animateurs
       activity_html: 'Activité : <a href="%{path}">%{name}</a>'
       activity_tag: Une étiquette d'activité (n'existe plus)
       local_group_html: 'Groupe local : <a href="%{path}">%{name}</a>'
@@ -68,7 +66,6 @@ fr:
       everyone: Tous les membres de %{name}
       monthly_donors: Donateurs mensuels
       not_monthly_donors: Personnes qui ne font pas de don mensuel
-      facilitators: Animateurs
       activity: "Activité : %{name}"
       local_group: "Groupe local : %{name}"
     build:
@@ -76,7 +73,6 @@ fr:
         one: "%{count} personne"
         other: "%{count} personnes"
       save_and_continue: Enregistrer et continuer
-      save: Enregistrer
       set_to_field: "Veuillez renseigner le champ Destinataires"
     pmails:
       new_message: Nouveau message
@@ -87,19 +83,13 @@ fr:
       everyone: Tous les membres de %{name}
       monthly_donors: Donateurs mensuels
       not_monthly_donors: Personnes qui ne font pas de don mensuel
-      facilitators: Animateurs
-      activities: Activités
-      local_groups: Groupes locaux
-      events: Événements
       waitlists: Listes d'attente
       subject: Objet
-      search: Rechercher
       from: De
       created_by: Créé par
       status: Statut
       sent: Envoyé
       sending: Envoi en cours
-      edit: Modifier
       created_at: Créé à %{time}
       last_saved_at: Dernier enregistrement à %{time}
       queued_for_sending_at: En file d'attente pour envoi à %{time}

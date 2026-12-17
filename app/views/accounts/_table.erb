@@ -4,7 +4,7 @@
   <% privacy_col_class = defined?(modal) && modal ? 'col-12' : 'col-12 col-sm-auto' %>
   <% if (defined?(include_email) && include_email) || viewable?(account, :email, viewer_in_network: viewer_in_network) %>
     <tr>
-      <td><%= t('.email') %></td>
+      <td><%= t('common.email') %></td>
       <td>
         <div class="row justify-content-between g-0">
           <div class="col">
@@ -85,7 +85,7 @@
   <% end %>
   <% if viewable?(account, :gender, viewer_in_network: viewer_in_network) %>
     <tr>
-      <td><%= t('.gender') %></td>
+      <td><%= t('common.gender') %></td>
       <td>
         <div class="row justify-content-between g-0">
           <div class="col">
@@ -102,7 +102,7 @@
   <% end %>
   <% if viewable?(account, :location, viewer_in_network: viewer_in_network) && !account.location.match(/[0-9]/) %>
     <tr>
-      <td><%= t('.location') %></td>
+      <td><%= t('common.location') %></td>
       <td>
         <div class="row justify-content-between g-0">
           <div class="col">

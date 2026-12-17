@@ -33,29 +33,29 @@
   </li>
   <% if !current_account %>
     <li class="nav-item d-lg-none">
-      <a class="nav-link d-flex align-items-center gap-2" href="/accounts/new" data-bs-toggle="tooltip" title="<%= t('.sign_up') %>" data-bs-placement="right">
+      <a class="nav-link d-flex align-items-center gap-2" href="/accounts/new" data-bs-toggle="tooltip" title="<%= t('common.sign_up') %>" data-bs-placement="right">
         <i class="bi bi-person-fill-add"></i>
-        <span><%= t('.sign_up') %></span>
+        <span><%= t('common.sign_up') %></span>
       </a>
     </li>
     <li class="nav-item d-lg-none">
-      <a class="nav-link d-flex align-items-center gap-2" href="/accounts/sign_in" data-bs-toggle="tooltip" title="<%= t('.sign_in') %>" data-bs-placement="right">
+      <a class="nav-link d-flex align-items-center gap-2" href="/accounts/sign_in" data-bs-toggle="tooltip" title="<%= t('common.sign_in') %>" data-bs-placement="right">
         <i class="bi bi-box-arrow-in-right"></i>
-        <span><%= t('.sign_in') %></span>
+        <span><%= t('common.sign_in') %></span>
       </a>
     </li>
   <% end %>
   <li class="nav-item">
-    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if ['/events', '/e/'].any? { |path| request.path.starts_with?(path) } %>" href="/events" data-bs-toggle="tooltip" title="<%= t('.events') %>" data-bs-placement="right">
+    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if ['/events', '/e/'].any? { |path| request.path.starts_with?(path) } %>" href="/events" data-bs-toggle="tooltip" title="<%= t('common.events') %>" data-bs-placement="right">
       <i class="bi bi-calendar-event"></i>
-      <span><%= t('.events') %></span>
+      <span><%= t('common.events') %></span>
     </a>
   </li>
   <% if !current_account || current_account.organisationships.count > 20 %>
     <li class="nav-item">
-      <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path == '/organisations' %>" href="/organisations" data-bs-toggle="tooltip" title="<%= t('.organisations') %>" data-bs-placement="right">
+      <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path == '/organisations' %>" href="/organisations" data-bs-toggle="tooltip" title="<%= t('common.organisations') %>" data-bs-placement="right">
         <i class="bi bi-flag-fill"></i>
-        <span><%= t('.organisations') %></span>
+        <span><%= t('common.organisations') %></span>
       </a>
     </li>
   <% else %>
@@ -63,7 +63,7 @@
     <li class="nav-item has-sub">
       <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if active %>" href="#sidebar-organisations" role="button" aria-expanded="<%= active %>">
         <i class="bi bi-flag-fill"></i>
-        <span class="flex-grow-1"><%= t('.organisations') %></span>
+        <span class="flex-grow-1"><%= t('common.organisations') %></span>
         <i class="bi bi-chevron-down caret"></i>
       </a>
       <%= ul_nav ([
@@ -81,9 +81,9 @@
     </li>
   <% end %>
   <li class="nav-item">
-    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path == '/facilitators' %>" href="/facilitators" data-bs-toggle="tooltip" title="<%= t('.facilitators') %>" data-bs-placement="right">
+    <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path == '/facilitators' %>" href="/facilitators" data-bs-toggle="tooltip" title="<%= t('common.facilitators') %>" data-bs-placement="right">
       <i class="bi bi-person-circle"></i>
-      <span><%= t('.facilitators') %></span>
+      <span><%= t('common.facilitators') %></span>
     </a>
   </li>
   <li class="nav-item">
@@ -94,9 +94,9 @@
   </li>
   <% if !current_account %>
     <li class="nav-item">
-      <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if ['/gatherings', '/g/'].any? { |path| request.path.starts_with?(path) } %>" href="/gatherings" data-bs-toggle="tooltip" title="<%= t('.gatherings') %>" data-bs-placement="right">
+      <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if ['/gatherings', '/g/'].any? { |path| request.path.starts_with?(path) } %>" href="/gatherings" data-bs-toggle="tooltip" title="<%= t('common.gatherings') %>" data-bs-placement="right">
         <i class="bi bi-moon-fill"></i>
-        <span><%= t('.gatherings') %></span>
+        <span><%= t('common.gatherings') %></span>
       </a>
     </li>
   <% else %>
@@ -104,7 +104,7 @@
     <li class="nav-item has-sub">
       <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if active %>" href="#sidebar-gatherings" role="button" aria-expanded="<%= active %>">
         <i class="bi bi-moon-fill"></i>
-        <span class="flex-grow-1"><%= t('.gatherings') %></span>
+        <span class="flex-grow-1"><%= t('common.gatherings') %></span>
         <i class="bi bi-chevron-down caret"></i>
       </a>
       <%= ul_nav ([

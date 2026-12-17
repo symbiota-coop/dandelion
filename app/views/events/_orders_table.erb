@@ -61,12 +61,12 @@
 <table class="table" id="orders">
   <thead>
     <tr>
-      <th><%= t('.name') %></th>
+      <th><%= t('common.name') %></th>
       <% if defined?(event_name) %>
-        <th><%= t('.event') %></th>
+        <th><%= t('common.event') %></th>
       <% end %>
       <% if defined?(organisation_name) %>
-        <th><%= t('.organisation') %></th>
+        <th><%= t('common.organisation') %></th>
       <% end %>
       <th><%= t('.value') %></th>
       <% if defined?(donation_to_dandelion) %>
@@ -89,7 +89,7 @@
       <% end %>
       <% if @event %>
         <th>
-          <%= t('.feedback') %>
+          <%= t('common.feedback') %>
           <% if @event.started? && @event.organisation && !@event.evergreen? && @event.feedback_questions.present? %>
             <a data-method="post" data-confirm="<%= @event.finished? ? t('.resend_feedback_confirm') : t('.send_feedback_confirm') %>" href="/e/<%= @event.slug %>/resend_all_feedback_emails"><i class="bi bi-send"></i></a>
           <% end %>
@@ -166,10 +166,10 @@
         <span class="badge text-bg-secondary"><%= t('.credit_applied', amount: m(order.credit_applied, order.currency)) %></span>
       <% end %>
       <% if order.fixed_discount_applied %>
-        <span class="badge text-bg-secondary me-1"><%= t('.discount_amount', name: order.discount_code ? order.discount_code.code : t('.discount'), amount: m(order.fixed_discount_applied, order.currency)) %></span>
+        <span class="badge text-bg-secondary me-1"><%= t('.discount_amount', name: order.discount_code ? order.discount_code.code : t('common.discount'), amount: m(order.fixed_discount_applied, order.currency)) %></span>
       <% end %>
       <% if order.percentage_discount %>
-        <span class="badge text-bg-secondary me-1"><%= t('.discount_amount', name: order.discount_code ? order.discount_code.code : t('.discount'), amount: "#{order.percentage_discount}%") %></span>
+        <span class="badge text-bg-secondary me-1"><%= t('.discount_amount', name: order.discount_code ? order.discount_code.code : t('common.discount'), amount: "#{order.percentage_discount}%") %></span>
       <% end %>
       <% if order.percentage_discount_monthly_donor %>
         <span class="badge text-bg-secondary me-1"><%= t('.monthly_donor', percentage: "#{order.percentage_discount_monthly_donor}%") %></span>

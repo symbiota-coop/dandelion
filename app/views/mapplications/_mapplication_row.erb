@@ -32,7 +32,7 @@
       <% else %>
         <a class="btn mb-1 btn-secondary" data-method="post" href="/g/<%= @gathering.slug %>/mapplications/<%= mapplication.id %>/process?status=paused"><%= t('.pause') %></a>
       <% end %>
-      <a data-method="post" class="btn mb-1 btn-danger" href="/g/<%= @gathering.slug %>/mapplications/<%= mapplication.id %>/destroy" data-confirm="<%= t('.confirm_delete') %>"><%= t('.delete') %></a>
+      <a data-method="post" class="btn mb-1 btn-danger" href="/g/<%= @gathering.slug %>/mapplications/<%= mapplication.id %>/destroy" data-confirm="<%= t('.confirm_delete') %>"><%= t('common.delete') %></a>
     <% end %>
   <% end %>
 </td>

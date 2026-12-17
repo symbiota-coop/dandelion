@@ -14,7 +14,7 @@
         [(activity.discount_codes.count.positive? ? t('.discount_codes_with_count_html', number: activity.discount_codes.count) : t('.discount_codes')), "#{activity.path}/discount_codes"],
         [t('.event_stats'), "#{activity.path}/events/stats"],
         [t('.audience_stats'), "#{activity.path}/stats"],
-        [t('.feedback'), "#{activity.path}/feedback"],
+        [t('common.feedback'), "#{activity.path}/feedback"],
         [t('.mailer'), "#{activity.path}/pmails"]
       ].compact, button_text: %(#{activity.name}), container_class: 'btn-group mb-1' %>
   <% unless defined?(inline) %>

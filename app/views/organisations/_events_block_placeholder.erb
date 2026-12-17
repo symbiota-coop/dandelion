@@ -1,8 +1,8 @@
-<a class="btn btn-primary mb-3" href="/o/<%= @organisation.slug %>/events"><%= t('.all_events') %></a>
+<a class="btn btn-primary mb-3" href="/o/<%= @organisation.slug %>/events"><%= t('common.all_events') %></a>
 <% if can_create_events_for_organisation? || @organisation.allow_event_submissions %>
   <a class="btn btn-primary mb-3" href="/events/new?organisation_id=<%= @organisation.id %>">
     <% if can_create_events_for_organisation? %>
-      <%= t('.create') %>
+      <%= t('common.create_an_event') %>
     <% else %>
       <%= t('.submit') %>
     <% end %>

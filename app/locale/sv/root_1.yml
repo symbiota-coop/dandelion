@@ -1,7 +1,5 @@
 sv:
   root:
-    _alert:
-      close: Stäng
     _back:
       return_html: '<i class="bi bi-arrow-left"></i> Tillbaka till %{to}'
     _badges:
@@ -19,24 +17,12 @@ sv:
       placeholder: Skicka dina tankar, beröm, förslag eller rapportera ett problem
       record_voice_note: Spela in ett röstmeddelande
       send: Skicka feedback
-    _flash:
-      close: Stäng
-    _form_modal:
-      close: Stäng
-    _modal_content:
-      close: Stäng
     _nav:
       home: Hem
       daily: Dandelion Daily
-      sign_up: Registrera dig
-      sign_in: Logga in
-      events: Evenemang
-      organisations: Organisationer
       create_organisation: Skapa en organisation
       all_organisations: Alla organisationer
-      facilitators: Facilitatorer
       private_sessions: Privata sessioner
-      gatherings: Sammankomster
       create_gathering: Skapa en sammankomst
       all_gatherings: Alla sammankomster
       library: Bibliotek
@@ -59,8 +45,4 @@ sv:
       happy_sabbat: Glad %{name}!
       until_sabbat: "%{distance} till %{name}"
       referrals_tooltip: Belöningar för att få organisationer att börja använda Dandelion
-      search: Sök
       notifications: Notiser
-      messages: Meddelanden
-      sign_up: Registrera dig
-      sign_in: Logga in

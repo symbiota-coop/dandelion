@@ -6,8 +6,6 @@ sv:
       projected_outgoings: Beräknade utgifter
       actual_outgoings: Faktiska utgifter
       item: Post
-      amount: Belopp
-      tickets: Biljetter
       option_times_count: "%{name} x %{number}"
       processed_via_dandelion: "(%{amount} hanterat via Dandelion)"
       team: Team
@@ -24,6 +22,4 @@ sv:
       list_an_expense: Registrera en utgift
     payments:
       paid_by: Betalat av
-      amount: Belopp
-      date: Datum
       still_a_member: Fortfarande medlem?

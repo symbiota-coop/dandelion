@@ -7,7 +7,7 @@
           <%= text_field_tag :q, class: 'form-control', value: params[:q] %>
         </div>
         <%= checkbox t('.subscribed_to_mailer'), slug: 'subscribed_to_mailer' %>
-        <%= submit_tag t('.search'), class: 'btn btn-primary' %>
+        <%= submit_tag t('common.search'), class: 'btn btn-primary' %>
       <% end %>
     </div>
     <div class="col-12 col-sm-auto">
@@ -28,7 +28,7 @@
 <div style="display: none" class="mb-3">
   <% form_tag "#{resource_path}/add_follower" do %>
     <div class="input-group d-inline-flex w-auto">
-      <%= email_field_tag :email, class: 'form-control', placeholder: t('.email'), 'aria-label': t('.email') %>
+      <%= email_field_tag :email, class: 'form-control', placeholder: t('common.email'), 'aria-label': t('common.email') %>
       <%= submit_tag t('.add_follower'), class: 'btn btn-primary' %>
     </div>
   <% end %>
@@ -39,7 +39,7 @@
 <table class="table">
   <thead>
     <tr>
-      <th><%= t('.name') %></th>
+      <th><%= t('common.name') %></th>
       <th><%= t('.subscribed') %></th>
       <th><%= t('.following_since') %></th>
       <th></th>

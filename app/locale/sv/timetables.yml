@@ -17,7 +17,6 @@ sv:
         other: "%{count} kommentarer"
       unschedule_confirm: Är du säker på att du vill ta bort den här aktiviteten från schemat?
       unschedule: Ta bort från schemat
-      edit: Redigera
     _tactivity_form:
       create: Skapa aktivitet
       update: Uppdatera aktivitet

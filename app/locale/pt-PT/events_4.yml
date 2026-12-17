@@ -4,19 +4,15 @@ pt-PT:
       secret_ticket_type: Tipo de bilhete secreto
     _ticketholder_email:
       email: Email
-    _ticketholder_name:
-      name: Nome
     _tickets_table:
       csv: CSV
       pdf: PDF
-      name: Nome
       ticket_type: Tipo de bilhete
       ticket_id: ID do bilhete
       price: Preço
       created_at: Criado em
       deleted_at: Eliminado em
       checked_in: Check-in feito
-      feedback: Feedback
       resend_feedback_confirm: Reenviar o email de feedback a todos os participantes elegíveis?
       send_feedback_confirm: Enviar o email de feedback a todos os participantes elegíveis?
       actions: Ações
@@ -39,9 +35,7 @@ pt-PT:
     _view_options:
       list: Lista
       grid: Grelha
-      map: Mapa
       calendar: Calendário
-      sort_by: Ordenar por
       event_date: Data do evento
       most_recently_created: Criados mais recentemente
       random: Aleatório
@@ -77,7 +71,6 @@ pt-PT:
       incomplete: Incompletos
       discounted: Com desconto
       deleted: Eliminados
-      search: Pesquisar
     check_in_secret_error:
       title: Ups, o segredo está errado
       enter: Introduza o segredo de check-in correto para o evento
@@ -107,9 +100,7 @@ pt-PT:
       confirm_delete_no_refund: "Eliminar este evento sem reembolsar as suas encomendas?"
     donations:
       search_donations: Pesquisar donativos
-      search: Pesquisar
       received_html: Foram recebidos <strong>%{amount}</strong> em donativos deste evento.
-      name: Nome
       donation: Donativo
       created_at: Criado em
       deleted_account: (conta eliminada)

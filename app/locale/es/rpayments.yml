@@ -11,7 +11,6 @@ es:
       add: Añadir pago
       add_title: Añadir pago
       role: Rol
-      amount: Importe
       notes: Notas
       logged: Registrado
       by_html: por %{link}

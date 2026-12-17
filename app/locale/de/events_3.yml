@@ -7,8 +7,6 @@ de:
       containing_the_word: mit dem Wort
       near: in der Nähe von
       online: Online
-      in_person: Vor Ort
-      search: Suchen
     _sessions_box:
       sessions:
         one: "%{count} Sitzung"
@@ -29,9 +27,7 @@ de:
       star: Diese Veranstaltung markieren (erscheint in Ihren bevorstehenden Veranstaltungen)
       unstar: Markierung dieser Veranstaltung entfernen
     _stripe_charges_table:
-      name: Name
       charge_id: Zahlungs-ID
-      description: Beschreibung
       original_amount: Ursprünglicher Betrag
       paid_to_revenue_sharer: An Umsatzbeteiligte ausgezahlt
       application_fee: Anwendungsgebühr
@@ -54,7 +50,6 @@ de:
       revenue: Umsatz
       stripe_fees: Stripe-Gebühren
       net: Netto
-      date: Datum
       customer: Kunde
       charges_heading: Zahlungen
       stripe_error: "Stripe hat einen Fehler zurückgegeben: %{error}"
@@ -92,7 +87,6 @@ de:
     _ticket_price:
       transferred: Übertragen
       discount: "%{code}: %{percentage}%"
-      discount_default: Rabatt
       monthly_donor: "Monatliche Spende: %{percentage}%"
       incomplete: Diese Person schließt gerade die Bestellung ab. Wenn sie sie nicht bald abschließt, wird die Bestellung entfernt.
     _ticket_type:

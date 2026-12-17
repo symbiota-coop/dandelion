@@ -19,7 +19,6 @@ en:
       rule: Rule
       baseline: Baseline
       asn: ASN
-      description: Description
       country: Country
       bot_pct: "Bot %"
       count: Count
@@ -35,7 +34,6 @@ en:
         one: "No ASNs above threshold in the last %{count} hour"
         other: "No ASNs above threshold in the last %{count} hours"
       blocked_asns: Blocked ASNs
-      name: Name
       no_blocked: No blocked ASNs
       rule_fetch_failed: Could not fetch rule from Cloudflare API.
       legit_asns: Legit ASNs
@@ -57,7 +55,6 @@ en:
       in_sync: In sync
       out_of_sync: "%{count} out of sync"
       account: Account
-      event: Event
       field: Field
       current: Current
       expected: Expected
@@ -65,10 +62,8 @@ en:
       ms: "%{ms} ms"
       and_more: "and %{count} more"
     charts:
-      events: Events
       active_organisations: Active organisations
       orders: Orders
-      tickets: Tickets
       accounts: Accounts
       dominance: Dominance of leading organisation
     collections:

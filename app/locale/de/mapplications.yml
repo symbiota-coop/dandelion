@@ -6,7 +6,6 @@ de:
       discussion: Diskussion (nur für Mitglieder sichtbar)
     _mapplication_modal:
       title_html: "Bewerbung von %{link} für %{gathering}"
-      close: Schließen
     _mapplication_row:
       accepted: Angenommen!
       paused_by: Pausiert von %{name}
@@ -14,9 +13,7 @@ de:
       unpause: Fortsetzen
       pause: Pausieren
       confirm_delete: Sind Sie sicher, dass Sie diese Bewerbung löschen möchten?
-      delete: Löschen
     _mapplications:
-      name: Name
       applied_on: Beworben am
       proposers_and_supporters: Vorschlagende und Unterstützende
     _threshold:
@@ -59,7 +56,6 @@ de:
       title: Pausierte Bewerbungen
     pending:
       search_applicants: Bewerbende suchen
-      search: Suchen
       details: Details
       pictures: Bilder
       view_paused:

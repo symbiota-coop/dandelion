@@ -1,31 +1,21 @@
 de:
   organisations:
-    local_groups:
-      title: Lokalgruppen
     orders:
       search_between: Bestellungen suchen zwischen
       and: und
       containing: mit dem Wort
       via_affiliate: über Partner
       deleted: Gelöscht
-      search: Suchen
     organisation:
       latest_newsletters: Neueste Newsletter
-      events: Veranstaltungen
-      activities: Aktivitäten
-      local_groups: Lokalgruppen
       feedback: Feedback zu Veranstaltungen von %{name}
     organisations:
-      title: Organisationen
       create: Organisation erstellen
       following: Folge ich
       admin: Administrator
       search_organisations: Organisationen suchen
-      search: Suchen
       blocks: Blöcke
       network: Netzwerk
-      map: Karte
-      sort_by: Sortieren nach
       most_followers: Meiste Follower
       most_recent: Zuletzt erstellt
       network_help: Knotengröße ~ Anzahl der Follower, Kantengewicht ~ Anzahl gemeinsamer Follower.

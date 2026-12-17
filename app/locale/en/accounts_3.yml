@@ -23,7 +23,6 @@ en:
       change_email: Change email
     ethereum:
       title: Sign in with Ethereum
-      sign_in: Sign in
     new:
       title: Join us
     password:
@@ -48,8 +47,6 @@ en:
     sign_in:
       title: Sign in
       sign_in_with: 'Sign in with '
-      sign_in: Sign in
-      email: Email
       password: Password
       forgot_password: Forgot your password, or no password?
       get_code: Get a sign in code to your email
@@ -68,5 +65,3 @@ en:
       teams:
         one: "%{count} team"
         other: "%{count} teams"
-      organisations: Organisations
-      gatherings: Gatherings

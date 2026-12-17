@@ -333,7 +333,7 @@ class Gathering
       end
     end
 
-    selects << [:gender, I18n.t('models.gathering.filter_gender'), [
+    selects << [:gender, I18n.t('common.gender'), [
       [:women, I18n.t('models.gathering.filter_women'), memberships.and(:account_id.in => members.and(:gender.in => ['Woman', 'Cis Woman']).pluck(:id))],
       [:men, I18n.t('models.gathering.filter_men'), memberships.and(:account_id.in => members.and(:gender.in => ['Man', 'Cis Man']).pluck(:id))],
       [:other_genders, I18n.t('models.gathering.filter_other_genders'), memberships.and(:account_id.in => members.and(:gender.nin => ['Woman', 'Cis Woman', 'Man', 'Cis Man', nil]).pluck(:id))],

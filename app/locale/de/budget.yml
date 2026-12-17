@@ -6,8 +6,6 @@ de:
       projected_outgoings: Geplante Ausgaben
       actual_outgoings: Tatsächliche Ausgaben
       item: Posten
-      amount: Betrag
-      tickets: Tickets
       option_times_count: "%{name} x %{number}"
       processed_via_dandelion: "(%{amount} über Dandelion abgewickelt)"
       team: Team
@@ -24,6 +22,4 @@ de:
       list_an_expense: Eine Ausgabe erfassen
     payments:
       paid_by: Bezahlt von
-      amount: Betrag
-      date: Datum
       still_a_member: Noch Mitglied?

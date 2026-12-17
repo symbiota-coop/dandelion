@@ -17,5 +17,4 @@ sv:
       send: Skicka
     messages:
       search_for_someone: Sök efter någon
-      messages: Meddelanden
       no_messages: Dina meddelanden visas här.

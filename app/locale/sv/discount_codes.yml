@@ -6,7 +6,6 @@ sv:
     discount_codes:
       create: Skapa en rabattkod
       code: Kod
-      discount: Rabatt
       uses: Användningar
       term: Gäller bara biljetter som innehåller termen
       created_by: Skapad av

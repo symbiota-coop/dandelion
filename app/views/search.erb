@@ -16,7 +16,7 @@
 
 <div class="nav-wrapper">
   <ul class="nav nav-tabs">
-    <% { t('.events') => 'events', t('.people') => 'accounts', t('.organisations') => 'organisations', t('.gatherings') => 'gatherings' }.each { |k,v| %>
+    <% { t('common.events') => 'events', t('.people') => 'accounts', t('common.organisations') => 'organisations', t('common.gatherings') => 'gatherings' }.each { |k,v| %>
     <li class="nav-item"><a class="nav-link <%= 'active' if @type == v %>" href="javascript:;" onclick="$('#type').val(<%= v.to_json %>);
             $('#search-form').submit()"><%= k %></a></li>
     <% } %>

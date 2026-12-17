@@ -1,6 +1,6 @@
 <div class="row">
   <div class="col-lg-6 mb-4">
-    <h2><%= t('.events') %></h2>
+    <h2><%= t('common.events') %></h2>
     <%= cp(:chart, locals: { countable: Event.all, months_ago: 24, make_projection: true }, key: "/stats/charts/events", expires: 3.hours.from_now) %>
   </div>
 
@@ -15,7 +15,7 @@
   </div>
 
   <div class="col-lg-6 mb-4">
-    <h2><%= t('.tickets') %></h2>
+    <h2><%= t('common.tickets') %></h2>
     <%= cp(:chart, locals: { countable: Ticket.all, months_ago: 24, make_projection: true }, key: "/stats/charts/tickets", expires: 3.hours.from_now) %>
   </div>
 
