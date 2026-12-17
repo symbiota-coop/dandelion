@@ -15,7 +15,9 @@ module OrganisationMonthlyDonations
   # they were. Then records each and clears the donors of this method it didn't record (lapsed, left out by a filter,
   # or not saved), so a sync that stops while writing leaves those it hadn't reached as they were too. It clears only
   # donors it saw before fetching, and only if nothing has recorded their donation since (their revision is the
-  # same), as GoCardless's webhook can record a donor while the sync waits on GoCardless
+  # same), as GoCardless's webhook can record a donor while the sync waits on GoCardless. It clears each holding the
+  # organisationship's lock, as record_monthly_donor records each holding it, so a webhook saving a donor when the sync
+  # reaches them finishes first, and the sync sees its new revision
   def sync_monthly_donors(method, errors:, rejected:, rejected_message:)
     donors_before = organisationships.and(monthly_donation_method: method).pluck(:id, :monthly_donation_revision)
 
@@ -31,19 +33,25 @@ module OrganisationMonthlyDonations
 
     donors_before.each do |organisationship_id, revision|
       next if recorded_ids.include?(organisationship_id)
+      next unless (organisationship = organisationships.find(organisationship_id))
 
-      lapsed = organisationships.and(_id: organisationship_id, monthly_donation_method: method, monthly_donation_revision: revision).find_one_and_update(
-        { '$set' => { monthly_donation_method: nil, monthly_donation_amount: nil, monthly_donation_currency: nil,
-                      monthly_donation_start_date: nil, monthly_donation_annual: nil } },
-        return_document: :before
-      )
+      lapsed = RecordLock.hold(organisationship) do
+        organisationships.and(_id: organisationship_id, monthly_donation_method: method, monthly_donation_revision: revision).find_one_and_update(
+          { '$set' => { monthly_donation_method: nil, monthly_donation_amount: nil, monthly_donation_currency: nil,
+                        monthly_donation_start_date: nil, monthly_donation_annual: nil } },
+          return_document: :before
+        )
+      end
       send_finished_monthly_donor_notification(lapsed) if lapsed
     end
     set("#{method.downcase}_sync_error": nil)
   end
 
   # Records the account with this email (made if there's none) as a monthly donor, returning their organisationship,
-  # or nil if it wasn't saved. donation has the monthly_donation_ fields without their prefix
+  # or nil if it wasn't saved. donation has the monthly_donation_ fields without their prefix. It reads, assigns and
+  # saves the donation holding the organisationship's lock, as a sync clears lapsed donors holding it: Mongoid saves
+  # only the fields that changed from what it read, so a clear between the read and the save (while geocoding a new
+  # postcode, say) would leave the fields it thought unchanged cleared
   def record_monthly_donor(email:, name:, **donation)
     begin
       account = Account.find_by(email: email.downcase.strip) || Account.create!(name: name, email: email)
@@ -53,10 +61,15 @@ module OrganisationMonthlyDonations
     end
 
     organisationship = organisationships.find_by(account: account) || organisationships.create(account: account)
-    send_notification = organisationship.monthly_donation_method.nil?
-    organisationship.assign_attributes(donation.transform_keys { |key| :"monthly_donation_#{key}" })
-    organisationship.monthly_donation_revision = organisationship.monthly_donation_revision.to_i + 1
-    return unless organisationship.save
+    send_notification = nil
+    saved = RecordLock.hold(organisationship) do
+      organisationship.reload if organisationship.persisted?
+      send_notification = organisationship.monthly_donation_method.nil?
+      organisationship.assign_attributes(donation.transform_keys { |key| :"monthly_donation_#{key}" })
+      organisationship.monthly_donation_revision = organisationship.monthly_donation_revision.to_i + 1
+      organisationship.save
+    end
+    return unless saved
 
     send_new_monthly_donor_notification(organisationship) if send_notification
     organisationship
