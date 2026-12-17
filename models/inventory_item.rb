@@ -32,10 +32,4 @@ class InventoryItem
   def circle
     gathering
   end
-
-  def self.human_attribute_name(attr, options = {})
-    {
-      name: I18n.t('models.inventory_item.label_name')
-    }[attr.to_sym] || super
-  end
 end

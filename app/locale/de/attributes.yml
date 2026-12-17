@@ -1,5 +1,5 @@
 # Form field labels: what human_attribute_name falls back to for a field whose model has no label of its own
-# (lib/form_builder.rb). A model gives a field its own label in its human_attribute_name
+# (lib/form_builder.rb). A model gives a field its own label in mongoid.attributes.<model>.<field> (mongoid.yml)
 de:
   attributes:
     enable_teams: "Teams aktivieren"

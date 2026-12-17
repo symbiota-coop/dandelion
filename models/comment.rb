@@ -232,11 +232,5 @@ class Comment
     tokens['gathering_unsubscribe_token'] = account.unsubscribe_token_for(commentable.gathering) if commentable.respond_to?(:gathering) && commentable.gathering
     tokens
   end
-
-  def self.human_attribute_name(attr, options = {})
-    {
-      force: I18n.t('models.comment.label_force')
-    }[attr.to_sym] || super
-  end
 end
 

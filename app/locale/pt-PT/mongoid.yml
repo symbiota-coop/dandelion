@@ -50,12 +50,12 @@ pt-PT:
         email_confirmed: Email confirmado
         updated_profile: Perfil atualizado
         admin: Administrador
-        unsubscribed: Não receber nenhum email do Dandelion
+        unsubscribed: Não receber qualquer email do Dandelion
         unsubscribed_messages: Não receber notificações por email de mensagens diretas
         unsubscribed_feedback: Não receber pedidos de feedback
         unsubscribed_reminders: Não receber lembretes de eventos
         block_reply_by_email: Bloquear resposta por email
-        hidden: Tornar o meu perfil privado e visível só para mim
+        hidden: Tornar o meu perfil privado e visível apenas para mim
         seen_intro_tour: Visita de introdução vista
         has_signed_in: Já iniciou sessão
         legacy_sessions_revoked: Sessões antigas revogadas
@@ -75,6 +75,9 @@ pt-PT:
         gatherings_privacy: Privacidade dos encontros
         following_privacy: Privacidade de quem segue
         followers_privacy: Privacidade dos seguidores
+        image: Fotografia
+        hear_about: Como teve conhecimento deste evento?
+        locale: Idioma
       account_contribution:
         amount: Montante
         currency: Moeda
@@ -124,8 +127,8 @@ pt-PT:
         name: Nome
         weeks: Semanas
         o: Ordem
-        hidden: Oculto
-        button: Botão
+        hidden: Ocultar carrossel
+        button: Mostrar botão
         tag_names: Nomes das etiquetas
         update_tag_names: Atualizar nomes das etiquetas
       cohostship:
@@ -197,17 +200,17 @@ pt-PT:
         suggested_donation: Donativo sugerido
         minimum_donation: Donativo mínimo
         capacity: Capacidade total
-        extra_info_for_ticket_email: Informação adicional para o email de confirmação da encomenda
-        extra_info_for_recording_email: Informação adicional para o email de confirmação da encomenda
+        extra_info_for_ticket_email: Informações adicionais para o email de confirmação da encomenda
+        extra_info_for_recording_email: Informações adicionais para o email de confirmação da encomenda
         notes: Notas privadas
         cancelled: Cancelado
         cancellation_message: Mensagem de cancelamento
-        redirect_url: URL de redirecionamento após pagamento com sucesso
+        redirect_url: URL de redirecionamento após pagamento bem-sucedido
         purchase_url: URL de compra de bilhetes
         currency: Moeda
         time_zone: Fuso horário
         questions: Perguntas adicionais no formulário de encomenda
-        add_a_donation_to: Texto ao lado do campo de donativo
+        add_a_donation_to: Texto junto ao campo de donativo
         donation_text: Texto abaixo do campo de donativo
         carousel_text: Texto de pré-visualização
         select_tickets_intro: Introdução da seleção de bilhetes
@@ -218,9 +221,9 @@ pt-PT:
         fixed_contribution_gbp: Contribuição fixa (GBP)
         cap_gbp: Limite (GBP)
         promotion_fee_gbp: Taxa de promoção (GBP)
-        oc_slug: Slug do evento no Open Collective
+        oc_slug: Slug do evento no OpenCollective
         gocardless_instalment_count: Prestações GoCardless
-        match_phrase: Frase de correspondência do menu
+        match_phrase: Expressão de correspondência do menu pendente
         theme_color: Cor do tema
         voyage_embedding: Embedding Voyage
         atproto_uri: URI do ATProto
@@ -240,7 +243,7 @@ pt-PT:
         profit_share_to_category_steward: Partilha de lucro para o responsável da categoria
         profit_share_to_social_media: Partilha de lucro para as redes sociais
         stripe_revenue_adjustment: Ajuste de receita do Stripe
-        no_discounts: Sem descontos para doadores mensais
+        no_discounts: Sem descontos para dadores mensais
         hide_deleted_filters: Ocultar filtros eliminados
         hide_discussion: Ocultar discussão
         monthly_donors_only: Apenas doadores mensais
@@ -248,17 +251,17 @@ pt-PT:
         secret: Secreto
         show_emails: Permitir que todos os administradores do evento vejam os emails dos participantes
         featured: Em destaque
-        opt_in_organisation: Permitir que as pessoas aceitem receber emails da(s) organização(ões) anfitriã(s)
-        opt_in_facilitator: Permitir que as pessoas aceitem receber emails dos facilitadores
-        hide_few_left: Ocultar etiquetas de "poucos bilhetes restantes"
+        opt_in_organisation: Permitir que as pessoas subscrevam emails da(s) organização(ões) anfitriã(s)
+        opt_in_facilitator: Permitir que as pessoas subscrevam emails dos facilitadores
+        hide_few_left: Ocultar etiquetas de «poucos bilhetes disponíveis»
         hide_organisation_footer: Ocultar rodapé da organização
         ask_hear_about: Perguntar às pessoas como souberam do evento
-        send_order_notifications: Enviar notificações por email de encomendas e registos na lista de espera
+        send_order_notifications: Enviar notificações por email de encomendas e inscrições na lista de espera
         raw_description: Descrição em bruto
         trending: Em tendência
         hide_from_carousels: Ocultar dos carrosséis
         no_tickets_pdf: Não incluir o PDF dos bilhetes no email de confirmação
-        send_ticketholder_confirmation: Enviar confirmação da encomenda aos outros titulares de bilhetes
+        send_ticketholder_confirmation: Enviar a confirmação da encomenda aos restantes titulares de bilhete
         enable_resales: Ativar revendas
         donations_to_organisation: Donativos para a organização
         browsable: Navegável
@@ -267,7 +270,7 @@ pt-PT:
         blank_price_for_free_tickets: Preço em branco para bilhetes gratuitos
         ai_tagged: Etiquetado por IA
         has_organisation: Tem organização
-        minimal_only: Mostrar apenas em conteúdo incorporado
+        minimal_only: Mostrar apenas em conteúdos incorporados
         direct_charges: Cobranças diretas
         no_sales_after_end_time: Sem vendas após o fim do evento
         always_show_full_ticket_form: Mostrar sempre o formulário de bilhete completo
@@ -281,10 +284,15 @@ pt-PT:
         page_image_width_unmagic: Largura da imagem da página (fixa)
         page_image_height_unmagic: Altura da imagem da página (fixa)
         google_ads_conversion_label: Etiqueta de conversão do Google Ads
-        google_ads_enhanced_conversions: Conversões avançadas do Google Ads
+        google_ads_enhanced_conversions: Conversões otimizadas do Google Ads
         tag_names: Nomes das etiquetas
         update_tag_names: Atualizar nomes das etiquetas
-        update_activity_events: Atualizar todos os eventos futuros desta atividade com a mesma informação principal
+        update_activity_events: Atualizar todos os eventos futuros desta atividade com as mesmas informações principais
+        gathering_id: Adicionar a este encontro as pessoas que compram bilhetes
+        tax_rate_id: ID da taxa de imposto do Stripe
+        page_image: Imagem da página do evento
+        facebook_pixel_id: ID do Facebook Pixel
+        google_ads_conversion_id: ID de conversão do Google Ads
       event_boost:
         start_time: Hora de início
         end_time: Hora de fim
@@ -336,7 +344,7 @@ pt-PT:
         balance: Saldo
         paypal_email: Email do PayPal
         currency: Moeda
-        invitations_granted: Número de pessoas que cada um pode convidar por predefinição
+        invitations_granted: As pessoas podem convidar este número de pessoas por predefinição
         stripe_endpoint_secret: Segredo do endpoint do Stripe
         stripe_pk: Chave pública do Stripe
         stripe_sk: Chave secreta do Stripe
@@ -359,8 +367,8 @@ pt-PT:
         democratic_threshold: Permitir que todos os membros do encontro sugiram um número mágico, e usar a mediana
         require_reason_proposer: Os proponentes têm de indicar um motivo
         require_reason_supporter: Os apoiantes têm de indicar um motivo
-        hide_members_on_application_form: Não mostrar os membros existentes no formulário de candidatura
-        hide_invitations: Tornar o número de convites concedidos visível apenas para administradores
+        hide_members_on_application_form: Não mostrar os membros atuais no formulário de candidatura
+        hide_invitations: Tornar o número de convites concedidos visível apenas para os administradores
         listed: Listar este encontro publicamente
         hide_paid: Ocultar colunas financeiras na lista de membros
       inventory_item:
@@ -471,19 +479,19 @@ pt-PT:
         name: Nome da organização
         slug: URL
         website: Website
-        reply_to: Endereço de resposta para emails de bilhetes
-        intro_text: Texto de introdução da página inicial da organização
+        reply_to: Endereço de resposta para os emails de bilhetes
+        intro_text: Texto de introdução para a página inicial da organização
         image_width_unmagic: Largura da imagem (fixa)
         image_height_unmagic: Altura da imagem (fixa)
         has_image: Tem imagem
         plausible_analytics_domain: Domínio do Plausible Analytics
         simple_analytics_domain: Domínio do Simple Analytics
-        mailgun_api_key: Chave da API do Mailgun
+        mailgun_api_key: Chave de API do Mailgun
         mailgun_domain: Domínio do Mailgun
         mailgun_region: Região do Mailgun
         mailgun_webhook_signing_key: Chave de assinatura do webhook do Mailgun
         mailgun_sto: STO do Mailgun
-        calendar_import_urls: URLs iCal
+        calendar_import_urls: URLs de iCal
         calendar_import_last_synced_at: Última sincronização da importação de calendário
         calendar_import_last_sync_error: Último erro de sincronização da importação de calendário
         calendar_import_feed_calendar_names: Nomes dos calendários do feed de importação
@@ -492,7 +500,7 @@ pt-PT:
         collect_location: Pedir a localização dos compradores de bilhetes
         collect_phone: Pedir o número de telemóvel dos compradores de bilhetes
         post_url: URL de publicação
-        extra_info_for_ticket_email: Informação adicional para o email de confirmação da encomenda
+        extra_info_for_ticket_email: Informações adicionais para o email de confirmação da encomenda
         event_footer: Rodapé do evento
         minimal_head: Conteúdo adicional para &lt;head&gt; ao incorporar a página de eventos
         theme_color: Cor do tema
@@ -510,16 +518,16 @@ pt-PT:
         monthly_donation_welcome_from: Remetente do email de boas-vindas para novos doadores mensais
         monthly_donation_welcome_subject: Assunto do email de boas-vindas para novos doadores mensais
         monthly_donation_welcome_body: Corpo do email de boas-vindas para novos doadores mensais
-        add_a_donation_to: Texto ao lado do campo de donativo
+        add_a_donation_to: Texto junto ao campo de donativo
         donation_text: Texto abaixo do campo de donativo
-        become_a_member_url: URL para tornar-se membro
+        become_a_member_url: URL para se tornar membro
         events_banner: Faixa de eventos
         banned_emails: Emails banidos
         paid_up: Em dia
         paid_up_fraction: Fração em dia
         send_ticket_emails_from_organisation: Enviar emails de bilhetes a partir da organização
         show_sign_in_link_in_ticket_emails: Mostrar ligação de início de sessão nos emails de bilhetes
-        show_ticketholder_link_in_ticket_emails: Mostrar nos emails de bilhetes a ligação para indicar os dados dos titulares dos bilhetes
+        show_ticketholder_link_in_ticket_emails: Mostrar nos emails de bilhetes uma ligação para as pessoas indicarem os dados dos titulares dos bilhetes
         experimental: Experimental
         unsanitized_ok: Sem sanitização permitido
         can_set_contribution: Pode definir a contribuição
@@ -550,7 +558,7 @@ pt-PT:
         start_date_placeholder: Marcador da data de início
         end_date_placeholder: Marcador da data de fim
         event_types_placeholder: Marcador dos tipos de evento
-        show_details_table_in_ticket_emails: Mostrar cabeçalho com ícones de data e localização nos emails de bilhetes
+        show_details_table_in_ticket_emails: Mostrar cabeçalho com ícones de data e local nos emails de bilhetes
         hide_from_homepage: Ocultar da página inicial
         event_questions_to_include_in_metadata: Perguntas do evento a incluir nos metadados
         atproto_handle: Identificador Bluesky/ATProto
@@ -567,23 +575,29 @@ pt-PT:
         stripe_sk: Chave secreta do Stripe
         card_last4: Últimos 4 dígitos do cartão
         billing_address_collection: Recolha da morada de faturação
-        mollie_api_key: Chave da API do Mollie
+        mollie_api_key: Chave de API do Mollie
         paypal_secret: Segredo do PayPal
         paypal_sandbox: Usar a sandbox do PayPal
         gocardless_access_token: Token de acesso do GoCardless
         gocardless_endpoint_secret: Segredo do webhook do GoCardless
         gocardless_filter: Filtro do GoCardless
         gocardless_instant_bank_pay: Ativar GoCardless Instant Bank Pay
-        gocardless_instalments: Ativar prestações GoCardless
+        gocardless_instalments: Ativar prestações do GoCardless
         gocardless_subscriptions: Registar pessoas com subscrições GoCardless ativas como doadores mensais
         gocardless_sync_error: Erro de sincronização do GoCardless
-        patreon_client_secret: Segredo do cliente Patreon
-        patreon_refresh_token: Token de atualização do criador no Patreon
+        patreon_client_secret: Segredo de cliente do Patreon
+        patreon_refresh_token: Token de atualização do criador do Patreon
         patreon_sync_error: Erro de sincronização do Patreon
         evm_address: Endereço EVM
         oc_slug: Slug do Open Collective
         google_ads_conversion_label: Etiqueta de conversão do Google Ads
-        google_ads_enhanced_conversions: Conversões avançadas do Google Ads
+        google_ads_enhanced_conversions: Conversões otimizadas do Google Ads
+        stripe_client_id: ID de cliente do Stripe
+        paypal_client_id: ID de cliente do PayPal
+        patreon_client_id: ID de cliente do Patreon
+        tax_rate_id: ID da taxa de imposto do Stripe
+        facebook_pixel_id: ID do Facebook Pixel
+        google_ads_conversion_id: ID de conversão do Google Ads
       organisation_contribution:
         amount: Montante
         currency: Moeda
@@ -596,6 +610,7 @@ pt-PT:
         description: Descrição
         threshold: Limiar
         discount: Desconto
+        gc_plan_id: ID do plano GoCardless
       organisationship:
         stripe_connect_json: JSON do Stripe Connect
         stripe_account_json: JSON da conta Stripe
@@ -650,6 +665,9 @@ pt-PT:
         gift: Oferta
         file: Ficheiro
         to_option: Para
+        event_id: Excluir pessoas que participam neste evento
+        activity_id: Excluir pessoas que participam em próximos eventos desta atividade
+        local_group_id: Excluir pessoas deste grupo local
       pmail_link:
         url: URL
         clicks: Cliques
@@ -709,6 +727,8 @@ pt-PT:
         name: Nome
         o: Ordem
         worth: Valor
+      shift:
+        rslot_id: Vaga
       sign_in:
         path: Caminho
         query_string: Cadeia de consulta
@@ -725,6 +745,7 @@ pt-PT:
         item: Item
         amount: Custo
         reimbursed: Reembolsado
+        account_id: Pago por
       stash:
         key: Chave
         value: Valor
@@ -766,6 +787,7 @@ pt-PT:
         name: Nome da atividade
         description: Descrição
         has_image: Tem imagem
+        tslot_id: Vaga
       team:
         name: Nome
         intro: Introdução

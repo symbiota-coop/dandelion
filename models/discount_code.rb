@@ -66,18 +66,4 @@ class DiscountCode
   def self.fixed_discount_currencies
     CURRENCY_OPTIONS
   end
-
-  def self.new_hints
-    {
-      description: I18n.t('models.discount_code.new_hint_description'),
-      maximum_uses: I18n.t('models.discount_code.new_hint_maximum_uses'),
-      percentage_discount: I18n.t('models.discount_code.new_hint_percentage_discount'),
-      fixed_discount_amount: I18n.t('models.discount_code.new_hint_fixed_discount_amount'),
-      filter: I18n.t('models.discount_code.new_hint_filter')
-    }
-  end
-
-  def self.edit_hints
-    {}.merge(new_hints)
-  end
 end

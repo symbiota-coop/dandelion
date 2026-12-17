@@ -453,25 +453,8 @@ class Pmail
     ticket_type && organisation&.events&.find(ticket_type.event_id)
   end
 
-  def self.new_hints
-    {
-      from: I18n.t('models.pmail.new_hint_from_html', domain: ENV['DOMAIN']),
-      link_params: I18n.t('models.pmail.new_hint_link_params'),
-      preview_text: I18n.t('models.pmail.new_hint_preview_text')
-    }
-  end
-
-  def self.edit_hints
-    {}.merge(new_hints)
-  end
-
-  def self.human_attribute_name(attr, options = {})
-    {
-      to_option: I18n.t('models.pmail.label_to_option'),
-      event_id: I18n.t('models.pmail.label_event_id'),
-      activity_id: I18n.t('models.pmail.label_activity_id'),
-      local_group_id: I18n.t('models.pmail.label_local_group_id'),
-      link_params: I18n.t('models.pmail.label_link_params')
-    }[attr.to_sym] || super
+  # Hints with values from code (CoreExtensions.field_hint); the rest are in app/locale's hints.pmail
+  def self.computed_hint(field)
+    I18n.t('models.pmail.new_hint_from_html', domain: ENV['DOMAIN']) if field.to_sym == :from
   end
 end

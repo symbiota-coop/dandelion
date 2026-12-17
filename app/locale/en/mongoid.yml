@@ -1,0 +1,206 @@
+---
+en:
+  mongoid:
+    attributes:
+      account:
+        name: Full name
+        image: Photo
+        phone: Phone number
+        unsubscribed: Opt out of all emails from Dandelion
+        unsubscribed_messages: Opt out of email notifications of direct messages
+        unsubscribed_feedback: Opt out of requests for feedback
+        unsubscribed_reminders: Opt out of event reminders
+        hidden: Make my profile private and visible only to me
+        hear_about: How did you hear about this event?
+        locale: Language
+      activity:
+        privacy: Access
+        email: Contact email
+        slug: URL
+        hide_image: Don't ask for photo
+        hide_location: Don't ask for location
+        hide_date_of_birth: Don't ask for date of birth
+        hide_gender: Don't ask for gender
+      carousel:
+        button: Show button
+        hidden: Hide carousel
+      comment:
+        force: Send to people that have unsubscribed from Dandelion emails (use with care!)
+      event:
+        description: Public event description
+        name: Event title
+        slug: Short URL
+        email: Contact email
+        questions: Further questions to ask on the order form
+        facebook_event_url: Facebook event URL
+        show_emails: Allow all event admins to view email addresses of attendees
+        opt_in_organisation: Allow people to opt in to emails from the host organisation(s)
+        opt_in_facilitator: Allow people to opt in to emails from facilitators
+        redirect_url: Redirect URL after successful payment
+        add_a_donation_to: Text beside donation field
+        donation_text: Text below donation field
+        start_time: Start date/time
+        end_time: End date/time
+        extra_info_for_ticket_email: Extra info for order confirmation email
+        extra_info_for_recording_email: Extra info for order confirmation email
+        purchase_url: Ticket purchase URL
+        no_discounts: No discounts for monthly donors
+        notes: Private notes
+        ask_hear_about: Ask people how they heard about the event
+        capacity: Total capacity
+        gathering_id: Add people that buy tickets to this gathering
+        send_order_notifications: Send email notifications of orders and waitlist registrations
+        reminder_hours_before: Hours before the event to send the reminder email
+        feedback_hours_after: Hours after the event to send the feedback request email
+        oc_slug: Open Collective event slug
+        no_tickets_pdf: Don't include tickets PDF in confirmation email
+        send_ticketholder_confirmation: Send order confirmation to other ticketholders
+        hide_few_left: Hide 'few tickets left' labels
+        rsvp_button_text: RSVP button
+        thank_you_text: Thank you text
+        tax_rate_id: Stripe tax rate ID
+        gocardless_instalment_count: GoCardless instalments
+        carousel_text: Preview text
+        page_image: Event page image
+        match_phrase: Dropdown match phrase
+        minimal_only: Show only in embeds
+        theme_color: Theme color
+        hide_waitlist: Hide waitlist
+        allow_ticket_type_waitlists: Waitlists for ticket types
+        no_sales_after_end_time: No sales after event ends
+        show_after_start_time: Show after start time
+        evergreen: Evergreen
+        update_activity_events: Update all future events in this activity with the same key information
+        terms_and_conditions_url: Terms and conditions URL
+        terms_and_conditions: Terms and conditions
+        ticket_email_title: Order confirmation email subject
+        ticket_email_greeting: Order confirmation email greeting
+        recording_email_title: Order confirmation email subject for the recording of the event
+        recording_email_greeting: Order confirmation email greeting for the recording of the event
+        reminder_email_title: Reminder email subject
+        reminder_email_body: Reminder email body
+        feedback_email_title: Feedback request email subject
+        feedback_email_body: Feedback request email body
+        facebook_pixel_id: Facebook Pixel ID
+        google_ads_conversion_id: Google Ads conversion ID
+        google_ads_conversion_label: Google Ads conversion label
+        google_ads_enhanced_conversions: Google Ads Enhanced Conversions
+      gathering:
+        slug: URL
+        intro_for_non_members: Intro for non-members
+        paypal_email: PayPal email
+        fixed_threshold: Magic number
+        democratic_threshold: Allow all gathering members to suggest a magic number, and use the median
+        require_reason_proposer: Proposers must provide a reason
+        require_reason_supporter: Supporters must provide a reason
+        hide_members_on_application_form: Don't show existing members on the application form
+        invitations_granted: People may invite this many others by default
+        hide_invitations: Make the number of invitations granted visible to admins only
+        clear_up_optionships: Periodically remove people from unpaid options
+        enable_contributions: Enable Choose & Pay
+        stripe_endpoint_secret: Stripe endpoint secret
+        stripe_pk: Stripe public key
+        stripe_sk: Stripe secret key
+        evm_address: EVM address
+        privacy: Access
+        listed: List this gathering publicly
+        enable_rotas: Enable shifts
+        hide_paid: Hide financial columns in member list
+      inventory_item:
+        name: Item name
+      local_group:
+        slug: URL
+        hide_members: Hide member map
+      option:
+        split_cost: Split cost between participants
+      organisation:
+        name: Organisation name
+        slug: URL
+        intro_text: Intro text for organisation homepage
+        extra_info_for_ticket_email: Extra info for order confirmation email
+        plausible_analytics_domain: Plausible Analytics domain
+        simple_analytics_domain: Simple Analytics domain
+        mailgun_api_key: Mailgun API key
+        mailgun_webhook_signing_key: Mailgun webhook signing key
+        calendar_import_urls: iCal URLs
+        collect_location: Ask for location of ticket buyers
+        collect_phone: Ask for phone number of ticket buyers
+        reply_to: Reply address for ticket emails
+        minimal_head: Extra content for &lt;head&gt; when embedding events page
+        theme_color: Theme color
+        welcome_from: Welcome email from
+        welcome_subject: Welcome email subject
+        welcome_body: Welcome email body
+        monthly_donation_welcome_from: Welcome email for new monthly donors from
+        monthly_donation_welcome_subject: Welcome email for new monthly donors subject
+        monthly_donation_welcome_body: Welcome email for new monthly donors body
+        become_a_member_url: Become a member URL
+        terms_and_conditions_url: Terms and conditions URL
+        add_a_donation_to: Text beside donation field
+        donation_text: Text below donation field
+        show_details_table_in_ticket_emails: Show header with date and location icons in ticket emails
+        show_ticketholder_link_in_ticket_emails: Show link for people to provide details of ticketholders in ticket emails
+        event_image_required_width: Event image width
+        event_image_required_height: Event image height
+        restrict_cohosting: Restrict cohosting to admins and event managers
+        atproto_handle: Bluesky/ATProto handle
+        atproto_app_password: Bluesky/ATProto app password
+        affiliate_credit_percentage: Order reward %
+        allow_event_submissions: Allow anyone to submit events for review
+        ticket_email_title: Order confirmation email subject
+        ticket_email_greeting: Order confirmation email greeting
+        recording_email_title: Order confirmation email subject for recordings of past events
+        recording_email_greeting: Order confirmation email greeting for recordings of past events
+        reminder_email_title: Reminder email subject
+        reminder_email_body: Reminder email body
+        feedback_email_title: Feedback request email subject
+        feedback_email_body: Feedback request email body
+        stripe_client_id: Stripe client ID
+        stripe_endpoint_secret: Stripe endpoint secret
+        stripe_pk: Stripe public key
+        stripe_sk: Stripe secret key
+        mollie_api_key: Mollie API key
+        paypal_client_id: PayPal client ID
+        paypal_secret: PayPal secret
+        paypal_sandbox: Use PayPal sandbox
+        gocardless_access_token: GoCardless access token
+        gocardless_endpoint_secret: GoCardless webhook secret
+        gocardless_instant_bank_pay: Enable GoCardless Instant Bank Pay
+        gocardless_instalments: Enable GoCardless Instalments
+        gocardless_subscriptions: Register people with active GoCardless subscriptions as monthly donors
+        patreon_client_id: Patreon client ID
+        patreon_client_secret: Patreon client secret
+        patreon_refresh_token: Patreon creator's refresh token
+        evm_address: EVM address
+        oc_slug: Open Collective slug
+        tax_rate_id: Stripe tax rate ID
+        facebook_pixel_id: Facebook Pixel ID
+        google_ads_conversion_id: Google Ads conversion ID
+        google_ads_conversion_label: Google Ads conversion label
+        google_ads_enhanced_conversions: Google Ads Enhanced Conversions
+      organisation_tier:
+        gc_plan_id: GoCardless plan ID
+      pmail:
+        to_option: To
+        event_id: Exclude people attending this event
+        activity_id: Exclude people attending upcoming events in this activity
+        local_group_id: Exclude people in this local group
+        link_params: Parameters to add to links
+      private_session:
+        title: Name of the session
+        slug: URL
+        delivery: In person or online
+        duration_or_range: Length (minutes)
+        price_or_range: Price
+        max_participants: Maximum number of people
+        secret: Secret
+      shift:
+        rslot_id: Slot
+      spend:
+        amount: Cost
+        account_id: Paid by
+      tactivity:
+        name: Activity name
+        tslot_id: Slot
+      timetable:
+        scheduling_by_all: Allow all members to schedule activities

@@ -90,10 +90,4 @@ class Option
   after_save do
     optionships.each { |optionship| optionship.membership.update_requested_contribution }
   end
-
-  def self.human_attribute_name(attr, options = {})
-    {
-      split_cost: I18n.t('models.option.label_split_cost')
-    }[attr.to_sym] || super
-  end
 end

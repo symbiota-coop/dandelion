@@ -25,20 +25,4 @@ class Timetable
   def circle
     gathering
   end
-
-  def self.new_hints
-    {
-      scheduling_by_all: I18n.t('models.timetable.new_hint_scheduling_by_all')
-    }
-  end
-
-  def self.edit_hints
-    {}.merge(new_hints)
-  end
-
-  def self.human_attribute_name(attr, options = {})
-    {
-      scheduling_by_all: I18n.t('models.timetable.label_scheduling_by_all')
-    }[attr.to_sym] || super
-  end
 end

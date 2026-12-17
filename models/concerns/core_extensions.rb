@@ -32,6 +32,16 @@ module CoreExtensions
   end
 
   class_methods do
+    # The hint shown under a form field (lib/form_builder.rb): hints.<model>.<field> in app/locale, or its new or edit
+    # form where they differ. A hint built from values in code comes from the model's computed_hint
+    def field_hint(field, new_record: true)
+      computed = computed_hint(field) if respond_to?(:computed_hint)
+      return computed if computed
+
+      text = I18n.t(field, scope: [:hints, model_name.i18n_key], default: nil)
+      text.is_a?(Hash) ? text[new_record ? :new : :edit] : text
+    end
+
     def assignable_foreign_keys
       []
     end
