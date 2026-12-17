@@ -17,7 +17,9 @@ module OrganisationMonthlyDonations
   # donors it saw before fetching, and only if nothing has recorded their donation since (their revision is the
   # same), as GoCardless's webhook can record a donor while the sync waits on GoCardless. It clears each holding the
   # organisationship's lock, as record_monthly_donor records each holding it, so a webhook saving a donor when the sync
-  # reaches them finishes first, and the sync sees its new revision
+  # reaches them finishes first, and the sync sees its new revision. A donor whose lock it can't get is left as they
+  # were until the next sync, rather than stopping this sync and the nightly errand's syncs of the organisations after
+  # this one
   def sync_monthly_donors(method, errors:, rejected:, rejected_message:)
     donors_before = organisationships.and(monthly_donation_method: method).pluck(:id, :monthly_donation_revision)
 
@@ -35,12 +37,17 @@ module OrganisationMonthlyDonations
       next if recorded_ids.include?(organisationship_id)
       next unless (organisationship = organisationships.find(organisationship_id))
 
-      lapsed = RecordLock.hold(organisationship) do
-        organisationships.and(_id: organisationship_id, monthly_donation_method: method, monthly_donation_revision: revision).find_one_and_update(
-          { '$set' => { monthly_donation_method: nil, monthly_donation_amount: nil, monthly_donation_currency: nil,
-                        monthly_donation_start_date: nil, monthly_donation_annual: nil } },
-          return_document: :before
-        )
+      begin
+        lapsed = RecordLock.hold(organisationship) do
+          organisationships.and(_id: organisationship_id, monthly_donation_method: method, monthly_donation_revision: revision).find_one_and_update(
+            { '$set' => { monthly_donation_method: nil, monthly_donation_amount: nil, monthly_donation_currency: nil,
+                          monthly_donation_start_date: nil, monthly_donation_annual: nil } },
+            return_document: :before
+          )
+        end
+      rescue RecordLock::Busy => e
+        ErrorReporting.capture_exception(e, context: { organisation_id: id.to_s, organisationship_id: organisationship_id.to_s, source: method.downcase })
+        next
       end
       send_finished_monthly_donor_notification(lapsed) if lapsed
     end
