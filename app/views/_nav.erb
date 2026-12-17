@@ -110,15 +110,13 @@
     </a>
   </li>
   <% if admin? %>
-    <%# The admin pages and tools open in a modal (stats/_nav.erb, in the layout) %>
+    <%# Admin, whose pages and tools open in a modal (stats/_nav.erb, in the layout), then the build's state and the running commit, always in view %>
     <li class="nav-item">
       <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if ['/stats/', '/dadmin'].any? { |path| request.path.starts_with?(path) } %>" href="javascript:;" onclick="bootstrap.Modal.getOrCreateInstance('#admin-modal').show()" data-bs-toggle="tooltip" title="<%= t('root._nav.admin') %>" data-bs-placement="right">
         <i class="bi bi-shield-lock-fill"></i>
         <span><%= t('root._nav.admin') %></span>
       </a>
     </li>
-    <%# The build's state and the running commit, always in view %>
-    <li><hr class="my-2"></li>
     <li class="nav-item" id="git-badge">
       <a class="nav-link" target="_blank" href="https://github.com/symbiota-coop/dandelion/actions">
         <img alt="<%= t('root._nav.ci_status') %>" src="https://github.com/symbiota-coop/dandelion/actions/workflows/ruby.yml/badge.svg">
