@@ -1,5 +1,12 @@
 en:
   helpers:
+    search_helper:
+      followers:
+        one: 1 follower
+        other: "%{count} followers"
+      members:
+        one: 1 member
+        other: "%{count} members"
     gatherings_helper:
       columns:
         name: "Name"

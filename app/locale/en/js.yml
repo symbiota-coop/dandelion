@@ -102,6 +102,8 @@ en:
         close_label: "Close"
       file_too_large: "That file is too large, the maximum file size is 10MB. Please resize it before uploading."
       copied: "Copied!"
+    header_search:
+      all_results: "All results for %{q}"
     map:
       enable_cookies: "Please enable cookies and refresh the page to view the map"
       nothing_to_show: "Nothing to show"

@@ -102,6 +102,8 @@ fr:
         close_label: "Fermer"
       file_too_large: "Ce fichier est trop volumineux, la taille maximale est de 10 Mo. Veuillez le redimensionner avant de l'importer."
       copied: "Copié  !"
+    header_search:
+      all_results: "Tous les résultats pour %{q}"
     map:
       enable_cookies: "Veuillez activer les cookies et actualiser la page pour afficher la carte"
       nothing_to_show: "Rien à afficher"

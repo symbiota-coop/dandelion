@@ -4,31 +4,48 @@ Dandelion::App.helpers do
       Event => {
         icon: 'bi-calendar-event',
         redirect_path: ->(item) { "/e/#{item.slug}" },
-        label_formatter: ->(item) { "#{item.name} (#{concise_when_details(item)})" }
+        label_formatter: ->(item) { "#{item.name} (#{concise_when_details(item)})" },
+        subtitle: ->(item) { concise_when_details(item) },
+        image: ->(item) { item.image&.thumb('992x992') }
       },
       Account => {
         icon: 'bi-person-fill',
         redirect_path: ->(item) { params[:message] ? "/messages/#{item.username}" : "/u/#{item.username}" },
-        label_formatter: ->(item) { item.name }
+        label_formatter: ->(item) { item.name },
+        subtitle: ->(item) { "@#{item.username}" }
       },
       Organisation => {
         icon: 'bi-flag-fill',
         redirect_path: ->(item) { "/o/#{item.slug}" },
-        label_formatter: ->(item) { item.name }
+        label_formatter: ->(item) { item.name },
+        subtitle: ->(item) { I18n.t('helpers.search_helper.followers', count: item.followers_count.to_i) },
+        image: ->(item) { item.image&.thumb('200x200') }
       },
       Gathering => {
         icon: 'bi-moon-fill',
         redirect_path: ->(item) { "/g/#{item.slug}" },
-        label_formatter: ->(item) { item.name }
+        label_formatter: ->(item) { item.name },
+        subtitle: ->(item) { I18n.t('helpers.search_helper.members', count: item.membership_count.to_i) },
+        image: ->(item) { item.image&.thumb('400x400') }
       },
       # Named by title rather than name
       PrivateSession => {
         icon: 'bi-person-hearts',
         name_field: :title,
         redirect_path: ->(item) { "/ps/#{item.slug}" },
-        label_formatter: ->(item) { item.title }
+        label_formatter: ->(item) { item.title },
+        subtitle: ->(item) { item.account&.name },
+        image: ->(item) { item.image&.thumb('400x400#') }
       }
     }
+  end
+
+  # An account's avatar (or Gravatar), or the record's image. Nil when it has none, or it can't be read
+  def search_result_image_url(model_class, config, item)
+    url = model_class == Account ? item.image_thumb_or_gravatar_url : config[:image]&.call(item)&.url
+    u(url)
+  rescue StandardError, Dragonfly::Shell::CommandFailed
+    nil
   end
 
   # The field a type's records are named by, which its prefixed searches (gathering:"Name") give
@@ -61,10 +78,16 @@ Dandelion::App.helpers do
       items = config_model_class.search(q, scope, limit: 5, build_records: true, phrase_boost: 1.5, fuzzy_text: true, vector_weight: 0, most_words: true)
       prefix = search_prefix(config_model_class)
       results += items.map do |item|
+        name = item.send(search_name_field(config_model_class))
         {
           label: config[:label_formatter].call(item),
-          value: %(#{prefix}:"#{item.send(search_name_field(config_model_class))}"),
-          icon: config[:icon]
+          value: %(#{prefix}:"#{name}"),
+          icon: config[:icon],
+          # For the search modal (header_search.js): the record's own page, its picture and a line under its name
+          name: name,
+          url: config[:redirect_path].call(item),
+          image: search_result_image_url(config_model_class, config, item),
+          subtitle: config[:subtitle]&.call(item)
         }
       end
     end

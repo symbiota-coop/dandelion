@@ -1,5 +1,12 @@
 pt-PT:
   helpers:
+    search_helper:
+      followers:
+        one: 1 seguidor
+        other: "%{count} seguidores"
+      members:
+        one: 1 membro
+        other: "%{count} membros"
     gatherings_helper:
       columns:
         name: "Nome"

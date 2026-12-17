@@ -1,5 +1,12 @@
 sv:
   helpers:
+    search_helper:
+      followers:
+        one: 1 följare
+        other: "%{count} följare"
+      members:
+        one: 1 medlem
+        other: "%{count} medlemmar"
     gatherings_helper:
       columns:
         name: "Namn"

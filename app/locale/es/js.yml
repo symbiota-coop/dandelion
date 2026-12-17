@@ -102,6 +102,8 @@ es:
         close_label: "Cerrar"
       file_too_large: "Ese archivo es demasiado grande: el tamaño máximo es de 10 MB. Redúcelo antes de subirlo."
       copied: "¡Copiado!"
+    header_search:
+      all_results: "Todos los resultados de %{q}"
     map:
       enable_cookies: "Activa las cookies y recarga la página para ver el mapa"
       nothing_to_show: "Nada que mostrar"

@@ -102,6 +102,8 @@ de:
         close_label: "Schließen"
       file_too_large: "Diese Datei ist zu groß, die maximale Dateigröße beträgt 10 MB. Bitte verkleinern Sie sie vor dem Hochladen."
       copied: "Kopiert!"
+    header_search:
+      all_results: "Alle Ergebnisse für %{q}"
     map:
       enable_cookies: "Bitte aktivieren Sie Cookies und laden Sie die Seite neu, um die Karte anzuzeigen"
       nothing_to_show: "Nichts anzuzeigen"

@@ -266,56 +266,114 @@
 }
 
 /* ==========================================================================
-   Search bar: slides down over the top of the page, from the sidebar's Search
+   Search modal: from the sidebar's Search, the field at the top and what it finds as you type below (header_search.js)
    ========================================================================== */
 
-.header-search-bar {
-  --bs-offcanvas-height: var(--header-height);
-  --bs-offcanvas-bg: var(--bs-gray-800);
-  --bs-offcanvas-border-width: 0;
-  /* The search and clear icons sit in the padding either side of the field */
-  --search-icon-width: 2.75rem;
-  padding: 0 calc(var(--sidebar-width) + var(--search-icon-width));
+.search-modal .modal-dialog {
+  margin-top: var(--space-2xl);
 }
 
-/* Darker than Bootstrap's default backdrop. The sidebar's offcanvas has no backdrop, so this is only the search's */
-.offcanvas-backdrop.show {
-  opacity: 0.9;
+.search-modal .modal-content {
+  border-radius: var(--bs-border-radius-xl);
+  overflow: hidden;
 }
 
-.header-search-bar form {
-  position: relative;
-  height: 100%;
+.search-modal-form {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-base);
 }
 
-.header-search-bar .form-control {
+.search-modal-form > .bi {
+  font-size: var(--font-size-lg);
+  color: var(--bs-secondary-color);
+}
+
+.search-modal-form .form-control {
   border: none;
-  height: var(--header-height);
-  padding: 0;
-  background: var(--bs-gray-800);
-  color: var(--bs-white);
-  font-size: var(--font-size-base);
-  border-radius: 0;
+  padding: var(--space-xs) 0;
+  font-size: var(--font-size-md);
   box-shadow: none;
 }
 
-.header-search-bar .left-icon,
-.header-search-bar .right-icon {
-  width: var(--search-icon-width);
-  height: var(--header-height);
-  font-size: var(--font-size-lg);
-  line-height: var(--header-height);
-  text-align: center;
-  position: absolute;
-  top: 0;
-  left: calc(-1 * var(--search-icon-width));
-  color: var(--bs-gray-400);
+.search-modal-results {
+  border-top: 1px solid var(--hairline);
+  padding: var(--space-xs);
+  max-height: calc(100vh - 12rem);
+  overflow-y: auto;
+}
+
+.search-modal-result {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs);
+  border-radius: var(--bs-border-radius-lg);
+  color: var(--bs-body-color);
+  text-decoration: none;
+  transition: background-color var(--transition-fast);
+}
+
+.search-modal-result.active,
+.search-modal-result:hover,
+.search-modal-result:focus {
+  background: var(--bs-tertiary-bg);
+  color: var(--bs-body-color);
   text-decoration: none;
 }
 
-.header-search-bar .right-icon {
-  left: auto;
-  right: calc(-1 * var(--search-icon-width));
+/* A picture, or the type's icon, in a rounded square; people's in a circle */
+.search-modal-thumb {
+  flex: 0 0 auto;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--bs-border-radius);
+  overflow: hidden;
+}
+
+.search-modal-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.search-modal-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bs-secondary-bg);
+  color: var(--bs-secondary-color);
+}
+
+.search-modal-avatar {
+  border-radius: 50%;
+}
+
+.search-modal-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.search-modal-name,
+.search-modal-subtitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-modal-name {
+  font-size: var(--font-size-md);
+}
+
+.search-modal-subtitle {
+  color: var(--bs-secondary-color);
+}
+
+/* Darker than Bootstrap's default backdrop, behind the bottom sheets (sheets.js). The sidebar's offcanvas has none */
+.offcanvas-backdrop.show {
+  opacity: 0.9;
 }
 
 /* ==========================================================================
@@ -362,12 +420,6 @@
 .header .navbar-toggler.active .icon-bar + .icon-bar {
   translate: 0 -0.1875rem;
   rotate: -45deg;
-}
-
-@media (max-width: 767.98px) {
-  .header-search-bar {
-    padding: 0 var(--search-icon-width);
-  }
 }
 
 /* ==========================================================================
@@ -2436,10 +2488,6 @@ body .table > tfoot > tr > th {
   border-bottom-right-radius: 0;
   border-bottom-color: transparent;
   clip-path: inset(-0.5rem -0.5rem 0 -0.5rem);
-}
-
-.search-bar-autocomplete.ui-autocomplete {
-  z-index: 1050;
 }
 
 /* Above modals (Bootstrap's 1055), as jQuery UI puts the menu at the end of the body: a location field in a modal, like a private session's edit form */

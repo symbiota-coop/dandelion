@@ -102,6 +102,8 @@ sv:
         close_label: "Stäng"
       file_too_large: "Filen är för stor, den största tillåtna filstorleken är 10 MB. Ändra storlek på den innan du laddar upp."
       copied: "Kopierat!"
+    header_search:
+      all_results: "Alla resultat för %{q}"
     map:
       enable_cookies: "Aktivera cookies och ladda om sidan för att se kartan"
       nothing_to_show: "Inget att visa"

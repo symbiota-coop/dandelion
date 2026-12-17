@@ -23,13 +23,18 @@
           </button>
         </div>
       </nav>
-      <!-- Search: an offcanvas that slides down over the top of the page -->
-      <div id="header-search-bar" class="header-search-bar offcanvas offcanvas-top" tabindex="-1" data-bs-scroll="true" aria-label="<%= t('common.search') %>">
-        <form action="/search" name="search_bar_form">
-          <div class="left-icon"><i class="bi bi-search"></i></div>
-          <input name="q" type="text" class="form-control" id="header-search" aria-label="<%= t('common.search') %>">
-          <a href="javascript:;" data-bs-dismiss="offcanvas" class="right-icon" aria-label="<%= t('common.close') %>"><i class="bi bi-x-lg"></i></a>
-        </form>
+      <%# Search: a modal near the top of the page, from the sidebar's Search. Results come as you type (header_search.js): the words themselves first, which go to /search, then the people, events, organisations, gatherings and private sessions they find, which go to their own pages %>
+      <div id="search-modal" class="modal fade search-modal" tabindex="-1" aria-label="<%= t('common.search') %>">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <form action="/search" class="search-modal-form" role="search">
+              <i class="bi bi-search" aria-hidden="true"></i>
+              <input name="q" type="text" class="form-control" id="header-search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-modal-results" aria-label="<%= t('common.search') %>">
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t('common.close') %>"></button>
+            </form>
+            <ul id="search-modal-results" class="search-modal-results list-unstyled mb-0" role="listbox" aria-label="<%= t('common.search') %>" hidden></ul>
+          </div>
+        </div>
       </div>
       <!-- BEGIN #sidebar -->
       <div id="sidebar" class="sidebar sidebar-inverse offcanvas-md offcanvas-start" tabindex="-1" data-bs-backdrop="false" data-bs-scroll="true">

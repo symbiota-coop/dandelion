@@ -102,6 +102,8 @@ pt-PT:
         close_label: "Fechar"
       file_too_large: "Esse ficheiro é demasiado grande, o tamanho máximo é 10MB. Redimensione-o antes de o carregar."
       copied: "Copiado!"
+    header_search:
+      all_results: "Todos os resultados para %{q}"
     map:
       enable_cookies: "Ative os cookies e atualize a página para ver o mapa"
       nothing_to_show: "Nada para mostrar"

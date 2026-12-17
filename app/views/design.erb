@@ -1012,26 +1012,31 @@
     <% end %>
 
     <div class="row g-5">
-      <% design_subsection 'Search bar and autocomplete', col: 'col-lg-6' do %>
+      <% design_subsection 'Search modal and autocomplete', col: 'col-lg-6' do %>
         <div>
-          <div class="rounded-top overflow-hidden" style="background: var(--bs-gray-800)">
-            <div class="header-search-bar position-relative" style="padding: 0 2.75rem">
-              <form onsubmit="return false">
-                <span class="left-icon"><i class="bi bi-search"></i></span>
+          <div class="search-modal">
+            <div class="modal-content border">
+              <form class="search-modal-form" onsubmit="return false">
+                <i class="bi bi-search" aria-hidden="true"></i>
                 <label class="visually-hidden" for="dg-search">Search</label>
                 <input type="text" class="form-control" id="dg-search" autocomplete="off" value="breath">
-                <span class="right-icon"><i class="bi bi-x-lg"></i></span>
+                <button type="button" class="btn-close" aria-label="Close"></button>
               </form>
+              <ul class="search-modal-results list-unstyled mb-0">
+                <li><a class="search-modal-result active" href="javascript:;"><span class="search-modal-thumb search-modal-icon"><i class="bi bi-search"></i></span><span class="search-modal-text"><span class="search-modal-name">All results for breath</span></span></a></li>
+                <li><a class="search-modal-result" href="javascript:;"><span class="search-modal-thumb search-modal-icon"><i class="bi bi-flag-fill"></i></span><span class="search-modal-text"><span class="search-modal-name"><mark>Breath</mark>work Collective</span><span class="search-modal-subtitle">312 followers</span></span></a></li>
+                <li><a class="search-modal-result" href="javascript:;"><span class="search-modal-thumb search-modal-icon search-modal-avatar"><i class="bi bi-person-fill"></i></span><span class="search-modal-text"><span class="search-modal-name">Maya Okoro</span><span class="search-modal-subtitle">@maya</span></span></a></li>
+                <li><a class="search-modal-result" href="javascript:;"><span class="search-modal-thumb search-modal-icon"><i class="bi bi-calendar-event"></i></span><span class="search-modal-text"><span class="search-modal-name"><mark>Breath</mark> and sound journey</span><span class="search-modal-subtitle">Sat 12th Jun, 7pm</span></span></a></li>
+              </ul>
             </div>
           </div>
-          <%# Hangs from the search bar, as the real one does %>
-          <ul class="ui-autocomplete ui-menu ui-widget ui-widget-content search-bar-autocomplete list-unstyled bg-white mb-0" style="position: static; display: block; margin: 0 2.75rem">
-            <li class="ui-menu-item"><div class="ui-menu-item-wrapper ui-state-active">Breathwork Collective</div></li>
-            <li class="ui-menu-item"><div class="ui-menu-item-wrapper">Breath and sound journey</div></li>
-            <li class="ui-menu-item"><div class="ui-menu-item-wrapper">Holotropic breathwork</div></li>
+          <%# The messages search keeps jQuery UI's autocomplete, hanging from its field %>
+          <ul class="ui-autocomplete ui-menu ui-widget ui-widget-content list-unstyled bg-white mt-4 mb-0" style="position: static; display: block">
+            <li class="ui-menu-item"><div class="ui-menu-item-wrapper ui-state-active">Maya Okoro</div></li>
+            <li class="ui-menu-item"><div class="ui-menu-item-wrapper">Mayan Calendar Circle</div></li>
           </ul>
         </div>
-        <div class="spec">Search: offcanvas-top, 2.8125rem, --bs-gray-800, backdrop at .9 · autocomplete (here and on the messages page): flush under its input, so square at the top with the base radius below, and while it's open (.autocomplete-open) the input's bottom corners are square, with no bottom border or focus ring, like Select2, --hairline border, --bs-box-shadow, items --space-2xs across --space-base, hover --bs-tertiary-bg like dropdown items</div>
+        <div class="spec">Search: a modal from the sidebar's Search (#search-modal), --space-2xl from the top, --bs-border-radius-xl, the field borderless between a search icon (a spinner while results load) and a close button · results under a --hairline as you type: All results for the words first, to /search, then up to 5 of each type to their own pages, each a 2.5rem picture (people's round; the type's icon on --bs-secondary-bg without one), the name --font-size-md with the words marked, and a --bs-secondary-color line under it · the active one --bs-tertiary-bg, --bs-border-radius-lg, moved by hover and the arrow keys · jQuery UI's autocomplete (the messages search): flush under its input, so square at the top with the base radius below, and while it's open (.autocomplete-open) the input's bottom corners are square, with no bottom border or focus ring, like Select2, --hairline border, --bs-box-shadow, items --space-2xs across --space-base, hover --bs-tertiary-bg like dropdown items</div>
       <% end %>
 
       <% design_subsection 'Notifications and messages dropdowns', col: 'col-lg-6' do %>
