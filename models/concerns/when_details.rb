@@ -18,8 +18,9 @@ module WhenDetails
     return unless start_time && end_time
 
     start_time, end_time, zone_label = zoned_times(zone)
+    # As text, which a Date isn't: interpolated it's formatted (Date#to_s), but to_json gives it as 2027-02-17
     if start_time.to_date == end_time.to_date
-      start_time.to_date
+      start_time.to_date.to_s
     else
       "#{start_time.to_date} – #{end_time.to_date}#{" #{zone_label}" if with_zone}"
     end

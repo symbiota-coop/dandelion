@@ -16,6 +16,8 @@ class SearchModalTest < ActiveSupport::TestCase
     covers_route 'GET /search'
     create_organisation(name: 'Juniper Collective')
     create_gathering(:public, name: 'Juniper Gathering')
+    # One day, in Stockholm's zone, as the event's own zone gives its dates
+    create_event(name: 'Juniper walk', location: 'Stockholm, Sweden', start_time: Time.utc(2027, 2, 17, 10), end_time: Time.utc(2027, 2, 17, 12))
 
     open_search_modal
     find('#header-search').send_keys('juniper')
@@ -23,7 +25,8 @@ class SearchModalTest < ActiveSupport::TestCase
       assert page.has_link?('All results for juniper', href: '/search?q=juniper')
       assert page.has_selector?('.search-modal-result', text: "Juniper Collective\n0 followers")
       assert page.has_selector?('.search-modal-result', text: "Juniper Gathering\n1 member")
-      assert page.has_selector?('mark', text: 'Juniper', count: 2)
+      assert page.has_selector?('.search-modal-result', text: "Juniper walk\nWed 17th Feb 2027")
+      assert page.has_selector?('mark', text: 'Juniper', count: 3)
       click_on 'Juniper Collective'
     end
     assert page.has_current_path?("/o/#{@organisation.slug}")
