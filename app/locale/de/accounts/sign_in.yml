@@ -1,7 +1,7 @@
 de:
   accounts:
     sign_in:
-      title: Anmelden
+      title: Willkommen zurück
       sign_in_with: 'Anmelden mit '
       password: Passwort
       forgot_password: Passwort vergessen oder kein Passwort?

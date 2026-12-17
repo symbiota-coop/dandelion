@@ -1,7 +1,7 @@
 pt-PT:
   accounts:
     sign_in:
-      title: Iniciar sessão
+      title: Olá de novo
       sign_in_with: 'Iniciar sessão com '
       password: Palavra-passe
       forgot_password: Esqueceu-se da palavra-passe, ou não tem palavra-passe?

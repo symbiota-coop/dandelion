@@ -1,7 +1,7 @@
 fr:
   accounts:
     sign_in:
-      title: Connexion
+      title: Content de vous revoir
       sign_in_with: 'Se connecter avec '
       password: Mot de passe
       forgot_password: Mot de passe oublié, ou pas de mot de passe ?

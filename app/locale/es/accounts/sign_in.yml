@@ -1,7 +1,7 @@
 es:
   accounts:
     sign_in:
-      title: Iniciar sesión
+      title: Hola de nuevo
       sign_in_with: 'Iniciar sesión con '
       password: Contraseña
       forgot_password: ¿Has olvidado tu contraseña o no tienes una?

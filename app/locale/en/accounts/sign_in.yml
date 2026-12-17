@@ -1,7 +1,7 @@
 en:
   accounts:
     sign_in:
-      title: Sign in
+      title: Welcome back
       sign_in_with: 'Sign in with '
       password: Password
       forgot_password: Forgot your password, or no password?

@@ -1,7 +1,7 @@
 sv:
   accounts:
     sign_in:
-      title: Logga in
+      title: Välkommen tillbaka
       sign_in_with: 'Logga in med '
       password: Lösenord
       forgot_password: Glömt lösenordet, eller har du inget lösenord?
