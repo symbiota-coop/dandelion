@@ -569,21 +569,17 @@
    Sidebar group dropdowns (minified)
    ========================================================================== */
 
+/* Like the sidebar's other menus (More, the account menu): white, the current page's item emphasised, and pressing a
+   link keeps the hover colours rather than flashing the theme colour */
 .sidebar .sidebar-dropdown {
-  --bs-dropdown-bg: rgba(var(--bs-black-rgb), 0.8);
-  --bs-dropdown-link-color: var(--bs-gray-500);
-  --bs-dropdown-link-hover-color: var(--bs-white);
-  --bs-dropdown-link-hover-bg: transparent;
-  --bs-dropdown-link-active-color: var(--bs-white);
-  --bs-dropdown-link-active-bg: transparent;
-  --bs-dropdown-padding-y: var(--space-xs);
-  width: var(--sidebar-width);
-  border: 0;
-  border-radius: 0;
+  --bs-dropdown-link-active-color: var(--bs-dropdown-link-hover-color);
+  --bs-dropdown-link-active-bg: var(--bs-dropdown-link-hover-bg);
+  min-width: 15rem;
 }
 
 .sidebar .sidebar-dropdown li.active > .dropdown-item {
-  color: var(--bs-white);
+  color: var(--bs-emphasis-color);
+  font-weight: 600;
 }
 
 @media (min-width: 768px) {

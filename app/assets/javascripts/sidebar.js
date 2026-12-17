@@ -34,7 +34,7 @@ $(function () {
 
   // While minified, a group's link toggles a Bootstrap dropdown to its right instead, filled from its submenu
   const $groupLinks = $('#sidebar .nav > li.has-sub > a')
-  $groupLinks.closest('li').addClass('dropend').append('<ul class="dropdown-menu dropdown-menu-dark sidebar-dropdown"></ul>')
+  $groupLinks.closest('li').addClass('dropend').append('<ul class="dropdown-menu sidebar-dropdown"></ul>')
   // Fixed, so the menu isn't clipped by the sidebar's scroll container
   $groupLinks.attr('data-bs-popper-config', '{"strategy":"fixed"}')
 
