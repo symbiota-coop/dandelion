@@ -21,6 +21,13 @@
 <% if private_session.vouches_count.to_i > 0 %>
   <span class="badge text-bg-secondary" data-bs-toggle="tooltip" title="<%= t('.vouched_by', count: private_session.vouches_count) %>"><i class="bi bi-patch-check-fill"></i> <%= private_session.vouches_count %></span>
 <% end %>
-<% private_session.tags.each do |tag_name| %>
-  <a class="badge text-bg-primary text-decoration-none"<% if defined?(target) && target %> target="<%= target %>"<% end %> href="/private_sessions?<%= Rack::Utils.build_query(tag: tag_name) %>"><%= tag_name %></a>
+<%# With tag_limit, the tags past it are hidden behind a … that shows them, as an event's tags are (events/_tag_labels.erb) %>
+<% tag_limit = nil unless defined?(tag_limit) %>
+<% private_session.tags.each_with_index do |tag_name, index| %>
+  <a class="badge text-bg-primary text-decoration-none<%= ' tag-item' if tag_limit %>"<% if tag_limit && index >= tag_limit %> style="display: none"<% end %><% if defined?(target) && target %> target="<%= target %>"<% end %> href="/private_sessions?<%= Rack::Utils.build_query(tag: tag_name) %>"><%= tag_name %></a>
+<% end %>
+<% if tag_limit && private_session.tags.count > tag_limit %>
+  <a href="javascript:;" onclick="$(this).parent().find('.tag-item').show(); $(this).remove();">
+    <i class="bi bi-three-dots"></i>
+  </a>
 <% end %>

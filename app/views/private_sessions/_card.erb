@@ -15,7 +15,7 @@
     </h2>
     <p class="text-body-secondary mb-2"><%= t('.with_html', path: "/u/#{private_session.account.username}", name: private_session.account.name) %></p>
     <div class="d-flex flex-wrap gap-1">
-      <%= partial :'private_sessions/badges', locals: { private_session: private_session } %>
+      <%= partial :'private_sessions/badges', locals: { private_session: private_session, tag_limit: 5 } %>
     </div>
   </div>
 </div>
