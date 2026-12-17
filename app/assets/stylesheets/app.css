@@ -440,12 +440,20 @@
   top: 0;
 }
 
-/* The logo at the top of the sidebar, centred when it's minified */
+/* The logo at the top of the sidebar, centred in a box as wide as the minified sidebar, so it stays put when the
+   sidebar minifies or expands */
 .sidebar-brand {
   align-items: center;
   height: var(--header-height);
   margin-bottom: var(--space-xs);
-  padding: 0 var(--space-base);
+  padding-right: var(--space-base);
+}
+
+.sidebar-logo {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  width: var(--sidebar-width-minified);
 }
 
 .sidebar-brand img {
@@ -544,11 +552,15 @@
   --bs-nav-link-hover-color: var(--bs-white);
   --bs-nav-pills-border-radius: var(--bs-border-radius);
   --bs-nav-pills-link-active-color: var(--bs-white);
-  padding: 0 0.5em;
+  /* On the left, enough that the icons are centred where the minified sidebar centres them, so they stay put when it
+     minifies or expands, like the logo */
+  padding: 0 0.5em 0 calc(var(--sidebar-width-minified) / 2 - var(--bs-nav-link-padding-x) - 1.1875rem / 2);
   flex-wrap: nowrap;
 }
 
 .sidebar .nav-link {
+  /* As tall with its label hidden (minified) as with it, so the links don't move up and down */
+  min-height: calc(1.3rem + 2 * var(--bs-nav-link-padding-y));
   line-height: 1.3rem;
 }
 
@@ -657,6 +669,9 @@
     overflow: visible !important;
     z-index: 1020;
   }
+  .page-sidebar-minified .sidebar .nav {
+    padding-left: 0.5em;
+  }
   .page-sidebar-minified .sidebar .nav-link {
     justify-content: center;
     padding-left: var(--space-2xs);
@@ -678,7 +693,6 @@
     display: none;
   }
   .page-sidebar-minified .sidebar-brand {
-    justify-content: center;
     padding: 0;
   }
   .page-sidebar-minified .sidebar-moon {
@@ -729,8 +743,11 @@
   transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
+/* The arrow sits over the icons, centred in the minified sidebar's width, so it stays put when the sidebar minifies or
+   expands */
 .sidebar .sidebar-minify-btn i {
   display: block;
+  width: var(--sidebar-width-minified);
   line-height: 1.625rem;
 }
 
