@@ -179,7 +179,7 @@ class MessagesCommentsTest < ActiveSupport::TestCase
     assert_equal 0, @comment.comment_reactions.count
   end
 
-  test 'a member takes back their reaction by clicking it' do
+  test 'a member takes back their reaction by clicking it' do # rubocop:disable Minitest/NoAssertions -- wait_until fails it if the reaction stays
     team_thread
     @comment.comment_reactions.create!(account: @member, body: '🎉')
     sign_in(@member)

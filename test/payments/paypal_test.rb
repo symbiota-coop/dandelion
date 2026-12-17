@@ -309,8 +309,10 @@ class PaypalPaymentsTest < ActiveSupport::TestCase
   test 'create_paypal_webhook_if_necessary does not call PayPal outside production' do
     create_paypal_event
 
-    Paypal.stub :new, ->(*) { raise 'Paypal.new should not be called' } do
+    clients = 0
+    Paypal.stub :new, ->(*) { clients += 1 } do
       @organisation.create_paypal_webhook_if_necessary
     end
+    assert_equal 0, clients
   end
 end

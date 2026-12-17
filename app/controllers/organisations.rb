@@ -120,8 +120,9 @@ Dandelion::App.controller do
     @organisation.currency ||= preferred_currency
     if (referrer_id = session[:organisation_referrer_id]) &&
        @organisation.referrer_id.blank? &&
-       !(current_account && referrer_id == current_account.id.to_s)
-      @organisation.referrer_id = referrer_id if Account.find(referrer_id)
+       !(current_account && referrer_id == current_account.id.to_s) &&
+       Account.find(referrer_id)
+      @organisation.referrer_id = referrer_id
     end
     @organisation.show_details_table_in_ticket_emails = true
     @organisation.show_sign_in_link_in_ticket_emails = true

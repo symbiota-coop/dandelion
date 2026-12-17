@@ -125,10 +125,10 @@ module AtlasChecks
             metadata = {}
             ids = model.search(query, model.all, limit: 10, vector_weight: 0.5, query_vector: record.send(Searchable::EMBEDDING_FIELD),
                                                  regex_search: false, pipeline_metadata: metadata).pluck(:id)
-            if metadata[:pipeline] != 'vector'
-              [false, "ran the #{metadata[:pipeline]} pipeline, not vector"]
-            else
+            if metadata[:pipeline] == 'vector'
               [ids.include?(record.id), %("#{query}")]
+            else
+              [false, "ran the #{metadata[:pipeline]} pipeline, not vector"]
             end
           end
         ]

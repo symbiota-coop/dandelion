@@ -23,7 +23,7 @@ Dandelion::App.helpers do
     text = case format
            when :when then event.when_details(zone, with_zone: local)
            when :when_zone then event.when_details(zone)
-           when :start_date then (start_date != event.end_time.in_time_zone(zone).to_date ? t('helpers.date_helpers.starts', date: start_date.to_fs(:no_year)) : start_date.to_fs(:no_year))
+           when :start_date then (start_date == event.end_time.in_time_zone(zone).to_date ? start_date.to_fs(:no_year) : t('helpers.date_helpers.starts', date: start_date.to_fs(:no_year)))
            when :start_month then start_date.to_fs(:month_year)
            end
     if local
