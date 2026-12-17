@@ -84,8 +84,8 @@ module GetWrites
     { collection: 'events', fields: %w[browsable], route: 'GET /o/:slug/stripe_setup_complete',
       reason: "Saving the card Stripe's checkout set up pays the organisation up, which lists its events (update_paid_up)" },
     # Stripe Connect's OAuth return, a GET, which only acts on a state token signed for this account and organisation
-    { collection: 'organisations', fields: %w[stripe_connect_json stripe_account_json], route: 'GET /organisations/stripe_connect',
-      reason: "Connecting the organisation's Stripe account" },
+    { collection: 'organisations', fields: %w[stripe_connect_json stripe_account_json stripe_platform], route: 'GET /organisations/stripe_connect',
+      reason: "Connecting the organisation's Stripe account, and recording which of Dandelion's platforms it's connected to" },
     { collection: 'organisationships', route: 'GET /o/:slug/stripe_connect', reason: "Connecting a member's Stripe account, following the organisation if they don't" },
     { collection: 'accounts', fields: %w[organisation_ids_cache organisation_ids_public_cache subscribed_organisation_ids_cache unsubscribed_organisation_ids_cache],
       route: 'GET /o/:slug/stripe_connect', reason: "Following the organisation updates the member's caches of the organisations they follow" }

@@ -11,11 +11,12 @@ Dandelion::App.controller do
       redirect "/o/#{@organisation.slug}/edit#tab-payments"
     end
     begin
-      stripe_connect_json = stripe_connect_token_exchange(client_secret: ENV['STRIPE_SK'], code: params[:code])
+      stripe_connect_json = stripe_connect_token_exchange(client_secret: StripePlatform.secret_key(StripePlatform.connecting), code: params[:code])
       if stripe_connect_json
         stripe_user_id = JSON.parse(stripe_connect_json).fetch('stripe_user_id')
-        stripe_account_json = Stripe::Account.retrieve(stripe_user_id, StripeOpts.call).to_json
-        @organisation.set(stripe_connect_json: stripe_connect_json, stripe_account_json: stripe_account_json)
+        platform = StripePlatform.connecting
+        stripe_account_json = Stripe::Account.retrieve(stripe_user_id, StripePlatform.opts(platform)).to_json
+        @organisation.set(stripe_connect_json: stripe_connect_json, stripe_account_json: stripe_account_json, stripe_platform: platform)
         flash[:notice] = t('controllers.organisations_stripe_connect.connected')
       else
         flash[:error] = stripe_connect_link_expired_message
@@ -30,7 +31,7 @@ Dandelion::App.controller do
   post '/organisations/stripe_disconnect' do
     @organisation = Organisation.find(params[:organisation_id]) || not_found
     organisation_admins_only!
-    @organisation.set(stripe_connect_json: nil, stripe_account_json: nil)
+    @organisation.set(stripe_connect_json: nil, stripe_account_json: nil, stripe_platform: nil)
     redirect "/o/#{@organisation.slug}/edit#tab-payments"
   end
 
@@ -72,7 +73,7 @@ Dandelion::App.controller do
   end
 
   post '/organisations/stripe_connect_webhook' do
-    event = stripe_webhook_event(ENV['STRIPE_ENDPOINT_SECRET_CONNECT'])
+    event = stripe_webhook_event(*StripePlatform.connect_endpoint_secrets)
 
     if (session = StripeCheckout.paid_session(event))
       @order = Order.find_incomplete_including_deleted(session_id: session.id)

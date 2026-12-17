@@ -6,7 +6,13 @@
         <i class="bi bi-credit-card"></i>
         <%= t('.revenue_sharing') %>
       </div>
-    <% elsif @organisation.stripe_connect_json %>
+    <% elsif @organisation.stripe_connected? %>
+      <% if @organisation.stripe_reconnect_needed? %>
+        <div class="alert alert-warning" id="stripe-reconnect">
+          <p><%= t('.reconnect_needed', date: StripePlatform::LEGACY_CLOSES_ON.to_s) %></p>
+          <a class="btn btn-primary btn-sm" href="<%= stripe_connect_oauth_url(organisation: @organisation, client_id: ENV['STRIPE_CLIENT_ID']) %>"><%= t('.reconnect') %></a>
+        </div>
+      <% end %>
       <div class="mb-1 fs-5">
         <i class="bi bi-credit-card"></i>
         <%= @organisation.stripe_account_name ? t('.connected_to_account', name: @organisation.stripe_account_name) : t('.connected_to_stripe') %>
@@ -14,6 +20,9 @@
       </div>
       <a class="btn btn-danger btn-sm" data-method="post" href="/organisations/stripe_disconnect?organisation_id=<%= @organisation.id %>"><%= t('.disconnect') %></a>
     <% else %>
+      <% if @organisation.stripe_connect_json %>
+        <p><%= t('.legacy_closed') %></p>
+      <% end %>
       <a class="btn btn-outline-primary mb-1" href="<%= stripe_connect_oauth_url(organisation: @organisation, client_id: ENV['STRIPE_CLIENT_ID']) %>"><%= t('.connect') %></a>
     <% end %>
   </div>

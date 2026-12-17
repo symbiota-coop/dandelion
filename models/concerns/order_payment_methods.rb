@@ -6,6 +6,9 @@ module OrderPaymentMethods
     field :session_id, type: String
     field :payment_intent, type: String
     field :transfer_id, type: String
+    # The Dandelion platform a Connect checkout was made on (StripePlatform), so a refund uses its key: nil on orders
+    # from before there were two, which were on the legacy one, and on orders paid with an organisation's own keys
+    field :stripe_platform, type: String
 
     # Coinbase
     field :coinbase_checkout_id, type: String

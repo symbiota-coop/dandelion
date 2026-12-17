@@ -1,0 +1,14 @@
+de:
+  stats:
+    stripe_platforms:
+      title: "Stripe-Plattformen"
+      on_legacy:
+        one: "%{count} Organisation ist noch mit der alten Stripe-Plattform verbunden."
+        other: "%{count} Organisationen sind noch mit der alten Stripe-Plattform verbunden."
+      closed: "Sie wurde geschlossen, daher können sie keine Zahlungen annehmen, bis sie sich erneut verbinden."
+      closes_on: "Sie wird am %{date} geschlossen."
+      one_platform:
+        one: "Es gibt eine Stripe-Plattform, da STRIPE_LEGACY_SK nicht gesetzt ist: %{count} Organisation ist mit ihr verbunden und wird auf der alten Plattform sein, sobald es gesetzt ist."
+        other: "Es gibt eine Stripe-Plattform, da STRIPE_LEGACY_SK nicht gesetzt ist: %{count} Organisationen sind mit ihr verbunden und werden auf der alten Plattform sein, sobald es gesetzt ist."
+      stripe_account: "Stripe-Konto"
+      admins: "Admins"

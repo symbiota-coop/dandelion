@@ -5,6 +5,9 @@ module OrganisationPaymentMethods
     # Stripe: Connect OAuth, API keys, Checkout, and platform contributions
     field :stripe_connect_json, type: String
     field :stripe_account_json, type: String
+    # The Dandelion platform the Connect account is connected to (StripePlatform): nil, from before there were two, is the
+    # legacy one
+    field :stripe_platform, type: String
     field :stripe_client_id, type: String
     field :stripe_endpoint_secret, type: String
     field :stripe_pk, type: String

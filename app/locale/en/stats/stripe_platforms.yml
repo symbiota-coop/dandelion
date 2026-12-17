@@ -1,0 +1,14 @@
+en:
+  stats:
+    stripe_platforms:
+      title: "Stripe platforms"
+      on_legacy:
+        one: "%{count} organisation is still connected to the legacy Stripe platform."
+        other: "%{count} organisations are still connected to the legacy Stripe platform."
+      closed: "It has closed, so they can't take payments until they reconnect."
+      closes_on: "It closes on %{date}."
+      one_platform:
+        one: "There is one Stripe platform, as STRIPE_LEGACY_SK isn't set: %{count} organisation is connected to it, and will be on the legacy platform once it's set."
+        other: "There is one Stripe platform, as STRIPE_LEGACY_SK isn't set: %{count} organisations are connected to it, and will be on the legacy platform once it's set."
+      stripe_account: "Stripe account"
+      admins: "Admins"

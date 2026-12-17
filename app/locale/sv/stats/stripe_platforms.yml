@@ -1,0 +1,14 @@
+sv:
+  stats:
+    stripe_platforms:
+      title: "Stripe-plattformar"
+      on_legacy:
+        one: "%{count} organisation är fortfarande kopplad till den gamla Stripe-plattformen."
+        other: "%{count} organisationer är fortfarande kopplade till den gamla Stripe-plattformen."
+      closed: "Den har stängts, så de kan inte ta emot betalningar förrän de kopplar igen."
+      closes_on: "Den stängs %{date}."
+      one_platform:
+        one: "Det finns en Stripe-plattform, eftersom STRIPE_LEGACY_SK inte är satt: %{count} organisation är kopplad till den och hamnar på den gamla plattformen när den sätts."
+        other: "Det finns en Stripe-plattform, eftersom STRIPE_LEGACY_SK inte är satt: %{count} organisationer är kopplade till den och hamnar på den gamla plattformen när den sätts."
+      stripe_account: "Stripe-konto"
+      admins: "Administratörer"

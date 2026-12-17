@@ -206,7 +206,7 @@ Dandelion::App.controller do
   get '/e/:slug/stripe_report' do
     @event = event_from_params(Event.unscoped)
     event_revenue_admins_only!
-    not_found if @event.organisation.stripe_client_id || !@event.organisation.stripe_connect_json
+    not_found if @event.organisation.stripe_client_id || !@event.organisation.stripe_connected?
     # The page loads at once, and fetches the report from Stripe, which can take a while, in a pagelet
     return erb :'events/stripe_report' unless request.xhr?
 
