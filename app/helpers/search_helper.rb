@@ -53,6 +53,17 @@ Dandelion::App.helpers do
     search_type_config.dig(model_class, :name_field) || :name
   end
 
+  # The listing with search fields for these params (q and its fields) on the /search tab of type, or nil for a tab
+  # with no listing (people)
+  def precise_search_url(type, params)
+    path = { 'events' => '/events', 'organisations' => '/organisations', 'gatherings' => '/gatherings', 'private_sessions' => '/private_sessions' }[type]
+    return unless path
+
+    # search=1 opens the events listing's search fields and hides its popular locations
+    params = { 'search' => 1 }.merge(params) if type == 'events'
+    "#{path}?#{params.reject { |_, value| value.blank? }.map { |key, value| "#{key}=#{ERB::Util.url_encode(value.to_s)}" }.join('&')}"
+  end
+
   def search_type_to_model(type_string)
     type_string&.classify&.constantize
   rescue NameError

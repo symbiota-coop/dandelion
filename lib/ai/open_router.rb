@@ -47,7 +47,7 @@ class OpenRouter
     end
   end
 
-  def chat(prompt, full_response: false, schema: nil, model: CHAT_DEFAULTS[:model], providers: nil, context_window_size: CHAT_DEFAULTS[:context_window_size], reasoning_effort: CHAT_DEFAULTS[:reasoning_effort], audio: nil, audio_format: 'ogg')
+  def chat(prompt, full_response: false, schema: nil, model: CHAT_DEFAULTS[:model], providers: nil, context_window_size: CHAT_DEFAULTS[:context_window_size], reasoning_effort: CHAT_DEFAULTS[:reasoning_effort], audio: nil, audio_format: 'ogg', timeout: nil)
     prompt = prompt[0..(context_window_size * 4 * 0.66)] unless audio
 
     content = if audio
@@ -90,7 +90,7 @@ class OpenRouter
 
     result = nil
     3.times do
-      response = api_post('/api/v1/chat/completions', payload)
+      response = api_post('/api/v1/chat/completions', payload, timeout: timeout)
 
       if full_response
         result = response.body

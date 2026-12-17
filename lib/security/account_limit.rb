@@ -6,7 +6,9 @@ module AccountLimit
   LIMITS = {
     voice_note: { limit: 20, period: 1.hour },
     # Splitting a Stripe CSV can take seconds of a web process
-    stripe_row_splitter: { limit: 10, period: 10.minutes }
+    stripe_row_splitter: { limit: 10, period: 10.minutes },
+    # Splitting a search's words among a listing's fields (SearchQuerySplitter), once for each new search
+    precise_search: { limit: 60, period: 1.hour }
   }.freeze
 
   # Counts one more for the account, and says whether that's still within the limit
