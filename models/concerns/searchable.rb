@@ -40,7 +40,7 @@ module Searchable
     attr_writer :query_embedding_cache
 
     def query_embedding_cache
-      @query_embedding_cache ||= ActiveSupport::Cache::RedisCacheStore.new(url: ENV['REDIS_URL'])
+      @query_embedding_cache ||= RedisCache.store
     end
 
     # The embedding of what someone searched for, from Redis if it's been searched for lately, as asking OpenRouter takes

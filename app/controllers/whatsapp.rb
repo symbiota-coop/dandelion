@@ -31,8 +31,7 @@ Dandelion::App.controller do
     # Meta retries the webhook if we do not respond quickly; duplicate deliveries share the same wamid.
     wamid = message['id']
     if wamid.present? && ENV['REDIS_URL'].present?
-      @whatsapp_webhook_cache ||= ActiveSupport::Cache::RedisCacheStore.new(url: ENV['REDIS_URL'])
-      claimed = @whatsapp_webhook_cache.write(
+      claimed = RedisCache.store.write(
         "whatsapp/webhook/wamid/#{wamid}",
         '1',
         expires_in: 48.hours,
