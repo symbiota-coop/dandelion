@@ -44,6 +44,11 @@ sv:
       contact: Kontakta oss
       updates: Nyheter
       donate: Donera
+      happy_sabbat: Glad %{name}!
+      until_sabbat: "%{distance} till %{name}"
+      search: Sök
+      notifications: Notiser
+      messages: Meddelanden
     _nav_library:
       books: Böcker
       films: Filmer
@@ -55,12 +60,3 @@ sv:
       notifications: Notiser
       monthly_contribution: Månatligt bidrag
       sign_out: Logga ut
-    _nav_top:
-      happy_sabbat: Glad %{name}!
-      until_sabbat: "%{distance} till %{name}"
-      referrals_tooltip: Belöningar för att få organisationer att börja använda Dandelion
-      search: Sök
-      notifications: Notiser
-      messages: Meddelanden
-      sign_up: Registrera dig
-      sign_in: Logga in

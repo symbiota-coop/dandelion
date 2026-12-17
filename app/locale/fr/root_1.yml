@@ -44,6 +44,11 @@ fr:
       contact: Nous contacter
       updates: Actualités
       donate: Faire un don
+      happy_sabbat: Joyeux %{name} !
+      until_sabbat: "%{distance} avant %{name}"
+      search: Rechercher
+      notifications: Notifications
+      messages: Messages
     _nav_library:
       books: Livres
       films: Films
@@ -55,12 +60,3 @@ fr:
       notifications: Notifications
       monthly_contribution: Contribution mensuelle
       sign_out: Se déconnecter
-    _nav_top:
-      happy_sabbat: Joyeux %{name} !
-      until_sabbat: "%{distance} avant %{name}"
-      referrals_tooltip: Récompenses pour avoir amené des organisations à utiliser Dandelion
-      search: Rechercher
-      notifications: Notifications
-      messages: Messages
-      sign_up: S'inscrire
-      sign_in: Se connecter

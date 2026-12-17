@@ -23,7 +23,7 @@ function runEvmPaymentFlow (config, data, options) {
     })
   )
   const offset = $('#pay-with-evm').offset()
-  window.scrollTo(0, offset.top - $('#header').height() - 10)
+  window.scrollTo(0, offset.top - fixedHeaderHeight() - 10)
 
   // The wallet's chain, as a number (eth_chainId answers in hex)
   const chainId = function () {

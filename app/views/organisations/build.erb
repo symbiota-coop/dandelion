@@ -44,7 +44,7 @@
           // continue
         } else {
           e.preventDefault()
-          $(window).scrollTop($(form).find(":invalid").first().offset()['top'] - $('#header').height() - 36)
+          $(window).scrollTop($(form).find(":invalid").first().offset()['top'] - fixedHeaderHeight() - 36)
           $(form).find(":invalid").first().focus()
         }
     });
@@ -131,7 +131,7 @@
                 $('#payment-setup-links').append(
                   $('<a href="javascript:;" class="d-inline-block me-3 mb-1">').text(<%== t('organisations.build.set_up', name: '%{name}').to_json %>.replace('%{name}', card.find('.card-header').text())).click(function () {
                     card.show()
-                    $(window).scrollTop(card.offset().top - $('#header').height() - 36)
+                    $(window).scrollTop(card.offset().top - fixedHeaderHeight() - 36)
                     $(this).remove()
                   })
                 )

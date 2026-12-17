@@ -9,7 +9,7 @@
 <% if current_account.unchecked_messages? %>
   <script>
     $(function () {
-      $('#messages-a').addClass('with-label')
+      $('#messages-a, #header .navbar-toggler').addClass('with-label')
     })
   </script>
 <% end %>

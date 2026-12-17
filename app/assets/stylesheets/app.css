@@ -88,14 +88,14 @@
      loading indicators running */
   --transition-fast: 0.15s ease-in-out;
   --transition-enter: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-  /* Layout: the fixed header's row height, the sidebar's widths and #content's padding.
-     --header-offset is the height the fixed header covers: one row, two on mobile where its icons wrap below */
+  /* Layout: the mobile header's height, the sidebar's widths and #content's padding.
+     --header-offset is the height the fixed header covers: none from md up, where there's only the sidebar */
   --header-height: 2.8125rem;
-  --header-offset: var(--header-height);
+  --header-offset: 0px;
   --sidebar-width: 14.375rem;
   --sidebar-width-minified: 3.75rem;
   --content-padding: var(--space-lg);
-  /* Where sticky panels sit: just below the header */
+  /* Where sticky panels sit: near the top, below the header on mobile */
   --sticky-top: calc(var(--header-offset) + 1rem);
   /* Our palette: every colour in our stylesheets comes from here or from Bootstrap's variables
      (greys are Bootstrap's --bs-gray-100 to 900), except the marketing pages' rose and magenta, in marketing.css */
@@ -121,7 +121,7 @@
 
 @media (max-width: 767.98px) {
   :root {
-    --header-offset: calc(2 * var(--header-height));
+    --header-offset: var(--header-height);
     --content-padding: var(--space-base);
   }
 }
@@ -189,14 +189,11 @@
    Header
    ========================================================================== */
 
-/* Bootstrap 5's navbar navbar-expand navbar-dark: brand, a toggler for the sidebar on mobile, and navbar-nav */
+/* Only on mobile (d-md-none), where the sidebar is an offcanvas: Bootstrap 5's navbar navbar-dark, with the logo and
+   a toggler for the sidebar. From md up the sidebar holds everything */
 .header.navbar {
   --bs-navbar-padding-x: 0;
   --bs-navbar-padding-y: 0;
-  --bs-navbar-color: var(--bs-white);
-  --bs-navbar-hover-color: var(--bs-white);
-  --bs-navbar-active-color: var(--bs-white);
-  --bs-navbar-nav-link-padding-x: var(--space-sm);
   --bs-navbar-brand-padding-y: var(--space-sm);
   --bs-navbar-brand-margin-end: 0;
   min-height: var(--header-height);
@@ -214,94 +211,11 @@
 }
 
 .header .navbar-brand {
-  width: var(--sidebar-width);
   height: var(--header-height);
   padding-left: var(--space-base);
   padding-right: var(--space-base);
   font-size: var(--font-size-md);
   line-height: 1.25rem;
-}
-
-.header .nav-link {
-  padding-top: var(--space-sm);
-  padding-bottom: var(--space-sm);
-  line-height: 1.25rem;
-  min-height: var(--header-height);
-}
-
-.header .navbar-icon {
-  min-width: 2.625rem;
-  font-size: var(--font-size-lg);
-}
-
-.header .navbar-icon i {
-  display: block;
-  line-height: 1.3125rem;
-}
-
-.header .navbar-user-img {
-  height: 1.75rem;
-  width: 1.75rem;
-  margin-top: calc(-1 * var(--space-2xs));
-  margin-bottom: calc(-1 * var(--space-2xs));
-  float: left;
-  overflow: hidden;
-  border-radius: var(--bs-border-radius-pill);
-}
-
-.header .navbar-user-img + span {
-  margin-left: var(--space-xs);
-}
-
-.header .navbar-user-img img {
-  max-width: 100%;
-  max-height: 100%;
-  display: block;
-}
-
-.header .with-label {
-  position: relative;
-}
-
-.header .with-label:before {
-  content: "";
-  position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: var(--bs-border-radius-pill);
-  z-index: 10;
-}
-
-/* The header's dropdowns hang centred under their link */
-.header .dropdown-menu {
-  left: 50%;
-  right: auto;
-  margin-left: -5rem;
-}
-
-.header .dropdown-menu.dropdown-lg {
-  margin-left: -9.375rem;
-}
-
-/* On mobile the brand and toggler share the top row, and the icons spread across a second row */
-@media (max-width: 767.98px) {
-  .header .container-fluid {
-    flex-wrap: wrap;
-  }
-  /* navbar-expand hides the toggler; we want it until the sidebar shows (d-md-none) */
-  .header .navbar-toggler {
-    display: block;
-  }
-  .header .navbar-nav {
-    width: 100%;
-    justify-content: space-around;
-  }
-  .header .with-label:before {
-    right: 50%;
-    margin-right: calc(-1 * var(--space-xs));
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -326,21 +240,15 @@
 
 @media (min-width: 768px) {
 
-  #header {
-    view-transition-name: header;
-  }
-
   #sidebar {
     view-transition-name: sidebar;
   }
 
-  /* Otherwise flash toasts sit under the header until the transition ends */
+  /* Otherwise flash toasts sit under the sidebar until the transition ends */
   .flash-toasts {
     view-transition-name: flash-toasts;
   }
 
-  ::view-transition-old(header),
-  ::view-transition-new(header),
   ::view-transition-old(sidebar),
   ::view-transition-new(sidebar) {
     animation: none;
@@ -352,12 +260,13 @@
   background: var(--gradient-header) !important;
 }
 
-.header [data-pagelet-url] .bi-spin {
+/* The notifications and messages dropdowns refresh without a spinner */
+.sidebar [data-pagelet-url] .bi-spin {
   display: none
 }
 
 /* ==========================================================================
-   Header search bar
+   Search bar: slides down over the top of the page, from the sidebar's Search
    ========================================================================== */
 
 .header-search-bar {
@@ -414,9 +323,21 @@
    ========================================================================== */
 
 .header .navbar-toggler {
+  position: relative;
   border: none;
   padding: 1.125rem var(--space-base);
   box-shadow: none;
+}
+
+/* The unread notifications or messages dot (.with-label), at the bars' top right */
+.header .navbar-toggler.with-label::before {
+  content: "";
+  position: absolute;
+  top: 0.75rem;
+  right: 0.625rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--bs-border-radius-pill);
 }
 
 .header .navbar-toggler .icon-bar {
@@ -457,7 +378,51 @@
   width: var(--sidebar-width);
   position: absolute;
   left: 0;
-  top: var(--header-height);
+  top: 0;
+}
+
+/* The logo at the top of the sidebar, centred when it's minified */
+.sidebar-brand {
+  align-items: center;
+  height: var(--header-height);
+  margin-bottom: var(--space-xs);
+  padding: 0 var(--space-base);
+}
+
+.sidebar-brand img {
+  max-height: 1.75rem;
+}
+
+/* The account's photo, in place of an icon */
+.sidebar .nav-link .sidebar-avatar {
+  flex-shrink: 0;
+  width: 1.1875rem;
+  height: 1.1875rem;
+  object-fit: cover;
+  border-radius: var(--bs-border-radius-pill);
+}
+
+/* The moon's phase, an emoji, in grey like the icons */
+.sidebar .nav-link i.almanac-moon {
+  font-style: normal;
+  font-size: var(--font-size-base);
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+/* The unread notifications or messages dot (.with-label), at the icon's top right */
+.sidebar .nav-link[data-check-url] {
+  position: relative;
+}
+
+.sidebar .nav-link.with-label::before {
+  content: "";
+  position: absolute;
+  top: var(--space-2xs);
+  left: calc(var(--space-sm) + 0.875rem);
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--bs-border-radius-pill);
 }
 
 .page-sidebar-fixed .sidebar {
@@ -606,6 +571,13 @@
   .page-sidebar-minified .sidebar .nav-header span {
     display: none;
   }
+  .page-sidebar-minified .sidebar-brand {
+    justify-content: center;
+    padding: 0;
+  }
+  .page-sidebar-minified .sidebar .nav-link.with-label::before {
+    left: calc(50% + 0.25rem);
+  }
   .page-sidebar-minified .content {
     margin-left: var(--sidebar-width-minified);
   }
@@ -689,7 +661,7 @@
 
 @media (max-width: 767.98px) {
   .content,
-  .page-header-fixed.page-sidebar-fixed .content {
+  .page-sidebar-fixed .content {
     margin-left: 0;
     overflow: initial;
     height: auto;
@@ -1226,12 +1198,6 @@ p.action a {
   z-index: 9999
 }
 
-
-/* Items are Bootstrap's dropdown-item, restyled through its variables. Other dropdowns (dropdown_nav etc) keep Bootstrap's roomier item padding */
-.navbar .dropdown-menu {
-  --bs-dropdown-item-padding-x: var(--space-base);
-  --bs-dropdown-item-padding-y: var(--space-2xs);
-}
 
 /* Bootstrap's dropdown items snap to their hover colours; ours fade, like nav links */
 .dropdown-item {
@@ -2616,7 +2582,8 @@ a.ui-menu-item-wrapper:hover {
    ========================================================================== */
 
 .sidebar .nav-link.active,
-.header .with-label:before {
+.sidebar .nav-link.with-label::before,
+.header .navbar-toggler.with-label::before {
   color: var(--bs-white) !important;
   background: var(--gradient-active) !important;
 }

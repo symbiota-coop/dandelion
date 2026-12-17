@@ -44,6 +44,11 @@ es:
       contact: Contacto
       updates: Novedades
       donate: Donar
+      happy_sabbat: ¡Feliz %{name}!
+      until_sabbat: "%{distance} para %{name}"
+      search: Buscar
+      notifications: Notificaciones
+      messages: Mensajes
     _nav_library:
       books: Libros
       films: Películas
@@ -55,12 +60,3 @@ es:
       notifications: Notificaciones
       monthly_contribution: Contribución mensual
       sign_out: Cerrar sesión
-    _nav_top:
-      happy_sabbat: ¡Feliz %{name}!
-      until_sabbat: "%{distance} para %{name}"
-      referrals_tooltip: Recompensas por conseguir que organizaciones empiecen a usar Dandelion
-      search: Buscar
-      notifications: Notificaciones
-      messages: Mensajes
-      sign_up: Registrarse
-      sign_in: Iniciar sesión

@@ -278,10 +278,11 @@ $(function () {
     })
   })
 
-  // Opening the notifications or messages dropdown (_nav_top.erb) marks them as checked: the unread dot (.with-label) goes,
-  // and data-check-url records it
+  // Opening the notifications or messages dropdown (_nav.erb) marks them as checked: the unread dot (.with-label) goes,
+  // from the mobile menu button too once neither is unread, and data-check-url records it
   $(document).on('click', '[data-check-url]', function () {
     $(this).removeClass('with-label')
+    if (!$('[data-check-url].with-label').length) $('#header .navbar-toggler').removeClass('with-label')
     $.post($(this).attr('data-check-url'))
   })
 
