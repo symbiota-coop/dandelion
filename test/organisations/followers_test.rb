@@ -319,6 +319,46 @@ class OrganisationFollowersTest < ActiveSupport::TestCase
     assert_equal ["Monthly donation ended for #{@organisation.name}: Lapsed"], emails.map(&:subject_line).grep(/ended/)
   end
 
+  test "a GoCardless sync skips an active donor whose lock it can't get, and records and clears the others" do
+    create_organisation(currency: 'GBP', gocardless_access_token: 'token', gocardless_subscriptions: true)
+    held, second, lapsed = %w[held second lapsed].map do |name|
+      @organisation.organisationships.create!(account: FactoryBot.create(:account, name: name.capitalize, email: "#{name}@example.com"), monthly_donation_method: 'GoCardless',
+                                              monthly_donation_amount: 5, monthly_donation_currency: 'GBP', sent_monthly_donation_welcome: true)
+    end
+    customer = ->(name) { api_object(given_name: name.capitalize, family_name: 'Donor', email: "#{name}@example.com", postal_code: nil) }
+    client = gocardless_client([[gocardless_subscription(1, amount: 1000, currency: 'GBP'), customer.call('held')],
+                                [gocardless_subscription(2, amount: 1500, currency: 'GBP'), customer.call('second')]])
+    # Another request holds the first listed donor's lock while the sync records them, and lets it go as soon as the
+    # sync gives up on them, so it's free again by the time the sync clears lapsed donors
+    taken = Queue.new
+    release = Queue.new
+    holder = Thread.new { RecordLock.hold(held) { taken << true; release.pop(timeout: 30) } }
+    assert taken.pop(timeout: 5)
+    reported = []
+    reporting = lambda do |error, context: nil, **|
+      reported << [error.class, context[:organisationship_id]]
+      release << true
+      holder.join
+    end
+
+    emails = recorded_emails do
+      GoCardlessPro::Client.stub(:new, client) do
+        RecordLock.stub(:wait, 0.2) do
+          ErrorReporting.stub(:capture_exception, reporting) { @organisation.sync_with_gocardless }
+        end
+      end
+    end
+    release << true
+    holder.join
+
+    assert_equal [[OrganisationMonthlyDonations::DonorBusy, held.id.to_s]], reported
+    assert_equal ['GoCardless', 5.0], [held.reload.monthly_donation_method, held.monthly_donation_amount]
+    assert_equal ['GoCardless', 15.0], [second.reload.monthly_donation_method, second.monthly_donation_amount]
+    assert_nil lapsed.reload.monthly_donation_method
+    assert_nil @organisation.reload.gocardless_sync_error
+    assert_equal ["Monthly donation ended for #{@organisation.name}: Lapsed"], emails.map(&:subject_line).grep(/ended/)
+  end
+
   test 'syncing GoCardless records active subscribers as monthly donors and clears those who stopped' do
     covers 'organisations/monthly-donors-synced@c49f69'
     create_organisation(currency: 'GBP', gocardless_access_token: 'token', gocardless_subscriptions: true)
