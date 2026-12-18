@@ -7,8 +7,8 @@ The Gmail tools list, read and draft; they can't send, so your drafts wait for S
 1. List the threads with new mail: `list_threads` with the query `GMAIL_QUERY`.
 2. Skip threads that already have a draft, whose latest message is Stephen's (`latest_is_mine`: his forwards
    aren't), or that aren't queries from Dandelion users (newsletters, notifications, receipts, sales pitches...). Only
-   answer a thread with a message sent to contact@dandelion.events, or one of Dandelion's `[Question]` notifications from notifications@dandelion.events (its
-   Ask a question form), including users' later replies in it, or a reply sent to stephen@dandelion.events (or
+   answer a thread with a message sent to contact@dandelion.events, or one of Dandelion's `[Question]` or `[Feedback]` notifications from notifications@dandelion.events
+   (its Ask a question form and its feedback box), including users' later replies in it, or a reply sent to stephen@dandelion.events (or
    stephen@symbiota.coop, its old address) with the subject "Re: Congratulations on listing your first event on
    Dandelion!" (the email Dandelion sends when someone lists their first event, which invites them to reply), or a
    customer's email Stephen forwarded from stephen@symbiota.coop to stephen@dandelion.events (`get_thread` gives its
