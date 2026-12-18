@@ -2,6 +2,7 @@ fr:
   root:
     _nav:
       admin: Administration
+      contributions_this_month: Contributions ce mois-ci (prévision pour le mois)
       ci_status: Statut de la CI
       home: Accueil
       create_organisation: Créer une organisation

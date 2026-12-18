@@ -2,6 +2,7 @@ de:
   root:
     _nav:
       admin: Administration
+      contributions_this_month: Beiträge diesen Monat (Prognose für den Monat)
       ci_status: CI-Status
       home: Startseite
       create_organisation: Organisation erstellen

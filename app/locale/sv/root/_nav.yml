@@ -2,6 +2,7 @@ sv:
   root:
     _nav:
       admin: Administration
+      contributions_this_month: Bidrag denna månad (prognos för månaden)
       ci_status: CI-status
       home: Hem
       create_organisation: Skapa en organisation

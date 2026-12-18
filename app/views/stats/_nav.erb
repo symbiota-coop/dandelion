@@ -7,12 +7,6 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t('common.close') %>"></button>
       </div>
       <div class="modal-body">
-        <% if request.path == '/' && (contribution_data = MonthlyContributionsCalculator.contribution_data) %>
-          <p class="d-flex align-items-center gap-2 text-body-secondary mb-3">
-            <i class="bi bi-graph-up"></i>
-            <span><%= contribution_data[:current].format(no_cents: true) %> (<%= m contribution_data[:projected], contribution_data[:currency] %>)</span>
-          </p>
-        <% end %>
         <div class="row row-cols-2 row-cols-md-4 g-3">
           <% {
   t('.performance') => [

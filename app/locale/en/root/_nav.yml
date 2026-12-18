@@ -2,6 +2,7 @@ en:
   root:
     _nav:
       admin: Admin
+      contributions_this_month: Contributions this month (projected for the month)
       ci_status: CI status
       home: Home
       create_organisation: Create an organisation

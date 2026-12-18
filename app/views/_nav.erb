@@ -110,13 +110,22 @@
     </a>
   </li>
   <% if admin? %>
-    <%# Admin, whose pages and tools open in a modal (stats/_nav.erb, in the layout), then the build's state and the running commit, always in view %>
+    <%# Admin, whose pages and tools open in a modal (stats/_nav.erb, in the layout), then this month's contributions so far and projected, the build's state and the running commit, always in view %>
     <li class="nav-item">
       <a class="nav-link d-flex align-items-center gap-2 <%= 'active' if ['/stats/', '/dadmin'].any? { |path| request.path.starts_with?(path) } %>" href="javascript:;" onclick="bootstrap.Modal.getOrCreateInstance('#admin-modal').show()" data-bs-toggle="tooltip" title="<%= t('.admin') %>" data-bs-placement="right">
         <i class="bi bi-shield-lock-fill"></i>
         <span><%= t('.admin') %></span>
       </a>
     </li>
+    <%# Read from the monthly_contributions fragment, which MonthlyContributionsCalculator fills from Stripe each night: one lookup by key, as cp makes %>
+    <% if (contribution_data = MonthlyContributionsCalculator.contribution_data) %>
+      <li class="nav-item">
+        <a id="contributions-this-month" class="nav-link d-flex align-items-center gap-2 <%= 'active' if request.path == '/stats/contributions' %>" href="/stats/contributions" data-bs-toggle="tooltip" title="<%= t('.contributions_this_month') %>" data-bs-placement="right">
+          <i class="bi bi-graph-up"></i>
+          <span><%= contribution_data[:current].format(no_cents: true) %> (<%= m contribution_data[:projected], contribution_data[:currency] %>)</span>
+        </a>
+      </li>
+    <% end %>
     <li class="nav-item" id="git-badge">
       <a class="nav-link" target="_blank" href="https://github.com/symbiota-coop/dandelion/actions">
         <img alt="<%= t('.ci_status') %>" src="https://github.com/symbiota-coop/dandelion/actions/workflows/ruby.yml/badge.svg">
