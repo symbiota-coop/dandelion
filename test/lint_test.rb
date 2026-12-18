@@ -258,6 +258,7 @@ class LintTest < Minitest::Test
       [
         %q[<%= when_details(event).split(' (UTC')[0] %>],
         %(<%= concise_when_details(event) %>),
+        %(<% date, times = when_details_parts(event) %>),
         %(<% if event.start_time.to_date != end_date %>Starts<% end %>),
         %(<%= event.start_time.to_fs(:no_year) %>),
         %(<%= Time.zone.today %>),
@@ -271,6 +272,7 @@ class LintTest < Minitest::Test
     [
       %(<%= local_time_tag(event, :when) %>),
       %(<%= event.when_details(zone) %><%= event.start_time.in_time_zone(zone).to_date %>),
+      %(<% date, times = event.when_details_parts(zone) %>),
       %(<%# when_details(event) %><p>Time.zone</p>)
     ].each { |template| assert_empty erb_offenses(template, 'app/views/events/_block_main.erb').select { |linter, _| linter == 'CachedViewerZone' }, template }
     # Not cached

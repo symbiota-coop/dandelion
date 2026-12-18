@@ -7,6 +7,10 @@ Dandelion::App.helpers do
     whenable.send(:when_details, current_account ? current_account.time_zone : session[:time_zone], with_zone: with_zone)
   end
 
+  def when_details_parts(whenable, with_zone: true)
+    whenable.send(:when_details_parts, current_account ? current_account.time_zone : session[:time_zone], with_zone: with_zone)
+  end
+
   # An event's dates and times as a span, for a card that cp caches for every viewer, so they can't be in the viewer's
   # zone. They're in the event's zone; where they'd be shown in the viewer's (online events and those with no zone),
   # with its label, and the span carries the times for app.js (localTimes) to show them in the viewer's instead: their
