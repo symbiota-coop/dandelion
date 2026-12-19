@@ -1,7 +1,7 @@
 Dandelion::App.controller do
   post '/o/:slug/stripe_webhook' do
     @organisation = organisation_from_params
-    halt 200 if @organisation.stripe_connect_json
+    halt 200 if @organisation.stripe_connected?
 
     event = stripe_webhook_event(@organisation.stripe_endpoint_secret)
 

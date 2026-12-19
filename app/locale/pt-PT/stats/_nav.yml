@@ -22,6 +22,7 @@ pt-PT:
       delivery: Entrega
       asns: ASNs
       openrouter: OpenRouter
+      stripe_platforms: "Plataformas Stripe"
       collections: Coleções
       indexes: Índices
       spring_clean: Limpeza de primavera

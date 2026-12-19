@@ -9,3 +9,6 @@ sv:
         id: "(id: %{id})"
         disconnect: Koppla från
         connect: Koppla Stripe
+        reconnect_needed: "Dandelion har flyttat till en ny Stripe-plattform. Koppla ditt Stripe-konto igen senast %{date} för att fortsätta ta emot betalningar: ditt konto, dina betalningar och utbetalningar förblir som de är."
+        reconnect: "Koppla Stripe igen"
+        legacy_closed: "Ditt Stripe-konto var kopplat till Dandelions gamla Stripe-plattform, som har stängts. Koppla det igen för att ta emot betalningar."

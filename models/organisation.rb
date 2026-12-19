@@ -80,7 +80,7 @@ class Organisation
   def self.protected_attributes
     %w[
       paid_up paid_up_fraction unsanitized_ok experimental
-      stripe_connect_json stripe_account_json stripe_customer_id card_last4
+      stripe_connect_json stripe_account_json stripe_platform stripe_customer_id card_last4
       contribution_not_required can_set_contribution fixed_contribution_gbp percent_requested
       hide_from_homepage allow_iframes psychedelic allow_purchase_url no_referrer referred_at
       contribution_requested_gbp_cache contribution_paid_gbp_cache
@@ -309,7 +309,7 @@ class Organisation
   end
 
   def stripe_connect?
-    stripe_connect_json && !stripe_pk
+    stripe_connected? && !stripe_pk
   end
 
   def referral_reward_threshold
@@ -334,6 +334,26 @@ class Organisation
 
   def donations_to_dandelion?
     stripe_connect? && !paid_up
+  end
+
+  def stripe_connect_platform
+    stripe_platform || StripePlatform::LEGACY
+  end
+
+  # Whether the organisation's Stripe account is connected to a Dandelion platform that's taking payments: once the
+  # legacy platform closes, organisations still on it count as not connected
+  def stripe_connected?
+    stripe_connect_json.present? && !(stripe_connect_platform == StripePlatform::LEGACY && StripePlatform.legacy_closed?)
+  end
+
+  # Connected to the legacy platform while the current one is taking payments, so asked to reconnect
+  def stripe_reconnect_needed?
+    stripe_connected? && StripePlatform.split? && stripe_connect_platform == StripePlatform::LEGACY
+  end
+
+  # Stripe options for the connected account, with its platform's key
+  def stripe_connect_opts
+    StripePlatform.opts(stripe_connect_platform, stripe_account: stripe_user_id)
   end
 
   def stripe_user_id

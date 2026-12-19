@@ -22,6 +22,7 @@ sv:
       delivery: Leverans
       asns: ASN:er
       openrouter: OpenRouter
+      stripe_platforms: "Stripe-plattformar"
       collections: Collections
       indexes: Index
       spring_clean: Vårstädning

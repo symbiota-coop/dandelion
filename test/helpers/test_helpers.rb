@@ -135,6 +135,15 @@ module TestHelpers
     Struct.new(*attributes.keys).new(*attributes.values)
   end
 
+  # A Stripe list whose auto_paging_each yields these items
+  def stripe_list(items)
+    Struct.new(:data) do
+      def auto_paging_each(&)
+        data.each(&)
+      end
+    end.new(items)
+  end
+
   # Sets these ENV variables while the block runs, then puts back what they were (nil unsets one). .env.test has no
   # Mailgun or recaptcha settings, for instance
   def with_env(vars)

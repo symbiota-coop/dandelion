@@ -16,6 +16,16 @@ Dandelion::App.controller do
     erb :'stats/contributions'
   end
 
+  # Organisations whose Stripe accounts are still connected to the legacy Stripe platform (StripePlatform), with their
+  # admins' emails, so they can be asked to reconnect before it closes
+  get '/stats/stripe_platforms' do
+    @organisations = StripePlatform.legacy_organisations.only(:id, :name, :slug, :stripe_connect_json, :stripe_account_json).order('name asc').to_a
+    organisationships = Organisationship.and(:organisation_id.in => @organisations.map(&:id), admin: true).only(:organisation_id, :account_id).to_a
+    emails = Account.and(:id.in => organisationships.map(&:account_id)).pluck(:id, :email).to_h
+    @admin_emails = organisationships.group_by(&:organisation_id).transform_values { |admins| admins.filter_map { |admin| emails[admin.account_id] } }
+    erb :'stats/stripe_platforms'
+  end
+
   get '/stats/feedback' do
     @event_feedbacks = EventFeedback.includes(:account, event: :organisation).order('created_at desc')
     @event_feedbacks = @event_feedbacks.and(:id.in => EventFeedback.search(params[:q], @event_feedbacks).pluck(:id)) if params[:q]

@@ -22,6 +22,7 @@ fr:
       delivery: Distribution
       asns: ASN
       openrouter: OpenRouter
+      stripe_platforms: "Plateformes Stripe"
       collections: Collections
       indexes: Index
       spring_clean: Grand ménage

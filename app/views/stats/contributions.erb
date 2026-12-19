@@ -10,7 +10,8 @@
     }
   end
   data = entries.each_with_object({}) { |entry, memo| memo[entry[:month]] = entry[:total] }
-  breakdown_keys = MonthlyContributionsCalculator::BREAKDOWN_KEYS.dup
+  # The legacy platform's parts only once some month has them
+  breakdown_keys = MonthlyContributionsCalculator::BREAKDOWN_KEYS.select { |key| !key.start_with?('legacy_platform_') || entries.any? { |entry| entry[:breakdown].key?(key) } }
   breakdown_labels = MonthlyContributionsCalculator::BREAKDOWN_LABELS.dup
   breakdown_colors = MonthlyContributionsCalculator::BREAKDOWN_COLORS.dup
   has_breakdown = entries.any? { |entry| entry[:breakdown].present? }

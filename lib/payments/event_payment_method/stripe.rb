@@ -37,13 +37,15 @@ class EventPaymentMethod
       end
       stripe_session_hash.merge!(payment_intent_data: payment_intent_data)
 
+      organisation = event.organisation
+      platform = organisation.stripe_connect_platform if organisation.stripe_connected?
       stripe_account = if revenue_sharer_organisationship && event.direct_charges
                          revenue_sharer_organisationship.stripe_user_id
-                       elsif event.organisation.stripe_connect_json
-                         event.organisation.stripe_user_id
+                       elsif platform
+                         organisation.stripe_user_id
                        end
       opts = StripeOpts.call(
-        api_key: event.organisation.stripe_connect_json ? ENV['STRIPE_SK'] : event.organisation.stripe_sk,
+        api_key: platform ? StripePlatform.secret_key(platform) : organisation.stripe_sk,
         stripe_account: stripe_account
       )
       session = ::Stripe::Checkout::Session.create(stripe_session_hash, opts)
@@ -52,7 +54,8 @@ class EventPaymentMethod
         value: order.total.round(2),
         session_id: session.id,
         payment_intent: session.payment_intent,
-        application_fee_amount: application_fee_amount
+        application_fee_amount: application_fee_amount,
+        stripe_platform: platform
       )
       order.tickets.each do |ticket|
         ticket.update_attributes!(session_id: session.id, payment_intent: session.payment_intent)
@@ -97,8 +100,12 @@ class EventPaymentMethod
 
     def self.refund(record, on_error:, amount: nil, refund_application_fee: false, **)
       event = record.event
+      platform = refund_platform(record, event.organisation)
+      # Only the platform a charge was made on can refund its application fee, so once the legacy platform has closed,
+      # its charges are refunded on the current one without it
+      refund_application_fee = false if platform && platform != paid_on_platform(record)
       opts = StripeOpts.call(
-        api_key: event.organisation.stripe_connect_json ? ENV['STRIPE_SK'] : event.organisation.stripe_sk,
+        api_key: platform ? StripePlatform.secret_key(platform) : event.organisation.stripe_sk,
         stripe_account: event.organisation.stripe_user_id
       )
       pi = ::Stripe::PaymentIntent.retrieve(record.payment_intent, opts)
@@ -123,7 +130,7 @@ class EventPaymentMethod
         params.merge!(refund_application_fee: true, reverse_transfer: true)
         ::Stripe::Refund.create(params, opts.except(:stripe_account))
       else
-        params[:refund_application_fee] = true if event.organisation.stripe_user_id && refund_application_fee
+        params[:refund_application_fee] = true if platform && refund_application_fee
         ::Stripe::Refund.create(params, opts)
       end
       refund_rest_of_application_fee(charge, opts) if refund_application_fee && params[:amount] && refund_cents == unrefunded_cents
@@ -133,6 +140,21 @@ class EventPaymentMethod
     rescue ::Stripe::InvalidRequestError => e
       on_error.call(e) if on_error
       true
+    end
+
+    # The Dandelion platform a record's Connect checkout was made on: the legacy one for orders from before there were two
+    def self.paid_on_platform(record)
+      order = record.is_a?(Order) ? record : record.try(:order)
+      order&.stripe_platform || StripePlatform::LEGACY
+    end
+
+    # The platform to refund a record on, if its organisation is connected to one: the one it was paid on, or once the
+    # legacy platform has closed, the one its organisation has reconnected to
+    def self.refund_platform(record, organisation)
+      return unless organisation.stripe_connect_json
+
+      platform = paid_on_platform(record)
+      platform == StripePlatform::LEGACY && StripePlatform.legacy_closed? ? organisation.stripe_connect_platform : platform
     end
 
     # A refund with an amount returns only its share of the application fee (fee × amount / charge), even when it

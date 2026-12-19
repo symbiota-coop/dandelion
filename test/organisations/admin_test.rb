@@ -349,7 +349,8 @@ class OrganisationsAdminTest < ActiveSupport::TestCase
     covers_route 'POST /o/:slug/emails'
     create_organisation
     sign_in_with_rack(@account)
-    { 'feedback_summary' => 'Forged', 'followers_count' => '100000', 'paid_up' => '1', 'stripe_connect_json' => '{}', 'hide_from_homepage' => '1' }.each do |field, value|
+    { 'feedback_summary' => 'Forged', 'followers_count' => '100000', 'paid_up' => '1', 'stripe_connect_json' => '{}', 'stripe_platform' => 'current',
+      'hide_from_homepage' => '1' }.each do |field, value|
       %w[edit emails].each do |page|
         error = assert_raises(RuntimeError) { post "/o/#{@organisation.slug}/#{page}", organisation: { name: 'Renamed', field => value } }
         assert_includes error.message, field
@@ -359,6 +360,7 @@ class OrganisationsAdminTest < ActiveSupport::TestCase
     refute_equal 'Renamed', @organisation.name
     assert_nil @organisation.feedback_summary
     assert_nil @organisation.stripe_connect_json
+    assert_nil @organisation.stripe_platform
     refute @organisation.hide_from_homepage
   end
 

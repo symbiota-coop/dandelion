@@ -9,3 +9,6 @@ fr:
         id: "(id : %{id})"
         disconnect: Déconnecter
         connect: Connecter Stripe
+        reconnect_needed: "Dandelion est passé à une nouvelle plateforme Stripe. Reconnectez votre compte Stripe avant le %{date} pour continuer à recevoir des paiements : votre compte, vos paiements et vos virements restent tels quels."
+        reconnect: "Reconnecter Stripe"
+        legacy_closed: "Votre compte Stripe était connecté à l'ancienne plateforme Stripe de Dandelion, qui a fermé. Connectez-le à nouveau pour recevoir des paiements."

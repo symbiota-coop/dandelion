@@ -9,3 +9,6 @@ de:
         id: "(ID: %{id})"
         disconnect: Trennen
         connect: Stripe verbinden
+        reconnect_needed: "Dandelion ist auf eine neue Stripe-Plattform umgezogen. Verbinden Sie Ihr Stripe-Konto bis zum %{date} erneut, um weiterhin Zahlungen anzunehmen: Ihr Konto, Ihre Zahlungen und Auszahlungen bleiben, wie sie sind."
+        reconnect: "Stripe erneut verbinden"
+        legacy_closed: "Ihr Stripe-Konto war mit der alten Stripe-Plattform von Dandelion verbunden, die geschlossen wurde. Verbinden Sie es erneut, um Zahlungen anzunehmen."

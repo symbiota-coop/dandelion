@@ -1,0 +1,32 @@
+<h2 class="mb-3"><%= t('.title') %></h2>
+
+<% if StripePlatform.split? %>
+  <p>
+    <%= t('.on_legacy', count: @organisations.length) %>
+    <%= StripePlatform.legacy_closed? ? t('.closed') : t('.closes_on', date: StripePlatform::LEGACY_CLOSES_ON.to_s) %>
+  </p>
+<% else %>
+  <p><%= t('.one_platform', count: @organisations.length) %></p>
+<% end %>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th><%= t('common.organisation') %></th>
+      <th><%= t('.stripe_account') %></th>
+      <th><%= t('.admins') %></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @organisations.each do |organisation| %>
+      <tr>
+        <td><a href="/o/<%= organisation.slug %>"><%= organisation.name %></a></td>
+        <td>
+          <%= organisation.stripe_account_name %>
+          <code><%= organisation.stripe_user_id %></code>
+        </td>
+        <td><%= @admin_emails.fetch(organisation.id, []).join(', ') %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

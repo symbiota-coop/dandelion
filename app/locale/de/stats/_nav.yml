@@ -22,6 +22,7 @@ de:
       delivery: Zustellung
       asns: ASNs
       openrouter: OpenRouter
+      stripe_platforms: "Stripe-Plattformen"
       collections: Collections
       indexes: Indizes
       spring_clean: Frühjahrsputz

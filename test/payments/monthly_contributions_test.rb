@@ -6,15 +6,6 @@ require_relative '../test_config'
 class PaymentsMonthlyContributionsTest < ActiveSupport::TestCase
   RATES = { %w[USD GBP] => 0.75, %w[EUR GBP] => 0.8, %w[GBP EUR] => 1.25 }.freeze
 
-  # A Stripe list whose auto_paging_each yields these items
-  def stripe_list(items)
-    Struct.new(:data) do
-      def auto_paging_each(&)
-        data.each(&)
-      end
-    end.new(items)
-  end
-
   def charge_object(amount:, currency: 'gbp', status: 'succeeded', refunded: false, amount_refunded: 0, payment_intent: 'pi_1', fee: nil,
              fee_currency: 'gbp')
     balance_transaction = { 'fee' => fee, 'currency' => fee_currency } if fee

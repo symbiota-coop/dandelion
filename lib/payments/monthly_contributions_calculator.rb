@@ -1,13 +1,22 @@
 module MonthlyContributionsCalculator
-  BREAKDOWN_KEYS = %w[direct_stripe_charges stripe_connect_application_fees].freeze
+  # Each platform's charges and application fees (StripePlatform): the legacy platform's appear only while it has keys
+  # of its own, and are what its owner collects as Dandelion's agent
+  BREAKDOWN_KEYS = %w[
+    direct_stripe_charges stripe_connect_application_fees
+    legacy_platform_direct_stripe_charges legacy_platform_stripe_connect_application_fees
+  ].freeze
   BREAKDOWN_LABELS = {
     'direct_stripe_charges' => 'Direct Stripe charges',
-    'stripe_connect_application_fees' => 'Stripe Connect application fees'
+    'stripe_connect_application_fees' => 'Stripe Connect application fees',
+    'legacy_platform_direct_stripe_charges' => 'Direct Stripe charges (legacy platform)',
+    'legacy_platform_stripe_connect_application_fees' => 'Stripe Connect application fees (legacy platform)'
   }.freeze
   # CSS colours, resolved in the browser by cssColor
   BREAKDOWN_COLORS = {
     'direct_stripe_charges' => 'var(--theme-500)',
-    'stripe_connect_application_fees' => 'var(--theme-400)'
+    'stripe_connect_application_fees' => 'var(--theme-400)',
+    'legacy_platform_direct_stripe_charges' => 'var(--theme-300)',
+    'legacy_platform_stripe_connect_application_fees' => 'var(--theme-200)'
   }.freeze
 
   # Months recalculated each night, so a refund a few weeks after its charge still comes off the month of the charge
@@ -60,13 +69,14 @@ module MonthlyContributionsCalculator
     start_timestamp = Time.utc(month.year, month.month, 1).to_i
     end_timestamp = Time.utc(next_month.year, next_month.month, 1).to_i
 
-    charges_contrib, charges_stripe_fees = process_charges(start_timestamp, end_timestamp)
-    fees_contrib, fees_stripe_fees = process_fees(start_timestamp, end_timestamp)
-
-    breakdown = {
-      'direct_stripe_charges' => (charges_contrib - charges_stripe_fees).exchange_to('GBP'),
-      'stripe_connect_application_fees' => (fees_contrib - fees_stripe_fees).exchange_to('GBP')
-    }
+    breakdown = {}
+    StripePlatform.with_keys.each do |platform|
+      prefix = platform == StripePlatform::LEGACY ? 'legacy_platform_' : ''
+      charges_contrib, charges_stripe_fees = process_charges(start_timestamp, end_timestamp, platform: platform)
+      fees_contrib, fees_stripe_fees = process_fees(start_timestamp, end_timestamp, platform: platform)
+      breakdown["#{prefix}direct_stripe_charges"] = (charges_contrib - charges_stripe_fees).exchange_to('GBP')
+      breakdown["#{prefix}stripe_connect_application_fees"] = (fees_contrib - fees_stripe_fees).exchange_to('GBP')
+    end
 
     # Each part is cut to whole pounds and the total is their sum, so the breakdown always adds up to the total
     breakdown = breakdown.transform_values(&:to_i)
@@ -82,7 +92,7 @@ module MonthlyContributionsCalculator
     "#{Date::MONTHNAMES[month.month]} #{month.year}"
   end
 
-  def self.process_charges(start_timestamp, end_timestamp)
+  def self.process_charges(start_timestamp, end_timestamp, platform: StripePlatform::CURRENT)
     contributions = Money.new(0, 'GBP')
     stripe_fees = Money.new(0, 'GBP')
 
@@ -90,7 +100,7 @@ module MonthlyContributionsCalculator
                                     created: { gte: start_timestamp, lt: end_timestamp },
                                     limit: 100,
                                     expand: ['data.balance_transaction']
-                                  }, StripeOpts.call)
+                                  }, StripePlatform.opts(platform))
 
     charges.auto_paging_each do |c|
       next unless c.status == 'succeeded'
@@ -108,7 +118,7 @@ module MonthlyContributionsCalculator
     [contributions, stripe_fees]
   end
 
-  def self.process_fees(start_timestamp, end_timestamp)
+  def self.process_fees(start_timestamp, end_timestamp, platform: StripePlatform::CURRENT)
     contributions = Money.new(0, 'GBP')
     stripe_fees = Money.new(0, 'GBP')
 
@@ -116,7 +126,7 @@ module MonthlyContributionsCalculator
                                          created: { gte: start_timestamp, lt: end_timestamp },
                                          limit: 100,
                                          expand: ['data.balance_transaction']
-                                       }, StripeOpts.call)
+                                       }, StripePlatform.opts(platform))
 
     fees.auto_paging_each do |f|
       next if f.refunded
