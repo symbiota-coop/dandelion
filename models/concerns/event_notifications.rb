@@ -113,6 +113,13 @@ module EventNotifications
     set(sent_star_reminders_at: Time.now) if account_id == :all
   end
 
+  # Attendees all of whose tickets the hosts have marked not to get the feedback email (POST
+  # /e/:slug/tickets/:ticket_id/skip_feedback_request). Someone with another ticket still gets it
+  def account_ids_skipping_feedback_request
+    complete_tickets = tickets.and(payment_completed: true)
+    complete_tickets.and(skip_feedback_request: true).distinct(:account_id) - complete_tickets.and(:skip_feedback_request.ne => true).distinct(:account_id)
+  end
+
   def send_feedback_requests(account_id, force_all = false)
     log_prefix = "send_feedback_requests event=#{id} account_id=#{account_id.inspect} force_all=#{force_all}"
     if evergreen?
@@ -133,7 +140,8 @@ module EventNotifications
     end
 
     event = self
-    recipients = account_id == :all ? attendees.and(unsubscribed: false).and(unsubscribed_feedback: false) : attendees.and(unsubscribed: false).and(unsubscribed_feedback: false).and(id: account_id)
+    recipients = attendees.and(unsubscribed: false).and(unsubscribed_feedback: false)
+    recipients = account_id == :all ? recipients.and(:id.nin => account_ids_skipping_feedback_request) : recipients.and(id: account_id)
     recipients = recipients.map do |account|
       [account.email, EmailFields.recipient_variables(event: event, account: account).merge('feedback_token' => account.feedback_token_for(event))]
     end

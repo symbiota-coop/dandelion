@@ -199,6 +199,15 @@ Dandelion::App.controller do
     redirect back
   end
 
+  # The host can stop a ticketholder getting the feedback email sent to all attendees, e.g. if they're ill and won't come
+  post '/e/:slug/tickets/:ticket_id/skip_feedback_request' do
+    @event = event_from_params
+    event_admins_only!
+    ticket = @event.tickets.find(params[:ticket_id]) || not_found
+    ticket.set(skip_feedback_request: params[:skip] == '1')
+    redirect back
+  end
+
   post '/tickets/:id/send_ticket' do
     @ticket = Ticket.find(params[:id]) || not_found
     @event = @ticket.event

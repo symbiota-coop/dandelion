@@ -9,6 +9,9 @@ es:
       created_at: Creada el
       deleted_at: Eliminada el
       checked_in: Check-in hecho
+      feedback_request_skipped: Correo de opiniones desactivado
+      skip_feedback_request: No enviar correo de opiniones
+      send_feedback_request: Enviar correo de opiniones de nuevo
       resend_feedback_confirm: ¿Reenviar el email de opiniones a todos los asistentes que cumplan los requisitos?
       send_feedback_confirm: ¿Enviar el email de opiniones a todos los asistentes que cumplan los requisitos?
       actions: Acciones

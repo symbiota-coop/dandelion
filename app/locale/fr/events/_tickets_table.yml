@@ -9,6 +9,9 @@ fr:
       created_at: Créé le
       deleted_at: Supprimé le
       checked_in: Enregistré
+      feedback_request_skipped: "E-mail d'avis désactivé"
+      skip_feedback_request: "Ne pas envoyer l'e-mail d'avis"
+      send_feedback_request: "Envoyer l'e-mail d'avis finalement"
       resend_feedback_confirm: Renvoyer l'e-mail de demande d'avis à tous les participants éligibles ?
       send_feedback_confirm: Envoyer l'e-mail de demande d'avis à tous les participants éligibles ?
       actions: Actions

@@ -33,9 +33,10 @@ class Ticket
   field :transferred, type: Boolean
   field :made_available_at, type: Time
   field :original_ticket_type_name, type: String
+  field :skip_feedback_request, type: Boolean
 
   def self.protected_attributes
-    %w[payment_completed token]
+    %w[payment_completed token skip_feedback_request]
   end
 
   validates_same_parent :ticket_type, via: :event

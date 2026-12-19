@@ -9,6 +9,9 @@ en:
       created_at: Created at
       deleted_at: Deleted at
       checked_in: Checked in
+      feedback_request_skipped: Feedback email off
+      skip_feedback_request: "Don't send feedback email"
+      send_feedback_request: Send feedback email after all
       resend_feedback_confirm: Resend the feedback email to all eligible attendees?
       send_feedback_confirm: Send the feedback email to all eligible attendees?
       actions: Actions

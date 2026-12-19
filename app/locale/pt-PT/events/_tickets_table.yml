@@ -9,6 +9,9 @@ pt-PT:
       created_at: Criado em
       deleted_at: Eliminado em
       checked_in: Check-in feito
+      feedback_request_skipped: Email de feedback desativado
+      skip_feedback_request: Não enviar email de feedback
+      send_feedback_request: Voltar a enviar email de feedback
       resend_feedback_confirm: Reenviar o email de feedback a todos os participantes elegíveis?
       send_feedback_confirm: Enviar o email de feedback a todos os participantes elegíveis?
       actions: Ações

@@ -9,6 +9,9 @@ de:
       created_at: Erstellt am
       deleted_at: Gelöscht am
       checked_in: Eingecheckt
+      feedback_request_skipped: Feedback-E-Mail aus
+      skip_feedback_request: Keine Feedback-E-Mail senden
+      send_feedback_request: Feedback-E-Mail doch senden
       resend_feedback_confirm: Feedback-E-Mail erneut an alle berechtigten Teilnehmenden senden?
       send_feedback_confirm: Feedback-E-Mail an alle berechtigten Teilnehmenden senden?
       actions: Aktionen

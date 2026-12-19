@@ -230,6 +230,8 @@ Attendees receive an email with a request for feedback after the event ends. <!-
 
 You can resend these emails by going to the Orders page for your event and clicking 'Resend feedback email' next to an order. <!-- claim: resend-feedback-email -->
 
+If someone won't be at the event (because they're ill, say), click **Don't send feedback email** in the Actions menu next to their ticket on the event's Tickets page, and they won't be sent the feedback request with everyone else. If they have another ticket for the event that isn't marked, they'll still get it. <!-- claim: skip-feedback-request -->
+
 Alternatively, attendees can provide feedback by logging in to Dandelion, going to the event page and clicking 'Give feedback'. <!-- claim: attendees-give-feedback -->
 
 ## Event recordings

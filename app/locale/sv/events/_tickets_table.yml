@@ -9,6 +9,9 @@ sv:
       created_at: Skapad
       deleted_at: Borttagen
       checked_in: Incheckad
+      feedback_request_skipped: Feedbackmejl avstängt
+      skip_feedback_request: Skicka inte feedbackmejl
+      send_feedback_request: Skicka feedbackmejl ändå
       resend_feedback_confirm: Skicka feedbackmejlet igen till alla berättigade deltagare?
       send_feedback_confirm: Skicka feedbackmejlet till alla berättigade deltagare?
       actions: Åtgärder
