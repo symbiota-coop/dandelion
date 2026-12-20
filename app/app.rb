@@ -159,6 +159,8 @@ module Dandelion
           notifications = current_account.network_notifications.includes(:circle, :notifiable).order('created_at desc').paginate(page: params[:page])
           partial :newsfeed, locals: { notifications: notifications, include_circle_name: true }
         else
+          # The homepage's newsfeed lists the notifications, so visiting it counts as viewing them
+          current_account.checked_notifications!
           @body_class = 'canvas'
           erb :home_signed_in
         end
@@ -190,8 +192,7 @@ module Dandelion
 
     post '/checked_notifications' do
       sign_in_required!
-      Fragment.in_every_locale("/notifications?account_id=#{current_account.id}").destroy_all
-      current_account.set(last_checked_notifications: Time.now)
+      current_account.checked_notifications!
       200
     end
 
