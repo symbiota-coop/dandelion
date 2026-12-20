@@ -1081,6 +1081,32 @@ class LintTest < Minitest::Test
     assert_empty problems, problems.join("\n")
   end
 
+  # AGENTS.md is what every agent reads on every task, and points to the detail in docs/agents: each file there is
+  # pointed to, and each pointer reaches a file
+  def test_agents_md_points_to_each_agents_doc
+    agents_md = File.read(File.join(ROOT, 'AGENTS.md'), encoding: 'UTF-8')
+    pointed = agents_md.scan(%r{docs/agents/[\w-]+\.md}).uniq
+    docs = Dir.glob('docs/agents/*.md', base: ROOT)
+    assert_empty pointed - docs, 'AGENTS.md points to these, which docs/agents does not have'
+    assert_empty docs - pointed, 'AGENTS.md does not point to these: add a pointer in the section they detail, saying when to read them'
+  end
+
+  # Code cites AGENTS.md by section ("AGENTS.md, Translation"), so renaming or removing a section strands its citations
+  def test_agents_md_sections_cited_exist
+    sections = File.read(File.join(ROOT, 'AGENTS.md'), encoding: 'UTF-8').scan(/^##+ (.+?)(?: \(.*\))?$/).flatten
+    # Untracked files too (not ignored ones), so a new file's citations are checked before it's staged
+    files, = Open3.capture2('git', 'ls-files', '-z', '--cached', '--others', '--exclude-standard', chdir: ROOT)
+    missing = files.split("\0").uniq.flat_map do |path|
+      full = File.join(ROOT, path)
+      next [] if path == 'AGENTS.md' || !File.file?(full)
+
+      File.read(full, encoding: 'UTF-8').scrub.scan(/AGENTS\.md(?:'s|,) ([A-Z].{0,40})/).flatten
+          .reject { |cited| sections.any? { |section| cited.start_with?(section) } }
+          .map { |cited| "#{path}: AGENTS.md has no section at the start of '#{cited}'" }
+    end
+    assert_empty missing
+  end
+
   # AGENTS.md, Build/vendored code: CKEditor 38 and later show a Powered by CKEditor badge under the GPL
   def test_ckeditor_stays_on_37
     JSON.parse(File.read(File.join(ROOT, 'ckeditor/package.json'))).values_at('dependencies', 'devDependencies').compact.reduce({}, :merge).each do |name, version|

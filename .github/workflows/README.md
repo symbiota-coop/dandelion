@@ -1,6 +1,6 @@
 # Automation
 
-The workflows that run coding agents on this repo. Read this before changing one, its prompt or its models. `AGENTS.md` covers the rest: CI's tests and lint job (Tests, Linting) and the nightly package updates (Dependencies).
+The workflows that run coding agents on this repo. Read this before changing one, its prompt or its models. `AGENTS.md` covers the rest: CI's tests and lint job (Tests, Linting, and `docs/agents/TESTS.md`) and the nightly package updates (Dependencies, and `docs/agents/DEPENDENCIES.md`).
 
 This file is here rather than at `.github/README.md`, which GitHub would show as the repo's front page in place of the root `README.md`.
 
