@@ -113,6 +113,26 @@ class EventValidationsTest < ActiveSupport::TestCase
     assert Event.find(@event.id).update(revenue_sharer: connected_account(@organisation), revenue_share_to_revenue_sharer: 10)
   end
 
+  test 'an event whose revenue sharer has since disconnected Stripe can still be edited' do
+    create_event
+    sharer = connected_account(@organisation)
+    @event.update!(revenue_sharer: sharer, revenue_share_to_revenue_sharer: 10)
+    @event.orders.create!(account: FactoryBot.create(:account), currency: @event.currency, value: 0, payment_completed: true)
+    @organisation.organisationships.find_by(account: sharer).set(stripe_connect_json: nil)
+    assert_nil Event.find(@event.id).revenue_sharer_organisationship
+
+    assert Event.find(@event.id).update(name: 'Renamed'), 'other settings can still change'
+    assert_equal(['Renamed', sharer.id, 10], Event.find(@event.id).then { |event| [event.name, event.revenue_sharer_id, event.revenue_share_to_revenue_sharer] })
+
+    # Choosing them again is still refused
+    @event.orders.delete_all
+    event = Event.find(@event.id)
+    event.revenue_sharer = connected_account(@organisation)
+    assert event.save, event.errors.full_messages.to_sentence
+    event.revenue_sharer = sharer
+    refused(event, :revenue_sharer, 'is not connected to this organisation')
+  end
+
   test "the revenue sharer's share is between 0 and 100" do
     create_event
     sharer = connected_account(@organisation)
