@@ -15,6 +15,9 @@ class OpenRouter
     model: 'voyageai/voyage-4-large',
     dimensions: 1024
   }.freeze
+  TRANSCRIPTION_DEFAULTS = {
+    model: 'nvidia/parakeet-tdt-0.6b-v3'
+  }.freeze
   PROMPT_LOG_LIMIT = 10_000
   # The audio formats transcription takes, as file extensions (MediaRecorder records webm in Chrome and Firefox and mp4,
   # an m4a, in Safari), and the most audio it takes inline
@@ -129,7 +132,7 @@ class OpenRouter
     end
   end
 
-  def transcribe(audio, format: 'ogg', model: 'nvidia/parakeet-tdt-0.6b-v3', full_response: false, language: nil, timeout: nil)
+  def transcribe(audio, format: 'ogg', model: TRANSCRIPTION_DEFAULTS[:model], full_response: false, language: nil, timeout: nil)
     audio_bytes = if audio.is_a?(String)
                     audio
                   else
