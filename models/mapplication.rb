@@ -72,7 +72,11 @@ class Mapplication
     membership = existing_membership unless membership.persisted? # another acceptance made it meanwhile
     return false unless membership
 
-    membership.set(mapplication_id: id) unless membership.mapplication_id
+    unless membership.mapplication_id
+      membership.set(mapplication_id: id)
+      # This lets in someone who had joined by a ticket. Someone another member added had been let in already
+      membership.follow_members_let_in unless membership.added_by_id
+    end
     set(status: 'accepted')
     true
   end

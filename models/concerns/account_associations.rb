@@ -150,6 +150,11 @@ module AccountAssociations
     EventFeedback.unscoped.and(:event_id.in => Event.and(:id.in => event_facilitations.pluck(:event_id)).publicly_visible.pluck(:id))
   end
 
+  # The other members of the gatherings they're in
+  def fellow_member_ids
+    Membership.and(:gathering_id.in => memberships.pluck(:gathering_id), :account_id.ne => id).pluck(:account_id).uniq
+  end
+
   def network_notifications
     # Use cached IDs if available and valid, otherwise refresh cache
     cache = account_notification_cache || begin

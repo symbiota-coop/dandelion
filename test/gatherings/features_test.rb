@@ -485,6 +485,7 @@ class GatheringFeaturesTest < ActiveSupport::TestCase
     role = Role.create!(name: 'Cook', rota: rota)
     rslot = Rslot.create!(name: 'Morning', rota: rota)
     member = create_gathering_member(email: 'member.person@example.com', phone: '+447700900123')
+    @gathering.memberships.find_by(account: member).set(phone_shared_with: 'admins')
     Shift.create!(account: member, role: role, rslot: rslot, rota: rota)
 
     sign_in(member)

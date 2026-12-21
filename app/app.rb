@@ -247,10 +247,11 @@ module Dandelion
       { text: text.strip }.to_json
     end
 
+    # Whom an @ in a comment box suggests (comments.js): the people you follow and the other members of your gatherings
     get '/network', provides: :json do
       sign_in_required!
       if (@q = params[:q])
-        @accounts = current_account.network
+        @accounts = Account.and(:id.in => current_account.network_ids | current_account.fellow_member_ids)
         @accounts = @accounts.and(:id.in => Account.search(@q, @accounts).pluck(:id))
         @accounts.map do |account|
           { key: account.name, value: account.username, image: account.image_thumb_or_gravatar_url, avatar_class: account.avatar_class }
