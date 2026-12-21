@@ -76,17 +76,26 @@ class Membership
   after_create do
     notifications.create! circle: circle, type: 'joined_gathering' unless prevent_notifications
     gathering.set(membership_count: gathering.memberships.count)
-    # Only follow on a member's behalf if they chose to join, since following grants access to 'People I follow' details
-    gathering.memberships.each do |membership|
+    follow_members_let_in
+    if (general = gathering.teams.find_by(name: 'General'))
+      general.teamships.create! account: account, gathering: gathering, prevent_notifications: true
+    end
+    account.account_notification_cache&.refresh_gathering_ids!
+  end
+
+  # Following grants access to 'People I follow' details, so members follow each other automatically only if both were let
+  # in (Gathering#memberships_let_in): otherwise anyone who joined with the link would see everyone's, and those of
+  # whoever joined later. And only on behalf of those who chose to join
+  def follow_members_let_in
+    let_in = gathering.memberships_let_in.to_a
+    return unless let_in.any? { |membership| membership.id == id }
+
+    let_in.each do |membership|
       next if membership.account_id == account_id
 
       Follow.create follower: membership.account, followee: account unless membership.added_without_applying
       Follow.create follower: account, followee: membership.account unless added_without_applying
     end
-    if (general = gathering.teams.find_by(name: 'General'))
-      general.teamships.create! account: account, gathering: gathering, prevent_notifications: true
-    end
-    account.account_notification_cache&.refresh_gathering_ids!
   end
 
   def circle

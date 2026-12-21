@@ -207,4 +207,79 @@ class GatheringMemberPrivacyTest < ActiveSupport::TestCase
     get "/points/Account/#{TokenEncryptor.encrypt("map:Account:#{shown.id}")}"
     assert_includes last_response.body, 'Vasastan'
   end
+
+  # An account whose email and phone are shown to the people it follows, as they are by default
+  def account_with_phone(number)
+    FactoryBot.create(:account, name: "Member #{number}", phone: "+4477009001#{number}", has_signed_in: true)
+  end
+
+  # Whether account's profile shows its email and phone to viewer
+  def profile_shows(account, viewer)
+    sign_in_with_rack(viewer)
+    get "/u/#{account.username}"
+    assert last_response.ok?
+    [account.email, account.phone].map { |detail| last_response.body.include?(detail) }
+  end
+
+  test "whoever joins with the link sees no other member's email or phone, whether they joined before or after" do
+    covers 'gatherings/open-joiners-dont-follow@71c565'
+    covers_route 'POST /g/:slug/join'
+    covers_route 'GET /g/:slug/members'
+    create_gathering(privacy: 'open')
+    @account.set(phone: '+447700900100', has_signed_in: true)
+    before, joiner, after = %w[11 22 33].map { |number| account_with_phone(number) }
+    [before, joiner, after].each do |account|
+      sign_in_with_rack(account)
+      post gathering_path('/join')
+      assert membership_of(account)
+    end
+
+    [@account, before, after].each do |member|
+      assert_equal [false, false], profile_shows(member, joiner), member.name
+      assert_equal [false, false], profile_shows(joiner, member), member.name
+    end
+    sign_in_with_rack(joiner)
+    get gathering_path('/members.csv')
+    emails = CSV.parse(last_response.body, headers: true).to_h { |row| [row['name'], row['email']] }
+    assert_equal({ @account.name => nil, before.name => nil, joiner.name => joiner.email, after.name => nil }, emails)
+
+    # Someone who chooses to follow them shows them theirs
+    Follow.create!(follower: before, followee: joiner)
+    assert_equal [true, true], profile_shows(before, joiner)
+  end
+
+  test "members let in to a gathering see each other's email and phone, but not those of someone added without applying" do
+    covers 'gatherings/let-in-members-follow@298ffd'
+    covers_route 'POST /g/:slug/mapplications/:id/process'
+    create_gathering(privacy: 'closed', fixed_threshold: 1)
+    proposed, processed, added = %w[11 22 33].map { |number| account_with_phone(number) }
+    @gathering.mapplications.create!(account: proposed, status: 'pending').verdicts.create!(type: 'proposer', account: @account)
+    assert membership_of(proposed)
+
+    mapplication = @gathering.mapplications.create!(account: processed, status: 'pending')
+    @gathering.set(fixed_threshold: 0) # so the admin can accept it with no proposer
+    sign_in_with_rack(@account)
+    post gathering_path("/mapplications/#{mapplication.id}/process"), status: 'accepted'
+    assert membership_of(processed)
+    @gathering.memberships.create!(account: added, added_by: @account)
+
+    assert_equal [true, true], profile_shows(proposed, processed)
+    assert_equal [true, true], profile_shows(processed, proposed)
+    assert_equal [true, true], profile_shows(processed, added)
+    assert_equal [false, false], profile_shows(added, processed)
+  end
+
+  test "an application a magic number of 0 accepts at once shows the applicant no one's email or phone, nor members theirs" do
+    covers 'gatherings/open-joiners-dont-follow@71c565'
+    covers_route 'POST /g/:slug/apply'
+    create_gathering(privacy: 'closed', fixed_threshold: 0)
+    @account.set(phone: '+447700900100', has_signed_in: true)
+    applicant = account_with_phone('11')
+    sign_in_with_rack(applicant)
+    post gathering_path('/apply')
+    assert_equal 'accepted', membership_of(applicant).mapplication.status
+
+    assert_equal [false, false], profile_shows(@account, applicant)
+    assert_equal [false, false], profile_shows(applicant, @account)
+  end
 end

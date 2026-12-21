@@ -127,6 +127,15 @@ class Gathering
     end
   end
 
+  # The members someone in the gathering let in: whoever made it, those another member added, and those whose application a
+  # member proposed or an admin accepted. Joining with the link, by buying a ticket or by an application a magic number of
+  # 0 accepts at once is open to anyone, so the others may be strangers to it. Read from what let each of them in, so
+  # someone who joined by a ticket counts once their application is accepted
+  def memberships_let_in
+    applications_let_in = mapplications.and(:processed_by_id.ne => nil).pluck(:id) + Verdict.proposers.and(gathering_id: id).pluck(:mapplication_id)
+    memberships.any_of({ account_id: account_id }, { :added_by_id.ne => nil }, { :mapplication_id.in => applications_let_in })
+  end
+
   def stripe_webhook_url
     "#{ENV['BASE_URI']}/g/#{slug}/stripe_webhook"
   end
