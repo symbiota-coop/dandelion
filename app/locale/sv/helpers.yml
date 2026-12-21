@@ -39,6 +39,7 @@ sv:
       created_html: <strong>Härligt!</strong> Ditt konto har skapats.
       on_the_list: Bra, du står på listan!
       already_registered: Det finns redan ett konto med den e-postadressen. Du kan begära en inloggningskod nedan.
+      only_followers_made_admins: Bara följare kan bli administratörer. Lägg först till personen som följare.
     almanac_helper:
       moon:
         new_moon: Nymåne

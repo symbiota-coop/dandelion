@@ -39,6 +39,7 @@ de:
       created_html: <strong>Super!</strong> Ihr Konto wurde erfolgreich erstellt.
       on_the_list: OK, Sie stehen auf der Liste!
       already_registered: Unter dieser E-Mail-Adresse ist bereits ein Konto registriert. Sie können unten einen Anmeldecode anfordern.
+      only_followers_made_admins: Nur Follower können zu Administratoren gemacht werden. Fügen Sie diese Person zuerst als Follower hinzu.
     almanac_helper:
       moon:
         new_moon: Neumond

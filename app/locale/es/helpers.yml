@@ -39,6 +39,7 @@ es:
       created_html: <strong>¡Genial!</strong> Tu cuenta se ha creado correctamente.
       on_the_list: ¡Listo, estás en la lista!
       already_registered: Ya hay una cuenta registrada con ese correo electrónico. Puedes pedir un código de inicio de sesión más abajo.
+      only_followers_made_admins: Solo los seguidores pueden ser administradores. Añade primero a esta persona como seguidor.
     almanac_helper:
       moon:
         new_moon: Luna nueva

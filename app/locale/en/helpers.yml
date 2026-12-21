@@ -39,6 +39,7 @@ en:
       created_html: <strong>Awesome!</strong> Your account was created successfully.
       on_the_list: OK, you're on the list!
       already_registered: There's already an account registered under that email address. You can request a sign in code below.
+      only_followers_made_admins: Only followers can be made admins. Add this person as a follower first.
     almanac_helper:
       moon:
         new_moon: New moon

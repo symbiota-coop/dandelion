@@ -564,4 +564,53 @@ class OrganisationFollowersTest < ActiveSupport::TestCase
     assert page.has_content? 'That person is already following the organisation'
     assert_equal 1, Account.and(email: 'new.follower@example.com').count
   end
+
+  test "someone who doesn't follow can't be made an admin, which would make them a follower and show their email" do
+    covers 'organisations/only-followers-made-admins@7eda4a'
+    covers_route 'POST /o/:slug/organisationships/admin'
+    create_organisation
+    stranger = FactoryBot.create(:account, email: 'stranger@example.com', email_privacy: 'Only me')
+    sign_in_with_rack(@account)
+    post "/o/#{@organisation.slug}/organisationships/admin", organisationship: { account_id: stranger.id }
+    assert_equal 422, last_response.status
+    assert_nil @organisation.organisationships.find_by(account: stranger)
+    get "/o/#{@organisation.slug}/followers"
+    assert last_response.ok?
+    refute_includes last_response.body, stranger.email
+
+    @organisation.organisationships.create!(account: stranger)
+    post "/o/#{@organisation.slug}/organisationships/admin", organisationship: { account_id: stranger.id }
+    assert last_response.redirect?
+    assert @organisation.organisationships.find_by(account: stranger).admin?
+    get "/o/#{@organisation.slug}/followers"
+    assert_includes last_response.body, stranger.email
+  end
+
+  test "an admin choosing someone who doesn't follow as an admin is told to add them as a follower first, then can" do
+    covers 'organisations/only-followers-made-admins@7eda4a'
+    covers_route 'POST /o/:slug/organisationships/admin'
+    create_organisation
+    colleague = FactoryBot.create(:account, name: 'Cole League', email: 'colleague@example.com', has_signed_in: true)
+    admins_box = "[data-pagelet-url='/o/#{@organisation.slug}/organisationships/admins']"
+    choose_as_admin = lambda do
+      visit "/o/#{@organisation.slug}"
+      within(admins_box) { find('.add-role-toggle').click }
+      choose_in_lookup('organisationship_account_id', colleague.name)
+      within(admins_box) { click_button 'Add admin' }
+    end
+
+    sign_in(@account)
+    choose_as_admin.call
+    assert page.has_css? "#{admins_box} .pagelet-form-error", text: 'Only followers can be made admins. Add this person as a follower first.'
+    assert_nil @organisation.organisationships.find_by(account: colleague)
+
+    visit "/o/#{@organisation.slug}/followers"
+    click_link 'Add a follower'
+    fill_in 'Email', with: colleague.email
+    click_button 'Add follower'
+    assert page.has_content? colleague.name
+    choose_as_admin.call
+    assert page.has_css? "#{admins_box} img[alt='#{colleague.name}']"
+    assert @organisation.organisationships.find_by(account: colleague).admin?
+  end
 end

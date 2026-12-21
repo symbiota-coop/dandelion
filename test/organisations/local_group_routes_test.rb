@@ -183,21 +183,42 @@ class OrganisationsLocalGroupRoutesTest < ActiveSupport::TestCase
     create_local_group
     organisation_admin = FactoryBot.create(:account, location: nil) # so following the organisation doesn't make them follow the group
     @organisation.organisationships.create!(account: organisation_admin).set(admin: true)
-    newcomer = FactoryBot.create(:account)
+    person = local_group_follower
 
     sign_in_with_rack(organisation_admin)
     get "#{@local_group.path}/local_groupships/admins", {}, XHR
     assert last_response.ok?
-    post "#{@local_group.path}/local_groupships/admin", local_groupship: { account_id: newcomer.id }
+    post "#{@local_group.path}/local_groupships/admin", local_groupship: { account_id: person.id }
     assert last_response.redirect?
-    assert @local_group.local_groupships.find_by(account: newcomer).admin?
+    assert @local_group.local_groupships.find_by(account: person).admin?
 
     person = local_group_follower
     elsewhere = other_local_group
+    elsewhere.local_groupships.create!(account: person)
     sign_in_with_rack(elsewhere.account)
     post "#{elsewhere.path}/local_groupships/admin", local_groupship: { account_id: person.id }
     refute @local_group.local_groupships.find_by(account: person).admin?
     assert elsewhere.local_groupships.find_by(account: person).admin?
+  end
+
+  test "someone who doesn't follow the group can't be made its admin, which would make them a follower and show the organisation's admins their email" do
+    covers_route 'POST /o/:organisation_slug/lg/:slug/local_groupships/admin'
+    create_local_group
+    stranger = FactoryBot.create(:account, email: 'stranger@example.com', email_privacy: 'Only me')
+    sign_in_with_rack(@account)
+    post "#{@local_group.path}/local_groupships/admin", local_groupship: { account_id: stranger.id }
+    assert_equal 422, last_response.status
+    assert_nil @local_group.local_groupships.find_by(account: stranger)
+    get "#{@local_group.path}/followers"
+    assert last_response.ok?
+    refute_includes last_response.body, stranger.email
+
+    @local_group.local_groupships.create!(account: stranger)
+    post "#{@local_group.path}/local_groupships/admin", local_groupship: { account_id: stranger.id }
+    assert last_response.redirect?
+    assert @local_group.local_groupships.find_by(account: stranger).admin?
+    get "#{@local_group.path}/followers"
+    assert_includes last_response.body, stranger.email
   end
 
   test "a CSV without an email column isn't imported" do
