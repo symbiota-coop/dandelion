@@ -130,10 +130,7 @@ Dandelion::App.controller do
   post '/o/:slug/organisationships/admin' do
     @organisation = organisation_from_params
     organisation_admins_only!
-    @organisationship = @organisation.organisationships.find_by(account_id: params[:organisationship][:account_id]) || @organisation.organisationships.create(account_id: params[:organisationship][:account_id])
-    if @organisationship.persisted?
-      @organisationship.set(admin: true, event_manager: false)
-    end
+    followership_to_make_admin!(@organisation.organisationships, params[:organisationship][:account_id]).set(admin: true, event_manager: false)
     redirect back
   end
 

@@ -39,6 +39,7 @@ pt-PT:
       created_html: <strong>Fantástico!</strong> A sua conta foi criada com sucesso.
       on_the_list: Pronto, está na lista!
       already_registered: Já existe uma conta registada com esse endereço de email. Pode pedir um código de início de sessão abaixo.
+      only_followers_made_admins: Só os seguidores podem ser administradores. Adicione primeiro esta pessoa como seguidor.
     almanac_helper:
       moon:
         new_moon: Lua nova

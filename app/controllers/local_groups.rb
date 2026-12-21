@@ -82,7 +82,7 @@ Dandelion::App.controller do
   post '/o/:organisation_slug/lg/:slug/local_groupships/admin' do
     @local_group = local_group_from_params
     local_group_admins_only!
-    @local_group.local_groupships.find_or_create_by(account_id: params[:local_groupship][:account_id]).set(admin: true)
+    followership_to_make_admin!(@local_group.local_groupships, params[:local_groupship][:account_id]).set(admin: true)
     redirect back
   end
 

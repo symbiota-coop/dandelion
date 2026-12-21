@@ -305,13 +305,24 @@ class OrganisationsActivityAdminTest < ActiveSupport::TestCase
     refute @activity.activityships.find_by(account: person).admin?
   end
 
-  test 'making someone an admin who does not follow the activity makes them a follower too' do
+  test "someone who doesn't follow the activity can't be made its admin, which would make them a follower and show the organisation's admins their email" do
+    covers_route 'POST /o/:organisation_slug/a/:slug/activityships/admin'
     create_activity
-    newcomer = FactoryBot.create(:account)
+    stranger = FactoryBot.create(:account, email: 'stranger@example.com', email_privacy: 'Only me')
     sign_in_with_rack(@account)
-    post "#{@activity.path}/activityships/admin", activityship: { account_id: newcomer.id }
+    post "#{@activity.path}/activityships/admin", activityship: { account_id: stranger.id }
+    assert_equal 422, last_response.status
+    assert_nil @activity.activityships.find_by(account: stranger)
+    get "#{@activity.path}/followers"
+    assert last_response.ok?
+    refute_includes last_response.body, stranger.email
+
+    @activity.activityships.create!(account: stranger)
+    post "#{@activity.path}/activityships/admin", activityship: { account_id: stranger.id }
     assert last_response.redirect?
-    assert @activity.activityships.find_by(account: newcomer).admin?
+    assert @activity.activityships.find_by(account: stranger).admin?
+    get "#{@activity.path}/followers"
+    assert_includes last_response.body, stranger.email
 
     post "#{@activity.path}/activityships/unadmin", account_id: FactoryBot.create(:account).id
     assert_equal 404, last_response.status
@@ -334,7 +345,11 @@ class OrganisationsActivityAdminTest < ActiveSupport::TestCase
     assert_equal 404, last_response.status
     assert @activity.activityships.find_by(account: @account).admin?
 
-    # Making this activity's follower an admin under their own activity's URL makes them an admin of their own activity only
+    # Under their own activity's URL, this activity's follower isn't one of theirs to make an admin. Once they follow
+    # both, they're made an admin of that activity only
+    post "#{elsewhere.path}/activityships/admin", activityship: { account_id: person.id }
+    assert_equal 422, last_response.status
+    elsewhere.activityships.create!(account: person)
     post "#{elsewhere.path}/activityships/admin", activityship: { account_id: person.id }
     refute activityship.reload.admin?
     assert elsewhere.activityships.find_by(account: person).admin?

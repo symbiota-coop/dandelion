@@ -66,6 +66,13 @@ Dandelion::App.helpers do
     redirect back
   end
 
+  # Someone's organisationship, activityship or local_groupship, to make them an admin. It's never created here: that
+  # would make anyone on the site a follower without asking them, and an organisation's admins see its followers' emails.
+  # Someone who doesn't follow yet is added by their email first, which the admin then already knows
+  def followership_to_make_admin!(followerships, account_id)
+    followerships.find_by(account_id: account_id) || halt(422, t('helpers.accounts_helper.only_followers_made_admins'))
+  end
+
   def load_context
     if params[:organisation_id]
       @organisation = Organisation.find(params[:organisation_id])

@@ -39,6 +39,7 @@ fr:
       created_html: "<strong>Parfait !</strong> Votre compte a bien été créé."
       on_the_list: "C'est bon, vous êtes sur la liste !"
       already_registered: Un compte est déjà enregistré avec cette adresse e-mail. Vous pouvez demander un code de connexion ci-dessous.
+      only_followers_made_admins: Seuls les abonnés peuvent devenir administrateurs. Ajoutez d'abord cette personne aux abonnés.
     almanac_helper:
       moon:
         new_moon: Nouvelle lune

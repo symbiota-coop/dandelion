@@ -10,6 +10,8 @@ Three roles control who can manage an organisation and its events.
 
 **Organisation admin** — full control of the organisation. Add admins from the organisation page (plus icon next to Admins).
 
+Only people who already follow the organisation can be made admins. If someone doesn't follow it yet, add them by email on the Followers page first. <!-- claim: only-followers-made-admins -->
+
 **Event manager** — can create and edit events across the organisation, without access to organisation settings, followers, or the organisation mailer. <!-- claim: event-manager-creates-and-edits-events --> Toggle this on the Followers page.
 
 **Event admin** — can edit a specific event, handle tickets and orders, check people in, email attendees, and so on. You become an event admin by creating the event, being added as a facilitator, or being set as its organiser, coordinator, or revenue sharer. <!-- claim: who-becomes-event-admin -->
