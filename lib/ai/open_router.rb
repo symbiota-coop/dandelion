@@ -100,7 +100,10 @@ class OpenRouter
         result = schema && r ? JSON.parse(r) : r
       end
 
-      break if result
+      # Only an empty answer is asked again. An error answers the same however often it's asked (a refusal: Gemini's
+      # content filter refused 'psilocybin close to totnes' every time, after 4-8s each), and Faraday has already
+      # retried those that might pass (429s and 5xxs)
+      break if result || !response.success?
     end
 
     log_generation(prompt, result, model) if result
