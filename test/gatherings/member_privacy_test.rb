@@ -282,4 +282,78 @@ class GatheringMemberPrivacyTest < ActiveSupport::TestCase
     assert_equal [false, false], profile_shows(@account, applicant)
     assert_equal [false, false], profile_shows(applicant, @account)
   end
+
+  # What joining did before members followed each other only once both were let in: each earlier member and whoever
+  # joined followed each other, each but one added without applying
+  def join_as_before(account, gathering = @gathering, **attrs)
+    membership = gathering.memberships.create!(account: account, **attrs)
+    gathering.memberships.and(:id.ne => membership.id).each do |member|
+      Follow.create(follower: member.account, followee: account) unless member.added_without_applying
+      Follow.create(follower: account, followee: member.account) unless membership.added_without_applying
+    end
+    membership
+  end
+
+  # Let in by its creator proposing their application
+  def proposed_in(account, gathering = @gathering)
+    gathering.mapplications.create!(account: account, status: 'pending').verdicts.create!(type: 'proposer', account: gathering.account)
+    assert membership_of(account, gathering)
+  end
+
+  test "the follows joining with the link made go, and with them the joiner's view of the others' email and phone" do
+    create_gathering(privacy: 'closed', fixed_threshold: 1)
+    @account.set(phone: '+447700900100', has_signed_in: true)
+    proposed, joiner = %w[11 22].map { |number| account_with_phone(number) }
+    proposed_in(proposed)
+    join_as_before(joiner)
+    [@account, proposed].each do |member|
+      assert_equal [true, true], profile_shows(member, joiner), member.name
+      assert_equal [true, true], profile_shows(joiner, member), member.name
+    end
+
+    assert_equal 4, Follow.remove_made_by_joining_without_being_let_in!
+
+    [@account, proposed].each do |member|
+      assert_equal [false, false], profile_shows(member, joiner), member.name
+      assert_equal [false, false], profile_shows(joiner, member), member.name
+    end
+    # Those between members let in stay
+    assert_equal [true, true], profile_shows(@account, proposed)
+    assert_equal [true, true], profile_shows(proposed, @account)
+    assert_equal 0, Follow.remove_made_by_joining_without_being_let_in!
+  end
+
+  test "the follows a ticket buyer's joining made go, but not the buyer's own, nor those made before or long after" do
+    create_gathering(privacy: 'closed', fixed_threshold: 1)
+    @account.set(phone: '+447700900100', has_signed_in: true)
+    earlier, refollower, buyer = %w[11 22 33].map { |number| account_with_phone(number) }
+    [earlier, refollower].each { |account| proposed_in(account) }
+    Follow.create!(follower: earlier, followee: buyer, created_at: 1.day.ago)
+    membership = join_as_before(buyer, joined_by_ticket: true)
+    assert_equal true, membership.added_without_applying
+    Follow.create!(follower: buyer, followee: @account)
+    Follow.find_by(follower: refollower, followee: buyer).destroy
+    Follow.create!(follower: refollower, followee: buyer, created_at: membership.created_at + 2.hours)
+    assert_equal [true, true], profile_shows(@account, buyer)
+
+    assert_equal 1, Follow.remove_made_by_joining_without_being_let_in!
+
+    assert_equal [false, false], profile_shows(@account, buyer)
+    assert_equal [true, true], profile_shows(buyer, @account)
+    assert_equal [true, true], profile_shows(earlier, buyer)
+    assert_equal [true, true], profile_shows(refollower, buyer)
+  end
+
+  test 'the follows joining a gathering made stay between members let in together to another' do
+    create_gathering(privacy: 'closed', fixed_threshold: 1)
+    member = account_with_phone('11')
+    open_gathering = FactoryBot.create(:gathering, account: member, privacy: 'open')
+    join_as_before(@account, open_gathering)
+    join_as_before(account_with_phone('22'), open_gathering)
+    proposed_in(member)
+
+    assert_equal 4, Follow.remove_made_by_joining_without_being_let_in!
+
+    assert Follow.mutual(@account, member)
+  end
 end
