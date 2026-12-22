@@ -1,23 +1,9 @@
 class OpenRouter
   BASE_URL = 'https://openrouter.ai'.freeze
-  # Haiku 5.5 at low effort: against gemini-3.8-flash on recent prod prompts (Nov 2026) it was about a quarter of the
-  # cost and twice as fast, and made less up in feedback summaries and reports
-  CHAT_DEFAULTS = {
-    model: 'anthropic/claude-haiku-5.5',
-    context_window_size: 1_000_000,
-    reasoning_effort: 'low'
-  }.freeze
-  # voyage-4-large at 1024 dimensions: better retrieval than gemini-embedding-001 at a third of its dimensions, and
-  # about twice as fast to embed a search query. The Voyage 4 models share an embedding space, so switching between
-  # them keeps existing vectors comparable; another model or dimension count means re-embedding every event and
-  # rebuilding Searchable::VECTOR_INDEX
-  EMBEDDING_DEFAULTS = {
-    model: 'voyageai/voyage-4-large',
-    dimensions: 1024
-  }.freeze
-  TRANSCRIPTION_DEFAULTS = {
-    model: 'nvidia/parakeet-tdt-0.6b-v3'
-  }.freeze
+  # The models, and why each, are in config/models.yml
+  CHAT_DEFAULTS = AI_MODELS[:app][:chat]
+  EMBEDDING_DEFAULTS = AI_MODELS[:app][:embedding]
+  TRANSCRIPTION_DEFAULTS = AI_MODELS[:app][:transcription]
   PROMPT_LOG_LIMIT = 10_000
   # The audio formats transcription takes, as file extensions (MediaRecorder records webm in Chrome and Firefox and mp4,
   # an m4a, in Safari), and the most audio it takes inline

@@ -27,8 +27,9 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Load models
-        run: grep -E "^[A-Z_]+=" .github/models.env >> "$GITHUB_ENV"
+      - name: Load model
+        run: |
+          yq -o=json .workflows.claude config/models.yml | jq -er '"CLAUDE_MODEL=\(.model)", "CLAUDE_EFFORT=\(.effort)"' >> "$GITHUB_ENV"
 
       - name: Setup
         id: setup

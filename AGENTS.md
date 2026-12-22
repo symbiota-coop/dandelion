@@ -4,7 +4,7 @@ Dandelion (canonical install https://dandelion.events) is a Ruby/Mongo app based
 
 The ORM is Mongoid, not ActiveRecord.
 
-Code map: controllers in `app/controllers`, views in `app/views`, CSS/JS in `app/assets`; models in `models`, with shared model code in `models/concerns`; view helpers in `app/helpers`; other library code in `lib` (form builder, payments, mail, auth); boot and config in `config`; rake tasks in `tasks`; tests in `test`. Background jobs use delayed_job (`handle_asynchronously` or `.delay`), run by the `worker` process in `Procfile`.
+Code map: controllers in `app/controllers`, views in `app/views`, CSS/JS in `app/assets`; models in `models`, with shared model code in `models/concerns`; view helpers in `app/helpers`; other library code in `lib` (form builder, payments, mail, auth); boot and config in `config`, with every AI model we use, the app's and the workflows', in `config/models.yml`; rake tasks in `tasks`; tests in `test`. Background jobs use delayed_job (`handle_asynchronously` or `.delay`), run by the `worker` process in `Procfile`.
 
 This file is what every agent needs on every task. The detail behind some sections is in `docs/agents/`, and each section says when to read it.
 
@@ -58,7 +58,7 @@ Dandelion is built with many coding agents (Claude Code, Codex, opencode and oth
 - Memories: don't save what you learn to a tool's own memory, which only that tool reads, on one machine. If it's worth remembering, add it here
 - Rules: a rule that code can check gets a check (Linting), not just a line here, so it holds whichever agent wrote the code. The checks run in the pre-commit hook and CI, not in one tool's hooks or settings
 - Setup: `script/agent-env/` installs and starts everything for any environment, and each tool's own config only calls it (Cloud agents)
-- Automation: workflows in `.github/workflows` run Claude, Codex and opencode on daily bug reviews, and Claude on new issues and on drafting replies to users' emails. Read `.github/workflows/README.md` before changing one, its prompt (`.github/prompts`) or its models (`.github/models.env`). This repo's workflow logs are public, so keep emails and query results out of anything its workflows print
+- Automation: workflows in `.github/workflows` run Claude, Codex and opencode on daily bug reviews, and Claude on new issues and on drafting replies to users' emails. Read `.github/workflows/README.md` before changing one, its prompt (`.github/prompts`) or its models (`config/models.yml`). This repo's workflow logs are public, so keep emails and query results out of anything its workflows print
 
 ## Committing
 

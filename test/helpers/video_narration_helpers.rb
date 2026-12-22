@@ -14,7 +14,7 @@ module VideoNarrationHelpers
     duration = Thread.new do
       unless File.size?(audio)
         puts "generating #{audio}"
-        File.binwrite(audio, @client.audio.speech(parameters: { model: 'tts-1', input: narration, voice: 'fable', response_format: 'mp3' }))
+        File.binwrite(audio, @client.audio.speech(parameters: { **AI_MODELS[:videos][:narration], input: narration, response_format: 'mp3' }))
       end
       audio_duration(audio)
     end

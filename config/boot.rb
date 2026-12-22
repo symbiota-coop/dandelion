@@ -43,6 +43,9 @@ require 'will_paginate/mongoid'
 require 'csv'
 Bundler.require(:default, RACK_ENV)
 
+# The AI models the app and the how-to videos use
+AI_MODELS = YAML.safe_load_file("#{PADRINO_ROOT}/config/models.yml", symbolize_names: true, freeze: true)
+
 Mongoid.load!("#{PADRINO_ROOT}/config/mongoid.yml")
 Mongoid.raise_not_found_error = false
 Mongoid.autosave_saves_unchanged_documents = false
