@@ -13,7 +13,7 @@ de:
       customer: Kunde
       charges_heading: Zahlungen
       stripe_error: "Stripe hat einen Fehler zurückgegeben: %{error}"
-      no_charges: Keine Stripe-Zahlungen für diese Veranstaltung.
+      no_charges: Keine Stripe-Zahlungen für diese Veranstaltung
       n_disputed:
         one: "%{count} angefochten"
         other: "%{count} angefochten"

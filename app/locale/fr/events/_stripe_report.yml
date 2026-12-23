@@ -13,7 +13,7 @@ fr:
       customer: Client
       charges_heading: Paiements
       stripe_error: "Stripe a renvoyé une erreur : %{error}"
-      no_charges: Aucun paiement Stripe pour cet événement.
+      no_charges: Aucun paiement Stripe pour cet événement
       n_disputed:
         one: "%{count} contesté"
         other: "%{count} contestés"

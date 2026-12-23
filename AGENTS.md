@@ -235,7 +235,7 @@ Read `docs/agents/SECURITY.md` before reporting a vulnerability, and when you ch
 
 ## Design
 
-The design guide (`/design`, `app/views/design.erb`) shows the colours, type, spacing, components and their classes. Check it before styling anything, and keep it up to date when you change them. The linters check showing and hiding, success and badge classes, colours and spacing; the rest:
+The design guide (`/design`, `app/views/design.erb`) shows the colours, type, spacing, components and their classes. Check it before styling anything, and keep it up to date when you change them: `test_design_guide_matches_the_site` fails when it names a class, token or template that's gone, says a colour is unused that isn't, or leaves out a token of ours. The linters check showing and hiding, success and badge classes, secondary text, h6, tabs, colours and spacing; the rest:
 
 - Stylesheets are plain CSS. Override Bootstrap in `app.css` (see Build/vendored code for changing its variables). Page-specific styles go in their own file loaded only by those pages (e.g. `docs.css`, `messages.css`)
 - Bootstrap 5 with jQuery: `mb-3` between fields

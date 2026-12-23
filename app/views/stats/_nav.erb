@@ -51,7 +51,7 @@
   ]
           }.each do |header, links| %>
             <div class="col">
-              <h4 class="h6 text-body-secondary mb-1"><%= header %></h4>
+              <h4 class="h5 text-body-secondary mb-1"><%= header %></h4>
               <ul class="list-unstyled mb-0">
                 <% links.each do |title, path, icon| %>
                   <li>
@@ -65,7 +65,7 @@
             </div>
           <% end %>
           <div class="col">
-            <h4 class="h6 text-body-secondary mb-1"><%= t('.tools') %></h4>
+            <h4 class="h5 text-body-secondary mb-1"><%= t('.tools') %></h4>
             <ul class="list-unstyled mb-0">
               <li>
                 <a class="admin-modal-link <%= 'active' if request.path.start_with?('/dadmin') %>" href="/dadmin">

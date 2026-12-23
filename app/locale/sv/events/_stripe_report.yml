@@ -13,7 +13,7 @@ sv:
       customer: Kund
       charges_heading: Debiteringar
       stripe_error: "Stripe returnerade ett fel: %{error}"
-      no_charges: Inga Stripe-debiteringar för det här evenemanget.
+      no_charges: Inga Stripe-debiteringar för det här evenemanget
       n_disputed:
         one: "%{count} bestridd"
         other: "%{count} bestridda"

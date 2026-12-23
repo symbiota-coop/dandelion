@@ -900,7 +900,7 @@
             <div>
               <div class="panel-name">${s.name}</div>
               <div class="panel-alt">${s.alt}</div>
-              <span class="badge festival-type ${s.type} mt-2">${s.type === 'solar' ? `◈ ${TEXT.solar_festival}` : `● ${TEXT.cross_quarter_day}`}</span>
+              <span class="badge festival-type ${s.type} mt-2">${s.type === 'solar' ? `◈ ${TEXT.solar_festival}` : `● ${TEXT.cross_quarter_day}`}</span><%# erb_lint:disable DesignClasses: .festival-type colours it, in this page's own look %>
             </div>
           </div>
           <div>${whenLines}</div>

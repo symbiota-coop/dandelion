@@ -13,7 +13,7 @@ pt-PT:
       customer: Cliente
       charges_heading: Pagamentos
       stripe_error: "O Stripe devolveu um erro: %{error}"
-      no_charges: Não há pagamentos no Stripe para este evento.
+      no_charges: Não há pagamentos no Stripe para este evento
       n_disputed:
         one: "%{count} contestado"
         other: "%{count} contestados"

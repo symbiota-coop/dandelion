@@ -53,7 +53,10 @@ export default {
           '/(^|,)\\s*(all|transform|scale|width|height|max-height|min-height|top|right|bottom|left|inset|margin[\\w-]*|padding[\\w-]*)(\\s|,|$)/',
           '/(^|[\\s,])\\d*\\.?\\d+m?s(\\s|,|$)/'
         ],
-        '/^animation(-iteration-count)?$/': ['/\\binfinite\\b/']
+        '/^animation(-iteration-count)?$/': ['/\\binfinite\\b/'],
+        // Spacing on the scale is its token, by custom property too (--bs-btn-padding-y). In calc(), a length can be part of
+        // sizing a control to match another
+        '/^(margin|padding|gap|row-gap|column-gap|--bs-.*-(padding|margin))/': ['/^(?!.*calc\\().*(^|\\s)(0?\\.25|0?\\.5|0?\\.75|1|1\\.5|2|3)rem\\b/']
       },
       {
         message: (property, value) => {
@@ -63,6 +66,7 @@ export default {
               ? 'Transitions take --transition-fast or --transition-enter, not a duration of their own'
               : 'Animate only colours, shadows, masks, opacity, translate and rotate: not all, transform, scale or sizes'
           }
+          if (/^(margin|padding|gap|row-gap|column-gap|--bs-.*-(padding|margin))/.test(property)) return 'Spacing on the scale takes its token (--space-2xs .25rem, -xs .5rem, -sm .75rem, -base 1rem, -lg 1.5rem, -xl 2rem, -2xl 3rem)'
           if (property.endsWith('radius')) return 'Use a radius token (--bs-border-radius, -sm, -lg, -xl, -pill), 0, 50% or inherit'
           if (property.endsWith('shadow')) return 'A shadow with blur is an elevation: use --bs-box-shadow-sm, --bs-box-shadow or --bs-box-shadow-lg'
           return 'Use a colour token (--theme-*, --color-*, --bs-gray-*...), not a hex or rgb() value'

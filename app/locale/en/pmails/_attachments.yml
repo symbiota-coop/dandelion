@@ -2,4 +2,4 @@ en:
   pmails:
     _attachments:
       copy_url: Copy URL
-      confirm_delete: Are you sure?
+      confirm_delete: Delete this attachment?

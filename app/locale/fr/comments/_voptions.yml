@@ -1,6 +1,6 @@
 fr:
   comments:
     _voptions:
-      confirm: Êtes-vous sûr ?
+      confirm: Supprimer cette option ?
       add_poll: Ajouter un sondage
       add_option: Ajouter une option...

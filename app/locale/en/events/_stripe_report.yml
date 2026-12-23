@@ -13,7 +13,7 @@ en:
       customer: Customer
       charges_heading: Charges
       stripe_error: "Stripe returned an error: %{error}"
-      no_charges: No Stripe charges for this event.
+      no_charges: No Stripe charges for this event
       n_disputed:
         one: "%{count} disputed"
         other: "%{count} disputed"

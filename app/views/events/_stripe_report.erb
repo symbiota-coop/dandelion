@@ -1,7 +1,7 @@
 <% if @stripe_error %>
   <div class="alert alert-danger"><%= t('.stripe_error', error: @stripe_error) %></div>
 <% elsif @stripe_report[:charges].empty? %>
-  <p><%= t('.no_charges') %></p>
+  <p class="text-body-secondary"><%= t('.no_charges') %></p>
 <% else %>
   <% totals = @stripe_report[:totals] %>
   <% application_fees = totals.any? { |total| total[:application_fees].positive? } %>

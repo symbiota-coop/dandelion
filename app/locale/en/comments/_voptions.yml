@@ -1,6 +1,6 @@
 en:
   comments:
     _voptions:
-      confirm: Are you sure?
+      confirm: Delete this option?
       add_poll: Add a poll
       add_option: Add an option...

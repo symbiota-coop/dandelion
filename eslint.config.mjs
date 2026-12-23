@@ -177,6 +177,14 @@ const rules = {
       message: 'There is no .label class; use badge text-bg-*.'
     },
     {
+      // In a class attribute, or added as a class
+      selector: [
+        strings('/class=["\'][^"\']*(?<![\\w-])text-(muted|secondary)(?![\\w-])/'),
+        strings('/(^|\\s)text-(muted|secondary)(\\s|$)/', classCalls)
+      ].join(', '),
+      message: 'Secondary text is text-body-secondary.'
+    },
+    {
       selector: strings('/<select(?![^>]*(?<![\\w-])form-select(?![\\w-]))[^>]*>/'),
       message: 'Selects take form-select.'
     },

@@ -222,7 +222,14 @@ class LintTest < Minitest::Test
       '<select name="x" class="me-1">' => /form-select/,
       "<%= select_tag :x,\n  class: 'me-1', options: [] %>" => /form-select/,
       '<a class="btn btn-sm btn-outline-primary show mb-1">' => /open-dropdown/,
-      '<h3 class="card-header mb-1 text-bg-primary">' => /only for booking/
+      '<h3 class="card-header mb-1 text-bg-primary">' => /only for booking/,
+      '<p class="text-muted">' => /text-body-secondary/,
+      %(<%= link_to 'x', '#', class: 'text-secondary' %>) => /text-body-secondary/,
+      '<h6>x</h6>' => /smallest heading/,
+      '<h4 class="h6 mb-1">x</h4>' => /smallest heading/,
+      '<span class="badge mb-1">3</span>' => /needs a colour/,
+      '<a class="btn btn-primary">x</a><a class="btn btn-secondary ms-2">y</a>' => /gap-2/,
+      '<div class="card"><ul class="nav nav-tabs"></ul></div>' => /nav-wrapper/
     }.each do |template, message|
       offenses = erb_offenses(template).select { |linter, _| linter == 'DesignClasses' }
       assert_equal 1, offenses.size, "DesignClasses on #{template}: #{offenses.inspect}"
@@ -237,6 +244,11 @@ class LintTest < Minitest::Test
       %(<select class="form-select form-select-sm" data-x="a>b">), %(<%= select_tag :x, options: [1, 2],\n  class: 'form-select d-inline-block' %>),
       '<p>A select_tag needs one too</p>',
       '<div class="collapse show"><a class="btn form-toggle">', # .show is fine off a button, as on an open collapse
+      '<p class="text-body-secondary"><span class="fs-6 btn-secondary">x</span></p>',
+      '<span class="badge <%= colour %>">3</span><span class="badge text-primary border">3</span><span class="badge badge-payment-evm">3</span>',
+      '<span class="badge" style="background-color: #<%= colour %>">3</span>',
+      '<a class="btn btn-primary ms-auto">x</a><button class="btn btn-primary ms-0 me-1">y</button>',
+      %(<div class="nav-wrapper mb-3">\n  <%# tabs %>\n  <ul id="x" class="nav nav-tabs"></ul></div>),
       # ESLint checks the template's own scripts and event attributes
       %(<script>$('#x').addClass('d-none')</script><a onclick="$(this).removeClass('text-left')">)
     ].each { |template| assert_empty erb_offenses(template).reject { |linter, _| linter == 'UntranslatedText' }, template }
@@ -247,6 +259,65 @@ class LintTest < Minitest::Test
     # Booking and paying are green
     assert_empty erb_offenses('<h3 class="card-header text-bg-primary">', 'app/views/purchase/_x.erb')
     assert_empty erb_offenses('<h3 class="card-header text-bg-primary">', 'app/views/events/_waitlist.erb')
+  end
+
+  # Every colour, size and shadow token the design guide says isn't used yet, as [token, source line]
+  def unused_tokens(guide)
+    ramp = /prefix: '(--[\w-]+)',(.*?)(notes: \{|ramp_notes\.call\()(.*?)^\s*[})]/m
+    steps = ->(notes) { notes.scan(/'(\d+)' => '(not used yet)?/).to_h }
+    roles = steps.(guide[/roles = \{(.*?)\}/m, 1])
+    tokens = guide.scan(ramp).flat_map do |prefix, _, kind, notes|
+      (kind.start_with?('ramp') ? roles.merge(steps.(notes)) : steps.(notes)).filter_map { |step, unused| "#{prefix}-#{step}" if unused }
+    end
+    tokens + guide.scan(/\['(--[\w-]+)', 'Not used yet'\]/).flatten
+  end
+
+  # The design guide (/design) shows the site's own CSS and partials, but its notes are written by hand, and went on
+  # naming classes and unused colours after the site had moved on
+  def test_design_guide_matches_the_site
+    read = ->(*globs) { Dir[*globs.map { |glob| File.join(ROOT, glob) }].reject { |f| f.match?(%r{/ext/|views/design}) }.map { |f| File.read(f, encoding: 'UTF-8') }.join("\n") }
+    guide = File.read(File.join(ROOT, 'app/views/design.erb'), encoding: 'UTF-8')
+    css = read.('app/assets/stylesheets/*.css')
+    site = read.('app/{views,helpers,controllers}/**/*.{erb,rb}', 'app/assets/javascripts/**/*.js', 'lib/**/*.rb', 'models/**/*.rb')
+    notes = guide.gsub(%r{<script>.*?</script>}m, '')
+
+    # Tokens, but for families written with a * or a placeholder (--theme-*, --bs-*-rgb), and ramps' prefixes
+    tokens = notes.scan(/--[a-z][\w-]*(?![\w*-])/).uniq.reject { |token| token.end_with?('-') || notes.include?("prefix: '#{token}'") }
+    assert_operator tokens.size, :>, 50
+    assert_empty tokens.reject { |token| css.include?("#{token}:") || site.include?(token) }, 'The design guide names tokens no stylesheet defines'
+
+    # Classes written .like-this in its notes. Files (_block.erb) and methods (f.text_block) have a word before the dot
+    classes = notes.scan(/(?<![\w)\/\]}'"*.])\.([a-z][a-z0-9_]*(?:-+[a-z0-9_]+)*)(?![\w(=.])/).flatten.uniq
+    assert_operator classes.size, :>, 50
+    gone = classes.reject { |name| css.match?(/\.#{name}(?![\w-])/) || site.match?(/(?<![\w-])#{name}(?![\w-])/) }
+    assert_empty gone, 'The design guide names classes the site no longer has'
+
+    views = Dir[File.join(ROOT, 'app/views/**/*.erb')]
+    gone = notes.scan(%r{(?<![\w/.])((?:[a-z_]+/)*_?[a-z_]+\.erb)}).flatten.uniq.reject { |path| views.any? { |view| view.end_with?("/#{path}") } }
+    assert_empty gone, 'The design guide names templates that are gone'
+
+    unused = unused_tokens(guide)
+    assert_includes unused, '--color-orange-300'
+    uses = "#{css}\n#{site}".lines.grep_v(/\A\s*--(?:color|theme)-[\w-]+:/).join
+    assert_empty unused.select { |token| uses.match?(/#{token}(?![\w-])/) }, 'The design guide says these are not used yet, but they are: say where'
+
+    # Every token of ours is in the guide, by name or its ramp's prefix
+    families = notes.scan(/prefix: '(--[\w-]+)'/).flatten
+    ours = read.('app/assets/stylesheets/app.css').scan(/^\s*(--(?:color|theme|font-size|space|transition|gradient)-[\w-]+):/).flatten.uniq
+    missing = ours.reject { |token| notes.match?(/#{token}(?![\w-])/) || families.any? { |prefix| token.match?(/\A#{prefix}-\d+\z/) } }
+    assert_empty missing, 'Add these to the design guide (app/views/design.erb)'
+
+    version = File.read(File.join(ROOT, 'tasks/build.rake'))[/bootstrap@([\d.]+)/, 1]
+    assert_includes guide, "Bootstrap #{version}"
+  end
+
+  # What confirm.js asks when a destroy link has no question of its own. One written for a link says what will happen
+  def test_confirmations_ask_a_real_question
+    generic = YAML.safe_load_file(File.join(ROOT, 'app/locale/en/js.yml')).dig('en', 'js', 'confirm', 'are_you_sure')
+    refute_nil generic
+    files = Dir[File.join(ROOT, 'app/locale/en/**/*.yml')].reject { |file| file.end_with?('/js.yml') }
+    vague = files.select { |file| File.read(file, encoding: 'UTF-8').match?(/: ["']?#{Regexp.escape(generic)}["']?\s*$/) }
+    assert_empty vague.map { |file| file.delete_prefix("#{ROOT}/") }, 'Ask a question with the consequence in it (Delete this option?), or leave data-confirm off a destroy link'
   end
 
   def test_jquery_requests
@@ -1162,6 +1233,8 @@ class LintTest < Minitest::Test
       %($('#x').html('<span class="badge badge-info">')) => /badge-\*/,
       %($('#x').html('<span class="label">')) => /\.label/,
       %($('#x').addClass('mr-3')) => /ms-\*/,
+      %($('#x').addClass('text-muted')) => /text-body-secondary/,
+      %($('#x').html('<p class="small text-secondary">')) => /text-body-secondary/,
       %($('#x').attr('data-toggle', 'tooltip')) => /data-bs-\*/,
       %($('#x').html('<select name="y">')) => /form-select/,
       %(fetch('/x').then(function (response) { return response.text() })) => /jQuery/,
@@ -1226,6 +1299,8 @@ class LintTest < Minitest::Test
       '.a { color: white; }' => 'color-named',
       '.a { border-radius: 7px; }' => 'declaration-property-value-disallowed-list',
       '.a { box-shadow: 0 2px 9px var(--x); }' => 'declaration-property-value-disallowed-list',
+      '.a { padding: 0 1rem; }' => 'declaration-property-value-disallowed-list',
+      '.a { --bs-btn-padding-y: .25rem; }' => 'declaration-property-value-disallowed-list',
       '.a { margin-left: 4px; }' => 'declaration-property-unit-disallowed-list',
       '.a { top: 12px; }' => 'declaration-property-unit-disallowed-list',
       '.a { transition: all var(--transition-fast); }' => 'declaration-property-value-disallowed-list',
@@ -1238,6 +1313,7 @@ class LintTest < Minitest::Test
       .c { transition: opacity var(--transition-enter), translate var(--transition-enter), rotate var(--transition-fast), --fade-start var(--transition-fast); }
       .d { transition: none; animation: spin 2s linear; transform: translateY(50%); }
       .b { border-radius: 0 0 var(--bs-border-radius) 50%; box-shadow: inset 0 0 0 1px var(--x), var(--bs-box-shadow); margin: var(--space-xs) 0.375rem; }
+      .e { padding: 0.625rem 5rem 3.5rem; margin: calc(1.5em + 1rem) auto; width: 1rem; }
     CSS
     cases = [*bad.keys, good].map { |source| [source, 'app/assets/stylesheets/x.css'] } << ['.a { color: var(--x); }', 'app/assets/stylesheets/email.css']
     *results, good_result, email_result = node_lint('stylelint', cases)
