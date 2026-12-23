@@ -42,7 +42,7 @@ namespace :errands do
         end
       end
       Errand.step('sync iCal imports') do
-        Organisation.all.each do |organisation|
+        Organisation.and(:calendar_import_urls.nin => [nil, '']).each do |organisation|
           next if organisation.calendar_import_urls_a.empty?
 
           organisation.sync_calendar_imports
