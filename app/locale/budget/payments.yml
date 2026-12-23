@@ -1,0 +1,16 @@
+budget:
+  payments:
+    paid_by:
+      en: Paid by
+      de: Bezahlt von
+      es: Pagado por
+      fr: Payé par
+      pt-PT: Pago por
+      sv: Betalat av
+    still_a_member:
+      en: Still a member?
+      de: Noch Mitglied?
+      es: ¿Sigue siendo miembro?
+      fr: Toujours membre ?
+      pt-PT: Ainda é membro?
+      sv: Fortfarande medlem?

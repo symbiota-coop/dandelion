@@ -1,8 +1,0 @@
-sv:
-  gatherings:
-    _owed:
-      owe: "Du är skyldig %{owed}. (Du har betalat %{paid} av ett begärt bidrag på %{requested}.)"
-      pay_with: Betala med %{chain}
-      qr: "eller använd den här QR-koden med Valora:"
-      manual: Gör du en manuell transaktion? Det blir enklare att klistra in de här uppgifterna om du först väljer ”Expand view”.
-      looking: Letar efter din transaktion...

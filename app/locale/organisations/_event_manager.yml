@@ -1,0 +1,16 @@
+organisations:
+  _event_manager:
+    admin:
+      en: Admin
+      de: Administrator
+      es: Administrador
+      fr: Administrateur
+      pt-PT: Administrador
+      sv: Administratör
+    event_manager:
+      en: Event manager
+      de: Veranstaltungsmanager
+      es: Gestor de eventos
+      fr: Gestionnaire d'événements
+      pt-PT: Gestor de eventos
+      sv: Evenemangsansvarig

@@ -1,7 +1,0 @@
-de:
-  event_stats_row:
-    _feedback:
-      responses:
-        one: "%{count} Antwort"
-        other: "%{count} Antworten"
-      average_rating: Durchschnittliche Bewertung %{rating}

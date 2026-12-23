@@ -1,6 +1,0 @@
-fr:
-  timetables:
-    build:
-      return_to_timetables: programmes
-      return_to_timetable: programme
-      create: Créer un programme

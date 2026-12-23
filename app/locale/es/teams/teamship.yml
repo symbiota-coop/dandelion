@@ -1,6 +1,0 @@
-es:
-  teams:
-    teamship:
-      return_to: equipos
-      add: Añadir a alguien a un equipo
-      edit: Editar miembro del equipo

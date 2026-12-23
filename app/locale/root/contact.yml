@@ -1,0 +1,93 @@
+root:
+  contact:
+    title:
+      en: Contact us
+      de: Kontakt
+      es: Contacto
+      fr: Nous contacter
+      pt-PT: Contacte-nos
+      sv: Kontakta oss
+    about:
+      en: Dandelion is a platform that hosts events and gatherings from many different organisations.
+      de: Dandelion ist eine Plattform, die Veranstaltungen und Zusammenkünfte vieler verschiedener Organisationen bereitstellt.
+      es: Dandelion es una plataforma que aloja eventos y encuentros de muchas organizaciones distintas.
+      fr: Dandelion est une plateforme qui héberge les événements et rassemblements de nombreuses organisations différentes.
+      pt-PT: O Dandelion é uma plataforma que alberga eventos e encontros de muitas organizações diferentes.
+      sv: Dandelion är en plattform som är värd för evenemang och sammankomster från många olika organisationer.
+    event_question_html:
+      en: <strong><mark>If your question relates to a specific event</mark></strong>, please contact the event organiser.
+      de: <strong><mark>Wenn sich Ihre Frage auf eine bestimmte Veranstaltung bezieht</mark></strong>, wenden Sie sich bitte an die Veranstalter der Veranstaltung.
+      es: <strong><mark>Si tu pregunta es sobre un evento concreto</mark></strong>, ponte en contacto con la organización del evento.
+      fr: <strong><mark>Si votre question concerne un événement en particulier</mark></strong>, veuillez contacter l'organisateur de l'événement.
+      pt-PT: <strong><mark>Se a sua questão se relaciona com um evento específico</mark></strong>, contacte o organizador do evento.
+      sv: <strong><mark>Om din fråga gäller ett specifikt evenemang</mark></strong> kontaktar du evenemangets arrangör.
+    organisation_question_html:
+      en: <strong><mark>If your question relates to a specific organisation</mark></strong>, please contact the organisation.
+      de: <strong><mark>Wenn sich Ihre Frage auf eine bestimmte Organisation bezieht</mark></strong>, wenden Sie sich bitte an die Organisation.
+      es: <strong><mark>Si tu pregunta es sobre una organización concreta</mark></strong>, ponte en contacto con la organización.
+      fr: <strong><mark>Si votre question concerne une organisation en particulier</mark></strong>, veuillez contacter l'organisation.
+      pt-PT: <strong><mark>Se a sua questão se relaciona com uma organização específica</mark></strong>, contacte a organização.
+      sv: <strong><mark>Om din fråga gäller en specifik organisation</mark></strong> kontaktar du organisationen.
+    platform_question:
+      en: "If you have a question related to the Dandelion platform itself (for example, you require technical assistance):"
+      de: "Wenn Sie eine Frage zur Dandelion-Plattform selbst haben (zum Beispiel, weil Sie technische Hilfe benötigen):"
+      es: "Si tienes una pregunta sobre la propia plataforma Dandelion (por ejemplo, necesitas asistencia técnica):"
+      fr: "Si vous avez une question sur la plateforme Dandelion elle-même (par exemple, si vous avez besoin d'une assistance technique) :"
+      pt-PT: "Se tem uma questão relacionada com a própria plataforma Dandelion (por exemplo, precisa de assistência técnica):"
+      sv: "Om du har en fråga om själva Dandelion-plattformen (till exempel om du behöver teknisk hjälp):"
+    explore_docs:
+      en: Explore our docs
+      de: Unsere Dokumentation durchsuchen
+      es: Explora nuestra documentación
+      fr: Parcourir notre documentation
+      pt-PT: Explore a nossa documentação
+      sv: Utforska vår dokumentation
+    docs_html:
+      en: We have <a href="/docs">searchable docs</a> covering events, organisations, gatherings and more.
+      de: Wir haben eine <a href="/docs">durchsuchbare Dokumentation</a> zu Veranstaltungen, Organisationen, Zusammenkünften und mehr.
+      es: Tenemos una <a href="/docs">documentación con buscador</a> sobre eventos, organizaciones, encuentros y más.
+      fr: Nous proposons une <a href="/docs">documentation avec recherche</a> sur les événements, les organisations, les rassemblements et plus encore.
+      pt-PT: Temos <a href="/docs">documentação pesquisável</a> sobre eventos, organizações, encontros e muito mais.
+      sv: Vi har <a href="/docs">sökbar dokumentation</a> om evenemang, organisationer, sammankomster och mer.
+    terms:
+      en: Read our terms and conditions
+      de: Unsere Geschäftsbedingungen lesen
+      es: Lee nuestros términos y condiciones
+      fr: Lire nos conditions générales
+      pt-PT: Leia os nossos termos e condições
+      sv: Läs våra villkor
+    privacy:
+      en: Read our privacy policy
+      de: Unsere Datenschutzerklärung lesen
+      es: Lee nuestra política de privacidad
+      fr: Lire notre politique de confidentialité
+      pt-PT: Leia a nossa política de privacidade
+      sv: Läs vår integritetspolicy
+    cookie_policy:
+      en: Read our cookie policy
+      de: Unsere Cookie-Richtlinie lesen
+      es: Lee nuestra política de cookies
+      fr: Lire notre politique relative aux cookies
+      pt-PT: Leia a nossa política de cookies
+      sv: Läs vår cookiepolicy
+    cookie_preferences:
+      en: Cookie preferences
+      de: Cookie-Einstellungen
+      es: Preferencias de cookies
+      fr: Préférences en matière de cookies
+      pt-PT: Preferências de cookies
+      sv: Cookieinställningar
+    team_alt:
+      en: The Symbiota team
+      de: Das Symbiota-Team
+      es: El equipo de Symbiota
+      fr: L'équipe de Symbiota
+      pt-PT: A equipa da Symbiota
+      sv: Symbiota-teamet
+    made_by_html:
+      en: ! "<em>Made with</em> \U0001F497 <em>by <a href=\"https://symbiota.coop\">Symbiota</a>, a not-for-profit worker co-op, in Totnes, Devon, UK and Stockholm, Sweden</em>"
+      de: ! "<em>Mit</em> \U0001F497 <em>gemacht von <a href=\"https://symbiota.coop\">Symbiota</a>, einer gemeinnützigen Arbeitsgenossenschaft, in Totnes, Devon, Großbritannien, und Stockholm, Schweden</em>"
+      es: ! "<em>Hecho con</em> \U0001F497 <em>por <a href=\"https://symbiota.coop\">Symbiota</a>, una cooperativa de trabajo sin ánimo de lucro, en Totnes, Devon (Reino Unido) y Estocolmo (Suecia)</em>"
+      fr: ! "<em>Fait avec</em> \U0001F497 <em>par <a href=\"https://symbiota.coop\">Symbiota</a>, une coopérative de travailleurs à but non lucratif, à Totnes (Devon, Royaume-Uni) et à Stockholm (Suède)</em>"
+      pt-PT: ! "<em>Feito com</em> \U0001F497 <em>pela <a href=\"https://symbiota.coop\">Symbiota</a>, uma cooperativa de trabalhadores sem fins lucrativos, em Totnes, Devon, Reino Unido e Estocolmo, Suécia</em>"
+      sv: ! "<em>Gjord med</em> \U0001F497 <em>av <a href=\"https://symbiota.coop\">Symbiota</a>, ett ideellt arbetarkooperativ, i Totnes, Devon, Storbritannien och Stockholm, Sverige</em>"

@@ -1,5 +1,0 @@
-es:
-  rotas:
-    create_shift:
-      return_to: cuadrante
-      title: Añadir a alguien a un turno

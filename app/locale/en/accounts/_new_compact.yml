@@ -1,9 +1,0 @@
-en:
-  accounts:
-    _new_compact:
-      subscribe: Subscribe
-      get_updates_from: Get email updates from %{name}
-      get_updates_from_and_organisation: Get email updates from %{name} and %{organisation}
-      postcode: Postcode
-      country: Country
-      confirm_not_robot: "Please confirm you are not a robot"

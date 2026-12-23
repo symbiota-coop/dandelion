@@ -1,0 +1,21 @@
+membership_row:
+  _shifts:
+    shift_points:
+      en:
+        one: "%{points}/%{required} shift point"
+        other: "%{points}/%{required} shift points"
+      de:
+        one: "%{points}/%{required} Schichtpunkt"
+        other: "%{points}/%{required} Schichtpunkte"
+      es:
+        one: "%{points}/%{required} punto de turno"
+        other: "%{points}/%{required} puntos de turno"
+      fr:
+        one: "%{points}/%{required} point de créneau"
+        other: "%{points}/%{required} points de créneau"
+      pt-PT:
+        one: "%{points}/%{required} ponto de turno"
+        other: "%{points}/%{required} pontos de turno"
+      sv:
+        one: "%{points}/%{required} passpoäng"
+        other: "%{points}/%{required} passpoäng"

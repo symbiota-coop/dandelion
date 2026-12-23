@@ -1,0 +1,115 @@
+layouts:
+  pmail:
+    read_in_browser:
+      en: Read and share this email in your browser
+      de: Diese E-Mail im Browser lesen und teilen
+      es: Lee y comparte este email en tu navegador
+      fr: Lire et partager cet e-mail dans votre navigateur
+      pt-PT: Leia e partilhe este email no navegador
+      sv: Läs och dela det här e-postmeddelandet i din webbläsare
+    sent_with:
+      en: Sent with Dandelion
+      de: Gesendet mit Dandelion
+      es: Enviado con Dandelion
+      fr: Envoyé avec Dandelion
+      pt-PT: Enviado com o Dandelion
+      sv: Skickat med Dandelion
+    receiving_because:
+      everyone:
+        en: "You're receiving this email because you're following %{organisation}"
+        de: "Sie erhalten diese E-Mail, weil Sie %{organisation} folgen"
+        es: "Recibes este email porque sigues a %{organisation}"
+        fr: "Vous recevez cet e-mail parce que vous suivez %{organisation}"
+        pt-PT: "Está a receber este email porque segue %{organisation}"
+        sv: "Du får det här e-postmeddelandet eftersom du följer %{organisation}"
+      monthly_donors:
+        en: "You're receiving this email because you're a monthly donor of %{organisation}"
+        de: "Sie erhalten diese E-Mail, weil Sie %{organisation} monatlich unterstützen"
+        es: "Recibes este email porque eres donante mensual de %{organisation}"
+        fr: "Vous recevez cet e-mail parce que vous êtes donateur ou donatrice mensuel·le de %{organisation}"
+        pt-PT: "Está a receber este email porque é doador(a) mensal de %{organisation}"
+        sv: "Du får det här e-postmeddelandet eftersom du är månadsgivare till %{organisation}"
+      not_monthly_donors:
+        en: "You're receiving this email because you're not a monthly donor of %{organisation}"
+        de: "Sie erhalten diese E-Mail, weil Sie %{organisation} nicht monatlich unterstützen"
+        es: "Recibes este email porque no eres donante mensual de %{organisation}"
+        fr: "Vous recevez cet e-mail parce que vous n'êtes pas donateur ou donatrice mensuel·le de %{organisation}"
+        pt-PT: "Está a receber este email porque não é doador(a) mensal de %{organisation}"
+        sv: "Du får det här e-postmeddelandet eftersom du inte är månadsgivare till %{organisation}"
+      facilitators:
+        en: "You're receiving this email because you're a facilitator at %{organisation}"
+        de: "Sie erhalten diese E-Mail, weil Sie Facilitator bei %{organisation} sind"
+        es: "Recibes este email porque eres facilitador/a en %{organisation}"
+        fr: "Vous recevez cet e-mail parce que vous êtes animateur ou animatrice chez %{organisation}"
+        pt-PT: "Está a receber este email porque é facilitador(a) em %{organisation}"
+        sv: "Du får det här e-postmeddelandet eftersom du är facilitator hos %{organisation}"
+      activity:
+        en: "You're receiving this email because you're following %{organisation}'s activity %{name}"
+        de: "Sie erhalten diese E-Mail, weil Sie der Aktivität %{name} von %{organisation} folgen"
+        es: "Recibes este email porque sigues la actividad %{name} de %{organisation}"
+        fr: "Vous recevez cet e-mail parce que vous suivez l'activité %{name} de %{organisation}"
+        pt-PT: "Está a receber este email porque segue a atividade %{name} de %{organisation}"
+        sv: "Du får det här e-postmeddelandet eftersom du följer aktiviteten %{name} hos %{organisation}"
+      local_group:
+        en: "You're receiving this email because you're following %{organisation}'s local group %{name}"
+        de: "Sie erhalten diese E-Mail, weil Sie der Lokalgruppe %{name} von %{organisation} folgen"
+        es: "Recibes este email porque sigues el grupo local %{name} de %{organisation}"
+        fr: "Vous recevez cet e-mail parce que vous suivez le groupe local %{name} de %{organisation}"
+        pt-PT: "Está a receber este email porque segue o grupo local %{name} de %{organisation}"
+        sv: "Du får det här e-postmeddelandet eftersom du följer lokalgruppen %{name} hos %{organisation}"
+      ticket_group:
+        en: "You're receiving this email because you're in the %{name} ticket group for %{organisation}'s event %{event}"
+        de: "Sie erhalten diese E-Mail, weil Sie in der Ticketgruppe %{name} für die Veranstaltung %{event} von %{organisation} sind"
+        es: "Recibes este email porque estás en el grupo de entradas %{name} del evento %{event} de %{organisation}"
+        fr: "Vous recevez cet e-mail parce que vous êtes dans le groupe de billets %{name} de l'événement %{event} de %{organisation}"
+        pt-PT: "Está a receber este email porque está no grupo de bilhetes %{name} do evento %{event} de %{organisation}"
+        sv: "Du får det här e-postmeddelandet eftersom du är med i biljettgruppen %{name} för evenemanget %{event} hos %{organisation}"
+      any_ticket_group:
+        en: "You're receiving this email because you're in a ticket group for %{organisation}'s event %{event}"
+        de: "Sie erhalten diese E-Mail, weil Sie in einer Ticketgruppe für die Veranstaltung %{event} von %{organisation} sind"
+        es: "Recibes este email porque estás en un grupo de entradas del evento %{event} de %{organisation}"
+        fr: "Vous recevez cet e-mail parce que vous êtes dans un groupe de billets de l'événement %{event} de %{organisation}"
+        pt-PT: "Está a receber este email porque está num grupo de bilhetes do evento %{event} de %{organisation}"
+        sv: "Du får det här e-postmeddelandet eftersom du är med i en biljettgrupp för evenemanget %{event} hos %{organisation}"
+      ticket_type_waitlist:
+        en: "You're receiving this email because you're on the %{name} waitlist for %{organisation}'s event %{event}"
+        de: "Sie erhalten diese E-Mail, weil Sie auf der Warteliste %{name} für die Veranstaltung %{event} von %{organisation} stehen"
+        es: "Recibes este email porque estás en la lista de espera %{name} del evento %{event} de %{organisation}"
+        fr: "Vous recevez cet e-mail parce que vous êtes sur la liste d'attente %{name} de l'événement %{event} de %{organisation}"
+        pt-PT: "Está a receber este email porque está na lista de espera %{name} do evento %{event} de %{organisation}"
+        sv: "Du får det här e-postmeddelandet eftersom du står på väntelistan %{name} för evenemanget %{event} hos %{organisation}"
+      any_ticket_type_waitlist:
+        en: "You're receiving this email because you're on a ticket type waitlist for %{organisation}'s event %{event}"
+        de: "Sie erhalten diese E-Mail, weil Sie auf einer Ticket-Warteliste für die Veranstaltung %{event} von %{organisation} stehen"
+        es: "Recibes este email porque estás en una lista de espera de un tipo de entrada del evento %{event} de %{organisation}"
+        fr: "Vous recevez cet e-mail parce que vous êtes sur une liste d'attente d'un type de billet de l'événement %{event} de %{organisation}"
+        pt-PT: "Está a receber este email porque está numa lista de espera de um tipo de bilhete do evento %{event} de %{organisation}"
+        sv: "Du får det här e-postmeddelandet eftersom du står på en väntelista för en biljettyp till evenemanget %{event} hos %{organisation}"
+      waitlist:
+        en: "You're receiving this email because you're on the waitlist for %{organisation}'s event %{event}"
+        de: "Sie erhalten diese E-Mail, weil Sie auf der Warteliste für die Veranstaltung %{event} von %{organisation} stehen"
+        es: "Recibes este email porque estás en la lista de espera del evento %{event} de %{organisation}"
+        fr: "Vous recevez cet e-mail parce que vous êtes sur la liste d'attente de l'événement %{event} de %{organisation}"
+        pt-PT: "Está a receber este email porque está na lista de espera do evento %{event} de %{organisation}"
+        sv: "Du får det här e-postmeddelandet eftersom du står på väntelistan för evenemanget %{event} hos %{organisation}"
+      event:
+        en: "You're receiving this email because you're attending %{organisation}'s event %{event}"
+        de: "Sie erhalten diese E-Mail, weil Sie an der Veranstaltung %{event} von %{organisation} teilnehmen"
+        es: "Recibes este email porque asistes al evento %{event} de %{organisation}"
+        fr: "Vous recevez cet e-mail parce que vous participez à l'événement %{event} de %{organisation}"
+        pt-PT: "Está a receber este email porque vai participar no evento %{event} de %{organisation}"
+        sv: "Du får det här e-postmeddelandet eftersom du deltar i evenemanget %{event} hos %{organisation}"
+    manage_notifications:
+      en: Manage your notifications
+      de: Ihre Benachrichtigungen verwalten
+      es: Gestiona tus notificaciones
+      fr: Gérer vos notifications
+      pt-PT: Gerir as suas notificações
+      sv: Hantera dina aviseringar
+    unsubscribe_from:
+      en: Unsubscribe from %{name}
+      de: "%{name} abbestellen"
+      es: Darse de baja de %{name}
+      fr: Se désabonner de %{name}
+      pt-PT: Cancelar a subscrição de %{name}
+      sv: Avsluta prenumerationen på %{name}

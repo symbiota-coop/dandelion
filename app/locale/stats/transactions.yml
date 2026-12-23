@@ -1,0 +1,51 @@
+stats:
+  transactions:
+    title:
+      en: Transactions
+      de: Transaktionen
+      es: Transacciones
+      fr: Transactions
+      pt-PT: Transações
+      sv: Transaktioner
+    intro:
+      en: Durations of the saved traces, by transaction (other than the /stats pages), most total time first, as a percentage of the most in each section.
+      de: Dauer der gespeicherten Traces nach Transaktion (ohne die /stats-Seiten), die mit der größten Gesamtzeit zuerst, als Prozentsatz des Höchstwerts im jeweiligen Abschnitt.
+      es: Duraciones de las trazas guardadas, por transacción (salvo las páginas de /stats), con más tiempo total primero, como porcentaje del máximo de cada sección.
+      fr: Durées des traces enregistrées, par transaction (hors pages /stats), de la plus longue en temps total à la plus courte, en pourcentage du maximum de chaque section.
+      pt-PT: Durações dos traces guardados, por transação (exceto as páginas /stats), com mais tempo total primeiro, como percentagem do máximo em cada secção.
+      sv: Varaktigheter för de sparade traces, per transaktion (utom /stats-sidorna), mest total tid först, som procent av det högsta i varje avsnitt.
+    over:
+      en: over
+      de: über
+      es: más de
+      fr: au-delà de
+      pt-PT: acima de
+      sv: över
+    seconds:
+      en: seconds
+      de: Sekunden
+      es: segundos
+      fr: secondes
+      pt-PT: segundos
+      sv: sekunder
+    filter:
+      en: Filter
+      de: Filtern
+      es: Filtrar
+      fr: Filtrer
+      pt-PT: Filtrar
+      sv: Filtrera
+    none:
+      en: "No transactions with a %{percentile} over %{seconds} seconds"
+      de: "Keine Transaktionen mit einem %{percentile} über %{seconds} Sekunden"
+      es: "No hay transacciones con un %{percentile} superior a %{seconds} segundos"
+      fr: "Aucune transaction avec un %{percentile} supérieur à %{seconds} secondes"
+      pt-PT: "Nenhuma transação com %{percentile} acima de %{seconds} segundos"
+      sv: "Inga transaktioner med en %{percentile} över %{seconds} sekunder"
+    search_pipeline:
+      en: Search pipeline
+      de: Such-Pipeline
+      es: Pipeline de búsqueda
+      fr: Pipeline de recherche
+      pt-PT: Pipeline de pesquisa
+      sv: Sökpipeline

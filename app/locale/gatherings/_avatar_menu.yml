@@ -1,0 +1,23 @@
+gatherings:
+  _avatar_menu:
+    aria_edit:
+      en: "%{name}: edit"
+      de: "%{name}: bearbeiten"
+      es: "%{name}: editar"
+      fr: "%{name} : modifier"
+      pt-PT: "%{name}: editar"
+      sv: "%{name}: redigera"
+    aria_edit_or_remove:
+      en: "%{name}: edit or remove"
+      de: "%{name}: bearbeiten oder entfernen"
+      es: "%{name}: editar o quitar"
+      fr: "%{name} : modifier ou retirer"
+      pt-PT: "%{name}: editar ou remover"
+      sv: "%{name}: redigera eller ta bort"
+    remove_confirm:
+      en: Remove?
+      de: Entfernen?
+      es: ¿Quitar?
+      fr: Retirer ?
+      pt-PT: Remover?
+      sv: Ta bort?

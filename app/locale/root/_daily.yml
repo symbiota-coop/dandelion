@@ -1,0 +1,23 @@
+root:
+  _daily:
+    book_of_the_day:
+      en: Book of the day
+      de: Buch des Tages
+      es: Libro del día
+      fr: Livre du jour
+      pt-PT: Livro do dia
+      sv: Dagens bok
+    film_of_the_day:
+      en: Film of the day
+      de: Film des Tages
+      es: Película del día
+      fr: Film du jour
+      pt-PT: Filme do dia
+      sv: Dagens film
+    facilitator_of_the_day:
+      en: Facilitator of the day
+      de: Facilitator des Tages
+      es: Facilitador del día
+      fr: Animateur du jour
+      pt-PT: Facilitador do dia
+      sv: Dagens facilitator

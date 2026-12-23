@@ -1,9 +1,0 @@
-sv:
-  mapplications:
-    apply:
-      preview: Förhandsgranskning av ansökningsformuläret (du är redan medlem i %{gathering})
-      accepted_title: Du har blivit godkänd till %{gathering}
-      check_email: Kolla din e-postapp efter en inloggningslänk.
-      thanks: Tack för din ansökan
-      apply: Ansök
-      confirm_not_robot: "Bekräfta att du inte är en robot"

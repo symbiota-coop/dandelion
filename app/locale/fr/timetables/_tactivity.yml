@@ -1,9 +1,0 @@
-fr:
-  timetables:
-    _tactivity:
-      by_html: par %{link}
-      comments:
-        one: "%{count} commentaire"
-        other: "%{count} commentaires"
-      unschedule_confirm: Voulez-vous vraiment retirer cette activité du programme ?
-      unschedule: Retirer du programme

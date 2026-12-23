@@ -1,0 +1,30 @@
+events:
+  _check_in_list_table:
+    ticket_type:
+      en: Ticket type
+      de: Tickettyp
+      es: Tipo de entrada
+      fr: Type de billet
+      pt-PT: Tipo de bilhete
+      sv: Biljettyp
+    ticket_id:
+      en: Ticket ID
+      de: Ticket-ID
+      es: ID de entrada
+      fr: ID du billet
+      pt-PT: ID do bilhete
+      sv: Biljett-ID
+    created_at:
+      en: Created at
+      de: Erstellt am
+      es: Creada el
+      fr: Créé le
+      pt-PT: Criado em
+      sv: Skapad
+    checked_in:
+      en: Checked in
+      de: Eingecheckt
+      es: Con check-in
+      fr: Enregistré
+      pt-PT: Check-in feito
+      sv: Incheckad

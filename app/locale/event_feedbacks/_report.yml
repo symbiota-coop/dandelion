@@ -1,0 +1,9 @@
+event_feedbacks:
+  _report:
+    nothing_to_improve:
+      en: The feedback doesn't point to anything to improve.
+      de: Das Feedback weist auf nichts hin, was verbessert werden könnte.
+      es: Las opiniones no señalan nada que mejorar.
+      fr: Les avis n'indiquent rien à améliorer.
+      pt-PT: O feedback não aponta para nada a melhorar.
+      sv: Feedbacken pekar inte på något att förbättra.

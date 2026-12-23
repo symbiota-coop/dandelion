@@ -1,7 +1,0 @@
-en:
-  events:
-    _details:
-      in_distance: in %{distance}
-      distance_ago: '%{distance} ago'
-      event_url: Event URL (click to copy)
-      click_to_copy: Click to copy

@@ -1,8 +1,0 @@
-sv:
-  events:
-    check_in_list:
-      search_tickets: Sök biljetter
-      complete: Slutförda
-      incomplete: Ej slutförda
-      discounted: Med rabatt
-      deleted: Borttagna

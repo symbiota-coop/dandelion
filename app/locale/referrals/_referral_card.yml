@@ -1,0 +1,23 @@
+referrals:
+  _referral_card:
+    example_organisation:
+      en: Example Organisation
+      de: Beispielorganisation
+      es: Organización de ejemplo
+      fr: Organisation d'exemple
+      pt-PT: Organização de exemplo
+      sv: Exempelorganisation
+    claim_reward:
+      en: Claim reward
+      de: Prämie einfordern
+      es: Reclamar recompensa
+      fr: Réclamer la récompense
+      pt-PT: Reclamar recompensa
+      sv: Hämta belöning
+    claimed:
+      en: Claimed
+      de: Eingefordert
+      es: Reclamada
+      fr: Réclamée
+      pt-PT: Reclamada
+      sv: Hämtad

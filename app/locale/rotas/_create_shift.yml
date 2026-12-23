@@ -1,0 +1,9 @@
+rotas:
+  _create_shift:
+    assign:
+      en: Assign to shift
+      de: Einer Schicht zuweisen
+      es: Asignar al turno
+      fr: Affecter au créneau
+      pt-PT: Atribuir ao turno
+      sv: Tilldela pass

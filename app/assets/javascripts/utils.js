@@ -1,4 +1,4 @@
-// UI text for scripts (AGENTS.md, Translation), from the js keys in app/locale/en, which the layout puts in
+// UI text for scripts (AGENTS.md, Translation), from the js keys in app/locale/js.yml, which the layout puts in
 // window.translations: t('forms.copied'), or t('docs.result_count_html', { count: 3, query }). %{name} in the text becomes vars.name, and
 // a text with one: and other: forms takes the one vars.count needs. A template's inline script, which runs before this
 // file, puts its text in with ERB instead: <%== t('...').to_json %>

@@ -1,9 +1,0 @@
-es:
-  mapplications:
-    apply:
-      preview: Vista previa del formulario de solicitud (ya eres miembro de %{gathering})
-      accepted_title: Te han aceptado en %{gathering}
-      check_email: "Revisa tu aplicación de correo: te hemos enviado un enlace para iniciar sesión."
-      thanks: Gracias por solicitarlo
-      apply: Solicitar
-      confirm_not_robot: "Confirma que no eres un robot"

@@ -1,0 +1,35 @@
+mapplications:
+  _threshold:
+    places_remaining:
+      en:
+        one: "%{count} place remaining"
+        other: "%{count} places remaining"
+      de:
+        one: "%{count} Platz verbleibend"
+        other: "%{count} Plätze verbleibend"
+      es:
+        one: "Queda %{count} plaza"
+        other: "Quedan %{count} plazas"
+      fr:
+        one: "%{count} place restante"
+        other: "%{count} places restantes"
+      pt-PT:
+        one: "%{count} vaga restante"
+        other: "%{count} vagas restantes"
+      sv:
+        one: "%{count} plats kvar"
+        other: "%{count} platser kvar"
+    automatically_accepting:
+      en: Automatically accepting applications with %{threshold} %{vouchers}
+      de: Bewerbungen mit %{threshold} %{vouchers} werden automatisch angenommen
+      es: Aceptando automáticamente las solicitudes con %{threshold} %{vouchers}
+      fr: Acceptation automatique des candidatures avec %{threshold} %{vouchers}
+      pt-PT: A aceitar automaticamente candidaturas com %{threshold} %{vouchers}
+      sv: Godkänner automatiskt ansökningar med %{threshold} %{vouchers}
+    magic_number:
+      en: What do you think the magic number should be?
+      de: Was meinen Sie, wie hoch die magische Zahl sein sollte?
+      es: ¿Cuál crees que debería ser el número mágico?
+      fr: Quel devrait être, selon vous, le nombre magique ?
+      pt-PT: Qual acha que deve ser o número mágico?
+      sv: Vad tycker du att det magiska talet ska vara?

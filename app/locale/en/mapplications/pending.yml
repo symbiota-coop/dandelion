@@ -1,9 +1,0 @@
-en:
-  mapplications:
-    pending:
-      search_applicants: Search applicants
-      details: Details
-      pictures: Pictures
-      view_paused:
-        one: View %{count} paused application
-        other: View %{count} paused applications

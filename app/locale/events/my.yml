@@ -1,0 +1,65 @@
+events:
+  my:
+    upcoming:
+      en: Upcoming
+      de: Bevorstehend
+      es: Próximos
+      fr: À venir
+      pt-PT: Próximos
+      sv: Kommande
+    starred:
+      en: Starred
+      de: Mit Stern
+      es: Con estrella
+      fr: Favoris
+      pt-PT: Favoritos
+      sv: Stjärnmärkta
+    past:
+      en: Past
+      de: Vergangen
+      es: Pasados
+      fr: Passés
+      pt-PT: Passados
+      sv: Tidigare
+    ical_feed:
+      en: iCal feed
+      de: iCal-Feed
+      es: Feed de iCal
+      fr: Flux iCal
+      pt-PT: Feed iCal
+      sv: iCal-flöde
+    no_upcoming:
+      en: No upcoming events
+      de: Keine bevorstehenden Veranstaltungen
+      es: No hay eventos próximos
+      fr: Aucun événement à venir
+      pt-PT: Sem próximos eventos
+      sv: Inga kommande evenemang
+    no_starred:
+      en: No starred upcoming events
+      de: Keine bevorstehenden Veranstaltungen mit Stern
+      es: No hay eventos próximos con estrella
+      fr: Aucun événement à venir en favori
+      pt-PT: Sem próximos eventos favoritos
+      sv: Inga stjärnmärkta kommande evenemang
+    no_past:
+      en: No past events
+      de: Keine vergangenen Veranstaltungen
+      es: No hay eventos pasados
+      fr: Aucun événement passé
+      pt-PT: Sem eventos passados
+      sv: Inga tidigare evenemang
+    give_feedback:
+      en: Give feedback
+      de: Feedback geben
+      es: Dar tu opinión
+      fr: Donner votre avis
+      pt-PT: Dar feedback
+      sv: Ge feedback
+    give_feedback_link:
+      en: Give feedback
+      de: Feedback geben
+      es: Dar tu opinión
+      fr: Donner votre avis
+      pt-PT: Dar feedback
+      sv: Ge feedback

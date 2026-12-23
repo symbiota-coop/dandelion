@@ -1,0 +1,37 @@
+events:
+  events:
+    list_an_event:
+      en: List an event
+      de: Veranstaltung eintragen
+      es: Publicar un evento
+      fr: Publier un événement
+      pt-PT: Listar um evento
+      sv: Lägg upp ett evenemang
+    want_to_list_html:
+      en: Want to list an event? First you'll need to <a href="/o/new">create an organisation</a>
+      de: Möchten Sie eine Veranstaltung eintragen? Dazu müssen Sie zuerst <a href="/o/new">eine Organisation erstellen</a>
+      es: ¿Quieres publicar un evento? Primero tendrás que <a href="/o/new">crear una organización</a>
+      fr: Vous voulez publier un événement ? Vous devez d'abord <a href="/o/new">créer une organisation</a>
+      pt-PT: Quer listar um evento? Primeiro terá de <a href="/o/new">criar uma organização</a>
+      sv: Vill du lägga upp ett evenemang? Först behöver du <a href="/o/new">skapa en organisation</a>
+    create_under:
+      en: Create an event under
+      de: Veranstaltung erstellen unter
+      es: Crear un evento en
+      fr: Créer un événement pour
+      pt-PT: Criar um evento em
+      sv: Skapa ett evenemang under
+    or_create_organisation_html:
+      en: or <a href="/o/new">create a new organisation</a>
+      de: oder <a href="/o/new">eine neue Organisation erstellen</a>
+      es: o <a href="/o/new">crear una nueva organización</a>
+      fr: ou <a href="/o/new">créer une nouvelle organisation</a>
+      pt-PT: ou <a href="/o/new">criar uma nova organização</a>
+      sv: eller <a href="/o/new">skapa en ny organisation</a>
+    view_your_events:
+      en: View your upcoming and past events
+      de: Ihre bevorstehenden und vergangenen Veranstaltungen ansehen
+      es: Ver tus eventos próximos y pasados
+      fr: Voir vos événements à venir et passés
+      pt-PT: Ver os seus próximos eventos e eventos passados
+      sv: Visa dina kommande och tidigare evenemang

@@ -1,0 +1,23 @@
+rpayments:
+  build:
+    return_to:
+      en: payments
+      de: Zahlungen
+      es: pagos
+      fr: paiements
+      pt-PT: pagamentos
+      sv: betalningar
+    add:
+      en: Add payment
+      de: Zahlung hinzufügen
+      es: Añadir pago
+      fr: Ajouter un paiement
+      pt-PT: Adicionar pagamento
+      sv: Lägg till betalning
+    edit:
+      en: Edit payment
+      de: Zahlung bearbeiten
+      es: Editar pago
+      fr: Modifier le paiement
+      pt-PT: Editar pagamento
+      sv: Redigera betalning

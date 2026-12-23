@@ -1,0 +1,30 @@
+events:
+  _my_upcoming:
+    in_time:
+      en: in %{time}
+      de: in %{time}
+      es: en %{time}
+      fr: dans %{time}
+      pt-PT: em %{time}
+      sv: om %{time}
+    see_all:
+      en: See all your events →
+      de: Alle Ihre Veranstaltungen ansehen →
+      es: Ver todos tus eventos →
+      fr: Voir tous vos événements →
+      pt-PT: Ver todos os seus eventos →
+      sv: Se alla dina evenemang →
+    nothing_upcoming_html:
+      en: Nothing upcoming. <a class="browse-events" href="/events">Browse events</a>
+      de: Nichts Bevorstehendes. <a class="browse-events" href="/events">Veranstaltungen durchsuchen</a>
+      es: No hay nada próximo. <a class="browse-events" href="/events">Explorar eventos</a>
+      fr: Rien à venir. <a class="browse-events" href="/events">Parcourir les événements</a>
+      pt-PT: Nada previsto. <a class="browse-events" href="/events">Explorar eventos</a>
+      sv: Inget kommande. <a class="browse-events" href="/events">Bläddra bland evenemang</a>
+    nothing_upcoming_past_html:
+      en: Nothing upcoming. <a class="browse-events" href="/events">Browse events</a> or <a href="/events/my?tab=past">see your past events →</a>
+      de: Nichts Bevorstehendes. <a class="browse-events" href="/events">Veranstaltungen durchsuchen</a> oder <a href="/events/my?tab=past">Ihre vergangenen Veranstaltungen ansehen →</a>
+      es: No hay nada próximo. <a class="browse-events" href="/events">Explorar eventos</a> o <a href="/events/my?tab=past">ver tus eventos pasados →</a>
+      fr: Rien à venir. <a class="browse-events" href="/events">Parcourir les événements</a> ou <a href="/events/my?tab=past">voir vos événements passés →</a>
+      pt-PT: Nada previsto. <a class="browse-events" href="/events">Explorar eventos</a> ou <a href="/events/my?tab=past">ver os seus eventos passados →</a>
+      sv: Inget kommande. <a class="browse-events" href="/events">Bläddra bland evenemang</a> eller <a href="/events/my?tab=past">se dina tidigare evenemang →</a>

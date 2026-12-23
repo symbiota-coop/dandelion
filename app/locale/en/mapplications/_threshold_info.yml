@@ -1,6 +1,0 @@
-en:
-  mapplications:
-    _threshold_info:
-      accepted_upon: Applications are visible to all existing members, and are accepted upon receiving %{threshold} %{vouchers}.
-      democratic: This number is decided democratically by all gathering members.
-      visible: Applications are visible to all existing members.

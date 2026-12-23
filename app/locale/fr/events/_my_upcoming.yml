@@ -1,7 +1,0 @@
-fr:
-  events:
-    _my_upcoming:
-      in_time: dans %{time}
-      see_all: Voir tous vos événements →
-      nothing_upcoming_html: Rien à venir. <a class="browse-events" href="/events">Parcourir les événements</a>
-      nothing_upcoming_past_html: Rien à venir. <a class="browse-events" href="/events">Parcourir les événements</a> ou <a href="/events/my?tab=past">voir vos événements passés →</a>

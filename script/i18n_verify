@@ -2,7 +2,7 @@
 # frozen_string_literal: true
 
 # Checks that moving a template's text to app/locale (AGENTS.md, Translation) left its English as it was: puts each
-# t('key', ...) back as the text app/locale/en has for it, and compares the template with its version at a git ref
+# t('key', ...) back as the English app/locale has for it, and compares the template with its version at a git ref
 # (default HEAD), ignoring whitespace, quotes and HTML escaping. Prints each file's differences and exits 1 if any differ.
 #
 #   script/i18n_verify [--base <ref>] <templates>
@@ -10,10 +10,10 @@
 # A t(...) it can't put back (a plural, or a key that's missing) is listed and counts as a difference: check those by
 # hand, as their tests do.
 
-require 'yaml'
 require 'cgi'
 require 'open3'
 require 'tmpdir'
+require_relative '../lib/locale_files'
 require_relative '../lib/relative_translation_keys'
 
 base = 'HEAD'
@@ -25,22 +25,7 @@ abort 'Usage: script/i18n_verify [--base <ref>] <templates>' if ARGV.empty?
 
 ROOT = File.expand_path('..', __dir__)
 
-PLURAL_KEYS = %w[zero one two few many other].freeze
-
-def plural?(hash) = hash.key?('other') && (hash.keys - PLURAL_KEYS).empty?
-
-def flatten(hash, prefix = nil, out = {})
-  hash.each do |key, value|
-    full = prefix ? "#{prefix}.#{key}" : key.to_s
-    # A plural (one:, other:) is one value, so its key isn't reported missing
-    value.is_a?(Hash) && !plural?(value) ? flatten(value, full, out) : out[full] = value
-  end
-  out
-end
-
-STRINGS = Dir[File.join(ROOT, 'app/locale/en/**/*.yml')].each_with_object({}) do |file, all|
-  flatten(YAML.safe_load_file(file).fetch('en', {}), nil, all)
-end
+STRINGS = LocaleFiles.texts('en')
 
 # The index just past the bracket that closes the one at open
 def closing(source, open)

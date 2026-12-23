@@ -1,6 +1,0 @@
-de:
-  rotas:
-    _progress:
-      filled:
-        one: "%{done}/%{count} Schicht besetzt"
-        other: "%{done}/%{count} Schichten besetzt"

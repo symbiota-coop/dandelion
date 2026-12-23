@@ -1,0 +1,51 @@
+accounts:
+  _nav:
+    edit_profile:
+      en: Edit profile
+      de: Profil bearbeiten
+      es: Editar perfil
+      fr: Modifier le profil
+      pt-PT: Editar perfil
+      sv: Redigera profil
+    subscriptions:
+      en: Subscriptions
+      de: Abonnements
+      es: Suscripciones
+      fr: Abonnements
+      pt-PT: Subscrições
+      sv: Prenumerationer
+    providers:
+      en: Sign in with other services
+      de: Mit anderen Diensten anmelden
+      es: Iniciar sesión con otros servicios
+      fr: Se connecter avec d'autres services
+      pt-PT: Iniciar sessão com outros serviços
+      sv: Logga in med andra tjänster
+    change_email:
+      en: Change email
+      de: E-Mail-Adresse ändern
+      es: Cambiar email
+      fr: Changer d'e-mail
+      pt-PT: Alterar email
+      sv: Ändra e-postadress
+    change_password:
+      en: Change password
+      de: Passwort ändern
+      es: Cambiar contraseña
+      fr: Changer de mot de passe
+      pt-PT: Alterar palavra-passe
+      sv: Ändra lösenord
+    api_keys:
+      en: API keys
+      de: API-Schlüssel
+      es: Claves de API
+      fr: Clés d'API
+      pt-PT: Chaves de API
+      sv: API-nycklar
+    delete_account:
+      en: Delete account
+      de: Konto löschen
+      es: Eliminar cuenta
+      fr: Supprimer le compte
+      pt-PT: Eliminar conta
+      sv: Ta bort konto

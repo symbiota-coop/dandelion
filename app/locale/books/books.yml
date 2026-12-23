@@ -1,0 +1,9 @@
+books:
+  books:
+    lead:
+      en: ! "Books recommended by the Dandelion team \U0001F4D8"
+      de: ! "Vom Dandelion-Team empfohlene Bücher \U0001F4D8"
+      es: ! "Libros recomendados por el equipo de Dandelion \U0001F4D8"
+      fr: ! "Livres recommandés par l'équipe de Dandelion \U0001F4D8"
+      pt-PT: ! "Livros recomendados pela equipa do Dandelion \U0001F4D8"
+      sv: ! "Böcker som Dandelion-teamet rekommenderar \U0001F4D8"

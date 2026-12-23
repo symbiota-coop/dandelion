@@ -1,0 +1,49 @@
+carousels:
+  carousels:
+    create_a_carousel:
+      en: Create a carousel
+      de: Karussell erstellen
+      es: Crear un carrusel
+      fr: Créer un carrousel
+      pt-PT: Criar um carrossel
+      sv: Skapa en karusell
+    duration:
+      en: Duration
+      de: Dauer
+      es: Duración
+      fr: Durée
+      pt-PT: Duração
+      sv: Varaktighet
+    tags:
+      en: Tags
+      de: Tags
+      es: Etiquetas
+      fr: Étiquettes
+      pt-PT: Etiquetas
+      sv: Taggar
+    button:
+      en: Button
+      de: Schaltfläche
+      es: Botón
+      fr: Bouton
+      pt-PT: Botão
+      sv: Knapp
+    weeks:
+      en:
+        one: "%{count} week"
+        other: "%{count} weeks"
+      de:
+        one: "%{count} Woche"
+        other: "%{count} Wochen"
+      es:
+        one: "%{count} semana"
+        other: "%{count} semanas"
+      fr:
+        one: "%{count} semaine"
+        other: "%{count} semaines"
+      pt-PT:
+        one: "%{count} semana"
+        other: "%{count} semanas"
+      sv:
+        one: "%{count} vecka"
+        other: "%{count} veckor"

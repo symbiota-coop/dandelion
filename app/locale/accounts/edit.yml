@@ -1,0 +1,93 @@
+accounts:
+  edit:
+    dietary_requirements_shown:
+      en: "Shown in a gathering only if you choose to share it there"
+      de: "Wird in einer Zusammenkunft nur angezeigt, wenn Sie es dort teilen"
+      es: "Solo se muestra en un encuentro si decides compartirlo allí"
+      fr: "Affiché dans un rassemblement uniquement si vous choisissez de l'y partager"
+      pt-PT: "Só é mostrado num encontro se optar por partilhá-lo lá"
+      sv: "Visas i en sammankomst bara om du väljer att dela det där"
+    signal_phone_hint:
+      en: Enter your phone number with +country code to receive order confirmations via Signal
+      de: Geben Sie Ihre Telefonnummer mit Ländervorwahl (+) ein, um Bestellbestätigungen über Signal zu erhalten
+      es: Introduce tu número de teléfono con el prefijo +país para recibir las confirmaciones de pedido por Signal
+      fr: Saisissez votre numéro de téléphone avec l'indicatif du pays (+) pour recevoir les confirmations de commande via Signal
+      pt-PT: Introduza o seu número de telemóvel com o indicativo do país (+351) para receber confirmações de encomendas através do Signal
+      sv: Ange ditt telefonnummer med +landskod för att få orderbekräftelser via Signal
+    locale_hint:
+      en: Leave blank to use your browser's language
+      de: Leer lassen, um die Sprache Ihres Browsers zu verwenden
+      es: Déjalo en blanco para usar el idioma de tu navegador
+      fr: Laissez vide pour utiliser la langue de votre navigateur
+      pt-PT: Deixe em branco para usar o idioma do seu navegador
+      sv: Lämna tomt för att använda webbläsarens språk
+    thanks_for_interest:
+      en: Thanks for your interest in %{name}!
+      de: Vielen Dank für Ihr Interesse an %{name}!
+      es: ¡Gracias por tu interés en %{name}!
+      fr: Merci de l'intérêt que vous portez à %{name} !
+      pt-PT: Obrigado pelo seu interesse em %{name}!
+      sv: Tack för ditt intresse för %{name}!
+    complete_profile:
+      en: 'Complete your profile to get the most out of Dandelion:'
+      de: 'Vervollständigen Sie Ihr Profil, um Dandelion optimal zu nutzen:'
+      es: 'Completa tu perfil para aprovechar Dandelion al máximo:'
+      fr: 'Complétez votre profil pour profiter pleinement de Dandelion :'
+      pt-PT: 'Complete o seu perfil para tirar o máximo partido do Dandelion:'
+      sv: 'Fyll i din profil för att få ut så mycket som möjligt av Dandelion:'
+    welcome_first_sign_in:
+      en: Welcome! You've just signed in for the first time and activated your Dandelion account.
+      de: Willkommen! Sie haben sich gerade zum ersten Mal angemeldet und Ihr Dandelion-Konto aktiviert.
+      es: ¡Te damos la bienvenida! Acabas de iniciar sesión por primera vez y has activado tu cuenta de Dandelion.
+      fr: Bienvenue ! Vous venez de vous connecter pour la première fois et d'activer votre compte Dandelion.
+      pt-PT: Bem-vindo! Acabou de iniciar sessão pela primeira vez e ativou a sua conta Dandelion.
+      sv: Välkommen! Du har just loggat in för första gången och aktiverat ditt Dandelion-konto.
+    privacy_toggles_html:
+      en: Your privacy is important to us. Choose what you share using the toggles on the right.<br> On this page you can also make your profile private and visible only to you, or delete your account.
+      de: Ihre Privatsphäre ist uns wichtig. Wählen Sie mit den Schaltern rechts, was Sie teilen.<br> Auf dieser Seite können Sie außerdem Ihr Profil privat und nur für Sie sichtbar machen oder Ihr Konto löschen.
+      es: Tu privacidad es importante para nosotros. Elige lo que compartes con los interruptores de la derecha.<br> En esta página también puedes hacer tu perfil privado y visible solo para ti, o eliminar tu cuenta.
+      fr: Votre vie privée est importante pour nous. Choisissez ce que vous partagez à l'aide des interrupteurs à droite.<br> Sur cette page, vous pouvez aussi rendre votre profil privé et visible uniquement par vous, ou supprimer votre compte.
+      pt-PT: A sua privacidade é importante para nós. Escolha o que partilha através dos interruptores à direita.<br> Nesta página também pode tornar o seu perfil privado e visível apenas para si, ou eliminar a sua conta.
+      sv: Din integritet är viktig för oss. Välj vad du delar med reglagen till höger.<br> På den här sidan kan du också göra din profil privat och synlig bara för dig, eller ta bort ditt konto.
+    welcome:
+      en: Welcome to Dandelion!
+      de: Willkommen bei Dandelion!
+      es: ¡Te damos la bienvenida a Dandelion!
+      fr: Bienvenue sur Dandelion !
+      pt-PT: Bem-vindo ao Dandelion!
+      sv: Välkommen till Dandelion!
+    privacy_toggles:
+      en: Your privacy is important to us. Choose what you share using the toggles on the right.
+      de: Ihre Privatsphäre ist uns wichtig. Wählen Sie mit den Schaltern rechts, was Sie teilen.
+      es: Tu privacidad es importante para nosotros. Elige lo que compartes con los interruptores de la derecha.
+      fr: Votre vie privée est importante pour nous. Choisissez ce que vous partagez à l'aide des interrupteurs à droite.
+      pt-PT: A sua privacidade é importante para nós. Escolha o que partilha através dos interruptores à direita.
+      sv: Din integritet är viktig för oss. Välj vad du delar med reglagen till höger.
+    change_email:
+      en: Change email
+      de: E-Mail-Adresse ändern
+      es: Cambiar email
+      fr: Modifier l'e-mail
+      pt-PT: Alterar email
+      sv: Ändra e-postadress
+    resend_confirmation:
+      en: Resend confirmation email
+      de: Bestätigungs-E-Mail erneut senden
+      es: Reenviar email de confirmación
+      fr: Renvoyer l'e-mail de confirmation
+      pt-PT: Reenviar email de confirmação
+      sv: Skicka bekräftelsemejlet igen
+    time_zone:
+      en: 'Your time zone: %{zone} (UTC %{offset})'
+      de: 'Ihre Zeitzone: %{zone} (UTC %{offset})'
+      es: 'Tu zona horaria: %{zone} (UTC %{offset})'
+      fr: 'Votre fuseau horaire : %{zone} (UTC %{offset})'
+      pt-PT: 'O seu fuso horário: %{zone} (UTC %{offset})'
+      sv: 'Din tidszon: %{zone} (UTC %{offset})'
+    save_profile:
+      en: Save profile
+      de: Profil speichern
+      es: Guardar perfil
+      fr: Enregistrer le profil
+      pt-PT: Guardar perfil
+      sv: Spara profil

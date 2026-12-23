@@ -1,0 +1,170 @@
+events:
+  _tickets_table:
+    csv:
+      en: CSV
+      de: CSV
+      es: CSV
+      fr: CSV
+      pt-PT: CSV
+      sv: CSV
+    pdf:
+      en: PDF
+      de: PDF
+      es: PDF
+      fr: PDF
+      pt-PT: PDF
+      sv: PDF
+    ticket_type:
+      en: Ticket type
+      de: Tickettyp
+      es: Tipo de entrada
+      fr: Type de billet
+      pt-PT: Tipo de bilhete
+      sv: Biljettyp
+    ticket_id:
+      en: Ticket ID
+      de: Ticket-ID
+      es: ID de entrada
+      fr: ID du billet
+      pt-PT: ID do bilhete
+      sv: Biljett-ID
+    price:
+      en: Price
+      de: Preis
+      es: Precio
+      fr: Prix
+      pt-PT: Preço
+      sv: Pris
+    created_at:
+      en: Created at
+      de: Erstellt am
+      es: Creada el
+      fr: Créé le
+      pt-PT: Criado em
+      sv: Skapad
+    deleted_at:
+      en: Deleted at
+      de: Gelöscht am
+      es: Eliminada el
+      fr: Supprimé le
+      pt-PT: Eliminado em
+      sv: Borttagen
+    checked_in:
+      en: Checked in
+      de: Eingecheckt
+      es: Check-in hecho
+      fr: Enregistré
+      pt-PT: Check-in feito
+      sv: Incheckad
+    feedback_request_skipped:
+      en: Feedback email off
+      de: Feedback-E-Mail aus
+      es: Correo de opiniones desactivado
+      fr: "E-mail d'avis désactivé"
+      pt-PT: Email de feedback desativado
+      sv: Feedbackmejl avstängt
+    skip_feedback_request:
+      en: "Don't send feedback email"
+      de: Keine Feedback-E-Mail senden
+      es: No enviar correo de opiniones
+      fr: "Ne pas envoyer l'e-mail d'avis"
+      pt-PT: Não enviar email de feedback
+      sv: Skicka inte feedbackmejl
+    send_feedback_request:
+      en: Send feedback email after all
+      de: Feedback-E-Mail doch senden
+      es: Enviar correo de opiniones de nuevo
+      fr: "Envoyer l'e-mail d'avis finalement"
+      pt-PT: Voltar a enviar email de feedback
+      sv: Skicka feedbackmejl ändå
+    resend_feedback_confirm:
+      en: Resend the feedback email to all eligible attendees?
+      de: Feedback-E-Mail erneut an alle berechtigten Teilnehmenden senden?
+      es: ¿Reenviar el email de opiniones a todos los asistentes que cumplan los requisitos?
+      fr: Renvoyer l'e-mail de demande d'avis à tous les participants éligibles ?
+      pt-PT: Reenviar o email de feedback a todos os participantes elegíveis?
+      sv: Skicka feedbackmejlet igen till alla berättigade deltagare?
+    send_feedback_confirm:
+      en: Send the feedback email to all eligible attendees?
+      de: Feedback-E-Mail an alle berechtigten Teilnehmenden senden?
+      es: ¿Enviar el email de opiniones a todos los asistentes que cumplan los requisitos?
+      fr: Envoyer l'e-mail de demande d'avis à tous les participants éligibles ?
+      pt-PT: Enviar o email de feedback a todos os participantes elegíveis?
+      sv: Skicka feedbackmejlet till alla berättigade deltagare?
+    actions:
+      en: Actions
+      de: Aktionen
+      es: Acciones
+      fr: Actions
+      pt-PT: Ações
+      sv: Åtgärder
+    timed_out:
+      en: Timed out
+      de: Zeitüberschreitung
+      es: Caducada
+      fr: Expiré
+      pt-PT: Expirado
+      sv: Tiden gick ut
+    restore:
+      en: Restore
+      de: Wiederherstellen
+      es: Restaurar
+      fr: Restaurer
+      pt-PT: Restaurar
+      sv: Återställ
+    link_to_order_confirmation:
+      en: Link to order confirmation
+      de: Link zur Bestellbestätigung
+      es: Enlace a la confirmación del pedido
+      fr: Lien vers la confirmation de commande
+      pt-PT: Ligação para a confirmação da encomenda
+      sv: Länk till orderbekräftelsen
+    resend_order_confirmation:
+      en: Resend order confirmation
+      de: Bestellbestätigung erneut senden
+      es: Reenviar la confirmación del pedido
+      fr: Renvoyer la confirmation de commande
+      pt-PT: Reenviar confirmação da encomenda
+      sv: Skicka orderbekräftelsen igen
+    resend_single_ticket:
+      en: Resend single ticket
+      de: Einzelnes Ticket erneut senden
+      es: Reenviar una sola entrada
+      fr: Renvoyer un seul billet
+      pt-PT: Reenviar bilhete individual
+      sv: Skicka enskild biljett igen
+    change_name_or_email:
+      en: Change name or email
+      de: Namen oder E-Mail-Adresse ändern
+      es: Cambiar nombre o email
+      fr: Modifier le nom ou l'e-mail
+      pt-PT: Alterar nome ou email
+      sv: Ändra namn eller e-postadress
+    remove_and_refund_ticket:
+      en: Remove and refund ticket
+      de: Ticket entfernen und erstatten
+      es: Quitar y reembolsar la entrada
+      fr: Retirer et rembourser le billet
+      pt-PT: Remover e reembolsar bilhete
+      sv: Ta bort och återbetala biljett
+    remove_ticket:
+      en: Remove ticket
+      de: Ticket entfernen
+      es: Quitar la entrada
+      fr: Retirer le billet
+      pt-PT: Remover bilhete
+      sv: Ta bort biljett
+    remove_and_refund_order:
+      en: Remove and refund order
+      de: Bestellung entfernen und erstatten
+      es: Quitar y reembolsar el pedido
+      fr: Retirer et rembourser la commande
+      pt-PT: Remover e reembolsar encomenda
+      sv: Ta bort och återbetala beställning
+    remove_order:
+      en: Remove order
+      de: Bestellung entfernen
+      es: Quitar el pedido
+      fr: Retirer la commande
+      pt-PT: Remover encomenda
+      sv: Ta bort beställning

@@ -1,0 +1,96 @@
+mapplications:
+  _verdicts:
+    propose:
+      en: Propose
+      de: Vorschlagen
+      es: Proponer
+      fr: Proposer
+      pt-PT: Propor
+      sv: Föreslå
+    unpropose:
+      en: Unpropose
+      de: Vorschlag zurückziehen
+      es: Retirar propuesta
+      fr: Retirer ma proposition
+      pt-PT: Retirar proposta
+      sv: Dra tillbaka förslag
+    support:
+      en: Support
+      de: Unterstützen
+      es: Apoyar
+      fr: Soutenir
+      pt-PT: Apoiar
+      sv: Stöd
+    unsupport:
+      en: Unsupport
+      de: Unterstützung zurückziehen
+      es: Retirar apoyo
+      fr: Retirer mon soutien
+      pt-PT: Retirar apoio
+      sv: Dra tillbaka stöd
+    proposers_count:
+      en:
+        one: "%{count} proposer"
+        other: "%{count} proposers"
+      de:
+        one: "%{count} Vorschlagende(r)"
+        other: "%{count} Vorschlagende"
+      es:
+        one: "%{count} proponente"
+        other: "%{count} proponentes"
+      fr:
+        one: "%{count} proposant"
+        other: "%{count} proposants"
+      pt-PT:
+        one: "%{count} proponente"
+        other: "%{count} proponentes"
+      sv:
+        one: "%{count} förslagsställare"
+        other: "%{count} förslagsställare"
+    supporters_count:
+      en:
+        one: "%{count} supporter"
+        other: "%{count} supporters"
+      de:
+        one: "%{count} Unterstützende(r)"
+        other: "%{count} Unterstützende"
+      es:
+        one: "%{count} apoyo"
+        other: "%{count} apoyos"
+      fr:
+        one: "%{count} soutien"
+        other: "%{count} soutiens"
+      pt-PT:
+        one: "%{count} apoiante"
+        other: "%{count} apoiantes"
+      sv:
+        one: "%{count} stödjare"
+        other: "%{count} stödjare"
+    proposers_accepted_in:
+      en: Proposers accepted in %{time}
+      de: Vorschlagende wurden in %{time} angenommen
+      es: Proponentes aceptados en %{time}
+      fr: Proposants acceptés en %{time}
+      pt-PT: Proponentes aceites em %{time}
+      sv: Förslagsställare godkändes på %{time}
+    explain_required:
+      en: Explain your decision (required)
+      de: Begründen Sie Ihre Entscheidung (erforderlich)
+      es: Explica tu decisión (obligatorio)
+      fr: Expliquez votre décision (obligatoire)
+      pt-PT: Explique a sua decisão (obrigatório)
+      sv: Förklara ditt beslut (obligatoriskt)
+    explain_optional:
+      en: Explain your decision (optional)
+      de: Begründen Sie Ihre Entscheidung (optional)
+      es: Explica tu decisión (opcional)
+      fr: Expliquez votre décision (facultatif)
+      pt-PT: Explique a sua decisão (opcional)
+      sv: Förklara ditt beslut (valfritt)
+    submit:
+      en: Submit
+      de: Absenden
+      es: Enviar
+      fr: Valider
+      pt-PT: Enviar
+      sv: Skicka

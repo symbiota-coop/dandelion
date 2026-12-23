@@ -1,0 +1,16 @@
+organisations:
+  organisation:
+    latest_newsletters:
+      en: Latest newsletters
+      de: Neueste Newsletter
+      es: Últimas newsletters
+      fr: Dernières newsletters
+      pt-PT: Últimas newsletters
+      sv: Senaste nyhetsbreven
+    feedback:
+      en: Feedback on %{name} events
+      de: Feedback zu Veranstaltungen von %{name}
+      es: Opiniones sobre los eventos de %{name}
+      fr: Avis sur les événements de %{name}
+      pt-PT: Feedback sobre os eventos de %{name}
+      sv: Feedback på evenemang av %{name}

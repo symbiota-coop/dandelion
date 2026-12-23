@@ -1,6 +1,0 @@
-pt-PT:
-  events:
-    ticket_type_waitlists:
-      search_waitlists: Pesquisar listas de espera de tipos de bilhete
-      ticket_type: Tipo de bilhete
-      joined: Entrou em

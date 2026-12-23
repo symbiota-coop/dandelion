@@ -1,4 +1,0 @@
-sv:
-  activity_applications:
-    _set_status:
-      statused: av %{name} den %{date}

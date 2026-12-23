@@ -1,0 +1,23 @@
+accounts:
+  _minimal_subscribe:
+    location:
+      en: Location (postcode works best)
+      de: Ort (Postleitzahl funktioniert am besten)
+      es: Ubicación (funciona mejor con el código postal)
+      fr: Lieu (le code postal fonctionne le mieux)
+      pt-PT: Localização (o código postal funciona melhor)
+      sv: Plats (postnummer fungerar bäst)
+    subscribe:
+      en: Subscribe
+      de: Abonnieren
+      es: Suscribirse
+      fr: S'abonner
+      pt-PT: Subscrever
+      sv: Prenumerera
+    confirm_not_robot:
+      en: "Please confirm you are not a robot"
+      de: "Bitte bestätigen Sie, dass Sie kein Roboter sind"
+      es: "Confirma que no eres un robot"
+      fr: "Veuillez confirmer que vous n'êtes pas un robot"
+      pt-PT: "Confirme que não é um robô"
+      sv: "Bekräfta att du inte är en robot"

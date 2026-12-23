@@ -1,9 +1,0 @@
-pt-PT:
-  organisations:
-    payments:
-      _gocardless:
-        title: GoCardless
-        access_token_html: Aceda a <code>Developers</code> &gt; <code>Create</code> &gt; <code>Access token</code> e crie um token de acesso com <code>Read-write access</code>
-        webhook_html: 'Aceda a <code>Developers</code> &gt; <code>Create</code> &gt; <code>Webhook endpoint</code> e adicione <span class="underline-dotted">%{url}</span>'
-        secret_html: (Recomendamos deixar <code>Secret (optional)</code> em branco e depois copiar o segredo gerado automaticamente no ecrã seguinte)
-        sync_failed: "A última sincronização do GoCardless falhou: %{error}"

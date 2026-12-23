@@ -13,6 +13,7 @@ require 'yaml'
 require 'rubocop'
 require 'erb_lint/all'
 require_relative '../lib/doc_claims'
+require_relative '../lib/locale_files'
 require_relative '../lib/relative_translation_keys'
 require_relative '../lib/route_marks'
 require_relative '../lib/translation'
@@ -313,11 +314,10 @@ class LintTest < Minitest::Test
 
   # What confirm.js asks when a destroy link has no question of its own. One written for a link says what will happen
   def test_confirmations_ask_a_real_question
-    generic = YAML.safe_load_file(File.join(ROOT, 'app/locale/en/js.yml')).dig('en', 'js', 'confirm', 'are_you_sure')
-    refute_nil generic
-    files = Dir[File.join(ROOT, 'app/locale/en/**/*.yml')].reject { |file| file.end_with?('/js.yml') }
-    vague = files.select { |file| File.read(file, encoding: 'UTF-8').match?(/: ["']?#{Regexp.escape(generic)}["']?\s*$/) }
-    assert_empty vague.map { |file| file.delete_prefix("#{ROOT}/") }, 'Ask a question with the consequence in it (Delete this option?), or leave data-confirm off a destroy link'
+    english = LocaleFiles.texts('en')
+    generic = english.fetch('js.confirm.are_you_sure')
+    vague = english.select { |key, text| text == generic && !key.start_with?('js.') }.keys
+    assert_empty vague, 'Ask a question with the consequence in it (Delete this option?), or leave data-confirm off a destroy link'
   end
 
   def test_jquery_requests
@@ -553,22 +553,17 @@ class LintTest < Minitest::Test
     offenders = Dir[File.join(ROOT, 'models/**/*.rb')].flat_map do |file|
       File.read(file, encoding: 'UTF-8').scan(/^\s*def (?:self\.)?(human_attribute_name|\w*_?hints|\w+_human_attribute_names)\b/).flatten.map { |name| "#{file.delete_prefix("#{ROOT}/")}: #{name}" }
     end
-    assert_empty offenders, 'Put field labels in app/locale/*/mongoid.yml (mongoid.attributes.<model>.<field>) and hints in hints.yml ' \
+    assert_empty offenders, 'Put field labels in app/locale/mongoid.yml (mongoid.attributes.<model>.<field>) and hints in hints.yml ' \
                             '(hints.<model>.<field>); a hint built from values in code goes in the model\'s computed_hint(field)'
   end
 
-  # A validation message that's said once in app/locale/*/errors.yml (errors.messages, or a model's under
+  # A validation message that's said once in app/locale/errors.yml (errors.messages, or a model's under
   # mongoid.errors.models) is added by its name, errors.add(:capacity, :negative), not copied into a key of its own
   def test_validation_messages_shared
-    errors = YAML.safe_load_file(File.join(ROOT, 'app/locale/en/errors.yml')).fetch('en')
+    errors = LocaleFiles.read(File.join(LocaleFiles::ROOT, 'errors.yml')).fetch('en')
     shared = errors.dig('errors', 'messages').to_h { |name, text| [text, ":#{name}"] }
     errors.dig('mongoid', 'errors', 'models').each { |model, messages| messages.each { |name, text| shared[text] ||= ":#{name} (#{model})" if text.is_a?(String) } }
-    english = Dir[File.join(ROOT, 'app/locale/en/**/*.yml')].each_with_object({}) do |file, all|
-      flatten = lambda do |hash, prefix|
-        hash.each { |key, value| value.is_a?(Hash) ? flatten.(value, "#{prefix}#{key}.") : all["#{prefix}#{key}"] = value }
-      end
-      flatten.(YAML.safe_load_file(file).fetch('en'), '')
-    end
+    english = LocaleFiles.texts('en')
     offenders = Dir[File.join(ROOT, '{app,models,lib}/**/*.rb')].flat_map do |file|
       File.read(file, encoding: 'UTF-8').scan(/errors\.add\([^,]+, I18n\.t\('([\w.]+)'/).flatten.filter_map do |key|
         "#{file.delete_prefix("#{ROOT}/")}: #{key} is #{shared[english[key]]}" if shared.key?(english[key])
@@ -602,17 +597,11 @@ class LintTest < Minitest::Test
   # Keys a page builds from a name (t("...columns.#{column}")), so they can't be common.<label>
   COMMON_LABEL_EXCEPTIONS = /\A(helpers\.(events|gatherings)_helper\.columns\.|js\.|lib\.form_builder\.things\.)/
 
-  # app/locale/*/common.yml holds short labels that need no context (Search, Close, Events): a key whose text is one
+  # app/locale/common.yml holds short labels that need no context (Search, Close, Events): a key whose text is one
   # of them in every language uses common.<label> instead. Where a language words it differently, its context
   # differs, so it keeps a key of its own (AGENTS.md, Translation)
   def test_common_labels
-    flatten = lambda do |hash, prefix, out|
-      hash.each { |key, value| value.is_a?(Hash) && !value.key?('other') ? flatten.(value, "#{prefix}#{key}.", out) : out["#{prefix}#{key}"] = value }
-      out
-    end
-    languages = Translation::LOCALES.keys.to_h do |locale|
-      [locale, Dir[File.join(ROOT, "app/locale/#{locale}/**/*.yml")].each_with_object({}) { |file, all| flatten.(YAML.safe_load_file(file).fetch(locale), '', all) }]
-    end
+    languages = Translation::LOCALES.keys.to_h { |locale| [locale, LocaleFiles.texts(locale)] }
     common = languages['en'].select { |key, _| key.start_with?('common.') }.keys
     long = common.reject { |key| languages['en'][key].is_a?(String) && languages['en'][key].split.size <= 3 && !languages['en'][key].match?(/[%<]/) }
     assert_empty long, 'common.yml is for short labels (three words at most, no values or HTML): give a sentence a key of its own'
@@ -625,54 +614,63 @@ class LintTest < Minitest::Test
     assert_empty duplicates, 'These keys say what a common label says, in every language: use t(\'common.<label>\') instead'
   end
 
-  # app/locale/<locale> mirrors app/views: a template's keys are in the file at its path (events/show.erb's in
-  # events/show.yml, contact.erb's in root/contact.yml), and nothing else is, so it's plain where a key lives, and a
-  # template moved or deleted leaves no file behind. Keys that aren't a template's (models, js, common...) are in one
-  # file each, named for them (AGENTS.md, Translation)
+  # app/locale mirrors app/views: a template's keys are in the file at its path (events/_nav.erb's in events/_nav.yml,
+  # contact.erb's in root/contact.yml), and nothing else is, so it's plain where a key lives, and a template moved or
+  # deleted leaves no file behind. Keys that aren't a template's (models, js, common...) are in one file each, named for
+  # them (AGENTS.md, Translation)
   def test_locale_files_mirror_views
     views = File.join(ROOT, 'app/views')
-    view_namespace = ->(name) { name == 'root' || File.directory?(File.join(views, name)) }
-    problems = Translation::LOCALES.keys.flat_map do |locale|
-      folder = File.join(ROOT, 'app/locale', locale)
-      Dir[File.join(folder, '**/*.yml')].filter_map do |file|
-        relative = file.delete_prefix("#{folder}/").delete_suffix('.yml')
-        data = YAML.safe_load_file(file).fetch(locale)
-        if relative.include?('/')
-          parts = relative.split('/')
-          template = File.join(views, *(parts.first == 'root' ? parts.drop(1) : parts)) + '.erb'
-          chain = parts.reduce([data]) { |nodes, part| nodes.last.is_a?(Hash) && nodes.last.keys == [part] ? nodes + [nodes.last[part]] : (break nil) }
-          if !File.exist?(template)
-            "#{locale}/#{relative}.yml: app/views has no #{template.delete_prefix("#{views}/")}"
-          elsif !chain&.last.is_a?(Hash)
-            "#{locale}/#{relative}.yml: must hold only #{parts.join('.')}"
-          end
-        elsif relative.match?(/_\d+[a-z]?\z/)
-          "#{locale}/#{relative}.yml: one file per namespace, not numbered parts"
-        elsif (namespaces = data.keys.select(&view_namespace)).any?
-          "#{locale}/#{relative}.yml: #{namespaces.join(', ')} go in a file per template (#{namespaces.first}/<template>.yml)"
+    problems = LocaleFiles.paths.filter_map do |file|
+      relative = file.delete_prefix("#{LocaleFiles::ROOT}/").delete_suffix('.yml')
+      data = YAML.safe_load_file(file)
+      if relative.include?('/')
+        parts = relative.split('/')
+        template = File.join(views, *(parts.first == 'root' ? parts.drop(1) : parts)) + '.erb'
+        chain = parts.reduce([data]) { |nodes, part| nodes.last.is_a?(Hash) && nodes.last.keys == [part] ? nodes + [nodes.last[part]] : (break nil) }
+        if !File.exist?(template)
+          "#{relative}.yml: app/views has no #{template.delete_prefix("#{views}/")}"
+        elsif !chain&.last.is_a?(Hash)
+          "#{relative}.yml: must hold only #{parts.join('.')}"
         end
+      elsif relative.match?(/_\d+[a-z]?\z/)
+        "#{relative}.yml: one file per namespace, not numbered parts"
+      elsif (namespaces = data.keys.select { |name| name == 'root' || File.directory?(File.join(views, name)) }).any?
+        "#{relative}.yml: #{namespaces.join(', ')} go in a file per template (#{namespaces.first}/<template>.yml)"
       end
     end
-    assert_empty problems, 'app/locale/<locale> mirrors app/views, a file per template'
+    assert_empty problems, 'app/locale mirrors app/views, a file per template'
+  end
+
+  # A file's keys each hold their text by language, which I18n is given with the language at the top
+  def test_locale_files_by_language
+    data = { 'events' => { 'show' => { 'title' => { 'en' => 'Hi', 'pt-PT' => 'Olá' }, 'left' => { 'en' => { 'one' => '1', 'other' => '2' } } } } }
+    assert_equal({ 'en' => { 'events' => { 'show' => { 'title' => 'Hi', 'left' => { 'one' => '1', 'other' => '2' } } } },
+                   'pt-PT' => { 'events' => { 'show' => { 'title' => 'Olá' } } } }, LocaleFiles.by_language(data, 'x.yml'))
+    {
+      { 'events' => { 'title' => 'Hi' } } => /events\.title must have its text under each language/,
+      { 'events' => { 'title' => nil } } => /events\.title must have/,
+      { 'events' => { 'title' => { 'en' => 'Hi', 'dd' => 'Hallo' } } } => /events\.title has dd beside its languages/
+    }.each { |bad, message| assert_match message, assert_raises(LocaleFiles::Error) { LocaleFiles.by_language(bad, 'x.yml') }.message }
+
+    # In the order of Translation::LOCALES, so they're easy to compare
+    unordered = lambda do |value, key|
+      next [] unless value.is_a?(Hash)
+
+      languages = value.keys & Translation::LOCALES.keys
+      languages.any? ? (languages == Translation::LOCALES.keys & languages ? [] : [key]) : value.flat_map { |name, inner| unordered.(inner, "#{key}.#{name}") }
+    end
+    offenders = LocaleFiles.paths.flat_map { |file| unordered.(YAML.safe_load_file(file), file.delete_prefix("#{LocaleFiles::ROOT}/")) }
+    assert_empty offenders, "List a key's languages in the order #{Translation::LOCALES.keys.join(', ')}"
   end
 
   # A key missing from app/locale raises only when its page renders (and in production shows the key), so a mistyped
   # key in a branch no test takes would go unnoticed: every literal key the code passes to t or I18n.t must exist, and
   # every one JavaScript passes to its t, under js (AGENTS.md, Translation)
   def test_translation_keys_exist
-    plural = ->(hash) { hash.key?('other') && (hash.keys - %w[zero one two few many other]).empty? }
-    flatten = lambda do |hash, prefix, out|
-      hash.each do |key, value|
-        full = prefix ? "#{prefix}.#{key}" : key.to_s
-        out[full] = value
-        flatten.(value, full, out) if value.is_a?(Hash) && !plural.(value)
-      end
-      out
-    end
-    keys = Dir[File.join(ROOT, 'app/locale/en/**/*.yml')].each_with_object({}) do |file, all|
-      flatten.(YAML.safe_load_file(file).fetch('en'), nil, all)
-    end
-    known = ->(key) { keys.key?(key) }
+    keys = LocaleFiles.texts('en').keys
+    # A key above others counts too, as t gives its hash
+    keys = keys.flat_map { |key| key.split('.').each_index.map { |i| key.split('.')[0..i].join('.') } }.to_set
+    known = ->(key) { keys.include?(key) }
     missing = []
     # A template's relative keys (t('.title')) as it compiles them (RelativeTranslationKeys)
     Dir[File.join(ROOT, '{app,models,lib}/**/*.{rb,erb}')].each do |file|
@@ -685,28 +683,14 @@ class LintTest < Minitest::Test
         missing << "#{file.delete_prefix("#{ROOT}/")}: js.#{Regexp.last_match(2)}" unless known.("js.#{Regexp.last_match(2)}")
       end
     end
-    assert_empty missing, 'Add these keys to app/locale/en, or fix the key'
+    assert_empty missing, 'Add these keys to app/locale, or fix the key'
   end
 
-  # Every language in app/locale has every English key (Translation::LOCALES), with no %{values} English lacks, the same %recipient.x%
+  # Every key in app/locale has its text in every language (Translation::LOCALES), with no %{values} English lacks, the same %recipient.x%
   # variables, HTML tags and plural forms, and no keys English lacks but the frameworks' own (dates, numbers, errors,
   # Mongoid's field labels, will_paginate's), which English takes from the gems
   def test_translations_complete
-    plural = ->(value) { value.is_a?(Hash) && value.key?('other') && (value.keys - %w[zero one two few many other]).empty? }
-    flatten = lambda do |hash, prefix, out|
-      hash.each do |key, value|
-        full = prefix ? "#{prefix}.#{key}" : key.to_s
-        value.is_a?(Hash) && !plural.(value) ? flatten.(value, full, out) : out[full] = value
-      end
-      out
-    end
-    load_locale = lambda do |locale|
-      Dir[File.join(ROOT, "app/locale/#{locale}/**/*.yml")].each_with_object({}) do |file, all|
-        data = YAML.safe_load_file(file)
-        assert_equal [locale], data.keys, "#{file.delete_prefix("#{ROOT}/")} must have #{locale} as its one top key"
-        flatten.(data.fetch(locale), nil, all)
-      end
-    end
+    plural = LocaleFiles.method(:plural?)
     tokens = lambda do |text|
       text = text.to_s
       [text.scan(/%\{\w+\}/).uniq.sort, text.scan(/%recipient\.\w+%/).sort, text.scan(%r{</?([a-z][a-z0-9]*)}i).flatten.map(&:downcase).sort]
@@ -718,7 +702,7 @@ class LintTest < Minitest::Test
       (theirs[0] - ours[0]).empty? && ours[1..] == theirs[1..]
     end
     framework = /\A(date|time|datetime|number|errors|support|mongoid|will_paginate|models\.errors\.template)(\.|\z)/
-    english = load_locale.('en')
+    english = LocaleFiles.texts('en')
     # t escapes a key's text unless it ends _html, and in an email, escaped text goes through EmailHelper.untrusted,
     # which disables every Mailgun variable but the public ones: a sign in code would arrive as %recipient.token%
     # (f991ae3a). Every language has English's variables (below), so English is the one to check
@@ -727,10 +711,8 @@ class LintTest < Minitest::Test
       (value.is_a?(Hash) ? value.values : [value]).flat_map { |text| text.to_s.scan(/%recipient\.(\w+)%/).flatten - public }.uniq.map { |name| "#{key}: %recipient.#{name}%" }
     end
     assert_empty disabled, 'A key with a %recipient.x% variable that isn\'t public (EmailHelper::PUBLIC_RECIPIENT_VARIABLES) must end _html, or t escapes it and the email shows it as text'
-    locales = Dir[File.join(ROOT, 'app/locale/*/')].map { |dir| File.basename(dir) } - ['en']
-    assert_equal Translation::LOCALES.keys.sort, (locales + ['en']).sort, 'app/locale has a folder for each of Translation::LOCALES'
-    locales.each do |locale|
-      theirs = load_locale.(locale)
+    (Translation::LOCALES.keys - ['en']).each do |locale|
+      theirs = LocaleFiles.texts(locale)
       problems = []
       english.each do |key, value|
         translation = theirs[key]
@@ -745,7 +727,7 @@ class LintTest < Minitest::Test
         end
       end
       (theirs.keys - english.keys).grep_v(framework).each { |key| problems << "#{key}: not in English" }
-      assert_empty problems, "app/locale/#{locale} must have every key of app/locale/en, with the same values, tags and plural forms"
+      assert_empty problems, "Every key in app/locale must have #{locale}, with English's values, tags and plural forms"
     end
   end
 

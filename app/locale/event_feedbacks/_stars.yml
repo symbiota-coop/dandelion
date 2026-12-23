@@ -1,0 +1,9 @@
+event_feedbacks:
+  _stars:
+    out_of_5:
+      en: "%{rating} out of 5"
+      de: "%{rating} von 5"
+      es: "%{rating} de 5"
+      fr: "%{rating} sur 5"
+      pt-PT: "%{rating} em 5"
+      sv: "%{rating} av 5"

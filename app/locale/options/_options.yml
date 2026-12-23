@@ -1,0 +1,119 @@
+options:
+  _options:
+    option:
+      en: Option
+      de: Option
+      es: Opción
+      fr: Option
+      pt-PT: Opção
+      sv: Alternativ
+    cost:
+      en: Cost
+      de: Kosten
+      es: Coste
+      fr: Coût
+      pt-PT: Custo
+      sv: Kostnad
+    places:
+      en: Places
+      de: Plätze
+      es: Plazas
+      fr: Places
+      pt-PT: Lugares
+      sv: Platser
+    people:
+      en: People
+      de: Personen
+      es: Personas
+      fr: Personnes
+      pt-PT: Pessoas
+      sv: Personer
+    total:
+      en: "%{amount} total"
+      de: "%{amount} insgesamt"
+      es: "%{amount} en total"
+      fr: "%{amount} au total"
+      pt-PT: "%{amount} no total"
+      sv: "totalt %{amount}"
+    currently:
+      en: "(currently %{amount}/person)"
+      de: "(derzeit %{amount}/Person)"
+      es: "(actualmente %{amount}/persona)"
+      fr: "(actuellement %{amount}/personne)"
+      pt-PT: "(atualmente %{amount}/pessoa)"
+      sv: "(just nu %{amount}/person)"
+    per_person:
+      en: "%{amount}/person"
+      de: "%{amount}/Person"
+      es: "%{amount}/persona"
+      fr: "%{amount}/personne"
+      pt-PT: "%{amount}/pessoa"
+      sv: "%{amount}/person"
+    full:
+      en: Full
+      de: Voll
+      es: Completa
+      fr: Complet
+      pt-PT: Cheia
+      sv: Fullt
+    available:
+      en: Available
+      de: Verfügbar
+      es: Disponible
+      fr: Disponible
+      pt-PT: Disponível
+      sv: Tillgängligt
+    leave:
+      en: Leave
+      de: Verlassen
+      es: Salir
+      fr: Quitter
+      pt-PT: Sair
+      sv: Lämna
+    by_invitation:
+      en: By invitation
+      de: Auf Einladung
+      es: Por invitación
+      fr: Sur invitation
+      pt-PT: Por convite
+      sv: Med inbjudan
+    join:
+      en: Join
+      de: Beitreten
+      es: Unirse
+      fr: Rejoindre
+      pt-PT: Juntar-se
+      sv: Gå med
+    people_count:
+      en:
+        one: "%{count} person"
+        other: "%{count} people"
+      de:
+        one: "%{count} Person"
+        other: "%{count} Personen"
+      es:
+        one: "%{count} persona"
+        other: "%{count} personas"
+      fr:
+        one: "%{count} personne"
+        other: "%{count} personnes"
+      pt-PT:
+        one: "%{count} pessoa"
+        other: "%{count} pessoas"
+      sv:
+        one: "%{count} person"
+        other: "%{count} personer"
+    leave_confirm:
+      en: Leave %{name}?
+      de: "%{name} verlassen?"
+      es: ¿Salir de %{name}?
+      fr: Quitter %{name} ?
+      pt-PT: Sair de %{name}?
+      sv: Lämna %{name}?
+    remove_confirm:
+      en: Remove this person from %{name}?
+      de: Diese Person aus %{name} entfernen?
+      es: ¿Quitar a esta persona de %{name}?
+      fr: Retirer cette personne de %{name} ?
+      pt-PT: Remover esta pessoa de %{name}?
+      sv: Ta bort den här personen från %{name}?

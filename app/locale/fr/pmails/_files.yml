@@ -1,6 +1,0 @@
-fr:
-  pmails:
-    _files:
-      search_files: Rechercher des fichiers
-      upload: Importer
-      files_title: "Fichiers de %{name}"

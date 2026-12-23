@@ -1,5 +1,0 @@
-fr:
-  private_sessions:
-    private_session:
-      private_sessions: séances privées
-      with_html: avec <a class="text-reset" href="%{path}">%{name}</a>

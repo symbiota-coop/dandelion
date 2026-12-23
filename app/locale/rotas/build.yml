@@ -1,0 +1,23 @@
+rotas:
+  build:
+    return_to_shifts:
+      en: shifts
+      de: Schichten
+      es: turnos
+      fr: créneaux
+      pt-PT: turnos
+      sv: pass
+    return_to_rota:
+      en: rota
+      de: Dienstplan
+      es: cuadrante
+      fr: planning
+      pt-PT: escala
+      sv: schema
+    create:
+      en: Create a rota
+      de: Einen Dienstplan erstellen
+      es: Crear un cuadrante
+      fr: Créer un planning
+      pt-PT: Criar uma escala
+      sv: Skapa ett schema

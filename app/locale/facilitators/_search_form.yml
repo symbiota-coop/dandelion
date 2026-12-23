@@ -1,0 +1,16 @@
+facilitators:
+  _search_form:
+    search_facilitators:
+      en: Search facilitators
+      de: Facilitators suchen
+      es: Buscar facilitadores
+      fr: Rechercher des animateurs
+      pt-PT: Pesquisar facilitadores
+      sv: Sök facilitatorer
+    near:
+      en: near
+      de: in der Nähe von
+      es: cerca de
+      fr: près de
+      pt-PT: perto de
+      sv: nära

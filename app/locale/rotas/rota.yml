@@ -1,0 +1,44 @@
+rotas:
+  rota:
+    add_someone:
+      en: Add someone to a shift
+      de: Jemanden einer Schicht hinzufügen
+      es: Añadir a alguien a un turno
+      fr: Ajouter quelqu'un à un créneau
+      pt-PT: Adicionar alguém a um turno
+      sv: Lägg till någon i ett pass
+    edit:
+      en: Edit rota
+      de: Dienstplan bearbeiten
+      es: Editar cuadrante
+      fr: Modifier le planning
+      pt-PT: Editar escala
+      sv: Redigera schema
+    reorder:
+      en: Reorder
+      de: Neu anordnen
+      es: Reordenar
+      fr: Réorganiser
+      pt-PT: Reordenar
+      sv: Ändra ordning
+    export_csv:
+      en: Export as CSV
+      de: Als CSV exportieren
+      es: Exportar como CSV
+      fr: Exporter en CSV
+      pt-PT: Exportar como CSV
+      sv: Exportera som CSV
+    roles:
+      en: Roles
+      de: Rollen
+      es: Roles
+      fr: Rôles
+      pt-PT: Funções
+      sv: Roller
+    slots:
+      en: Slots
+      de: Zeitfenster
+      es: Huecos
+      fr: Places
+      pt-PT: Horários
+      sv: Tidsluckor

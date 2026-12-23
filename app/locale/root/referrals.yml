@@ -1,0 +1,51 @@
+root:
+  referrals:
+    copied:
+      en: "Copied!"
+      de: "Kopiert!"
+      es: "¡Copiado!"
+      fr: "Copié  !"
+      pt-PT: "Copiado!"
+      sv: "Kopierat!"
+    title:
+      en: Referral rewards
+      de: Empfehlungsprämien
+      es: Recompensas por recomendación
+      fr: Récompenses de parrainage
+      pt-PT: Recompensas por recomendação
+      sv: Belöningar för värvning
+    intro:
+      en: We'll reward you for getting organisations to start using Dandelion!
+      de: Wir belohnen Sie dafür, dass Organisationen mit Dandelion beginnen!
+      es: ¡Te recompensaremos por conseguir que organizaciones empiecen a usar Dandelion!
+      fr: Nous vous récompensons lorsque vous faites adopter Dandelion à des organisations !
+      pt-PT: Vamos recompensá-lo por levar organizações a começar a usar o Dandelion!
+      sv: Vi belönar dig när du får organisationer att börja använda Dandelion!
+    share:
+      en: Share your referral link below and you'll be automatically credited as the referrer (the reason an organisation joined Dandelion). Alternatively, new organisations can manually select you as their referrer in organisation settings under 'Everything else'.
+      de: Teilen Sie unten Ihren Empfehlungslink, und Sie werden automatisch als Empfehler eingetragen (als der Grund, warum eine Organisation zu Dandelion gekommen ist). Alternativ können neue Organisationen Sie in den Organisationseinstellungen unter „Alles andere“ manuell als Empfehler auswählen.
+      es: Comparte tu enlace de recomendación a continuación y se te acreditará automáticamente como quien recomienda (el motivo por el que una organización se unió a Dandelion). También puedes pedir a las nuevas organizaciones que te seleccionen manualmente como su recomendador en los ajustes de la organización, en «Todo lo demás».
+      fr: Partagez votre lien de parrainage ci-dessous et vous serez automatiquement crédité comme parrain (la raison pour laquelle une organisation a rejoint Dandelion). Les nouvelles organisations peuvent aussi vous sélectionner manuellement comme parrain dans les paramètres de l'organisation, sous « Tout le reste ».
+      pt-PT: Partilhe a sua ligação de recomendação abaixo e será automaticamente creditado como o referenciador (o motivo pelo qual uma organização aderiu ao Dandelion). Em alternativa, as novas organizações podem selecioná-lo manualmente como referenciador nas definições da organização, em "Tudo o resto".
+      sv: Dela din värvningslänk nedan så krediteras du automatiskt som värvare (anledningen till att en organisation gick med i Dandelion). Nya organisationer kan också välja dig som värvare manuellt i organisationens inställningar under "Allt annat".
+    your_link:
+      en: Your referral link
+      de: Ihr Empfehlungslink
+      es: Tu enlace de recomendación
+      fr: Votre lien de parrainage
+      pt-PT: A sua ligação de recomendação
+      sv: Din värvningslänk
+    copy:
+      en: Copy
+      de: Kopieren
+      es: Copiar
+      fr: Copier
+      pt-PT: Copiar
+      sv: Kopiera
+    reward_explainer:
+      en: Once an organisation has generated %{reward} in donations to Dandelion, you can claim a %{reward} reward. You'll see organisations that have listed you as their referrer below, along with a progress bar towards the reward.
+      de: Sobald eine Organisation Spenden in Höhe von %{reward} an Dandelion generiert hat, können Sie eine Prämie von %{reward} einfordern. Unten sehen Sie die Organisationen, die Sie als Empfehler angegeben haben, samt einem Fortschrittsbalken zur Prämie.
+      es: Cuando una organización haya generado %{reward} en donaciones a Dandelion, podrás reclamar una recompensa de %{reward}. Abajo verás las organizaciones que te han indicado como su recomendador, con una barra de progreso hacia la recompensa.
+      fr: Dès qu'une organisation a généré %{reward} de dons pour Dandelion, vous pouvez réclamer une récompense de %{reward}. Vous verrez ci-dessous les organisations qui vous ont indiqué comme parrain, avec une barre de progression vers la récompense.
+      pt-PT: Quando uma organização tiver gerado %{reward} em donativos para o Dandelion, pode reclamar uma recompensa de %{reward}. Verá abaixo as organizações que o indicaram como referenciador, juntamente com uma barra de progresso até à recompensa.
+      sv: När en organisation har skänkt %{reward} i donationer till Dandelion kan du hämta ut en belöning på %{reward}. Nedan ser du de organisationer som har angett dig som värvare, med en förloppsindikator mot belöningen.

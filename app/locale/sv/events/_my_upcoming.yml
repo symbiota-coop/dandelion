@@ -1,7 +1,0 @@
-sv:
-  events:
-    _my_upcoming:
-      in_time: om %{time}
-      see_all: Se alla dina evenemang →
-      nothing_upcoming_html: Inget kommande. <a class="browse-events" href="/events">Bläddra bland evenemang</a>
-      nothing_upcoming_past_html: Inget kommande. <a class="browse-events" href="/events">Bläddra bland evenemang</a> eller <a href="/events/my?tab=past">se dina tidigare evenemang →</a>

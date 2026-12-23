@@ -1,0 +1,30 @@
+stats:
+  messages:
+    from:
+      en: From
+      de: Von
+      es: De
+      fr: De
+      pt-PT: De
+      sv: Från
+    to:
+      en: To
+      de: An
+      es: Para
+      fr: À
+      pt-PT: Para
+      sv: Till
+    message:
+      en: Message
+      de: Nachricht
+      es: Mensaje
+      fr: Message
+      pt-PT: Mensagem
+      sv: Meddelande
+    sent_at:
+      en: Sent at
+      de: Gesendet am
+      es: Enviado el
+      fr: Envoyé le
+      pt-PT: Enviada em
+      sv: Skickat

@@ -1,0 +1,30 @@
+event_feedbacks:
+  report:
+    download_html:
+      en: <a target="_blank" href="/event_feedbacks/feedback.txt">Download your event feedback as a Markdown file</a> (for pasting into your favourite AI)
+      de: <a target="_blank" href="/event_feedbacks/feedback.txt">Laden Sie Ihr Veranstaltungsfeedback als Markdown-Datei herunter</a> (zum Einfügen in Ihre bevorzugte KI)
+      es: <a target="_blank" href="/event_feedbacks/feedback.txt">Descarga las opiniones de tu evento como archivo Markdown</a> (para pegarlo en tu IA favorita)
+      fr: <a target="_blank" href="/event_feedbacks/feedback.txt">Téléchargez vos avis sur l'événement au format Markdown</a> (à coller dans votre IA préférée)
+      pt-PT: <a target="_blank" href="/event_feedbacks/feedback.txt">Transfira o feedback do seu evento como ficheiro Markdown</a> (para colar na sua IA preferida)
+      sv: <a target="_blank" href="/event_feedbacks/feedback.txt">Ladda ner din evenemangsfeedback som en Markdown-fil</a> (för att klistra in i din favorit-AI)
+    areas_for_improvement:
+      en: Possible areas for improvement
+      de: Mögliche Verbesserungsbereiche
+      es: Posibles áreas de mejora
+      fr: Pistes d'amélioration possibles
+      pt-PT: Possíveis áreas a melhorar
+      sv: Möjliga förbättringsområden
+    ai_generated:
+      en: AI-generated ✨
+      de: KI-generiert ✨
+      es: Generado por IA ✨
+      fr: Généré par IA ✨
+      pt-PT: Gerado por IA ✨
+      sv: AI-genererad ✨
+    no_feedback:
+      en: You haven't received any feedback in the past year.
+      de: Sie haben im vergangenen Jahr kein Feedback erhalten.
+      es: No has recibido ninguna opinión en el último año.
+      fr: Vous n'avez reçu aucun avis au cours de l'année écoulée.
+      pt-PT: Não recebeu qualquer feedback no último ano.
+      sv: Du har inte fått någon feedback det senaste året.

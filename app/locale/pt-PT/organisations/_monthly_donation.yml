@@ -1,8 +1,0 @@
-pt-PT:
-  organisations:
-    _monthly_donation:
-      other: "Outro"
-      per_month: "%{amount}/mês"
-      via: através de %{method}
-      since: desde %{date}
-      annual: Pago anualmente

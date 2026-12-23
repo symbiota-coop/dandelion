@@ -1,5 +1,0 @@
-es:
-  events:
-    stripe_report:
-      about: "Se obtiene de Stripe al cargar la página, por lo que incluye los reembolsos hechos en el panel de Stripe. Es posible que los cargos del último minuto aproximadamente aún no aparezcan. Los importes están en la moneda en la que tu cuenta de Stripe realiza los pagos. No se incluyen las comisiones por disputas."
-      charges: Cargos

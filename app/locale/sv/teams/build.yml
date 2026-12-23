@@ -1,6 +1,0 @@
-sv:
-  teams:
-    build:
-      return_to_teams: team
-      return_to_team: team
-      create: Skapa ett team

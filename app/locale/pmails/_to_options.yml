@@ -1,0 +1,86 @@
+pmails:
+  _to_options:
+    event:
+      en: "%{event} (%{when})"
+      de: "%{event} (%{when})"
+      es: "%{event} (%{when})"
+      fr: "%{event} (%{when})"
+      pt-PT: "%{event} (%{when})"
+      sv: "%{event} (%{when})"
+    waitlist:
+      en: "Waitlist for %{event} (%{when})"
+      de: "Warteliste für %{event} (%{when})"
+      es: "Lista de espera de %{event} (%{when})"
+      fr: "Liste d'attente pour %{event} (%{when})"
+      pt-PT: "Lista de espera de %{event} (%{when})"
+      sv: "Väntelista för %{event} (%{when})"
+    all_ticket_type_waitlists:
+      en: "Ticket type waitlists for %{event} (%{when})"
+      de: "Tickettyp-Wartelisten für %{event} (%{when})"
+      es: "Listas de espera de tipos de entrada de %{event} (%{when})"
+      fr: "Listes d'attente des types de billets pour %{event} (%{when})"
+      pt-PT: "Listas de espera de tipos de bilhete de %{event} (%{when})"
+      sv: "Väntelistor för biljettyper för %{event} (%{when})"
+    ticket_type_waitlist:
+      en: "Ticket type waitlist %{ticket_type} for %{event} (%{when})"
+      de: "Tickettyp-Warteliste %{ticket_type} für %{event} (%{when})"
+      es: "Lista de espera del tipo de entrada %{ticket_type} de %{event} (%{when})"
+      fr: "Liste d'attente du type de billet %{ticket_type} pour %{event} (%{when})"
+      pt-PT: "Lista de espera do tipo de bilhete %{ticket_type} de %{event} (%{when})"
+      sv: "Väntelista för biljettyp %{ticket_type} för %{event} (%{when})"
+    ticket_group:
+      en: "Ticket group %{group} for %{event} (%{when})"
+      de: "Ticketgruppe %{group} für %{event} (%{when})"
+      es: "Grupo de entradas %{group} de %{event} (%{when})"
+      fr: "Groupe de billets %{group} pour %{event} (%{when})"
+      pt-PT: "Grupo de bilhetes %{group} de %{event} (%{when})"
+      sv: "Biljettgrupp %{group} för %{event} (%{when})"
+    deleted_group:
+      en: "Ticket group [deleted group] for %{event} (%{when})"
+      de: "Ticketgruppe [gelöschte Gruppe] für %{event} (%{when})"
+      es: "Grupo de entradas [grupo eliminado] de %{event} (%{when})"
+      fr: "Groupe de billets [groupe supprimé] pour %{event} (%{when})"
+      pt-PT: "Grupo de bilhetes [grupo eliminado] de %{event} (%{when})"
+      sv: "Biljettgrupp [borttagen grupp] för %{event} (%{when})"
+    deleted_ticket_type:
+      en: "Ticket type waitlist [deleted ticket type] for %{event} (%{when})"
+      de: "Tickettyp-Warteliste [gelöschter Tickettyp] für %{event} (%{when})"
+      es: "Lista de espera del tipo de entrada [tipo de entrada eliminado] de %{event} (%{when})"
+      fr: "Liste d'attente du type de billet [type de billet supprimé] pour %{event} (%{when})"
+      pt-PT: "Lista de espera do tipo de bilhete [tipo de bilhete eliminado] de %{event} (%{when})"
+      sv: "Väntelista för biljettyp [borttagen biljettyp] för %{event} (%{when})"
+    everyone:
+      en: Everyone in %{name}
+      de: Alle in %{name}
+      es: Todas las personas de %{name}
+      fr: Tous les membres de %{name}
+      pt-PT: Todos em %{name}
+      sv: Alla i %{name}
+    monthly_donors:
+      en: Monthly donors
+      de: Monatliche Spendende
+      es: Donantes mensuales
+      fr: Donateurs mensuels
+      pt-PT: Doadores mensais
+      sv: Månatliga givare
+    not_monthly_donors:
+      en: People who aren't monthly donors
+      de: Personen, die keine monatlichen Spendenden sind
+      es: Personas que no son donantes mensuales
+      fr: Personnes qui ne font pas de don mensuel
+      pt-PT: Pessoas que não são doadores mensais
+      sv: Personer som inte är månatliga givare
+    activity:
+      en: "Activity: %{name}"
+      de: "Aktivität: %{name}"
+      es: "Actividad: %{name}"
+      fr: "Activité : %{name}"
+      pt-PT: "Atividade: %{name}"
+      sv: "Aktivitet: %{name}"
+    local_group:
+      en: "Local group: %{name}"
+      de: "Lokalgruppe: %{name}"
+      es: "Grupo local: %{name}"
+      fr: "Groupe local : %{name}"
+      pt-PT: "Grupo local: %{name}"
+      sv: "Lokalgrupp: %{name}"

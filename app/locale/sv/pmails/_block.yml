@@ -1,4 +1,0 @@
-sv:
-  pmails:
-    _block:
-      ago: "%{time} sedan"

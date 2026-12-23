@@ -1,0 +1,79 @@
+stats:
+  _npm_packages:
+    major:
+      en: Major
+      de: Major
+      es: Mayor
+      fr: Majeure
+      pt-PT: Major
+      sv: Major
+    minor:
+      en: Minor
+      de: Minor
+      es: Menor
+      fr: Mineure
+      pt-PT: Minor
+      sv: Minor
+    patch:
+      en: Patch
+      de: Patch
+      es: Parche
+      fr: Correctif
+      pt-PT: Patch
+      sv: Patch
+    release_date:
+      en: Release date
+      de: Veröffentlichungsdatum
+      es: Fecha de lanzamiento
+      fr: Date de publication
+      pt-PT: Data de lançamento
+      sv: Releasedatum
+    latest_release_date:
+      en: Latest release date
+      de: Neuestes Veröffentlichungsdatum
+      es: Fecha del último lanzamiento
+      fr: Date de la dernière publication
+      pt-PT: Data do último lançamento
+      sv: Senaste releasedatum
+    package:
+      en: Package
+      de: Paket
+      es: Paquete
+      fr: Paquet
+      pt-PT: Pacote
+      sv: Paket
+    pinned_in:
+      en: Pinned in
+      de: Festgelegt in
+      es: Fijado en
+      fr: Épinglé dans
+      pt-PT: Fixado em
+      sv: Fäst i
+    weekly_downloads:
+      en: Weekly downloads
+      de: Wöchentliche Downloads
+      es: Descargas semanales
+      fr: Téléchargements hebdomadaires
+      pt-PT: Transferências semanais
+      sv: Nedladdningar per vecka
+    weekly_downloads_tooltip:
+      en: npm downloads in the last week
+      de: npm-Downloads in der letzten Woche
+      es: Descargas de npm en la última semana
+      fr: Téléchargements npm au cours de la dernière semaine
+      pt-PT: transferências npm na última semana
+      sv: npm-nedladdningar den senaste veckan
+    override:
+      en: Override
+      de: Override
+      es: Sustitución
+      fr: Surcharge
+      pt-PT: Override
+      sv: Override
+    override_tooltip:
+      en: "An override: pins this version wherever another package depends on it"
+      de: "Ein Override: legt diese Version überall fest, wo ein anderes Paket davon abhängt"
+      es: "Una sustitución: fija esta versión allí donde otro paquete depende de él"
+      fr: "Une surcharge : épingle cette version partout où un autre paquet en dépend"
+      pt-PT: "Um override: fixa esta versão sempre que outro pacote dependa dele"
+      sv: "En override: fäster den här versionen överallt där ett annat paket beror på den"

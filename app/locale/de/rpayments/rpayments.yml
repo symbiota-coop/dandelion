@@ -1,9 +1,0 @@
-de:
-  rpayments:
-    rpayments:
-      add: Zahlung hinzufügen
-      add_title: Zahlung hinzufügen
-      role: Rolle
-      notes: Notizen
-      logged: Erfasst
-      by_html: von %{link}

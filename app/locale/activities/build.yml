@@ -1,0 +1,16 @@
+activities:
+  build:
+    questions_help:
+      en: Questions to ask applicants.
+      de: Fragen an die Bewerbenden.
+      es: Preguntas para las personas que solicitan.
+      fr: Questions à poser aux candidats.
+      pt-PT: Perguntas a fazer aos candidatos.
+      sv: Frågor att ställa till sökande.
+    questions_placeholder:
+      en: "e.g. Why do you want to join?\n[I have read and agree to the code of conduct]"
+      de: "z. B. Warum möchten Sie mitmachen?\n[Ich habe den Verhaltenskodex gelesen und stimme ihm zu]"
+      es: "p. ej. ¿Por qué quieres unirte?\n[He leído y acepto el código de conducta]"
+      fr: "p. ex. Pourquoi souhaitez-vous nous rejoindre ?\n[J'ai lu et j'accepte le code de conduite]"
+      pt-PT: "ex.: Porque quer juntar-se?\n[Li e concordo com o código de conduta]"
+      sv: "t.ex. Varför vill du gå med?\n[Jag har läst och godkänner uppförandekoden]"

@@ -1,0 +1,65 @@
+stats:
+  _gems:
+    major:
+      en: Major
+      de: Major
+      es: Mayor
+      fr: Majeure
+      pt-PT: Major
+      sv: Major
+    minor:
+      en: Minor
+      de: Minor
+      es: Menor
+      fr: Mineure
+      pt-PT: Minor
+      sv: Minor
+    patch:
+      en: Patch
+      de: Patch
+      es: Parche
+      fr: Correctif
+      pt-PT: Patch
+      sv: Patch
+    release_date:
+      en: Release date
+      de: Veröffentlichungsdatum
+      es: Fecha de lanzamiento
+      fr: Date de publication
+      pt-PT: Data de lançamento
+      sv: Releasedatum
+    latest_release_date:
+      en: Latest release date
+      de: Neuestes Veröffentlichungsdatum
+      es: Fecha del último lanzamiento
+      fr: Date de la dernière publication
+      pt-PT: Data do último lançamento
+      sv: Senaste releasedatum
+    gem:
+      en: Gem
+      de: Gem
+      es: Gema
+      fr: Gem
+      pt-PT: Gem
+      sv: Gem
+    downloads:
+      en: Downloads
+      de: Downloads
+      es: Descargas
+      fr: Téléchargements
+      pt-PT: Transferências
+      sv: Nedladdningar
+    gemfile_badge:
+      en: "Gemfile: %{version}"
+      de: "Gemfile: %{version}"
+      es: "Gemfile: %{version}"
+      fr: "Gemfile : %{version}"
+      pt-PT: "Gemfile: %{version}"
+      sv: "Gemfile: %{version}"
+    gemfile_tooltip:
+      en: The Gemfile asks for %{version}
+      de: Das Gemfile verlangt %{version}
+      es: El Gemfile pide %{version}
+      fr: Le Gemfile demande %{version}
+      pt-PT: O Gemfile pede %{version}
+      sv: Gemfile kräver %{version}

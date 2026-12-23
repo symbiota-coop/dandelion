@@ -1,6 +1,0 @@
-en:
-  pmails:
-    _files:
-      search_files: Search files
-      upload: Upload
-      files_title: "%{name}'s files"

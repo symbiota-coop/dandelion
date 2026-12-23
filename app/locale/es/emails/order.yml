@@ -1,5 +1,0 @@
-es:
-  emails:
-    order:
-      booked: "%{name} ha reservado %{description}"
-      view_all: Ver todos los pedidos

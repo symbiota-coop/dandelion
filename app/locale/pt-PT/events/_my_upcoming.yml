@@ -1,7 +1,0 @@
-pt-PT:
-  events:
-    _my_upcoming:
-      in_time: em %{time}
-      see_all: Ver todos os seus eventos →
-      nothing_upcoming_html: Nada previsto. <a class="browse-events" href="/events">Explorar eventos</a>
-      nothing_upcoming_past_html: Nada previsto. <a class="browse-events" href="/events">Explorar eventos</a> ou <a href="/events/my?tab=past">ver os seus eventos passados →</a>

@@ -1,0 +1,16 @@
+teams:
+  teams:
+    create:
+      en: Create a team
+      de: Team erstellen
+      es: Crear un equipo
+      fr: Créer une équipe
+      pt-PT: Criar uma equipa
+      sv: Skapa ett team
+    add:
+      en: Add someone to a team
+      de: Jemanden zu einem Team hinzufügen
+      es: Añadir a alguien a un equipo
+      fr: Ajouter quelqu'un à une équipe
+      pt-PT: Adicionar alguém a uma equipa
+      sv: Lägg till någon i ett team

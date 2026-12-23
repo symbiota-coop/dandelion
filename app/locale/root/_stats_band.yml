@@ -1,0 +1,44 @@
+root:
+  _stats_band:
+    in_numbers:
+      en: Dandelion in numbers
+      de: Dandelion in Zahlen
+      es: Dandelion en cifras
+      fr: Dandelion en chiffres
+      pt-PT: O Dandelion em números
+      sv: Dandelion i siffror
+    tickets_sold:
+      en: tickets sold
+      de: verkaufte Tickets
+      es: entradas vendidas
+      fr: billets vendus
+      pt-PT: bilhetes vendidos
+      sv: sålda biljetter
+    in_ticket_sales:
+      en: in ticket sales
+      de: Ticketumsatz
+      es: en venta de entradas
+      fr: de ventes de billets
+      pt-PT: em vendas de bilhetes
+      sv: i biljettförsäljning
+    zero_fees:
+      en: 0% platform fees
+      de: 0 % Plattformgebühren
+      es: 0 % de comisiones de plataforma
+      fr: 0 % de frais de plateforme
+      pt-PT: 0% de taxas de plataforma
+      sv: 0 % plattformsavgifter
+    out_of_five:
+      en: " / 5"
+      de: " / 5"
+      es: " / 5"
+      fr: " / 5"
+      pt-PT: " / 5"
+      sv: " / 5"
+    average_review:
+      en: average attendee review
+      de: durchschnittliche Bewertung durch Teilnehmende
+      es: valoración media de las personas asistentes
+      fr: note moyenne des participants
+      pt-PT: avaliação média dos participantes
+      sv: i genomsnittligt deltagaromdöme

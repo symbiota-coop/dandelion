@@ -1,6 +1,0 @@
-de:
-  emails:
-    reminder:
-      reminder_about: Erinnerung an
-      cancel_rsvp_html: <a href="%recipient.cancel_rsvp_url%">Sagen Sie Ihre Anmeldung ab</a>, falls Sie nicht mehr teilnehmen können (möglicherweise müssen Sie einen Anmeldelink anfordern).
-      opt_out: Erinnerungen abbestellen

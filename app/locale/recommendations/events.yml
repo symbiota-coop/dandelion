@@ -1,0 +1,106 @@
+recommendations:
+  events:
+    none:
+      en: No recommended events
+      de: Keine empfohlenen Veranstaltungen
+      es: No hay eventos recomendados
+      fr: Aucun événement recommandé
+      pt-PT: Sem eventos recomendados
+      sv: Inga rekommenderade evenemang
+    people:
+      en: People
+      de: Personen
+      es: Personas
+      fr: Personnes
+      pt-PT: Pessoas
+      sv: Personer
+    in_common:
+      en:
+        one: "%{count} event in common"
+        other: "%{count} events in common"
+      de:
+        one: "%{count} gemeinsame Veranstaltung"
+        other: "%{count} gemeinsame Veranstaltungen"
+      es:
+        one: "%{count} evento en común"
+        other: "%{count} eventos en común"
+      fr:
+        one: "%{count} événement en commun"
+        other: "%{count} événements en commun"
+      pt-PT:
+        one: "%{count} evento em comum"
+        other: "%{count} eventos em comum"
+      sv:
+        one: "%{count} gemensamt evenemang"
+        other: "%{count} gemensamma evenemang"
+    other_people:
+      en:
+        one: "%{count} other person"
+        other: "%{count} other people"
+      de:
+        one: "%{count} weitere Person"
+        other: "%{count} weitere Personen"
+      es:
+        one: "%{count} persona más"
+        other: "%{count} personas más"
+      fr:
+        one: "%{count} autre personne"
+        other: "%{count} autres personnes"
+      pt-PT:
+        one: "%{count} outra pessoa"
+        other: "%{count} outras pessoas"
+      sv:
+        one: "%{count} annan person"
+        other: "%{count} andra personer"
+    persons:
+      en:
+        one: "%{count} person"
+        other: "%{count} people"
+      de:
+        one: "%{count} Person"
+        other: "%{count} Personen"
+      es:
+        one: "%{count} persona"
+        other: "%{count} personas"
+      fr:
+        one: "%{count} personne"
+        other: "%{count} personnes"
+      pt-PT:
+        one: "%{count} pessoa"
+        other: "%{count} pessoas"
+      sv:
+        one: "%{count} person"
+        other: "%{count} personer"
+    events:
+      en:
+        one: "%{count} event"
+        other: "%{count} events"
+      de:
+        one: "%{count} Veranstaltung"
+        other: "%{count} Veranstaltungen"
+      es:
+        one: "%{count} evento"
+        other: "%{count} eventos"
+      fr:
+        one: "%{count} événement"
+        other: "%{count} événements"
+      pt-PT:
+        one: "%{count} evento"
+        other: "%{count} eventos"
+      sv:
+        one: "%{count} evenemang"
+        other: "%{count} evenemang"
+    and_others_in_common:
+      en: and %{people} with %{events} in common
+      de: und %{people} mit %{events} gemeinsam
+      es: y %{people} con %{events} en común
+      fr: et %{people} avec %{events} en commun
+      pt-PT: e %{people} com %{events} em comum
+      sv: och %{people} med %{events} gemensamt
+    people_in_common:
+      en: "%{people} with %{events} in common"
+      de: "%{people} mit %{events} gemeinsam"
+      es: "%{people} con %{events} en común"
+      fr: "%{people} avec %{events} en commun"
+      pt-PT: "%{people} com %{events} em comum"
+      sv: "%{people} med %{events} gemensamt"

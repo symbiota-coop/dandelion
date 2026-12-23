@@ -1,4 +1,0 @@
-es:
-  activity_applications:
-    view:
-      title_html: Solicitud de <a class="text-body" href="%{account_path}">%{account_name}</a> a <a class="text-body" href="%{activity_path}">%{activity_name}</a>

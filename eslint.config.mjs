@@ -134,7 +134,7 @@ const javascript = {
 
 const untranslatedText = {
   selector: untranslated,
-  message: "Text people read comes from app/locale (AGENTS.md, Translation): t('key') for js.key in app/locale/en/js.yml, or <%== t('...').to_json %> in a template."
+  message: "Text people read comes from app/locale (AGENTS.md, Translation): t('key') for js.key in app/locale/js.yml, or <%== t('...').to_json %> in a template."
 }
 
 const rules = {

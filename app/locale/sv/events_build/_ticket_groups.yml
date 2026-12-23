@@ -1,6 +1,0 @@
-sv:
-  events_build:
-    _ticket_groups:
-      ticket_groups: Biljettgrupper
-      add: Lägg till biljettgrupp
-      save_first: Spara evenemanget för att lägga till biljetter i de här biljettgrupperna.

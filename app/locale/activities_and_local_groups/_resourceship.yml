@@ -1,0 +1,157 @@
+activities_and_local_groups:
+  _resourceship:
+    nouns:
+      activity:
+        en: activity
+        de: Aktivität
+        es: la actividad
+        fr: activité
+        pt-PT: atividade
+        sv: aktivitet
+      local_group:
+        en: local group
+        de: Lokalgruppe
+        es: el grupo local
+        fr: groupe local
+        pt-PT: grupo local
+        sv: lokalgrupp
+    follow:
+      en: Follow
+      de: Folgen
+      es: Seguir
+      fr: Suivre
+      pt-PT: Seguir
+      sv: Följ
+    following:
+      en: Following
+      de: Folgen Sie bereits
+      es: Siguiendo
+      fr: Abonné
+      pt-PT: A seguir
+      sv: Följer
+    following_with_email_updates_html:
+      en: Following with email updates <i class="bi bi-envelope-fill"></i>
+      de: Folgen mit E-Mail-Benachrichtigungen <i class="bi bi-envelope-fill"></i>
+      es: Siguiendo con novedades por email <i class="bi bi-envelope-fill"></i>
+      fr: Abonné avec notifications par e-mail <i class="bi bi-envelope-fill"></i>
+      pt-PT: A seguir com atualizações por email <i class="bi bi-envelope-fill"></i>
+      sv: Följer med e-postuppdateringar <i class="bi bi-envelope-fill"></i>
+    follow_with_email_updates_html:
+      en: Follow with email updates <i class="bi bi-envelope-fill"></i>
+      de: Folgen mit E-Mail-Benachrichtigungen <i class="bi bi-envelope-fill"></i>
+      es: Seguir con novedades por email <i class="bi bi-envelope-fill"></i>
+      fr: Suivre avec notifications par e-mail <i class="bi bi-envelope-fill"></i>
+      pt-PT: Seguir com atualizações por email <i class="bi bi-envelope-fill"></i>
+      sv: Följ med e-postuppdateringar <i class="bi bi-envelope-fill"></i>
+    unfollow:
+      en: Unfollow
+      de: Nicht mehr folgen
+      es: Dejar de seguir
+      fr: Ne plus suivre
+      pt-PT: Deixar de seguir
+      sv: Sluta följa
+    tooltip_follow_without_subscribing:
+      en: You follow this %{noun} but don't get its emails. Click to change
+      de: Sie folgen dieser %{noun}, erhalten aber keine E-Mails von ihr. Klicken zum Ändern
+      es: Sigues %{noun} pero no recibes sus emails. Haz clic para cambiarlo
+      fr: Vous suivez cet(te) %{noun} mais ne recevez pas ses e-mails. Cliquez pour modifier
+      pt-PT: Segue este(a) %{noun}, mas não recebe os respetivos emails. Clique para alterar
+      sv: Du följer den här %{noun}en men får inte dess e-post. Klicka för att ändra
+    tooltip_follow_and_subscribe:
+      en: You follow this %{noun} and get its emails. Click to change
+      de: Sie folgen dieser %{noun} und erhalten ihre E-Mails. Klicken zum Ändern
+      es: Sigues %{noun} y recibes sus emails. Haz clic para cambiarlo
+      fr: Vous suivez cet(te) %{noun} et recevez ses e-mails. Cliquez pour modifier
+      pt-PT: Segue este(a) %{noun} e recebe os respetivos emails. Clique para alterar
+      sv: Du följer den här %{noun}en och får dess e-post. Klicka för att ändra
+    follow_tooltip:
+      en: Follow this %{noun} and get its emails
+      de: Dieser %{noun} folgen und ihre E-Mails erhalten
+      es: Seguir %{noun} y recibir sus emails
+      fr: Suivre cet(te) %{noun} et recevoir ses e-mails
+      pt-PT: Seguir este(a) %{noun} e receber os respetivos emails
+      sv: Följ den här %{noun}en och få dess e-post
+    receiving_feedback:
+      en: Receiving feedback
+      de: Feedback wird empfangen
+      es: Recibiendo opiniones
+      fr: Avis reçus
+      pt-PT: A receber feedback
+      sv: Får feedback
+    receiving_feedback_tooltip:
+      en: As an admin, you're emailed feedback and notifications. Click to stop
+      de: Als Administrator erhalten Sie Feedback und Benachrichtigungen per E-Mail. Klicken, um dies zu beenden
+      es: Como administrador, recibes por email las opiniones y notificaciones. Haz clic para dejar de recibirlas
+      fr: En tant qu'administrateur, vous recevez les avis et notifications par e-mail. Cliquez pour arrêter
+      pt-PT: Como administrador, recebe por email o feedback e as notificações. Clique para parar
+      sv: Som administratör får du feedback och aviseringar via e-post. Klicka för att sluta
+    not_receiving_feedback:
+      en: Not receiving feedback
+      de: Kein Feedback
+      es: Sin recibir opiniones
+      fr: Avis non reçus
+      pt-PT: Sem receber feedback
+      sv: Får inte feedback
+    not_receiving_feedback_tooltip:
+      en: As an admin, you're not emailed feedback and notifications. Click to start
+      de: Als Administrator erhalten Sie kein Feedback und keine Benachrichtigungen per E-Mail. Klicken, um dies zu starten
+      es: Como administrador, no recibes por email las opiniones ni notificaciones. Haz clic para empezar a recibirlas
+      fr: En tant qu'administrateur, vous ne recevez pas les avis et notifications par e-mail. Cliquez pour commencer
+      pt-PT: Como administrador, não recebe por email o feedback e as notificações. Clique para começar
+      sv: Som administratör får du inte feedback och aviseringar via e-post. Klicka för att börja
+    showing:
+      en: Showing on your profile
+      de: In Ihrem Profil sichtbar
+      es: Se muestra en tu perfil
+      fr: Affiché sur votre profil
+      pt-PT: Visível no seu perfil
+      sv: Visas på din profil
+    showing_tooltip:
+      en: This %{noun} shows on your public profile. Click to hide it
+      de: Diese %{noun} wird in Ihrem öffentlichen Profil angezeigt. Klicken, um sie auszublenden
+      es: Se muestra %{noun} en tu perfil público. Haz clic para ocultar
+      fr: Cet(te) %{noun} apparaît sur votre profil public. Cliquez pour le masquer
+      pt-PT: Este(a) %{noun} aparece no seu perfil público. Clique para o ocultar
+      sv: Den här %{noun}en visas på din offentliga profil. Klicka för att dölja den
+    not_showing:
+      en: Not showing on your profile
+      de: In Ihrem Profil nicht sichtbar
+      es: No se muestra en tu perfil
+      fr: Non affiché sur votre profil
+      pt-PT: Não visível no seu perfil
+      sv: Visas inte på din profil
+    not_showing_tooltip:
+      en: This %{noun} doesn't show on your public profile. Click to show it
+      de: Diese %{noun} wird nicht in Ihrem öffentlichen Profil angezeigt. Klicken, um sie anzuzeigen
+      es: No se muestra %{noun} en tu perfil público. Haz clic para mostrar
+      fr: Cet(te) %{noun} n'apparaît pas sur votre profil public. Cliquez pour l'afficher
+      pt-PT: Este(a) %{noun} não aparece no seu perfil público. Clique para o mostrar
+      sv: Den här %{noun}en visas inte på din offentliga profil. Klicka för att visa den
+    view_latest_application:
+      en: View latest application
+      de: Letzte Bewerbung ansehen
+      es: Ver la última solicitud
+      fr: Voir la dernière candidature
+      pt-PT: Ver a candidatura mais recente
+      sv: Visa senaste ansökan
+    apply_again:
+      en: Apply again
+      de: Erneut bewerben
+      es: Volver a solicitar
+      fr: Postuler à nouveau
+      pt-PT: Candidatar-se novamente
+      sv: Ansök igen
+    apply:
+      en: Apply
+      de: Bewerben
+      es: Solicitar
+      fr: Postuler
+      pt-PT: Candidatar-se
+      sv: Ansök
+    invitation_only:
+      en: Invitation-only
+      de: Nur auf Einladung
+      es: Solo por invitación
+      fr: Sur invitation uniquement
+      pt-PT: Apenas por convite
+      sv: Endast med inbjudan

@@ -1,0 +1,9 @@
+membership_row:
+  _proposed_by:
+    and:
+      en: " and "
+      de: " und "
+      es: " y "
+      fr: " et "
+      pt-PT: " e "
+      sv: " och "

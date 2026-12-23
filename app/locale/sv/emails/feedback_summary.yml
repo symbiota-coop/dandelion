@@ -1,7 +1,0 @@
-sv:
-  emails:
-    feedback_summary:
-      intro: "Det finns en ny AI-genererad sammanfattning av feedbacken på evenemang som du har faciliterat:"
-      visible_html: 'Den syns på din <a href="%{profile_url}">profilsida</a> och i <a href="%{directory_url}">facilitatorkatalogen</a>. Du kan uppdatera eller ta bort den via länkarna på din profilsida.'
-      questions: Om du har några frågor är du välkommen att svara på det här mejlet.
-      best_wishes_html: Med vänliga hälsningar,<br> Dandelion

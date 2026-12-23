@@ -1,0 +1,205 @@
+event_boosts:
+  boosts:
+    boost_this_event:
+      en: Boost this event
+      de: Diese Veranstaltung hervorheben
+      es: Destacar este evento
+      fr: Mettre en avant cet événement
+      pt-PT: Destacar este evento
+      sv: Lyft det här evenemanget
+    read_more:
+      en: Read more about boosts
+      de: Mehr über Hervorhebungen lesen
+      es: Más información sobre los destacados
+      fr: En savoir plus sur les mises en avant
+      pt-PT: Saiba mais sobre os destaques
+      sv: Läs mer om lyft
+    start_at:
+      en: Start at
+      de: Beginn um
+      es: Empieza a las
+      fr: Début à
+      pt-PT: Início às
+      sv: Starttid
+    start_on_hour:
+      en: Start time must be on the hour
+      de: Die Startzeit muss eine volle Stunde sein
+      es: La hora de inicio debe ser en punto
+      fr: L'heure de début doit être une heure pile
+      pt-PT: A hora de início tem de ser em ponto
+      sv: Starttiden måste vara på en hel timme
+    hours:
+      en: Hours
+      de: Stunden
+      es: Horas
+      fr: Heures
+      pt-PT: Horas
+      sv: Timmar
+    amount_per_hour:
+      en: Amount per hour
+      de: Betrag pro Stunde
+      es: Importe por hora
+      fr: Montant par heure
+      pt-PT: Valor por hora
+      sv: Belopp per timme
+    minimum:
+      en: Minimum %{amount} per hour
+      de: Mindestens %{amount} pro Stunde
+      es: Mínimo de %{amount} por hora
+      fr: Minimum %{amount} par heure
+      pt-PT: Mínimo de %{amount} por hora
+      sv: Minst %{amount} per timme
+    total_html:
+      en: 'Total: <strong><span id="event-boost-total">%{total}</span></strong>'
+      de: 'Gesamt: <strong><span id="event-boost-total">%{total}</span></strong>'
+      es: 'Total: <strong><span id="event-boost-total">%{total}</span></strong>'
+      fr: 'Total : <strong><span id="event-boost-total">%{total}</span></strong>'
+      pt-PT: 'Total: <strong><span id="event-boost-total">%{total}</span></strong>'
+      sv: 'Totalt: <strong><span id="event-boost-total">%{total}</span></strong>'
+    buy_boost:
+      en: Buy boost
+      de: Hervorhebung kaufen
+      es: Comprar destacado
+      fr: Acheter une mise en avant
+      pt-PT: Comprar destaque
+      sv: Köp lyft
+    boosts:
+      en: Boosts
+      de: Hervorhebungen
+      es: Destacados
+      fr: Mises en avant
+      pt-PT: Destaques
+      sv: Lyft
+    hour:
+      en: Hour
+      de: Stunde
+      es: Hora
+      fr: Heure
+      pt-PT: Hora
+      sv: Timme
+    boost:
+      en: Boost
+      de: Hervorhebung
+      es: Destacado
+      fr: Mise en avant
+      pt-PT: Destaque
+      sv: Lyft
+    pool_total:
+      en: Pool total
+      de: Gesamt im Pool
+      es: Total del fondo
+      fr: Total de la réserve
+      pt-PT: Total do conjunto
+      sv: Poolens summa
+    share:
+      en: Share
+      de: Anteil
+      es: Cuota
+      fr: Part
+      pt-PT: Quota
+      sv: Andel
+    share_tooltip:
+      en: Corresponds to the probability of the event being shown in the boost slot at the top of the unfiltered public events listing
+      de: Entspricht der Wahrscheinlichkeit, dass die Veranstaltung im Hervorhebungsplatz oben in der ungefilterten öffentlichen Veranstaltungsliste angezeigt wird
+      es: Corresponde a la probabilidad de que el evento se muestre en el espacio destacado de la parte superior del listado público de eventos sin filtrar
+      fr: Correspond à la probabilité que l'événement soit affiché dans l'emplacement mis en avant en haut de la liste publique non filtrée des événements
+      pt-PT: Corresponde à probabilidade de o evento ser mostrado no espaço de destaque no topo da lista pública de eventos sem filtros
+      sv: Motsvarar sannolikheten att evenemanget visas på lyftplatsen högst upp i den ofiltrerade offentliga evenemangslistan
+    impressions:
+      en: Impressions
+      de: Impressionen
+      es: Impresiones
+      fr: Affichages
+      pt-PT: Visualizações
+      sv: Visningar
+    impressions_tooltip:
+      en: How many times this event was actually shown in the boost slot
+      de: Wie oft diese Veranstaltung tatsächlich im Hervorhebungsplatz angezeigt wurde
+      es: Cuántas veces se mostró realmente este evento en el espacio destacado
+      fr: Nombre de fois où cet événement a réellement été affiché dans l'emplacement mis en avant
+      pt-PT: Quantas vezes este evento foi efetivamente mostrado no espaço de destaque
+      sv: Hur många gånger det här evenemanget faktiskt visades på lyftplatsen
+    to_time:
+      en: to %{time}
+      de: bis %{time}
+      es: hasta las %{time}
+      fr: jusqu'à %{time}
+      pt-PT: até %{time}
+      sv: till %{time}
+    no_boosts:
+      en: No boosts yet
+      de: Noch keine Hervorhebungen
+      es: Aún no hay destacados
+      fr: Aucune mise en avant pour le moment
+      pt-PT: Ainda sem destaques
+      sv: Inga lyft ännu
+    boost_history:
+      en: Boost history
+      de: Verlauf der Hervorhebungen
+      es: Historial de destacados
+      fr: Historique des mises en avant
+      pt-PT: Histórico de destaques
+      sv: Lyfthistorik
+    when:
+      en: When
+      de: Wann
+      es: Cuándo
+      fr: Quand
+      pt-PT: Quando
+      sv: När
+    hours_column:
+      en: Hours
+      de: Stunden
+      es: Horas
+      fr: Heures
+      pt-PT: Horas
+      sv: Timmar
+    rate:
+      en: Rate
+      de: Satz
+      es: Tarifa
+      fr: Tarif
+      pt-PT: Taxa
+      sv: Pris
+    total:
+      en: Total
+      de: Gesamt
+      es: Total
+      fr: Total
+      pt-PT: Total
+      sv: Totalt
+    status:
+      en: Status
+      de: Status
+      es: Estado
+      fr: Statut
+      pt-PT: Estado
+      sv: Status
+    boosted_at:
+      en: Boosted at
+      de: Hervorgehoben am
+      es: Destacado el
+      fr: Mis en avant le
+      pt-PT: Destacado em
+      sv: Lyft vid
+    per_hour:
+      en: "%{amount}/hour"
+      de: "%{amount}/Stunde"
+      es: "%{amount}/hora"
+      fr: "%{amount}/heure"
+      pt-PT: "%{amount}/hora"
+      sv: "%{amount}/timme"
+    by:
+      en: by %{name}
+      de: von %{name}
+      es: por %{name}
+      fr: par %{name}
+      pt-PT: por %{name}
+      sv: av %{name}
+    error_creating:
+      en: "There was an error creating the boost."
+      de: "Beim Erstellen der Hervorhebung ist ein Fehler aufgetreten."
+      es: "Se ha producido un error al crear el destacado."
+      fr: "Une erreur s'est produite lors de la création de la mise en avant."
+      pt-PT: "Ocorreu um erro ao criar o destaque."
+      sv: "Det gick inte att skapa lyftet."

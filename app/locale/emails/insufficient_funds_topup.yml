@@ -1,0 +1,23 @@
+emails:
+  insufficient_funds_topup:
+    declined:
+      en: We tried to automatically top-up the contribution for %{organisation} using your saved card, but the payment was declined because the card had insufficient funds.
+      de: Wir haben versucht, den Beitrag für %{organisation} automatisch mit Ihrer gespeicherten Karte aufzustocken, aber die Zahlung wurde abgelehnt, weil die Karte nicht gedeckt war.
+      es: Hemos intentado recargar automáticamente la contribución para %{organisation} con tu tarjeta guardada, pero el pago se ha rechazado porque la tarjeta no tenía fondos suficientes.
+      fr: Nous avons essayé de recharger automatiquement la contribution pour %{organisation} avec votre carte enregistrée, mais le paiement a été refusé en raison de fonds insuffisants.
+      pt-PT: Tentámos repor automaticamente a contribuição para %{organisation} com o seu cartão guardado, mas o pagamento foi recusado por falta de fundos no cartão.
+      sv: Vi försökte automatiskt fylla på bidraget för %{organisation} med ditt sparade kort, men betalningen nekades eftersom det inte fanns tillräckligt med pengar på kortet.
+    retry_html:
+      en: We'll try again tomorrow in case it's a temporary issue. You can also <a href="%{url}">visit your contribution page</a> to update your payment method.
+      de: Wir versuchen es morgen erneut, falls es sich um ein vorübergehendes Problem handelt. Sie können auch <a href="%{url}">Ihre Beitragsseite besuchen</a>, um Ihre Zahlungsmethode zu aktualisieren.
+      es: Lo intentaremos de nuevo mañana por si es un problema temporal. También puedes <a href="%{url}">visitar tu página de contribución</a> para actualizar tu método de pago.
+      fr: Nous réessaierons demain, au cas où il s'agirait d'un problème temporaire. Vous pouvez aussi <a href="%{url}">consulter votre page de contribution</a> pour mettre à jour votre moyen de paiement.
+      pt-PT: Voltaremos a tentar amanhã, caso se trate de um problema temporário. Também pode <a href="%{url}">visitar a sua página de contribuição</a> para atualizar o método de pagamento.
+      sv: Vi försöker igen i morgon ifall det är ett tillfälligt problem. Du kan också <a href="%{url}">besöka din bidragssida</a> för att uppdatera din betalningsmetod.
+    thanks:
+      en: Thanks for supporting Dandelion!
+      de: Danke, dass Sie Dandelion unterstützen!
+      es: ¡Gracias por apoyar a Dandelion!
+      fr: Merci de soutenir Dandelion !
+      pt-PT: Obrigado por apoiar o Dandelion!
+      sv: Tack för att du stöttar Dandelion!

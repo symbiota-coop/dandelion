@@ -1,4 +1,0 @@
-en:
-  emails:
-    activity_application:
-      applied_html: '%{name} applied to %{activity}. <a href="%{url}">View the application</a>'

@@ -1,0 +1,9 @@
+root:
+  _search_input:
+    clear:
+      en: Clear
+      de: Löschen
+      es: Borrar
+      fr: Effacer
+      pt-PT: Limpar
+      sv: Rensa

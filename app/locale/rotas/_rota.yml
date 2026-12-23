@@ -1,0 +1,35 @@
+rotas:
+  _rota:
+    points:
+      en:
+        one: "%{number} point"
+        other: "%{number} points"
+      de:
+        one: "%{number} Punkt"
+        other: "%{number} Punkte"
+      es:
+        one: "%{number} punto"
+        other: "%{number} puntos"
+      fr:
+        one: "%{number} point"
+        other: "%{number} points"
+      pt-PT:
+        one: "%{number} ponto"
+        other: "%{number} pontos"
+      sv:
+        one: "%{number} poäng"
+        other: "%{number} poäng"
+    new_role:
+      en: New role
+      de: Neue Rolle
+      es: Nuevo rol
+      fr: Nouveau rôle
+      pt-PT: Nova função
+      sv: Ny roll
+    new_slot:
+      en: New slot
+      de: Neues Zeitfenster
+      es: Nuevo hueco
+      fr: Nouvelle place
+      pt-PT: Novo horário
+      sv: Ny tidslucka

@@ -1,0 +1,65 @@
+gatherings:
+  gathering:
+    welcome:
+      en: Welcome to %{name}!
+      de: Willkommen bei %{name}!
+      es: "¡Te damos la bienvenida a %{name}!"
+      fr: Bienvenue à %{name} !
+      pt-PT: Bem-vindo a %{name}!
+      sv: Välkommen till %{name}!
+    online_now:
+      en: Online now
+      de: Jetzt online
+      es: En línea ahora
+      fr: En ligne maintenant
+      pt-PT: Online agora
+      sv: Online nu
+    ago:
+      en: "%{time} ago"
+      de: "vor %{time}"
+      es: hace %{time}
+      fr: "il y a %{time}"
+      pt-PT: "há %{time}"
+      sv: "för %{time} sedan"
+    hidden_from_sidebar:
+      en: Hidden from sidebar
+      de: In der Seitenleiste ausgeblendet
+      es: Oculto en la barra lateral
+      fr: Masqué dans la barre latérale
+      pt-PT: Oculto na barra lateral
+      sv: Dold i sidofältet
+    showing_in_sidebar:
+      en: Showing in sidebar
+      de: In der Seitenleiste angezeigt
+      es: Visible en la barra lateral
+      fr: Affiché dans la barre latérale
+      pt-PT: Visível na barra lateral
+      sv: Visas i sidofältet
+    copy:
+      en: Copy
+      de: Kopieren
+      es: Copiar
+      fr: Copier
+      pt-PT: Copiar
+      sv: Kopiera
+    only_admin:
+      en: "You're the only admin: make someone else an admin before you leave"
+      de: "Sie sind der einzige Administrator: Machen Sie jemand anderen zum Administrator, bevor Sie gehen"
+      es: "Eres la única persona administradora: nombra a otra antes de irte"
+      fr: "Vous êtes le seul administrateur : nommez un autre administrateur avant de partir"
+      pt-PT: "É o único administrador: torne outra pessoa administradora antes de sair"
+      sv: "Du är den enda administratören: gör någon annan till administratör innan du lämnar"
+    leave:
+      en: Leave gathering
+      de: Zusammenkunft verlassen
+      es: Salir del encuentro
+      fr: Quitter le rassemblement
+      pt-PT: Sair do encontro
+      sv: Lämna sammankomsten
+    leave_confirm:
+      en: Are you sure you want to leave the gathering?
+      de: Möchten Sie die Zusammenkunft wirklich verlassen?
+      es: "¿Seguro que quieres salir del encuentro?"
+      fr: Voulez-vous vraiment quitter le rassemblement ?
+      pt-PT: Tem a certeza de que quer sair do encontro?
+      sv: Är du säker på att du vill lämna sammankomsten?

@@ -1,7 +1,0 @@
-pt-PT:
-  gatherings:
-    copy:
-      lead: Copie os horários, escalas e opções de um encontro para outro.
-      select: "Selecione o encontro para o qual quer copiar:"
-      gathering: Encontro
-      copy: Copiar

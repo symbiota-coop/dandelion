@@ -1,7 +1,0 @@
-fr:
-  event_feedbacks:
-    report:
-      download_html: <a target="_blank" href="/event_feedbacks/feedback.txt">Téléchargez vos avis sur l'événement au format Markdown</a> (à coller dans votre IA préférée)
-      areas_for_improvement: Pistes d'amélioration possibles
-      ai_generated: Généré par IA ✨
-      no_feedback: Vous n'avez reçu aucun avis au cours de l'année écoulée.

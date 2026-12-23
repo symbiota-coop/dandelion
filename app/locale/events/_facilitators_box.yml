@@ -1,0 +1,9 @@
+events:
+  _facilitators_box:
+    role:
+      en: "event facilitator"
+      de: "Facilitator der Veranstaltung"
+      es: "facilitador/a del evento"
+      fr: "animateur ou animatrice de l'événement"
+      pt-PT: "facilitador(a) do evento"
+      sv: "facilitator för evenemanget"

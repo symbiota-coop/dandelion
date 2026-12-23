@@ -1,6 +1,0 @@
-es:
-  organisations:
-    delete:
-      instructions: Para eliminar la organización, escribe su nombre (%{name}) en el cuadro de abajo y haz clic en «Eliminar organización».
-      name_label: Nombre de la organización
-      submit: Eliminar organización

@@ -1,0 +1,44 @@
+pmails:
+  _exclude:
+    exclude_event:
+      en: Exclude people attending an event
+      de: Personen ausschließen, die an einer Veranstaltung teilnehmen
+      es: Excluir a las personas que asisten a un evento
+      fr: Exclure les personnes inscrites à un événement
+      pt-PT: Excluir pessoas que participam num evento
+      sv: Undanta personer som deltar i ett evenemang
+    search_events:
+      en: Search events
+      de: Veranstaltungen suchen
+      es: Buscar eventos
+      fr: Rechercher des événements
+      pt-PT: Pesquisar eventos
+      sv: Sök evenemang
+    exclude_activity:
+      en: Exclude people attending upcoming events in an activity
+      de: Personen ausschließen, die an bevorstehenden Veranstaltungen einer Aktivität teilnehmen
+      es: Excluir a las personas que asisten a próximos eventos de una actividad
+      fr: Exclure les personnes inscrites aux événements à venir d'une activité
+      pt-PT: Excluir pessoas que participam nos próximos eventos de uma atividade
+      sv: Undanta personer som deltar i kommande evenemang i en aktivitet
+    search_activities:
+      en: Search activities
+      de: Aktivitäten suchen
+      es: Buscar actividades
+      fr: Rechercher des activités
+      pt-PT: Pesquisar atividades
+      sv: Sök aktiviteter
+    exclude_local_group:
+      en: Exclude people in a local group
+      de: Personen in einer Lokalgruppe ausschließen
+      es: Excluir a las personas de un grupo local
+      fr: Exclure les personnes d'un groupe local
+      pt-PT: Excluir pessoas de um grupo local
+      sv: Undanta personer i en lokalgrupp
+    search_local_groups:
+      en: Search local groups
+      de: Lokalgruppen suchen
+      es: Buscar grupos locales
+      fr: Rechercher des groupes locaux
+      pt-PT: Pesquisar grupos locais
+      sv: Sök lokalgrupper

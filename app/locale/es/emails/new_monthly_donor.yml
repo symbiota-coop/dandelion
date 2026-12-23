@@ -1,5 +1,0 @@
-es:
-  emails:
-    new_monthly_donor:
-      donating_html: "%{name} (<a href=\"mailto:%{email}\">%{email}</a>) ahora dona %{amount} al mes a %{organisation} mediante %{method}."
-      donating_annual_html: "%{name} (<a href=\"mailto:%{email}\">%{email}</a>) ahora dona %{amount} al mes a %{organisation} mediante %{method}, con pago anual."

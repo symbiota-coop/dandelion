@@ -1,5 +1,0 @@
-sv:
-  events:
-    _check_in_nav:
-      scanner: Incheckningsskanner
-      list: Incheckningslista

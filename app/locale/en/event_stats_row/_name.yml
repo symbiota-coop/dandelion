@@ -1,7 +1,0 @@
-en:
-  event_stats_row:
-    _name:
-      locked: Locked
-      secret: Secret
-      monthly_donors_only: Monthly donors only
-      co_host: Co-host

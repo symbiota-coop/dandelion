@@ -1,0 +1,16 @@
+emails:
+  refund_failed_order:
+    tried_html:
+      en: "We tried to refund the order of %{name} (<a href=\"mailto:%{email}\">%{email}</a>) for the event <a href=\"%{url}\">%{event}</a> via %{provider}, but we received an error:"
+      de: "Wir haben versucht, die Bestellung von %{name} (<a href=\"mailto:%{email}\">%{email}</a>) für die Veranstaltung <a href=\"%{url}\">%{event}</a> über %{provider} zu erstatten, haben aber einen Fehler erhalten:"
+      es: "Hemos intentado reembolsar el pedido de %{name} (<a href=\"mailto:%{email}\">%{email}</a>) para el evento <a href=\"%{url}\">%{event}</a> mediante %{provider}, pero hemos recibido un error:"
+      fr: "Nous avons essayé de rembourser la commande de %{name} (<a href=\"mailto:%{email}\">%{email}</a>) pour l'événement <a href=\"%{url}\">%{event}</a> via %{provider}, mais nous avons reçu une erreur :"
+      pt-PT: "Tentámos reembolsar a encomenda de %{name} (<a href=\"mailto:%{email}\">%{email}</a>) para o evento <a href=\"%{url}\">%{event}</a> através de %{provider}, mas ocorreu um erro:"
+      sv: "Vi försökte återbetala beställningen från %{name} (<a href=\"mailto:%{email}\">%{email}</a>) för evenemanget <a href=\"%{url}\">%{event}</a> via %{provider}, men fick ett felmeddelande:"
+    retry:
+      en: You can attempt the refund again via your %{provider} dashboard.
+      de: Sie können die Rückerstattung in Ihrem %{provider}-Dashboard erneut versuchen.
+      es: Puedes volver a intentar el reembolso desde tu panel de %{provider}.
+      fr: Vous pouvez retenter le remboursement depuis votre tableau de bord %{provider}.
+      pt-PT: Pode tentar novamente o reembolso através do painel de %{provider}.
+      sv: Du kan försöka återbetala igen via din %{provider}-översikt.

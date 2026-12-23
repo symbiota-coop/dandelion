@@ -1,6 +1,0 @@
-fr:
-  orders:
-    confirm_cancel:
-      confirm_html: "Voulez-vous vraiment annuler votre réservation pour <a href=\"%{path}\">%{name}</a> ?"
-      keep: Non, conserver ma réservation
-      cancel: Oui, annuler ma réservation

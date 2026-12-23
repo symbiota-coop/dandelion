@@ -1,8 +1,0 @@
-es:
-  purchase:
-    _terms_and_conditions:
-      title: Términos y condiciones
-      agree: Acepto los términos y condiciones
-      by_proceeding_html: "Al continuar, también aceptas los <a target=\"_blank\" href=\"/terms\">términos y condiciones</a> de Dandelion y entiendes que este evento lo organiza %{responsible}, que asume la responsabilidad financiera y legal del evento."
-      by_proceeding_with_url_html: "Al continuar, aceptas los términos y condiciones de <a target=\"_blank\" href=\"/terms\">Dandelion</a> y de <a href=\"%{url}\" target=\"_blank\">%{organisation}</a> y entiendes que este evento lo organiza %{responsible}, que asume la responsabilidad financiera y legal del evento."
-      by_proceeding_default_html: "Al continuar, aceptas los <a target=\"_blank\" href=\"/terms\">términos y condiciones</a> de Dandelion y entiendes que este evento lo organiza %{responsible}, que asume la responsabilidad financiera y legal del evento."

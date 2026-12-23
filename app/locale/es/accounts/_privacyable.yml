@@ -1,6 +1,0 @@
-es:
-  accounts:
-    _privacyable:
-      only_me: Solo yo
-      people_i_follow: Personas a las que sigo
-      public: Público

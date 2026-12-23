@@ -1,6 +1,0 @@
-es:
-  orders:
-    confirm_cancel:
-      confirm_html: ¿Seguro que quieres cancelar tu asistencia a <a href="%{path}">%{name}</a>?
-      keep: No, mantener mi asistencia
-      cancel: Sí, cancelar mi asistencia

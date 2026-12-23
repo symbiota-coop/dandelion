@@ -1,0 +1,44 @@
+organisations:
+  _events_search_form:
+    between:
+      en: Events between
+      de: Veranstaltungen zwischen
+      es: Eventos entre
+      fr: Événements entre le
+      pt-PT: Eventos entre
+      sv: Evenemang mellan
+    and:
+      en: and
+      de: und
+      es: y
+      fr: et le
+      pt-PT: e
+      sv: och
+    containing:
+      en: containing the word
+      de: mit dem Wort
+      es: que contengan la palabra
+      fr: contenant le mot
+      pt-PT: que contenham a palavra
+      sv: som innehåller ordet
+    near:
+      en: near
+      de: in der Nähe von
+      es: cerca de
+      fr: près de
+      pt-PT: perto de
+      sv: nära
+    event_type:
+      en: Event type
+      de: Veranstaltungsart
+      es: Tipo de evento
+      fr: Type d'événement
+      pt-PT: Tipo de evento
+      sv: Typ av evenemang
+    members_events:
+      en: Members' events
+      de: Veranstaltungen von Mitgliedern
+      es: Eventos de miembros
+      fr: Événements des membres
+      pt-PT: Eventos de membros
+      sv: Medlemmarnas evenemang

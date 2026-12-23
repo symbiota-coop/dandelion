@@ -1,7 +1,0 @@
-sv:
-  events:
-    _ticket_price:
-      transferred: Överförd
-      discount: "%{code}: %{percentage}%"
-      monthly_donor: "Månatlig givare: %{percentage}%"
-      incomplete: Den här personen håller på att slutföra beställningen. Om den inte slutförs snart tas beställningen bort.

@@ -1,0 +1,51 @@
+purchase:
+  _purchase_gate:
+    select_tickets:
+      en: Select tickets
+      de: Tickets auswählen
+      es: Seleccionar entradas
+      fr: Sélectionner des billets
+      pt-PT: Selecionar bilhetes
+      sv: Välj biljetter
+    monthly_donors_html:
+      en: You must be a monthly donor to %{link} to book tickets to this event.
+      de: Sie müssen monatlicher Spender von %{link} sein, um Tickets für diese Veranstaltung zu buchen.
+      es: Debes ser donante mensual de %{link} para reservar entradas para este evento.
+      fr: Vous devez être donateur mensuel de %{link} pour réserver des billets pour cet événement.
+      pt-PT: Tem de ser doador mensal de %{link} para reservar bilhetes para este evento.
+      sv: Du måste vara månadsgivare till %{link} för att boka biljetter till det här evenemanget.
+    monthly_donors_signed_out_html:
+      en: You must be signed in and a monthly donor to %{link} to book tickets to this event.
+      de: Sie müssen angemeldet und monatlicher Spender von %{link} sein, um Tickets für diese Veranstaltung zu buchen.
+      es: Debes haber iniciado sesión y ser donante mensual de %{link} para reservar entradas para este evento.
+      fr: Vous devez être connecté et donateur mensuel de %{link} pour réserver des billets pour cet événement.
+      pt-PT: Tem de ter sessão iniciada e ser doador mensal de %{link} para reservar bilhetes para este evento.
+      sv: Du måste vara inloggad och månadsgivare till %{link} för att boka biljetter till det här evenemanget.
+    members_only_html:
+      en: You must be a member of the %{link} activity to book tickets to this event.
+      de: Sie müssen Mitglied der Aktivität %{link} sein, um Tickets für diese Veranstaltung zu buchen.
+      es: Debes ser miembro de la actividad %{link} para reservar entradas para este evento.
+      fr: Vous devez être membre de l'activité %{link} pour réserver des billets pour cet événement.
+      pt-PT: Tem de ser membro da atividade %{link} para reservar bilhetes para este evento.
+      sv: Du måste vara medlem i aktiviteten %{link} för att boka biljetter till det här evenemanget.
+    members_only_signed_out_html:
+      en: You must be signed in and a member of the %{link} activity to book tickets to this event.
+      de: Sie müssen angemeldet und Mitglied der Aktivität %{link} sein, um Tickets für diese Veranstaltung zu buchen.
+      es: Debes haber iniciado sesión y ser miembro de la actividad %{link} para reservar entradas para este evento.
+      fr: Vous devez être connecté et membre de l'activité %{link} pour réserver des billets pour cet événement.
+      pt-PT: Tem de ter sessão iniciada e ser membro da atividade %{link} para reservar bilhetes para este evento.
+      sv: Du måste vara inloggad och medlem i aktiviteten %{link} för att boka biljetter till det här evenemanget.
+    become_a_member:
+      en: Become a Member
+      de: Mitglied werden
+      es: Hacerme miembro
+      fr: Devenir membre
+      pt-PT: Tornar-se membro
+      sv: Bli medlem
+    apply:
+      en: Apply
+      de: Bewerben
+      es: Solicitar
+      fr: Postuler
+      pt-PT: Candidatar-se
+      sv: Ansök

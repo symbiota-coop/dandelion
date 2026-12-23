@@ -1,6 +1,0 @@
-sv:
-  events_build:
-    _ticket_types:
-      drag_to_reorder: Dra för att ändra ordning
-      ticket_types: Biljettyper
-      add: Lägg till biljettyp

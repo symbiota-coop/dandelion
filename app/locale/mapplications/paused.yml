@@ -1,0 +1,16 @@
+mapplications:
+  paused:
+    return_to:
+      en: "applications"
+      de: "Bewerbungen"
+      es: "solicitudes"
+      fr: "candidatures"
+      pt-PT: "candidaturas"
+      sv: "ansökningar"
+    title:
+      en: Paused applications
+      de: Pausierte Bewerbungen
+      es: Solicitudes pausadas
+      fr: Candidatures en pause
+      pt-PT: Candidaturas em pausa
+      sv: Pausade ansökningar

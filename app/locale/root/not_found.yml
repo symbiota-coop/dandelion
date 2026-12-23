@@ -1,0 +1,16 @@
+root:
+  not_found:
+    title:
+      en: Hmm, we couldn't find that page.
+      de: Hmm, diese Seite konnten wir nicht finden.
+      es: Mmm, no hemos encontrado esa página.
+      fr: Hmm, nous n'avons pas trouvé cette page.
+      pt-PT: Hmm, não conseguimos encontrar essa página.
+      sv: Hmm, vi kunde inte hitta den sidan.
+    try_search_html:
+      en: Perhaps you'd like to try the <a href="/search">search</a>?
+      de: Möchten Sie es vielleicht mit der <a href="/search">Suche</a> versuchen?
+      es: ¿Quizá quieras probar con la <a href="/search">búsqueda</a>?
+      fr: Peut-être voudriez-vous essayer la <a href="/search">recherche</a> ?
+      pt-PT: Talvez queira experimentar a <a href="/search">pesquisa</a>?
+      sv: Kanske vill du prova <a href="/search">sökningen</a>?

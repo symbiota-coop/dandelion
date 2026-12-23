@@ -1,0 +1,9 @@
+organisations:
+  _search_event_tags:
+    tagged:
+      en: tagged
+      de: getaggt mit
+      es: etiquetado como
+      fr: étiqueté
+      pt-PT: com a etiqueta
+      sv: taggade

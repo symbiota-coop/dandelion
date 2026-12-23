@@ -1,4 +1,0 @@
-fr:
-  points:
-    _private_session:
-      with_html: avec <a class="text-reset" target="_parent" href="%{path}">%{name}</a>

@@ -1,0 +1,58 @@
+local_groups:
+  _nav:
+    view_local_group:
+      en: View local group
+      de: Lokalgruppe ansehen
+      es: Ver grupo local
+      fr: Voir le groupe local
+      pt-PT: Ver grupo local
+      sv: Visa lokalgrupp
+    settings:
+      en: Settings
+      de: Einstellungen
+      es: Ajustes
+      fr: Paramètres
+      pt-PT: Definições
+      sv: Inställningar
+    followers_html:
+      en: Followers <span class="badge text-bg-primary">%{number}</span>
+      de: Follower <span class="badge text-bg-primary">%{number}</span>
+      es: Seguidores <span class="badge text-bg-primary">%{number}</span>
+      fr: Abonnés <span class="badge text-bg-primary">%{number}</span>
+      pt-PT: Seguidores <span class="badge text-bg-primary">%{number}</span>
+      sv: Följare <span class="badge text-bg-primary">%{number}</span>
+    discount_codes:
+      en: Discount codes
+      de: Rabattcodes
+      es: Códigos de descuento
+      fr: Codes de réduction
+      pt-PT: Códigos de desconto
+      sv: Rabattkoder
+    discount_codes_with_count_html:
+      en: Discount codes <span class='badge text-bg-primary'>%{number}</span>
+      de: Rabattcodes <span class='badge text-bg-primary'>%{number}</span>
+      es: Códigos de descuento <span class='badge text-bg-primary'>%{number}</span>
+      fr: Codes de réduction <span class='badge text-bg-primary'>%{number}</span>
+      pt-PT: Códigos de desconto <span class='badge text-bg-primary'>%{number}</span>
+      sv: Rabattkoder <span class='badge text-bg-primary'>%{number}</span>
+    event_stats:
+      en: Event stats
+      de: Veranstaltungsstatistiken
+      es: Estadísticas de eventos
+      fr: Statistiques des événements
+      pt-PT: Estatísticas de eventos
+      sv: Evenemangsstatistik
+    audience_stats:
+      en: Audience stats
+      de: Publikumsstatistiken
+      es: Estadísticas de audiencia
+      fr: Statistiques d'audience
+      pt-PT: Estatísticas do público
+      sv: Publikstatistik
+    mailer:
+      en: Mailer
+      de: Newsletter
+      es: Newsletter
+      fr: Newsletter
+      pt-PT: Newsletter
+      sv: Nyhetsbrev

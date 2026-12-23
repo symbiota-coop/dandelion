@@ -1,0 +1,23 @@
+timetables:
+  build:
+    return_to_timetables:
+      en: timetables
+      de: Programme
+      es: programas
+      fr: programmes
+      pt-PT: horários
+      sv: scheman
+    return_to_timetable:
+      en: timetable
+      de: Programm
+      es: programa
+      fr: programme
+      pt-PT: horário
+      sv: schema
+    create:
+      en: Create a timetable
+      de: Ein Programm erstellen
+      es: Crear un programa
+      fr: Créer un programme
+      pt-PT: Criar um horário
+      sv: Skapa ett schema

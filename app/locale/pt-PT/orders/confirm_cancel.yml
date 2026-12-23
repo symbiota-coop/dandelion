@@ -1,6 +1,0 @@
-pt-PT:
-  orders:
-    confirm_cancel:
-      confirm_html: Tem a certeza de que quer cancelar a sua confirmação de presença em <a href="%{path}">%{name}</a>?
-      keep: Não, manter a minha confirmação
-      cancel: Sim, cancelar a minha confirmação

@@ -1,8 +1,0 @@
-en:
-  gatherings:
-    _owed:
-      owe: "You owe %{owed}. (You've paid %{paid} of a requested contribution of %{requested}.)"
-      pay_with: Pay with %{chain}
-      qr: "or use this QR code with Valora:"
-      manual: Making a manual transaction? You will find pasting these details easier if you 'Expand view' first.
-      looking: Looking for your transaction...

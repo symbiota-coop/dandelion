@@ -1,0 +1,16 @@
+messages:
+  messages:
+    search_for_someone:
+      en: Search for someone
+      de: Nach jemandem suchen
+      es: Buscar a alguien
+      fr: Rechercher quelqu'un
+      pt-PT: Procurar alguém
+      sv: Sök efter någon
+    no_messages:
+      en: Your messages will appear here.
+      de: Ihre Nachrichten erscheinen hier.
+      es: Tus mensajes aparecerán aquí.
+      fr: Vos messages apparaîtront ici.
+      pt-PT: As suas mensagens aparecerão aqui.
+      sv: Dina meddelanden visas här.

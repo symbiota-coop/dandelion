@@ -1,5 +1,0 @@
-pt-PT:
-  stats:
-    images:
-      title: Imagens
-      description: "Verifica se a libvips, tal como está instalada neste servidor, lê, desenha e escreve imagens como os carregamentos e as páginas necessitam: cada formato, um carregamento guardado como JPEG, as miniaturas pedidas pelas páginas e as iniciais de um avatar. Funcionam em memória e não guardam nada. As verificações de produção analisam o que foi guardado nas últimas %{hours} horas."

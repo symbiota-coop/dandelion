@@ -1,0 +1,89 @@
+stats:
+  donations:
+    donations_between:
+      en: Donations between
+      de: Spenden zwischen
+      es: Donaciones entre
+      fr: Dons entre le
+      pt-PT: Donativos entre
+      sv: Donationer mellan
+    and:
+      en: and
+      de: und
+      es: y
+      fr: et le
+      pt-PT: e
+      sv: och
+    raised:
+      en: "%{events} raised %{total} in %{donations} to Dandelion at checkout"
+      de: "%{events} haben beim Bezahlen %{total} in %{donations} an Dandelion gespendet"
+      es: "%{events} han recaudado %{total} en %{donations} para Dandelion al finalizar la compra"
+      fr: "%{events} ont rassemblé %{total} en %{donations} pour Dandelion au moment du paiement"
+      pt-PT: "%{events} angariaram %{total} em %{donations} para a Dandelion no checkout"
+      sv: "%{events} samlade in %{total} i %{donations} till Dandelion vid betalningen"
+    events:
+      en:
+        one: "%{count} event"
+        other: "%{count} events"
+      de:
+        one: "%{count} Veranstaltung"
+        other: "%{count} Veranstaltungen"
+      es:
+        one: "%{count} evento"
+        other: "%{count} eventos"
+      fr:
+        one: "%{count} événement"
+        other: "%{count} événements"
+      pt-PT:
+        one: "%{count} evento"
+        other: "%{count} eventos"
+      sv:
+        one: "%{count} evenemang"
+        other: "%{count} evenemang"
+    donations_count:
+      en:
+        one: "%{count} donation"
+        other: "%{count} donations"
+      de:
+        one: "%{count} Spende"
+        other: "%{count} Spenden"
+      es:
+        one: "%{count} donación"
+        other: "%{count} donaciones"
+      fr:
+        one: "%{count} don"
+        other: "%{count} dons"
+      pt-PT:
+        one: "%{count} donativo"
+        other: "%{count} donativos"
+      sv:
+        one: "%{count} donation"
+        other: "%{count} donationer"
+    top_listed:
+      en: The top %{count} events are listed
+      de: Die Top %{count} Veranstaltungen werden aufgelistet
+      es: Se muestran los %{count} eventos principales
+      fr: Les %{count} premiers événements sont listés
+      pt-PT: São listados os %{count} principais eventos
+      sv: De %{count} främsta evenemangen visas
+    start_time:
+      en: Start time
+      de: Startzeit
+      es: Hora de inicio
+      fr: Heure de début
+      pt-PT: Hora de início
+      sv: Starttid
+    amount:
+      en: Amount
+      de: Betrag
+      es: Importe
+      fr: Montant
+      pt-PT: Montante
+      sv: Belopp
+    deleted:
+      en: Deleted
+      de: Gelöscht
+      es: Eliminado
+      fr: Supprimé
+      pt-PT: Eliminados
+      sv: Borttagna

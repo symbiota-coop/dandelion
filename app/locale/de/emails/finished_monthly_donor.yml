@@ -1,4 +1,0 @@
-de:
-  emails:
-    finished_monthly_donor:
-      stopped_html: "%{name} (<a href=\"mailto:%{email}\">%{email}</a>) spendet nicht mehr an %{organisation}."

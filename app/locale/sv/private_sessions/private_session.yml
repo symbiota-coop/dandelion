@@ -1,5 +1,0 @@
-sv:
-  private_sessions:
-    private_session:
-      private_sessions: privata sessioner
-      with_html: med <a class="text-reset" href="%{path}">%{name}</a>

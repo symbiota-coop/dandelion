@@ -1,0 +1,23 @@
+comments:
+  _post:
+    notifications_on:
+      en: Email notifications on; click to turn off
+      de: E-Mail-Benachrichtigungen an; klicken zum Ausschalten
+      es: Notificaciones por email activadas; haz clic para desactivarlas
+      fr: Notifications par e-mail activées ; cliquez pour les désactiver
+      pt-PT: Notificações por email ativadas; clique para desativar
+      sv: E-postaviseringar på; klicka för att stänga av
+    notifications_off:
+      en: Email notifications off; click to turn on
+      de: E-Mail-Benachrichtigungen aus; klicken zum Einschalten
+      es: Notificaciones por email desactivadas; haz clic para activarlas
+      fr: Notifications par e-mail désactivées ; cliquez pour les activer
+      pt-PT: Notificações por email desativadas; clique para ativar
+      sv: E-postaviseringar av; klicka för att slå på
+    send_comment:
+      en: Send comment
+      de: Kommentar senden
+      es: Enviar comentario
+      fr: Envoyer le commentaire
+      pt-PT: Enviar comentário
+      sv: Skicka kommentar

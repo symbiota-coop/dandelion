@@ -1,0 +1,30 @@
+event_feedbacks:
+  _event_feedbacks:
+    removed:
+      en: Removed
+      de: Entfernt
+      es: Eliminada
+      fr: Supprimé
+      pt-PT: Removido
+      sv: Borttagen
+    anonymous:
+      en: Anonymous
+      de: Anonym
+      es: Anónimo
+      fr: Anonyme
+      pt-PT: Anónimo
+      sv: Anonym
+    on_event:
+      en: "on"
+      de: "zu"
+      es: "en"
+      fr: "sur"
+      pt-PT: "em"
+      sv: "på"
+    replied:
+      en: "%{name} replied"
+      de: "%{name} hat geantwortet"
+      es: "%{name} ha respondido"
+      fr: "%{name} a répondu"
+      pt-PT: "%{name} respondeu"
+      sv: "%{name} svarade"

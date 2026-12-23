@@ -1,0 +1,37 @@
+activity_applications:
+  apply:
+    preview:
+      en: Preview of application form (you are already a member of %{activity})
+      de: Vorschau des Bewerbungsformulars (Sie sind bereits Mitglied von %{activity})
+      es: Vista previa del formulario de solicitud (ya eres miembro de %{activity})
+      fr: Aperçu du formulaire de candidature (vous êtes déjà membre de %{activity})
+      pt-PT: Pré-visualização do formulário de candidatura (já é membro de %{activity})
+      sv: Förhandsvisning av ansökningsformuläret (du är redan medlem i %{activity})
+    thanks_html:
+      en: Thanks for applying to <a href="%{path}">%{name}</a>
+      de: Danke für Ihre Bewerbung bei <a href="%{path}">%{name}</a>
+      es: Gracias por solicitar unirte a <a href="%{path}">%{name}</a>
+      fr: Merci d'avoir postulé à <a href="%{path}">%{name}</a>
+      pt-PT: Obrigado pela sua candidatura a <a href="%{path}">%{name}</a>
+      sv: Tack för din ansökan till <a href="%{path}">%{name}</a>
+    get_back:
+      en: We'll get back to you as soon as possible!
+      de: Wir melden uns so bald wie möglich bei Ihnen!
+      es: "¡Te responderemos lo antes posible!"
+      fr: Nous vous répondrons dès que possible !
+      pt-PT: Responderemos o mais depressa possível!
+      sv: Vi återkommer så snart vi kan!
+    title_html:
+      en: Apply to <a href="%{path}">%{name}</a>
+      de: Bei <a href="%{path}">%{name}</a> bewerben
+      es: Solicitar unirte a <a href="%{path}">%{name}</a>
+      fr: Postuler à <a href="%{path}">%{name}</a>
+      pt-PT: Candidatar-se a <a href="%{path}">%{name}</a>
+      sv: Ansök till <a href="%{path}">%{name}</a>
+    apply:
+      en: Apply
+      de: Bewerben
+      es: Enviar solicitud
+      fr: Postuler
+      pt-PT: Candidatar-se
+      sv: Ansök

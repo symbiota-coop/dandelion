@@ -1,9 +1,0 @@
-pt-PT:
-  events:
-    orders:
-      search_orders: Pesquisar encomendas
-      complete: Concluídas
-      incomplete: Incompletas
-      discounted: Com desconto
-      deleted: Eliminadas
-      create_a_ticket: Criar um bilhete

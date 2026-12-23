@@ -1,7 +1,0 @@
-pt-PT:
-  organisations:
-    payments:
-      _mollie:
-        title: Mollie
-        api_key_html: Aceda a <code>Developers</code> &gt; <code>API keys</code> no seu <a href="https://my.mollie.com/dashboard/developers/api-keys">painel Mollie</a> e copie a chave de API de produção.
-        methods_html: Ative os métodos de pagamento que pretende no seu <a href="https://my.mollie.com/dashboard/settings/profiles">perfil do website</a> — os compradores verão o checkout alojado da Mollie com esses métodos.

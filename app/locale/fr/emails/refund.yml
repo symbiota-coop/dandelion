@@ -1,6 +1,0 @@
-fr:
-  emails:
-    refund:
-      logo_alt: Dandelion
-      issued_html: Un remboursement de %{amount} a été effectué pour <a href="%{url}">%{event}</a> via %{provider}. Il peut falloir quelques jours pour qu'il apparaisse sur votre relevé.
-      view_event: Voir l'événement

@@ -1,6 +1,0 @@
-fr:
-  accounts:
-    confirm_provider:
-      confirm_html: Relier le compte %{provider} <strong>%{nickname}</strong> à votre compte Dandelion (%{email}) ? Toute personne pouvant se connecter à ce compte %{provider} pourra se connecter à votre compte Dandelion.
-      connect: Relier
-      cancel: Annuler

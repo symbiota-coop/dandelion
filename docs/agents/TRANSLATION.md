@@ -12,27 +12,31 @@ Emails are in each recipient's account language, or the current one: `Mailer.del
 
 ## Dates and times
 
-`to_s(:format)` (`lib/patches/date_formats.rb`) builds them from `dandelion_dates` in `app/locale/*/dates.yml` (ordinal days and 12-hour times in English, neither in the others) and the month and day names from each language's `date` keys. `strftime` with month or day names (`%b`, `%a`) is always English; `I18n.l(time, format: '...')` isn't.
+`to_s(:format)` (`lib/patches/date_formats.rb`) builds them from `dandelion_dates` in `app/locale/dates.yml` (ordinal days and 12-hour times in English, neither in the others) and the month and day names from each language's `date` keys. `strftime` with month or day names (`%b`, `%a`) is always English; `I18n.l(time, format: '...')` isn't.
 
 ## Files and keys
 
-Each language's folder mirrors `app/views`, a file per template holding just its keys (`app/locale/en/events/show.yml` for `events/show.erb`, `organisations/payments/_mollie.yml` for that partial, `root/contact.yml` for `contact.erb`, directly in `app/views`). Keys that aren't a template's are in one file each, named for their namespace (`models.yml`, `controllers.yml`, `helpers.yml`, `js.yml`, `common.yml`...). Padrino loads them all.
+`app/locale` mirrors `app/views`, a file per template holding just its keys (`app/locale/events/_nav.yml` for `events/_nav.erb`, `organisations/payments/_mollie.yml` for that partial, `root/contact.yml` for `contact.erb`, directly in `app/views`). Keys that aren't a template's are in one file each, named for their namespace (`models.yml`, `controllers.yml`, `helpers.yml`, `js.yml`, `common.yml`...). `framework.yml` has the text the gems have only in English (dates, numbers, errors), so its keys have no `en:`.
+
+A key holds its text by language, where I18n expects the language at the top of the file. `LocaleFiles` (`lib/locale_files.rb`) turns each file round as I18n loads it (`config/boot.rb`), and fails on a key with text outside a language. Read the files in Ruby with `LocaleFiles.read(path)` (a file by language) or `LocaleFiles.texts(locale)` (every key), as the tests and `script/i18n_verify` do, not with `YAML`. A key can't be named after one of our languages (`de`, `es`...).
+
+To add a language: add it to `Translation::LOCALES` and `I18n.available_locales`, its text to every key, and its style and glossary to `docs/agents/translation`.
 
 A template writes its own keys relatively, `t('.no_feedback')`, which `RelativeTranslationKeys` (`lib/relative_translation_keys.rb`) writes out in full from the template's path as it compiles, so it doesn't matter which template renders a partial (`test_relative_translation_keys`).
 
 A key whose text is one of `common.yml`'s labels in every language uses it instead (`test_common_labels`), and one a language words differently keeps its own, as its context differs.
 
-`test_translation_keys_exist` in `test/lint_test.rb` fails on a literal key that `t`, `I18n.t` or a script's `t` uses and `app/locale/en` doesn't have. A key missing from `app/locale` raises outside production, so tests catch a mistyped one.
+`test_translation_keys_exist` in `test/lint_test.rb` fails on a literal key that `t`, `I18n.t` or a script's `t` uses and `app/locale` doesn't have. A key missing from `app/locale` raises outside production, so tests catch a mistyped one.
 
 ## Validation messages
 
-`errors.add(:capacity, :negative)` names a message in `app/locale/*/errors.yml`, `errors.messages.<name>` for any model or `mongoid.errors.models.<model>.<name>` for one, which ActiveModel looks up in the record's language (Rails' own, like `:invalid` and `:greater_than, count: 0`, come from the gems and `framework.yml`). Use one that says what you mean before adding a key (`test_validation_messages_shared`); a message only one place gives can stay `I18n.t('models...')`.
+`errors.add(:capacity, :negative)` names a message in `app/locale/errors.yml`, `errors.messages.<name>` for any model or `mongoid.errors.models.<model>.<name>` for one, which ActiveModel looks up in the record's language (Rails' own, like `:invalid` and `:greater_than, count: 0`, come from the gems and `framework.yml`). Use one that says what you mean before adding a key (`test_validation_messages_shared`); a message only one place gives can stay `I18n.t('models...')`.
 
-Where a language's words agree with the field (gender, number), it says so for that field alone: `errors.attributes.<field>.<name>` or `mongoid.errors.models.<model>.attributes.<field>.<name>`, in that language's `errors.yml`.
+Where a language's words agree with the field (gender, number), it says so for that field alone: `errors.attributes.<field>.<name>` or `mongoid.errors.models.<model>.attributes.<field>.<name>`, under just that language, in `errors.yml`.
 
 ## Form labels and hints
 
-`lib/form_builder.rb` labels a field with its model's `human_attribute_name`, which reads `mongoid.attributes.<model>.<field>` (`app/locale/*/mongoid.yml`) and falls back to `attributes.<field>` (`attributes.yml`). It shows the hint under it from `field_hint` (`CoreExtensions`), which reads `hints.<model>.<field>` (`hints.yml`), with `new:` and `edit:` under it where the two forms differ.
+`lib/form_builder.rb` labels a field with its model's `human_attribute_name`, which reads `mongoid.attributes.<model>.<field>` (`app/locale/mongoid.yml`) and falls back to `attributes.<field>` (`attributes.yml`). It shows the hint under it from `field_hint` (`CoreExtensions`), which reads `hints.<model>.<field>` (`hints.yml`), with `new:` and `edit:` under it where the two forms differ.
 
 - Models don't override `human_attribute_name` or list hints in Ruby (`test_labels_and_hints_in_locale`); only a hint built from values in code comes from the model's `computed_hint(field)`
 - The create, update and delete buttons name the model from `lib.form_builder.things`

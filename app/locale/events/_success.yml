@@ -1,0 +1,129 @@
+events:
+  _success:
+    thanks:
+      en: Thanks for booking onto %{name}!
+      de: Danke für Ihre Buchung für %{name}!
+      es: "¡Gracias por reservar en %{name}!"
+      fr: Merci d'avoir réservé pour %{name} !
+      pt-PT: Obrigado por reservar para %{name}!
+      sv: Tack för att du bokade %{name}!
+    view_confirmation:
+      en: View confirmation
+      de: Bestätigung ansehen
+      es: Ver confirmación
+      fr: Voir la confirmation
+      pt-PT: Ver confirmação
+      sv: Visa bekräftelse
+    view_confirmation_and_tickets:
+      en:
+        one: View confirmation and ticket
+        other: View confirmation and tickets
+      de:
+        one: Bestätigung und Ticket ansehen
+        other: Bestätigung und Tickets ansehen
+      es:
+        one: Ver confirmación y entrada
+        other: Ver confirmación y entradas
+      fr:
+        one: Voir la confirmation et le billet
+        other: Voir la confirmation et les billets
+      pt-PT:
+        one: Ver confirmação e bilhete
+        other: Ver confirmação e bilhetes
+      sv:
+        one: Visa bekräftelse och biljett
+        other: Visa bekräftelse och biljetter
+    sent_via_email:
+      en: We've also sent the confirmation via email. If you don't see anything in your inbox, please check your spam folder.
+      de: Wir haben die Bestätigung außerdem per E-Mail gesendet. Falls Sie nichts in Ihrem Posteingang finden, prüfen Sie bitte Ihren Spam-Ordner.
+      es: También hemos enviado la confirmación por email. Si no ves nada en tu bandeja de entrada, revisa la carpeta de spam.
+      fr: Nous vous avons aussi envoyé la confirmation par e-mail. Si vous ne la voyez pas dans votre boîte de réception, vérifiez votre dossier de courrier indésirable.
+      pt-PT: Enviámos também a confirmação por email. Se não a encontrar na caixa de entrada, verifique a pasta de spam.
+      sv: Vi har också skickat bekräftelsen via e-post. Om du inte ser något i din inkorg, kolla din skräppost.
+    for_someone_else_with_confirmation:
+      en:
+        one: "If you booked the ticket for someone else, you're welcome to let us know the name and email address of the ticketholder so they receive the order confirmation and hear about any important updates to the event (we won't use these details for anything else):"
+        other: "If you booked tickets for someone else, you're welcome to let us know the names and email addresses of ticketholders so they receive the order confirmation and hear about any important updates to the event (we won't use these details for anything else):"
+      de:
+        one: "Falls Sie das Ticket für jemand anderen gebucht haben, teilen Sie uns gern Name und E-Mail-Adresse der Ticketinhaberin oder des Ticketinhabers mit, damit sie oder er die Bestellbestätigung und wichtige Neuigkeiten zur Veranstaltung erhält (wir verwenden diese Angaben für nichts anderes):"
+        other: "Falls Sie die Tickets für andere Personen gebucht haben, teilen Sie uns gern Namen und E-Mail-Adressen der Ticketinhabenden mit, damit sie die Bestellbestätigung und wichtige Neuigkeiten zur Veranstaltung erhalten (wir verwenden diese Angaben für nichts anderes):"
+      es:
+        one: "Si has reservado la entrada para otra persona, puedes indicarnos el nombre y el email de quien la usará para que reciba la confirmación del pedido y se entere de cualquier novedad importante del evento (no usaremos estos datos para nada más):"
+        other: "Si has reservado entradas para otras personas, puedes indicarnos los nombres y los emails de quienes las usarán para que reciban la confirmación del pedido y se enteren de cualquier novedad importante del evento (no usaremos estos datos para nada más):"
+      fr:
+        one: "Si vous avez réservé le billet pour quelqu'un d'autre, n'hésitez pas à nous indiquer le nom et l'adresse e-mail du titulaire du billet afin qu'il reçoive la confirmation de commande et soit informé des mises à jour importantes de l'événement (nous n'utiliserons ces informations à aucune autre fin) :"
+        other: "Si vous avez réservé des billets pour d'autres personnes, n'hésitez pas à nous indiquer les noms et les adresses e-mail des titulaires des billets afin qu'ils reçoivent la confirmation de commande et soient informés des mises à jour importantes de l'événement (nous n'utiliserons ces informations à aucune autre fin) :"
+      pt-PT:
+        one: "Se reservou o bilhete para outra pessoa, pode indicar-nos o nome e o endereço de email do titular do bilhete, para que receba a confirmação da encomenda e seja informado de quaisquer atualizações importantes sobre o evento (não utilizaremos estes dados para mais nada):"
+        other: "Se reservou bilhetes para outras pessoas, pode indicar-nos os nomes e os endereços de email dos titulares dos bilhetes, para que recebam a confirmação da encomenda e sejam informados de quaisquer atualizações importantes sobre o evento (não utilizaremos estes dados para mais nada):"
+      sv:
+        one: "Om du bokade biljetten åt någon annan får du gärna berätta för oss biljettinnehavarens namn och e-postadress, så att personen får beställningsbekräftelsen och får veta om viktiga uppdateringar om evenemanget (vi använder inte uppgifterna till något annat):"
+        other: "Om du bokade biljetter åt någon annan får du gärna berätta för oss biljettinnehavarnas namn och e-postadresser, så att de får beställningsbekräftelsen och får veta om viktiga uppdateringar om evenemanget (vi använder inte uppgifterna till något annat):"
+    for_someone_else:
+      en:
+        one: "If you booked the ticket for someone else, you're welcome to let us know the name and email address of the ticketholder so they hear about any important updates to the event (we won't use these details for anything else):"
+        other: "If you booked tickets for someone else, you're welcome to let us know the names and email addresses of ticketholders so they hear about any important updates to the event (we won't use these details for anything else):"
+      de:
+        one: "Falls Sie das Ticket für jemand anderen gebucht haben, teilen Sie uns gern Name und E-Mail-Adresse der Ticketinhaberin oder des Ticketinhabers mit, damit sie oder er wichtige Neuigkeiten zur Veranstaltung erhält (wir verwenden diese Angaben für nichts anderes):"
+        other: "Falls Sie die Tickets für andere Personen gebucht haben, teilen Sie uns gern Namen und E-Mail-Adressen der Ticketinhabenden mit, damit sie wichtige Neuigkeiten zur Veranstaltung erhalten (wir verwenden diese Angaben für nichts anderes):"
+      es:
+        one: "Si has reservado la entrada para otra persona, puedes indicarnos el nombre y el email de quien la usará para que se entere de cualquier novedad importante del evento (no usaremos estos datos para nada más):"
+        other: "Si has reservado entradas para otras personas, puedes indicarnos los nombres y los emails de quienes las usarán para que se enteren de cualquier novedad importante del evento (no usaremos estos datos para nada más):"
+      fr:
+        one: "Si vous avez réservé le billet pour quelqu'un d'autre, n'hésitez pas à nous indiquer le nom et l'adresse e-mail du titulaire du billet afin qu'il soit informé des mises à jour importantes de l'événement (nous n'utiliserons ces informations à aucune autre fin) :"
+        other: "Si vous avez réservé des billets pour d'autres personnes, n'hésitez pas à nous indiquer les noms et les adresses e-mail des titulaires des billets afin qu'ils soient informés des mises à jour importantes de l'événement (nous n'utiliserons ces informations à aucune autre fin) :"
+      pt-PT:
+        one: "Se reservou o bilhete para outra pessoa, pode indicar-nos o nome e o endereço de email do titular do bilhete, para que seja informado de quaisquer atualizações importantes sobre o evento (não utilizaremos estes dados para mais nada):"
+        other: "Se reservou bilhetes para outras pessoas, pode indicar-nos os nomes e os endereços de email dos titulares dos bilhetes, para que sejam informados de quaisquer atualizações importantes sobre o evento (não utilizaremos estes dados para mais nada):"
+      sv:
+        one: "Om du bokade biljetten åt någon annan får du gärna berätta för oss biljettinnehavarens namn och e-postadress, så att personen får veta om viktiga uppdateringar om evenemanget (vi använder inte uppgifterna till något annat):"
+        other: "Om du bokade biljetter åt någon annan får du gärna berätta för oss biljettinnehavarnas namn och e-postadresser, så att de får veta om viktiga uppdateringar om evenemanget (vi använder inte uppgifterna till något annat):"
+    affiliate_html:
+      en: <a href="%{link}">Here's your affiliate link for this event.</a> For each order made via this link, you receive credit towards future events equal to %{percentage}% of the order value.
+      de: <a href="%{link}">Hier ist Ihr Partnerlink für diese Veranstaltung.</a> Für jede Bestellung über diesen Link erhalten Sie ein Guthaben für künftige Veranstaltungen in Höhe von %{percentage}% des Bestellwerts.
+      es: <a href="%{link}">Este es tu enlace de afiliado para este evento.</a> Por cada pedido realizado a través de este enlace, recibes un crédito para futuros eventos equivalente al %{percentage}% del valor del pedido.
+      fr: <a href="%{link}">Voici votre lien de parrainage pour cet événement.</a> Pour chaque commande passée via ce lien, vous recevez un crédit pour de futurs événements égal à %{percentage} % de la valeur de la commande.
+      pt-PT: <a href="%{link}">Aqui está a sua ligação de afiliado para este evento.</a> Por cada encomenda feita através desta ligação, recebe crédito para eventos futuros equivalente a %{percentage}% do valor da encomenda.
+      sv: <a href="%{link}">Här är din värvningslänk för det här evenemanget.</a> För varje beställning som görs via länken får du tillgodo till framtida evenemang motsvarande %{percentage}% av beställningens värde.
+    share_your_link:
+      en: Share your link
+      de: Teilen Sie Ihren Link
+      es: Comparte tu enlace
+      fr: Partager votre lien
+      pt-PT: Partilhe a sua ligação
+      sv: Dela din länk
+    add_to_calendar:
+      en: Add to calendar
+      de: Zum Kalender hinzufügen
+      es: Añadir al calendario
+      fr: Ajouter à l'agenda
+      pt-PT: Adicionar ao calendário
+      sv: Lägg till i kalendern
+    full_event:
+      en: "Full event:"
+      de: "Gesamte Veranstaltung:"
+      es: "Evento completo:"
+      fr: "Événement complet :"
+      pt-PT: "Evento completo:"
+      sv: "Hela evenemanget:"
+    session:
+      en: "Session %{number}:"
+      de: "Sitzung %{number}:"
+      es: "Sesión %{number}:"
+      fr: "Séance %{number} :"
+      pt-PT: "Sessão %{number}:"
+      sv: "Session %{number}:"
+    redirecting_html:
+      en: Redirecting you to %{link}&hellip;
+      de: Sie werden weitergeleitet zu %{link}&hellip;
+      es: Redirigiéndote a %{link}&hellip;
+      fr: Redirection vers %{link}&hellip;
+      pt-PT: A redirecioná-lo para %{link}&hellip;
+      sv: Du skickas vidare till %{link}&hellip;
+    saved:
+      en: "Saved!"
+      de: "Gespeichert!"
+      es: "¡Guardado!"
+      fr: "Enregistré !"
+      pt-PT: "Guardado!"
+      sv: "Sparat!"

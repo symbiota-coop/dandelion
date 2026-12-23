@@ -1,6 +1,0 @@
-fr:
-  membership_row:
-    _shifts:
-      shift_points:
-        one: "%{points}/%{required} point de créneau"
-        other: "%{points}/%{required} points de créneau"

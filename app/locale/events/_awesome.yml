@@ -1,0 +1,37 @@
+events:
+  _awesome:
+    upcoming:
+      en: Your upcoming events
+      de: Ihre bevorstehenden Veranstaltungen
+      es: Tus próximos eventos
+      fr: Vos prochains événements
+      pt-PT: Os seus próximos eventos
+      sv: Dina kommande evenemang
+    recommended:
+      en: Recommended for you
+      de: Für Sie empfohlen
+      es: Recomendados para ti
+      fr: Recommandé pour vous
+      pt-PT: Recomendado para si
+      sv: Rekommenderat för dig
+    more_recommendations_html:
+      en: More recommendations &rarr;
+      de: Weitere Empfehlungen &rarr;
+      es: Más recomendaciones &rarr;
+      fr: Plus de recommandations &rarr;
+      pt-PT: Mais recomendações &rarr;
+      sv: Fler rekommendationer &rarr;
+    view_recommendations_html:
+      en: View your personalised recommendations &rarr;
+      de: Ihre persönlichen Empfehlungen ansehen &rarr;
+      es: Ver tus recomendaciones personalizadas &rarr;
+      fr: Voir vos recommandations personnalisées &rarr;
+      pt-PT: Ver as suas recomendações personalizadas &rarr;
+      sv: Visa dina personliga rekommendationer &rarr;
+    trending:
+      en: Trending
+      de: Im Trend
+      es: Tendencias
+      fr: Tendances
+      pt-PT: Em destaque
+      sv: Populärt just nu

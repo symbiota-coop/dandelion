@@ -1,4 +1,0 @@
-de:
-  emails:
-    activity_application:
-      applied_html: '%{name} hat sich bei %{activity} beworben. <a href="%{url}">Bewerbung ansehen</a>'

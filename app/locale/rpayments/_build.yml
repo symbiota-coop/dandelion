@@ -1,0 +1,16 @@
+rpayments:
+  _build:
+    create:
+      en: Create payment
+      de: Zahlung erstellen
+      es: Crear pago
+      fr: Créer le paiement
+      pt-PT: Criar pagamento
+      sv: Skapa betalning
+    save:
+      en: Save payment
+      de: Zahlung speichern
+      es: Guardar pago
+      fr: Enregistrer le paiement
+      pt-PT: Guardar pagamento
+      sv: Spara betalning

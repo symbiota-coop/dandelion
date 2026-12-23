@@ -1,9 +1,0 @@
-pt-PT:
-  rpayments:
-    rpayments:
-      add: Adicionar pagamento
-      add_title: Adicionar pagamento
-      role: Função
-      notes: Notas
-      logged: Registado
-      by_html: por %{link}

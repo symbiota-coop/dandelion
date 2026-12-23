@@ -1,7 +1,0 @@
-fr:
-  stats:
-    routes:
-      method: Méthode
-      loc: LOC
-      file: Fichier
-      lines: Lignes

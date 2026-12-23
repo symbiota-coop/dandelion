@@ -1,0 +1,16 @@
+emails:
+  _design_preview:
+    title:
+      en: Your tickets to Full moon gathering
+      de: Ihre Tickets für die Vollmond-Zusammenkunft
+      es: Tus entradas para Full moon gathering
+      fr: Vos billets pour le rassemblement de la pleine lune
+      pt-PT: Os seus bilhetes para o encontro de lua cheia
+      sv: Dina biljetter till Fullmånesammankomsten
+    body:
+      en: Thanks for booking, Maya. Your tickets are attached.
+      de: Danke für Ihre Buchung, Maya. Ihre Tickets sind angehängt.
+      es: Gracias por reservar, Maya. Tus entradas van adjuntas.
+      fr: Merci pour votre réservation, Maya. Vos billets sont en pièce jointe.
+      pt-PT: Obrigado pela reserva, Maya. Os seus bilhetes seguem em anexo.
+      sv: Tack för din bokning, Maya. Dina biljetter är bifogade.

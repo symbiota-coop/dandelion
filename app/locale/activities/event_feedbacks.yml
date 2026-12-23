@@ -1,0 +1,21 @@
+activities:
+  event_feedbacks:
+    from_ratings:
+      en:
+        one: "/5 from %{count} rating"
+        other: "/5 from %{count} ratings"
+      de:
+        one: "/5 aus %{count} Bewertung"
+        other: "/5 aus %{count} Bewertungen"
+      es:
+        one: "/5 de %{count} valoración"
+        other: "/5 de %{count} valoraciones"
+      fr:
+        one: "/5 sur la base de %{count} note"
+        other: "/5 sur la base de %{count} notes"
+      pt-PT:
+        one: "/5 de %{count} avaliação"
+        other: "/5 de %{count} avaliações"
+      sv:
+        one: "/5 från %{count} betyg"
+        other: "/5 från %{count} betyg"

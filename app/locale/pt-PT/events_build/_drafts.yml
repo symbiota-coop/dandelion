@@ -1,6 +1,0 @@
-pt-PT:
-  events_build:
-    _drafts:
-      title: Rascunhos
-      saved_ago: guardado há %{time}
-      delete_draft: Eliminar rascunho

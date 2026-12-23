@@ -1,6 +1,0 @@
-fr:
-  rotas:
-    build:
-      return_to_shifts: créneaux
-      return_to_rota: planning
-      create: Créer un planning

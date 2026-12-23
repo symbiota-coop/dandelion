@@ -1,5 +1,0 @@
-es:
-  root:
-    not_found:
-      title: Mmm, no hemos encontrado esa página.
-      try_search_html: ¿Quizá quieras probar con la <a href="/search">búsqueda</a>?

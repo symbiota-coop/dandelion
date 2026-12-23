@@ -1,0 +1,30 @@
+emails:
+  feedback_summary:
+    intro:
+      en: "There's a new AI-generated summary of the feedback on the events you've facilitated:"
+      de: "Es gibt eine neue KI-generierte Zusammenfassung des Feedbacks zu den Veranstaltungen, die Sie als Facilitator geleitet haben:"
+      es: "Hay un nuevo resumen generado por IA de las opiniones sobre los eventos que has facilitado:"
+      fr: "Un nouveau résumé généré par IA des avis sur les événements que vous avez animés est disponible :"
+      pt-PT: "Há um novo resumo gerado por IA do feedback sobre os eventos que facilitou:"
+      sv: "Det finns en ny AI-genererad sammanfattning av feedbacken på evenemang som du har faciliterat:"
+    visible_html:
+      en: 'It''s visible on your <a href="%{profile_url}">profile page</a> and in the <a href="%{directory_url}">facilitators directory</a>. You can refresh it or remove it via the links on your profile page.'
+      de: 'Sie ist auf Ihrer <a href="%{profile_url}">Profilseite</a> und im <a href="%{directory_url}">Facilitator-Verzeichnis</a> sichtbar. Über die Links auf Ihrer Profilseite können Sie sie aktualisieren oder entfernen.'
+      es: 'Es visible en tu <a href="%{profile_url}">página de perfil</a> y en el <a href="%{directory_url}">directorio de facilitadores</a>. Puedes actualizarlo o quitarlo desde los enlaces de tu página de perfil.'
+      fr: 'Il est visible sur votre <a href="%{profile_url}">page de profil</a> et dans l''<a href="%{directory_url}">annuaire des animateurs</a>. Vous pouvez l''actualiser ou le supprimer via les liens de votre page de profil.'
+      pt-PT: 'Está visível no seu <a href="%{profile_url}">perfil</a> e no <a href="%{directory_url}">diretório de facilitadores</a>. Pode atualizá-lo ou removê-lo através das ligações na página do seu perfil.'
+      sv: 'Den syns på din <a href="%{profile_url}">profilsida</a> och i <a href="%{directory_url}">facilitatorkatalogen</a>. Du kan uppdatera eller ta bort den via länkarna på din profilsida.'
+    questions:
+      en: If you have any questions, feel free to reply to this email.
+      de: Wenn Sie Fragen haben, antworten Sie einfach auf diese E-Mail.
+      es: Si tienes alguna pregunta, responde a este email.
+      fr: Si vous avez des questions, n'hésitez pas à répondre à cet e-mail.
+      pt-PT: Se tiver alguma questão, responda a este email.
+      sv: Om du har några frågor är du välkommen att svara på det här mejlet.
+    best_wishes_html:
+      en: Best wishes,<br> Dandelion
+      de: Beste Grüße,<br> Dandelion
+      es: Un saludo,<br> Dandelion
+      fr: Cordialement,<br> Dandelion
+      pt-PT: Cumprimentos,<br> Dandelion
+      sv: Med vänliga hälsningar,<br> Dandelion

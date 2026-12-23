@@ -1,4 +1,0 @@
-pt-PT:
-  organisations:
-    credit_balance:
-      heading_html: Saldo de crédito de <a href="/u/%{username}">%{name}</a> em %{organisation}

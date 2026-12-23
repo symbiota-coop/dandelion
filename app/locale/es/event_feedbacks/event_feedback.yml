@@ -1,8 +1,0 @@
-es:
-  event_feedbacks:
-    event_feedback:
-      attendee: Asistente
-      anonymous: Anónimo
-      rating: Valoración
-      your_response: Tu respuesta
-      delete_confirm: ¿Seguro que quieres eliminar esta opinión de forma permanente? No se puede deshacer.

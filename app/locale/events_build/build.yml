@@ -1,0 +1,296 @@
+events_build:
+  build:
+    onboarding_title:
+      en: Now let's create an event under your new organisation
+      de: Erstellen wir nun eine Veranstaltung unter Ihrer neuen Organisation
+      es: Ahora vamos a crear un evento en tu nueva organización
+      fr: Créons maintenant un événement au sein de votre nouvelle organisation
+      pt-PT: Vamos agora criar um evento na sua nova organização
+      sv: Nu skapar vi ett evenemang under din nya organisation
+    onboarding_text:
+      en: Fill in the first few tabs, then click 'Create event' on the Tickets tab or any tab after it.
+      de: "Füllen Sie die ersten Tabs aus und klicken Sie dann im Tab „Tickets“ oder einem der folgenden Tabs auf „Veranstaltung erstellen“."
+      es: Rellena las primeras pestañas y haz clic en «Crear evento» en la pestaña Entradas o en cualquiera de las siguientes.
+      fr: "Remplissez les premiers onglets, puis cliquez sur « Créer un événement » dans l'onglet Billets ou l'un des suivants."
+      pt-PT: Preencha os primeiros separadores e clique em "Criar evento" no separador Bilhetes ou em qualquer um dos seguintes.
+      sv: Fyll i de första flikarna och klicka sedan på ”Skapa evenemang” på fliken Biljetter eller någon av flikarna efter den.
+    deleted:
+      en: This event has been deleted and cannot be saved.
+      de: Diese Veranstaltung wurde gelöscht und kann nicht gespeichert werden.
+      es: Este evento se ha eliminado y no se puede guardar.
+      fr: Cet événement a été supprimé et ne peut pas être enregistré.
+      pt-PT: Este evento foi eliminado e não pode ser guardado.
+      sv: Det här evenemanget har tagits bort och kan inte sparas.
+    synced_html:
+      en: This event is synced from an external iCal feed%{source}. Changes will be overwritten the next time the organisation syncs.
+      de: Diese Veranstaltung wird von einem externen iCal-Feed synchronisiert%{source}. Änderungen werden beim nächsten Abgleich der Organisation überschrieben.
+      es: Este evento se sincroniza desde un feed iCal externo%{source}. Los cambios se sobrescribirán la próxima vez que la organización sincronice.
+      fr: Cet événement est synchronisé depuis un flux iCal externe%{source}. Les modifications seront écrasées à la prochaine synchronisation de l'organisation.
+      pt-PT: Este evento está sincronizado a partir de um feed iCal externo%{source}. As alterações serão substituídas na próxima vez que a organização sincronizar.
+      sv: Det här evenemanget synkas från ett externt iCal-flöde%{source}. Ändringar skrivs över nästa gång organisationen synkar.
+    synced_source_html:
+      en: ' to <a target="_blank" href="%{url}">the source event</a>'
+      de: ' mit <a target="_blank" href="%{url}">der Quellveranstaltung</a>'
+      es: ' con <a target="_blank" href="%{url}">el evento original</a>'
+      fr: ' depuis <a target="_blank" href="%{url}">l''événement source</a>'
+      pt-PT: ' com <a target="_blank" href="%{url}">o evento de origem</a>'
+      sv: ' till <a target="_blank" href="%{url}">källevenemanget</a>'
+    support:
+      en: Need support? Check out the docs
+      de: Brauchen Sie Hilfe? Schauen Sie in die Dokumentation
+      es: ¿Necesitas ayuda? Consulta la documentación
+      fr: "Besoin d'aide ? Consultez la documentation"
+      pt-PT: Precisa de ajuda? Consulte a documentação
+      sv: Behöver du hjälp? Läs dokumentationen
+    time_zone_suffix:
+      en: in %{zone} (UTC %{offset}) (your profile's time zone)
+      de: in %{zone} (UTC %{offset}) (die Zeitzone Ihres Profils)
+      es: en %{zone} (UTC %{offset}) (la zona horaria de tu perfil)
+      fr: en %{zone} (UTC %{offset}) (le fuseau horaire de votre profil)
+      pt-PT: em %{zone} (UTC %{offset}) (o fuso horário do seu perfil)
+      sv: i %{zone} (UTC %{offset}) (tidszonen i din profil)
+    tab_basics:
+      en: Basics
+      de: Grundlagen
+      es: Básicos
+      fr: Informations de base
+      pt-PT: Essencial
+      sv: Grunder
+    tab_description:
+      en: Description and confirmation
+      de: Beschreibung und Bestätigung
+      es: Descripción y confirmación
+      fr: Description et confirmation
+      pt-PT: Descrição e confirmação
+      sv: Beskrivning och bekräftelse
+    tab_questions:
+      en: Questions
+      de: Fragen
+      es: Preguntas
+      fr: Questions
+      pt-PT: Perguntas
+      sv: Frågor
+    tab_appearance:
+      en: Appearance
+      de: Erscheinungsbild
+      es: Apariencia
+      fr: Apparence
+      pt-PT: Aspeto
+      sv: Utseende
+    tab_emails:
+      en: Emails
+      de: E-Mails
+      es: Emails
+      fr: E-mails
+      pt-PT: Emails
+      sv: E-post
+    tab_integrations:
+      en: Integrations
+      de: Integrationen
+      es: Integraciones
+      fr: Intégrations
+      pt-PT: Integrações
+      sv: Integrationer
+    tab_everything_else:
+      en: Everything else
+      de: Alles andere
+      es: Todo lo demás
+      fr: Autres réglages
+      pt-PT: Tudo o resto
+      sv: Allt annat
+    tab_recording:
+      en: Recording
+      de: Aufzeichnung
+      es: Grabación
+      fr: Enregistrement
+      pt-PT: Gravação
+      sv: Inspelning
+    tab_revenue:
+      en: Revenue
+      de: Einnahmen
+      es: Ingresos
+      fr: Revenus
+      pt-PT: Receitas
+      sv: Intäkter
+    remaining_tabs_optional:
+      en: The remaining tabs are optional, and you can change them later.
+      de: Die übrigen Tabs sind optional und können später geändert werden.
+      es: Las demás pestañas son opcionales y puedes cambiarlas más adelante.
+      fr: Les onglets restants sont facultatifs et vous pourrez les modifier plus tard.
+      pt-PT: Os restantes separadores são opcionais e pode alterá-los mais tarde.
+      sv: Resten av flikarna är valfria och du kan ändra dem senare.
+    alternative_image:
+      en: Show an alternative image on the event page
+      de: Ein alternatives Bild auf der Veranstaltungsseite anzeigen
+      es: Mostrar una imagen alternativa en la página del evento
+      fr: Afficher une autre image sur la page de l'événement
+      pt-PT: Mostrar uma imagem alternativa na página do evento
+      sv: Visa en alternativ bild på evenemangssidan
+    search_accounts:
+      en: Search accounts
+      de: Konten suchen
+      es: Buscar cuentas
+      fr: Rechercher des comptes
+      pt-PT: Pesquisar contas
+      sv: Sök konton
+    search_activities:
+      en: Search activities
+      de: Aktivitäten suchen
+      es: Buscar actividades
+      fr: Rechercher des activités
+      pt-PT: Pesquisar atividades
+      sv: Sök aktiviteter
+    search_local_groups:
+      en: Search local groups
+      de: Lokalgruppen suchen
+      es: Buscar grupos locales
+      fr: Rechercher des groupes locaux
+      pt-PT: Pesquisar grupos locais
+      sv: Sök lokalgrupper
+    view_account:
+      en: View account
+      de: Konto ansehen
+      es: Ver cuenta
+      fr: Voir le compte
+      pt-PT: Ver conta
+      sv: Visa konto
+    view_activity:
+      en: View activity
+      de: Aktivität ansehen
+      es: Ver actividad
+      fr: Voir l'activité
+      pt-PT: Ver atividade
+      sv: Visa aktivitet
+    view_local_group:
+      en: View local group
+      de: Lokalgruppe ansehen
+      es: Ver grupo local
+      fr: Voir le groupe local
+      pt-PT: Ver grupo local
+      sv: Visa lokalgrupp
+    questions_placeholder:
+      en: "e.g. Any dietary requirements?\n[Check this box to agree to the terms and conditions]"
+      de: "z. B. Gibt es Ernährungsvorgaben?\n[Dieses Kästchen ankreuzen, um den Geschäftsbedingungen zuzustimmen]"
+      es: "p. ej. ¿Tienes algún requisito dietético?\n[Marca esta casilla para aceptar los términos y condiciones]"
+      fr: "p. ex. Avez-vous des restrictions alimentaires ?\n[Cochez cette case pour accepter les conditions générales]"
+      pt-PT: "p. ex. Tem restrições alimentares?\n[Marque esta caixa para aceitar os termos e condições]"
+      sv: "t.ex. Har du några kostrestriktioner?\n[Kryssa i den här rutan för att godkänna villkoren]"
+    questions_help:
+      en: Questions to ask participants upon booking.
+      de: Fragen an die Teilnehmenden bei der Buchung.
+      es: Preguntas para las personas participantes al hacer la reserva.
+      fr: Questions à poser aux participants lors de la réservation.
+      pt-PT: Perguntas a fazer aos participantes no momento da reserva.
+      sv: Frågor att ställa till deltagare vid bokning.
+    feedback_questions_help:
+      en: Questions to ask participants in the post-event feedback form.
+      de: Fragen an die Teilnehmenden im Feedback-Formular nach der Veranstaltung.
+      es: Preguntas para las personas participantes en el formulario de opiniones posterior al evento.
+      fr: Questions à poser aux participants dans le formulaire d'avis après l'événement.
+      pt-PT: Perguntas a fazer aos participantes no formulário de feedback pós-evento.
+      sv: Frågor att ställa till deltagare i feedbackformuläret efter evenemanget.
+    one_per_line:
+      en: One question per line
+      de: Eine Frage pro Zeile
+      es: Una pregunta por línea
+      fr: Une question par ligne
+      pt-PT: Uma pergunta por linha
+      sv: En fråga per rad
+    text_only:
+      en: 'Text fields only, like: question?'
+      de: 'Nur Textfelder, zum Beispiel: Frage?'
+      es: 'Solo campos de texto, como: ¿pregunta?'
+      fr: 'Champs de texte uniquement, par exemple : question ?'
+      pt-PT: 'Apenas campos de texto, como: pergunta?'
+      sv: 'Endast textfält, som: fråga?'
+    leave_blank:
+      en: Leave blank to disable feedback
+      de: Leer lassen, um Feedback zu deaktivieren
+      es: Déjalo en blanco para desactivar las opiniones
+      fr: Laissez vide pour désactiver les avis
+      pt-PT: Deixe em branco para desativar o feedback
+      sv: Lämna tomt för att stänga av feedback
+    view_answers_html:
+      en: View answers on the <a target="_blank" href="/e/%{slug}/feedback">Feedback</a> page
+      de: Antworten auf der <a target="_blank" href="/e/%{slug}/feedback">Feedback</a>-Seite ansehen
+      es: Consulta las respuestas en la página de <a target="_blank" href="/e/%{slug}/feedback">Opiniones</a>
+      fr: Consultez les réponses sur la page <a target="_blank" href="/e/%{slug}/feedback">Avis</a>
+      pt-PT: Ver as respostas na página de <a target="_blank" href="/e/%{slug}/feedback">Feedback</a>
+      sv: Se svaren på sidan <a target="_blank" href="/e/%{slug}/feedback">Feedback</a>
+    preview:
+      en: Preview
+      de: Vorschau
+      es: Vista previa
+      fr: Aperçu
+      pt-PT: Pré-visualizar
+      sv: Förhandsgranska
+    donations_pending_html:
+      en: The settings below won't take effect until you've met the <a target="_blank" href="/o/%{slug}/contribute">suggested contribution</a>.
+      de: Die folgenden Einstellungen werden erst wirksam, wenn Sie den <a target="_blank" href="/o/%{slug}/contribute">empfohlenen Beitrag</a> geleistet haben.
+      es: Los ajustes de abajo no se aplicarán hasta que hayas cumplido la <a target="_blank" href="/o/%{slug}/contribute">contribución sugerida</a>.
+      fr: Les paramètres ci-dessous ne prendront effet qu'une fois la <a target="_blank" href="/o/%{slug}/contribute">contribution suggérée</a> versée.
+      pt-PT: As definições abaixo só entram em vigor quando tiver cumprido a <a target="_blank" href="/o/%{slug}/contribute">contribuição sugerida</a>.
+      sv: Inställningarna nedan träder inte i kraft förrän du har uppfyllt det <a target="_blank" href="/o/%{slug}/contribute">föreslagna bidraget</a>.
+    donations_connect_html:
+      en: For as long as your organisation meets the <strong><a target="_blank" href="/o/%{slug}/contribute">suggested contribution</a></strong> of 1% of ticket sales, we'll apply the settings below and pass on donations to your organisation. <strong><a target="_blank" href="/docs/events#donations-and-the-suggested-contribution">Read more</a></strong>
+      de: Solange Ihre Organisation den <strong><a target="_blank" href="/o/%{slug}/contribute">empfohlenen Beitrag</a></strong> von 1 % der Ticketverkäufe leistet, wenden wir die folgenden Einstellungen an und leiten Spenden an Ihre Organisation weiter. <strong><a target="_blank" href="/docs/events#donations-and-the-suggested-contribution">Mehr erfahren</a></strong>
+      es: Mientras tu organización cumpla la <strong><a target="_blank" href="/o/%{slug}/contribute">contribución sugerida</a></strong> del 1 % de las ventas de entradas, aplicaremos los ajustes de abajo y transferiremos las donaciones a tu organización. <strong><a target="_blank" href="/docs/events#donations-and-the-suggested-contribution">Más información</a></strong>
+      fr: Tant que votre organisation verse la <strong><a target="_blank" href="/o/%{slug}/contribute">contribution suggérée</a></strong> de 1 % des ventes de billets, nous appliquerons les paramètres ci-dessous et reverserons les dons à votre organisation. <strong><a target="_blank" href="/docs/events#donations-and-the-suggested-contribution">En savoir plus</a></strong>
+      pt-PT: Enquanto a sua organização cumprir a <strong><a target="_blank" href="/o/%{slug}/contribute">contribuição sugerida</a></strong> de 1% das vendas de bilhetes, aplicamos as definições abaixo e entregamos os donativos à sua organização. <strong><a target="_blank" href="/docs/events#donations-and-the-suggested-contribution">Saber mais</a></strong>
+      sv: Så länge din organisation uppfyller det <strong><a target="_blank" href="/o/%{slug}/contribute">föreslagna bidraget</a></strong> på 1 % av biljettförsäljningen tillämpar vi inställningarna nedan och för vidare donationer till din organisation. <strong><a target="_blank" href="/docs/events#donations-and-the-suggested-contribution">Läs mer</a></strong>
+    blank_field_html:
+      en: Leaving a field blank will mean the email uses the value from the <a target="_blank" href="/o/%{slug}/edit#tab-emails">organisation's email settings</a> instead.
+      de: Wenn Sie ein Feld leer lassen, verwendet die E-Mail stattdessen den Wert aus den <a target="_blank" href="/o/%{slug}/edit#tab-emails">E-Mail-Einstellungen der Organisation</a>.
+      es: Si dejas un campo en blanco, el email usará el valor de los <a target="_blank" href="/o/%{slug}/edit#tab-emails">ajustes de email de la organización</a>.
+      fr: Si vous laissez un champ vide, l'e-mail utilisera à la place la valeur des <a target="_blank" href="/o/%{slug}/edit#tab-emails">paramètres d'e-mail de l'organisation</a>.
+      pt-PT: Se deixar um campo em branco, o email usa o valor das <a target="_blank" href="/o/%{slug}/edit#tab-emails">definições de email da organização</a>.
+      sv: Om du lämnar ett fält tomt används i stället värdet från <a target="_blank" href="/o/%{slug}/edit#tab-emails">organisationens e-postinställningar</a> i e-postmeddelandet.
+    magic_tags_html:
+      en: 'Magic tags: %{tags}'
+      de: 'Magic Tags: %{tags}'
+      es: 'Etiquetas mágicas: %{tags}'
+      fr: 'Balises magiques : %{tags}'
+      pt-PT: 'Etiquetas mágicas: %{tags}'
+      sv: 'Magiska taggar: %{tags}'
+    no_need_to_repeat_html:
+      en: No need to repeat information you already entered on the <a href="#tab-description">Description and confirmation</a> tab; it will be included below this greeting.
+      de: Sie müssen keine Informationen wiederholen, die Sie bereits im Tab <a href="#tab-description">Beschreibung und Bestätigung</a> eingegeben haben; sie werden unterhalb dieser Begrüßung eingefügt.
+      es: No hace falta repetir la información que ya has introducido en la pestaña <a href="#tab-description">Descripción y confirmación</a>; se incluirá debajo de este saludo.
+      fr: Inutile de répéter les informations déjà saisies dans l'onglet <a href="#tab-description">Description et confirmation</a>&nbsp;; elles seront incluses sous cette formule d'accueil.
+      pt-PT: Não precisa de repetir a informação que já introduziu no separador <a href="#tab-description">Descrição e confirmação</a>; será incluída a seguir a esta saudação.
+      sv: Du behöver inte upprepa information som du redan har angett på fliken <a href="#tab-description">Beskrivning och bekräftelse</a>; den läggs till under den här hälsningen.
+    preview_order_email_html:
+      en: <a target="_blank" href="/e/%{slug}/ticket_email">Preview order confirmation email &rarr;</a>
+      de: <a target="_blank" href="/e/%{slug}/ticket_email">Vorschau der Bestellbestätigung &rarr;</a>
+      es: <a target="_blank" href="/e/%{slug}/ticket_email">Vista previa del email de confirmación del pedido &rarr;</a>
+      fr: <a target="_blank" href="/e/%{slug}/ticket_email">Aperçu de l'e-mail de confirmation de commande &rarr;</a>
+      pt-PT: <a target="_blank" href="/e/%{slug}/ticket_email">Pré-visualizar email de confirmação da encomenda &rarr;</a>
+      sv: <a target="_blank" href="/e/%{slug}/ticket_email">Förhandsgranska orderbekräftelsen &rarr;</a>
+    preview_reminder_email_html:
+      en: <a target="_blank" href="/e/%{slug}/reminder_email">Preview reminder email &rarr;</a>
+      de: <a target="_blank" href="/e/%{slug}/reminder_email">Vorschau der Erinnerungs-E-Mail &rarr;</a>
+      es: <a target="_blank" href="/e/%{slug}/reminder_email">Vista previa del email de recordatorio &rarr;</a>
+      fr: <a target="_blank" href="/e/%{slug}/reminder_email">Aperçu de l'e-mail de rappel &rarr;</a>
+      pt-PT: <a target="_blank" href="/e/%{slug}/reminder_email">Pré-visualizar email de lembrete &rarr;</a>
+      sv: <a target="_blank" href="/e/%{slug}/reminder_email">Förhandsgranska påminnelsemejlet &rarr;</a>
+    preview_feedback_email_html:
+      en: <a target="_blank" href="/e/%{slug}/feedback_request_email">Preview feedback request email &rarr;</a>
+      de: <a target="_blank" href="/e/%{slug}/feedback_request_email">Vorschau der Feedback-Anfrage &rarr;</a>
+      es: <a target="_blank" href="/e/%{slug}/feedback_request_email">Vista previa del email de solicitud de opiniones &rarr;</a>
+      fr: <a target="_blank" href="/e/%{slug}/feedback_request_email">Aperçu de l'e-mail de demande d'avis &rarr;</a>
+      pt-PT: <a target="_blank" href="/e/%{slug}/feedback_request_email">Pré-visualizar email de pedido de feedback &rarr;</a>
+      sv: <a target="_blank" href="/e/%{slug}/feedback_request_email">Förhandsgranska mejlet med feedbackförfrågan &rarr;</a>
+    reminder_sent:
+      en: Reminder sent %{time}
+      de: Erinnerung gesendet %{time}
+      es: Recordatorio enviado %{time}
+      fr: Rappel envoyé %{time}
+      pt-PT: Lembrete enviado %{time}
+      sv: Påminnelse skickad %{time}
+    feedback_request_sent:
+      en: Feedback request sent %{time}
+      de: Feedback-Anfrage gesendet %{time}
+      es: Solicitud de opiniones enviada %{time}
+      fr: Demande d'avis envoyée %{time}
+      pt-PT: Pedido de feedback enviado %{time}
+      sv: Feedbackförfrågan skickad %{time}

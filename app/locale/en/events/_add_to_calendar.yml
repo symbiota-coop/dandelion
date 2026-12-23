@@ -1,7 +1,0 @@
-en:
-  events:
-    _add_to_calendar:
-      add_to_google_calendar: Add to Google Calendar
-      google: Google
-      add_as_ics: Add as ICS
-      ics: ICS

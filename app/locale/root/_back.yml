@@ -1,0 +1,9 @@
+root:
+  _back:
+    return_html:
+      en: '<i class="bi bi-arrow-left"></i> Return to %{to}'
+      de: '<i class="bi bi-arrow-left"></i> Zurück zu %{to}'
+      es: '<i class="bi bi-arrow-left"></i> Volver a %{to}'
+      fr: '<i class="bi bi-arrow-left"></i> Retour à %{to}'
+      pt-PT: '<i class="bi bi-arrow-left"></i> Voltar a %{to}'
+      sv: '<i class="bi bi-arrow-left"></i> Tillbaka till %{to}'

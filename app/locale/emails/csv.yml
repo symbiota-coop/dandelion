@@ -1,0 +1,9 @@
+emails:
+  csv:
+    attached:
+      en: Please find your CSV attached.
+      de: Anbei finden Sie Ihre CSV-Datei.
+      es: Aquí tienes tu CSV adjunto.
+      fr: Veuillez trouver votre fichier CSV en pièce jointe.
+      pt-PT: Segue em anexo o seu CSV.
+      sv: Din CSV-fil är bifogad.

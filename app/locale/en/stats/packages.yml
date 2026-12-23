@@ -1,7 +1,0 @@
-en:
-  stats:
-    packages:
-      gems: Gems
-      frontend: Frontend
-      npm: Linters and MCP servers
-      actions: GitHub Actions

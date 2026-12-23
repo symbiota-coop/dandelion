@@ -1,8 +1,0 @@
-sv:
-  organisations:
-    orders:
-      search_between: Sök beställningar mellan
-      and: och
-      containing: som innehåller ordet
-      via_affiliate: via affiliate
-      deleted: Borttagen

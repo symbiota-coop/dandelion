@@ -1,0 +1,21 @@
+comments:
+  _read_receipts:
+    read_this:
+      en:
+        one: "%{count} person read this"
+        other: "%{count} people read this"
+      de:
+        one: "%{count} Person hat dies gelesen"
+        other: "%{count} Personen haben dies gelesen"
+      es:
+        one: "%{count} persona lo ha leído"
+        other: "%{count} personas lo han leído"
+      fr:
+        one: "%{count} personne l'a lu"
+        other: "%{count} personnes l'ont lu"
+      pt-PT:
+        one: "%{count} pessoa leu isto"
+        other: "%{count} pessoas leram isto"
+      sv:
+        one: "%{count} person har läst det här"
+        other: "%{count} personer har läst det här"

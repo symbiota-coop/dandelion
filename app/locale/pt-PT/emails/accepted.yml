@@ -1,4 +1,0 @@
-pt-PT:
-  emails:
-    accepted:
-      body_html: Foi aceite na atividade %{activity} e já pode <a href="%{url}">reservar bilhetes para eventos de %{activity}</a>.

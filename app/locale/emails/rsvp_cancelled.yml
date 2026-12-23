@@ -1,0 +1,30 @@
+emails:
+  rsvp_cancelled:
+    logo_alt:
+      en: Dandelion
+      de: Dandelion
+      es: Dandelion
+      fr: Dandelion
+      pt-PT: Dandelion
+      sv: Dandelion
+    cancelled_html:
+      en: Your RSVP to <a href="%{url}">%{event}</a> has been cancelled.
+      de: Ihre Anmeldung zu <a href="%{url}">%{event}</a> wurde abgesagt.
+      es: Tu asistencia a <a href="%{url}">%{event}</a> se ha cancelado.
+      fr: Votre réponse pour <a href="%{url}">%{event}</a> a été annulée.
+      pt-PT: A sua confirmação de presença em <a href="%{url}">%{event}</a> foi cancelada.
+      sv: Din anmälan till <a href="%{url}">%{event}</a> har avbokats.
+    mistake:
+      en: If this was a mistake, you can RSVP again from the event page.
+      de: Falls das ein Versehen war, können Sie sich auf der Veranstaltungsseite erneut anmelden.
+      es: Si ha sido un error, puedes volver a confirmar tu asistencia desde la página del evento.
+      fr: Si c'était une erreur, vous pouvez répondre à nouveau depuis la page de l'événement.
+      pt-PT: Se foi um engano, pode confirmar a presença novamente na página do evento.
+      sv: Om det var ett misstag kan du anmäla dig igen från evenemangssidan.
+    view_event:
+      en: View event
+      de: Veranstaltung ansehen
+      es: Ver evento
+      fr: Voir l'événement
+      pt-PT: Ver evento
+      sv: Visa evenemang

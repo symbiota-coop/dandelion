@@ -1,4 +1,0 @@
-de:
-  emails:
-    accepted:
-      body_html: Sie wurden für die Aktivität %{activity} angenommen und können jetzt <a href="%{url}">Tickets für Veranstaltungen von %{activity} buchen</a>.

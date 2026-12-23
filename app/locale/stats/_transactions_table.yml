@@ -1,0 +1,30 @@
+stats:
+  _transactions_table:
+    first_of:
+      en: "10 of %{total}"
+      de: "10 von %{total}"
+      es: "10 de %{total}"
+      fr: "10 sur %{total}"
+      pt-PT: "10 de %{total}"
+      sv: "10 av %{total}"
+    count:
+      en: Count
+      de: Anzahl
+      es: Recuento
+      fr: Nombre
+      pt-PT: Contagem
+      sv: Antal
+    total:
+      en: Total
+      de: Gesamt
+      es: Total
+      fr: Total
+      pt-PT: Total
+      sv: Totalt
+    xhr:
+      en: XHR
+      de: XHR
+      es: XHR
+      fr: XHR
+      pt-PT: XHR
+      sv: XHR

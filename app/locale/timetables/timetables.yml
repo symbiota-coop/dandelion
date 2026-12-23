@@ -1,0 +1,9 @@
+timetables:
+  timetables:
+    create:
+      en: Create a timetable
+      de: Ein Programm erstellen
+      es: Crear un programa
+      fr: Créer un programme
+      pt-PT: Criar um horário
+      sv: Skapa ett schema

@@ -10,7 +10,7 @@ module ERBLint
     class UntranslatedText < HardCodedString
       include LinterRegistry
 
-      MESSAGE = 'UntranslatedText: Move this text to app/locale/en and show it with `t(...)` (AGENTS.md, Translation): %s'
+      MESSAGE = 'UntranslatedText: Move this text to app/locale, in every language, and show it with `t(...)` (AGENTS.md, Translation): %s'
 
       # Attributes whose text people read or hear
       ATTRIBUTES = %w[placeholder title alt aria-label data-confirm data-bs-title].freeze

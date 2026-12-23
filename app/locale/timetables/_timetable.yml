@@ -1,0 +1,44 @@
+timetables:
+  _timetable:
+    unscheduled:
+      en: Unscheduled
+      de: Nicht eingeplant
+      es: Sin programar
+      fr: Non programmées
+      pt-PT: Não agendadas
+      sv: Ej schemalagda
+    scheduled:
+      en: Scheduled
+      de: Eingeplant
+      es: Programadas
+      fr: Programmées
+      pt-PT: Agendadas
+      sv: Schemalagda
+    delete_space:
+      en: Delete this space?
+      de: Diesen Raum löschen?
+      es: "¿Eliminar este espacio?"
+      fr: Supprimer cet espace ?
+      pt-PT: Eliminar este espaço?
+      sv: Ta bort den här lokalen?
+    delete_slot:
+      en: Delete this slot?
+      de: Dieses Zeitfenster löschen?
+      es: "¿Eliminar este hueco?"
+      fr: Supprimer ce créneau ?
+      pt-PT: Eliminar este horário?
+      sv: Ta bort den här tidsluckan?
+    new_space:
+      en: New space
+      de: Neuer Raum
+      es: Nuevo espacio
+      fr: Nouvel espace
+      pt-PT: Novo espaço
+      sv: Ny lokal
+    new_slot:
+      en: New slot
+      de: Neues Zeitfenster
+      es: Nuevo hueco
+      fr: Nouveau créneau
+      pt-PT: Novo horário
+      sv: Ny tidslucka

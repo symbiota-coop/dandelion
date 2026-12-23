@@ -1,6 +1,0 @@
-fr:
-  comments:
-    _read_receipts:
-      read_this:
-        one: "%{count} personne l'a lu"
-        other: "%{count} personnes l'ont lu"

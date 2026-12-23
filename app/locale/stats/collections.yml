@@ -1,0 +1,124 @@
+stats:
+  collections:
+    title:
+      en: Collections
+      de: Collections
+      es: Colecciones
+      fr: Collections
+      pt-PT: Coleções
+      sv: Collections
+    description:
+      en: "The database's collections, largest on disk first. A collection no model uses is left over from one that's gone, and can be dropped once nothing needs its data."
+      de: "Die Collections der Datenbank, die größten auf der Festplatte zuerst. Eine Collection, die kein Modell verwendet, ist ein Überbleibsel eines nicht mehr vorhandenen Modells und kann gelöscht werden, sobald niemand ihre Daten mehr braucht."
+      es: "Las colecciones de la base de datos, de mayor a menor tamaño en disco. Una colección que no usa ningún modelo es un resto de uno que ya no existe, y se puede eliminar cuando ya no se necesiten sus datos."
+      fr: "Les collections de la base de données, de la plus volumineuse à la plus petite sur disque. Une collection qu'aucun modèle n'utilise est un reste d'un modèle disparu, et peut être supprimée une fois que plus rien n'a besoin de ses données."
+      pt-PT: "As coleções da base de dados, das maiores para as mais pequenas em disco. Uma coleção que nenhum modelo utiliza é um resto de uma que já não existe, e pode ser eliminada quando nada precisar dos seus dados."
+      sv: "Databasens collections, de som tar mest plats på disk först. En collection som ingen modell använder är en kvarleva från en som inte finns längre, och kan tas bort när ingenting behöver dess data."
+    collections:
+      en:
+        one: "%{count} collection"
+        other: "%{count} collections"
+      de:
+        one: "%{count} Collection"
+        other: "%{count} Collections"
+      es:
+        one: "%{count} colección"
+        other: "%{count} colecciones"
+      fr:
+        one: "%{count} collection"
+        other: "%{count} collections"
+      pt-PT:
+        one: "%{count} coleção"
+        other: "%{count} coleções"
+      sv:
+        one: "%{count} collection"
+        other: "%{count} collections"
+    on_disk:
+      en: "%{size} on disk"
+      de: "%{size} auf der Festplatte"
+      es: "%{size} en disco"
+      fr: "%{size} sur disque"
+      pt-PT: "%{size} em disco"
+      sv: "%{size} på disk"
+    of_indexes:
+      en: "%{size} of indexes"
+      de: "%{size} Indizes"
+      es: "%{size} de índices"
+      fr: "%{size} d'index"
+      pt-PT: "%{size} de índices"
+      sv: "%{size} index"
+    every_has_model:
+      en: Every collection has a model
+      de: Jede Collection hat ein Modell
+      es: Todas las colecciones tienen un modelo
+      fr: Chaque collection a un modèle
+      pt-PT: Todas as coleções têm um modelo
+      sv: Varje collection har en modell
+    without_model:
+      en:
+        one: "%{count} collection without a model"
+        other: "%{count} collections without a model"
+      de:
+        one: "%{count} Collection ohne Modell"
+        other: "%{count} Collections ohne Modell"
+      es:
+        one: "%{count} colección sin modelo"
+        other: "%{count} colecciones sin modelo"
+      fr:
+        one: "%{count} collection sans modèle"
+        other: "%{count} collections sans modèle"
+      pt-PT:
+        one: "%{count} coleção sem modelo"
+        other: "%{count} coleções sem modelo"
+      sv:
+        one: "%{count} collection utan modell"
+        other: "%{count} collections utan modell"
+    collection:
+      en: Collection
+      de: Collection
+      es: Colección
+      fr: Collection
+      pt-PT: Coleção
+      sv: Collection
+    documents:
+      en: Documents
+      de: Dokumente
+      es: Documentos
+      fr: Documents
+      pt-PT: Documentos
+      sv: Dokument
+    data:
+      en: Data
+      de: Daten
+      es: Datos
+      fr: Données
+      pt-PT: Dados
+      sv: Data
+    storage:
+      en: Storage
+      de: Speicher
+      es: Almacenamiento
+      fr: Stockage
+      pt-PT: Armazenamento
+      sv: Lagring
+    indexes:
+      en: Indexes
+      de: Indizes
+      es: Índices
+      fr: Index
+      pt-PT: Índices
+      sv: Index
+    average_document:
+      en: Average document
+      de: Durchschnittliches Dokument
+      es: Documento medio
+      fr: Document moyen
+      pt-PT: Documento médio
+      sv: Genomsnittligt dokument
+    no_model:
+      en: No model
+      de: Kein Modell
+      es: Sin modelo
+      fr: Aucun modèle
+      pt-PT: Sem modelo
+      sv: Ingen modell

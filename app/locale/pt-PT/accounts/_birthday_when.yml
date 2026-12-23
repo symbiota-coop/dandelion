@@ -1,8 +1,0 @@
-pt-PT:
-  accounts:
-    _birthday_when:
-      today: Hoje
-      tomorrow: Amanhã
-      in_days:
-        one: dentro de %{count} dia
-        other: dentro de %{count} dias

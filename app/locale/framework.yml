@@ -1,0 +1,873 @@
+date:
+  formats:
+    default:
+      de: "%d.%m.%Y"
+      es: "%d/%m/%Y"
+      fr: "%d/%m/%Y"
+      pt-PT: "%d/%m/%Y"
+      sv: "%Y-%m-%d"
+    short:
+      de: "%-d. %b"
+      es: "%-d %b"
+      fr: "%-d %b"
+      pt-PT: "%-d %b"
+      sv: "%-d %b"
+    long:
+      de: "%-d. %B %Y"
+      es: "%-d de %B de %Y"
+      fr: "%-d %B %Y"
+      pt-PT: "%-d de %B de %Y"
+      sv: "%-d %B %Y"
+    month_year:
+      de: "%b %Y"
+      es: "%b %Y"
+      fr: "%b %Y"
+      pt-PT: "%b %Y"
+      sv: "%b %Y"
+  day_names:
+    de: [Sonntag, Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag]
+    es: [domingo, lunes, martes, miércoles, jueves, viernes, sábado]
+    fr: [dimanche, lundi, mardi, mercredi, jeudi, vendredi, samedi]
+    pt-PT: [domingo, segunda-feira, terça-feira, quarta-feira, quinta-feira, sexta-feira, sábado]
+    sv: [söndag, måndag, tisdag, onsdag, torsdag, fredag, lördag]
+  abbr_day_names:
+    de: [So, Mo, Di, Mi, Do, Fr, Sa]
+    es: [dom, lun, mar, mié, jue, vie, sáb]
+    fr: [dim, lun, mar, mer, jeu, ven, sam]
+    pt-PT: [dom, seg, ter, qua, qui, sex, sáb]
+    sv: [sön, mån, tis, ons, tors, fre, lör]
+  month_names:
+    de: [~, Januar, Februar, März, April, Mai, Juni, Juli, August, September, Oktober, November, Dezember]
+    es: [~, enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre]
+    fr: [~, janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre]
+    pt-PT: [~, janeiro, fevereiro, março, abril, maio, junho, julho, agosto, setembro, outubro, novembro, dezembro]
+    sv: [~, januari, februari, mars, april, maj, juni, juli, augusti, september, oktober, november, december]
+  abbr_month_names:
+    de: [~, Jan., Feb., März, Apr., Mai, Juni, Juli, Aug., Sept., Okt., Nov., Dez.]
+    es: [~, ene, feb, mar, abr, may, jun, jul, ago, sep, oct, nov, dic]
+    fr: [~, janv., févr., mars, avr., mai, juin, juil., août, sept., oct., nov., déc.]
+    pt-PT: [~, jan, fev, mar, abr, mai, jun, jul, ago, set, out, nov, dez]
+    sv: [~, jan, feb, mars, apr, maj, juni, juli, aug, sep, okt, nov, dec]
+  order:
+    de:
+    - day
+    - month
+    - year
+    es:
+    - day
+    - month
+    - year
+    fr:
+    - day
+    - month
+    - year
+    pt-PT:
+    - day
+    - month
+    - year
+    sv:
+    - day
+    - month
+    - year
+time:
+  formats:
+    default:
+      de: "%a, %d. %b %Y, %H:%M:%S %z"
+      es: "%a, %d %b %Y %H:%M:%S %z"
+      fr: "%a, %d %b %Y %H:%M:%S %z"
+      pt-PT: "%a, %d %b %Y %H:%M:%S %z"
+      sv: "%a, %d %b %Y %H:%M:%S %z"
+    short:
+      de: "%d. %b, %H:%M"
+      es: "%d %b %H:%M"
+      fr: "%d %b %H:%M"
+      pt-PT: "%d %b %H:%M"
+      sv: "%d %b %H:%M"
+    long:
+      de: "%-d. %B %Y, %H:%M"
+      es: "%-d de %B de %Y %H:%M"
+      fr: "%-d %B %Y %H:%M"
+      pt-PT: "%-d de %B de %Y %H:%M"
+      sv: "%-d %B %Y %H:%M"
+  am:
+    de: "vormittags"
+    es: "am"
+    fr: "am"
+    pt-PT: "am"
+    sv: "fm"
+  pm:
+    de: "nachmittags"
+    es: "pm"
+    fr: "pm"
+    pt-PT: "pm"
+    sv: "em"
+support:
+  array:
+    words_connector:
+      de: ", "
+      es: ", "
+      fr: ", "
+      pt-PT: ", "
+      sv: ", "
+    two_words_connector:
+      de: " und "
+      es: " y "
+      fr: " et "
+      pt-PT: " e "
+      sv: " och "
+    last_word_connector:
+      de: " und "
+      es: " y "
+      fr: " et "
+      pt-PT: " e "
+      sv: " och "
+number:
+  format:
+    separator:
+      de: ","
+      es: ","
+      fr: ","
+      pt-PT: ","
+      sv: ","
+    delimiter:
+      de: "."
+      es: "."
+      fr: " "
+      pt-PT: " "
+      sv: " "
+    precision:
+      de: 3
+      es: 3
+      fr: 3
+      pt-PT: 3
+      sv: 3
+    round_mode:
+      de: default
+      es: default
+      fr: default
+      pt-PT: default
+      sv: default
+    significant:
+      de: false
+      es: false
+      fr: false
+      pt-PT: false
+      sv: false
+    strip_insignificant_zeros:
+      de: false
+      es: false
+      fr: false
+      pt-PT: false
+      sv: false
+  currency:
+    format:
+      format:
+        de: "%n %u"
+        es: "%n %u"
+        fr: "%n %u"
+        pt-PT: "%n %u"
+        sv: "%n %u"
+      negative_format:
+        de: "-%n %u"
+        es: "-%n %u"
+        fr: "-%n %u"
+        pt-PT: "-%n %u"
+        sv: "-%n %u"
+      unit:
+        de: "€"
+        es: "€"
+        fr: "€"
+        pt-PT: "€"
+        sv: "kr"
+      separator:
+        de: ","
+        es: ","
+        fr: ","
+        pt-PT: ","
+        sv: ","
+      delimiter:
+        de: "."
+        es: "."
+        fr: " "
+        pt-PT: " "
+        sv: " "
+      precision:
+        de: 2
+        es: 2
+        fr: 2
+        pt-PT: 2
+        sv: 2
+      significant:
+        de: false
+        es: false
+        fr: false
+        pt-PT: false
+        sv: false
+      strip_insignificant_zeros:
+        de: false
+        es: false
+        fr: false
+        pt-PT: false
+        sv: false
+  percentage:
+    format:
+      delimiter:
+        de: ""
+        es: ""
+        fr: ""
+        pt-PT: ""
+        sv: ""
+      format:
+        de: "%n %"
+        es: "%n %"
+        fr: "%n %"
+        pt-PT: "%n%"
+        sv: "%n%"
+  precision:
+    format:
+      delimiter:
+        de: ""
+        es: ""
+        fr: ""
+        pt-PT: ""
+        sv: ""
+  human:
+    format:
+      delimiter:
+        de: ""
+        es: ""
+        fr: ""
+        pt-PT: ""
+        sv: ""
+      precision:
+        de: 3
+        es: 3
+        fr: 3
+        pt-PT: 3
+        sv: 3
+      significant:
+        de: true
+        es: true
+        fr: true
+        pt-PT: true
+        sv: true
+      strip_insignificant_zeros:
+        de: true
+        es: true
+        fr: true
+        pt-PT: true
+        sv: true
+    storage_units:
+      format:
+        de: "%n %u"
+        es: "%n %u"
+        fr: "%n %u"
+        pt-PT: "%n %u"
+        sv: "%n %u"
+      units:
+        byte:
+          de:
+            one: "Byte"
+            other: "Bytes"
+          es:
+            one: "byte"
+            other: "bytes"
+          fr:
+            one: "octet"
+            other: "octets"
+          pt-PT:
+            one: "Byte"
+            other: "Bytes"
+          sv:
+            one: "byte"
+            other: "byte"
+        kb:
+          de: "KB"
+          es: "KB"
+          fr: "Ko"
+          pt-PT: "KB"
+          sv: "KB"
+        mb:
+          de: "MB"
+          es: "MB"
+          fr: "Mo"
+          pt-PT: "MB"
+          sv: "MB"
+        gb:
+          de: "GB"
+          es: "GB"
+          fr: "Go"
+          pt-PT: "GB"
+          sv: "GB"
+        tb:
+          de: "TB"
+          es: "TB"
+          fr: "To"
+          pt-PT: "TB"
+          sv: "TB"
+        pb:
+          de: "PB"
+          es: "PB"
+          fr: "Po"
+          pt-PT: "PB"
+          sv: "PB"
+        eb:
+          de: "EB"
+          es: "EB"
+          fr: "Eo"
+          pt-PT: "EB"
+          sv: "EB"
+        zb:
+          de: "ZB"
+          es: "ZB"
+          fr: "Zo"
+          pt-PT: "ZB"
+          sv: "ZB"
+    decimal_units:
+      format:
+        de: "%n %u"
+        es: "%n %u"
+        fr: "%n %u"
+        pt-PT: "%n %u"
+        sv: "%n %u"
+      units:
+        unit:
+          de: ""
+          es: ""
+          fr: ""
+          pt-PT: ""
+          sv: ""
+        thousand:
+          de: "Tausend"
+          es: "mil"
+          fr: "mille"
+          pt-PT: "mil"
+          sv: "tusen"
+        million:
+          de: "Millionen"
+          es: "millones"
+          fr: "million"
+          pt-PT: "milhões"
+          sv: "miljon"
+        billion:
+          de: "Milliarden"
+          es: "mil millones"
+          fr: "milliard"
+          pt-PT: "mil milhões"
+          sv: "miljard"
+        trillion:
+          de: "Billionen"
+          es: "billones"
+          fr: "billion"
+          pt-PT: "biliões"
+          sv: "biljon"
+        quadrillion:
+          de: "Billiarden"
+          es: "mil billones"
+          fr: "billiard"
+          pt-PT: "mil biliões"
+          sv: "biljard"
+errors:
+  format:
+    de: "%{attribute} %{message}"
+    es: "%{attribute} %{message}"
+    fr: "%{attribute} %{message}"
+    pt-PT: "%{attribute} %{message}"
+    sv: "%{attribute} %{message}"
+  messages:
+    model_invalid:
+      de: "Validierung fehlgeschlagen: %{errors}"
+      es: "La validación ha fallado: %{errors}"
+      fr: "La validation a échoué : %{errors}"
+      pt-PT: "A validação falhou: %{errors}"
+      sv: "Valideringen misslyckades: %{errors}"
+    inclusion:
+      de: "ist kein gültiger Wert"
+      es: "no está incluido en la lista"
+      fr: "n'est pas inclus(e) dans la liste"
+      pt-PT: "não está incluído na lista"
+      sv: "finns inte i listan"
+    exclusion:
+      de: "ist nicht verfügbar"
+      es: "está reservado"
+      fr: "est réservé(e)"
+      pt-PT: "está reservado"
+      sv: "är reserverat"
+    invalid:
+      de: "ist nicht gültig"
+      es: "no es válido"
+      fr: "n'est pas valide"
+      pt-PT: "é inválido"
+      sv: "är ogiltigt"
+    confirmation:
+      de: "stimmt nicht mit %{attribute} überein"
+      es: "no coincide con %{attribute}"
+      fr: "ne correspond pas à %{attribute}"
+      pt-PT: "não coincide com %{attribute}"
+      sv: "stämmer inte överens med %{attribute}"
+    accepted:
+      de: "muss akzeptiert werden"
+      es: "debe aceptarse"
+      fr: "doit être accepté(e)"
+      pt-PT: "tem de ser aceite"
+      sv: "måste accepteras"
+    empty:
+      de: "muss ausgefüllt werden"
+      es: "no puede estar vacío"
+      fr: "ne peut pas être vide"
+      pt-PT: "não pode estar vazio"
+      sv: "får inte vara tomt"
+    blank:
+      de: "muss ausgefüllt werden"
+      es: "no puede estar en blanco"
+      fr: "ne peut pas être vide"
+      pt-PT: "não pode estar em branco"
+      sv: "måste fyllas i"
+    present:
+      de: "darf nicht ausgefüllt werden"
+      es: "debe estar en blanco"
+      fr: "doit être vide"
+      pt-PT: "tem de estar em branco"
+      sv: "måste vara tomt"
+    too_long:
+      de:
+        one: "ist zu lang (höchstens 1 Zeichen)"
+        other: "ist zu lang (höchstens %{count} Zeichen)"
+      es:
+        one: "es demasiado largo (máximo: 1 carácter)"
+        other: "es demasiado largo (máximo: %{count} caracteres)"
+      fr:
+        one: "est trop long (maximum : 1 caractère)"
+        other: "est trop long (maximum : %{count} caractères)"
+      pt-PT:
+        one: "é demasiado longo (máximo: 1 carácter)"
+        other: "é demasiado longo (máximo: %{count} caracteres)"
+      sv:
+        one: "är för långt (max 1 tecken)"
+        other: "är för långt (max %{count} tecken)"
+    password_too_long:
+      de: "ist zu lang"
+      es: "es demasiado largo"
+      fr: "est trop long"
+      pt-PT: "é demasiado longo"
+      sv: "är för långt"
+    too_short:
+      de:
+        one: "ist zu kurz (mindestens 1 Zeichen)"
+        other: "ist zu kurz (mindestens %{count} Zeichen)"
+      es:
+        one: "es demasiado corto (mínimo: 1 carácter)"
+        other: "es demasiado corto (mínimo: %{count} caracteres)"
+      fr:
+        one: "est trop court (minimum : 1 caractère)"
+        other: "est trop court (minimum : %{count} caractères)"
+      pt-PT:
+        one: "é demasiado curto (mínimo: 1 carácter)"
+        other: "é demasiado curto (mínimo: %{count} caracteres)"
+      sv:
+        one: "är för kort (minst 1 tecken)"
+        other: "är för kort (minst %{count} tecken)"
+    wrong_length:
+      de:
+        one: "hat die falsche Länge (muss genau 1 Zeichen lang sein)"
+        other: "hat die falsche Länge (muss genau %{count} Zeichen lang sein)"
+      es:
+        one: "no tiene la longitud correcta (debe tener 1 carácter)"
+        other: "no tiene la longitud correcta (debe tener %{count} caracteres)"
+      fr:
+        one: "n'a pas la bonne longueur (doit comporter 1 caractère)"
+        other: "n'a pas la bonne longueur (doit comporter %{count} caractères)"
+      pt-PT:
+        one: "tem o comprimento errado (deve ter 1 carácter)"
+        other: "tem o comprimento errado (deve ter %{count} caracteres)"
+      sv:
+        one: "har fel längd (ska vara 1 tecken)"
+        other: "har fel längd (ska vara %{count} tecken)"
+    not_a_number:
+      de: "ist keine Zahl"
+      es: "no es un número"
+      fr: "n'est pas un nombre"
+      pt-PT: "não é um número"
+      sv: "är inte ett tal"
+    not_an_integer:
+      de: "muss eine ganze Zahl sein"
+      es: "debe ser un número entero"
+      fr: "doit être un nombre entier"
+      pt-PT: "tem de ser um número inteiro"
+      sv: "måste vara ett heltal"
+    greater_than:
+      de: "muss größer als %{count} sein"
+      es: "debe ser mayor que %{count}"
+      fr: "doit être supérieur à %{count}"
+      pt-PT: "tem de ser superior a %{count}"
+      sv: "måste vara större än %{count}"
+    greater_than_or_equal_to:
+      de: "muss größer oder gleich %{count} sein"
+      es: "debe ser mayor o igual que %{count}"
+      fr: "doit être supérieur ou égal à %{count}"
+      pt-PT: "tem de ser superior ou igual a %{count}"
+      sv: "måste vara större än eller lika med %{count}"
+    equal_to:
+      de: "muss gleich %{count} sein"
+      es: "debe ser igual a %{count}"
+      fr: "doit être égal à %{count}"
+      pt-PT: "tem de ser igual a %{count}"
+      sv: "måste vara lika med %{count}"
+    less_than:
+      de: "muss kleiner als %{count} sein"
+      es: "debe ser menor que %{count}"
+      fr: "doit être inférieur à %{count}"
+      pt-PT: "tem de ser inferior a %{count}"
+      sv: "måste vara mindre än %{count}"
+    less_than_or_equal_to:
+      de: "muss kleiner oder gleich %{count} sein"
+      es: "debe ser menor o igual que %{count}"
+      fr: "doit être inférieur ou égal à %{count}"
+      pt-PT: "tem de ser inferior ou igual a %{count}"
+      sv: "måste vara mindre än eller lika med %{count}"
+    other_than:
+      de: "darf nicht %{count} sein"
+      es: "debe ser distinto de %{count}"
+      fr: "doit être différent de %{count}"
+      pt-PT: "tem de ser diferente de %{count}"
+      sv: "får inte vara %{count}"
+    in:
+      de: "muss in %{count} liegen"
+      es: "debe estar en %{count}"
+      fr: "doit être dans %{count}"
+      pt-PT: "tem de estar em %{count}"
+      sv: "måste vara i %{count}"
+    odd:
+      de: "muss ungerade sein"
+      es: "debe ser impar"
+      fr: "doit être impair"
+      pt-PT: "tem de ser ímpar"
+      sv: "måste vara udda"
+    even:
+      de: "muss gerade sein"
+      es: "debe ser par"
+      fr: "doit être pair"
+      pt-PT: "tem de ser par"
+      sv: "måste vara jämnt"
+    taken:
+      de: "ist bereits vergeben"
+      es: "ya está en uso"
+      fr: "est déjà utilisé(e)"
+      pt-PT: "já foi utilizado"
+      sv: "är redan upptaget"
+mongoid:
+  errors:
+    messages:
+      blank_in_locale:
+        de: "muss in %{location} ausgefüllt werden"
+        es: "no puede estar en blanco en %{location}"
+        fr: "ne peut pas être vide en %{location}"
+        pt-PT: "não pode estar em branco em %{location}"
+        sv: "måste fyllas i för %{location}"
+datetime:
+  distance_in_words:
+    half_a_minute:
+      de: "eine halbe Minute"
+      es: "medio minuto"
+      fr: "une demi-minute"
+      pt-PT: "meio minuto"
+      sv: "en halv minut"
+    less_than_x_seconds:
+      de:
+        one: "weniger als 1 Sekunde"
+        other: "weniger als %{count} Sekunden"
+      es:
+        one: "menos de 1 segundo"
+        other: "menos de %{count} segundos"
+      fr:
+        one: "moins d'une seconde"
+        other: "moins de %{count} secondes"
+      pt-PT:
+        one: "menos de 1 segundo"
+        other: "menos de %{count} segundos"
+      sv:
+        one: "mindre än 1 sekund"
+        other: "mindre än %{count} sekunder"
+    x_seconds:
+      de:
+        one: "1 Sekunde"
+        other: "%{count} Sekunden"
+      es:
+        one: "1 segundo"
+        other: "%{count} segundos"
+      fr:
+        one: "1 seconde"
+        other: "%{count} secondes"
+      pt-PT:
+        one: "1 segundo"
+        other: "%{count} segundos"
+      sv:
+        one: "1 sekund"
+        other: "%{count} sekunder"
+    less_than_x_minutes:
+      de:
+        one: "weniger als 1 Minute"
+        other: "weniger als %{count} Minuten"
+      es:
+        one: "menos de un minuto"
+        other: "menos de %{count} minutos"
+      fr:
+        one: "moins d'une minute"
+        other: "moins de %{count} minutes"
+      pt-PT:
+        one: "menos de um minuto"
+        other: "menos de %{count} minutos"
+      sv:
+        one: "mindre än en minut"
+        other: "mindre än %{count} minuter"
+    x_minutes:
+      de:
+        one: "1 Minute"
+        other: "%{count} Minuten"
+      es:
+        one: "1 minuto"
+        other: "%{count} minutos"
+      fr:
+        one: "1 minute"
+        other: "%{count} minutes"
+      pt-PT:
+        one: "1 minuto"
+        other: "%{count} minutos"
+      sv:
+        one: "1 minut"
+        other: "%{count} minuter"
+    about_x_hours:
+      de:
+        one: "etwa 1 Stunde"
+        other: "etwa %{count} Stunden"
+      es:
+        one: "alrededor de 1 hora"
+        other: "alrededor de %{count} horas"
+      fr:
+        one: "environ 1 heure"
+        other: "environ %{count} heures"
+      pt-PT:
+        one: "cerca de 1 hora"
+        other: "cerca de %{count} horas"
+      sv:
+        one: "ungefär 1 timme"
+        other: "ungefär %{count} timmar"
+    x_days:
+      de:
+        one: "1 Tag"
+        other: "%{count} Tage"
+      es:
+        one: "1 día"
+        other: "%{count} días"
+      fr:
+        one: "1 jour"
+        other: "%{count} jours"
+      pt-PT:
+        one: "1 dia"
+        other: "%{count} dias"
+      sv:
+        one: "1 dag"
+        other: "%{count} dagar"
+    about_x_months:
+      de:
+        one: "etwa 1 Monat"
+        other: "etwa %{count} Monate"
+      es:
+        one: "alrededor de 1 mes"
+        other: "alrededor de %{count} meses"
+      fr:
+        one: "environ 1 mois"
+        other: "environ %{count} mois"
+      pt-PT:
+        one: "cerca de 1 mês"
+        other: "cerca de %{count} meses"
+      sv:
+        one: "ungefär 1 månad"
+        other: "ungefär %{count} månader"
+    x_months:
+      de:
+        one: "1 Monat"
+        other: "%{count} Monate"
+      es:
+        one: "1 mes"
+        other: "%{count} meses"
+      fr:
+        one: "1 mois"
+        other: "%{count} mois"
+      pt-PT:
+        one: "1 mês"
+        other: "%{count} meses"
+      sv:
+        one: "1 månad"
+        other: "%{count} månader"
+    about_x_years:
+      de:
+        one: "etwa 1 Jahr"
+        other: "etwa %{count} Jahre"
+      es:
+        one: "alrededor de 1 año"
+        other: "alrededor de %{count} años"
+      fr:
+        one: "environ 1 an"
+        other: "environ %{count} ans"
+      pt-PT:
+        one: "cerca de 1 ano"
+        other: "cerca de %{count} anos"
+      sv:
+        one: "ungefär 1 år"
+        other: "ungefär %{count} år"
+    over_x_years:
+      de:
+        one: "mehr als 1 Jahr"
+        other: "mehr als %{count} Jahre"
+      es:
+        one: "más de 1 año"
+        other: "más de %{count} años"
+      fr:
+        one: "plus de 1 an"
+        other: "plus de %{count} ans"
+      pt-PT:
+        one: "mais de 1 ano"
+        other: "mais de %{count} anos"
+      sv:
+        one: "mer än 1 år"
+        other: "mer än %{count} år"
+    almost_x_years:
+      de:
+        one: "fast 1 Jahr"
+        other: "fast %{count} Jahre"
+      es:
+        one: "casi 1 año"
+        other: "casi %{count} años"
+      fr:
+        one: "presque 1 an"
+        other: "presque %{count} ans"
+      pt-PT:
+        one: "quase 1 ano"
+        other: "quase %{count} anos"
+      sv:
+        one: "nästan 1 år"
+        other: "nästan %{count} år"
+models:
+  errors:
+    template:
+      header:
+        de:
+          one: "Es gab 1 Fehler, deshalb konnte %{model} nicht gespeichert werden"
+          other: "Es gab %{count} Fehler, deshalb konnte %{model} nicht gespeichert werden"
+        es:
+          one: "Un error ha impedido guardar este elemento (%{model})"
+          other: "%{count} errores han impedido guardar este elemento (%{model})"
+        fr:
+          one: "1 erreur a empêché l'enregistrement de ce(tte) %{model}"
+          other: "%{count} erreurs ont empêché l'enregistrement de ce(tte) %{model}"
+        pt-PT:
+          one: "1 erro impediu que este(a) %{model} fosse guardado(a)"
+          other: "%{count} erros impediram que este(a) %{model} fosse guardado(a)"
+        sv:
+          one: "1 fel gjorde att %{model} inte kunde sparas"
+          other: "%{count} fel gjorde att %{model} inte kunde sparas"
+      body:
+        de: "Folgende Felder sind fehlerhaft:"
+        es: "Ha habido problemas en los siguientes campos:"
+        fr: "Des problèmes sont survenus dans les champs suivants :"
+        pt-PT: "Ocorreram problemas nos seguintes campos:"
+        sv: "Det finns problem med följande fält:"
+will_paginate:
+  previous_label:
+    de: "&#8592; Zurück"
+    es: "&#8592; Anterior"
+    fr: "&#8592; Précédent"
+    pt-PT: "&#8592; Anterior"
+    sv: "&#8592; Föregående"
+  previous_aria_label:
+    de: "Vorherige Seite"
+    es: "Página anterior"
+    fr: "Page précédente"
+    pt-PT: "Página anterior"
+    sv: "Föregående sida"
+  next_label:
+    de: "Weiter &#8594;"
+    es: "Siguiente &#8594;"
+    fr: "Suivant &#8594;"
+    pt-PT: "Seguinte &#8594;"
+    sv: "Nästa &#8594;"
+  next_aria_label:
+    de: "Nächste Seite"
+    es: "Página siguiente"
+    fr: "Page suivante"
+    pt-PT: "Página seguinte"
+    sv: "Nästa sida"
+  page_gap:
+    de: "&hellip;"
+    es: "&hellip;"
+    fr: "&hellip;"
+    pt-PT: "&hellip;"
+    sv: "&hellip;"
+  container_aria_label:
+    de: "Seitennavigation"
+    es: "Paginación"
+    fr: "Pagination"
+    pt-PT: "Paginação"
+    sv: "Sidnumrering"
+  page_aria_label:
+    de: "Seite %{page}"
+    es: "Página %{page}"
+    fr: "Page %{page}"
+    pt-PT: "Página %{page}"
+    sv: "Sida %{page}"
+  page_entries_info:
+    single_page:
+      de:
+        zero: "Keine %{model} gefunden"
+        one: "1 %{model} wird angezeigt"
+        other: "Alle %{count} %{model} werden angezeigt"
+      es:
+        zero: "No se ha encontrado ningún resultado (%{model})"
+        one: "Mostrando 1 resultado (%{model})"
+        other: "Mostrando los %{count} resultados (%{model})"
+      fr:
+        zero: "Aucun(e) %{model} trouvé(e)"
+        one: "Affichage de 1 %{model}"
+        other: "Affichage de tous les %{count} %{model}"
+      pt-PT:
+        zero: "Nenhum(a) %{model} encontrado(a)"
+        one: "A mostrar 1 %{model}"
+        other: "A mostrar todos os %{count} %{model}"
+      sv:
+        zero: "Inga %{model} hittades"
+        one: "Visar 1 %{model}"
+        other: "Visar alla %{count} %{model}"
+    single_page_html:
+      de:
+        zero: "Keine %{model} gefunden"
+        one: "<b>1</b> %{model} wird angezeigt"
+        other: "Alle <b>%{count}</b> %{model} werden angezeigt"
+      es:
+        zero: "No se ha encontrado ningún resultado (%{model})"
+        one: "Mostrando <b>1</b> resultado (%{model})"
+        other: "Mostrando <b>los&nbsp;%{count}</b> resultados (%{model})"
+      fr:
+        zero: "Aucun(e) %{model} trouvé(e)"
+        one: "Affichage de <b>1</b> %{model}"
+        other: "Affichage de <b>tous&nbsp;les&nbsp;%{count}</b> %{model}"
+      pt-PT:
+        zero: "Nenhum(a) %{model} encontrado(a)"
+        one: "A mostrar <b>1</b> %{model}"
+        other: "A mostrar <b>todos&nbsp;os&nbsp;%{count}</b> %{model}"
+      sv:
+        zero: "Inga %{model} hittades"
+        one: "Visar <b>1</b> %{model}"
+        other: "Visar <b>alla&nbsp;%{count}</b> %{model}"
+    multi_page:
+      de: "%{model} %{from} - %{to} von insgesamt %{count} werden angezeigt"
+      es: "Mostrando %{model} %{from} - %{to} de %{count} en total"
+      fr: "Affichage de %{model} %{from} - %{to} sur %{count} au total"
+      pt-PT: "A mostrar %{model} %{from} - %{to} de %{count} no total"
+      sv: "Visar %{model} %{from} - %{to} av totalt %{count}"
+    multi_page_html:
+      de: "%{model} <b>%{from}&nbsp;-&nbsp;%{to}</b> von insgesamt <b>%{count}</b> werden angezeigt"
+      es: "Mostrando %{model} <b>%{from}&nbsp;-&nbsp;%{to}</b> de <b>%{count}</b> en total"
+      fr: "Affichage de %{model} <b>%{from}&nbsp;-&nbsp;%{to}</b> sur <b>%{count}</b> au total"
+      pt-PT: "A mostrar %{model} <b>%{from}&nbsp;-&nbsp;%{to}</b> de <b>%{count}</b> no total"
+      sv: "Visar %{model} <b>%{from}&nbsp;-&nbsp;%{to}</b> av totalt <b>%{count}</b>"

@@ -1,6 +1,0 @@
-pt-PT:
-  membership_row:
-    _shifts:
-      shift_points:
-        one: "%{points}/%{required} ponto de turno"
-        other: "%{points}/%{required} pontos de turno"

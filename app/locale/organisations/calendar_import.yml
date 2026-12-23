@@ -1,0 +1,23 @@
+organisations:
+  calendar_import:
+    intro_html:
+      en: Add one iCal URL per line from Luma, Google Calendar, Outlook, or iCloud. After you save, Dandelion imports upcoming events and keeps them in sync. <a target="_blank" href="/docs/organisations#ical-sync">Read more</a>
+      de: Fügen Sie pro Zeile eine iCal-URL von Luma, Google Calendar, Outlook oder iCloud hinzu. Nach dem Speichern importiert Dandelion bevorstehende Veranstaltungen und hält sie synchron. <a target="_blank" href="/docs/organisations#ical-sync">Mehr erfahren</a>
+      es: Añade una URL de iCal por línea de Luma, Google Calendar, Outlook o iCloud. Tras guardar, Dandelion importa los próximos eventos y los mantiene sincronizados. <a target="_blank" href="/docs/organisations#ical-sync">Más información</a>
+      fr: Ajoutez une URL iCal par ligne depuis Luma, Google Calendar, Outlook ou iCloud. Après l'enregistrement, Dandelion importe les événements à venir et les garde synchronisés. <a target="_blank" href="/docs/organisations#ical-sync">En savoir plus</a>
+      pt-PT: Adicione um URL iCal por linha do Luma, Google Calendar, Outlook ou iCloud. Depois de guardar, o Dandelion importa os próximos eventos e mantém-nos sincronizados. <a target="_blank" href="/docs/organisations#ical-sync">Saber mais</a>
+      sv: Lägg till en iCal-URL per rad från Luma, Google Calendar, Outlook eller iCloud. När du har sparat importerar Dandelion kommande evenemang och håller dem synkroniserade. <a target="_blank" href="/docs/organisations#ical-sync">Läs mer</a>
+    last_synced:
+      en: Last synced on %{time}
+      de: Zuletzt synchronisiert am %{time}
+      es: Última sincronización el %{time}
+      fr: Dernière synchronisation le %{time}
+      pt-PT: Última sincronização em %{time}
+      sv: Senast synkroniserad %{time}
+    save_and_sync:
+      en: Save and sync
+      de: Speichern und synchronisieren
+      es: Guardar y sincronizar
+      fr: Enregistrer et synchroniser
+      pt-PT: Guardar e sincronizar
+      sv: Spara och synkronisera

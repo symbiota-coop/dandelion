@@ -1,0 +1,79 @@
+stats:
+  trace:
+    back:
+      en: Traces
+      de: Traces
+      es: Trazas
+      fr: Traces
+      pt-PT: Traces
+      sv: Traces
+    xhr:
+      en: XHR
+      de: XHR
+      es: XHR
+      fr: XHR
+      pt-PT: XHR
+      sv: XHR
+    ms:
+      en: "%{ms} ms"
+      de: "%{ms} ms"
+      es: "%{ms} ms"
+      fr: "%{ms} ms"
+      pt-PT: "%{ms} ms"
+      sv: "%{ms} ms"
+    no_spans:
+      en: No spans
+      de: Keine Spans
+      es: Sin spans
+      fr: Aucun span
+      pt-PT: Sem spans
+      sv: Inga spans
+    op:
+      en: Op
+      de: Op
+      es: Op
+      fr: Op
+      pt-PT: Op
+      sv: Op
+    spans:
+      en: Spans
+      de: Spans
+      es: Spans
+      fr: Spans
+      pt-PT: Spans
+      sv: Spans
+    self_time:
+      en: Self time
+      de: Eigene Zeit
+      es: Tiempo propio
+      fr: Temps propre
+      pt-PT: Tempo próprio
+      sv: Egen tid
+    self_time_tooltip:
+      en: "The span's time less its children's"
+      de: "Die Zeit des Spans abzüglich der Zeit seiner untergeordneten Spans"
+      es: "El tiempo del span menos el de sus hijos"
+      fr: "Le temps du span moins celui de ses enfants"
+      pt-PT: "O tempo do span menos o dos seus filhos"
+      sv: "Spanens tid minus dess underordnade"
+    span:
+      en: Span
+      de: Span
+      es: Span
+      fr: Span
+      pt-PT: Span
+      sv: Span
+    time:
+      en: Time
+      de: Zeit
+      es: Tiempo
+      fr: Temps
+      pt-PT: Tempo
+      sv: Tid
+    start:
+      en: Start
+      de: Start
+      es: Inicio
+      fr: Début
+      pt-PT: Início
+      sv: Start

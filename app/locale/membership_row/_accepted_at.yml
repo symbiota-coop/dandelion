@@ -1,0 +1,9 @@
+membership_row:
+  _accepted_at:
+    accepted_at:
+      en: Accepted at %{number} %{vouchers}
+      de: Aufgenommen am %{number} %{vouchers}
+      es: Aceptado el %{number} %{vouchers}
+      fr: Accepté le %{number} %{vouchers}
+      pt-PT: Aceite em %{number} %{vouchers}
+      sv: Godkänd %{number} %{vouchers}

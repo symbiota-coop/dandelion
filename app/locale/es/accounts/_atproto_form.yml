@@ -1,5 +1,0 @@
-es:
-  accounts:
-    _atproto_form:
-      placeholder: usuario.bsky.social
-      aria_label: Usuario de Bluesky

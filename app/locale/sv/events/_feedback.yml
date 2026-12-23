@@ -1,5 +1,0 @@
-sv:
-  events:
-    _feedback:
-      events_of: Feedback på evenemang med %{name}
-      facilitator_events: Feedback på evenemang med %{name}

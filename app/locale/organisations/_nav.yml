@@ -1,0 +1,135 @@
+organisations:
+  _nav:
+    view_html:
+      en: <i class="bi bi-flag-fill"></i> View organisation
+      de: <i class="bi bi-flag-fill"></i> Organisation ansehen
+      es: <i class="bi bi-flag-fill"></i> Ver organización
+      fr: <i class="bi bi-flag-fill"></i> Voir l'organisation
+      pt-PT: <i class="bi bi-flag-fill"></i> Ver organização
+      sv: <i class="bi bi-flag-fill"></i> Visa organisation
+    settings_html:
+      en: <i class="bi bi-gear-fill"></i> Settings
+      de: <i class="bi bi-gear-fill"></i> Einstellungen
+      es: <i class="bi bi-gear-fill"></i> Ajustes
+      fr: <i class="bi bi-gear-fill"></i> Paramètres
+      pt-PT: <i class="bi bi-gear-fill"></i> Definições
+      sv: <i class="bi bi-gear-fill"></i> Inställningar
+    followers_html:
+      en: <i class="bi bi-people-fill"></i> Followers <span class="badge text-bg-primary">%{count}</span>
+      de: <i class="bi bi-people-fill"></i> Follower <span class="badge text-bg-primary">%{count}</span>
+      es: <i class="bi bi-people-fill"></i> Seguidores <span class="badge text-bg-primary">%{count}</span>
+      fr: <i class="bi bi-people-fill"></i> Abonnés <span class="badge text-bg-primary">%{count}</span>
+      pt-PT: <i class="bi bi-people-fill"></i> Seguidores <span class="badge text-bg-primary">%{count}</span>
+      sv: <i class="bi bi-people-fill"></i> Följare <span class="badge text-bg-primary">%{count}</span>
+    events_html:
+      en: <i class="bi bi-calendar-event"></i> Events
+      de: <i class="bi bi-calendar-event"></i> Veranstaltungen
+      es: <i class="bi bi-calendar-event"></i> Eventos
+      fr: <i class="bi bi-calendar-event"></i> Événements
+      pt-PT: <i class="bi bi-calendar-event"></i> Eventos
+      sv: <i class="bi bi-calendar-event"></i> Evenemang
+    event_stats_html:
+      en: <i class="bi bi-bar-chart-line-fill"></i> Event stats
+      de: <i class="bi bi-bar-chart-line-fill"></i> Veranstaltungsstatistiken
+      es: <i class="bi bi-bar-chart-line-fill"></i> Estadísticas de eventos
+      fr: <i class="bi bi-bar-chart-line-fill"></i> Statistiques des événements
+      pt-PT: <i class="bi bi-bar-chart-line-fill"></i> Estatísticas de eventos
+      sv: <i class="bi bi-bar-chart-line-fill"></i> Evenemangsstatistik
+    create_event_html:
+      en: <i class="bi bi-plus-square-fill"></i> Create an event
+      de: <i class="bi bi-plus-square-fill"></i> Veranstaltung erstellen
+      es: <i class="bi bi-plus-square-fill"></i> Crear un evento
+      fr: <i class="bi bi-plus-square-fill"></i> Créer un événement
+      pt-PT: <i class="bi bi-plus-square-fill"></i> Criar um evento
+      sv: <i class="bi bi-plus-square-fill"></i> Skapa ett evenemang
+    orders_html:
+      en: <i class="bi bi-cart-fill"></i> Orders
+      de: <i class="bi bi-cart-fill"></i> Bestellungen
+      es: <i class="bi bi-cart-fill"></i> Pedidos
+      fr: <i class="bi bi-cart-fill"></i> Commandes
+      pt-PT: <i class="bi bi-cart-fill"></i> Encomendas
+      sv: <i class="bi bi-cart-fill"></i> Beställningar
+    discount_codes_html:
+      en: <i class="bi bi-terminal"></i> Discount codes
+      de: <i class="bi bi-terminal"></i> Rabattcodes
+      es: <i class="bi bi-terminal"></i> Códigos de descuento
+      fr: <i class="bi bi-terminal"></i> Codes de réduction
+      pt-PT: <i class="bi bi-terminal"></i> Códigos de desconto
+      sv: <i class="bi bi-terminal"></i> Rabattkoder
+    feedback_html:
+      en: <i class="bi bi-chat-left-quote"></i> Feedback
+      de: <i class="bi bi-chat-left-quote"></i> Feedback
+      es: <i class="bi bi-chat-left-quote"></i> Opiniones
+      fr: <i class="bi bi-chat-left-quote"></i> Avis
+      pt-PT: <i class="bi bi-chat-left-quote"></i> Feedback
+      sv: <i class="bi bi-chat-left-quote"></i> Feedback
+    ical_html:
+      en: <i class="bi bi-calendar-plus"></i> iCal sync
+      de: <i class="bi bi-calendar-plus"></i> iCal-Synchronisierung
+      es: <i class="bi bi-calendar-plus"></i> Sincronización iCal
+      fr: <i class="bi bi-calendar-plus"></i> Synchronisation iCal
+      pt-PT: <i class="bi bi-calendar-plus"></i> Sincronização iCal
+      sv: <i class="bi bi-calendar-plus"></i> iCal-synk
+    bluesky_html:
+      en: <i class="bi bi-bluesky"></i> Bluesky/ATProto
+      de: <i class="bi bi-bluesky"></i> Bluesky/ATProto
+      es: <i class="bi bi-bluesky"></i> Bluesky/ATProto
+      fr: <i class="bi bi-bluesky"></i> Bluesky/ATProto
+      pt-PT: <i class="bi bi-bluesky"></i> Bluesky/ATProto
+      sv: <i class="bi bi-bluesky"></i> Bluesky/ATProto
+    mailer_html:
+      en: <i class="bi bi-envelope-fill"></i> Mailer
+      de: <i class="bi bi-envelope-fill"></i> Newsletter
+      es: <i class="bi bi-envelope-fill"></i> Newsletter
+      fr: <i class="bi bi-envelope-fill"></i> Newsletter
+      pt-PT: <i class="bi bi-envelope-fill"></i> Newsletter
+      sv: <i class="bi bi-envelope-fill"></i> Nyhetsbrev
+    carousels:
+      en: Carousels
+      de: Karussells
+      es: Carruseles
+      fr: Carrousels
+      pt-PT: Carrosséis
+      sv: Karuseller
+    tiers:
+      en: Tiers
+      de: Stufen
+      es: Niveles
+      fr: Paliers
+      pt-PT: Níveis
+      sv: Nivåer
+    welcome_emails:
+      en: Welcome emails
+      de: Willkommens-E-Mails
+      es: Emails de bienvenida
+      fr: E-mails de bienvenue
+      pt-PT: Emails de boas-vindas
+      sv: Välkomstmejl
+    bans:
+      en: Bans
+      de: Sperren
+      es: Bloqueos
+      fr: Bannissements
+      pt-PT: Banimentos
+      sv: Avstängningar
+    audience_stats:
+      en: Audience stats
+      de: Publikumsstatistiken
+      es: Estadísticas de audiencia
+      fr: Statistiques d'audience
+      pt-PT: Estatísticas do público
+      sv: Publikstatistik
+    contribute:
+      en: Contribute
+      de: Beitragen
+      es: Contribuir
+      fr: Contribuer
+      pt-PT: Contribuir
+      sv: Bidra
+    delete:
+      en: Delete organisation
+      de: Organisation löschen
+      es: Eliminar organización
+      fr: Supprimer l'organisation
+      pt-PT: Eliminar organização
+      sv: Ta bort organisation

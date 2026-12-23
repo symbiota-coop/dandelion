@@ -1,0 +1,51 @@
+stats:
+  files:
+    showing_html:
+      en: Showing <strong>%{files}</strong> files
+      de: Es werden <strong>%{files}</strong> Dateien angezeigt
+      es: Mostrando <strong>%{files}</strong> archivos
+      fr: Affichage de <strong>%{files}</strong> fichiers
+      pt-PT: A mostrar <strong>%{files}</strong> ficheiros
+      sv: Visar <strong>%{files}</strong> filer
+    totaling_html:
+      en: totaling <strong>%{size}</strong>
+      de: mit insgesamt <strong>%{size}</strong>
+      es: con un total de <strong>%{size}</strong>
+      fr: pour un total de <strong>%{size}</strong>
+      pt-PT: num total de <strong>%{size}</strong>
+      sv: som tillsammans är <strong>%{size}</strong>
+    file:
+      en: File
+      de: Datei
+      es: Archivo
+      fr: Fichier
+      pt-PT: Ficheiro
+      sv: Fil
+    size:
+      en: Size
+      de: Größe
+      es: Tamaño
+      fr: Taille
+      pt-PT: Tamanho
+      sv: Storlek
+    modified:
+      en: Modified
+      de: Geändert
+      es: Modificado
+      fr: Modifié
+      pt-PT: Modificado
+      sv: Ändrad
+    bytes:
+      en: "%{size} B"
+      de: "%{size} B"
+      es: "%{size} B"
+      fr: "%{size} o"
+      pt-PT: "%{size} B"
+      sv: "%{size} B"
+    kilobytes:
+      en: "%{size} KB"
+      de: "%{size} KB"
+      es: "%{size} KB"
+      fr: "%{size} Ko"
+      pt-PT: "%{size} KB"
+      sv: "%{size} kB"

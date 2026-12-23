@@ -1,0 +1,30 @@
+accounts:
+  _add:
+    search_accounts:
+      en: Search accounts
+      de: Konten suchen
+      es: Buscar cuentas
+      fr: Rechercher des comptes
+      pt-PT: Pesquisar contas
+      sv: Sök konton
+    add:
+      en: Add %{role}
+      de: "%{role} hinzufügen"
+      es: Añadir %{role}
+      fr: "Ajouter : %{role}"
+      pt-PT: Adicionar %{role}
+      sv: Lägg till %{role}
+    remove:
+      en: Remove %{role}
+      de: "%{role} entfernen"
+      es: Quitar %{role}
+      fr: "Retirer : %{role}"
+      pt-PT: Remover %{role}
+      sv: Ta bort %{role}
+    confirm_remove:
+      en: Are you sure you want to remove this %{role}?
+      de: Sind Sie sicher, dass Sie diese Rolle (%{role}) entfernen möchten?
+      es: ¿Seguro que quieres quitar a este %{role}?
+      fr: Êtes-vous sûr de vouloir retirer ce rôle (%{role}) ?
+      pt-PT: Tem a certeza de que quer remover este %{role}?
+      sv: Är du säker på att du vill ta bort den här rollen (%{role})?

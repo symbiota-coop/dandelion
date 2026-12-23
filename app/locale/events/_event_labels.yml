@@ -1,0 +1,30 @@
+events:
+  _event_labels:
+    featured:
+      en: Featured
+      de: Hervorgehoben
+      es: Destacado
+      fr: À la une
+      pt-PT: Em destaque
+      sv: Utvalt
+    sales_ended:
+      en: Sales ended
+      de: Verkauf beendet
+      es: Ventas finalizadas
+      fr: Ventes terminées
+      pt-PT: Vendas terminadas
+      sv: Försäljningen har avslutats
+    sold_out:
+      en: Sold out
+      de: Ausverkauft
+      es: Agotado
+      fr: Complet
+      pt-PT: Esgotado
+      sv: Slutsåld
+    locked:
+      en: Locked
+      de: Gesperrt
+      es: Bloqueado
+      fr: Verrouillé
+      pt-PT: Bloqueado
+      sv: Låst

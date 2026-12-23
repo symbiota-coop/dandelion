@@ -1,0 +1,16 @@
+root:
+  error:
+    title:
+      en: Uhoh! Something went wrong.
+      de: Hoppla! Etwas ist schiefgelaufen.
+      es: ¡Vaya! Algo ha salido mal.
+      fr: Oups ! Une erreur s'est produite.
+      pt-PT: Ups! Algo correu mal.
+      sv: Hoppsan! Något gick fel.
+    apology:
+      en: We apologise for the inconvenience. We'll be in touch as soon as we have a fix.
+      de: Wir entschuldigen uns für die Unannehmlichkeiten. Wir melden uns, sobald wir eine Lösung haben.
+      es: Sentimos las molestias. Nos pondremos en contacto contigo en cuanto tengamos una solución.
+      fr: Nous nous excusons pour la gêne occasionnée. Nous vous recontacterons dès que nous aurons une solution.
+      pt-PT: Pedimos desculpa pelo incómodo. Entraremos em contacto assim que tivermos uma correção.
+      sv: Vi ber om ursäkt för besväret. Vi hör av oss så snart vi har en lösning.

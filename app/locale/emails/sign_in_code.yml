@@ -1,0 +1,23 @@
+emails:
+  sign_in_code:
+    requested:
+      en: "Someone (hopefully you) requested a sign in code for Dandelion:"
+      de: "Jemand (hoffentlich Sie) hat einen Anmeldecode für Dandelion angefordert:"
+      es: "Alguien (esperamos que tú) ha solicitado un código para iniciar sesión en Dandelion:"
+      fr: "Quelqu'un (vous, on l'espère) a demandé un code de connexion pour Dandelion :"
+      pt-PT: "Alguém (esperemos que o próprio) pediu um código de início de sessão para o Dandelion:"
+      sv: "Någon (förhoppningsvis du) har begärt en inloggningskod till Dandelion:"
+    best_wishes:
+      en: Best wishes,
+      de: Beste Grüße
+      es: Un saludo,
+      fr: Cordialement,
+      pt-PT: Com os melhores cumprimentos,
+      sv: Allt gott,
+    signature:
+      en: The Dandelion team
+      de: Das Dandelion-Team
+      es: El equipo de Dandelion
+      fr: L'équipe Dandelion
+      pt-PT: A equipa do Dandelion
+      sv: Dandelion-teamet

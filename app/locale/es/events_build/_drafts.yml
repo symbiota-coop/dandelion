@@ -1,6 +1,0 @@
-es:
-  events_build:
-    _drafts:
-      title: Borradores
-      saved_ago: guardado hace %{time}
-      delete_draft: Eliminar borrador

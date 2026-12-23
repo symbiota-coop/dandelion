@@ -1,5 +1,0 @@
-es:
-  rpayments:
-    _build:
-      create: Crear pago
-      save: Guardar pago

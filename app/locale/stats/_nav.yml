@@ -1,0 +1,240 @@
+stats:
+  _nav:
+    title:
+      en: Admin
+      de: Administration
+      es: Administración
+      fr: Administration
+      pt-PT: Administração
+      sv: Administration
+    tools:
+      en: Tools
+      de: Werkzeuge
+      es: Herramientas
+      fr: Outils
+      pt-PT: Ferramentas
+      sv: Verktyg
+    admin:
+      en: Admin
+      de: Administration
+      es: Administración
+      fr: Administration
+      pt-PT: Administração
+      sv: Administration
+    performance:
+      en: Performance
+      de: Performance
+      es: Rendimiento
+      fr: Performances
+      pt-PT: Desempenho
+      sv: Prestanda
+    growth:
+      en: Growth
+      de: Wachstum
+      es: Crecimiento
+      fr: Croissance
+      pt-PT: Crescimento
+      sv: Tillväxt
+    community:
+      en: Community
+      de: Community
+      es: Comunidad
+      fr: Communauté
+      pt-PT: Comunidade
+      sv: Community
+    operations:
+      en: Operations
+      de: Betrieb
+      es: Operaciones
+      fr: Exploitation
+      pt-PT: Operações
+      sv: Drift
+    mongo:
+      en: Mongo
+      de: Mongo
+      es: Mongo
+      fr: Mongo
+      pt-PT: Mongo
+      sv: Mongo
+    server_checks:
+      en: Server checks
+      de: Server-Prüfungen
+      es: Comprobaciones del servidor
+      fr: Vérifications du serveur
+      pt-PT: Verificações do servidor
+      sv: Serverkontroller
+    code:
+      en: Code
+      de: Code
+      es: Código
+      fr: Code
+      pt-PT: Código
+      sv: Kod
+    transactions:
+      en: Transactions
+      de: Transaktionen
+      es: Transacciones
+      fr: Transactions
+      pt-PT: Transações
+      sv: Transaktioner
+    traces:
+      en: Traces
+      de: Traces
+      es: Trazas
+      fr: Traces
+      pt-PT: Traces
+      sv: Traces
+    spans:
+      en: Spans
+      de: Spans
+      es: Spans
+      fr: Spans
+      pt-PT: Spans
+      sv: Spans
+    orders:
+      en: Orders
+      de: Bestellungen
+      es: Pedidos
+      fr: Commandes
+      pt-PT: Encomendas
+      sv: Beställningar
+    referrals:
+      en: Referrals
+      de: Empfehlungen
+      es: Referidos
+      fr: Parrainages
+      pt-PT: Referências
+      sv: Värvningar
+    contributions:
+      en: Contributions
+      de: Beiträge
+      es: Contribuciones
+      fr: Contributions
+      pt-PT: Contribuições
+      sv: Bidrag
+    charts:
+      en: Charts
+      de: Diagramme
+      es: Gráficos
+      fr: Graphiques
+      pt-PT: Gráficos
+      sv: Diagram
+    comments:
+      en: Comments
+      de: Kommentare
+      es: Comentarios
+      fr: Commentaires
+      pt-PT: Comentários
+      sv: Kommentarer
+    delivery:
+      en: Delivery
+      de: Zustellung
+      es: Entrega
+      fr: Distribution
+      pt-PT: Entrega
+      sv: Leverans
+    asns:
+      en: ASNs
+      de: ASNs
+      es: ASN
+      fr: ASN
+      pt-PT: ASNs
+      sv: ASN:er
+    openrouter:
+      en: OpenRouter
+      de: OpenRouter
+      es: OpenRouter
+      fr: OpenRouter
+      pt-PT: OpenRouter
+      sv: OpenRouter
+    collections:
+      en: Collections
+      de: Collections
+      es: Colecciones
+      fr: Collections
+      pt-PT: Coleções
+      sv: Collections
+    indexes:
+      en: Indexes
+      de: Indizes
+      es: Índices
+      fr: Index
+      pt-PT: Índices
+      sv: Index
+    spring_clean:
+      en: Spring clean
+      de: Frühjahrsputz
+      es: Limpieza general
+      fr: Grand ménage
+      pt-PT: Limpeza de primavera
+      sv: Vårstädning
+    atlas:
+      en: Atlas
+      de: Atlas
+      es: Atlas
+      fr: Atlas
+      pt-PT: Atlas
+      sv: Atlas
+    caches:
+      en: Caches
+      de: Caches
+      es: Cachés
+      fr: Caches
+      pt-PT: Caches
+      sv: Cacher
+    images:
+      en: Images
+      de: Bilder
+      es: Imágenes
+      fr: Images
+      pt-PT: Imagens
+      sv: Bilder
+    routes:
+      en: Routes
+      de: Routen
+      es: Rutas
+      fr: Routes
+      pt-PT: Rotas
+      sv: Rutter
+    files:
+      en: Files
+      de: Dateien
+      es: Archivos
+      fr: Fichiers
+      pt-PT: Ficheiros
+      sv: Filer
+    packages:
+      en: Packages
+      de: Pakete
+      es: Paquetes
+      fr: Paquets
+      pt-PT: Pacotes
+      sv: Paket
+    icons:
+      en: Icons
+      de: Icons
+      es: Iconos
+      fr: Icônes
+      pt-PT: Ícones
+      sv: Ikoner
+    mongodb:
+      en: MongoDB
+      de: MongoDB
+      es: MongoDB
+      fr: MongoDB
+      pt-PT: MongoDB
+      sv: MongoDB
+    cloudflare:
+      en: Cloudflare
+      de: Cloudflare
+      es: Cloudflare
+      fr: Cloudflare
+      pt-PT: Cloudflare
+      sv: Cloudflare
+    mailgun:
+      en: Mailgun
+      de: Mailgun
+      es: Mailgun
+      fr: Mailgun
+      pt-PT: Mailgun
+      sv: Mailgun

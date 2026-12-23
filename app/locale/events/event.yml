@@ -1,0 +1,91 @@
+events:
+  event:
+    confirming_title:
+      en: Confirming your payment
+      de: Ihre Zahlung wird bestätigt
+      es: Confirmando tu pago
+      fr: Confirmation de votre paiement
+      pt-PT: A confirmar o seu pagamento
+      sv: Bekräftar din betalning
+    confirming:
+      en: We're confirming your payment...
+      de: Wir bestätigen Ihre Zahlung ...
+      es: Estamos confirmando tu pago...
+      fr: Nous confirmons votre paiement...
+      pt-PT: Estamos a confirmar o seu pagamento...
+      sv: Vi bekräftar din betalning...
+    confirming_with:
+      en: We're confirming your payment with %{provider}...
+      de: Wir bestätigen Ihre Zahlung bei %{provider} ...
+      es: Estamos confirmando tu pago con %{provider}...
+      fr: Nous confirmons votre paiement auprès de %{provider}...
+      pt-PT: Estamos a confirmar o seu pagamento com %{provider}...
+      sv: Vi bekräftar din betalning med %{provider}...
+    takes_a_minute:
+      en: "This usually takes a minute or two, but can sometimes take longer. You can close this page: we'll email your ticket as soon as your payment is confirmed."
+      de: "Das dauert normalerweise ein bis zwei Minuten, manchmal aber auch länger. Sie können diese Seite schließen: Wir senden Ihnen Ihr Ticket per E-Mail, sobald Ihre Zahlung bestätigt ist."
+      es: "Suele tardar uno o dos minutos, pero a veces puede tardar más. Puedes cerrar esta página: te enviaremos la entrada por email en cuanto se confirme el pago."
+      fr: "Cela prend généralement une ou deux minutes, mais peut parfois être plus long. Vous pouvez fermer cette page : nous vous enverrons votre billet par e-mail dès que votre paiement sera confirmé."
+      pt-PT: "Isto demora normalmente um ou dois minutos, mas por vezes pode demorar mais. Pode fechar esta página: enviaremos o seu bilhete por email assim que o pagamento for confirmado."
+      sv: "Det tar vanligtvis en till två minuter, men kan ibland ta längre tid. Du kan stänga den här sidan: vi mejlar din biljett så fort betalningen är bekräftad."
+    book_via:
+      en: Book via %{host}
+      de: Buchen über %{host}
+      es: Reservar en %{host}
+      fr: Réserver via %{host}
+      pt-PT: Reservar através de %{host}
+      sv: Boka via %{host}
+    join_waitlist:
+      en: Join waitlist
+      de: Auf die Warteliste
+      es: Apuntarse a la lista de espera
+      fr: Rejoindre la liste d'attente
+      pt-PT: Entrar na lista de espera
+      sv: Gå med i väntelistan
+    get_tickets:
+      en: Get tickets
+      de: Tickets sichern
+      es: Conseguir entradas
+      fr: Obtenir des billets
+      pt-PT: Obter bilhetes
+      sv: Skaffa biljetter
+    dates:
+      en:
+        one: "%{count} date"
+        other: "%{count} dates"
+      de:
+        one: "%{count} Termin"
+        other: "%{count} Termine"
+      es:
+        one: "%{count} fecha"
+        other: "%{count} fechas"
+      fr:
+        one: "%{count} date"
+        other: "%{count} dates"
+      pt-PT:
+        one: "%{count} data"
+        other: "%{count} datas"
+      sv:
+        one: "%{count} datum"
+        other: "%{count} datum"
+    nice_one:
+      en: "Nice one!"
+      de: "Gut gemacht!"
+      es: "¡Bien hecho!"
+      fr: "Bravo !"
+      pt-PT: "Muito bem!"
+      sv: "Bra jobbat!"
+    first_event:
+      en: "You've created your first event \U0001F389"
+      de: "Sie haben Ihre erste Veranstaltung erstellt \U0001F389"
+      es: "Has creado tu primer evento \U0001F389"
+      fr: "Vous avez créé votre premier événement \U0001F389"
+      pt-PT: "Criou o seu primeiro evento \U0001F389"
+      sv: "Du har skapat ditt första evenemang \U0001F389"
+    admin_dropdown:
+      en: "Here's the admin dropdown for the event"
+      de: "Hier ist das Administrator-Dropdown für die Veranstaltung"
+      es: "Este es el menú de administración del evento"
+      fr: "Voici le menu d'administration de l'événement"
+      pt-PT: "Aqui está o menu de administração do evento"
+      sv: "Här är administratörsmenyn för evenemanget"

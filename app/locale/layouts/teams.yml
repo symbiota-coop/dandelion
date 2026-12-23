@@ -1,0 +1,37 @@
+layouts:
+  teams:
+    team_members:
+      en: Team members
+      de: Teammitglieder
+      es: Miembros del equipo
+      fr: Membres de l'équipe
+      pt-PT: Membros da equipa
+      sv: Teammedlemmar
+    active_ago:
+      en: Active %{time} ago
+      de: Vor %{time} aktiv
+      es: Activo hace %{time}
+      fr: Actif il y a %{time}
+      pt-PT: Ativo há %{time}
+      sv: Aktiv för %{time} sedan
+    leave_team:
+      en: Leave team
+      de: Team verlassen
+      es: Salir del equipo
+      fr: Quitter l'équipe
+      pt-PT: Sair da equipa
+      sv: Lämna team
+    join:
+      en: Join
+      de: Beitreten
+      es: Unirse
+      fr: Rejoindre
+      pt-PT: Juntar-se
+      sv: Gå med
+    edit_team:
+      en: Edit team
+      de: Team bearbeiten
+      es: Editar equipo
+      fr: Modifier l'équipe
+      pt-PT: Editar equipa
+      sv: Redigera team

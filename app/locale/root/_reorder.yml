@@ -1,0 +1,16 @@
+root:
+  _reorder:
+    drag:
+      en: Drag to reorder
+      de: Zum Umsortieren ziehen
+      es: Arrastra para reordenar
+      fr: Faites glisser pour réorganiser
+      pt-PT: Arraste para reordenar
+      sv: Dra för att ändra ordning
+    done:
+      en: Done
+      de: Fertig
+      es: Hecho
+      fr: Terminé
+      pt-PT: Concluído
+      sv: Klar

@@ -1,6 +1,0 @@
-es:
-  accounts:
-    _minimal_subscribe:
-      location: Ubicación (funciona mejor con el código postal)
-      subscribe: Suscribirse
-      confirm_not_robot: "Confirma que no eres un robot"

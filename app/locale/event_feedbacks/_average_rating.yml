@@ -1,0 +1,40 @@
+event_feedbacks:
+  _average_rating:
+    from_ratings:
+      en:
+        one: from %{count} rating
+        other: from %{count} ratings
+      de:
+        one: aus %{count} Bewertung
+        other: aus %{count} Bewertungen
+      es:
+        one: de %{count} valoración
+        other: de %{count} valoraciones
+      fr:
+        one: sur %{count} note
+        other: sur %{count} notes
+      pt-PT:
+        one: de %{count} avaliação
+        other: de %{count} avaliações
+      sv:
+        one: från %{count} betyg
+        other: från %{count} betyg
+    across_events:
+      en:
+        one: across %{count} event
+        other: across %{count} events
+      de:
+        one: über %{count} Veranstaltung
+        other: über %{count} Veranstaltungen
+      es:
+        one: en %{count} evento
+        other: en %{count} eventos
+      fr:
+        one: sur %{count} événement
+        other: sur %{count} événements
+      pt-PT:
+        one: em %{count} evento
+        other: em %{count} eventos
+      sv:
+        one: över %{count} evenemang
+        other: över %{count} evenemang

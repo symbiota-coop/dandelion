@@ -1,0 +1,16 @@
+photos:
+  _photos:
+    add_photo:
+      en: Add photo
+      de: Foto hinzufügen
+      es: Añadir foto
+      fr: Ajouter une photo
+      pt-PT: Adicionar fotografia
+      sv: Lägg till foto
+    add_a_photo:
+      en: Add a photo
+      de: Ein Foto hinzufügen
+      es: Añadir una foto
+      fr: Ajouter une photo
+      pt-PT: Adicionar uma fotografia
+      sv: Lägg till ett foto

@@ -1,0 +1,9 @@
+rotas:
+  _shift_form:
+    update:
+      en: Update shift
+      de: Schicht aktualisieren
+      es: Actualizar turno
+      fr: Mettre à jour le créneau
+      pt-PT: Atualizar turno
+      sv: Uppdatera pass

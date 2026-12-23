@@ -1,0 +1,30 @@
+stats:
+  routes:
+    method:
+      en: Method
+      de: Methode
+      es: Método
+      fr: Méthode
+      pt-PT: Método
+      sv: Metod
+    loc:
+      en: LOC
+      de: LOC
+      es: LOC
+      fr: LOC
+      pt-PT: LOC
+      sv: LOC
+    file:
+      en: File
+      de: Datei
+      es: Archivo
+      fr: Fichier
+      pt-PT: Ficheiro
+      sv: Fil
+    lines:
+      en: Lines
+      de: Zeilen
+      es: Líneas
+      fr: Lignes
+      pt-PT: Linhas
+      sv: Rader

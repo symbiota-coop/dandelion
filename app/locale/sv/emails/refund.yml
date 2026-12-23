@@ -1,6 +1,0 @@
-sv:
-  emails:
-    refund:
-      logo_alt: Dandelion
-      issued_html: En återbetalning på %{amount} har gjorts för <a href="%{url}">%{event}</a> via %{provider}. Det kan ta några dagar innan den syns på ditt kontoutdrag.
-      view_event: Visa evenemang

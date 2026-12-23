@@ -1,7 +1,0 @@
-sv:
-  organisations:
-    payments:
-      _opencollective:
-        title: Open Collective
-        slug_html: Ange organisationens slug från din <a href="https://opencollective.com/">Open Collective</a>-URL – om URL:en till exempel är <code>https://opencollective.com/mystica</code> är sluggen <code>mystica</code>.
-        event_slug: Lägg sedan till Open Collective-evenemangets slug på varje Dandelion-evenemang för att visa Betala med Open Collective i kassan.

@@ -1,9 +1,0 @@
-de:
-  events:
-    orders:
-      search_orders: Bestellungen suchen
-      complete: Abgeschlossen
-      incomplete: Unvollständig
-      discounted: Rabattiert
-      deleted: Gelöscht
-      create_a_ticket: Ticket erstellen

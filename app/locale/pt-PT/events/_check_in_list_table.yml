@@ -1,7 +1,0 @@
-pt-PT:
-  events:
-    _check_in_list_table:
-      ticket_type: Tipo de bilhete
-      ticket_id: ID do bilhete
-      created_at: Criado em
-      checked_in: Check-in feito

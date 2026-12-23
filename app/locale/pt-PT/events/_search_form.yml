@@ -1,8 +1,0 @@
-pt-PT:
-  events:
-    _search_form:
-      events_between: Eventos entre
-      and: "e"
-      containing_the_word: que contenham a palavra
-      near: perto de
-      online: Online

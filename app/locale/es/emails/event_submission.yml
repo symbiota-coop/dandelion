@@ -1,5 +1,0 @@
-es:
-  emails:
-    event_submission:
-      submitted: '%{name} ha enviado un nuevo evento «%{event}» a %{organisation}.'
-      review_html: El evento está bloqueado y necesita tu revisión. <a href="%{url}">Revisar el evento</a>

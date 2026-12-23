@@ -1,0 +1,49 @@
+rotas:
+  rotas:
+    create:
+      en: Create a rota
+      de: Einen Dienstplan erstellen
+      es: Crear un cuadrante
+      fr: Créer un planning
+      pt-PT: Criar uma escala
+      sv: Skapa ett schema
+    your_shifts:
+      en: Your shifts
+      de: Ihre Schichten
+      es: Tus turnos
+      fr: Vos créneaux
+      pt-PT: Os seus turnos
+      sv: Dina pass
+    shift_points:
+      en:
+        one: "%{number} shift point"
+        other: "%{number} shift points"
+      de:
+        one: "%{number} Schichtpunkt"
+        other: "%{number} Schichtpunkte"
+      es:
+        one: "%{number} punto de turno"
+        other: "%{number} puntos de turno"
+      fr:
+        one: "%{number} point de créneau"
+        other: "%{number} points de créneau"
+      pt-PT:
+        one: "%{number} ponto de turno"
+        other: "%{number} pontos de turno"
+      sv:
+        one: "%{number} passpoäng"
+        other: "%{number} passpoäng"
+    sign_up_below:
+      en: Sign up below!
+      de: Tragen Sie sich unten ein!
+      es: "¡Apúntate abajo!"
+      fr: Inscrivez-vous ci-dessous !
+      pt-PT: Inscreva-se abaixo!
+      sv: Anmäl dig nedan!
+    sign_up_to_shifts:
+      en: Sign up to shifts
+      de: Für Schichten eintragen
+      es: Apuntarte a turnos
+      fr: S'inscrire à des créneaux
+      pt-PT: Inscrever-se em turnos
+      sv: Anmäl dig till pass

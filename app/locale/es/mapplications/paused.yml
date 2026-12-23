@@ -1,5 +1,0 @@
-es:
-  mapplications:
-    paused:
-      return_to: "solicitudes"
-      title: Solicitudes pausadas

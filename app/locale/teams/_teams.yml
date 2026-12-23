@@ -1,0 +1,37 @@
+teams:
+  _teams:
+    team:
+      en: Team
+      de: Team
+      es: Equipo
+      fr: Équipe
+      pt-PT: Equipa
+      sv: Team
+    members:
+      en: Members
+      de: Mitglieder
+      es: Miembros
+      fr: Membres
+      pt-PT: Membros
+      sv: Medlemmar
+    leave:
+      en: Leave %{name}?
+      de: "%{name} verlassen?"
+      es: ¿Salir de %{name}?
+      fr: Quitter %{name} ?
+      pt-PT: Sair de %{name}?
+      sv: Lämna %{name}?
+    remove:
+      en: Remove this person from %{name}?
+      de: Diese Person aus %{name} entfernen?
+      es: ¿Quitar a esta persona de %{name}?
+      fr: Retirer cette personne de %{name} ?
+      pt-PT: Remover esta pessoa de %{name}?
+      sv: Ta bort den här personen från %{name}?
+    none:
+      en: n/a
+      de: k. A.
+      es: n/d
+      fr: n/d
+      pt-PT: n/d
+      sv: saknas

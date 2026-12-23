@@ -1,0 +1,9 @@
+films:
+  films:
+    lead:
+      en: ! "Films recommended by the Dandelion team \U0001F37F"
+      de: ! "Vom Dandelion-Team empfohlene Filme \U0001F37F"
+      es: ! "Películas recomendadas por el equipo de Dandelion \U0001F37F"
+      fr: ! "Films recommandés par l'équipe de Dandelion \U0001F37F"
+      pt-PT: ! "Filmes recomendados pela equipa do Dandelion \U0001F37F"
+      sv: ! "Filmer som Dandelion-teamet rekommenderar \U0001F37F"

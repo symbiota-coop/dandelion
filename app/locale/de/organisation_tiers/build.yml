@@ -1,5 +1,0 @@
-de:
-  organisation_tiers:
-    build:
-      return_to: Stufen
-      create: Stufe erstellen

@@ -1,0 +1,702 @@
+lib:
+  recipient_limit:
+    sign_in_code_withheld:
+      en: We've sent several sign in codes to this address in the last hour, so we didn't send another. Use the code in the latest email, or try again later.
+      de: Wir haben in der letzten Stunde mehrere Anmeldecodes an diese Adresse gesendet und deshalb keinen weiteren verschickt. Verwenden Sie den Code aus der neuesten E-Mail oder versuchen Sie es später erneut.
+      es: "Hemos enviado varios códigos de inicio de sesión a esta dirección en la última hora, así que no hemos enviado otro. Usa el código del último correo o inténtalo de nuevo más tarde."
+      fr: "Nous avons envoyé plusieurs codes de connexion à cette adresse au cours de la dernière heure, nous n'en avons donc pas envoyé d'autre. Utilisez le code du dernier e-mail, ou réessayez plus tard."
+      pt-PT: Enviámos vários códigos de início de sessão para este endereço na última hora, por isso não enviámos outro. Utilize o código do email mais recente ou tente novamente mais tarde.
+      sv: Vi har skickat flera inloggningskoder till den här adressen den senaste timmen, så vi skickade ingen till. Använd koden i det senaste mejlet eller försök igen senare.
+  form_builder:
+    # Each model in "Create %{thing}", "Update %{thing}" and the delete confirmation
+    things:
+      account:
+        en: "account"
+        de: "Konto"
+        es: "cuenta"
+        fr: "compte"
+        pt-PT: "conta"
+        sv: "konto"
+      activity:
+        en: "activity"
+        de: "Aktivität"
+        es: "actividad"
+        fr: "activité"
+        pt-PT: "atividade"
+        sv: "aktivitet"
+      carousel:
+        en: "carousel"
+        de: "Karussell"
+        es: "carrusel"
+        fr: "carrousel"
+        pt-PT: "carrossel"
+        sv: "karusell"
+      cohostship:
+        en: "cohostship"
+        de: "Mitgastgeberschaft"
+        es: "coanfitrión"
+        fr: "co-hébergement"
+        pt-PT: "coanfitrião"
+        sv: "medvärdskap"
+      comment:
+        en: "comment"
+        de: "Kommentar"
+        es: "comentario"
+        fr: "commentaire"
+        pt-PT: "comentário"
+        sv: "kommentar"
+      discount_code:
+        en: "discount code"
+        de: "Rabattcode"
+        es: "código de descuento"
+        fr: "code de réduction"
+        pt-PT: "código de desconto"
+        sv: "rabattkod"
+      event:
+        en: "event"
+        de: "Veranstaltung"
+        es: "evento"
+        fr: "événement"
+        pt-PT: "evento"
+        sv: "evenemang"
+      event_feedback:
+        en: "event feedback"
+        de: "Event-Feedback"
+        es: "valoración del evento"
+        fr: "avis sur l'événement"
+        pt-PT: "feedback do evento"
+        sv: "evenemangsfeedback"
+      gathering:
+        en: "gathering"
+        de: "Zusammenkunft"
+        es: "encuentro"
+        fr: "rassemblement"
+        pt-PT: "encontro"
+        sv: "sammankomst"
+      inventory_item:
+        en: "inventory item"
+        de: "Inventargegenstand"
+        es: "artículo del inventario"
+        fr: "article d'inventaire"
+        pt-PT: "item do inventário"
+        sv: "inventarie"
+      local_group:
+        en: "local group"
+        de: "Lokalgruppe"
+        es: "grupo local"
+        fr: "groupe local"
+        pt-PT: "grupo local"
+        sv: "lokalgrupp"
+      mapplication:
+        en: "mapplication"
+        de: "Mitgliedschaftsantrag"
+        es: "solicitud de membresía"
+        fr: "demande d'adhésion"
+        pt-PT: "pedido de adesão"
+        sv: "medlemsansökan"
+      option:
+        en: "option"
+        de: "Option"
+        es: "opción"
+        fr: "option"
+        pt-PT: "opção"
+        sv: "alternativ"
+      optionship:
+        en: "optionship"
+        de: "Optionsbuchung"
+        es: "reserva de opción"
+        fr: "réservation d'option"
+        pt-PT: "reserva de opção"
+        sv: "alternativbokning"
+      order:
+        en: "order"
+        de: "Bestellung"
+        es: "pedido"
+        fr: "commande"
+        pt-PT: "encomenda"
+        sv: "beställning"
+      organisation:
+        en: "organisation"
+        de: "Organisation"
+        es: "organización"
+        fr: "organisation"
+        pt-PT: "organização"
+        sv: "organisation"
+      organisation_tier:
+        en: "organisation tier"
+        de: "Organisationsstufe"
+        es: "nivel de organización"
+        fr: "palier d'organisation"
+        pt-PT: "nível de organização"
+        sv: "organisationsnivå"
+      pmail:
+        en: "pmail"
+        de: "Newsletter"
+        es: "newsletter"
+        fr: "newsletter"
+        pt-PT: "newsletter"
+        sv: "nyhetsbrev"
+      private_session:
+        en: "private session"
+        de: "Einzelsitzung"
+        es: "sesión privada"
+        fr: "séance privée"
+        pt-PT: "sessão privada"
+        sv: "privat session"
+      role:
+        en: "role"
+        de: "Rolle"
+        es: "rol"
+        fr: "rôle"
+        pt-PT: "função"
+        sv: "roll"
+      rota:
+        en: "rota"
+        de: "Dienstplan"
+        es: "cuadrante"
+        fr: "planning"
+        pt-PT: "escala"
+        sv: "schema"
+      rpayment:
+        en: "rpayment"
+        de: "Einnahmenzahlung"
+        es: "pago de ingresos"
+        fr: "paiement de revenus"
+        pt-PT: "pagamento de receitas"
+        sv: "intäktsbetalning"
+      rslot:
+        en: "rslot"
+        de: "Dienstplanplatz"
+        es: "hueco del cuadrante"
+        fr: "créneau du planning"
+        pt-PT: "vaga da escala"
+        sv: "schemaplats"
+      shift:
+        en: "shift"
+        de: "Schicht"
+        es: "turno"
+        fr: "créneau"
+        pt-PT: "turno"
+        sv: "pass"
+      spend:
+        en: "spend"
+        de: "Ausgabe"
+        es: "gasto"
+        fr: "dépense"
+        pt-PT: "despesa"
+        sv: "utgift"
+      tactivity:
+        en: "tactivity"
+        de: "Programmpunkt"
+        es: "actividad del programa"
+        fr: "activité du programme"
+        pt-PT: "atividade do horário"
+        sv: "programaktivitet"
+      team:
+        en: "team"
+        de: "Team"
+        es: "equipo"
+        fr: "équipe"
+        pt-PT: "equipa"
+        sv: "team"
+      teamship:
+        en: "teamship"
+        de: "Teammitgliedschaft"
+        es: "pertenencia al equipo"
+        fr: "appartenance à l'équipe"
+        pt-PT: "pertença à equipa"
+        sv: "teammedlemskap"
+      ticket:
+        en: "ticket"
+        de: "Ticket"
+        es: "entrada"
+        fr: "billet"
+        pt-PT: "bilhete"
+        sv: "biljett"
+      timetable:
+        en: "timetable"
+        de: "Programm"
+        es: "programa"
+        fr: "programme"
+        pt-PT: "horário"
+        sv: "schema"
+      ticket_type:
+        en: "ticket type"
+        de: "Tickettyp"
+        es: "tipo de entrada"
+        fr: "type de billet"
+        pt-PT: "tipo de bilhete"
+        sv: "biljettyp"
+      event_session:
+        en: "event session"
+        de: "Veranstaltungssitzung"
+        es: "sesión del evento"
+        fr: "séance de l'événement"
+        pt-PT: "sessão do evento"
+        sv: "evenemangssession"
+    leave_blank_to_keep:
+      en: Leave blank to keep the saved value
+      de: Leer lassen, um den gespeicherten Wert beizubehalten
+      es: "Déjalo en blanco para conservar el valor guardado"
+      fr: "Laissez vide pour conserver la valeur enregistrée"
+      pt-PT: Deixe em branco para manter o valor guardado
+      sv: Lämna tomt för att behålla det sparade värdet
+    click_to_copy:
+      en: Click to copy
+      de: Zum Kopieren klicken
+      es: "Haz clic para copiar"
+      fr: "Cliquer pour copier"
+      pt-PT: Clique para copiar
+      sv: Klicka för att kopiera
+    rotate_by:
+      en: Rotate by
+      de: Drehen um
+      es: "Girar"
+      fr: "Faire pivoter de"
+      pt-PT: Rodar
+      sv: Rotera med
+    create:
+      en: Create %{thing}
+      de: "%{thing} erstellen"
+      es: "Crear %{thing}"
+      fr: "Créer %{thing}"
+      pt-PT: Criar %{thing}
+      sv: Skapa %{thing}
+    update:
+      en: Update %{thing}
+      de: "%{thing} aktualisieren"
+      es: "Actualizar %{thing}"
+      fr: "Mettre à jour %{thing}"
+      pt-PT: Atualizar %{thing}
+      sv: Uppdatera %{thing}
+    confirm_delete:
+      en: Are you sure you want to delete this %{thing}?
+      de: Sind Sie sicher, dass Sie dieses Objekt (%{thing}) löschen möchten?
+      es: "¿Seguro que quieres eliminar este elemento (%{thing})?"
+      fr: "Voulez-vous vraiment supprimer cet élément (%{thing}) ?"
+      pt-PT: Tem a certeza de que quer eliminar este item (%{thing})?
+      sv: Är du säker på att du vill ta bort %{thing}?
+  event_payment_method:
+    rsvp:
+      en: RSVP
+      de: Zusagen
+      es: "Confirmar asistencia"
+      fr: "Confirmer ma présence"
+      pt-PT: Confirmar presença
+      sv: Svara
+    pay:
+      en: Pay
+      de: Bezahlen
+      es: "Pagar"
+      fr: "Payer"
+      pt-PT: Pagar
+      sv: Betala
+    pay_with_mollie:
+      en: Pay with Mollie
+      de: Mit Mollie bezahlen
+      es: "Pagar con Mollie"
+      fr: "Payer avec Mollie"
+      pt-PT: Pagar com Mollie
+      sv: Betala med Mollie
+    pay_with_paypal:
+      en: Pay with PayPal
+      de: Mit PayPal bezahlen
+      es: "Pagar con PayPal"
+      fr: "Payer avec PayPal"
+      pt-PT: Pagar com PayPal
+      sv: Betala med PayPal
+    pay_with_gocardless:
+      en: Pay with GoCardless
+      de: Mit GoCardless bezahlen
+      es: "Pagar con GoCardless"
+      fr: "Payer avec GoCardless"
+      pt-PT: Pagar com GoCardless
+      sv: Betala med GoCardless
+    pay_with_open_collective:
+      en: Pay with Open Collective
+      de: Mit Open Collective bezahlen
+      es: "Pagar con Open Collective"
+      fr: "Payer avec Open Collective"
+      pt-PT: Pagar com Open Collective
+      sv: Betala med Open Collective
+    pay_in_instalments:
+      en: Pay in %{n} monthly instalments
+      de: In %{n} monatlichen Raten bezahlen
+      es: "Pagar en %{n} cuotas mensuales"
+      fr: "Payer en %{n} mensualités"
+      pt-PT: Pagar em %{n} prestações mensais
+      sv: Betala i %{n} månatliga delbetalningar
+    dashboard_help:
+      en: Also, make sure your access token has read-write access.
+      de: Stellen Sie außerdem sicher, dass Ihr Zugriffstoken Lese- und Schreibzugriff hat.
+      es: "Asegúrate además de que tu token de acceso tiene permisos de lectura y escritura."
+      fr: "Assurez-vous également que votre jeton d'accès dispose d'un accès en lecture et en écriture."
+      pt-PT: Além disso, certifique-se de que o seu token de acesso tem acesso de leitura e escrita.
+      sv: Se också till att din åtkomsttoken har läs- och skrivåtkomst.
+    pay_with_bread:
+      en: Pay with BREAD on Gnosis Chain
+      de: Mit BREAD auf Gnosis Chain bezahlen
+      es: "Pagar con BREAD en Gnosis Chain"
+      fr: "Payer avec BREAD sur Gnosis Chain"
+      pt-PT: Pagar com BREAD na Gnosis Chain
+      sv: Betala med BREAD på Gnosis Chain
+    pay_with_chain:
+      en: Pay with %{chain}
+      de: Mit %{chain} bezahlen
+      es: "Pagar con %{chain}"
+      fr: "Payer avec %{chain}"
+      pt-PT: Pagar com %{chain}
+      sv: Betala med %{chain}
+  gathering_payment_method:
+    pay_with_card:
+      en: Pay with card
+      de: Mit Karte bezahlen
+      es: "Pagar con tarjeta"
+      fr: "Payer par carte"
+      pt-PT: Pagar com cartão
+      sv: Betala med kort
+    pay_with_chain:
+      en: Pay with %{chain}
+      de: Mit %{chain} bezahlen
+      es: "Pagar con %{chain}"
+      fr: "Payer avec %{chain}"
+      pt-PT: Pagar com %{chain}
+      sv: Betala med %{chain}
+  gathering_payment_method_stripe:
+    payment_for:
+      en: Payment for %{name}
+      de: Zahlung für %{name}
+      es: "Pago de %{name}"
+      fr: "Paiement pour %{name}"
+      pt-PT: Pagamento para %{name}
+      sv: Betalning för %{name}
+  event_payment_method_stripe:
+    donation_to_dandelion:
+      en: Donation to Dandelion
+      de: Spende an Dandelion
+      es: "Donación a Dandelion"
+      fr: "Don à Dandelion"
+      pt-PT: Donativo para o Dandelion
+      sv: Donation till Dandelion
+    donation_to:
+      en: Donation to %{name}
+      de: Spende an %{name}
+      es: "Donación a %{name}"
+      fr: "Don à %{name}"
+      pt-PT: Donativo para %{name}
+      sv: Donation till %{name}
+  order_builder:
+    error:
+      en: Booking failed. Please try again.
+      de: Die Buchung ist fehlgeschlagen. Bitte versuchen Sie es erneut.
+      es: "La reserva ha fallado. Inténtalo de nuevo."
+      fr: "La réservation a échoué. Veuillez réessayer."
+      pt-PT: A reserva falhou. Tente novamente.
+      sv: Bokningen misslyckades. Försök igen.
+    account_invalid:
+      en: The name or email address is not valid.
+      de: Der Name oder die E-Mail-Adresse ist ungültig.
+      es: "El nombre o la dirección de correo electrónico no es válido."
+      fr: "Le nom ou l'adresse e-mail n'est pas valide."
+      pt-PT: O nome ou o endereço de email não é válido.
+      sv: Namnet eller e-postadressen är inte giltig.
+    payment_failed:
+      en: The payment provider couldn't set up this payment. Please try again later.
+      de: Der Zahlungsanbieter konnte diese Zahlung nicht einrichten. Bitte versuchen Sie es später erneut.
+      es: "El proveedor de pagos no ha podido configurar este pago. Inténtalo de nuevo más tarde."
+      fr: "Le prestataire de paiement n'a pas pu mettre en place ce paiement. Veuillez réessayer plus tard."
+      pt-PT: O fornecedor de pagamentos não conseguiu configurar este pagamento. Tente novamente mais tarde.
+      sv: Betalningsleverantören kunde inte ställa in den här betalningen. Försök igen senare.
+    banned_email:
+      en: This account cannot book this event.
+      de: Mit diesem Konto kann diese Veranstaltung nicht gebucht werden.
+      es: "Esta cuenta no puede reservar este evento."
+      fr: "Ce compte ne peut pas réserver cet événement."
+      pt-PT: Esta conta não pode reservar este evento.
+      sv: Det här kontot kan inte boka det här evenemanget.
+    ticket_type_not_found:
+      en: Ticket type not found.
+      de: Tickettyp nicht gefunden.
+      es: "No se ha encontrado el tipo de entrada."
+      fr: "Type de billet introuvable."
+      pt-PT: Tipo de bilhete não encontrado.
+      sv: Biljettypen hittades inte.
+    not_enough_tickets:
+      en: Not enough tickets left of that type.
+      de: Von diesem Typ sind nicht mehr genug Tickets übrig.
+      es: "No quedan suficientes entradas de ese tipo."
+      fr: "Il ne reste pas assez de billets de ce type."
+      pt-PT: Não restam bilhetes suficientes desse tipo.
+      sv: Det finns inte tillräckligt många biljetter kvar av den typen.
+    sales_ended:
+      en: Sales of that ticket type have ended.
+      de: Der Verkauf dieses Tickettyps ist beendet.
+      es: "Ha terminado la venta de ese tipo de entrada."
+      fr: "La vente de ce type de billet est terminée."
+      pt-PT: As vendas desse tipo de bilhete terminaram.
+      sv: Försäljningen av den biljettypen har avslutats.
+    monthly_donation_required:
+      en: That ticket type is only for monthly donors giving at least its minimum.
+      de: Dieser Tickettyp ist nur für monatliche Spendende, die mindestens den Mindestbetrag geben.
+      es: "Ese tipo de entrada es solo para donantes mensuales que donen al menos su mínimo."
+      fr: "Ce type de billet est réservé aux donateurs mensuels qui donnent au moins son minimum."
+      pt-PT: Esse tipo de bilhete é apenas para doadores mensais que contribuam, pelo menos, com o respetivo mínimo.
+      sv: Den biljettypen är bara för månadsgivare som ger minst dess minimibelopp.
+    no_tickets:
+      en: Choose at least one ticket.
+      de: Wählen Sie mindestens ein Ticket aus.
+      es: "Elige al menos una entrada."
+      fr: "Choisissez au moins un billet."
+      pt-PT: Escolha pelo menos um bilhete.
+      sv: Välj minst en biljett.
+    terms_not_accepted:
+      en: You must agree to the terms and conditions.
+      de: Sie müssen den Geschäftsbedingungen zustimmen.
+      es: "Debes aceptar los términos y condiciones."
+      fr: "Vous devez accepter les conditions générales."
+      pt-PT: Tem de aceitar os termos e condições.
+      sv: Du måste godkänna villkoren.
+    donation_invalid:
+      en: This event doesn't take donations at checkout.
+      de: Bei dieser Veranstaltung sind an der Kasse keine Spenden möglich.
+      es: "Este evento no admite donaciones al pagar."
+      fr: "Cet événement n'accepte pas les dons au moment du paiement."
+      pt-PT: Este evento não aceita donativos no pagamento.
+      sv: Det här evenemanget tar inte emot donationer i kassan.
+    donation_too_small:
+      en: A donation to Dandelion must be at least %{minimum}, or nothing.
+      de: Eine Spende an Dandelion muss mindestens %{minimum} betragen oder entfallen.
+      es: "Una donación a Dandelion debe ser de al menos %{minimum}, o nada."
+      fr: "Un don à Dandelion doit être d'au moins %{minimum}, ou nul."
+      pt-PT: Um donativo para o Dandelion tem de ser de, pelo menos, %{minimum}, ou nenhum.
+      sv: En donation till Dandelion måste vara minst %{minimum}, eller ingenting.
+    donation_required:
+      en: A donation of at least %{minimum} is required.
+      de: Eine Spende von mindestens %{minimum} ist erforderlich.
+      es: "Se requiere una donación de al menos %{minimum}."
+      fr: "Un don d'au moins %{minimum} est requis."
+      pt-PT: É necessário um donativo de, pelo menos, %{minimum}.
+      sv: En donation på minst %{minimum} krävs.
+    payment_too_small:
+      en: Payments with %{provider} must be at least %{minimum}. Choose another way to pay, or a higher price or donation.
+      de: Zahlungen mit %{provider} müssen mindestens %{minimum} betragen. Wählen Sie eine andere Zahlungsart oder einen höheren Preis bzw. eine höhere Spende.
+      es: "Los pagos con %{provider} deben ser de al menos %{minimum}. Elige otra forma de pago, o un precio o una donación más altos."
+      fr: "Les paiements avec %{provider} doivent être d'au moins %{minimum}. Choisissez un autre moyen de paiement, ou un prix ou un don plus élevé."
+      pt-PT: Os pagamentos com %{provider} têm de ser de, pelo menos, %{minimum}. Escolha outra forma de pagamento, ou um preço ou donativo mais elevado.
+      sv: Betalningar med %{provider} måste vara minst %{minimum}. Välj ett annat betalsätt, eller ett högre pris eller en högre donation.
+    busy:
+      en: Lots of people are booking at once. Please try again.
+      de: Viele Personen buchen gleichzeitig. Bitte versuchen Sie es erneut.
+      es: "Hay mucha gente reservando a la vez. Inténtalo de nuevo."
+      fr: "Beaucoup de personnes réservent en même temps. Veuillez réessayer."
+      pt-PT: Muitas pessoas estão a reservar ao mesmo tempo. Tente novamente.
+      sv: Många bokar samtidigt. Försök igen.
+    payment_method_unavailable:
+      en: That payment method isn't available for this event.
+      de: Diese Zahlungsart ist für diese Veranstaltung nicht verfügbar.
+      es: "Ese método de pago no está disponible para este evento."
+      fr: "Ce moyen de paiement n'est pas disponible pour cet événement."
+      pt-PT: Esse método de pagamento não está disponível para este evento.
+      sv: Det betalsättet är inte tillgängligt för det här evenemanget.
+    not_taking_bookings:
+      en: This event is not taking bookings right now.
+      de: Diese Veranstaltung nimmt derzeit keine Buchungen an.
+      es: "Este evento no admite reservas ahora mismo."
+      fr: "Cet événement n'accepte pas de réservations pour le moment."
+      pt-PT: Este evento não está a aceitar reservas neste momento.
+      sv: Det här evenemanget tar inte emot bokningar just nu.
+    monthly_donors_only:
+      en: Only monthly donors to this organisation can book this event.
+      de: Diese Veranstaltung können nur monatliche Spendende dieser Organisation buchen.
+      es: "Solo los donantes mensuales de esta organización pueden reservar este evento."
+      fr: "Seuls les donateurs mensuels de cette organisation peuvent réserver cet événement."
+      pt-PT: Apenas os doadores mensais desta organização podem reservar este evento.
+      sv: Bara månadsgivare till den här organisationen kan boka det här evenemanget.
+    members_only:
+      en: Only members can book this event.
+      de: Diese Veranstaltung können nur Mitglieder buchen.
+      es: "Solo los miembros pueden reservar este evento."
+      fr: "Seuls les membres peuvent réserver cet événement."
+      pt-PT: Apenas os membros podem reservar este evento.
+      sv: Bara medlemmar kan boka det här evenemanget.
+    too_many_bookings:
+      en: There have been several bookings for this email address in the last hour. Please sign in to book, or try again later.
+      de: In der letzten Stunde gab es mehrere Buchungen für diese E-Mail-Adresse. Bitte melden Sie sich an, um zu buchen, oder versuchen Sie es später erneut.
+      es: "Se han hecho varias reservas con esta dirección de correo electrónico en la última hora. Inicia sesión para reservar o inténtalo de nuevo más tarde."
+      fr: "Plusieurs réservations ont été faites avec cette adresse e-mail au cours de la dernière heure. Connectez-vous pour réserver, ou réessayez plus tard."
+      pt-PT: Foram feitas várias reservas para este endereço de email na última hora. Inicie sessão para reservar ou tente novamente mais tarde.
+      sv: Det har gjorts flera bokningar för den här e-postadressen den senaste timmen. Logga in för att boka, eller försök igen senare.
+    email_looks_mistyped:
+      en: You entered your email address as %{email}, which looks mistyped.
+      de: Sie haben Ihre E-Mail-Adresse als %{email} eingegeben, was nach einem Tippfehler aussieht.
+      es: "Has escrito tu dirección de correo electrónico como %{email}, que parece tener un error."
+      fr: "Vous avez saisi votre adresse e-mail sous la forme %{email}, qui semble contenir une faute de frappe."
+      pt-PT: Introduziu o seu endereço de email como %{email}, que parece estar mal escrito.
+      sv: Du angav din e-postadress som %{email}, vilket ser ut att vara felskrivet.
+    duplicate:
+      en: A ticket to %{event} has already been booked for %{email}.
+      de: Für %{email} wurde bereits ein Ticket für %{event} gebucht.
+      es: "Ya se ha reservado una entrada para %{event} con %{email}."
+      fr: "Un billet pour %{event} a déjà été réservé pour %{email}."
+      pt-PT: Já foi reservado um bilhete para %{event} em nome de %{email}.
+      sv: En biljett till %{event} har redan bokats för %{email}.
+    discount_code_used_up:
+      en: The discount code %{code} has been used up.
+      de: Der Rabattcode %{code} wurde aufgebraucht.
+      es: "El código de descuento %{code} se ha agotado."
+      fr: "Le code de réduction %{code} a été entièrement utilisé."
+      pt-PT: O código de desconto %{code} já esgotou os seus usos.
+      sv: Rabattkoden %{code} har använts upp.
+  quote:
+    price_range:
+      en: from %{min} to %{max}
+      de: von %{min} bis %{max}
+      es: "de %{min} a %{max}"
+      fr: "de %{min} à %{max}"
+      pt-PT: de %{min} a %{max}
+      sv: från %{min} till %{max}
+    price_or_more:
+      en: '%{price} or more'
+      de: "%{price} oder mehr"
+      es: "%{price} o más"
+      fr: "%{price} ou plus"
+      pt-PT: '%{price} ou mais'
+      sv: '%{price} eller mer'
+    choose_a_price:
+      en: Choose a price per ticket for %{problems}.
+      de: Wählen Sie einen Preis pro Ticket für %{problems}.
+      es: "Elige un precio por entrada para %{problems}."
+      fr: "Choisissez un prix par billet pour %{problems}."
+      pt-PT: Escolha um preço por bilhete para %{problems}.
+      sv: Välj ett pris per biljett för %{problems}.
+    discount_code_used_up:
+      en: The discount code %{code} has been used up.
+      de: Der Rabattcode %{code} wurde aufgebraucht.
+      es: "El código de descuento %{code} se ha agotado."
+      fr: "Le code de réduction %{code} a été entièrement utilisé."
+      pt-PT: O código de desconto %{code} já esgotou os seus usos.
+      sv: Rabattkoden %{code} har använts upp.
+    discount_code_not_valid:
+      en: The discount code %{code} is not valid for this event.
+      de: Der Rabattcode %{code} ist für diese Veranstaltung nicht gültig.
+      es: "El código de descuento %{code} no es válido para este evento."
+      fr: "Le code de réduction %{code} n'est pas valable pour cet événement."
+      pt-PT: O código de desconto %{code} não é válido para este evento.
+      sv: Rabattkoden %{code} är inte giltig för det här evenemanget.
+    discount_code_only_applies:
+      en: The discount code %{code} only applies to ticket types whose names include %{filters}.
+      de: Der Rabattcode %{code} gilt nur für Tickettypen, deren Namen %{filters} enthalten.
+      es: "El código de descuento %{code} solo se aplica a los tipos de entrada cuyo nombre incluya %{filters}."
+      fr: "Le code de réduction %{code} ne s'applique qu'aux types de billet dont le nom contient %{filters}."
+      pt-PT: O código de desconto %{code} aplica-se apenas a tipos de bilhete cujos nomes incluam %{filters}.
+      sv: Rabattkoden %{code} gäller bara biljettyper vars namn innehåller %{filters}.
+    or:
+      en: ' or '
+      de: ' oder '
+      es: " o "
+      fr: " ou "
+      pt-PT: ' ou '
+      sv: ' eller '
+  waitlist_joiner:
+    ticket_type_waitlists:
+      en: This event has a waitlist for each sold-out ticket type.
+      de: Diese Veranstaltung hat für jeden ausverkauften Tickettyp eine Warteliste.
+      es: "Este evento tiene una lista de espera por cada tipo de entrada agotado."
+      fr: "Cet événement a une liste d'attente pour chaque type de billet épuisé."
+      pt-PT: Este evento tem uma lista de espera para cada tipo de bilhete esgotado.
+      sv: Det här evenemanget har en väntelista för varje slutsåld biljettyp.
+    not_sold_out:
+      en: This event isn't sold out.
+      de: Diese Veranstaltung ist nicht ausverkauft.
+      es: "Este evento no está agotado."
+      fr: "Cet événement n'est pas complet."
+      pt-PT: Este evento não está esgotado.
+      sv: Det här evenemanget är inte slutsålt.
+    no_waitlist:
+      en: This event doesn't have a waitlist.
+      de: Diese Veranstaltung hat keine Warteliste.
+      es: "Este evento no tiene lista de espera."
+      fr: "Cet événement n'a pas de liste d'attente."
+      pt-PT: Este evento não tem lista de espera.
+      sv: Det här evenemanget har ingen väntelista.
+    no_name_or_email:
+      en: Give a name and email address.
+      de: Geben Sie einen Namen und eine E-Mail-Adresse an.
+      es: "Indica un nombre y una dirección de correo electrónico."
+      fr: "Indiquez un nom et une adresse e-mail."
+      pt-PT: Indique um nome e um endereço de email.
+      sv: Ange ett namn och en e-postadress.
+  questions:
+    unknown_indexes:
+      en: 'Unknown question indexes: %{indexes}'
+      de: 'Unbekannte Frageindizes: %{indexes}'
+      es: "Índices de preguntas desconocidos: %{indexes}"
+      fr: "Index de question inconnus : %{indexes}"
+      pt-PT: 'Índices de perguntas desconhecidos: %{indexes}'
+      sv: 'Okända frågeindex: %{indexes}'
+    choose_an_option:
+      en: 'Choose one of the options: %{questions}'
+      de: 'Wählen Sie eine der Optionen: %{questions}'
+      es: "Elige una de las opciones: %{questions}"
+      fr: "Choisissez l'une des options : %{questions}"
+      pt-PT: 'Escolha uma das opções: %{questions}'
+      sv: 'Välj ett av alternativen: %{questions}'
+    answer_required:
+      en: 'Answer the required questions: %{questions}'
+      de: 'Beantworten Sie die Pflichtfragen: %{questions}'
+      es: "Responde a las preguntas obligatorias: %{questions}"
+      fr: "Répondez aux questions obligatoires : %{questions}"
+      pt-PT: 'Responda às perguntas obrigatórias: %{questions}'
+      sv: 'Svara på de obligatoriska frågorna: %{questions}'
+  listing_concurrency_limit:
+    busy:
+      en: Event listings are busy right now. Please try again in a few seconds.
+      de: Die Veranstaltungslisten sind gerade stark ausgelastet. Bitte versuchen Sie es in ein paar Sekunden erneut.
+      es: "Los listados de eventos están muy solicitados ahora mismo. Inténtalo de nuevo en unos segundos."
+      fr: "Les listes d'événements sont très sollicitées en ce moment. Veuillez réessayer dans quelques secondes."
+      pt-PT: As listagens de eventos estão ocupadas neste momento. Tente novamente dentro de alguns segundos.
+      sv: Evenemangslistorna är hårt belastade just nu. Försök igen om några sekunder.
+    title:
+      en: Busy
+      de: Ausgelastet
+      es: "Ocupado"
+      fr: "Occupé"
+      pt-PT: Ocupado
+      sv: Upptaget
+    busy_page:
+      en: '%{message} This page will reload by itself.'
+      de: '%{message} Diese Seite lädt sich von selbst neu.'
+      es: "%{message} Esta página se recargará sola."
+      fr: "%{message} Cette page se rechargera automatiquement."
+      pt-PT: '%{message} Esta página será recarregada automaticamente.'
+      sv: '%{message} Den här sidan laddas om av sig själv.'
+  rack_attack_throttle:
+    ip_range_blocked:
+      en: 'Forbidden: Your IP range has been blocked due to suspicious activity. Please email %{email} if you believe you have received this message in error.'
+      de: 'Verboten: Ihr IP-Bereich wurde wegen verdächtiger Aktivitäten gesperrt. Bitte schreiben Sie an %{email}, wenn Sie glauben, diese Nachricht irrtümlich erhalten zu haben.'
+      es: "Prohibido: tu rango de IP se ha bloqueado por actividad sospechosa. Escribe a %{email} si crees que has recibido este mensaje por error."
+      fr: "Accès interdit : votre plage d'adresses IP a été bloquée en raison d'une activité suspecte. Écrivez à %{email} si vous pensez avoir reçu ce message par erreur."
+      pt-PT: 'Proibido: o seu intervalo de IP foi bloqueado devido a atividade suspeita. Envie um email para %{email} se acredita que recebeu esta mensagem por engano.'
+      sv: 'Förbjudet: Ditt IP-intervall har blockerats på grund av misstänkt aktivitet. Mejla %{email} om du tror att du har fått det här meddelandet av misstag.'
+    bots_search:
+      en: 'Forbidden: Bots are not permitted to use search features. Please email %{email} if you believe you have received this message in error.'
+      de: 'Verboten: Bots dürfen die Suchfunktionen nicht verwenden. Bitte schreiben Sie an %{email}, wenn Sie glauben, diese Nachricht irrtümlich erhalten zu haben.'
+      es: "Prohibido: los bots no pueden usar las funciones de búsqueda. Escribe a %{email} si crees que has recibido este mensaje por error."
+      fr: "Accès interdit : les robots ne sont pas autorisés à utiliser les fonctions de recherche. Écrivez à %{email} si vous pensez avoir reçu ce message par erreur."
+      pt-PT: 'Proibido: os bots não podem utilizar as funcionalidades de pesquisa. Envie um email para %{email} se acredita que recebeu esta mensagem por engano.'
+      sv: 'Förbjudet: Botar får inte använda sökfunktionerna. Mejla %{email} om du tror att du har fått det här meddelandet av misstag.'
+    malicious_headers:
+      en: 'Forbidden: Malicious request headers detected. Your IP has been temporarily blocked. Please email %{email} if you believe you have received this message in error.'
+      de: 'Verboten: Schädliche Anfrage-Header erkannt. Ihre IP-Adresse wurde vorübergehend gesperrt. Bitte schreiben Sie an %{email}, wenn Sie glauben, diese Nachricht irrtümlich erhalten zu haben.'
+      es: "Prohibido: se han detectado cabeceras de petición maliciosas. Tu IP se ha bloqueado temporalmente. Escribe a %{email} si crees que has recibido este mensaje por error."
+      fr: "Accès interdit : des en-têtes de requête malveillants ont été détectés. Votre adresse IP a été temporairement bloquée. Écrivez à %{email} si vous pensez avoir reçu ce message par erreur."
+      pt-PT: 'Proibido: foram detetados cabeçalhos de pedido maliciosos. O seu IP foi bloqueado temporariamente. Envie um email para %{email} se acredita que recebeu esta mensagem por engano.'
+      sv: 'Förbjudet: Skadliga förfrågningshuvuden upptäcktes. Din IP-adress har blockerats tillfälligt. Mejla %{email} om du tror att du har fått det här meddelandet av misstag.'
+  email_helper:
+    private_youtube_video:
+      en: link to private YouTube video
+      de: Link zu privatem YouTube-Video
+      es: "enlace a un vídeo privado de YouTube"
+      fr: "lien vers une vidéo YouTube privée"
+      pt-PT: ligação para vídeo privado do YouTube
+      sv: länk till privat YouTube-video

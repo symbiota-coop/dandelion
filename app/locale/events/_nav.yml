@@ -1,0 +1,191 @@
+events:
+  _nav:
+    view_deleted_event:
+      en: View deleted event
+      de: Gelöschte Veranstaltung ansehen
+      es: Ver evento eliminado
+      fr: Voir l'événement supprimé
+      pt-PT: Ver evento eliminado
+      sv: Visa borttaget evenemang
+    view_event:
+      en: View event
+      de: Veranstaltung ansehen
+      es: Ver evento
+      fr: Voir l'événement
+      pt-PT: Ver evento
+      sv: Visa evenemang
+    stats:
+      en: Stats
+      de: Statistiken
+      es: Estadísticas
+      fr: Statistiques
+      pt-PT: Estatísticas
+      sv: Statistik
+    edit_event:
+      en: Edit event
+      de: Veranstaltung bearbeiten
+      es: Editar evento
+      fr: Modifier l'événement
+      pt-PT: Editar evento
+      sv: Redigera evenemang
+    cancel_or_delete_event:
+      en: Cancel or delete event
+      de: Veranstaltung absagen oder löschen
+      es: Cancelar o eliminar evento
+      fr: Annuler ou supprimer l'événement
+      pt-PT: Cancelar ou eliminar evento
+      sv: Ställ in eller ta bort evenemang
+    duplicate_event:
+      en: Duplicate event
+      de: Veranstaltung duplizieren
+      es: Duplicar evento
+      fr: Dupliquer l'événement
+      pt-PT: Duplicar evento
+      sv: Duplicera evenemang
+    duplicate_confirm:
+      en: Are you sure you want to duplicate the event?
+      de: Sind Sie sicher, dass Sie die Veranstaltung duplizieren möchten?
+      es: ¿Seguro que quieres duplicar el evento?
+      fr: Voulez-vous vraiment dupliquer l'événement ?
+      pt-PT: Tem a certeza de que quer duplicar o evento?
+      sv: Är du säker på att du vill duplicera evenemanget?
+    discount_codes:
+      en: Discount codes
+      de: Rabattcodes
+      es: Códigos de descuento
+      fr: Codes de réduction
+      pt-PT: Códigos de desconto
+      sv: Rabattkoder
+    discount_codes_html:
+      en: Discount codes <span class="badge text-bg-primary">%{number}</span>
+      de: Rabattcodes <span class="badge text-bg-primary">%{number}</span>
+      es: Códigos de descuento <span class="badge text-bg-primary">%{number}</span>
+      fr: Codes de réduction <span class="badge text-bg-primary">%{number}</span>
+      pt-PT: Códigos de desconto <span class="badge text-bg-primary">%{number}</span>
+      sv: Rabattkoder <span class="badge text-bg-primary">%{number}</span>
+    orders_html:
+      en: Orders <span class="badge text-bg-primary">%{number}</span>
+      de: Bestellungen <span class="badge text-bg-primary">%{number}</span>
+      es: Pedidos <span class="badge text-bg-primary">%{number}</span>
+      fr: Commandes <span class="badge text-bg-primary">%{number}</span>
+      pt-PT: Encomendas <span class="badge text-bg-primary">%{number}</span>
+      sv: Beställningar <span class="badge text-bg-primary">%{number}</span>
+    tickets_html:
+      en: Tickets <span class="badge text-bg-primary">%{number}</span>
+      de: Tickets <span class="badge text-bg-primary">%{number}</span>
+      es: Entradas <span class="badge text-bg-primary">%{number}</span>
+      fr: Billets <span class="badge text-bg-primary">%{number}</span>
+      pt-PT: Bilhetes <span class="badge text-bg-primary">%{number}</span>
+      sv: Biljetter <span class="badge text-bg-primary">%{number}</span>
+    donations_html:
+      en: Donations <span class="badge text-bg-primary">%{number}</span>
+      de: Spenden <span class="badge text-bg-primary">%{number}</span>
+      es: Donaciones <span class="badge text-bg-primary">%{number}</span>
+      fr: Dons <span class="badge text-bg-primary">%{number}</span>
+      pt-PT: Donativos <span class="badge text-bg-primary">%{number}</span>
+      sv: Donationer <span class="badge text-bg-primary">%{number}</span>
+    boosts:
+      en: Boosts
+      de: Hervorhebungen
+      es: Destacados
+      fr: Mises en avant
+      pt-PT: Destaques
+      sv: Lyft
+    boosts_html:
+      en: Boosts <span class="badge text-bg-primary">%{number}</span>
+      de: Hervorhebungen <span class="badge text-bg-primary">%{number}</span>
+      es: Destacados <span class="badge text-bg-primary">%{number}</span>
+      fr: Mises en avant <span class="badge text-bg-primary">%{number}</span>
+      pt-PT: Destaques <span class="badge text-bg-primary">%{number}</span>
+      sv: Lyft <span class="badge text-bg-primary">%{number}</span>
+    payments_html:
+      en: Payments <span class="badge text-bg-primary">%{number}</span>
+      de: Zahlungen <span class="badge text-bg-primary">%{number}</span>
+      es: Pagos <span class="badge text-bg-primary">%{number}</span>
+      fr: Paiements <span class="badge text-bg-primary">%{number}</span>
+      pt-PT: Pagamentos <span class="badge text-bg-primary">%{number}</span>
+      sv: Betalningar <span class="badge text-bg-primary">%{number}</span>
+    waitlist_html:
+      en: Waitlist <span class="badge text-bg-primary">%{number}</span>
+      de: Warteliste <span class="badge text-bg-primary">%{number}</span>
+      es: Lista de espera <span class="badge text-bg-primary">%{number}</span>
+      fr: Liste d'attente <span class="badge text-bg-primary">%{number}</span>
+      pt-PT: Lista de espera <span class="badge text-bg-primary">%{number}</span>
+      sv: Väntelista <span class="badge text-bg-primary">%{number}</span>
+    ticket_type_waitlists_html:
+      en: Ticket type waitlists <span class="badge text-bg-primary">%{number}</span>
+      de: Wartelisten der Tickettypen <span class="badge text-bg-primary">%{number}</span>
+      es: Listas de espera de tipos de entrada <span class="badge text-bg-primary">%{number}</span>
+      fr: Listes d'attente des types de billet <span class="badge text-bg-primary">%{number}</span>
+      pt-PT: Listas de espera por tipo de bilhete <span class="badge text-bg-primary">%{number}</span>
+      sv: Biljettypernas väntelistor <span class="badge text-bg-primary">%{number}</span>
+    feedback_html:
+      en: Feedback <span class="badge text-bg-primary">%{number}</span>
+      de: Feedback <span class="badge text-bg-primary">%{number}</span>
+      es: Opiniones <span class="badge text-bg-primary">%{number}</span>
+      fr: Avis <span class="badge text-bg-primary">%{number}</span>
+      pt-PT: Feedback <span class="badge text-bg-primary">%{number}</span>
+      sv: Feedback <span class="badge text-bg-primary">%{number}</span>
+    ticket_type_photos:
+      en: Ticket type photos
+      de: Fotos der Tickettypen
+      es: Fotos de tipos de entrada
+      fr: Photos des types de billet
+      pt-PT: Fotografias dos tipos de bilhete
+      sv: Foton för biljettyper
+    co_host_settings:
+      en: Co-host settings
+      de: Einstellungen für Mitgastgeber
+      es: Ajustes de coanfitrión
+      fr: Paramètres des co-hôtes
+      pt-PT: Definições de coanfitrião
+      sv: Inställningar för medvärdar
+    preview_confirmation_email:
+      en: Preview confirmation email
+      de: Vorschau der Bestätigungs-E-Mail
+      es: Vista previa del email de confirmación
+      fr: Aperçu de l'e-mail de confirmation
+      pt-PT: Pré-visualizar email de confirmação
+      sv: Förhandsgranska bekräftelsemejl
+    preview_reminder_email:
+      en: Preview reminder email
+      de: Vorschau der Erinnerungs-E-Mail
+      es: Vista previa del email de recordatorio
+      fr: Aperçu de l'e-mail de rappel
+      pt-PT: Pré-visualizar email de lembrete
+      sv: Förhandsgranska påminnelsemejl
+    preview_feedback_request_email:
+      en: Preview feedback request email
+      de: Vorschau der Feedback-Anfrage-E-Mail
+      es: Vista previa del email de solicitud de opiniones
+      fr: Aperçu de l'e-mail de demande d'avis
+      pt-PT: Pré-visualizar email de pedido de feedback
+      sv: Förhandsgranska mejl med feedbackförfrågan
+    stripe_report:
+      en: Stripe report
+      de: Stripe-Bericht
+      es: Informe de Stripe
+      fr: Rapport Stripe
+      pt-PT: Relatório do Stripe
+      sv: Stripe-rapport
+    audience_stats:
+      en: Audience stats
+      de: Publikumsstatistiken
+      es: Estadísticas de audiencia
+      fr: Statistiques d'audience
+      pt-PT: Estatísticas do público
+      sv: Publikstatistik
+    check_in_scanner:
+      en: Check-in scanner
+      de: Check-in-Scanner
+      es: Escáner de check-in
+      fr: Scanner d'enregistrement
+      pt-PT: Leitor de check-in
+      sv: Incheckningsskanner
+    mailer:
+      en: Mailer
+      de: Newsletter
+      es: Newsletter
+      fr: Newsletter
+      pt-PT: Newsletter
+      sv: Nyhetsbrev

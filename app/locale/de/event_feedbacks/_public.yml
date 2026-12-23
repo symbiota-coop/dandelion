@@ -1,7 +1,0 @@
-de:
-  event_feedbacks:
-    _public:
-      show_extract: Auszug anzeigen
-      public_extract: Öffentlicher Auszug
-      placeholder: Fügen Sie hier einen Auszug ein, um ihn öffentlich anzuzeigen
-      save_extract: Auszug speichern

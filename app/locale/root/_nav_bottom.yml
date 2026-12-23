@@ -1,0 +1,51 @@
+root:
+  _nav_bottom:
+    daily:
+      en: Dandelion Daily
+      de: Dandelion Daily
+      es: Dandelion Daily
+      fr: Dandelion Daily
+      pt-PT: Dandelion Daily
+      sv: Dandelion Daily
+    library:
+      en: Library
+      de: Bibliothek
+      es: Biblioteca
+      fr: Bibliothèque
+      pt-PT: Biblioteca
+      sv: Bibliotek
+    docs:
+      en: How to use Dandelion
+      de: So nutzen Sie Dandelion
+      es: Cómo usar Dandelion
+      fr: Comment utiliser Dandelion
+      pt-PT: Como usar o Dandelion
+      sv: Så använder du Dandelion
+    contact:
+      en: Contact us
+      de: Kontakt
+      es: Contacto
+      fr: Nous contacter
+      pt-PT: Contacte-nos
+      sv: Kontakta oss
+    updates:
+      en: Updates
+      de: Neuigkeiten
+      es: Novedades
+      fr: Actualités
+      pt-PT: Novidades
+      sv: Nyheter
+    donate:
+      en: Donate
+      de: Spenden
+      es: Donar
+      fr: Faire un don
+      pt-PT: Fazer um donativo
+      sv: Donera
+    more:
+      en: More
+      de: Mehr
+      es: Más
+      fr: Plus
+      pt-PT: Mais
+      sv: Mer

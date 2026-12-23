@@ -1,7 +1,0 @@
-pt-PT:
-  events:
-    _ticket_price:
-      transferred: Transferido
-      discount: "%{code}: %{percentage}%"
-      monthly_donor: "Doador mensal: %{percentage}%"
-      incomplete: Esta pessoa está a concluir a encomenda. Se não a concluir em breve, a encomenda será removida.

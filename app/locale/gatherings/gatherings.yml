@@ -1,0 +1,51 @@
+gatherings:
+  gatherings:
+    create:
+      en: Create a gathering
+      de: Eine Zusammenkunft erstellen
+      es: Crear un encuentro
+      fr: Créer un rassemblement
+      pt-PT: Criar um encontro
+      sv: Skapa en sammankomst
+    my_gatherings:
+      en: My gatherings
+      de: Meine Zusammenkünfte
+      es: Mis encuentros
+      fr: Mes rassemblements
+      pt-PT: Os meus encontros
+      sv: Mina sammankomster
+    search_gatherings:
+      en: Search gatherings
+      de: Zusammenkünfte suchen
+      es: Buscar encuentros
+      fr: Rechercher des rassemblements
+      pt-PT: Pesquisar encontros
+      sv: Sök sammankomster
+    blocks:
+      en: Blocks
+      de: Kacheln
+      es: Bloques
+      fr: Blocs
+      pt-PT: Blocos
+      sv: Block
+    most_recent:
+      en: Most recently created
+      de: Zuletzt erstellt
+      es: Creados más recientemente
+      fr: Créés le plus récemment
+      pt-PT: Criados mais recentemente
+      sv: Senast skapade
+    most_members:
+      en: Most members
+      de: Meiste Mitglieder
+      es: Más miembros
+      fr: Plus de membres
+      pt-PT: Mais membros
+      sv: Flest medlemmar
+    none_yet_html:
+      en: You're not in any gatherings yet. <a href="/gatherings">Browse all gatherings</a>
+      de: Sie sind noch in keiner Zusammenkunft. <a href="/gatherings">Alle Zusammenkünfte durchsuchen</a>
+      es: Todavía no estás en ningún encuentro. <a href="/gatherings">Explora todos los encuentros</a>
+      fr: Vous n'êtes dans aucun rassemblement pour l'instant. <a href="/gatherings">Parcourir tous les rassemblements</a>
+      pt-PT: Ainda não está em nenhum encontro. <a href="/gatherings">Explorar todos os encontros</a>
+      sv: Du är inte med i några sammankomster ännu. <a href="/gatherings">Bläddra bland alla sammankomster</a>

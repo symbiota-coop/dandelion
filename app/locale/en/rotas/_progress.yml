@@ -1,6 +1,0 @@
-en:
-  rotas:
-    _progress:
-      filled:
-        one: "%{done}/%{count} shift filled"
-        other: "%{done}/%{count} shifts filled"

@@ -1,4 +1,0 @@
-de:
-  events:
-    _blocks:
-      boosted_by_html: Hervorgehoben von <a class="text-body-secondary" href="%{path}">%{name}</a>

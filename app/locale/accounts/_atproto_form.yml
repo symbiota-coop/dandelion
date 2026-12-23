@@ -1,0 +1,16 @@
+accounts:
+  _atproto_form:
+    placeholder:
+      en: handle.bsky.social
+      de: handle.bsky.social
+      es: usuario.bsky.social
+      fr: handle.bsky.social
+      pt-PT: handle.bsky.social
+      sv: namn.bsky.social
+    aria_label:
+      en: Bluesky handle
+      de: Bluesky-Handle
+      es: Usuario de Bluesky
+      fr: Identifiant Bluesky
+      pt-PT: Identificador Bluesky
+      sv: Bluesky-handle

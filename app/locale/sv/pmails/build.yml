@@ -1,8 +1,0 @@
-sv:
-  pmails:
-    build:
-      people:
-        one: "%{count} person"
-        other: "%{count} personer"
-      save_and_continue: Spara och fortsätt
-      set_to_field: "Fyll i fältet Till"

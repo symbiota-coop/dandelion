@@ -1,6 +1,0 @@
-sv:
-  emails:
-    event_feedback_destroyed:
-      deleted_html: '<strong>%{name}</strong> tog bort feedback för evenemanget <strong><a href="%{url}">%{event}</a></strong>:'
-      feedback_from_anonymous: Feedback från anonym
-      feedback_from_html: Feedback från <a href="%{url}">%{name}</a>

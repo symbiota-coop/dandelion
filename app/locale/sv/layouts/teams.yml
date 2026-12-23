@@ -1,8 +1,0 @@
-sv:
-  layouts:
-    teams:
-      team_members: Teammedlemmar
-      active_ago: Aktiv för %{time} sedan
-      leave_team: Lämna team
-      join: Gå med
-      edit_team: Redigera team

@@ -1,0 +1,23 @@
+pmails:
+  _files:
+    search_files:
+      en: Search files
+      de: Dateien suchen
+      es: Buscar archivos
+      fr: Rechercher des fichiers
+      pt-PT: Pesquisar ficheiros
+      sv: Sök filer
+    upload:
+      en: Upload
+      de: Hochladen
+      es: Subir
+      fr: Importer
+      pt-PT: Carregar
+      sv: Ladda upp
+    files_title:
+      en: "%{name}'s files"
+      de: "Dateien von %{name}"
+      es: "Archivos de %{name}"
+      fr: "Fichiers de %{name}"
+      pt-PT: "Ficheiros de %{name}"
+      sv: "%{name}s filer"

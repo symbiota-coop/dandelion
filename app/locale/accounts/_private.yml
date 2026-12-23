@@ -1,0 +1,9 @@
+accounts:
+  _private:
+    title:
+      en: This profile is private
+      de: Dieses Profil ist privat
+      es: Este perfil es privado
+      fr: Ce profil est privé
+      pt-PT: Este perfil é privado
+      sv: Den här profilen är privat

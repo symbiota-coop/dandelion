@@ -1,0 +1,80 @@
+accounts:
+  subscriptions:
+    save_preferences:
+      en: Save preferences
+      de: Einstellungen speichern
+      es: Guardar preferencias
+      fr: Enregistrer les préférences
+      pt-PT: Guardar preferências
+      sv: Spara inställningar
+    following:
+      en: Following
+      de: Folge ich
+      es: Siguiendo
+      fr: Abonnements
+      pt-PT: A seguir
+      sv: Följer
+    filter_by_name:
+      en: Filter by name
+      de: Nach Namen filtern
+      es: Filtrar por nombre
+      fr: Filtrer par nom
+      pt-PT: Filtrar por nome
+      sv: Filtrera efter namn
+    activities:
+      en:
+        one: "%{count} activity"
+        other: "%{count} activities"
+      de:
+        one: "%{count} Aktivität"
+        other: "%{count} Aktivitäten"
+      es:
+        one: "%{count} actividad"
+        other: "%{count} actividades"
+      fr:
+        one: "%{count} activité"
+        other: "%{count} activités"
+      pt-PT:
+        one: "%{count} atividade"
+        other: "%{count} atividades"
+      sv:
+        one: "%{count} aktivitet"
+        other: "%{count} aktiviteter"
+    local_groups:
+      en:
+        one: "%{count} local group"
+        other: "%{count} local groups"
+      de:
+        one: "%{count} Lokalgruppe"
+        other: "%{count} Lokalgruppen"
+      es:
+        one: "%{count} grupo local"
+        other: "%{count} grupos locales"
+      fr:
+        one: "%{count} groupe local"
+        other: "%{count} groupes locaux"
+      pt-PT:
+        one: "%{count} grupo local"
+        other: "%{count} grupos locais"
+      sv:
+        one: "%{count} lokalgrupp"
+        other: "%{count} lokalgrupper"
+    teams:
+      en:
+        one: "%{count} team"
+        other: "%{count} teams"
+      de:
+        one: "%{count} Team"
+        other: "%{count} Teams"
+      es:
+        one: "%{count} equipo"
+        other: "%{count} equipos"
+      fr:
+        one: "%{count} équipe"
+        other: "%{count} équipes"
+      pt-PT:
+        one: "%{count} equipa"
+        other: "%{count} equipas"
+      sv:
+        one: "%{count} team"
+        other: "%{count} team"

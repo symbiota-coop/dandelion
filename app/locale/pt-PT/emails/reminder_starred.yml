@@ -1,8 +1,0 @@
-pt-PT:
-  emails:
-    reminder_starred:
-      reminder_about: Lembrete sobre
-      starred_html: Apenas um lembrete de que o seu evento favorito <a href="%{url}">%{event}</a> se realiza daqui a uma semana.
-      best_wishes: Com os melhores cumprimentos,
-      signature: Dandelion
-      opt_out: Deixar de receber lembretes

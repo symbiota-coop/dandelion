@@ -1,9 +1,0 @@
-en:
-  timetables:
-    _tactivity:
-      by_html: by %{link}
-      comments:
-        one: "%{count} comment"
-        other: "%{count} comments"
-      unschedule_confirm: Are you sure you want to unschedule this activity?
-      unschedule: Unschedule

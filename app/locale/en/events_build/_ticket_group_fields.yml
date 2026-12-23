@@ -1,5 +1,0 @@
-en:
-  events_build:
-    _ticket_group_fields:
-      capacity: Capacity
-      capacity_tooltip: Places in this group. Each ticket type can take up a different number of places

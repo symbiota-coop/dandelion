@@ -1,0 +1,121 @@
+events:
+  delete:
+    contact_html:
+      en: Make sure you <a href="%{path}">contact ticketholders to let them know the event is cancelled</a> before you cancel or delete the event!
+      de: Stellen Sie sicher, dass Sie <a href="%{path}">die Ticketinhaber kontaktieren und über die Absage der Veranstaltung informieren</a>, bevor Sie die Veranstaltung absagen oder löschen!
+      es: Antes de cancelar o eliminar el evento, asegúrate de <a href="%{path}">contactar con los titulares de entradas para avisarles de que el evento se cancela</a>.
+      fr: Avant d'annuler ou de supprimer l'événement, assurez-vous de <a href="%{path}">contacter les détenteurs de billets pour les informer de l'annulation</a> !
+      pt-PT: Antes de cancelar ou eliminar o evento, <a href="%{path}">contacte os titulares dos bilhetes para os informar de que o evento foi cancelado</a>!
+      sv: Se till att du <a href="%{path}">kontaktar biljettinnehavarna och talar om att evenemanget är inställt</a> innan du ställer in eller tar bort evenemanget!
+    cancel_event:
+      en: Cancel event
+      de: Veranstaltung absagen
+      es: Cancelar evento
+      fr: Annuler l'événement
+      pt-PT: Cancelar evento
+      sv: Ställ in evenemang
+    cancel_hint:
+      en: The event page stays up, with a notice it has been cancelled.
+      de: Die Veranstaltungsseite bleibt online, mit einem Hinweis auf die Absage.
+      es: La página del evento sigue visible, con un aviso de que se ha cancelado.
+      fr: La page de l'événement reste en ligne, avec un avis indiquant qu'il a été annulé.
+      pt-PT: A página do evento mantém-se, com um aviso de que foi cancelado.
+      sv: Evenemangssidan finns kvar, med ett meddelande om att evenemanget har ställts in.
+    delete_event:
+      en: Delete event
+      de: Veranstaltung löschen
+      es: Eliminar evento
+      fr: Supprimer l'événement
+      pt-PT: Eliminar evento
+      sv: Ta bort evenemang
+    delete_hint:
+      en: The event page is removed entirely.
+      de: Die Veranstaltungsseite wird vollständig entfernt.
+      es: La página del evento se elimina por completo.
+      fr: La page de l'événement est entièrement supprimée.
+      pt-PT: A página do evento é totalmente removida.
+      sv: Evenemangssidan tas bort helt.
+    cancellation_notice:
+      en: Cancellation notice for event page (optional)
+      de: Absagehinweis für die Veranstaltungsseite (optional)
+      es: Aviso de cancelación para la página del evento (opcional)
+      fr: Avis d'annulation pour la page de l'événement (facultatif)
+      pt-PT: Aviso de cancelamento para a página do evento (opcional)
+      sv: Meddelande om inställt evenemang på evenemangssidan (valfritt)
+    refund_all:
+      en: Attempt to refund all orders
+      de: Versuchen, alle Bestellungen zu erstatten
+      es: Intentar reembolsar todos los pedidos
+      fr: Tenter de rembourser toutes les commandes
+      pt-PT: Tentar reembolsar todas as encomendas
+      sv: Försök återbetala alla beställningar
+    refund_hint:
+      en: Untick if you've already refunded people, or don't intend to.
+      de: Deaktivieren, wenn Sie die Personen bereits erstattet haben oder dies nicht vorhaben.
+      es: Desmarca esta opción si ya has reembolsado a las personas o no tienes intención de hacerlo.
+      fr: Décochez si vous avez déjà remboursé les participants ou si vous ne comptez pas le faire.
+      pt-PT: Desmarque se já reembolsou as pessoas ou se não pretende fazê-lo.
+      sv: Avmarkera om du redan har återbetalat folk, eller inte tänker göra det.
+    confirm:
+      en: Cancel this event?
+      de: Diese Veranstaltung absagen?
+      es: ¿Cancelar este evento?
+      fr: Annuler cet événement ?
+      pt-PT: Cancelar este evento?
+      sv: Ställa in det här evenemanget?
+    confirm_label:
+      en: Yes, cancel event
+      de: Ja, Veranstaltung absagen
+      es: Sí, cancelar evento
+      fr: Oui, annuler l'événement
+      pt-PT: Sim, cancelar evento
+      sv: Ja, ställ in evenemanget
+    ask_admin_html:
+      en: Please ask an admin of <a href="%{path}">%{name}</a> to cancel or delete the event.
+      de: Bitten Sie einen Administrator von <a href="%{path}">%{name}</a>, die Veranstaltung abzusagen oder zu löschen.
+      es: Pide a un administrador de <a href="%{path}">%{name}</a> que cancele o elimine el evento.
+      fr: Veuillez demander à un administrateur de <a href="%{path}">%{name}</a> d'annuler ou de supprimer l'événement.
+      pt-PT: Peça a um administrador de <a href="%{path}">%{name}</a> que cancele ou elimine o evento.
+      sv: Be en administratör för <a href="%{path}">%{name}</a> att ställa in eller ta bort evenemanget.
+    confirm_label_delete:
+      en: "Yes, delete event"
+      de: "Ja, Veranstaltung löschen"
+      es: "Sí, eliminar evento"
+      fr: "Oui, supprimer l'événement"
+      pt-PT: "Sim, eliminar evento"
+      sv: "Ja, ta bort evenemanget"
+    confirm_cancel_refund:
+      en: "Cancel this event and attempt to refund all its orders?"
+      de: "Diese Veranstaltung absagen und versuchen, alle ihre Bestellungen zu erstatten?"
+      es: "¿Cancelar este evento e intentar reembolsar todos sus pedidos?"
+      fr: "Annuler cet événement et tenter de rembourser toutes ses commandes ?"
+      pt-PT: "Cancelar este evento e tentar reembolsar todas as suas encomendas?"
+      sv: "Ställa in det här evenemanget och försöka återbetala alla dess beställningar?"
+    confirm_cancel_no_refund:
+      en: "Cancel this event without refunding its orders?"
+      de: "Diese Veranstaltung absagen, ohne ihre Bestellungen zu erstatten?"
+      es: "¿Cancelar este evento sin reembolsar sus pedidos?"
+      fr: "Annuler cet événement sans rembourser ses commandes ?"
+      pt-PT: "Cancelar este evento sem reembolsar as suas encomendas?"
+      sv: "Ställa in det här evenemanget utan att återbetala dess beställningar?"
+    confirm_delete:
+      en: "Delete this event?"
+      de: "Diese Veranstaltung löschen?"
+      es: "¿Eliminar este evento?"
+      fr: "Supprimer cet événement ?"
+      pt-PT: "Eliminar este evento?"
+      sv: "Ta bort det här evenemanget?"
+    confirm_delete_refund:
+      en: "Delete this event and attempt to refund all its orders?"
+      de: "Diese Veranstaltung löschen und versuchen, alle ihre Bestellungen zu erstatten?"
+      es: "¿Eliminar este evento e intentar reembolsar todos sus pedidos?"
+      fr: "Supprimer cet événement et tenter de rembourser toutes ses commandes ?"
+      pt-PT: "Eliminar este evento e tentar reembolsar todas as suas encomendas?"
+      sv: "Ta bort det här evenemanget och försöka återbetala alla dess beställningar?"
+    confirm_delete_no_refund:
+      en: "Delete this event without refunding its orders?"
+      de: "Diese Veranstaltung löschen, ohne ihre Bestellungen zu erstatten?"
+      es: "¿Eliminar este evento sin reembolsar sus pedidos?"
+      fr: "Supprimer cet événement sans rembourser ses commandes ?"
+      pt-PT: "Eliminar este evento sem reembolsar as suas encomendas?"
+      sv: "Ta bort det här evenemanget utan att återbetala dess beställningar?"

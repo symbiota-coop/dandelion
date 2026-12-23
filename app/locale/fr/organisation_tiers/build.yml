@@ -1,5 +1,0 @@
-fr:
-  organisation_tiers:
-    build:
-      return_to: paliers
-      create: Créer un palier

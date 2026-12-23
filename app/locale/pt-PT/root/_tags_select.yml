@@ -1,5 +1,0 @@
-pt-PT:
-  root:
-    _tags_select:
-      tags: Etiquetas
-      hint: "Prima vírgula para adicionar uma etiqueta ou enter para aceitar uma sugestão. Não precisa de #"

@@ -1,0 +1,16 @@
+events:
+  ticket:
+    tickets:
+      en: tickets
+      de: Tickets
+      es: entradas
+      fr: billets
+      pt-PT: bilhetes
+      sv: biljetter
+    change_name_or_email:
+      en: Change name or email
+      de: Namen oder E-Mail-Adresse ändern
+      es: Cambiar nombre o email
+      fr: Modifier le nom ou l'e-mail
+      pt-PT: Alterar nome ou email
+      sv: Ändra namn eller e-postadress

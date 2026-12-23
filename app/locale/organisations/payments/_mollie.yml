@@ -1,0 +1,24 @@
+organisations:
+  payments:
+    _mollie:
+      title:
+        en: Mollie
+        de: Mollie
+        es: Mollie
+        fr: Mollie
+        pt-PT: Mollie
+        sv: Mollie
+      api_key_html:
+        en: Go to <code>Developers</code> &gt; <code>API keys</code> in your <a href="https://my.mollie.com/dashboard/developers/api-keys">Mollie Dashboard</a> and copy the live API key.
+        de: Gehen Sie in Ihrem <a href="https://my.mollie.com/dashboard/developers/api-keys">Mollie-Dashboard</a> zu <code>Developers</code> &gt; <code>API keys</code> und kopieren Sie den Live-API-Schlüssel.
+        es: Ve a <code>Developers</code> &gt; <code>API keys</code> en tu <a href="https://my.mollie.com/dashboard/developers/api-keys">panel de Mollie</a> y copia la clave de API real.
+        fr: Allez dans <code>Developers</code> &gt; <code>API keys</code> dans votre <a href="https://my.mollie.com/dashboard/developers/api-keys">tableau de bord Mollie</a> et copiez la clé API live.
+        pt-PT: Aceda a <code>Developers</code> &gt; <code>API keys</code> no seu <a href="https://my.mollie.com/dashboard/developers/api-keys">painel Mollie</a> e copie a chave de API de produção.
+        sv: Gå till <code>Developers</code> &gt; <code>API keys</code> i din <a href="https://my.mollie.com/dashboard/developers/api-keys">Mollie Dashboard</a> och kopiera den skarpa API-nyckeln.
+      methods_html:
+        en: Enable the payment methods you want on your <a href="https://my.mollie.com/dashboard/settings/profiles">website profile</a> — buyers will see Mollie's hosted checkout with those methods.
+        de: Aktivieren Sie in Ihrem <a href="https://my.mollie.com/dashboard/settings/profiles">Website-Profil</a> die gewünschten Zahlungsmethoden – Käufer sehen dann den gehosteten Checkout von Mollie mit diesen Methoden.
+        es: Activa los métodos de pago que quieras en tu <a href="https://my.mollie.com/dashboard/settings/profiles">perfil de sitio web</a>; quienes compren verán el checkout alojado de Mollie con esos métodos.
+        fr: Activez les moyens de paiement souhaités sur votre <a href="https://my.mollie.com/dashboard/settings/profiles">profil de site web</a>. Les acheteurs verront la page de paiement hébergée par Mollie avec ces moyens de paiement.
+        pt-PT: Ative os métodos de pagamento que pretende no seu <a href="https://my.mollie.com/dashboard/settings/profiles">perfil do website</a> — os compradores verão o checkout alojado da Mollie com esses métodos.
+        sv: Aktivera de betalningsmetoder du vill ha på din <a href="https://my.mollie.com/dashboard/settings/profiles">webbplatsprofil</a> – köpare ser Mollies egen kassa med de metoderna.

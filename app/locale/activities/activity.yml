@@ -1,0 +1,79 @@
+activities:
+  activity:
+    preview_application_form:
+      en: Preview application form
+      de: Bewerbungsformular in der Vorschau ansehen
+      es: Vista previa del formulario de solicitud
+      fr: Aperçu du formulaire de candidature
+      pt-PT: Pré-visualizar formulário de candidatura
+      sv: Förhandsgranska ansökningsformulär
+    admins:
+      en: Admins
+      de: Administratoren
+      es: Administradores
+      fr: Administrateurs
+      pt-PT: Administradores
+      sv: Administratörer
+    contact_email:
+      en: Contact email
+      de: Kontakt-E-Mail
+      es: Email de contacto
+      fr: E-mail de contact
+      pt-PT: Email de contacto
+      sv: Kontakt-e-post
+    website:
+      en: Website
+      de: Website
+      es: Sitio web
+      fr: Site web
+      pt-PT: Website
+      sv: Webbplats
+    qr_code:
+      en: QR code
+      de: QR-Code
+      es: Código QR
+      fr: QR code
+      pt-PT: Código QR
+      sv: QR-kod
+    qr_code_alt:
+      en: QR code
+      de: QR-Code
+      es: Código QR
+      fr: QR code
+      pt-PT: Código QR
+      sv: QR-kod
+    apply:
+      en: Apply
+      de: Bewerben
+      es: Solicitar
+      fr: Postuler
+      pt-PT: Candidatar-se
+      sv: Ansök
+    upcoming_events:
+      en: Upcoming events
+      de: Bevorstehende Veranstaltungen
+      es: Próximos eventos
+      fr: Événements à venir
+      pt-PT: Próximos eventos
+      sv: Kommande evenemang
+    no_upcoming_events:
+      en: No upcoming events
+      de: Keine bevorstehenden Veranstaltungen
+      es: No hay próximos eventos
+      fr: Aucun événement à venir
+      pt-PT: Sem próximos eventos
+      sv: Inga kommande evenemang
+    past_events:
+      en: Past events
+      de: Vergangene Veranstaltungen
+      es: Eventos pasados
+      fr: Événements passés
+      pt-PT: Eventos passados
+      sv: Tidigare evenemang
+    feedback_on_events:
+      en: Feedback on %{name} events
+      de: Feedback zu Veranstaltungen von %{name}
+      es: Opiniones sobre los eventos de %{name}
+      fr: Avis sur les événements de %{name}
+      pt-PT: Feedback sobre os eventos de %{name}
+      sv: Feedback på evenemang inom %{name}

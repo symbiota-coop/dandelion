@@ -1,0 +1,23 @@
+emails:
+  refund:
+    logo_alt:
+      en: Dandelion
+      de: Dandelion
+      es: Dandelion
+      fr: Dandelion
+      pt-PT: Dandelion
+      sv: Dandelion
+    issued_html:
+      en: A refund of %{amount} has been issued for <a href="%{url}">%{event}</a> via %{provider}. It can take a few days to appear on your statement.
+      de: Eine Rückerstattung von %{amount} für <a href="%{url}">%{event}</a> wurde über %{provider} veranlasst. Es kann einige Tage dauern, bis sie auf Ihrem Kontoauszug erscheint.
+      es: Se ha emitido un reembolso de %{amount} para <a href="%{url}">%{event}</a> mediante %{provider}. Puede tardar unos días en aparecer en tu extracto.
+      fr: Un remboursement de %{amount} a été effectué pour <a href="%{url}">%{event}</a> via %{provider}. Il peut falloir quelques jours pour qu'il apparaisse sur votre relevé.
+      pt-PT: Foi emitido um reembolso de %{amount} para <a href="%{url}">%{event}</a> através de %{provider}. Pode demorar alguns dias a aparecer no seu extrato.
+      sv: En återbetalning på %{amount} har gjorts för <a href="%{url}">%{event}</a> via %{provider}. Det kan ta några dagar innan den syns på ditt kontoutdrag.
+    view_event:
+      en: View event
+      de: Veranstaltung ansehen
+      es: Ver evento
+      fr: Voir l'événement
+      pt-PT: Ver evento
+      sv: Visa evenemang

@@ -1,0 +1,23 @@
+events_build:
+  _ticket_types:
+    drag_to_reorder:
+      en: Drag to reorder
+      de: Zum Umsortieren ziehen
+      es: Arrastra para reordenar
+      fr: Faites glisser pour réorganiser
+      pt-PT: Arraste para reordenar
+      sv: Dra för att ändra ordning
+    ticket_types:
+      en: Ticket types
+      de: Tickettypen
+      es: Tipos de entrada
+      fr: Types de billet
+      pt-PT: Tipos de bilhete
+      sv: Biljettyper
+    add:
+      en: Add ticket type
+      de: Tickettyp hinzufügen
+      es: Añadir tipo de entrada
+      fr: Ajouter un type de billet
+      pt-PT: Adicionar tipo de bilhete
+      sv: Lägg till biljettyp

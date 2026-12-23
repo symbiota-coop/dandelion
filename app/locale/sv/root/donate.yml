@@ -1,6 +1,0 @@
-sv:
-  root:
-    donate:
-      thanks_html: <mark>Tusen tack för din donation!</mark> 🎉
-      thanks_body: Varje bidrag, oavsett storlek, hjälper oss att utveckla den här kooperativt drivna plattformen. Tack för att du tror på Dandelion!
-      monthly_html: Tack för att du ger ett <a href="https://billing.stripe.com/p/login/14kg1O9HD49fg2kcMM">månatligt bidrag</a> till Dandelion!

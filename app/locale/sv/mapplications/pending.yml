@@ -1,9 +1,0 @@
-sv:
-  mapplications:
-    pending:
-      search_applicants: Sök sökande
-      details: Detaljer
-      pictures: Bilder
-      view_paused:
-        one: Visa %{count} pausad ansökan
-        other: Visa %{count} pausade ansökningar

@@ -1,0 +1,58 @@
+stats:
+  delivery:
+    last_24_hours:
+      en: Last 24 hours
+      de: Letzte 24 Stunden
+      es: Últimas 24 horas
+      fr: 24 dernières heures
+      pt-PT: Últimas 24 horas
+      sv: Senaste 24 timmarna
+    last_7_days:
+      en: Last 7 days
+      de: Letzte 7 Tage
+      es: Últimos 7 días
+      fr: 7 derniers jours
+      pt-PT: Últimos 7 dias
+      sv: Senaste 7 dagarna
+    last_30_days:
+      en: Last 30 days
+      de: Letzte 30 Tage
+      es: Últimos 30 días
+      fr: 30 derniers jours
+      pt-PT: Últimos 30 dias
+      sv: Senaste 30 dagarna
+    last_90_days:
+      en: Last 90 days
+      de: Letzte 90 Tage
+      es: Últimos 90 días
+      fr: 90 derniers jours
+      pt-PT: Últimos 90 dias
+      sv: Senaste 90 dagarna
+    provider:
+      en: Provider
+      de: Anbieter
+      es: Proveedor
+      fr: Prestataire
+      pt-PT: Fornecedor
+      sv: Leverantör
+    delivered:
+      en: Delivered
+      de: Zugestellt
+      es: Entregados
+      fr: Délivrés
+      pt-PT: Entregues
+      sv: Levererade
+    bounce:
+      en: Bounce
+      de: Unzustellbar
+      es: Rebotados
+      fr: Rejets
+      pt-PT: Devolvidos
+      sv: Studsade
+    delivered_percent:
+      en: Delivered %
+      de: Zugestellt %
+      es: Entregados %
+      fr: Délivrés  %
+      pt-PT: Entregues %
+      sv: Levererade %

@@ -1,7 +1,0 @@
-de:
-  emails:
-    rsvp_cancelled:
-      logo_alt: Dandelion
-      cancelled_html: Ihre Anmeldung zu <a href="%{url}">%{event}</a> wurde abgesagt.
-      mistake: Falls das ein Versehen war, können Sie sich auf der Veranstaltungsseite erneut anmelden.
-      view_event: Veranstaltung ansehen

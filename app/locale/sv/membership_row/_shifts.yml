@@ -1,6 +1,0 @@
-sv:
-  membership_row:
-    _shifts:
-      shift_points:
-        one: "%{points}/%{required} passpoäng"
-        other: "%{points}/%{required} passpoäng"

@@ -1,0 +1,86 @@
+layouts:
+  _cookie_consent:
+    cookie_preferences:
+      en: Cookie preferences
+      de: Cookie-Einstellungen
+      es: Preferencias de cookies
+      fr: Préférences de cookies
+      pt-PT: Preferências de cookies
+      sv: Cookieinställningar
+    title:
+      en: Cookies on Dandelion
+      de: Cookies auf Dandelion
+      es: Cookies en Dandelion
+      fr: Les cookies sur Dandelion
+      pt-PT: Cookies no Dandelion
+      sv: Cookies på Dandelion
+    intro:
+      en: Dandelion requires a few necessary cookies. We only use other cookies if you allow them.
+      de: Dandelion benötigt einige notwendige Cookies. Andere Cookies verwenden wir nur, wenn Sie sie zulassen.
+      es: Dandelion necesita algunas cookies imprescindibles. Solo usamos otras cookies si las permites.
+      fr: Dandelion a besoin de quelques cookies essentiels. Nous n'utilisons d'autres cookies que si vous les autorisez.
+      pt-PT: O Dandelion requer alguns cookies necessários. Só usamos outros cookies se os permitir.
+      sv: Dandelion kräver några nödvändiga cookies. Vi använder andra cookies bara om du tillåter det.
+    cookie_policy:
+      en: Cookie policy
+      de: Cookie-Richtlinie
+      es: Política de cookies
+      fr: Politique de cookies
+      pt-PT: Política de cookies
+      sv: Cookiepolicy
+    privacy_policy:
+      en: Privacy policy
+      de: Datenschutzerklärung
+      es: Política de privacidad
+      fr: Politique de confidentialité
+      pt-PT: Política de privacidade
+      sv: Integritetspolicy
+    necessary:
+      en: Necessary
+      de: Notwendig
+      es: Imprescindibles
+      fr: Essentiels
+      pt-PT: Necessários
+      sv: Nödvändiga
+    analytics:
+      en: Analytics
+      de: Analyse
+      es: Analíticas
+      fr: Statistiques
+      pt-PT: Análise
+      sv: Analys
+    marketing:
+      en: Marketing
+      de: Marketing
+      es: Marketing
+      fr: Marketing
+      pt-PT: Marketing
+      sv: Marknadsföring
+    necessary_only:
+      en: Necessary only
+      de: Nur notwendige
+      es: Solo las imprescindibles
+      fr: Essentiels uniquement
+      pt-PT: Apenas necessários
+      sv: Bara nödvändiga
+    customise:
+      en: Customise
+      de: Anpassen
+      es: Personalizar
+      fr: Personnaliser
+      pt-PT: Personalizar
+      sv: Anpassa
+    save_choices:
+      en: Save choices
+      de: Auswahl speichern
+      es: Guardar selección
+      fr: Enregistrer mes choix
+      pt-PT: Guardar escolhas
+      sv: Spara val
+    accept_all:
+      en: Accept all
+      de: Alle akzeptieren
+      es: Aceptar todas
+      fr: Tout accepter
+      pt-PT: Aceitar todos
+      sv: Godkänn alla

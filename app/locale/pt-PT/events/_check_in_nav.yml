@@ -1,5 +1,0 @@
-pt-PT:
-  events:
-    _check_in_nav:
-      scanner: Leitor de check-in
-      list: Lista de check-in

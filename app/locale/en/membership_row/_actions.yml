@@ -1,9 +1,0 @@
-en:
-  membership_row:
-    _actions:
-      only_admin_hint: Make someone else an admin before unadmining or removing them
-      only_admin: Only admin
-      unadmin: Unadmin
-      make_admin: Make admin
-      confirm_remove: Are you sure you want to remove this person from the gathering?
-      remove: Remove

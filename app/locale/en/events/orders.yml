@@ -1,9 +1,0 @@
-en:
-  events:
-    orders:
-      search_orders: Search orders
-      complete: Complete
-      incomplete: Incomplete
-      discounted: Discounted
-      deleted: Deleted
-      create_a_ticket: Create a ticket

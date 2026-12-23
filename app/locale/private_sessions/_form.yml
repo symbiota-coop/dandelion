@@ -1,0 +1,9 @@
+private_sessions:
+  _form:
+    change_currency:
+      en: Change currency
+      de: Währung ändern
+      es: Cambiar moneda
+      fr: Changer de devise
+      pt-PT: Alterar moeda
+      sv: Byt valuta

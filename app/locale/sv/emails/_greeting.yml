@@ -1,4 +1,0 @@
-sv:
-  emails:
-    _greeting:
-      greeting: "Hej %recipient.firstname%,"

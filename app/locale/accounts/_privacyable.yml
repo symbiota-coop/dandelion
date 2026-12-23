@@ -1,0 +1,23 @@
+accounts:
+  _privacyable:
+    only_me:
+      en: Only me
+      de: Nur ich
+      es: Solo yo
+      fr: Moi uniquement
+      pt-PT: Só eu
+      sv: Bara jag
+    people_i_follow:
+      en: People I follow
+      de: Personen, denen ich folge
+      es: Personas a las que sigo
+      fr: Les personnes que je suis
+      pt-PT: Pessoas que sigo
+      sv: Personer jag följer
+    public:
+      en: Public
+      de: Öffentlich
+      es: Público
+      fr: Public
+      pt-PT: Público
+      sv: Offentlig

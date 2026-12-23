@@ -1,8 +1,0 @@
-sv:
-  events:
-    events:
-      list_an_event: Lägg upp ett evenemang
-      want_to_list_html: Vill du lägga upp ett evenemang? Först behöver du <a href="/o/new">skapa en organisation</a>
-      create_under: Skapa ett evenemang under
-      or_create_organisation_html: eller <a href="/o/new">skapa en ny organisation</a>
-      view_your_events: Visa dina kommande och tidigare evenemang

@@ -1,5 +1,0 @@
-pt-PT:
-  messages:
-    _preview:
-      active: Ativo há %{time}
-      never_logged_in: Nunca iniciou sessão

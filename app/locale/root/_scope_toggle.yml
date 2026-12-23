@@ -1,0 +1,9 @@
+root:
+  _scope_toggle:
+    all:
+      en: All
+      de: Alle
+      es: Todos
+      fr: Tous
+      pt-PT: Todos
+      sv: Alla

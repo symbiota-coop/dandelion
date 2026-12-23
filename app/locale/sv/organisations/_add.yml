@@ -1,6 +1,0 @@
-sv:
-  organisations:
-    _add:
-      search: Sök organisationer
-      add: Lägg till %{role}
-      remove: Ta bort %{role}

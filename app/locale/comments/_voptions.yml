@@ -1,0 +1,23 @@
+comments:
+  _voptions:
+    confirm:
+      en: Delete this option?
+      de: Diese Option löschen?
+      es: ¿Eliminar esta opción?
+      fr: Supprimer cette option ?
+      pt-PT: Eliminar esta opção?
+      sv: Ta bort det här alternativet?
+    add_poll:
+      en: Add a poll
+      de: Umfrage hinzufügen
+      es: Añadir una encuesta
+      fr: Ajouter un sondage
+      pt-PT: Adicionar uma sondagem
+      sv: Lägg till en omröstning
+    add_option:
+      en: Add an option...
+      de: Option hinzufügen ...
+      es: Añadir una opción...
+      fr: Ajouter une option...
+      pt-PT: Adicionar uma opção...
+      sv: Lägg till ett alternativ...

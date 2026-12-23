@@ -1,7 +1,0 @@
-sv:
-  accounts:
-    _add:
-      search_accounts: Sök konton
-      add: Lägg till %{role}
-      remove: Ta bort %{role}
-      confirm_remove: Är du säker på att du vill ta bort den här rollen (%{role})?

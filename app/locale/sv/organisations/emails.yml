@@ -1,6 +1,0 @@
-sv:
-  organisations:
-    emails:
-      link_mailgun_html: <a href="/o/%{slug}/edit#tab-mailgun">Koppla ett Mailgun-konto</a> för att aktivera välkomstmejl.
-      welcome_followers: Välkomstmejl till följare
-      welcome_monthly: Välkomstmejl till månatliga givare

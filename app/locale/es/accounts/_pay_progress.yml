@@ -1,5 +1,0 @@
-es:
-  accounts:
-    _pay_progress:
-      raised: "%{raised} recaudados de un objetivo mensual de %{target}"
-      projected: (previsto %{amount})

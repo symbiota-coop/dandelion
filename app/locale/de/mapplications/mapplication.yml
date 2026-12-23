@@ -1,5 +1,0 @@
-de:
-  mapplications:
-    mapplication:
-      return_to: "Bewerbungen"
-      title_html: "Bewerbung von %{link}"

@@ -1,0 +1,51 @@
+events:
+  _add_event_session:
+    session:
+      en: Session %{number}
+      de: Sitzung %{number}
+      es: Sesión %{number}
+      fr: Séance %{number}
+      pt-PT: Sessão %{number}
+      sv: Session %{number}
+    add_to_calendar:
+      en: Add session %{number} to calendar
+      de: Sitzung %{number} zum Kalender hinzufügen
+      es: Añadir la sesión %{number} al calendario
+      fr: Ajouter la séance %{number} à l'agenda
+      pt-PT: Adicionar a sessão %{number} ao calendário
+      sv: Lägg till session %{number} i kalendern
+    more:
+      en: '%{number} more'
+      de: '%{number} weitere'
+      es: '%{number} más'
+      fr: "%{number} de plus"
+      pt-PT: '+%{number}'
+      sv: '%{number} till'
+    add_session_tooltip:
+      en: Add a session
+      de: Eine Sitzung hinzufügen
+      es: Añadir una sesión
+      fr: Ajouter une séance
+      pt-PT: Adicionar uma sessão
+      sv: Lägg till en session
+    remove_session_tooltip:
+      en: Remove a session
+      de: Eine Sitzung entfernen
+      es: Quitar una sesión
+      fr: Retirer une séance
+      pt-PT: Remover uma sessão
+      sv: Ta bort en session
+    add_session:
+      en: Add session
+      de: Sitzung hinzufügen
+      es: Añadir sesión
+      fr: Ajouter une séance
+      pt-PT: Adicionar sessão
+      sv: Lägg till session
+    remove_session:
+      en: Remove session
+      de: Sitzung entfernen
+      es: Quitar sesión
+      fr: Retirer la séance
+      pt-PT: Remover sessão
+      sv: Ta bort session

@@ -1,8 +1,0 @@
-sv:
-  stats:
-    openrouter:
-      title: OpenRouter
-      intro_html: Genererade texter från <code>OpenRouter.chat</code>, de senaste först.
-      none: Inga genereringar har loggats ännu
-      unknown: okänd
-      prompt: Prompt

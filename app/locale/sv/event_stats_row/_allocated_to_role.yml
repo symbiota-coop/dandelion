@@ -1,6 +1,0 @@
-sv:
-  event_stats_row:
-    _allocated_to_role:
-      paid: "%{amount} betalt"
-      overpaid: "%{amount} överbetalt"
-      remaining: "%{amount} kvar"

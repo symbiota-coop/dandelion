@@ -1,7 +1,0 @@
-fr:
-  events:
-    _block_carousel:
-      on_demand: À la demande
-      recording_from_html: Enregistrement de %{month} 🍿
-      sales_ended: Ventes terminées
-      sold_out: Complet

@@ -1,9 +1,0 @@
-pt-PT:
-  discount_codes:
-    discount_codes:
-      create: Criar um código de desconto
-      code: Código
-      uses: Utilizações
-      term: Aplica-se apenas a bilhetes que contenham o termo
-      created_by: Criado por
-      used_up: Esgotado

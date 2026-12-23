@@ -1,0 +1,9 @@
+emails:
+  first_event:
+    body:
+      en: "Hi %recipient.firstname%,\n\nCongratulations on listing your first event on Dandelion! \U0001F389\n\nIf you have any questions about the platform, please don't hesitate to reply to this email ☺️\n\nBest wishes,\nStephen and the Dandelion team"
+      de: "Hallo %recipient.firstname%,\n\nHerzlichen Glückwunsch zu Ihrer ersten Veranstaltung auf Dandelion! \U0001F389\n\nWenn Sie Fragen zur Plattform haben, antworten Sie gerne auf diese E-Mail ☺️\n\nBeste Grüße\nStephen und das Dandelion-Team"
+      es: "Hola %recipient.firstname%:\n\n¡Enhorabuena por publicar tu primer evento en Dandelion! \U0001F389\n\nSi tienes cualquier duda sobre la plataforma, no dudes en responder a este correo ☺️\n\nUn saludo,\nStephen y el equipo de Dandelion"
+      fr: "Bonjour %recipient.firstname%,\n\nFélicitations pour la publication de votre premier événement sur Dandelion ! \U0001F389\n\nSi vous avez des questions sur la plateforme, n'hésitez pas à répondre à cet e-mail ☺️\n\nCordialement,\nStephen et l'équipe Dandelion"
+      pt-PT: "Olá %recipient.firstname%,\n\nParabéns por ter listado o seu primeiro evento no Dandelion! \U0001F389\n\nSe tiver alguma dúvida sobre a plataforma, não hesite em responder a este email ☺️\n\nCom os melhores cumprimentos,\nStephen e a equipa do Dandelion"
+      sv: "Hej %recipient.firstname%,\n\nGrattis till ditt första evenemang på Dandelion! \U0001F389\n\nOm du har frågor om plattformen är du varmt välkommen att svara på det här mejlet ☺️\n\nAllt gott,\nStephen och Dandelion-teamet"

@@ -1,8 +1,0 @@
-de:
-  event_feedbacks:
-    event_feedback:
-      attendee: Teilnehmende
-      anonymous: Anonym
-      rating: Bewertung
-      your_response: Ihre Antwort
-      delete_confirm: Sind Sie sicher, dass Sie dieses Feedback endgültig löschen möchten? Dies kann nicht rückgängig gemacht werden.

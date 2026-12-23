@@ -1,6 +1,0 @@
-pt-PT:
-  rpayments:
-    build:
-      return_to: pagamentos
-      add: Adicionar pagamento
-      edit: Editar pagamento

@@ -1,0 +1,107 @@
+gatherings:
+  _nav:
+    choose_and_pay:
+      en: Choose & Pay
+      de: Auswählen & Bezahlen
+      es: Elegir y pagar
+      fr: Choisir et payer
+      pt-PT: Escolher e pagar
+      sv: Välj och betala
+    settings:
+      en: Settings
+      de: Einstellungen
+      es: Ajustes
+      fr: Paramètres
+      pt-PT: Definições
+      sv: Inställningar
+    members_html:
+      en: Members <span class="badge %{colour}">%{badge}</span>
+      de: Mitglieder <span class="badge %{colour}">%{badge}</span>
+      es: Miembros <span class="badge %{colour}">%{badge}</span>
+      fr: Membres <span class="badge %{colour}">%{badge}</span>
+      pt-PT: Membros <span class="badge %{colour}">%{badge}</span>
+      sv: Medlemmar <span class="badge %{colour}">%{badge}</span>
+    applications:
+      en: Applications
+      de: Bewerbungen
+      es: Solicitudes
+      fr: Candidatures
+      pt-PT: Candidaturas
+      sv: Ansökningar
+    applications_pending_html:
+      en: Applications <span class="badge %{colour}">%{count}</span>
+      de: Bewerbungen <span class="badge %{colour}">%{count}</span>
+      es: Solicitudes <span class="badge %{colour}">%{count}</span>
+      fr: Candidatures <span class="badge %{colour}">%{count}</span>
+      pt-PT: Candidaturas <span class="badge %{colour}">%{count}</span>
+      sv: Ansökningar <span class="badge %{colour}">%{count}</span>
+    teams:
+      en: Teams
+      de: Teams
+      es: Equipos
+      fr: Équipes
+      pt-PT: Equipas
+      sv: Team
+    overview:
+      en: Overview
+      de: Übersicht
+      es: Resumen
+      fr: Vue d'ensemble
+      pt-PT: Visão geral
+      sv: Översikt
+    create_team:
+      en: Create a team
+      de: Team erstellen
+      es: Crear un equipo
+      fr: Créer une équipe
+      pt-PT: Criar uma equipa
+      sv: Skapa ett team
+    timetables:
+      en: Timetables
+      de: Programme
+      es: Programas
+      fr: Programmes
+      pt-PT: Horários
+      sv: Scheman
+    create_timetable:
+      en: Create a timetable
+      de: Programm erstellen
+      es: Crear un programa
+      fr: Créer un programme
+      pt-PT: Criar um horário
+      sv: Skapa ett schema
+    shifts:
+      en: Shifts
+      de: Schichten
+      es: Turnos
+      fr: Créneaux
+      pt-PT: Turnos
+      sv: Pass
+    create_rota:
+      en: Create a rota
+      de: Dienstplan erstellen
+      es: Crear un cuadrante
+      fr: Créer un planning
+      pt-PT: Criar uma escala
+      sv: Skapa ett passchema
+    inventory:
+      en: Inventory
+      de: Inventar
+      es: Inventario
+      fr: Inventaire
+      pt-PT: Inventário
+      sv: Inventarier
+    budget:
+      en: Budget
+      de: Budget
+      es: Presupuesto
+      fr: Budget
+      pt-PT: Orçamento
+      sv: Budget
+    home:
+      en: Home
+      de: Startseite
+      es: Inicio
+      fr: Accueil
+      pt-PT: Início
+      sv: Hem

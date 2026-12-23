@@ -1,8 +1,0 @@
-en:
-  organisations:
-    _buttons:
-      credit: "%{amount} credit"
-      connected_to_account: "Connected to %{name}'s Stripe account (id: %{id})"
-      connected_to_stripe: "Connected to Stripe (id: %{id})"
-      disconnect: Disconnect
-      connect: Connect Stripe

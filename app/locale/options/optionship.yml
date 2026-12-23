@@ -1,0 +1,23 @@
+options:
+  optionship:
+    return_to:
+      en: options
+      de: Optionen
+      es: opciones
+      fr: options
+      pt-PT: opções
+      sv: alternativ
+    add:
+      en: Add someone to an option
+      de: Jemanden zu einer Option hinzufügen
+      es: Añadir a alguien a una opción
+      fr: Ajouter quelqu'un à une option
+      pt-PT: Adicionar alguém a uma opção
+      sv: Lägg till någon i ett alternativ
+    edit:
+      en: Edit contribution
+      de: Beitrag bearbeiten
+      es: Editar contribución
+      fr: Modifier la contribution
+      pt-PT: Editar contribuição
+      sv: Redigera bidrag

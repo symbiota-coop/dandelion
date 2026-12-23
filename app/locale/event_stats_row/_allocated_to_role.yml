@@ -1,0 +1,23 @@
+event_stats_row:
+  _allocated_to_role:
+    paid:
+      en: "%{amount} paid"
+      de: "%{amount} bezahlt"
+      es: "%{amount} pagados"
+      fr: "%{amount} payés"
+      pt-PT: "%{amount} pagos"
+      sv: "%{amount} betalt"
+    overpaid:
+      en: "%{amount} overpaid"
+      de: "%{amount} zu viel bezahlt"
+      es: "%{amount} de más"
+      fr: "%{amount} trop perçus"
+      pt-PT: "%{amount} pagos a mais"
+      sv: "%{amount} överbetalt"
+    remaining:
+      en: "%{amount} remaining"
+      de: "%{amount} offen"
+      es: "%{amount} pendientes"
+      fr: "%{amount} restants"
+      pt-PT: "%{amount} em falta"
+      sv: "%{amount} kvar"

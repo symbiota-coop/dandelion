@@ -1,4 +1,0 @@
-de:
-  organisations:
-    events:
-      heading_html: Veranstaltungen von <a href="/o/%{slug}">%{name}</a>

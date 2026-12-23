@@ -1,0 +1,16 @@
+docs:
+  _deepwiki:
+    ask_label:
+      en: Ask a question about Dandelion
+      de: Eine Frage zu Dandelion stellen
+      es: Haz una pregunta sobre Dandelion
+      fr: Poser une question sur Dandelion
+      pt-PT: Faça uma pergunta sobre o Dandelion
+      sv: Ställ en fråga om Dandelion
+    placeholder:
+      en: How do I boost an event?
+      de: Wie kann ich eine Veranstaltung hervorheben?
+      es: ¿Cómo destaco un evento?
+      fr: Comment mettre en avant un événement ?
+      pt-PT: Como destaco um evento?
+      sv: Hur lyfter jag ett evenemang?

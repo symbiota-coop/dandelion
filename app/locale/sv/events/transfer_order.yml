@@ -1,7 +1,0 @@
-sv:
-  events:
-    transfer_order:
-      return_to_event_html: "&larr; Tillbaka till evenemanget"
-      transfer_order_of: Överför %{name}s beställning
-      transfer_this_order: Överför den här beställningen
-      no_other_events: Det finns inga andra kommande evenemang av %{name} som du är administratör för och kan överföra den till.

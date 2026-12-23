@@ -1,0 +1,44 @@
+accounts:
+  requested_sign_in_code:
+    title:
+      en: Sign in
+      de: Anmelden
+      es: Iniciar sesión
+      fr: Connexion
+      pt-PT: Iniciar sessão
+      sv: Logga in
+    sent_to_html:
+      en: A sign in code was sent to %{email}. Please check your email app and paste the code below ✨
+      de: Ein Anmeldecode wurde an %{email} gesendet. Bitte prüfen Sie Ihre E-Mail-App und fügen Sie den Code unten ein ✨
+      es: Se ha enviado un código de inicio de sesión a %{email}. Revisa tu aplicación de correo y pega el código abajo ✨
+      fr: Un code de connexion a été envoyé à %{email}. Consultez votre application de messagerie et collez le code ci-dessous ✨
+      pt-PT: Foi enviado um código de início de sessão para %{email}. Verifique a sua aplicação de email e cole o código abaixo ✨
+      sv: En inloggningskod skickades till %{email}. Kolla din e-postapp och klistra in koden nedan ✨
+    your_email_address:
+      en: your email address
+      de: Ihre E-Mail-Adresse
+      es: tu dirección de email
+      fr: votre adresse e-mail
+      pt-PT: o seu endereço de email
+      sv: din e-postadress
+    no_code_html:
+      en: (If you don't receive a code within 2 minutes, please email <a href="mailto:%{email}">%{email}</a>.)
+      de: (Wenn Sie innerhalb von 2 Minuten keinen Code erhalten, schreiben Sie bitte an <a href="mailto:%{email}">%{email}</a>.)
+      es: (Si no recibes un código en 2 minutos, escribe a <a href="mailto:%{email}">%{email}</a>.)
+      fr: (Si vous ne recevez pas de code dans les 2 minutes, écrivez-nous à <a href="mailto:%{email}">%{email}</a>.)
+      pt-PT: (Se não receber um código no prazo de 2 minutos, envie um email para <a href="mailto:%{email}">%{email}</a>.)
+      sv: (Om du inte får någon kod inom 2 minuter, mejla <a href="mailto:%{email}">%{email}</a>.)
+    code:
+      en: Code
+      de: Code
+      es: Código
+      fr: Code
+      pt-PT: Código
+      sv: Kod
+    submit:
+      en: Submit
+      de: Absenden
+      es: Enviar
+      fr: Valider
+      pt-PT: Submeter
+      sv: Skicka

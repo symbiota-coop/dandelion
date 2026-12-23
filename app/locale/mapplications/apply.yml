@@ -1,0 +1,44 @@
+mapplications:
+  apply:
+    preview:
+      en: Preview of application form (you are already a member of %{gathering})
+      de: Vorschau des Bewerbungsformulars (Sie sind bereits Mitglied bei %{gathering})
+      es: Vista previa del formulario de solicitud (ya eres miembro de %{gathering})
+      fr: Aperçu du formulaire de candidature (vous êtes déjà membre de %{gathering})
+      pt-PT: Pré-visualização do formulário de candidatura (já é membro de %{gathering})
+      sv: Förhandsgranskning av ansökningsformuläret (du är redan medlem i %{gathering})
+    accepted_title:
+      en: You've been accepted to %{gathering}
+      de: Sie wurden bei %{gathering} angenommen
+      es: Te han aceptado en %{gathering}
+      fr: Vous avez été accepté à %{gathering}
+      pt-PT: Foi aceite em %{gathering}
+      sv: Du har blivit godkänd till %{gathering}
+    check_email:
+      en: Check your email app for a sign in link.
+      de: Prüfen Sie Ihre E-Mail-App auf einen Anmeldelink.
+      es: "Revisa tu aplicación de correo: te hemos enviado un enlace para iniciar sesión."
+      fr: Consultez votre application de messagerie pour trouver un lien de connexion.
+      pt-PT: Verifique a sua aplicação de email para encontrar uma ligação de início de sessão.
+      sv: Kolla din e-postapp efter en inloggningslänk.
+    thanks:
+      en: Thanks for applying
+      de: Danke für Ihre Bewerbung
+      es: Gracias por solicitarlo
+      fr: Merci pour votre candidature
+      pt-PT: Obrigado pela candidatura
+      sv: Tack för din ansökan
+    apply:
+      en: Apply
+      de: Bewerben
+      es: Solicitar
+      fr: Candidater
+      pt-PT: Candidatar-se
+      sv: Ansök
+    confirm_not_robot:
+      en: "Please confirm you are not a robot"
+      de: "Bitte bestätigen Sie, dass Sie kein Roboter sind"
+      es: "Confirma que no eres un robot"
+      fr: "Veuillez confirmer que vous n'êtes pas un robot"
+      pt-PT: "Confirme que não é um robô"
+      sv: "Bekräfta att du inte är en robot"

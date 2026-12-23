@@ -1,0 +1,16 @@
+gatherings:
+  _joining_info:
+    join_html:
+      en: Non-members can join via <a href="%{url}">%{url}</a>
+      de: Nichtmitglieder können über <a href="%{url}">%{url}</a> beitreten
+      es: Quienes no son miembros pueden unirse en <a href="%{url}">%{url}</a>
+      fr: Les non-membres peuvent rejoindre via <a href="%{url}">%{url}</a>
+      pt-PT: Quem não é membro pode aderir através de <a href="%{url}">%{url}</a>
+      sv: Icke-medlemmar kan gå med via <a href="%{url}">%{url}</a>
+    apply_html:
+      en: Non-members can apply via <a href="%{url}">%{url}</a>
+      de: Nichtmitglieder können sich über <a href="%{url}">%{url}</a> bewerben
+      es: Quienes no son miembros pueden solicitarlo en <a href="%{url}">%{url}</a>
+      fr: Les non-membres peuvent candidater via <a href="%{url}">%{url}</a>
+      pt-PT: Quem não é membro pode candidatar-se através de <a href="%{url}">%{url}</a>
+      sv: Icke-medlemmar kan ansöka via <a href="%{url}">%{url}</a>

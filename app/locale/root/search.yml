@@ -1,0 +1,44 @@
+root:
+  search:
+    ai_search_html:
+      en: AI search for recent and future events. <br class="d-sm-none">
+      de: KI-Suche für vergangene und künftige Veranstaltungen. <br class="d-sm-none">
+      es: Búsqueda con IA de eventos recientes y futuros. <br class="d-sm-none">
+      fr: Recherche par IA des événements récents et à venir. <br class="d-sm-none">
+      pt-PT: Pesquisa com IA de eventos recentes e futuros. <br class="d-sm-none">
+      sv: AI-sökning efter senaste och kommande evenemang. <br class="d-sm-none">
+    precise_html:
+      en: See precise search options &rarr;
+      de: Genaue Suchoptionen ansehen &rarr;
+      es: Ver opciones de búsqueda avanzada &rarr;
+      fr: Voir les options de recherche précise &rarr;
+      pt-PT: Ver opções de pesquisa avançada &rarr;
+      sv: Se avancerade sökalternativ &rarr;
+    people:
+      en: People
+      de: Personen
+      es: Personas
+      fr: Personnes
+      pt-PT: Pessoas
+      sv: Personer
+    private_sessions:
+      en: Private sessions
+      de: Einzelsitzungen
+      es: Sesiones privadas
+      fr: Séances privées
+      pt-PT: Sessões privadas
+      sv: Privata sessioner
+    split_html:
+      en: Events matching <strong>%{q}</strong>, %{filters}. <br class="d-sm-none">
+      de: Veranstaltungen zu <strong>%{q}</strong>, %{filters}. <br class="d-sm-none">
+      es: Eventos que coinciden con <strong>%{q}</strong>, %{filters}. <br class="d-sm-none">
+      fr: Événements correspondant à <strong>%{q}</strong>, %{filters}. <br class="d-sm-none">
+      pt-PT: Eventos correspondentes a <strong>%{q}</strong>, %{filters}. <br class="d-sm-none">
+      sv: Evenemang som matchar <strong>%{q}</strong>, %{filters}. <br class="d-sm-none">
+    split_all_html:
+      en: All events %{filters}. <br class="d-sm-none">
+      de: Alle Veranstaltungen %{filters}. <br class="d-sm-none">
+      es: Todos los eventos %{filters}. <br class="d-sm-none">
+      fr: Tous les événements %{filters}. <br class="d-sm-none">
+      pt-PT: Todos os eventos %{filters}. <br class="d-sm-none">
+      sv: Alla evenemang %{filters}. <br class="d-sm-none">

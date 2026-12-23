@@ -1,0 +1,23 @@
+gatherings:
+  _explain:
+    lead:
+      en: Dandelion Gatherings are highly co-created gatherings typically lasting between 2 days – 2 weeks, for 20 – 200 people.
+      de: Dandelion-Zusammenkünfte sind stark gemeinschaftlich gestaltete Treffen, die typischerweise 2 Tage bis 2 Wochen dauern, für 20 bis 200 Personen.
+      es: Los encuentros de Dandelion son reuniones muy cocreadas, que suelen durar entre 2 días y 2 semanas, para entre 20 y 200 personas.
+      fr: Les rassemblements Dandelion sont des rassemblements hautement co-créés, qui durent généralement de 2 jours à 2 semaines, pour 20 à 200 personnes.
+      pt-PT: Os Encontros do Dandelion são encontros altamente cocriados, que duram tipicamente entre 2 dias e 2 semanas, para 20 a 200 pessoas.
+      sv: Dandelion-sammankomster är starkt samskapade sammankomster som vanligtvis varar mellan 2 dagar och 2 veckor, för 20–200 personer.
+    about:
+      en: This feature was originally developed to support camps at European Burning Man events Nowhere and the Borderland, and has since been used for several standalone microburns, along with online-only unconferences.
+      de: Diese Funktion wurde ursprünglich entwickelt, um Camps bei den europäischen Burning-Man-Events Nowhere und Borderland zu unterstützen, und wurde seitdem für mehrere eigenständige Microburns sowie für reine Online-Unkonferenzen genutzt.
+      es: Esta función se desarrolló originalmente para apoyar los campamentos de los eventos europeos de Burning Man Nowhere y Borderland, y desde entonces se ha usado en varios microburns independientes, además de en desconferencias solo en línea.
+      fr: Cette fonctionnalité a été développée à l'origine pour soutenir les camps des événements européens Burning Man que sont Nowhere et Borderland, et a depuis servi pour plusieurs micro-burns indépendants, ainsi que pour des « unconferences » entièrement en ligne.
+      pt-PT: Esta funcionalidade foi originalmente desenvolvida para apoiar campos nos eventos europeus Burning Man Nowhere e Borderland, e desde então tem sido usada em vários microburns independentes, bem como em unconferences exclusivamente online.
+      sv: Funktionen utvecklades ursprungligen för att stödja läger på de europeiska Burning Man-evenemangen Nowhere och Borderland, och har sedan dess använts för flera fristående mikroburns, samt för enbart digitala unconferences.
+    read_more_html:
+      en: <a href="/docs/gatherings">Read more about the difference between Gatherings and Events on Dandelion</a>
+      de: <a href="/docs/gatherings">Mehr über den Unterschied zwischen Zusammenkünften und Veranstaltungen auf Dandelion lesen</a>
+      es: <a href="/docs/gatherings">Más información sobre la diferencia entre encuentros y eventos en Dandelion</a>
+      fr: <a href="/docs/gatherings">En savoir plus sur la différence entre rassemblements et événements sur Dandelion</a>
+      pt-PT: <a href="/docs/gatherings">Saiba mais sobre a diferença entre Encontros e Eventos no Dandelion</a>
+      sv: <a href="/docs/gatherings">Läs mer om skillnaden mellan sammankomster och evenemang på Dandelion</a>

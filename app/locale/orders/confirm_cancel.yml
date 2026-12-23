@@ -1,0 +1,23 @@
+orders:
+  confirm_cancel:
+    confirm_html:
+      en: Are you sure you want to cancel your RSVP to <a href="%{path}">%{name}</a>?
+      de: Sind Sie sicher, dass Sie Ihre Zusage für <a href="%{path}">%{name}</a> stornieren möchten?
+      es: ¿Seguro que quieres cancelar tu asistencia a <a href="%{path}">%{name}</a>?
+      fr: "Voulez-vous vraiment annuler votre réservation pour <a href=\"%{path}\">%{name}</a> ?"
+      pt-PT: Tem a certeza de que quer cancelar a sua confirmação de presença em <a href="%{path}">%{name}</a>?
+      sv: Är du säker på att du vill avboka din anmälan till <a href="%{path}">%{name}</a>?
+    keep:
+      en: No, keep my RSVP
+      de: Nein, meine Zusage behalten
+      es: No, mantener mi asistencia
+      fr: Non, conserver ma réservation
+      pt-PT: Não, manter a minha confirmação
+      sv: Nej, behåll min anmälan
+    cancel:
+      en: Yes, cancel my RSVP
+      de: Ja, meine Zusage stornieren
+      es: Sí, cancelar mi asistencia
+      fr: Oui, annuler ma réservation
+      pt-PT: Sim, cancelar a minha confirmação
+      sv: Ja, avboka min anmälan

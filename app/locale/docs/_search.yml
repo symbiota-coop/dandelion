@@ -1,0 +1,9 @@
+docs:
+  _search:
+    search:
+      en: Search the docs
+      de: Dokumentation durchsuchen
+      es: Buscar en la documentación
+      fr: Rechercher dans la documentation
+      pt-PT: Pesquisar na documentação
+      sv: Sök i dokumentationen

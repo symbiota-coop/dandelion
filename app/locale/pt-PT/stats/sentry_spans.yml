@@ -1,7 +1,0 @@
-pt-PT:
-  stats:
-    sentry_spans:
-      showing_html: "A mostrar %{spans} spans do Sentry em %{files} ficheiros."
-      op: Op
-      file: Ficheiro
-      line: Linha

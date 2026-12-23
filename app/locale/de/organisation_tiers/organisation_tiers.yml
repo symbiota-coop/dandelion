@@ -1,8 +1,0 @@
-de:
-  organisation_tiers:
-    organisation_tiers:
-      intro: Mit Stufen können Sie Personen, die regelmäßig an Ihre Organisation spenden, Rabatte gewähren.
-      create: Stufe erstellen
-      tier_name: Name der Stufe
-      threshold: Schwellenwert
-      gocardless_id: GoCardless-ID

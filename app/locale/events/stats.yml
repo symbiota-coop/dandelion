@@ -1,0 +1,16 @@
+events:
+  stats:
+    locations:
+      en: Locations
+      de: Orte
+      es: Ubicaciones
+      fr: Lieux
+      pt-PT: Localizações
+      sv: Platser
+    attendees:
+      en: Attendees
+      de: Teilnehmende
+      es: Asistentes
+      fr: Participants
+      pt-PT: Participantes
+      sv: Deltagare

@@ -1,0 +1,9 @@
+options:
+  _build:
+    admin_only_paid:
+      en: Only admins can add paid options
+      de: Nur Administratoren können kostenpflichtige Optionen hinzufügen
+      es: Solo los administradores pueden añadir opciones de pago
+      fr: Seuls les administrateurs peuvent ajouter des options payantes
+      pt-PT: Apenas os administradores podem adicionar opções pagas
+      sv: Bara administratörer kan lägga till betalda alternativ

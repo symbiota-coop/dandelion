@@ -1,6 +1,0 @@
-sv:
-  activities:
-    event_feedbacks:
-      from_ratings:
-        one: "/5 från %{count} betyg"
-        other: "/5 från %{count} betyg"

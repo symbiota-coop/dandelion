@@ -1,0 +1,23 @@
+locations:
+  location:
+    read_more_daily:
+      en: "[Read more in the %{name} Daily](%{path})"
+      de: "[Mehr dazu im %{name} Daily](%{path})"
+      es: "[Lee más en el Daily de %{name}](%{path})"
+      fr: "[En savoir plus dans le Daily de %{name}](%{path})"
+      pt-PT: "[Leia mais no Daily de %{name}](%{path})"
+      sv: "[Läs mer i %{name} Daily](%{path})"
+    ai_summary:
+      en: AI-generated summary ✨
+      de: KI-generierte Zusammenfassung ✨
+      es: Resumen generado por IA ✨
+      fr: Résumé généré par IA ✨
+      pt-PT: Resumo gerado por IA ✨
+      sv: AI-genererad sammanfattning ✨
+    join_signal:
+      en: Join the Signal group
+      de: Der Signal-Gruppe beitreten
+      es: Únete al grupo de Signal
+      fr: Rejoindre le groupe Signal
+      pt-PT: Junte-se ao grupo do Signal
+      sv: Gå med i Signal-gruppen

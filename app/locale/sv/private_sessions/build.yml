@@ -1,5 +1,0 @@
-sv:
-  private_sessions:
-    build:
-      private_sessions: privata sessioner
-      offer: Erbjud en privat session

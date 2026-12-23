@@ -1,0 +1,30 @@
+private_sessions:
+  _vouches:
+    vouches:
+      en: Vouches
+      de: Empfehlungen
+      es: Recomendaciones
+      fr: Recommandations
+      pt-PT: Recomendações
+      sv: Rekommendationer
+    none:
+      en: No one has vouched for this service yet
+      de: Bisher hat niemand dieses Angebot empfohlen
+      es: Nadie ha recomendado todavía este servicio
+      fr: Personne n'a encore recommandé ce service
+      pt-PT: Ainda ninguém recomendou este serviço
+      sv: Ingen har rekommenderat den här tjänsten ännu
+    vouch_for_this_service:
+      en: Vouch for this service
+      de: Dieses Angebot empfehlen
+      es: Recomendar este servicio
+      fr: Recommander ce service
+      pt-PT: Recomendar este serviço
+      sv: Rekommendera den här tjänsten
+    vouch:
+      en: Vouch
+      de: Empfehlen
+      es: Recomendar
+      fr: Recommander
+      pt-PT: Recomendar
+      sv: Rekommendera

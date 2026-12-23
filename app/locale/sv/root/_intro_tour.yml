@@ -1,8 +1,0 @@
-sv:
-  root:
-    _intro_tour:
-      hi: "Hej %{name}!"
-      welcome: Välkommen till Dandelion!
-      newsfeed: Här är nyhetsflödet, där du ser aktivitet som är relevant för dig
-      upcoming: Här ser du dina kommande evenemang
-      first_event: Dags att hitta ditt första evenemang!

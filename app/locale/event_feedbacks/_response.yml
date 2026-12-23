@@ -1,0 +1,30 @@
+event_feedbacks:
+  _response:
+    respond:
+      en: Respond
+      de: Antworten
+      es: Responder
+      fr: Répondre
+      pt-PT: Responder
+      sv: Svara
+    placeholder:
+      en: "%{name}'s public response to this feedback"
+      de: "Öffentliche Antwort von %{name} auf dieses Feedback"
+      es: "Respuesta pública de %{name} a esta opinión"
+      fr: "Réponse publique de %{name} à cet avis"
+      pt-PT: "Resposta pública de %{name} a este feedback"
+      sv: "%{name}s offentliga svar på den här feedbacken"
+    organiser:
+      en: The organiser
+      de: Der Veranstalter
+      es: La organización
+      fr: L'organisateur
+      pt-PT: O organizador
+      sv: Arrangören
+    send:
+      en: Send
+      de: Senden
+      es: Enviar
+      fr: Envoyer
+      pt-PT: Enviar
+      sv: Skicka

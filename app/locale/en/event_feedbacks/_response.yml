@@ -1,7 +1,0 @@
-en:
-  event_feedbacks:
-    _response:
-      respond: Respond
-      placeholder: "%{name}'s public response to this feedback"
-      organiser: The organiser
-      send: Send

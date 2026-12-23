@@ -1,8 +1,0 @@
-sv:
-  emails:
-    reminder_starred:
-      reminder_about: Påminnelse om
-      starred_html: En påminnelse om att ditt stjärnmärkta evenemang <a href="%{url}">%{event}</a> äger rum om en vecka.
-      best_wishes: Allt gott,
-      signature: Dandelion
-      opt_out: Avsluta påminnelser

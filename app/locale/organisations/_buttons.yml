@@ -1,0 +1,37 @@
+organisations:
+  _buttons:
+    credit:
+      en: "%{amount} credit"
+      de: "%{amount} Guthaben"
+      es: "%{amount} de crédito"
+      fr: "%{amount} de crédit"
+      pt-PT: "%{amount} de crédito"
+      sv: "%{amount} i tillgodohavande"
+    connected_to_account:
+      en: "Connected to %{name}'s Stripe account (id: %{id})"
+      de: "Verbunden mit dem Stripe-Konto von %{name} (ID: %{id})"
+      es: "Conectado a la cuenta de Stripe de %{name} (id: %{id})"
+      fr: "Connecté au compte Stripe de %{name} (id : %{id})"
+      pt-PT: "Ligado à conta Stripe de %{name} (id: %{id})"
+      sv: "Kopplad till %{name}s Stripe-konto (id: %{id})"
+    connected_to_stripe:
+      en: "Connected to Stripe (id: %{id})"
+      de: "Mit Stripe verbunden (ID: %{id})"
+      es: "Conectado a Stripe (id: %{id})"
+      fr: "Connecté à Stripe (id : %{id})"
+      pt-PT: "Ligado ao Stripe (id: %{id})"
+      sv: "Kopplad till Stripe (id: %{id})"
+    disconnect:
+      en: Disconnect
+      de: Trennen
+      es: Desconectar
+      fr: Déconnecter
+      pt-PT: Desligar
+      sv: Koppla från
+    connect:
+      en: Connect Stripe
+      de: Stripe verbinden
+      es: Conectar Stripe
+      fr: Connecter Stripe
+      pt-PT: Ligar o Stripe
+      sv: Anslut Stripe

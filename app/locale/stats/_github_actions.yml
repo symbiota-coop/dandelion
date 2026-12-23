@@ -1,0 +1,84 @@
+stats:
+  _github_actions:
+    major:
+      en: Major
+      de: Major
+      es: Mayor
+      fr: Majeure
+      pt-PT: Major
+      sv: Major
+    minor:
+      en: Minor
+      de: Minor
+      es: Menor
+      fr: Mineure
+      pt-PT: Minor
+      sv: Minor
+    patch:
+      en: Patch
+      de: Patch
+      es: Parche
+      fr: Correctif
+      pt-PT: Patch
+      sv: Patch
+    release_date:
+      en: Release date
+      de: Veröffentlichungsdatum
+      es: Fecha de lanzamiento
+      fr: Date de publication
+      pt-PT: Data de lançamento
+      sv: Releasedatum
+    latest_release_date:
+      en: Latest release date
+      de: Neuestes Veröffentlichungsdatum
+      es: Fecha del último lanzamiento
+      fr: Date de la dernière publication
+      pt-PT: Data do último lançamento
+      sv: Senaste releasedatum
+    action:
+      en: Action
+      de: Action
+      es: Acción
+      fr: Action
+      pt-PT: Action
+      sv: Action
+    stars:
+      en: Stars
+      de: Sterne
+      es: Estrellas
+      fr: Étoiles
+      pt-PT: Estrelas
+      sv: Stjärnor
+    used_in:
+      en: Used in
+      de: Verwendet in
+      es: Usado en
+      fr: Utilisée dans
+      pt-PT: Usado em
+      sv: Används i
+    versions_tooltip:
+      en: Pinned to %{versions} in different files
+      de: In verschiedenen Dateien auf %{versions} festgelegt
+      es: Fijado en %{versions} en distintos archivos
+      fr: Épinglée à %{versions} selon les fichiers
+      pt-PT: Fixado em %{versions} em ficheiros diferentes
+      sv: Fäst vid %{versions} i olika filer
+    versions_badge:
+      en:
+        one: "%{count} version"
+        other: "%{count} versions"
+      de:
+        one: "%{count} Version"
+        other: "%{count} Versionen"
+      es:
+        one: "%{count} versión"
+        other: "%{count} versiones"
+      fr:
+        one: "%{count} version"
+        other: "%{count} versions"
+      pt-PT:
+        one: "%{count} versão"
+        other: "%{count} versões"
+      sv:
+        one: "%{count} version"
+        other: "%{count} versioner"

@@ -1,0 +1,16 @@
+emails:
+  event_submission:
+    submitted:
+      en: '%{name} submitted a new event "%{event}" to %{organisation}.'
+      de: '%{name} hat eine neue Veranstaltung „%{event}“ bei %{organisation} eingereicht.'
+      es: '%{name} ha enviado un nuevo evento «%{event}» a %{organisation}.'
+      fr: '%{name} a soumis un nouvel événement « %{event} » à %{organisation}.'
+      pt-PT: '%{name} submeteu um novo evento "%{event}" a %{organisation}.'
+      sv: '%{name} skickade in ett nytt evenemang ”%{event}” till %{organisation}.'
+    review_html:
+      en: The event is currently locked and needs your review. <a href="%{url}">Review the event</a>
+      de: Die Veranstaltung ist derzeit gesperrt und muss von Ihnen geprüft werden. <a href="%{url}">Veranstaltung prüfen</a>
+      es: El evento está bloqueado y necesita tu revisión. <a href="%{url}">Revisar el evento</a>
+      fr: L'événement est actuellement verrouillé et nécessite votre examen. <a href="%{url}">Examiner l'événement</a>
+      pt-PT: O evento está atualmente bloqueado e precisa da sua revisão. <a href="%{url}">Rever o evento</a>
+      sv: Evenemanget är för tillfället låst och behöver granskas av dig. <a href="%{url}">Granska evenemanget</a>

@@ -1,0 +1,16 @@
+mapplications:
+  mapplication:
+    return_to:
+      en: "applications"
+      de: "Bewerbungen"
+      es: "solicitudes"
+      fr: "candidatures"
+      pt-PT: "candidaturas"
+      sv: "ansökningar"
+    title_html:
+      en: "%{link}'s application"
+      de: "Bewerbung von %{link}"
+      es: "Solicitud de %{link}"
+      fr: "Candidature de %{link}"
+      pt-PT: "Candidatura de %{link}"
+      sv: "%{link}s ansökan"

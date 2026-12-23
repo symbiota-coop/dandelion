@@ -1,0 +1,9 @@
+teams:
+  _team:
+    budget:
+      en: This team has spent %{spent} of a budget of %{budget}
+      de: Dieses Team hat %{spent} von einem Budget von %{budget} ausgegeben
+      es: Este equipo ha gastado %{spent} de un presupuesto de %{budget}
+      fr: Cette équipe a dépensé %{spent} sur un budget de %{budget}
+      pt-PT: Esta equipa gastou %{spent} de um orçamento de %{budget}
+      sv: Det här teamet har spenderat %{spent} av en budget på %{budget}

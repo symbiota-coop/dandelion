@@ -1,0 +1,23 @@
+root:
+  donate:
+    thanks_html:
+      en: ! "<mark>Thank you so much for donating!</mark> \U0001F389"
+      de: ! "<mark>Vielen herzlichen Dank für Ihre Spende!</mark> \U0001F389"
+      es: ! "<mark>¡Muchas gracias por tu donación!</mark> \U0001F389"
+      fr: ! "<mark>Merci infiniment pour votre don !</mark> \U0001F389"
+      pt-PT: ! "<mark>Muito obrigado pelo seu donativo!</mark> \U0001F389"
+      sv: ! "<mark>Tusen tack för din donation!</mark> \U0001F389"
+    thanks_body:
+      en: Every contribution, no matter the size, helps us grow this co-op run platform. Thank you for believing in Dandelion!
+      de: Jeder Beitrag, egal wie groß, hilft uns, diese genossenschaftlich betriebene Plattform weiterzuentwickeln. Danke, dass Sie an Dandelion glauben!
+      es: Cada contribución, sea del tamaño que sea, nos ayuda a hacer crecer esta plataforma gestionada como cooperativa. ¡Gracias por creer en Dandelion!
+      fr: Chaque contribution, quelle que soit sa taille, nous aide à faire grandir cette plateforme gérée en coopérative. Merci de croire en Dandelion !
+      pt-PT: Cada contribuição, por mais pequena que seja, ajuda-nos a fazer crescer esta plataforma gerida por uma cooperativa. Obrigado por acreditar no Dandelion!
+      sv: Varje bidrag, oavsett storlek, hjälper oss att utveckla den här kooperativt drivna plattformen. Tack för att du tror på Dandelion!
+    monthly_html:
+      en: Thanks for making a <a href="https://billing.stripe.com/p/login/14kg1O9HD49fg2kcMM">monthly contribution</a> to Dandelion!
+      de: Danke für Ihren <a href="https://billing.stripe.com/p/login/14kg1O9HD49fg2kcMM">monatlichen Beitrag</a> an Dandelion!
+      es: ¡Gracias por hacer una <a href="https://billing.stripe.com/p/login/14kg1O9HD49fg2kcMM">contribución mensual</a> a Dandelion!
+      fr: Merci de faire une <a href="https://billing.stripe.com/p/login/14kg1O9HD49fg2kcMM">contribution mensuelle</a> à Dandelion !
+      pt-PT: Obrigado por fazer uma <a href="https://billing.stripe.com/p/login/14kg1O9HD49fg2kcMM">contribuição mensal</a> para o Dandelion!
+      sv: Tack för att du ger ett <a href="https://billing.stripe.com/p/login/14kg1O9HD49fg2kcMM">månatligt bidrag</a> till Dandelion!

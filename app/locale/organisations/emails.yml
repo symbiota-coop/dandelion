@@ -1,0 +1,23 @@
+organisations:
+  emails:
+    link_mailgun_html:
+      en: <a href="/o/%{slug}/edit#tab-mailgun">Link a Mailgun account</a> to enable welcome emails.
+      de: <a href="/o/%{slug}/edit#tab-mailgun">Verknüpfen Sie ein Mailgun-Konto</a>, um Willkommens-E-Mails zu aktivieren.
+      es: <a href="/o/%{slug}/edit#tab-mailgun">Vincula una cuenta de Mailgun</a> para activar los emails de bienvenida.
+      fr: <a href="/o/%{slug}/edit#tab-mailgun">Associez un compte Mailgun</a> pour activer les e-mails de bienvenue.
+      pt-PT: <a href="/o/%{slug}/edit#tab-mailgun">Associe uma conta Mailgun</a> para ativar os emails de boas-vindas.
+      sv: <a href="/o/%{slug}/edit#tab-mailgun">Koppla ett Mailgun-konto</a> för att aktivera välkomstmejl.
+    welcome_followers:
+      en: Welcome for followers
+      de: Willkommen für Follower
+      es: Bienvenida para seguidores
+      fr: Bienvenue aux abonnés
+      pt-PT: Boas-vindas para seguidores
+      sv: Välkomstmejl till följare
+    welcome_monthly:
+      en: Welcome for monthly donors
+      de: Willkommen für monatliche Spendende
+      es: Bienvenida para donantes mensuales
+      fr: Bienvenue aux donateurs mensuels
+      pt-PT: Boas-vindas para doadores mensais
+      sv: Välkomstmejl till månatliga givare

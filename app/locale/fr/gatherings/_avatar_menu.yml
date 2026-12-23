@@ -1,6 +1,0 @@
-fr:
-  gatherings:
-    _avatar_menu:
-      aria_edit: "%{name} : modifier"
-      aria_edit_or_remove: "%{name} : modifier ou retirer"
-      remove_confirm: Retirer ?

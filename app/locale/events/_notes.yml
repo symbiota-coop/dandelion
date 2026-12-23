@@ -1,0 +1,30 @@
+events:
+  _notes:
+    private_note:
+      en: Private note
+      de: Private Notiz
+      es: Nota privada
+      fr: Note privée
+      pt-PT: Nota privada
+      sv: Privat anteckning
+    private_notes:
+      en: Private notes
+      de: Private Notizen
+      es: Notas privadas
+      fr: Notes privées
+      pt-PT: Notas privadas
+      sv: Privata anteckningar
+    placeholder:
+      en: Private notes (visible to event admins only)
+      de: Private Notizen (nur für Veranstaltungsadministratoren sichtbar)
+      es: Notas privadas (solo las ven los administradores del evento)
+      fr: Notes privées (visibles uniquement des administrateurs de l'événement)
+      pt-PT: Notas privadas (visíveis apenas para os administradores do evento)
+      sv: Privata anteckningar (bara synliga för evenemangets administratörer)
+    save:
+      en: Save notes
+      de: Notizen speichern
+      es: Guardar notas
+      fr: Enregistrer les notes
+      pt-PT: Guardar notas
+      sv: Spara anteckningar

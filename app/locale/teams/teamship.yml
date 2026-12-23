@@ -1,0 +1,23 @@
+teams:
+  teamship:
+    return_to:
+      en: teams
+      de: Teams
+      es: equipos
+      fr: équipes
+      pt-PT: equipas
+      sv: team
+    add:
+      en: Add someone to a team
+      de: Jemanden zu einem Team hinzufügen
+      es: Añadir a alguien a un equipo
+      fr: Ajouter quelqu'un à une équipe
+      pt-PT: Adicionar alguém a uma equipa
+      sv: Lägg till någon i ett team
+    edit:
+      en: Edit team member
+      de: Teammitglied bearbeiten
+      es: Editar miembro del equipo
+      fr: Modifier le membre de l'équipe
+      pt-PT: Editar membro da equipa
+      sv: Redigera teammedlem

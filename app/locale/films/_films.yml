@@ -1,0 +1,30 @@
+films:
+  _films:
+    before_1969:
+      en: Before 1969
+      de: Vor 1969
+      es: Antes de 1969
+      fr: Avant 1969
+      pt-PT: Antes de 1969
+      sv: Före 1969
+    before_1989:
+      en: Before 1989
+      de: Vor 1989
+      es: Antes de 1989
+      fr: Avant 1989
+      pt-PT: Antes de 1989
+      sv: Före 1989
+    before_2000:
+      en: Before 2000
+      de: Vor 2000
+      es: Antes de 2000
+      fr: Avant 2000
+      pt-PT: Antes de 2000
+      sv: Före 2000
+    2000s:
+      en: 2000s
+      de: 2000er
+      es: Años 2000
+      fr: Années 2000
+      pt-PT: Anos 2000
+      sv: 2000-talet

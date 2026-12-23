@@ -1,0 +1,44 @@
+accounts:
+  email:
+    email_confirmed_html:
+      en: Your email is <strong>%{email}</strong>, and confirmed.
+      de: Ihre E-Mail-Adresse ist <strong>%{email}</strong> und bestätigt.
+      es: Tu email es <strong>%{email}</strong> y está confirmado.
+      fr: Votre e-mail est <strong>%{email}</strong>, et il est confirmé.
+      pt-PT: O seu email é <strong>%{email}</strong>, e está confirmado.
+      sv: Din e-postadress är <strong>%{email}</strong> och är bekräftad.
+    email_unconfirmed_html:
+      en: Your email is <strong>%{email}</strong>.
+      de: Ihre E-Mail-Adresse ist <strong>%{email}</strong>.
+      es: Tu email es <strong>%{email}</strong>.
+      fr: Votre e-mail est <strong>%{email}</strong>.
+      pt-PT: O seu email é <strong>%{email}</strong>.
+      sv: Din e-postadress är <strong>%{email}</strong>.
+    not_confirmed_html:
+      en: 'It isn''t confirmed yet: <a data-method="post" href="/confirm_email">resend the confirmation email</a>.'
+      de: 'Sie ist noch nicht bestätigt: <a data-method="post" href="/confirm_email">Bestätigungs-E-Mail erneut senden</a>.'
+      es: 'Aún no está confirmado: <a data-method="post" href="/confirm_email">reenviar el email de confirmación</a>.'
+      fr: 'Il n''est pas encore confirmé : <a data-method="post" href="/confirm_email">renvoyer l''e-mail de confirmation</a>.'
+      pt-PT: 'Ainda não está confirmado: <a data-method="post" href="/confirm_email">reenviar o email de confirmação</a>.'
+      sv: 'Den är inte bekräftad än: <a data-method="post" href="/confirm_email">skicka bekräftelsemejlet igen</a>.'
+    new_email:
+      en: New email
+      de: Neue E-Mail-Adresse
+      es: Nuevo email
+      fr: Nouvel e-mail
+      pt-PT: Novo email
+      sv: Ny e-postadress
+    confirm_note:
+      en: We'll email the new address a link to confirm it.
+      de: Wir senden einen Bestätigungslink an die neue Adresse.
+      es: Enviaremos un enlace de confirmación a la nueva dirección.
+      fr: Nous enverrons à la nouvelle adresse un lien pour la confirmer.
+      pt-PT: Enviaremos para o novo endereço uma ligação para o confirmar.
+      sv: Vi skickar en länk till den nya adressen så att du kan bekräfta den.
+    change_email:
+      en: Change email
+      de: E-Mail-Adresse ändern
+      es: Cambiar email
+      fr: Modifier l'e-mail
+      pt-PT: Alterar email
+      sv: Ändra e-postadress

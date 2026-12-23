@@ -1,0 +1,72 @@
+root:
+  _stats:
+    followers:
+      en: Followers
+      de: Follower
+      es: Seguidores
+      fr: Abonnés
+      pt-PT: Seguidores
+      sv: Följare
+    ages:
+      en: Ages
+      de: Alter
+      es: Edades
+      fr: Âges
+      pt-PT: Idades
+      sv: Åldrar
+    age:
+      en: Age
+      de: Alter
+      es: Edad
+      fr: Âge
+      pt-PT: Idade
+      sv: Ålder
+    people_in_their:
+      en: People in their %{decade}s
+      de: Menschen in ihren %{decade}ern
+      es: Personas de %{decade} años
+      fr: Personnes dans la tranche des %{decade} ans
+      pt-PT: Pessoas na casa dos %{decade}
+      sv: Personer i %{decade}-årsåldern
+    people_in_their_chart:
+      en: "People in their %{decade}s"
+      de: "Menschen in ihren %{decade}ern"
+      es: "Personas de %{decade} años"
+      fr: "Personnes dans la tranche des %{decade} ans"
+      pt-PT: "Pessoas na casa dos %{decade}"
+      sv: "Personer i %{decade}-årsåldern"
+    unknown:
+      en: Unknown
+      de: Unbekannt
+      es: Desconocida
+      fr: Inconnu
+      pt-PT: Desconhecido
+      sv: Okänd
+    genders:
+      en: Genders
+      de: Geschlechter
+      es: Géneros
+      fr: Genres
+      pt-PT: Géneros
+      sv: Kön
+    women:
+      en: Women
+      de: Frauen
+      es: Mujeres
+      fr: Femmes
+      pt-PT: Mulheres
+      sv: Kvinnor
+    men:
+      en: Men
+      de: Männer
+      es: Hombres
+      fr: Hommes
+      pt-PT: Homens
+      sv: Män
+    other:
+      en: Other
+      de: Andere
+      es: Otro
+      fr: Autre
+      pt-PT: Outro
+      sv: Annat

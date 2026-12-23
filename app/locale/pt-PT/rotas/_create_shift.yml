@@ -1,4 +1,0 @@
-pt-PT:
-  rotas:
-    _create_shift:
-      assign: Atribuir ao turno

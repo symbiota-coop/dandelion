@@ -1,6 +1,0 @@
-de:
-  pmails:
-    _files:
-      search_files: Dateien suchen
-      upload: Hochladen
-      files_title: "Dateien von %{name}"

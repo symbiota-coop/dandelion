@@ -1,8 +1,0 @@
-de:
-  events:
-    events:
-      list_an_event: Veranstaltung eintragen
-      want_to_list_html: Möchten Sie eine Veranstaltung eintragen? Dazu müssen Sie zuerst <a href="/o/new">eine Organisation erstellen</a>
-      create_under: Veranstaltung erstellen unter
-      or_create_organisation_html: oder <a href="/o/new">eine neue Organisation erstellen</a>
-      view_your_events: Ihre bevorstehenden und vergangenen Veranstaltungen ansehen

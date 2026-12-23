@@ -1,0 +1,16 @@
+accounts:
+  providers:
+    disconnect:
+      en: Disconnect
+      de: Trennen
+      es: Desconectar
+      fr: Déconnecter
+      pt-PT: Desligar
+      sv: Koppla från
+    connect:
+      en: Connect
+      de: Verbinden
+      es: Conectar
+      fr: Connecter
+      pt-PT: Ligar
+      sv: Koppla

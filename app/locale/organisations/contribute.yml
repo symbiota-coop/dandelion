@@ -1,0 +1,44 @@
+organisations:
+  contribute:
+    suggested_contributions:
+      en: Suggested contributions
+      de: Vorgeschlagene Beiträge
+      es: Contribuciones sugeridas
+      fr: Contributions suggérées
+      pt-PT: Contribuições sugeridas
+      sv: Föreslagna bidrag
+    suggested_contribution:
+      en: Suggested contribution
+      de: Vorgeschlagener Beitrag
+      es: Contribución sugerida
+      fr: Contribution suggérée
+      pt-PT: Contribuição sugerida
+      sv: Föreslaget bidrag
+    promotion_fee:
+      en: Promotion fee
+      de: Werbegebühr
+      es: Comisión de promoción
+      fr: Frais de promotion
+      pt-PT: Taxa de promoção
+      sv: Marknadsföringsavgift
+    capped:
+      en: Capped
+      de: Gedeckelt
+      es: Con límite
+      fr: Plafonné
+      pt-PT: Limitado
+      sv: Begränsad
+    contributions:
+      en: Contributions
+      de: Beiträge
+      es: Contribuciones
+      fr: Contributions
+      pt-PT: Contribuições
+      sv: Bidrag
+    amount:
+      en: Amount
+      de: Betrag
+      es: Importe
+      fr: Montant
+      pt-PT: Montante
+      sv: Belopp

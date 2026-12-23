@@ -1,5 +1,0 @@
-en:
-  emails:
-    order:
-      booked: "%{name} booked onto %{description}"
-      view_all: View all orders

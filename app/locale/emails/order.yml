@@ -1,0 +1,16 @@
+emails:
+  order:
+    booked:
+      en: "%{name} booked onto %{description}"
+      de: "%{name} hat %{description} gebucht"
+      es: "%{name} ha reservado %{description}"
+      fr: "%{name} a réservé pour %{description}"
+      pt-PT: "%{name} fez uma reserva para %{description}"
+      sv: "%{name} bokade %{description}"
+    view_all:
+      en: View all orders
+      de: Alle Bestellungen ansehen
+      es: Ver todos los pedidos
+      fr: Voir toutes les commandes
+      pt-PT: Ver todas as encomendas
+      sv: Visa alla beställningar

@@ -1,0 +1,37 @@
+timetables:
+  timetable:
+    propose:
+      en: Propose an activity
+      de: Eine Aktivität vorschlagen
+      es: Proponer una actividad
+      fr: Proposer une activité
+      pt-PT: Propor uma atividade
+      sv: Föreslå en aktivitet
+    edit:
+      en: Edit timetable
+      de: Programm bearbeiten
+      es: Editar programa
+      fr: Modifier le programme
+      pt-PT: Editar horário
+      sv: Redigera schema
+    reorder:
+      en: Reorder
+      de: Neu anordnen
+      es: Reordenar
+      fr: Réorganiser
+      pt-PT: Reordenar
+      sv: Ändra ordning
+    spaces:
+      en: Spaces
+      de: Räume
+      es: Espacios
+      fr: Espaces
+      pt-PT: Espaços
+      sv: Lokaler
+    slots:
+      en: Slots
+      de: Zeitfenster
+      es: Huecos
+      fr: Créneaux
+      pt-PT: Horários
+      sv: Tidsluckor

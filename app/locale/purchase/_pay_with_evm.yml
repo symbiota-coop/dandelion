@@ -1,0 +1,30 @@
+purchase:
+  _pay_with_evm:
+    pay_with:
+      en: Pay with %{name}
+      de: Mit %{name} bezahlen
+      es: Pagar con %{name}
+      fr: Payer avec %{name}
+      pt-PT: Pagar com %{name}
+      sv: Betala med %{name}
+    qr_valora:
+      en: "or use this QR code with Valora:"
+      de: "oder verwenden Sie diesen QR-Code mit Valora:"
+      es: "o usa este código QR con Valora:"
+      fr: "ou utilisez ce code QR avec Valora :"
+      pt-PT: "ou utilize este código QR com a Valora:"
+      sv: "eller använd den här QR-koden med Valora:"
+    manual_transaction:
+      en: Making a manual transaction? You will find pasting these details easier if you 'Expand view' first.
+      de: Sie führen eine manuelle Transaktion durch? Das Einfügen dieser Angaben ist einfacher, wenn Sie zuerst die Ansicht erweitern („Expand view“).
+      es: "¿Vas a hacer una transacción manual? Te resultará más fácil pegar estos datos si antes pulsas «Expand view»."
+      fr: Vous effectuez une transaction manuelle ? Il sera plus facile de coller ces informations si vous cliquez d'abord sur « Expand view ».
+      pt-PT: Vai fazer uma transação manual? Será mais fácil colar estes detalhes se primeiro clicar em 'Expand view'.
+      sv: Gör du en manuell transaktion? Det är enklare att klistra in de här uppgifterna om du först väljer 'Expand view'.
+    looking:
+      en: Looking for your transaction...
+      de: Ihre Transaktion wird gesucht ...
+      es: Buscando tu transacción...
+      fr: Recherche de votre transaction…
+      pt-PT: A procurar a sua transação...
+      sv: Letar efter din transaktion...

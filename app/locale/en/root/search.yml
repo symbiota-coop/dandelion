@@ -1,9 +1,0 @@
-en:
-  root:
-    search:
-      ai_search_html: AI search for recent and future events. <br class="d-sm-none">
-      precise_html: See precise search options &rarr;
-      people: People
-      private_sessions: Private sessions
-      split_html: Events matching <strong>%{q}</strong>, %{filters}. <br class="d-sm-none">
-      split_all_html: All events %{filters}. <br class="d-sm-none">

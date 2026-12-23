@@ -1,8 +1,0 @@
-de:
-  messages:
-    _send:
-      blocked_html: Sie können keine Nachrichten senden. Wenn Sie glauben, dass dies ein Fehler ist, <a href="mailto:%{email}">kontaktieren Sie uns</a> bitte.
-      unable_html: Bevor Sie Nachrichten senden können, müssen Sie <a href="/accounts/edit">Ihre E-Mail-Adresse bestätigen</a> und <a href="/donate">an Dandelion spenden</a>, einer Zusammenkunft beitreten oder an einer Veranstaltung teilnehmen.
-      type_a_message: Nachricht eingeben
-      placeholder: Nachricht eingeben ...
-      send: Senden

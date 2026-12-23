@@ -1,5 +1,0 @@
-pt-PT:
-  emails:
-    order:
-      booked: "%{name} fez uma reserva para %{description}"
-      view_all: Ver todas as encomendas

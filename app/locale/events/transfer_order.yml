@@ -1,0 +1,30 @@
+events:
+  transfer_order:
+    return_to_event_html:
+      en: "&larr; Return to event"
+      de: "&larr; Zurück zur Veranstaltung"
+      es: "&larr; Volver al evento"
+      fr: "&larr; Retour à l'événement"
+      pt-PT: "&larr; Voltar ao evento"
+      sv: "&larr; Tillbaka till evenemanget"
+    transfer_order_of:
+      en: Transfer %{name}'s order
+      de: Bestellung von %{name} übertragen
+      es: Transferir el pedido de %{name}
+      fr: Transférer la commande de %{name}
+      pt-PT: Transferir a encomenda de %{name}
+      sv: Överför %{name}s beställning
+    transfer_this_order:
+      en: Transfer this order
+      de: Diese Bestellung übertragen
+      es: Transferir este pedido
+      fr: Transférer cette commande
+      pt-PT: Transferir esta encomenda
+      sv: Överför den här beställningen
+    no_other_events:
+      en: There are no other upcoming events of %{name} that you admin to transfer it to.
+      de: Es gibt keine anderen bevorstehenden Veranstaltungen von %{name}, die Sie administrieren und auf die Sie sie übertragen könnten.
+      es: No hay otros próximos eventos de %{name} que administres a los que transferirlo.
+      fr: Il n'y a aucun autre événement à venir de %{name} que vous administrez et vers lequel la transférer.
+      pt-PT: Não há outros próximos eventos de %{name} que administre para onde a transferir.
+      sv: Det finns inga andra kommande evenemang av %{name} som du är administratör för och kan överföra den till.

@@ -1,0 +1,16 @@
+events:
+  cancelled:
+    title:
+      en: This event has been cancelled
+      de: Diese Veranstaltung wurde abgesagt
+      es: Este evento se ha cancelado
+      fr: Cet événement a été annulé
+      pt-PT: Este evento foi cancelado
+      sv: Det här evenemanget har ställts in
+    see_other_html:
+      en: <a href="%{path}">See other events by %{name}</a>
+      de: <a href="%{path}">Weitere Veranstaltungen von %{name} ansehen</a>
+      es: <a href="%{path}">Ver otros eventos de %{name}</a>
+      fr: <a href="%{path}">Voir les autres événements de %{name}</a>
+      pt-PT: <a href="%{path}">Ver outros eventos de %{name}</a>
+      sv: <a href="%{path}">Se andra evenemang från %{name}</a>

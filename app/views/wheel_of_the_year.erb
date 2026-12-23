@@ -570,7 +570,7 @@
     const TEXT = <%== t('root.wheel_of_the_year').to_json %>;
     // The page's language, for plurals and capitals
     const LOCALE = document.documentElement.lang;
-    // Month and day names and the app's date formats in the page's language (app/locale/*/dates.yml), rather than Intl's,
+    // Month and day names and the app's date formats in the page's language (app/locale/dates.yml), rather than Intl's,
     // which knows only the languages the browser does
     const DATE_NAMES = <%== I18n.t('date').slice(:day_names, :abbr_day_names, :month_names, :abbr_month_names).to_json %>;
     const DATE_FORMATS = <%== I18n.t('dandelion_dates').to_json %>;

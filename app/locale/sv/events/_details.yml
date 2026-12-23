@@ -1,7 +1,0 @@
-sv:
-  events:
-    _details:
-      in_distance: om %{distance}
-      distance_ago: '%{distance} sedan'
-      event_url: Evenemangets URL (klicka för att kopiera)
-      click_to_copy: Klicka för att kopiera

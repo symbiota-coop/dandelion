@@ -1,9 +1,0 @@
-de:
-  accounts:
-    _new_compact:
-      subscribe: Abonnieren
-      get_updates_from: E-Mail-Neuigkeiten von %{name} erhalten
-      get_updates_from_and_organisation: E-Mail-Neuigkeiten von %{name} und %{organisation} erhalten
-      postcode: Postleitzahl
-      country: Land
-      confirm_not_robot: "Bitte bestätigen Sie, dass Sie kein Roboter sind"

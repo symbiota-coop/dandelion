@@ -1,8 +1,0 @@
-sv:
-  mapplications:
-    _threshold:
-      places_remaining:
-        one: "%{count} plats kvar"
-        other: "%{count} platser kvar"
-      automatically_accepting: Godkänner automatiskt ansökningar med %{threshold} %{vouchers}
-      magic_number: Vad tycker du att det magiska talet ska vara?

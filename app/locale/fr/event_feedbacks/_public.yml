@@ -1,7 +1,0 @@
-fr:
-  event_feedbacks:
-    _public:
-      show_extract: Afficher un extrait
-      public_extract: Extrait public
-      placeholder: Collez ici un extrait pour l'afficher publiquement
-      save_extract: Enregistrer l'extrait

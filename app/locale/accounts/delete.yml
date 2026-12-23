@@ -1,0 +1,23 @@
+accounts:
+  delete:
+    only_admin:
+      en: "You're the only admin of these gatherings. Make someone else an admin of each, or delete it, before you delete your account:"
+      de: "Sie sind der einzige Administrator dieser Zusammenkünfte. Machen Sie jemand anderen zum Administrator jeder Zusammenkunft oder löschen Sie sie, bevor Sie Ihr Konto löschen:"
+      es: "Eres la única persona administradora de estos encuentros. Nombra a otra administradora en cada uno, o elimínalo, antes de eliminar tu cuenta:"
+      fr: "Vous êtes le seul administrateur de ces rassemblements. Nommez un autre administrateur pour chacun, ou supprimez-le, avant de supprimer votre compte :"
+      pt-PT: "É o único administrador destes encontros. Torne outra pessoa administradora de cada um, ou elimine-o, antes de eliminar a sua conta:"
+      sv: "Du är den enda administratören för de här sammankomsterna. Gör någon annan till administratör för var och en, eller ta bort dem, innan du tar bort ditt konto:"
+    instructions:
+      en: To completely remove your account, type your email address (%{email}) into the box below and click 'Delete account'.
+      de: Um Ihr Konto vollständig zu entfernen, geben Sie Ihre E-Mail-Adresse (%{email}) in das Feld unten ein und klicken Sie auf „Konto löschen“.
+      es: Para eliminar tu cuenta por completo, escribe tu dirección de email (%{email}) en el cuadro de abajo y haz clic en «Eliminar cuenta».
+      fr: Pour supprimer complètement votre compte, saisissez votre adresse e-mail (%{email}) dans le champ ci-dessous et cliquez sur « Supprimer le compte ».
+      pt-PT: Para remover completamente a sua conta, escreva o seu endereço de email (%{email}) na caixa abaixo e clique em 'Eliminar conta'.
+      sv: För att ta bort ditt konto helt skriver du din e-postadress (%{email}) i rutan nedan och klickar på 'Ta bort konto'.
+    delete_account:
+      en: Delete account
+      de: Konto löschen
+      es: Eliminar cuenta
+      fr: Supprimer le compte
+      pt-PT: Eliminar conta
+      sv: Ta bort konto

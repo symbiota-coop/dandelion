@@ -1,4 +1,0 @@
-en:
-  emails:
-    accepted:
-      body_html: You've been accepted to the %{activity} activity and can now <a href="%{url}">book tickets to %{activity} events</a>.

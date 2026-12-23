@@ -1,9 +1,0 @@
-fr:
-  event_feedbacks:
-    _rating_breakdown:
-      ratings:
-        one: "%{count} note"
-        other: "%{count} notes"
-      star_ratings:
-        one: "%{count} note de %{stars} étoiles"
-        other: "%{count} notes de %{stars} étoiles"

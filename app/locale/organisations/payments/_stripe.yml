@@ -1,0 +1,52 @@
+organisations:
+  payments:
+    _stripe:
+      title:
+        en: Stripe
+        de: Stripe
+        es: Stripe
+        fr: Stripe
+        pt-PT: Stripe
+        sv: Stripe
+      revenue_sharing:
+        en: Using revenue sharing
+        de: Umsatzbeteiligung wird genutzt
+        es: Usando reparto de ingresos
+        fr: Utilisation du partage de revenus
+        pt-PT: A utilizar partilha de receitas
+        sv: Använder intäktsdelning
+      connected_to_account:
+        en: "Connected to %{name}'s Stripe account"
+        de: "Mit dem Stripe-Konto von %{name} verbunden"
+        es: "Conectado a la cuenta de Stripe de %{name}"
+        fr: "Connecté au compte Stripe de %{name}"
+        pt-PT: "Ligado à conta Stripe de %{name}"
+        sv: "Kopplad till %{name}s Stripe-konto"
+      connected_to_stripe:
+        en: Connected to Stripe
+        de: Mit Stripe verbunden
+        es: Conectado a Stripe
+        fr: Connecté à Stripe
+        pt-PT: Ligado ao Stripe
+        sv: Kopplad till Stripe
+      id:
+        en: "(id: %{id})"
+        de: "(ID: %{id})"
+        es: "(id: %{id})"
+        fr: "(id : %{id})"
+        pt-PT: "(id: %{id})"
+        sv: "(id: %{id})"
+      disconnect:
+        en: Disconnect
+        de: Trennen
+        es: Desconectar
+        fr: Déconnecter
+        pt-PT: Desligar
+        sv: Koppla från
+      connect:
+        en: Connect Stripe
+        de: Stripe verbinden
+        es: Conectar Stripe
+        fr: Connecter Stripe
+        pt-PT: Ligar o Stripe
+        sv: Koppla Stripe

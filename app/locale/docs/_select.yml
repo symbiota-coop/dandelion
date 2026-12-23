@@ -1,0 +1,9 @@
+docs:
+  _select:
+    documentation_page:
+      en: Documentation page
+      de: Dokumentationsseite
+      es: Página de documentación
+      fr: Page de documentation
+      pt-PT: Página da documentação
+      sv: Dokumentationssida

@@ -1,4 +1,0 @@
-en:
-  emails:
-    ticket_email_update:
-      body_html: 'FYI, %{name} (<a href="mailto:%{email}">%{email}</a>) updated the email address for a ticket to the event <a href="%{event_url}">%{event_name}</a>. The new email address is <a href="mailto:%{new_email}">%{new_email}</a>.'

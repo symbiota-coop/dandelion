@@ -1,5 +1,0 @@
-sv:
-  events:
-    ticket:
-      tickets: biljetter
-      change_name_or_email: Ändra namn eller e-postadress

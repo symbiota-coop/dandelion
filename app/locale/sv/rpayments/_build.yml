@@ -1,5 +1,0 @@
-sv:
-  rpayments:
-    _build:
-      create: Skapa betalning
-      save: Spara betalning

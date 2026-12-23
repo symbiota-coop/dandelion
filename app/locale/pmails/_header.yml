@@ -1,0 +1,126 @@
+pmails:
+  _header:
+    sending_completed:
+      en: Sending completed at %{time}.
+      de: Versand abgeschlossen am %{time}.
+      es: Envío completado el %{time}.
+      fr: Envoi terminé à %{time}.
+      pt-PT: Envio concluído às %{time}.
+      sv: Utskicket slutfördes %{time}.
+    view_analytics:
+      en: View analytics on Mailgun
+      de: Statistiken auf Mailgun ansehen
+      es: Ver estadísticas en Mailgun
+      fr: Voir les statistiques sur Mailgun
+      pt-PT: Ver estatísticas no Mailgun
+      sv: Visa statistik på Mailgun
+    delivered_rate:
+      en: Percentage of sent emails that were delivered.
+      de: Prozentsatz der gesendeten E-Mails, die zugestellt wurden.
+      es: Porcentaje de correos enviados que se entregaron.
+      fr: Pourcentage d'e-mails envoyés qui ont été distribués.
+      pt-PT: Percentagem de emails enviados que foram entregues.
+      sv: Andel skickade e-postmeddelanden som levererades.
+    opened_rate:
+      en: Raw open events over delivered events.
+      de: Rohe Öffnungsereignisse im Verhältnis zu den zugestellten Ereignissen.
+      es: Eventos de apertura en bruto sobre eventos de entrega.
+      fr: Nombre brut d'ouvertures par rapport aux e-mails distribués.
+      pt-PT: Eventos de abertura em bruto sobre eventos de entrega.
+      sv: Antal öppningshändelser i förhållande till levererade.
+    unique_opened_rate:
+      en: Percentage of delivered emails that received a unique open event.
+      de: Prozentsatz der zugestellten E-Mails, die ein eindeutiges Öffnungsereignis erhalten haben.
+      es: Porcentaje de correos entregados que recibieron un evento de apertura único.
+      fr: Pourcentage d'e-mails distribués ayant reçu une ouverture unique.
+      pt-PT: Percentagem de emails entregues que receberam um evento de abertura único.
+      sv: Andel levererade e-postmeddelanden som fick en unik öppningshändelse.
+    clicked_rate:
+      en: Raw click events over delivered events.
+      de: Rohe Klickereignisse im Verhältnis zu den zugestellten Ereignissen.
+      es: Eventos de clic en bruto sobre eventos de entrega.
+      fr: Nombre brut de clics par rapport aux e-mails distribués.
+      pt-PT: Eventos de clique em bruto sobre eventos de entrega.
+      sv: Antal klickhändelser i förhållande till levererade.
+    unique_clicked_rate:
+      en: Percentage of delivered emails that received a unique click event.
+      de: Prozentsatz der zugestellten E-Mails, die ein eindeutiges Klickereignis erhalten haben.
+      es: Porcentaje de correos entregados que recibieron un evento de clic único.
+      fr: Pourcentage d'e-mails distribués ayant reçu un clic unique.
+      pt-PT: Percentagem de emails entregues que receberam um evento de clique único.
+      sv: Andel levererade e-postmeddelanden som fick en unik klickhändelse.
+    view:
+      en: View
+      de: Ansehen
+      es: Ver
+      fr: Voir
+      pt-PT: Ver
+      sv: Visa
+    duplicate:
+      en: Duplicate
+      de: Duplizieren
+      es: Duplicar
+      fr: Dupliquer
+      pt-PT: Duplicar
+      sv: Duplicera
+    queued_for_sending:
+      en: Queued for sending at %{time}
+      de: Zum Versand eingeplant für %{time}
+      es: En cola para enviarse el %{time}
+      fr: En file d'attente pour envoi à %{time}
+      pt-PT: Em fila para envio desde %{time}
+      sv: Köat för utskick %{time}
+    will_be_sent:
+      en: Will be sent at %{time}
+      de: Wird gesendet am %{time}
+      es: Se enviará el %{time}
+      fr: Sera envoyé à %{time}
+      pt-PT: Será enviada em %{time}
+      sv: Skickas %{time}
+    preview:
+      en: Preview
+      de: Vorschau
+      es: Vista previa
+      fr: Aperçu
+      pt-PT: Pré-visualizar
+      sv: Förhandsgranska
+    send_test:
+      en: Send test to %{email}
+      de: Test an %{email} senden
+      es: Enviar prueba a %{email}
+      fr: Envoyer un test à %{email}
+      pt-PT: Enviar teste para %{email}
+      sv: Skicka test till %{email}
+    send:
+      en: Send
+      de: Senden
+      es: Enviar
+      fr: Envoyer
+      pt-PT: Enviar
+      sv: Skicka
+    confirm_send:
+      en:
+        one: Are you sure you want to send this mail to %{count} person?
+        other: Are you sure you want to send this mail to %{count} people?
+      de:
+        one: Sind Sie sicher, dass Sie diese E-Mail an %{count} Person senden möchten?
+        other: Sind Sie sicher, dass Sie diese E-Mail an %{count} Personen senden möchten?
+      es:
+        one: ¿Seguro que quieres enviar este correo a %{count} persona?
+        other: ¿Seguro que quieres enviar este correo a %{count} personas?
+      fr:
+        one: Êtes-vous sûr de vouloir envoyer ce message à %{count} personne ?
+        other: Êtes-vous sûr de vouloir envoyer ce message à %{count} personnes ?
+      pt-PT:
+        one: Tem a certeza de que quer enviar esta newsletter a %{count} pessoa?
+        other: Tem a certeza de que quer enviar esta newsletter a %{count} pessoas?
+      sv:
+        one: Är du säker på att du vill skicka det här nyhetsbrevet till %{count} person?
+        other: Är du säker på att du vill skicka det här nyhetsbrevet till %{count} personer?
+    send_later:
+      en: Send later
+      de: Später senden
+      es: Enviar más tarde
+      fr: Envoyer plus tard
+      pt-PT: Enviar mais tarde
+      sv: Skicka senare

@@ -1,0 +1,10 @@
+organisations:
+  payments:
+    _evm:
+      title:
+        en: Crypto
+        de: Krypto
+        es: Cripto
+        fr: Crypto
+        pt-PT: Cripto
+        sv: Krypto

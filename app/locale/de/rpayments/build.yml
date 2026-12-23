@@ -1,6 +1,0 @@
-de:
-  rpayments:
-    build:
-      return_to: Zahlungen
-      add: Zahlung hinzufügen
-      edit: Zahlung bearbeiten

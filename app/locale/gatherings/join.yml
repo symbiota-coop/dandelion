@@ -1,0 +1,30 @@
+gatherings:
+  join:
+    preview:
+      en: Preview of joining form (you are already a member of %{name})
+      de: Vorschau des Beitrittsformulars (Sie sind bereits Mitglied von %{name})
+      es: Vista previa del formulario de unión (ya eres miembro de %{name})
+      fr: Aperçu du formulaire d'adhésion (vous êtes déjà membre de %{name})
+      pt-PT: Pré-visualização do formulário de adesão (já é membro de %{name})
+      sv: Förhandsvisning av anslutningsformuläret (du är redan medlem i %{name})
+    full:
+      en: "%{name} is now full with all %{limit} places taken"
+      de: "%{name} ist jetzt voll, alle %{limit} Plätze sind vergeben"
+      es: "%{name} está completo: se han ocupado las %{limit} plazas"
+      fr: "%{name} est maintenant complet, les %{limit} places étant prises"
+      pt-PT: "%{name} está agora cheio, com todas as %{limit} vagas preenchidas"
+      sv: "%{name} är nu fullt, alla %{limit} platser är upptagna"
+    join:
+      en: Join
+      de: Beitreten
+      es: Unirme
+      fr: Rejoindre
+      pt-PT: Aderir
+      sv: Gå med
+    confirm_not_robot:
+      en: "Please confirm you are not a robot"
+      de: "Bitte bestätigen Sie, dass Sie kein Roboter sind"
+      es: Confirma que no eres un robot
+      fr: "Veuillez confirmer que vous n'êtes pas un robot"
+      pt-PT: "Confirme que não é um robô"
+      sv: "Bekräfta att du inte är en robot"

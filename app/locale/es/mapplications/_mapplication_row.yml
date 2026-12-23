@@ -1,9 +1,0 @@
-es:
-  mapplications:
-    _mapplication_row:
-      accepted: ¡Aceptada!
-      paused_by: Pausada por %{name}
-      accept: Aceptar
-      unpause: Reanudar
-      pause: Pausar
-      confirm_delete: ¿Seguro que quieres eliminar esta solicitud?

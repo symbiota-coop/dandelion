@@ -1,8 +1,0 @@
-pt-PT:
-  activity_applications:
-    apply:
-      preview: Pré-visualização do formulário de candidatura (já é membro de %{activity})
-      thanks_html: Obrigado pela sua candidatura a <a href="%{path}">%{name}</a>
-      get_back: Responderemos o mais depressa possível!
-      title_html: Candidatar-se a <a href="%{path}">%{name}</a>
-      apply: Candidatar-se

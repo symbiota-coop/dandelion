@@ -1,5 +1,0 @@
-en:
-  rotas:
-    create_shift:
-      return_to: rota
-      title: Add someone to a shift

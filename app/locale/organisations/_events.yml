@@ -1,0 +1,16 @@
+organisations:
+  _events:
+    none:
+      en: No events
+      de: Keine Veranstaltungen
+      es: Sin eventos
+      fr: Aucun événement
+      pt-PT: Nenhum evento
+      sv: Inga evenemang
+    see_all:
+      en: See all events
+      de: Alle Veranstaltungen ansehen
+      es: Ver todos los eventos
+      fr: Voir tous les événements
+      pt-PT: Ver todos os eventos
+      sv: Se alla evenemang

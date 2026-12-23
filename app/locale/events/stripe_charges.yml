@@ -1,0 +1,9 @@
+events:
+  stripe_charges:
+    search_charges:
+      en: Search charges
+      de: Zahlungen suchen
+      es: Buscar cargos
+      fr: Rechercher des paiements
+      pt-PT: Pesquisar cobranças
+      sv: Sök debiteringar

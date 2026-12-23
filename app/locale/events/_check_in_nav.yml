@@ -1,0 +1,16 @@
+events:
+  _check_in_nav:
+    scanner:
+      en: Check-in scanner
+      de: Check-in-Scanner
+      es: Escáner de check-in
+      fr: Scanner d'enregistrement
+      pt-PT: Leitor de check-in
+      sv: Incheckningsskanner
+    list:
+      en: Check-in list
+      de: Check-in-Liste
+      es: Lista de check-in
+      fr: Liste d'enregistrement
+      pt-PT: Lista de check-in
+      sv: Incheckningslista

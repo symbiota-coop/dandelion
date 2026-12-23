@@ -1,4 +1,0 @@
-fr:
-  organisations:
-    credit_balance:
-      heading_html: Solde de crédit de <a href="/u/%{username}">%{name}</a> chez %{organisation}

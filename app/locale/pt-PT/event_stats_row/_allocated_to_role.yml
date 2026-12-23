@@ -1,6 +1,0 @@
-pt-PT:
-  event_stats_row:
-    _allocated_to_role:
-      paid: "%{amount} pagos"
-      overpaid: "%{amount} pagos a mais"
-      remaining: "%{amount} em falta"

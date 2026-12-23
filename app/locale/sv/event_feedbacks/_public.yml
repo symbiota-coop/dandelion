@@ -1,7 +1,0 @@
-sv:
-  event_feedbacks:
-    _public:
-      show_extract: Visa ett utdrag
-      public_extract: Offentligt utdrag
-      placeholder: Klistra in ett utdrag här för att visa det offentligt
-      save_extract: Spara utdrag

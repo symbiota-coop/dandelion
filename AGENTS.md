@@ -37,7 +37,7 @@ Checklists for the most common changes. Each step's section says more.
 - A check that counts then writes holds a lock (Mongo)
 
 **UI text**
-- `t('.key')` in templates, `I18n.t('full.key')` in Ruby, `t('key')` in scripts, and the key in every language's file (Translation)
+- `t('.key')` in templates, `I18n.t('full.key')` in Ruby, `t('key')` in scripts, and the key's text in every language (Translation)
 - Run `script/i18n_verify <templates>` on templates whose text you moved to keys
 
 **An email**
@@ -194,14 +194,24 @@ A test is worth what it would catch, and a test that passes with its feature bro
 
 ## Translation
 
-UI text is in `app/locale/en`, and translated into German, Spanish, French, European Portuguese and Swedish, each in a folder of `app/locale` (`Translation::LOCALES` in `lib/translation.rb`). Read `docs/agents/TRANSLATION.md` when you work on how languages are picked, emails, validation messages, form labels and hints, a library's own text, or the untranslated-text checks.
+UI text is in `app/locale`, each key with its English and its German, Spanish, French, European Portuguese and Swedish together (`Translation::LOCALES` in `lib/translation.rb`). Read `docs/agents/TRANSLATION.md` when you work on how languages are picked, emails, validation messages, form labels and hints, a library's own text, or the untranslated-text checks.
 
-- Every key must be in every language: when you add or change an English key, add or change it in every other language's file of the same name, following that folder's `README.md` (its style and glossary). `test_translations_complete` fails on a missing key, or one whose placeholders, tags or plural forms differ from English
-- Files: each language's folder mirrors `app/views`, a file per template holding just its keys (`app/locale/en/events/show.yml` for `events/show.erb`), so moving, renaming or deleting a template does the same to its file in every language (`test_locale_files_mirror_views`). Keys that aren't a template's go in one file per namespace (`models.yml`, `controllers.yml`, `helpers.yml`, `js.yml`, `common.yml`...)
+- A key holds its text by language, in the order `en`, `de`, `es`, `fr`, `pt-PT`, `sv`, and a plural's `one:` and `other:` go under each language. `LocaleFiles` (`lib/locale_files.rb`) turns that into I18n's own layout, with the language at the top:
+
+  ```yaml
+  events:
+    _nav:
+      view_event:
+        en: View event
+        de: Veranstaltung ansehen
+  ```
+
+- Every key must be in every language: when you add or change its English, add or change the others beside it, following each language's style and glossary in `docs/agents/translation/<locale>.md`. `test_translations_complete` fails on a missing one, or one whose placeholders, tags or plural forms differ from English
+- Files: `app/locale` mirrors `app/views`, a file per template holding just its keys (`app/locale/events/_nav.yml` for `events/_nav.erb`), so moving, renaming or deleting a template does the same to its file (`test_locale_files_mirror_views`). Keys that aren't a template's go in one file per namespace (`models.yml`, `controllers.yml`, `helpers.yml`, `js.yml`, `common.yml`...)
 - Keys: the template's path, then a short snake_case name (`events._ticket_type.change`). A template writes its own keys relatively, `t('.change')`; another template's key, and any key in Ruby, is written in full. Don't share a key between templates, but for the short labels in `common.yml` (`t('common.search')`)
 - Show it with `t('key')`: `<%= t('...') %>` in text, `title="<%= t('...') %>"` in an attribute, `link_to t('...'), path` in Ruby. Outside templates, Ruby uses `I18n.t('key')`, keyed by its file (`models.event.sold_out`); scripts in `app/assets/javascripts` use `t('key')`, which reads `js.<key>` from `js.yml`; a script in a template uses `<%== t('...').to_json %>`
 - Keep sentences whole, as word order differs between languages. A sentence with a link or markup in it is one key ending `_html`, with the HTML in the YAML. Values that change go in as `%{name}` (`t('events.show.hosted_by_html', link: link_to(...))`): `t` escapes them unless they're `html_safe`. Only `_html` keys may hold HTML
-- Counts: `one:` and `other:` under the key, and `t('key', count: n)`, rather than `pluralize`
+- Counts: `one:` and `other:` under each language, and `t('key', count: n)`, rather than `pluralize`
 - Validation messages: `errors.add(:field, :name)`, with a message in `errors.yml`; use an existing one that says what you mean before adding a key (`test_validation_messages_shared`)
 - Dates: `to_s(:format)` or `I18n.l(time, format: '...')`, never `strftime` with month or day names, which are always English
 - Emails: give a translated subject as a lambda (`subject: -> { I18n.t('...') }`). Leave `%recipient.x%` variables as bare text in the template or in an `_html` key, as `<%= %>` disables them

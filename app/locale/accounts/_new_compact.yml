@@ -1,0 +1,44 @@
+accounts:
+  _new_compact:
+    subscribe:
+      en: Subscribe
+      de: Abonnieren
+      es: Suscribirse
+      fr: S'abonner
+      pt-PT: Subscrever
+      sv: Prenumerera
+    get_updates_from:
+      en: Get email updates from %{name}
+      de: E-Mail-Neuigkeiten von %{name} erhalten
+      es: Recibe novedades de %{name} por email
+      fr: Recevoir les actualités de %{name} par e-mail
+      pt-PT: Receba atualizações por email de %{name}
+      sv: Få e-postuppdateringar från %{name}
+    get_updates_from_and_organisation:
+      en: Get email updates from %{name} and %{organisation}
+      de: E-Mail-Neuigkeiten von %{name} und %{organisation} erhalten
+      es: Recibe novedades de %{name} y %{organisation} por email
+      fr: Recevoir les actualités de %{name} et de %{organisation} par e-mail
+      pt-PT: Receba atualizações por email de %{name} e %{organisation}
+      sv: Få e-postuppdateringar från %{name} och %{organisation}
+    postcode:
+      en: Postcode
+      de: Postleitzahl
+      es: Código postal
+      fr: Code postal
+      pt-PT: Código postal
+      sv: Postnummer
+    country:
+      en: Country
+      de: Land
+      es: País
+      fr: Pays
+      pt-PT: País
+      sv: Land
+    confirm_not_robot:
+      en: "Please confirm you are not a robot"
+      de: "Bitte bestätigen Sie, dass Sie kein Roboter sind"
+      es: "Confirma que no eres un robot"
+      fr: "Veuillez confirmer que vous n'êtes pas un robot"
+      pt-PT: "Confirme que não é um robô"
+      sv: "Bekräfta att du inte är en robot"

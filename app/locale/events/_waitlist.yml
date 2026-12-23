@@ -1,0 +1,79 @@
+events:
+  _waitlist:
+    sales_ended:
+      en: Sales have ended for this event
+      de: Der Verkauf für diese Veranstaltung ist beendet
+      es: La venta de entradas de este evento ha terminado
+      fr: Les ventes sont terminées pour cet événement
+      pt-PT: As vendas deste evento terminaram
+      sv: Försäljningen har avslutats för det här evenemanget
+    sold_out:
+      en: This event is sold out
+      de: Diese Veranstaltung ist ausverkauft
+      es: Este evento está agotado
+      fr: Cet événement est complet
+      pt-PT: Este evento está esgotado
+      sv: Det här evenemanget är slutsålt
+    missed_out:
+      en: Missed out on tickets to %{name}?
+      de: Keine Tickets für %{name} bekommen?
+      es: ¿Te has quedado sin entradas para %{name}?
+      fr: Vous avez manqué les billets pour %{name} ?
+      pt-PT: Não conseguiu bilhetes para %{name}?
+      sv: Missade du biljetterna till %{name}?
+    happening_again_html:
+      en: It's happening again on <a href="%{path}">%{date}</a>.
+      de: Sie findet wieder statt am <a href="%{path}">%{date}</a>.
+      es: Se celebra de nuevo el <a href="%{path}">%{date}</a>.
+      fr: Il aura de nouveau lieu le <a href="%{path}">%{date}</a>.
+      pt-PT: Vai voltar a realizar-se em <a href="%{path}">%{date}</a>.
+      sv: Det äger rum igen den <a href="%{path}">%{date}</a>.
+    on_demand_html:
+      en: There's also an <a href="%{path}">on-demand version</a> available.
+      de: Es gibt auch eine <a href="%{path}">On-Demand-Version</a>.
+      es: También hay una <a href="%{path}">versión a la carta</a> disponible.
+      fr: Une <a href="%{path}">version à la demande</a> est également disponible.
+      pt-PT: Também existe uma <a href="%{path}">versão a pedido</a>.
+      sv: Det finns också en <a href="%{path}">version på begäran</a>.
+    join_if_date_fails_html:
+      en: If that date doesn't work for you, <mark>join the waitlist and we'll let you know when tickets become available to this event or future events.</mark>
+      de: Wenn Ihnen dieser Termin nicht passt, <mark>tragen Sie sich in die Warteliste ein, und wir informieren Sie, sobald Tickets für diese oder künftige Veranstaltungen verfügbar werden.</mark>
+      es: Si esa fecha no te viene bien, <mark>apúntate a la lista de espera y te avisaremos cuando haya entradas disponibles para este evento o para futuros eventos.</mark>
+      fr: Si cette date ne vous convient pas, <mark>rejoignez la liste d'attente et nous vous préviendrons dès que des billets seront disponibles pour cet événement ou pour de futurs événements.</mark>
+      pt-PT: Se essa data não lhe der jeito, <mark>entre na lista de espera e avisamos quando houver bilhetes disponíveis para este evento ou para eventos futuros.</mark>
+      sv: Om det datumet inte passar dig, <mark>gå med i väntelistan så meddelar vi dig när biljetter blir tillgängliga till det här evenemanget eller kommande evenemang.</mark>
+    contact_html:
+      en: You can <a href="mailto:%{email}">contact the event organiser</a> with any queries.
+      de: Bei Fragen können Sie <a href="mailto:%{email}">den Veranstalter kontaktieren</a>.
+      es: Puedes <a href="mailto:%{email}">contactar con el organizador del evento</a> para cualquier consulta.
+      fr: Vous pouvez <a href="mailto:%{email}">contacter l'organisateur de l'événement</a> pour toute question.
+      pt-PT: Pode <a href="mailto:%{email}">contactar o organizador do evento</a> para qualquer questão.
+      sv: Du kan <a href="mailto:%{email}">kontakta evenemangets arrangör</a> om du har några frågor.
+    see_all_html:
+      en: See all %{name}'s <a href="%{path}">upcoming events</a>
+      de: Alle <a href="%{path}">bevorstehenden Veranstaltungen</a> von %{name} ansehen
+      es: Ver todos los <a href="%{path}">próximos eventos</a> de %{name}
+      fr: Voir tous les <a href="%{path}">événements à venir</a> de %{name}
+      pt-PT: Ver todos os <a href="%{path}">próximos eventos</a> de %{name}
+      sv: Se alla <a href="%{path}">kommande evenemang</a> från %{name}
+    join_html:
+      en: <mark>Join the waitlist and we'll let you know when tickets become available to this event or future events.</mark>
+      de: <mark>Tragen Sie sich in die Warteliste ein, und wir informieren Sie, sobald Tickets für diese oder künftige Veranstaltungen verfügbar werden.</mark>
+      es: <mark>Apúntate a la lista de espera y te avisaremos cuando haya entradas disponibles para este evento o para futuros eventos.</mark>
+      fr: <mark>Rejoignez la liste d'attente et nous vous préviendrons dès que des billets seront disponibles pour cet événement ou pour de futurs événements.</mark>
+      pt-PT: <mark>Entre na lista de espera e avisamos quando houver bilhetes disponíveis para este evento ou para eventos futuros.</mark>
+      sv: <mark>Gå med i väntelistan så meddelar vi dig när biljetter blir tillgängliga till det här evenemanget eller kommande evenemang.</mark>
+    submit:
+      en: Submit
+      de: Absenden
+      es: Enviar
+      fr: Envoyer
+      pt-PT: Submeter
+      sv: Skicka
+    confirm_not_robot:
+      en: "Please confirm you are not a robot"
+      de: "Bitte bestätigen Sie, dass Sie kein Roboter sind"
+      es: "Confirma que no eres un robot"
+      fr: "Veuillez confirmer que vous n'êtes pas un robot"
+      pt-PT: "Confirme que não é um robô"
+      sv: "Bekräfta att du inte är en robot"

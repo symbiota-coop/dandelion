@@ -1,0 +1,1170 @@
+# Hints under form fields (CoreExtensions.field_hint, lib/form_builder.rb): hints.<model>.<field>, or new: and
+# edit: under it where the new and edit forms differ
+hints:
+  account:
+    location:
+      en: Used for connecting you with events near you. Never displayed publicly without your consent.
+      de: Wird verwendet, um Sie mit Veranstaltungen in Ihrer Nähe zu verbinden. Wird ohne Ihre Zustimmung nie öffentlich angezeigt.
+      es: Se usa para ponerte en contacto con eventos cercanos. Nunca se muestra públicamente sin tu consentimiento.
+      fr: Sert à vous mettre en relation avec des événements près de chez vous. Jamais affiché publiquement sans votre accord.
+      pt-PT: Usada para o ligar a eventos perto de si. Nunca é apresentada publicamente sem o seu consentimento.
+      sv: Används för att koppla ihop dig med evenemang nära dig. Visas aldrig offentligt utan ditt samtycke.
+    date_of_birth:
+      en: Never displayed publicly, though you can choose to show your age.
+      de: Wird nie öffentlich angezeigt, Sie können aber wählen, Ihr Alter anzuzeigen.
+      es: Nunca se muestra públicamente, aunque puedes elegir mostrar tu edad.
+      fr: Jamais affichée publiquement, mais vous pouvez choisir d'afficher votre âge.
+      pt-PT: Nunca é apresentada publicamente, embora possa optar por mostrar a sua idade.
+      sv: Visas aldrig offentligt, men du kan välja att visa din ålder.
+    username:
+      en: Letters, numbers, underscores and periods
+      de: Buchstaben, Zahlen, Unterstriche und Punkte
+      es: Letras, números, guiones bajos y puntos
+      fr: Lettres, chiffres, tirets bas et points
+      pt-PT: Letras, números, sublinhados e pontos
+      sv: Bokstäver, siffror, understreck och punkter
+    phone:
+      en: Enter your phone number with +country code to receive your order confirmation via Signal
+      de: Geben Sie Ihre Telefonnummer mit +Landesvorwahl ein, um Ihre Bestellbestätigung per Signal zu erhalten
+      es: Introduce tu número de teléfono con el prefijo +país para recibir la confirmación de tu pedido por Signal
+      fr: Saisissez votre numéro de téléphone avec l'indicatif du pays (+) pour recevoir la confirmation de votre commande via Signal
+      pt-PT: Introduza o seu número de telemóvel com o indicativo do país (+) para receber a confirmação da encomenda via Signal
+      sv: Ange ditt telefonnummer med +landskod för att få din beställningsbekräftelse via Signal
+    password:
+      edit:
+        en: Leave blank to keep existing password
+        de: Leer lassen, um das bestehende Passwort beizubehalten
+        es: Déjalo en blanco para conservar la contraseña actual
+        fr: Laissez vide pour conserver le mot de passe actuel
+        pt-PT: Deixe em branco para manter a palavra-passe atual
+        sv: Lämna tomt för att behålla det nuvarande lösenordet
+  activity:
+    locked:
+      en: Make the activity visible to admins only
+      de: Die Aktivität nur für Administratoren sichtbar machen
+      es: Hacer que la actividad sea visible solo para los administradores
+      fr: Rendre l'activité visible uniquement par les administrateurs
+      pt-PT: Tornar a atividade visível apenas para administradores
+      sv: Gör aktiviteten synlig endast för administratörer
+    thank_you_message:
+      en: Shown to applicants after they apply
+      de: Wird Bewerbenden nach der Bewerbung angezeigt
+      es: Se muestra a quienes solicitan unirse después de enviar la solicitud
+      fr: Affiché aux candidats après leur candidature
+      pt-PT: Mostrada aos candidatos depois de se candidatarem
+      sv: Visas för sökande efter att de har ansökt
+    extra_info_for_application_form:
+      en: Shown at the top of the application form
+      de: Wird oben im Bewerbungsformular angezeigt
+      es: Se muestra en la parte superior del formulario de solicitud
+      fr: Affiché en haut du formulaire de candidature
+      pt-PT: Mostrada no topo do formulário de candidatura
+      sv: Visas överst i ansökningsformuläret
+    extra_info_for_acceptance_email:
+      en: Included in the email to accepted applicants
+      de: Wird in die E-Mail an angenommene Bewerbende aufgenommen
+      es: Se incluye en el correo electrónico a las solicitudes aceptadas
+      fr: Inclus dans l'e-mail envoyé aux candidats acceptés
+      pt-PT: Incluída no email enviado aos candidatos aceites
+      sv: Ingår i e-postmeddelandet till antagna sökande
+  carousel:
+    weeks:
+      en: Show events up to this many weeks from now
+      de: Veranstaltungen bis zu dieser Anzahl von Wochen ab jetzt anzeigen
+      es: Mostrar los eventos de hasta este número de semanas a partir de hoy
+      fr: Afficher les événements jusqu'à ce nombre de semaines à partir de maintenant
+      pt-PT: Mostrar eventos até este número de semanas a partir de hoje
+      sv: Visa evenemang upp till så här många veckor framåt
+  discount_code:
+    description:
+      en: Private description, visible only to admins
+      de: Private Beschreibung, nur für Administratoren sichtbar
+      es: Descripción privada, visible solo para los administradores
+      fr: Description privée, visible uniquement par les administrateurs
+      pt-PT: Descrição privada, visível apenas para administradores
+      sv: Privat beskrivning, synlig endast för administratörer
+    maximum_uses:
+      en: The maximum number of times this code can be used. Leave blank for unlimited uses
+      de: Wie oft dieser Code höchstens verwendet werden kann. Leer lassen für unbegrenzte Verwendungen
+      es: El número máximo de veces que se puede usar este código. Déjalo en blanco para usos ilimitados
+      fr: Le nombre maximal de fois où ce code peut être utilisé. Laissez vide pour un nombre d'utilisations illimité
+      pt-PT: O número máximo de vezes que este código pode ser utilizado. Deixe em branco para utilizações ilimitadas
+      sv: Det högsta antal gånger som koden kan användas. Lämna tomt för obegränsad användning
+    percentage_discount:
+      en: The percentage discount to apply to the order e.g. 50 for 50%
+      de: Der prozentuale Rabatt auf die Bestellung, z. B. 50 für 50 %
+      es: El porcentaje de descuento que se aplica al pedido, p. ej. 50 para un 50 %
+      fr: Le pourcentage de réduction à appliquer à la commande, par ex. 50 pour 50 %
+      pt-PT: A percentagem de desconto a aplicar à encomenda, p. ex. 50 para 50%
+      sv: Procentrabatten som ges på beställningen, t.ex. 50 för 50 %
+    fixed_discount_amount:
+      en: The fixed discount to apply to the order e.g. 10 for £10
+      de: Der feste Rabatt auf die Bestellung, z. B. 10 für 10 £
+      es: El descuento fijo que se aplica al pedido, p. ej. 10 para 10 £
+      fr: La réduction fixe à appliquer à la commande, par ex. 10 pour 10 £
+      pt-PT: O desconto fixo a aplicar à encomenda, p. ex. 10 para 10 £
+      sv: Den fasta rabatten som ges på beställningen, t.ex. 10 för 10 £
+    filter:
+      en: Only apply the discount to ticket types where the name contains this term/these terms. Use commas to separate multiple terms
+      de: Den Rabatt nur auf Tickettypen anwenden, deren Name diesen Begriff bzw. diese Begriffe enthält. Mehrere Begriffe mit Kommas trennen
+      es: Aplicar el descuento solo a los tipos de entrada cuyo nombre contenga este término o estos términos. Separa varios términos con comas
+      fr: Applique la réduction uniquement aux types de billet dont le nom contient ce ou ces termes. Séparez plusieurs termes par des virgules
+      pt-PT: Aplicar o desconto apenas aos tipos de bilhete cujo nome contenha este termo ou estes termos. Utilize vírgulas para separar vários termos
+      sv: Ge bara rabatt på biljettyper vars namn innehåller dessa ord. Separera flera ord med kommatecken
+  event:
+    slug:
+      en: Lowercase letters, numbers and dashes only (no spaces)
+      de: Nur Kleinbuchstaben, Zahlen und Bindestriche (keine Leerzeichen)
+      es: Solo letras minúsculas, números y guiones (sin espacios)
+      fr: Lettres minuscules, chiffres et tirets uniquement (pas d'espaces)
+      pt-PT: Apenas letras minúsculas, números e hífenes (sem espaços)
+      sv: Bara små bokstäver, siffror och bindestreck (inga mellanslag)
+    image:
+      en: At least 992px wide, and more wide than high. Use JPEG for best results (will be converted to JPEG if necessary)
+      de: Mindestens 992 px breit und breiter als hoch. Am besten JPEG verwenden (wird bei Bedarf in JPEG umgewandelt)
+      es: Al menos 992 px de ancho, y más ancha que alta. Usa JPEG para obtener mejores resultados (se convertirá a JPEG si es necesario)
+      fr: Au moins 992 px de large, et plus large que haute. Utilisez le format JPEG pour de meilleurs résultats (converti en JPEG si nécessaire)
+      pt-PT: Pelo menos 992px de largura, e mais larga do que alta. Utilize JPEG para melhores resultados (será convertida para JPEG, se necessário)
+      sv: Minst 992 px bred och bredare än den är hög. Använd helst JPEG (konverteras till JPEG vid behov)
+    start_time:
+      en: in &hellip; (your profile's time zone)
+      de: in &hellip; (Zeitzone Ihres Profils)
+      es: en &hellip; (la zona horaria de tu perfil)
+      fr: en &hellip; (fuseau horaire de votre profil)
+      pt-PT: no fuso horário do seu perfil &hellip;
+      sv: i &hellip; (din profils tidszon)
+    end_time:
+      en: in &hellip; (your profile's time zone)
+      de: in &hellip; (Zeitzone Ihres Profils)
+      es: en &hellip; (la zona horaria de tu perfil)
+      fr: en &hellip; (fuseau horaire de votre profil)
+      pt-PT: no fuso horário do seu perfil &hellip;
+      sv: i &hellip; (din profils tidszon)
+    add_a_donation_to:
+      en: Text to display beside the 'Add a donation' field (leave blank to use organisation default)
+      de: Text, der neben dem Feld „Spende hinzufügen“ angezeigt wird (leer lassen, um den Standard der Organisation zu verwenden)
+      es: Texto que se mostrará junto al campo «Añadir una donación» (déjalo en blanco para usar el de la organización)
+      fr: Texte à afficher à côté du champ « Ajouter un don » (laissez vide pour utiliser le texte par défaut de l'organisation)
+      pt-PT: Texto a apresentar junto ao campo «Adicionar um donativo» (deixe em branco para utilizar o predefinido da organização)
+      sv: Text som visas bredvid fältet ”Lägg till en donation” (lämna tomt för att använda organisationens standard)
+    location:
+      en: Determines what time zone to display the event in. Make sure the country is part of the location
+      de: Bestimmt, in welcher Zeitzone die Veranstaltung angezeigt wird. Stellen Sie sicher, dass das Land Teil des Ortes ist
+      es: Determina en qué zona horaria se muestra el evento. Asegúrate de que el país forme parte de la ubicación
+      fr: Détermine le fuseau horaire d'affichage de l'événement. Assurez-vous que le pays fait partie du lieu
+      pt-PT: Determina o fuso horário em que o evento é apresentado. Certifique-se de que o país faz parte da localização
+      sv: Avgör vilken tidszon evenemanget visas i. Se till att landet ingår i platsen
+    oc_slug:
+      en: Event slug for taking payments via Open Collective
+      de: Veranstaltungs-Slug für Zahlungen über Open Collective
+      es: Slug del evento para recibir pagos a través de Open Collective
+      fr: Identifiant d'événement pour recevoir des paiements via Open Collective
+      pt-PT: Slug do evento para receber pagamentos através do OpenCollective
+      sv: Evenemangets slug för betalningar via Open Collective
+    donation_text:
+      en: Text to display below the 'Add a donation' field  (leave blank to use organisation default)
+      de: Text, der unter dem Feld „Spende hinzufügen“ angezeigt wird (leer lassen, um den Standard der Organisation zu verwenden)
+      es: Texto que se mostrará bajo el campo «Añadir una donación» (déjalo en blanco para usar el de la organización)
+      fr: Texte à afficher sous le champ « Ajouter un don » (laissez vide pour utiliser le texte par défaut de l'organisation)
+      pt-PT: Texto a apresentar abaixo do campo «Adicionar um donativo» (deixe em branco para utilizar o predefinido da organização)
+      sv: Text som visas under fältet ”Lägg till en donation” (lämna tomt för att använda organisationens standard)
+    carousel_text:
+      en: Text to show on event listings or when hovering over the event in a carousel
+      de: Text, der in Veranstaltungslisten oder beim Überfahren der Veranstaltung in einem Karussell angezeigt wird
+      es: Texto que se mostrará en los listados de eventos o al pasar el cursor sobre el evento en un carrusel
+      fr: Texte à afficher dans les listes d'événements ou au survol de l'événement dans un carrousel
+      pt-PT: Texto a mostrar nas listagens de eventos ou ao passar o rato sobre o evento num carrossel
+      sv: Text som visas i evenemangslistor eller när man pekar på evenemanget i en karusell
+    page_image:
+      en: Shown on the event page in place of the image above, which listings and carousels keep showing. At least 992px wide, and more wide than high
+      de: Wird auf der Veranstaltungsseite anstelle des Bildes oben angezeigt, das in Listen und Karussells weiterhin erscheint. Mindestens 992 px breit und breiter als hoch
+      es: Se muestra en la página del evento en lugar de la imagen de arriba, que los listados y carruseles siguen mostrando. Al menos 992 px de ancho, y más ancha que alta
+      fr: Affichée sur la page de l'événement à la place de l'image ci-dessus, que les listes et les carrousels continuent d'afficher. Au moins 992 px de large, et plus large que haute
+      pt-PT: Apresentada na página do evento em vez da imagem acima, que as listagens e os carrosséis continuam a mostrar. Pelo menos 992px de largura, e mais larga do que alta
+      sv: Visas på evenemangssidan i stället för bilden ovan, som listor och karuseller fortsätter visa. Minst 992 px bred och bredare än den är hög
+    select_tickets_title:
+      en: 'Title of the Select Tickets panel (default: Select tickets)'
+      de: 'Titel des Bereichs „Tickets auswählen“ (Standard: Tickets auswählen)'
+      es: 'Título del panel Seleccionar entradas (por defecto: Seleccionar entradas)'
+      fr: 'Titre du panneau de sélection des billets (par défaut : Sélectionner des billets)'
+      pt-PT: 'Título do painel Selecionar bilhetes (predefinido: Selecionar bilhetes)'
+      sv: 'Rubrik för panelen Välj biljetter (standard: Välj biljetter)'
+    select_tickets_intro:
+      en: Text to show at the top of the Select Tickets panel
+      de: Text oben im Bereich „Tickets auswählen“
+      es: Texto que se mostrará en la parte superior del panel Seleccionar entradas
+      fr: Texte à afficher en haut du panneau de sélection des billets
+      pt-PT: Texto a mostrar no topo do painel Selecionar bilhetes
+      sv: Text som visas högst upp i panelen Välj biljetter
+    select_tickets_outro:
+      en: Text to show at the bottom of the Select Tickets panel
+      de: Text unten im Bereich „Tickets auswählen“
+      es: Texto que se mostrará en la parte inferior del panel Seleccionar entradas
+      fr: Texte à afficher en bas du panneau de sélection des billets
+      pt-PT: Texto a mostrar no fim do painel Selecionar bilhetes
+      sv: Text som visas längst ner i panelen Välj biljetter
+    rsvp_button_text:
+      en: Title of the RSVP button for free tickets
+      de: Titel der Zusage-Schaltfläche für kostenlose Tickets
+      es: Título del botón de confirmar asistencia para entradas gratuitas
+      fr: Titre du bouton de confirmation de présence pour les billets gratuits
+      pt-PT: Título do botão de confirmação de presença para bilhetes gratuitos
+      sv: Rubrik för anmälningsknappen för gratisbiljetter
+    thank_you_text:
+      en: Shown on the thank you page after a successful booking
+      de: Wird nach einer erfolgreichen Buchung auf der Dankesseite angezeigt
+      es: Se muestra en la página de agradecimiento tras una reserva correcta
+      fr: Affiché sur la page de remerciement après une réservation réussie
+      pt-PT: Apresentado na página de agradecimento após uma reserva bem-sucedida
+      sv: Visas på tacksidan efter en lyckad bokning
+    ask_hear_about:
+      en: Ask people how they heard about the event on the order form
+      de: Personen im Bestellformular fragen, wie sie von der Veranstaltung erfahren haben
+      es: Preguntar a las personas en el formulario del pedido cómo han conocido el evento
+      fr: Demander aux personnes, dans le formulaire de commande, comment elles ont entendu parler de l'événement
+      pt-PT: Perguntar às pessoas, no formulário de encomenda, como souberam do evento
+      sv: Fråga folk i beställningsformuläret hur de hörde talas om evenemanget
+    suggested_donation:
+      en: If this is blank, the donation field will not be shown
+      de: Wenn dies leer ist, wird das Spendenfeld nicht angezeigt
+      es: Si está en blanco, no se mostrará el campo de donación
+      fr: Si ce champ est vide, le champ de don ne sera pas affiché
+      pt-PT: Se estiver em branco, o campo de donativo não será apresentado
+      sv: Om detta är tomt visas inte donationsfältet
+    extra_info_for_ticket_email:
+      en: This is the place to enter Zoom links, directions to the venue, etc.
+      de: Hier können Sie Zoom-Links, Wegbeschreibungen zum Veranstaltungsort usw. eintragen.
+      es: Aquí puedes poner enlaces de Zoom, indicaciones para llegar al lugar, etc.
+      fr: C'est ici qu'il faut saisir les liens Zoom, l'itinéraire pour se rendre sur place, etc.
+      pt-PT: Este é o local para introduzir ligações do Zoom, indicações para chegar ao local, etc.
+      sv: Här skriver du Zoom-länkar, vägbeskrivning till lokalen och liknande.
+    extra_info_for_recording_email:
+      en: This is the place to enter the link to the recording.
+      de: Hier können Sie den Link zur Aufzeichnung eintragen.
+      es: Aquí puedes poner el enlace a la grabación.
+      fr: C'est ici qu'il faut saisir le lien vers l'enregistrement.
+      pt-PT: Este é o local para introduzir a ligação para a gravação.
+      sv: Här skriver du länken till inspelningen.
+    featured:
+      en: Feature the event in a carousel on the organisation's events page
+      de: Die Veranstaltung in einem Karussell auf der Veranstaltungsseite der Organisation hervorheben
+      es: Destacar el evento en un carrusel de la página de eventos de la organización
+      fr: Mettre l'événement en avant dans un carrousel sur la page des événements de l'organisation
+      pt-PT: Destacar o evento num carrossel na página de eventos da organização
+      sv: Lyft fram evenemanget i en karusell på organisationens evenemangssida
+    secret:
+      en: Hide the event from all public listings
+      de: Die Veranstaltung in allen öffentlichen Listen ausblenden
+      es: Ocultar el evento de todos los listados públicos
+      fr: Masquer l'événement de toutes les listes publiques
+      pt-PT: Ocultar o evento de todas as listagens públicas
+      sv: Dölj evenemanget från alla offentliga listor
+    locked:
+      en: Make the event visible to admins only
+      de: Die Veranstaltung nur für Administratoren sichtbar machen
+      es: Hacer el evento visible solo para los administradores
+      fr: Rendre l'événement visible uniquement par les administrateurs
+      pt-PT: Tornar o evento visível apenas para administradores
+      sv: Gör evenemanget synligt bara för administratörer
+    hide_discussion:
+      en: Hide the private discussion for attendees and facilitators
+      de: Die private Diskussion für Teilnehmende und Facilitators ausblenden
+      es: Ocultar el debate privado para asistentes y facilitadores
+      fr: Masquer la discussion privée pour les participants et les animateurs
+      pt-PT: Ocultar a discussão privada para participantes e facilitadores
+      sv: Dölj den privata diskussionen för deltagare och facilitatorer
+    hide_from_carousels:
+      en: Hide the event from carousels
+      de: Die Veranstaltung in Karussells ausblenden
+      es: Ocultar el evento de los carruseles
+      fr: Masquer l'événement des carrousels
+      pt-PT: Ocultar o evento dos carrosséis
+      sv: Dölj evenemanget från karuseller
+    show_emails:
+      en: Allow all event admins to view attendee emails (by default, only organisation admins and event managers see them)
+      de: Allen Veranstaltungsadministratoren erlauben, die E-Mail-Adressen der Teilnehmenden einzusehen (standardmäßig sehen sie nur Administratoren der Organisation und Veranstaltungsmanager)
+      es: Permitir que todos los administradores del evento vean los emails de las personas asistentes (por defecto, solo los ven los administradores de la organización y los gestores del evento)
+      fr: Autoriser tous les administrateurs de l'événement à voir les e-mails des participants (par défaut, seuls les administrateurs de l'organisation et les gestionnaires de l'événement les voient)
+      pt-PT: Permitir que todos os administradores do evento vejam os emails dos participantes (por predefinição, apenas os administradores da organização e os gestores do evento os veem)
+      sv: Låt alla evenemangsadministratörer se deltagarnas e-postadresser (som standard ser bara organisationens administratörer och evenemangsansvariga dem)
+    opt_in_organisation:
+      en: Allow people to opt in to receive emails from host organisation(s)
+      de: Personen erlauben, E-Mails der gastgebenden Organisation(en) zu erhalten
+      es: Permitir que las personas se suscriban para recibir correos de las organizaciones anfitrionas
+      fr: Permettre aux personnes de s'abonner pour recevoir les e-mails de la ou des organisations hôtes
+      pt-PT: Permitir que as pessoas subscrevam a receção de emails da(s) organização(ões) anfitriã(s)
+      sv: Låt folk välja att få e-post från värdorganisationerna
+    opt_in_facilitator:
+      en: Allow people to opt in to receive emails from any facilitators' personal lists
+      de: Personen erlauben, E-Mails aus den persönlichen Listen von Facilitators zu erhalten
+      es: Permitir que las personas se suscriban para recibir correos de las listas personales de cualquier facilitador
+      fr: Permettre aux personnes de s'abonner pour recevoir les e-mails des listes personnelles de n'importe quel animateur
+      pt-PT: Permitir que as pessoas subscrevam a receção de emails das listas pessoais de qualquer facilitador
+      sv: Låt folk välja att få e-post från facilitatorers personliga listor
+    monthly_donors_only:
+      en: Only allow people making a monthly donation to the organisation to purchase tickets
+      de: Den Ticketkauf nur Personen erlauben, die der Organisation monatlich spenden
+      es: Permitir comprar entradas solo a las personas que hagan una donación mensual a la organización
+      fr: Réserver l'achat de billets aux personnes qui font un don mensuel à l'organisation
+      pt-PT: Permitir a compra de bilhetes apenas a pessoas que façam um donativo mensal à organização
+      sv: Låt bara personer som ger en månadsdonation till organisationen köpa biljetter
+    no_discounts:
+      en: Don't apply usual discounts for the organisation's monthly donors
+      de: Die üblichen Rabatte für monatliche Spendende der Organisation nicht anwenden
+      es: No aplicar los descuentos habituales para los donantes mensuales de la organización
+      fr: Ne pas appliquer les réductions habituelles pour les donateurs mensuels de l'organisation
+      pt-PT: Não aplicar os descontos habituais para os dadores mensais da organização
+      sv: Använd inte de vanliga rabatterna för organisationens månadsgivare
+    redirect_url:
+      en: Optional http(s) URL. By default people will be shown a thank you page on Dandelion.
+      de: Optionale http(s)-URL. Standardmäßig wird den Personen eine Dankesseite auf Dandelion angezeigt.
+      es: URL http(s) opcional. Por defecto, se mostrará a las personas una página de agradecimiento en Dandelion.
+      fr: URL http(s) facultative. Par défaut, une page de remerciement sur Dandelion est affichée.
+      pt-PT: URL http(s) opcional. Por predefinição, será apresentada às pessoas uma página de agradecimento no Dandelion.
+      sv: Valfri http(s)-adress. Som standard visas en tacksida på Dandelion.
+    purchase_url:
+      en: URL where people can buy tickets (if you're not selling tickets on Dandelion)
+      de: URL, unter der Personen Tickets kaufen können (wenn Sie keine Tickets über Dandelion verkaufen)
+      es: URL donde las personas pueden comprar entradas (si no vendes entradas en Dandelion)
+      fr: URL où les personnes peuvent acheter des billets (si vous ne vendez pas de billets sur Dandelion)
+      pt-PT: URL onde as pessoas podem comprar bilhetes (se não estiver a vender bilhetes no Dandelion)
+      sv: Webbadress där folk kan köpa biljetter (om du inte säljer biljetter på Dandelion)
+    capacity:
+      en: Caps the total number of places across all ticket types. Each ticket type can take up a different number of places. Optional
+      de: Begrenzt die Gesamtzahl der Plätze über alle Tickettypen hinweg. Jeder Tickettyp kann eine unterschiedliche Anzahl von Plätzen belegen. Optional
+      es: Limita el número total de plazas entre todos los tipos de entrada. Cada tipo de entrada puede ocupar un número distinto de plazas. Opcional
+      fr: Limite le nombre total de places, tous types de billets confondus. Chaque type de billet peut occuper un nombre de places différent. Facultatif
+      pt-PT: Limita o número total de lugares em todos os tipos de bilhete. Cada tipo de bilhete pode ocupar um número diferente de lugares. Opcional
+      sv: Begränsar det totala antalet platser för alla biljettyper. Varje biljettyp kan ta upp olika många platser. Valfritt
+    send_order_notifications:
+      en: Send email notifications of orders and waitlist registrations to event facilitators
+      de: E-Mail-Benachrichtigungen über Bestellungen und Wartelisteneinträge an die Facilitators der Veranstaltung senden
+      es: Enviar notificaciones por correo de pedidos y registros en la lista de espera a los facilitadores del evento
+      fr: Envoyer aux animateurs de l'événement des notifications par e-mail pour les commandes et les inscriptions sur liste d'attente
+      pt-PT: Enviar notificações por email de encomendas e inscrições na lista de espera aos facilitadores do evento
+      sv: Skicka e-postaviseringar om beställningar och registreringar på väntelistan till evenemangets facilitatorer
+    reminder_hours_before:
+      en: Number of hours before the event to send the reminder email. Leave blank to skip the reminder.
+      de: Anzahl der Stunden vor der Veranstaltung, zu denen die Erinnerungs-E-Mail gesendet wird. Leer lassen, um keine Erinnerung zu senden.
+      es: Número de horas antes del evento para enviar el correo de recordatorio. Déjalo en blanco para no enviar recordatorio.
+      fr: Nombre d'heures avant l'événement pour envoyer l'e-mail de rappel. Laissez vide pour ne pas envoyer de rappel.
+      pt-PT: Número de horas antes do evento para enviar o email de lembrete. Deixe em branco para não enviar lembrete.
+      sv: Antal timmar före evenemanget som påminnelsemejlet skickas. Lämna tomt för att hoppa över påminnelsen.
+    stripe_revenue_adjustment:
+      en: Positive or negative adjustment to the revenue reported by Stripe, e.g. +20 or -10
+      de: Positive oder negative Anpassung der von Stripe gemeldeten Einnahmen, z. B. +20 oder -10
+      es: Ajuste positivo o negativo de los ingresos que indica Stripe, p. ej. +20 o -10
+      fr: Ajustement positif ou négatif des revenus indiqués par Stripe, par exemple +20 ou -10
+      pt-PT: Ajuste positivo ou negativo à receita comunicada pelo Stripe, por exemplo +20 ou -10
+      sv: Positiv eller negativ justering av intäkterna som Stripe rapporterar, t.ex. +20 eller -10
+    enable_resales:
+      en: Allow ticketholders to resell tickets via the event when it, or their ticket type or group, sells out
+      de: Ticketinhabern erlauben, Tickets über die Veranstaltung weiterzuverkaufen, wenn diese oder ihr Tickettyp bzw. ihre Gruppe ausverkauft ist
+      es: Permitir que los titulares de entradas las revendan a través del evento cuando este, su tipo de entrada o su grupo se agote
+      fr: Permettre aux détenteurs de billets de revendre leurs billets via l'événement lorsque celui-ci, leur type de billet ou leur groupe est complet
+      pt-PT: Permitir que os titulares de bilhete revendam bilhetes através do evento quando este, ou o seu tipo de bilhete ou grupo, esgotar
+      sv: Låt biljettinnehavare sälja vidare biljetter via evenemanget när det, eller deras biljettyp eller grupp, blir slutsålt
+    hide_few_left:
+      en: Hide the 'few tickets left' labels at checkout when tickets are running low
+      de: Die Hinweise „Nur noch wenige Tickets“ an der Kasse ausblenden, wenn die Tickets knapp werden
+      es: Ocultar las etiquetas de «quedan pocas entradas» al pagar cuando las entradas se están agotando
+      fr: Masquer les étiquettes « il reste peu de billets » au moment du paiement lorsqu'il reste peu de billets
+      pt-PT: Ocultar as etiquetas de «poucos bilhetes disponíveis» no checkout quando os bilhetes estão a esgotar
+      sv: Dölj etiketten ”få biljetter kvar” i kassan när biljetterna håller på att ta slut
+    hide_organisation_footer:
+      en: Hide the organisation footer in the event confirmation email
+      de: Die Fußzeile der Organisation in der Bestätigungs-E-Mail der Veranstaltung ausblenden
+      es: Ocultar el pie de la organización en el correo de confirmación del evento
+      fr: Masquer le pied de page de l'organisation dans l'e-mail de confirmation de l'événement
+      pt-PT: Ocultar o rodapé da organização no email de confirmação do evento
+      sv: Dölj organisationens sidfot i evenemangets bekräftelsemejl
+    no_tickets_pdf:
+      en: Skip the PDF attachment in the confirmation email
+      de: Den PDF-Anhang in der Bestätigungs-E-Mail weglassen
+      es: Omitir el PDF adjunto en el correo de confirmación
+      fr: Ne pas joindre le PDF à l'e-mail de confirmation
+      pt-PT: Omitir o PDF em anexo no email de confirmação
+      sv: Hoppa över PDF-bilagan i bekräftelsemejlet
+    send_ticketholder_confirmation:
+      en: When someone provides a ticketholder email on the order confirmation page, also email that person the order confirmation
+      de: Wenn jemand auf der Bestellbestätigungsseite die E-Mail-Adresse eines Ticketinhabers angibt, auch an diese Person die Bestellbestätigung senden
+      es: Cuando alguien indique el email de un titular de entrada en la página de confirmación del pedido, enviar también la confirmación del pedido a esa persona
+      fr: Lorsqu'une personne indique l'e-mail d'un détenteur de billet sur la page de confirmation de commande, envoyer aussi la confirmation de commande à cette personne
+      pt-PT: Quando alguém indica o email de um titular de bilhete na página de confirmação da encomenda, enviar também a essa pessoa a confirmação da encomenda
+      sv: När någon anger en biljettinnehavares e-postadress på sidan med beställningsbekräftelsen, skicka även beställningsbekräftelsen till den personen
+    tax_rate_id:
+      en: Stripe tax rate ID to apply to ticket purchases
+      de: Stripe-Steuersatz-ID, die auf Ticketkäufe angewendet wird
+      es: ID del tipo impositivo de Stripe que se aplicará a las compras de entradas
+      fr: ID du taux de taxe Stripe à appliquer aux achats de billets
+      pt-PT: ID da taxa de imposto do Stripe a aplicar às compras de bilhetes
+      sv: Stripe-skattesats-ID att tillämpa på biljettköp
+    gocardless_instalment_count:
+      en: Split the ticket price into this many monthly Direct Debit payments (2–24). Shown at checkout for GBP and EUR events. Tickets are emailed when the mandate and payment schedule are set up. Leave blank to hide this option.
+      de: Den Ticketpreis in so viele monatliche Lastschriftzahlungen aufteilen (2–24). Wird an der Kasse für Veranstaltungen in GBP und EUR angezeigt. Tickets werden per E-Mail gesendet, sobald Mandat und Zahlungsplan eingerichtet sind. Leer lassen, um diese Option auszublenden.
+      es: Divide el precio de la entrada en este número de pagos mensuales por domiciliación (2–24). Se muestra al pagar en eventos en GBP y EUR. Las entradas se envían por correo cuando se configuran el mandato y el calendario de pagos. Déjalo en blanco para ocultar esta opción.
+      fr: Répartir le prix du billet en ce nombre de prélèvements mensuels (2 à 24). Affiché au moment du paiement pour les événements en GBP et en EUR. Les billets sont envoyés par e-mail une fois le mandat et l'échéancier de paiement mis en place. Laissez vide pour masquer cette option.
+      pt-PT: Dividir o preço do bilhete neste número de pagamentos mensais por débito direto (2–24). Apresentado no checkout para eventos em GBP e EUR. Os bilhetes são enviados por email quando o mandato e o plano de pagamentos estiverem configurados. Deixe em branco para ocultar esta opção.
+      sv: Dela upp biljettpriset i så här många månatliga autogirobetalningar (2–24). Visas i kassan för evenemang i GBP och EUR. Biljetterna mejlas när mandatet och betalningsschemat är uppsatta. Lämna tomt för att dölja det här alternativet.
+    hide_unavailable_tickets:
+      en: Hide tickets that have sold out or where sales have ended
+      de: Tickets ausblenden, die ausverkauft sind oder deren Verkauf beendet ist
+      es: Ocultar las entradas agotadas o cuya venta ha terminado
+      fr: Masquer les billets épuisés ou dont la vente est terminée
+      pt-PT: Ocultar bilhetes esgotados ou cujas vendas terminaram
+      sv: Dölj biljetter som är slutsålda eller vars försäljning har avslutats
+    match_phrase:
+      en: Create a dropdown on the event page with future events containing this term
+      de: Ein Dropdown auf der Veranstaltungsseite mit künftigen Veranstaltungen erstellen, die diesen Begriff enthalten
+      es: Crear en la página del evento un desplegable con los eventos futuros que contengan este término
+      fr: Créer sur la page de l'événement un menu déroulant avec les événements à venir contenant ce terme
+      pt-PT: Criar um menu pendente na página do evento com os eventos futuros que contenham este termo
+      sv: Skapa en rullgardinsmeny på evenemangssidan med kommande evenemang som innehåller den här termen
+    blank_price_for_free_tickets:
+      en: Show a blank price for free tickets instead of zero
+      de: Für kostenlose Tickets einen leeren Preis statt null anzeigen
+      es: Mostrar un precio en blanco para las entradas gratuitas en lugar de cero
+      fr: Afficher un prix vide pour les billets gratuits au lieu de zéro
+      pt-PT: Mostrar um preço em branco para bilhetes gratuitos em vez de zero
+      sv: Visa tomt pris för gratisbiljetter i stället för noll
+    theme_color:
+      en: Theme color for the event page
+      de: Designfarbe für die Veranstaltungsseite
+      es: Color del tema para la página del evento
+      fr: Couleur du thème pour la page de l'événement
+      pt-PT: Cor do tema para a página do evento
+      sv: Temafärg för evenemangssidan
+    hide_waitlist:
+      en: Don't show a waitlist when the event is sold out
+      de: Keine Warteliste anzeigen, wenn die Veranstaltung ausverkauft ist
+      es: No mostrar una lista de espera cuando el evento esté agotado
+      fr: Ne pas afficher de liste d'attente lorsque l'événement est complet
+      pt-PT: Não mostrar uma lista de espera quando o evento está esgotado
+      sv: Visa inte någon väntelista när evenemanget är slutsålt
+    allow_ticket_type_waitlists:
+      en: Allow people to join waitlists for each ticket type, once the ticket type is sold out
+      de: Personen erlauben, sich für jeden Tickettyp auf eine Warteliste zu setzen, sobald dieser ausverkauft ist
+      es: Permitir que las personas se apunten a listas de espera por tipo de entrada, cuando el tipo de entrada esté agotado
+      fr: Permettre aux personnes de s'inscrire sur la liste d'attente de chaque type de billet, une fois ce type de billet épuisé
+      pt-PT: Permitir que as pessoas se inscrevam em listas de espera para cada tipo de bilhete, depois de o tipo de bilhete esgotar
+      sv: Låt folk ställa sig på väntelistor för varje biljettyp när biljettypen är slutsåld
+    no_sales_after_end_time:
+      en: Prevent ticket sales after the event end time, regardless of individual ticket type settings
+      de: Ticketverkauf nach Ende der Veranstaltung verhindern, unabhängig von den Einstellungen einzelner Tickettypen
+      es: Impedir la venta de entradas después de la hora de fin del evento, sea cual sea la configuración de cada tipo de entrada
+      fr: Empêcher la vente de billets après l'heure de fin de l'événement, quels que soient les paramètres de chaque type de billet
+      pt-PT: Impedir a venda de bilhetes após a hora de fim do evento, independentemente das definições de cada tipo de bilhete
+      sv: Förhindra biljettförsäljning efter evenemangets sluttid, oavsett inställningarna för enskilda biljettyper
+    always_show_full_ticket_form:
+      en: Always show the full ticket form, even if there is only one free ticket type
+      de: Immer das vollständige Ticketformular anzeigen, auch wenn es nur einen kostenlosen Tickettyp gibt
+      es: Mostrar siempre el formulario completo de entradas, aunque solo haya un tipo de entrada gratuita
+      fr: Toujours afficher le formulaire de billet complet, même s'il n'y a qu'un seul type de billet gratuit
+      pt-PT: Mostrar sempre o formulário de bilhete completo, mesmo que exista apenas um tipo de bilhete gratuito
+      sv: Visa alltid hela biljettformuläret, även om det bara finns en gratis biljettyp
+    show_after_start_time:
+      en: Keep showing the event in listings after the start time has passed
+      de: Die Veranstaltung nach Ablauf der Startzeit weiterhin in Listen anzeigen
+      es: Seguir mostrando el evento en los listados una vez pasada la hora de inicio
+      fr: Continuer à afficher l'événement dans les listes après l'heure de début
+      pt-PT: Continuar a mostrar o evento nas listagens depois de a hora de início ter passado
+      sv: Fortsätt visa evenemanget i listor efter att starttiden har passerat
+    evergreen:
+      en: Mark as evergreen/on-demand, with no dates or location
+      de: Als Dauerveranstaltung/On-Demand markieren, ohne Datum und Ort
+      es: Marcar como evento permanente/bajo demanda, sin fechas ni ubicación
+      fr: Marquer comme permanent/à la demande, sans dates ni lieu
+      pt-PT: Marcar como permanente/a pedido, sem datas nem localização
+      sv: Markera som återkommande/on demand, utan datum eller plats
+    terms_and_conditions_url:
+      en: Link to this event's terms and conditions of sale (leave blank to use organisation default)
+      de: Link zu den Verkaufsbedingungen dieser Veranstaltung (leer lassen, um den Standard der Organisation zu verwenden)
+      es: Enlace a los términos y condiciones de venta de este evento (déjalo en blanco para usar los de la organización)
+      fr: Lien vers les conditions générales de vente de cet événement (laissez vide pour utiliser celles de l'organisation par défaut)
+      pt-PT: Ligação para os termos e condições de venda deste evento (deixe em branco para utilizar o predefinido da organização)
+      sv: Länk till evenemangets försäljningsvillkor (lämna tomt för att använda organisationens standard)
+    terms_and_conditions:
+      en: Terms and conditions to display on the ticket purchase page (leave blank to use organisation default)
+      de: Geschäftsbedingungen, die auf der Ticketkaufseite angezeigt werden (leer lassen, um den Standard der Organisation zu verwenden)
+      es: Términos y condiciones que se mostrarán en la página de compra de entradas (déjalo en blanco para usar los de la organización)
+      fr: Conditions générales à afficher sur la page d'achat des billets (laissez vide pour utiliser celles de l'organisation par défaut)
+      pt-PT: Termos e condições a apresentar na página de compra de bilhetes (deixe em branco para utilizar o predefinido da organização)
+      sv: Villkor som visas på sidan för biljettköp (lämna tomt för att använda organisationens standard)
+    terms_and_conditions_check_box:
+      en: Require attendees to check a box to confirm they have read and agree to the terms and conditions (applies when event-level terms are set)
+      de: Teilnehmende müssen ein Kästchen ankreuzen, um zu bestätigen, dass sie die Geschäftsbedingungen gelesen haben und ihnen zustimmen (gilt, wenn Bedingungen auf Veranstaltungsebene festgelegt sind)
+      es: Exigir a las personas asistentes que marquen una casilla para confirmar que han leído y aceptan los términos y condiciones (se aplica cuando hay términos a nivel de evento)
+      fr: Demander aux participants de cocher une case pour confirmer qu'ils ont lu et accepté les conditions générales (s'applique lorsque des conditions propres à l'événement sont définies)
+      pt-PT: Exigir que os participantes assinalem uma caixa a confirmar que leram e aceitam os termos e condições (aplica-se quando estão definidos termos ao nível do evento)
+      sv: Kräv att deltagare kryssar i en ruta för att bekräfta att de har läst och godkänner villkoren (gäller när villkor har angetts för evenemanget)
+    ticket_email_title:
+      en: Custom subject line for the order confirmation email.
+      de: Eigener Betreff für die Bestellbestätigung.
+      es: Asunto personalizado para el correo de confirmación del pedido.
+      fr: Objet personnalisé pour l'e-mail de confirmation de commande.
+      pt-PT: Assunto personalizado para o email de confirmação da encomenda.
+      sv: Eget ämne för beställningsbekräftelsen.
+    ticket_email_greeting:
+      en: Custom greeting for the order confirmation email.
+      de: Eigene Begrüßung für die Bestellbestätigung.
+      es: Saludo personalizado para el correo de confirmación del pedido.
+      fr: Formule d'accueil personnalisée pour l'e-mail de confirmation de commande.
+      pt-PT: Saudação personalizada para o email de confirmação da encomenda.
+      sv: Egen hälsning i beställningsbekräftelsen.
+    recording_email_title:
+      en: Custom subject line for the order confirmation email for the recording of the event.
+      de: Eigener Betreff für die Bestellbestätigung für die Aufzeichnung der Veranstaltung.
+      es: Asunto personalizado para el correo de confirmación del pedido de la grabación del evento.
+      fr: Objet personnalisé pour l'e-mail de confirmation de commande pour l'enregistrement de l'événement.
+      pt-PT: Assunto personalizado do email de confirmação da encomenda para a gravação do evento.
+      sv: Eget ämne för beställningsbekräftelsen för evenemangets inspelning.
+    recording_email_greeting:
+      en: Custom greeting for the order confirmation email for the recording of the event.
+      de: Eigene Begrüßung für die Bestellbestätigung für die Aufzeichnung der Veranstaltung.
+      es: Saludo personalizado para el correo de confirmación del pedido de la grabación del evento.
+      fr: Formule d'accueil personnalisée pour l'e-mail de confirmation de commande pour l'enregistrement de l'événement.
+      pt-PT: Saudação personalizada do email de confirmação da encomenda para a gravação do evento.
+      sv: Egen hälsning i beställningsbekräftelsen för evenemangets inspelning.
+    reminder_email_title:
+      en: Custom subject line for the reminder email.
+      de: Eigener Betreff für die Erinnerungs-E-Mail.
+      es: Asunto personalizado para el correo de recordatorio.
+      fr: Objet personnalisé pour l'e-mail de rappel.
+      pt-PT: Assunto personalizado para o email de lembrete.
+      sv: Eget ämne för påminnelsemejlet.
+    reminder_email_body:
+      en: Custom body for the reminder email.
+      de: Eigener Text für die Erinnerungs-E-Mail.
+      es: Cuerpo personalizado para el correo de recordatorio.
+      fr: Corps personnalisé pour l'e-mail de rappel.
+      pt-PT: Corpo personalizado para o email de lembrete.
+      sv: Eget innehåll i påminnelsemejlet.
+    feedback_email_title:
+      en: Custom subject line for the feedback request email.
+      de: Eigener Betreff für die Feedback-Anfrage.
+      es: Asunto personalizado para el correo de solicitud de opiniones.
+      fr: Objet personnalisé pour l'e-mail de demande d'avis.
+      pt-PT: Assunto personalizado para o email de pedido de feedback.
+      sv: Eget ämne för feedbackförfrågan.
+    feedback_email_body:
+      en: Custom body for the feedback request email. If you want attendees to be able to leave feedback on Dandelion, include the magic tag <code>[feedback_url]</code>, which we replace with a real URL unique to each attendee.
+      de: Eigener Text für die Feedback-Anfrage. Wenn Teilnehmende Feedback auf Dandelion abgeben können sollen, fügen Sie den Magic Tag <code>[feedback_url]</code> ein, den wir durch eine echte, für jede teilnehmende Person eindeutige URL ersetzen.
+      es: Cuerpo personalizado para el correo de solicitud de opiniones. Si quieres que las personas asistentes puedan dejar sus opiniones en Dandelion, incluye la etiqueta mágica <code>[feedback_url]</code>, que sustituimos por una URL real única para cada asistente.
+      fr: Corps personnalisé pour l'e-mail de demande d'avis. Si vous souhaitez que les participants puissent laisser un avis sur Dandelion, incluez la balise magique <code>[feedback_url]</code>, que nous remplaçons par une véritable URL propre à chaque participant.
+      pt-PT: Corpo personalizado para o email de pedido de feedback. Se quiser que os participantes possam deixar feedback no Dandelion, inclua a etiqueta mágica <code>[feedback_url]</code>, que substituímos por um URL real, único para cada participante.
+      sv: Eget innehåll i feedbackförfrågan. Om du vill att deltagare ska kunna lämna feedback på Dandelion, lägg till den magiska taggen <code>[feedback_url]</code>, som vi ersätter med en riktig webbadress som är unik för varje deltagare.
+    facebook_pixel_id:
+      en: Your Facebook Pixel ID for tracking sales
+      de: Ihre Facebook-Pixel-ID zur Erfassung von Verkäufen
+      es: Tu ID del píxel de Facebook para el seguimiento de ventas
+      fr: L'ID de votre pixel Facebook pour le suivi des ventes
+      pt-PT: O seu ID do Facebook Pixel para acompanhar as vendas
+      sv: Ditt Facebook Pixel-ID för spårning av försäljning
+    google_ads_conversion_id:
+      en: From Google Ads tag setup (digits only, or AW-1234567890). Required with the conversion label.
+      de: Aus der Einrichtung des Google-Ads-Tags (nur Ziffern oder AW-1234567890). Erforderlich zusammen mit dem Conversion-Label.
+      es: De la configuración de la etiqueta de Google Ads (solo dígitos, o AW-1234567890). Obligatorio con la etiqueta de conversión.
+      fr: Dans la configuration de la balise Google Ads (chiffres uniquement, ou AW-1234567890). Obligatoire avec le libellé de conversion.
+      pt-PT: Da configuração da etiqueta do Google Ads (apenas algarismos, ou AW-1234567890). Obrigatório com a etiqueta de conversão.
+      sv: Från konfigurationen av Google Ads-taggen (bara siffror, eller AW-1234567890). Krävs tillsammans med konverteringsetiketten.
+    google_ads_conversion_label:
+      en: From Google Ads tag setup (not always the same as the conversion name). Required with the conversion ID.
+      de: Aus der Einrichtung des Google-Ads-Tags (nicht immer identisch mit dem Namen der Conversion). Erforderlich zusammen mit der Conversion-ID.
+      es: De la configuración de la etiqueta de Google Ads (no siempre coincide con el nombre de la conversión). Obligatoria con el ID de conversión.
+      fr: Dans la configuration de la balise Google Ads (pas toujours identique au nom de la conversion). Obligatoire avec l'ID de conversion.
+      pt-PT: Da configuração da etiqueta do Google Ads (nem sempre é igual ao nome da conversão). Obrigatória com o ID de conversão.
+      sv: Från konfigurationen av Google Ads-taggen (inte alltid samma som konverteringens namn). Krävs tillsammans med konverterings-ID:t.
+    google_ads_enhanced_conversions:
+      en: Send hashed email and phone with the purchase so Google can match conversions more accurately
+      de: Gehashte E-Mail-Adresse und Telefonnummer mit dem Kauf senden, damit Google Conversions genauer zuordnen kann
+      es: Envía el email y el teléfono con hash junto con la compra para que Google pueda asociar las conversiones con más precisión
+      fr: Envoyer l'e-mail et le téléphone hachés avec l'achat pour que Google puisse faire correspondre les conversions plus précisément
+      pt-PT: Enviar o email e o telemóvel com hash juntamente com a compra, para que o Google possa associar as conversões com maior precisão
+      sv: Skicka hashad e-postadress och telefonnummer med köpet så att Google kan matcha konverteringar mer exakt
+  gathering:
+    slug:
+      en: Lowercase letters, numbers and dashes only (no spaces)
+      de: Nur Kleinbuchstaben, Zahlen und Bindestriche (keine Leerzeichen)
+      es: Solo letras minúsculas, números y guiones (sin espacios)
+      fr: Lettres minuscules, chiffres et tirets uniquement (pas d'espaces)
+      pt-PT: Apenas letras minúsculas, números e hífenes (sem espaços)
+      sv: Bara små bokstäver, siffror och bindestreck (inga mellanslag)
+    application_questions:
+      en: Questions to ask applicants. One question per line.
+      de: Fragen an Bewerbende. Eine Frage pro Zeile.
+      es: Preguntas para quienes soliciten unirse. Una pregunta por línea.
+      fr: Questions à poser aux candidats. Une question par ligne.
+      pt-PT: Perguntas a fazer aos candidatos. Uma pergunta por linha.
+      sv: Frågor att ställa till sökande. En fråga per rad.
+    joining_questions:
+      en: Questions to ask people joining the gathering. One question per line.
+      de: Fragen an Personen, die der Zusammenkunft beitreten. Eine Frage pro Zeile.
+      es: Preguntas para quienes se unan al encuentro. Una pregunta por línea.
+      fr: Questions à poser aux personnes qui rejoignent le rassemblement. Une question par ligne.
+      pt-PT: Perguntas a fazer às pessoas que participam no encontro. Uma pergunta por linha.
+      sv: Frågor att ställa till dem som går med i sammankomsten. En fråga per rad.
+    currency:
+      en: This cannot be changed, choose wisely
+      de: Dies kann nicht geändert werden, wählen Sie mit Bedacht
+      es: No se puede cambiar, elige con cuidado
+      fr: Cela ne peut pas être modifié, choisissez avec soin
+      pt-PT: Não pode ser alterada, escolha com cuidado
+      sv: Detta kan inte ändras, så välj med omsorg
+    fixed_threshold:
+      en: Automatically accept applications with this number of proposers + supporters (with at least one proposer)
+      de: Bewerbungen automatisch annehmen, wenn diese Anzahl an Befürwortenden + Unterstützenden erreicht ist (mit mindestens einer befürwortenden Person)
+      es: Aceptar automáticamente las solicitudes con este número de proponentes + apoyos (con al menos un proponente)
+      fr: Accepter automatiquement les candidatures qui atteignent ce nombre de parrains + soutiens (avec au moins un parrain)
+      pt-PT: Aceitar automaticamente candidaturas com este número de proponentes + apoiantes (com pelo menos um proponente)
+      sv: Godkänn ansökningar automatiskt när de har så här många förslagsställare + stödjare (med minst en förslagsställare)
+    proposing_delay:
+      en: Accept proposers on applications only once the application is this many hours old
+      de: Befürwortende bei Bewerbungen erst annehmen, wenn die Bewerbung so viele Stunden alt ist
+      es: Aceptar proponentes en las solicitudes solo cuando la solicitud tenga esta cantidad de horas
+      fr: N'accepter les parrains d'une candidature qu'une fois celle-ci vieille de ce nombre d'heures
+      pt-PT: Aceitar proponentes nas candidaturas só depois de a candidatura ter este número de horas
+      sv: Godkänn förslagsställare på ansökningar först när ansökan är så här många timmar gammal
+    stripe_pk:
+      en: "<code>Developers</code> > <code>API keys</code> > <code>Publishable key</code>. Starts <code>pk_live_</code>"
+      de: "<code>Developers</code> > <code>API keys</code> > <code>Publishable key</code>. Beginnt mit <code>pk_live_</code>"
+      es: "<code>Developers</code> > <code>API keys</code> > <code>Publishable key</code>. Empieza por <code>pk_live_</code>"
+      fr: "<code>Developers</code> > <code>API keys</code> > <code>Publishable key</code>. Commence par <code>pk_live_</code>"
+      pt-PT: "<code>Developers</code> > <code>API keys</code> > <code>Publishable key</code>. Começa por <code>pk_live_</code>"
+      sv: "<code>Developers</code> > <code>API keys</code> > <code>Publishable key</code>. Börjar med <code>pk_live_</code>"
+    stripe_sk:
+      en: "<code>Developers</code> > <code>API keys</code> > <code>Secret key</code>. Starts <code>sk_live_</code>"
+      de: "<code>Developers</code> > <code>API keys</code> > <code>Secret key</code>. Beginnt mit <code>sk_live_</code>"
+      es: "<code>Developers</code> > <code>API keys</code> > <code>Secret key</code>. Empieza por <code>sk_live_</code>"
+      fr: "<code>Developers</code> > <code>API keys</code> > <code>Secret key</code>. Commence par <code>sk_live_</code>"
+      pt-PT: "<code>Developers</code> > <code>API keys</code> > <code>Secret key</code>. Começa por <code>sk_live_</code>"
+      sv: "<code>Developers</code> > <code>API keys</code> > <code>Secret key</code>. Börjar med <code>sk_live_</code>"
+    stripe_endpoint_secret:
+      en: "<code>Developers</code> > <code>Webhooks</code> > <code>Signing secret</code>. Starts <code>whsec_</code>"
+      de: "<code>Developers</code> > <code>Webhooks</code> > <code>Signing secret</code>. Beginnt mit <code>whsec_</code>"
+      es: "<code>Developers</code> > <code>Webhooks</code> > <code>Signing secret</code>. Empieza por <code>whsec_</code>"
+      fr: "<code>Developers</code> > <code>Webhooks</code> > <code>Signing secret</code>. Commence par <code>whsec_</code>"
+      pt-PT: "<code>Developers</code> > <code>Webhooks</code> > <code>Signing secret</code>. Começa por <code>whsec_</code>"
+      sv: "<code>Developers</code> > <code>Webhooks</code> > <code>Signing secret</code>. Börjar med <code>whsec_</code>"
+    redirect_on_acceptance:
+      en: Experimental
+      de: Experimentell
+      es: Experimental
+      fr: Expérimental
+      pt-PT: Experimental
+      sv: Experimentell
+    enable_teams:
+      en: Create Slack/Facebook-like channels to organise different aspects of the gathering
+      de: Slack- oder Facebook-ähnliche Kanäle erstellen, um verschiedene Aspekte der Zusammenkunft zu organisieren
+      es: Crear canales al estilo de Slack/Facebook para organizar distintos aspectos del encuentro
+      fr: Créer des canaux de type Slack/Facebook pour organiser les différents aspects du rassemblement
+      pt-PT: Criar canais ao estilo do Slack/Facebook para organizar os diferentes aspetos do encontro
+      sv: Skapa kanaler i stil med Slack/Facebook för att organisera olika delar av sammankomsten
+    enable_timetables:
+      en: Co-create unconference-style timetables of workshops and activities
+      de: Gemeinsam Programme im Unconference-Stil für Workshops und Aktivitäten erstellen
+      es: Crear entre todos programas de talleres y actividades al estilo unconference
+      fr: Co-créer des programmes de type « unconference » pour les ateliers et activités
+      pt-PT: Criar em conjunto horários ao estilo unconference de workshops e atividades
+      sv: Skapa tillsammans scheman i unconference-stil med workshops och aktiviteter
+    enable_rotas:
+      en: Allow people to sign up for shifts, for example cooking, washing or community care
+      de: Personen erlauben, sich für Schichten einzutragen, zum Beispiel Kochen, Abwaschen oder Gemeinschaftsfürsorge
+      es: Permitir que las personas se apunten a turnos, por ejemplo de cocina, limpieza o cuidado de la comunidad
+      fr: Permettre aux personnes de s'inscrire à des créneaux, par exemple cuisine, vaisselle ou soin de la communauté
+      pt-PT: Permitir que as pessoas se inscrevam em turnos, por exemplo cozinhar, lavar a loiça ou cuidar da comunidade
+      sv: Låt folk anmäla sig till pass, till exempel matlagning, disk eller omsorg om gemenskapen
+    enable_contributions:
+      en: Allow people to select and pay for core costs, accommodation and transport
+      de: Personen erlauben, Grundkosten, Unterkunft und Transport auszuwählen und zu bezahlen
+      es: Permitir que las personas elijan y paguen los costes básicos, el alojamiento y el transporte
+      fr: Permettre aux personnes de choisir et de payer les frais de base, l'hébergement et le transport
+      pt-PT: Permitir que as pessoas escolham e paguem os custos essenciais, o alojamento e o transporte
+      sv: Låt folk välja och betala för grundkostnader, boende och transport
+    enable_inventory:
+      en: Allow people to list useful items and take responsibility for bringing them
+      de: Personen erlauben, nützliche Gegenstände aufzulisten und die Verantwortung für deren Mitbringen zu übernehmen
+      es: Permitir que las personas listen objetos útiles y se encarguen de llevarlos
+      fr: Permettre aux personnes de lister des objets utiles et de se charger de les apporter
+      pt-PT: Permitir que as pessoas listem itens úteis e assumam a responsabilidade de os levar
+      sv: Låt folk lista användbara saker och ta ansvar för att ta med dem
+    enable_budget:
+      en: Show a live and transparent budget of the gathering's finances
+      de: Ein aktuelles und transparentes Budget der Finanzen der Zusammenkunft anzeigen
+      es: Mostrar un presupuesto transparente y en tiempo real de las finanzas del encuentro
+      fr: Afficher un budget en direct et transparent des finances du rassemblement
+      pt-PT: Mostrar um orçamento em tempo real e transparente das finanças do encontro
+      sv: Visa en levande och transparent budget för sammankomstens ekonomi
+    enable_partial_payments:
+      en: Allow people to pay just a part of any outstanding payment requests
+      de: Personen erlauben, nur einen Teil offener Zahlungsaufforderungen zu bezahlen
+      es: Permitir que las personas paguen solo una parte de cualquier solicitud de pago pendiente
+      fr: Permettre aux personnes de ne payer qu'une partie de toute demande de paiement en attente
+      pt-PT: Permitir que as pessoas paguem apenas uma parte de qualquer pedido de pagamento pendente
+      sv: Låt folk betala bara en del av en utestående betalningsbegäran
+    enable_shift_worth:
+      en: Show the points value of shifts
+      de: Den Punktwert von Schichten anzeigen
+      es: Mostrar el valor en puntos de los turnos
+      fr: Afficher la valeur en points des créneaux
+      pt-PT: Mostrar o valor em pontos dos turnos
+      sv: Visa passens poängvärde
+    clear_up_optionships:
+      en: Remove people from any unpaid tiers, accommodation and transport options every hour
+      de: Personen jede Stunde aus allen unbezahlten Stufen, Unterkunfts- und Transportoptionen entfernen
+      es: Quitar cada hora a las personas de los niveles, alojamientos y opciones de transporte sin pagar
+      fr: Retirer toutes les heures les personnes des niveaux, hébergements et options de transport impayés
+      pt-PT: Remover todas as horas as pessoas de escalões, alojamento e opções de transporte por pagar
+      sv: Ta bort personer från obetalda nivåer, boenden och transportalternativ varje timme
+    hide_paid:
+      en: Hides the Requested contribution/Paid columns in the member list from non-admins
+      de: Blendet die Spalten „Angeforderter Beitrag“ und „Bezahlt“ in der Mitgliederliste für Nicht-Administratoren aus
+      es: Oculta a quienes no son administradores las columnas Contribución solicitada/Pagado de la lista de miembros
+      fr: Masque les colonnes Contribution demandée/Payé de la liste des membres aux non-administrateurs
+      pt-PT: Oculta as colunas Contribuição pedida/Pago da lista de membros para quem não é administrador
+      sv: Döljer kolumnerna Begärt bidrag/Betalt i medlemslistan för andra än administratörer
+  local_group:
+    geometry:
+      en: Accepts a GeoJSON Polygon or MultiPolygon created via https://geojson.io/ (copy and paste the contents of the box on the right)
+      de: Akzeptiert ein GeoJSON-Polygon oder -MultiPolygon, das über https://geojson.io/ erstellt wurde (den Inhalt des Feldes rechts kopieren und einfügen)
+      es: Admite un Polygon o MultiPolygon de GeoJSON creado en https://geojson.io/ (copia y pega el contenido del recuadro de la derecha)
+      fr: Accepte un Polygon ou un MultiPolygon GeoJSON créé via https://geojson.io/ (copiez et collez le contenu de la zone à droite)
+      pt-PT: Aceita um Polygon ou MultiPolygon GeoJSON criado através de https://geojson.io/ (copie e cole o conteúdo da caixa à direita)
+      sv: Godtar en GeoJSON-polygon eller multipolygon skapad via https://geojson.io/ (kopiera och klistra in innehållet i rutan till höger)
+  organisation:
+    slug:
+      en: Lowercase letters, numbers and dashes only (no spaces)
+      de: Nur Kleinbuchstaben, Zahlen und Bindestriche (keine Leerzeichen)
+      es: Solo letras minúsculas, números y guiones (sin espacios)
+      fr: Lettres minuscules, chiffres et tirets uniquement (pas d'espaces)
+      pt-PT: Apenas letras minúsculas, números e hífenes (sem espaços)
+      sv: Bara små bokstäver, siffror och bindestreck (inga mellanslag)
+    image:
+      en: Square images look best
+      de: Quadratische Bilder sehen am besten aus
+      es: Las imágenes cuadradas quedan mejor
+      fr: Les images carrées donnent le meilleur résultat
+      pt-PT: As imagens quadradas ficam melhor
+      sv: Kvadratiska bilder blir bäst
+    mailgun_api_key:
+      en: "<code>Settings</code> > <code>API security</code> > <code>Mailgun API keys</code>"
+      de: "<code>Settings</code> > <code>API security</code> > <code>Mailgun API keys</code>"
+      es: "<code>Settings</code> > <code>API security</code> > <code>Mailgun API keys</code>"
+      fr: "<code>Settings</code> > <code>API security</code> > <code>Mailgun API keys</code>"
+      pt-PT: "<code>Settings</code> > <code>API security</code> > <code>Mailgun API keys</code>"
+      sv: "<code>Settings</code> > <code>API security</code> > <code>Mailgun API keys</code>"
+    mailgun_domain:
+      en: "<code>Sending</code> > <code>Domains</code> > <code>Add new domain</code>"
+      de: "<code>Sending</code> > <code>Domains</code> > <code>Add new domain</code>"
+      es: "<code>Sending</code> > <code>Domains</code> > <code>Add new domain</code>"
+      fr: "<code>Sending</code> > <code>Domains</code> > <code>Add new domain</code>"
+      pt-PT: "<code>Sending</code> > <code>Domains</code> > <code>Add new domain</code>"
+      sv: "<code>Sending</code> > <code>Domains</code> > <code>Add new domain</code>"
+    mailgun_webhook_signing_key:
+      en: "<code>Settings</code> > <code>API security</code> > <code>HTTP webhook signing key</code>"
+      de: "<code>Settings</code> > <code>API security</code> > <code>HTTP webhook signing key</code>"
+      es: "<code>Settings</code> > <code>API security</code> > <code>HTTP webhook signing key</code>"
+      fr: "<code>Settings</code> > <code>API security</code> > <code>HTTP webhook signing key</code>"
+      pt-PT: "<code>Settings</code> > <code>API security</code> > <code>HTTP webhook signing key</code>"
+      sv: "<code>Settings</code> > <code>API security</code> > <code>HTTP webhook signing key</code>"
+    calendar_import_urls:
+      en: One iCal URL per line from Luma, Google Calendar, Outlook, or iCloud. Dandelion imports upcoming events when you save and keeps them in sync.
+      de: Eine iCal-URL pro Zeile von Luma, Google Calendar, Outlook oder iCloud. Dandelion importiert bevorstehende Veranstaltungen beim Speichern und hält sie synchron.
+      es: Una URL de iCal por línea de Luma, Google Calendar, Outlook o iCloud. Dandelion importa los próximos eventos al guardar y los mantiene sincronizados.
+      fr: Une URL iCal par ligne, depuis Luma, Google Calendar, Outlook ou iCloud. Dandelion importe les événements à venir lorsque vous enregistrez et les garde synchronisés.
+      pt-PT: Um URL de iCal por linha, do Luma, Google Calendar, Outlook ou iCloud. O Dandelion importa os próximos eventos quando guarda e mantém-nos sincronizados.
+      sv: En iCal-webbadress per rad från Luma, Google Calendar, Outlook eller iCloud. Dandelion importerar kommande evenemang när du sparar och håller dem synkade.
+    affiliate_credit_percentage:
+      en: When set, attendees receive a personal affiliate link in the order confirmation email. For each order made via the link, the source receives credit towards future events equal to this % of the order value.
+      de: Wenn festgelegt, erhalten Teilnehmende in der Bestellbestätigung einen persönlichen Partnerlink. Für jede über den Link getätigte Bestellung erhält die Quelle ein Guthaben für künftige Veranstaltungen in Höhe dieses Prozentsatzes des Bestellwerts.
+      es: Si se indica, las personas asistentes reciben un enlace de afiliado personal en el correo de confirmación del pedido. Por cada pedido hecho con el enlace, quien lo ha compartido recibe un crédito para futuros eventos igual a este % del valor del pedido.
+      fr: Lorsque ce champ est renseigné, les participants reçoivent un lien d'affiliation personnel dans l'e-mail de confirmation de commande. Pour chaque commande passée via ce lien, la personne à l'origine reçoit un crédit pour de futurs événements égal à ce % de la valeur de la commande.
+      pt-PT: Quando definida, os participantes recebem uma ligação de afiliado pessoal no email de confirmação da encomenda. Por cada encomenda feita através da ligação, a origem recebe crédito para eventos futuros igual a esta % do valor da encomenda.
+      sv: När detta är angivet får deltagare en personlig affiliatelänk i beställningsbekräftelsen. För varje beställning som görs via länken får källan tillgodohavande till framtida evenemang motsvarande så här många procent av beställningens värde.
+    add_a_donation_to:
+      en: Text to display beside the 'Add a donation' field
+      de: Text, der neben dem Feld „Spende hinzufügen“ angezeigt wird
+      es: Texto que se mostrará junto al campo «Añadir una donación»
+      fr: Texte à afficher à côté du champ « Ajouter un don »
+      pt-PT: Texto a mostrar junto ao campo "Adicionar um donativo"
+      sv: Text som visas bredvid fältet ”Lägg till en donation”
+    donation_text:
+      en: Text to display below the 'Add a donation' field
+      de: Text, der unter dem Feld „Spende hinzufügen“ angezeigt wird
+      es: Texto que se mostrará bajo el campo «Añadir una donación»
+      fr: Texte à afficher sous le champ « Ajouter un don »
+      pt-PT: Texto a mostrar abaixo do campo "Adicionar um donativo"
+      sv: Text som visas under fältet ”Lägg till en donation”
+    become_a_member_url:
+      en: Link to direct non-members to when they attempt to buy tickets to a members-only event
+      de: Link, zu dem Nicht-Mitglieder geleitet werden, wenn sie versuchen, Tickets für eine Veranstaltung nur für Mitglieder zu kaufen
+      es: Enlace al que dirigir a quienes no son miembros cuando intenten comprar entradas de un evento solo para miembros
+      fr: Lien vers lequel rediriger les non-membres lorsqu'ils tentent d'acheter des billets pour un événement réservé aux membres
+      pt-PT: Ligação para onde encaminhar os não membros quando tentam comprar bilhetes para um evento exclusivo para membros
+      sv: Länk dit icke-medlemmar skickas när de försöker köpa biljetter till ett evenemang för bara medlemmar
+    terms_and_conditions_url:
+      en: Link to the organisation's terms and conditions of sale
+      de: Link zu den Verkaufsbedingungen der Organisation
+      es: Enlace a los términos y condiciones de venta de la organización
+      fr: Lien vers les conditions générales de vente de l'organisation
+      pt-PT: Ligação para os termos e condições de venda da organização
+      sv: Länk till organisationens försäljningsvillkor
+    terms_and_conditions:
+      en: Terms and conditions to be displayed on the ticket purchase page
+      de: Geschäftsbedingungen, die auf der Ticketkaufseite angezeigt werden
+      es: Términos y condiciones que se mostrarán en la página de compra de entradas
+      fr: Conditions générales à afficher sur la page d'achat des billets
+      pt-PT: Termos e condições a apresentar na página de compra de bilhetes
+      sv: Villkor som visas på sidan för biljettköp
+    terms_and_conditions_check_box:
+      en: Require attendees to check a box to confirm they have read and agree to the terms and conditions
+      de: Teilnehmende müssen ein Kästchen ankreuzen, um zu bestätigen, dass sie die Geschäftsbedingungen gelesen haben und ihnen zustimmen
+      es: Exigir a las personas asistentes que marquen una casilla para confirmar que han leído y aceptan los términos y condiciones
+      fr: Demander aux participants de cocher une case pour confirmer qu'ils ont lu et accepté les conditions générales
+      pt-PT: Exigir que os participantes assinalem uma caixa para confirmar que leram e aceitam os termos e condições
+      sv: Kräv att deltagare kryssar i en ruta för att bekräfta att de har läst och godkänner villkoren
+    event_footer:
+      en: Included at the end of all public event descriptions
+      de: Wird am Ende aller öffentlichen Veranstaltungsbeschreibungen eingefügt
+      es: Se incluye al final de todas las descripciones públicas de eventos
+      fr: Ajouté à la fin de toutes les descriptions d'événements publiques
+      pt-PT: Incluído no fim de todas as descrições públicas de eventos
+      sv: Läggs till i slutet av alla offentliga evenemangsbeskrivningar
+    banned_emails:
+      en: One per line
+      de: Eine pro Zeile
+      es: Uno por línea
+      fr: Un par ligne
+      pt-PT: Um por linha
+      sv: En per rad
+    event_image_required_width:
+      en: Required width for event images in px
+      de: Erforderliche Breite für Veranstaltungsbilder in px
+      es: Ancho requerido para las imágenes de eventos, en px
+      fr: Largeur requise des images d'événements, en px
+      pt-PT: Largura obrigatória das imagens de eventos, em px
+      sv: Obligatorisk bredd för evenemangsbilder i px
+    event_image_required_height:
+      en: Required height for event images in px
+      de: Erforderliche Höhe für Veranstaltungsbilder in px
+      es: Alto requerido para las imágenes de eventos, en px
+      fr: Hauteur requise des images d'événements, en px
+      pt-PT: Altura obrigatória das imagens de eventos, em px
+      sv: Obligatorisk höjd för evenemangsbilder i px
+    restrict_cohosting:
+      en: When checked, only this organisation's admins and event managers can add it as a co-host of events
+      de: Wenn aktiviert, können nur die Administratoren und Veranstaltungsmanager dieser Organisation sie als Mitgastgeber von Veranstaltungen hinzufügen
+      es: Si está marcado, solo los administradores y gestores de eventos de esta organización pueden añadirla como coanfitriona de eventos
+      fr: Lorsque cette case est cochée, seuls les administrateurs et les gestionnaires d'événements de cette organisation peuvent l'ajouter comme co-hôte d'événements
+      pt-PT: Quando assinalado, apenas os administradores e gestores de eventos desta organização podem adicioná-la como coanfitriã de eventos
+      sv: När detta är ibockat kan bara den här organisationens administratörer och evenemangsansvariga lägga till den som medvärd för evenemang
+    hide_ticket_revenue:
+      en: Hide ticket revenue in event stats
+      de: Ticketeinnahmen in den Veranstaltungsstatistiken ausblenden
+      es: Ocultar los ingresos por entradas en las estadísticas del evento
+      fr: Masquer les revenus des billets dans les statistiques de l'événement
+      pt-PT: Ocultar a receita de bilhetes nas estatísticas do evento
+      sv: Dölj biljettintäkter i evenemangsstatistiken
+    collect_location:
+      en: Request the location of ticket buyers at checkout
+      de: An der Kasse den Standort der Ticketkäufer abfragen
+      es: Pedir la ubicación de quienes compran entradas al pagar
+      fr: Demander le lieu de résidence des acheteurs de billets au moment du paiement
+      pt-PT: Pedir a localização dos compradores de bilhetes no checkout
+      sv: Be om biljettköpares plats i kassan
+    collect_phone:
+      en: Request the phone number of ticket buyers at checkout
+      de: An der Kasse die Telefonnummer der Ticketkäufer abfragen
+      es: Pedir el número de teléfono de quienes compran entradas al pagar
+      fr: Demander le numéro de téléphone des acheteurs de billets au moment du paiement
+      pt-PT: Pedir o número de telemóvel dos compradores de bilhetes no checkout
+      sv: Be om biljettköpares telefonnummer i kassan
+    referrer_id:
+      en: Credit someone for referring you to Dandelion
+      de: Jemanden würdigen, der Sie auf Dandelion aufmerksam gemacht hat
+      es: Dar crédito a quien te ha recomendado Dandelion
+      fr: Créditer la personne qui vous a fait découvrir Dandelion
+      pt-PT: Dar crédito a quem o recomendou ao Dandelion
+      sv: Ge någon erkänsla för att ha tipsat dig om Dandelion
+    minimal_head:
+      en: Custom CSS/JS to include in the &lt;head&gt; when embedding your events page
+      de: Eigenes CSS/JS, das beim Einbetten Ihrer Veranstaltungsseite in den &lt;head&gt; eingefügt wird
+      es: CSS/JS personalizado para incluir en &lt;head&gt; al incrustar tu página de eventos
+      fr: CSS/JS personnalisé à inclure dans &lt;head&gt; lors de l'intégration de votre page d'événements
+      pt-PT: CSS/JS personalizado a incluir em &lt;head&gt; ao incorporar a sua página de eventos
+      sv: Egen CSS/JS att ta med i &lt;head&gt; när din evenemangssida bäddas in
+    allow_event_submissions:
+      en: When enabled, any signed-in user can submit an event. Submissions are initially visible only to admins, who receive an email notification.
+      de: Wenn aktiviert, kann jeder angemeldete Benutzer eine Veranstaltung einreichen. Einreichungen sind zunächst nur für Administratoren sichtbar, die eine E-Mail-Benachrichtigung erhalten.
+      es: Si está activado, cualquier usuario con sesión iniciada puede enviar un evento. Los envíos solo son visibles al principio para los administradores, que reciben una notificación por correo.
+      fr: Lorsque cette option est activée, tout utilisateur connecté peut soumettre un événement. Les soumissions ne sont d'abord visibles que par les administrateurs, qui reçoivent une notification par e-mail.
+      pt-PT: Quando ativado, qualquer utilizador com sessão iniciada pode submeter um evento. As submissões ficam inicialmente visíveis apenas para os administradores, que recebem uma notificação por email.
+      sv: När detta är aktiverat kan alla inloggade användare skicka in ett evenemang. Inskickade evenemang är först synliga bara för administratörer, som får en e-postavisering.
+    ticket_email_title:
+      en: Custom subject line for the order confirmation email.
+      de: Eigener Betreff für die Bestellbestätigung.
+      es: Asunto personalizado para el correo de confirmación del pedido.
+      fr: Objet personnalisé pour l'e-mail de confirmation de commande.
+      pt-PT: Assunto personalizado para o email de confirmação da encomenda.
+      sv: Eget ämne för beställningsbekräftelsen.
+    ticket_email_greeting:
+      en: Custom greeting for the order confirmation email.
+      de: Eigene Begrüßung für die Bestellbestätigung.
+      es: Saludo personalizado para el correo de confirmación del pedido.
+      fr: Formule d'accueil personnalisée pour l'e-mail de confirmation de commande.
+      pt-PT: Saudação personalizada para o email de confirmação da encomenda.
+      sv: Egen hälsning i beställningsbekräftelsen.
+    recording_email_title:
+      en: Custom subject line for the order confirmation email for recordings of past events.
+      de: Eigener Betreff für die Bestellbestätigung für Aufzeichnungen vergangener Veranstaltungen.
+      es: Asunto personalizado para el correo de confirmación del pedido de grabaciones de eventos pasados.
+      fr: Objet personnalisé pour l'e-mail de confirmation de commande pour les enregistrements d'événements passés.
+      pt-PT: Assunto personalizado para o email de confirmação da encomenda para gravações de eventos passados.
+      sv: Eget ämne för beställningsbekräftelsen för inspelningar av tidigare evenemang.
+    recording_email_greeting:
+      en: Custom greeting for the order confirmation email for recordings of past events.
+      de: Eigene Begrüßung für die Bestellbestätigung für Aufzeichnungen vergangener Veranstaltungen.
+      es: Saludo personalizado para el correo de confirmación del pedido de grabaciones de eventos pasados.
+      fr: Formule d'accueil personnalisée pour l'e-mail de confirmation de commande pour les enregistrements d'événements passés.
+      pt-PT: Saudação personalizada para o email de confirmação da encomenda para gravações de eventos passados.
+      sv: Egen hälsning i beställningsbekräftelsen för inspelningar av tidigare evenemang.
+    reminder_email_title:
+      en: Custom subject line for the reminder email.
+      de: Eigener Betreff für die Erinnerungs-E-Mail.
+      es: Asunto personalizado para el correo de recordatorio.
+      fr: Objet personnalisé pour l'e-mail de rappel.
+      pt-PT: Assunto personalizado para o email de lembrete.
+      sv: Eget ämne för påminnelsemejlet.
+    reminder_email_body:
+      en: Custom body for the reminder email.
+      de: Eigener Text für die Erinnerungs-E-Mail.
+      es: Cuerpo personalizado para el correo de recordatorio.
+      fr: Corps personnalisé pour l'e-mail de rappel.
+      pt-PT: Corpo personalizado para o email de lembrete.
+      sv: Eget innehåll i påminnelsemejlet.
+    feedback_email_title:
+      en: Custom subject line for the feedback request email.
+      de: Eigener Betreff für die Feedback-Anfrage.
+      es: Asunto personalizado para el correo de solicitud de opiniones.
+      fr: Objet personnalisé pour l'e-mail de demande d'avis.
+      pt-PT: Assunto personalizado para o email de pedido de feedback.
+      sv: Eget ämne för feedbackförfrågan.
+    feedback_email_body:
+      en: Custom body for the feedback request email. If you want attendees to be able to leave feedback on Dandelion, include the magic tag <code>[feedback_url]</code>, which we replace with a real URL unique to each attendee.
+      de: Eigener Text für die Feedback-Anfrage. Wenn Teilnehmende Feedback auf Dandelion abgeben können sollen, fügen Sie den Magic Tag <code>[feedback_url]</code> ein, den wir durch eine echte, für jede teilnehmende Person eindeutige URL ersetzen.
+      es: Cuerpo personalizado para el correo de solicitud de opiniones. Si quieres que las personas asistentes puedan dejar sus opiniones en Dandelion, incluye la etiqueta mágica <code>[feedback_url]</code>, que sustituimos por una URL real única para cada asistente.
+      fr: Corps personnalisé pour l'e-mail de demande d'avis. Si vous souhaitez que les participants puissent laisser un avis sur Dandelion, incluez la balise magique <code>[feedback_url]</code>, que nous remplaçons par une véritable URL propre à chaque participant.
+      pt-PT: Corpo personalizado para o email de pedido de feedback. Se quiser que os participantes possam deixar feedback no Dandelion, inclua a etiqueta mágica <code>[feedback_url]</code>, que substituímos por um URL real, único para cada participante.
+      sv: Eget innehåll i feedbackförfrågan. Om du vill att deltagare ska kunna lämna feedback på Dandelion, lägg till den magiska taggen <code>[feedback_url]</code>, som vi ersätter med en riktig webbadress som är unik för varje deltagare.
+    stripe_pk:
+      en: "<code>Developers</code> > <code>API keys</code> > <code>Publishable key</code>. Starts <code>pk_live_</code>"
+      de: "<code>Developers</code> > <code>API keys</code> > <code>Publishable key</code>. Beginnt mit <code>pk_live_</code>"
+      es: "<code>Developers</code> > <code>API keys</code> > <code>Publishable key</code>. Empieza por <code>pk_live_</code>"
+      fr: "<code>Developers</code> > <code>API keys</code> > <code>Publishable key</code>. Commence par <code>pk_live_</code>"
+      pt-PT: "<code>Developers</code> > <code>API keys</code> > <code>Publishable key</code>. Começa por <code>pk_live_</code>"
+      sv: "<code>Developers</code> > <code>API keys</code> > <code>Publishable key</code>. Börjar med <code>pk_live_</code>"
+    stripe_sk:
+      en: "<code>Developers</code> > <code>API keys</code> > <code>Secret key</code>. Starts <code>sk_live_</code>"
+      de: "<code>Developers</code> > <code>API keys</code> > <code>Secret key</code>. Beginnt mit <code>sk_live_</code>"
+      es: "<code>Developers</code> > <code>API keys</code> > <code>Secret key</code>. Empieza por <code>sk_live_</code>"
+      fr: "<code>Developers</code> > <code>API keys</code> > <code>Secret key</code>. Commence par <code>sk_live_</code>"
+      pt-PT: "<code>Developers</code> > <code>API keys</code> > <code>Secret key</code>. Começa por <code>sk_live_</code>"
+      sv: "<code>Developers</code> > <code>API keys</code> > <code>Secret key</code>. Börjar med <code>sk_live_</code>"
+    stripe_endpoint_secret:
+      en: "<code>Developers</code> > <code>Webhooks</code> > <code>Signing secret</code>. Starts <code>whsec_</code>"
+      de: "<code>Developers</code> > <code>Webhooks</code> > <code>Signing secret</code>. Beginnt mit <code>whsec_</code>"
+      es: "<code>Developers</code> > <code>Webhooks</code> > <code>Signing secret</code>. Empieza por <code>whsec_</code>"
+      fr: "<code>Developers</code> > <code>Webhooks</code> > <code>Signing secret</code>. Commence par <code>whsec_</code>"
+      pt-PT: "<code>Developers</code> > <code>Webhooks</code> > <code>Signing secret</code>. Começa por <code>whsec_</code>"
+      sv: "<code>Developers</code> > <code>Webhooks</code> > <code>Signing secret</code>. Börjar med <code>whsec_</code>"
+    stripe_client_id:
+      en: Used for automated revenue sharing. <code>Settings</code> > <code>Connect</code> > <code>Live mode client ID</code>. Starts <code>ca_</code>
+      de: Wird für die automatische Umsatzbeteiligung verwendet. <code>Settings</code> > <code>Connect</code> > <code>Live mode client ID</code>. Beginnt mit <code>ca_</code>
+      es: Se usa para el reparto automático de ingresos. <code>Settings</code> > <code>Connect</code> > <code>Live mode client ID</code>. Empieza por <code>ca_</code>
+      fr: Utilisé pour le partage automatisé des revenus. <code>Settings</code> > <code>Connect</code> > <code>Live mode client ID</code>. Commence par <code>ca_</code>
+      pt-PT: Usado para a partilha automática de receitas. <code>Settings</code> > <code>Connect</code> > <code>Live mode client ID</code>. Começa por <code>ca_</code>
+      sv: Används för automatisk intäktsdelning. <code>Settings</code> > <code>Connect</code> > <code>Live mode client ID</code>. Börjar med <code>ca_</code>
+    mollie_api_key:
+      en: "<code>Developers</code> > <code>API keys</code>. Starts <code>live_</code>. Dandelion sends a webhook URL with each payment, so you do not need to add a webhook in the Mollie Dashboard."
+      de: "<code>Developers</code> > <code>API keys</code>. Beginnt mit <code>live_</code>. Dandelion sendet mit jeder Zahlung eine Webhook-URL, Sie müssen also im Mollie-Dashboard keinen Webhook hinzufügen."
+      es: "<code>Developers</code> > <code>API keys</code>. Empieza por <code>live_</code>. Dandelion envía una URL de webhook con cada pago, así que no necesitas añadir un webhook en el panel de Mollie."
+      fr: "<code>Developers</code> > <code>API keys</code>. Commence par <code>live_</code>. Dandelion envoie une URL de webhook avec chaque paiement, vous n'avez donc pas besoin d'ajouter de webhook dans le tableau de bord Mollie."
+      pt-PT: "<code>Developers</code> > <code>API keys</code>. Começa por <code>live_</code>. O Dandelion envia um URL de webhook com cada pagamento, pelo que não precisa de adicionar um webhook no painel do Mollie."
+      sv: "<code>Developers</code> > <code>API keys</code>. Börjar med <code>live_</code>. Dandelion skickar en webhook-adress med varje betalning, så du behöver inte lägga till någon webhook i Mollie Dashboard."
+    paypal_client_id:
+      en: "<code>Apps & Credentials</code> > your app > <code>Client ID</code>. Dandelion registers the webhook when you save."
+      de: "<code>Apps & Credentials</code> > Ihre App > <code>Client ID</code>. Dandelion registriert den Webhook beim Speichern."
+      es: "<code>Apps & Credentials</code> > tu aplicación > <code>Client ID</code>. Dandelion registra el webhook al guardar."
+      fr: "<code>Apps & Credentials</code> > votre application > <code>Client ID</code>. Dandelion enregistre le webhook lorsque vous enregistrez."
+      pt-PT: "<code>Apps & Credentials</code> > a sua aplicação > <code>Client ID</code>. O Dandelion regista o webhook quando guarda."
+      sv: "<code>Apps & Credentials</code> > din app > <code>Client ID</code>. Dandelion registrerar webhooken när du sparar."
+    paypal_secret:
+      en: "<code>Apps & Credentials</code> > your app > <code>Secret</code>"
+      de: "<code>Apps & Credentials</code> > Ihre App > <code>Secret</code>"
+      es: "<code>Apps & Credentials</code> > tu aplicación > <code>Secret</code>"
+      fr: "<code>Apps & Credentials</code> > votre application > <code>Secret</code>"
+      pt-PT: "<code>Apps & Credentials</code> > a sua aplicação > <code>Secret</code>"
+      sv: "<code>Apps & Credentials</code> > din app > <code>Secret</code>"
+    paypal_sandbox:
+      en: Use the sandbox API. You must paste sandbox client ID and secret from the Sandbox tab of Apps & Credentials — live credentials will fail.
+      de: Die Sandbox-API verwenden. Sie müssen Sandbox-Client-ID und -Secret aus dem Tab „Sandbox“ von Apps & Credentials einfügen – Live-Zugangsdaten funktionieren nicht.
+      es: 'Usa la API del sandbox. Debes pegar el ID de cliente y el secreto del sandbox desde la pestaña Sandbox de Apps & Credentials: las credenciales reales fallarán.'
+      fr: 'Utiliser l''API du bac à sable. Vous devez coller l''ID client et le secret du bac à sable depuis l''onglet Sandbox de Apps & Credentials : les identifiants de production échoueront.'
+      pt-PT: Usar a API sandbox. Tem de colar o ID de cliente e o segredo da sandbox, do separador Sandbox de Apps & Credentials — as credenciais reais falharão.
+      sv: Använd sandbox-API:et. Du måste klistra in klient-ID och hemlighet för sandbox från fliken Sandbox i Apps & Credentials – riktiga uppgifter fungerar inte.
+    gocardless_instant_bank_pay:
+      en: Shown at checkout for GBP and EUR events only (UK and supported Eurozone countries)
+      de: Wird an der Kasse nur für Veranstaltungen in GBP und EUR angezeigt (Vereinigtes Königreich und unterstützte Länder der Eurozone)
+      es: Se muestra al pagar solo en eventos en GBP y EUR (Reino Unido y países de la zona euro compatibles)
+      fr: Affiché au moment du paiement pour les événements en GBP et en EUR uniquement (Royaume-Uni et pays de la zone euro pris en charge)
+      pt-PT: Mostrado no checkout apenas para eventos em GBP e EUR (Reino Unido e países da zona euro suportados)
+      sv: Visas i kassan bara för evenemang i GBP och EUR (Storbritannien och länder i euroområdet som stöds)
+    gocardless_instalments:
+      en: Shown at checkout for GBP and EUR events only. Set the number of instalments on each event.
+      de: Wird an der Kasse nur für Veranstaltungen in GBP und EUR angezeigt. Legen Sie die Anzahl der Raten bei jeder Veranstaltung fest.
+      es: Se muestra al pagar solo en eventos en GBP y EUR. Indica el número de cuotas en cada evento.
+      fr: Affiché au moment du paiement pour les événements en GBP et en EUR uniquement. Définissez le nombre de mensualités sur chaque événement.
+      pt-PT: Mostrado no checkout apenas para eventos em GBP e EUR. Defina o número de prestações em cada evento.
+      sv: Visas i kassan bara för evenemang i GBP och EUR. Ange antalet delbetalningar för varje evenemang.
+    patreon_refresh_token:
+      en: Dandelion renews it each night, so it won't match the one Patreon shows after the first sync
+      de: Dandelion erneuert es jede Nacht, daher stimmt es nach der ersten Synchronisierung nicht mehr mit dem von Patreon angezeigten überein
+      es: Dandelion lo renueva cada noche, así que no coincidirá con el que muestra Patreon tras la primera sincronización
+      fr: Dandelion le renouvelle chaque nuit, il ne correspondra donc pas à celui que Patreon affiche après la première synchronisation
+      pt-PT: O Dandelion renova-o todas as noites, pelo que não coincidirá com o que o Patreon mostra após a primeira sincronização
+      sv: Dandelion förnyar den varje natt, så den matchar inte den som Patreon visar efter den första synkroniseringen
+    evm_address:
+      en: Ethereum-compatible wallet address for receiving tokens via Gnosis, Celo or Base
+      de: Ethereum-kompatible Wallet-Adresse zum Empfang von Token über Gnosis, Celo oder Base
+      es: Dirección de monedero compatible con Ethereum para recibir tokens a través de Gnosis, Celo o Base
+      fr: Adresse de portefeuille compatible Ethereum pour recevoir des jetons via Gnosis, Celo ou Base
+      pt-PT: Endereço de carteira compatível com Ethereum para receber tokens através de Gnosis, Celo ou Base
+      sv: Ethereum-kompatibel plånboksadress för att ta emot tokens via Gnosis, Celo eller Base
+    oc_slug:
+      en: Open Collective organisation slug
+      de: Slug der Open-Collective-Organisation
+      es: Slug de la organización en Open Collective
+      fr: Identifiant de l'organisation Open Collective
+      pt-PT: Slug da organização no Open Collective
+      sv: Open Collective-organisationens slug
+    tax_rate_id:
+      en: Stripe tax rate ID to apply to ticket purchases
+      de: Stripe-Steuersatz-ID, die auf Ticketkäufe angewendet wird
+      es: ID del tipo impositivo de Stripe que se aplicará a las compras de entradas
+      fr: ID du taux de taxe Stripe à appliquer aux achats de billets
+      pt-PT: ID da taxa de imposto do Stripe a aplicar às compras de bilhetes
+      sv: Stripe-skattesats-ID att tillämpa på biljettköp
+    facebook_pixel_id:
+      en: Your Facebook Pixel ID for tracking sales
+      de: Ihre Facebook-Pixel-ID zur Erfassung von Verkäufen
+      es: Tu ID del píxel de Facebook para el seguimiento de ventas
+      fr: L'ID de votre pixel Facebook pour le suivi des ventes
+      pt-PT: O seu ID do Facebook Pixel para acompanhar as vendas
+      sv: Ditt Facebook Pixel-ID för spårning av försäljning
+    google_ads_conversion_id:
+      en: From Google Ads tag setup (digits only, or AW-1234567890). Required with the conversion label.
+      de: Aus der Einrichtung des Google-Ads-Tags (nur Ziffern oder AW-1234567890). Erforderlich zusammen mit dem Conversion-Label.
+      es: De la configuración de la etiqueta de Google Ads (solo dígitos, o AW-1234567890). Obligatorio con la etiqueta de conversión.
+      fr: Dans la configuration de la balise Google Ads (chiffres uniquement, ou AW-1234567890). Obligatoire avec le libellé de conversion.
+      pt-PT: Da configuração da etiqueta do Google Ads (apenas algarismos, ou AW-1234567890). Obrigatório com a etiqueta de conversão.
+      sv: Från konfigurationen av Google Ads-taggen (bara siffror, eller AW-1234567890). Krävs tillsammans med konverteringsetiketten.
+    google_ads_conversion_label:
+      en: From Google Ads tag setup (not always the same as the conversion name). Required with the conversion ID.
+      de: Aus der Einrichtung des Google-Ads-Tags (nicht immer identisch mit dem Namen der Conversion). Erforderlich zusammen mit der Conversion-ID.
+      es: De la configuración de la etiqueta de Google Ads (no siempre coincide con el nombre de la conversión). Obligatoria con el ID de conversión.
+      fr: Dans la configuration de la balise Google Ads (pas toujours identique au nom de la conversion). Obligatoire avec l'ID de conversion.
+      pt-PT: Da configuração da etiqueta do Google Ads (nem sempre é igual ao nome da conversão). Obrigatória com o ID de conversão.
+      sv: Från konfigurationen av Google Ads-taggen (inte alltid samma som konverteringens namn). Krävs tillsammans med konverterings-ID:t.
+    google_ads_enhanced_conversions:
+      en: Send hashed email and phone with the purchase so Google can match conversions more accurately
+      de: Gehashte E-Mail-Adresse und Telefonnummer mit dem Kauf senden, damit Google Conversions genauer zuordnen kann
+      es: Envía el email y el teléfono con hash junto con la compra para que Google pueda asociar las conversiones con más precisión
+      fr: Envoyer l'e-mail et le téléphone hachés avec l'achat pour que Google puisse faire correspondre les conversions plus précisément
+      pt-PT: Enviar o email e o telemóvel com hash juntamente com a compra, para que o Google possa associar as conversões com maior precisão
+      sv: Skicka hashad e-postadress och telefonnummer med köpet så att Google kan matcha konverteringar mer exakt
+  pmail:
+    link_params:
+      en: 'For example: utm_source=newsletter&utm_medium=email&utm_campaign=launch'
+      de: 'Zum Beispiel: utm_source=newsletter&utm_medium=email&utm_campaign=launch'
+      es: 'Por ejemplo: utm_source=newsletter&utm_medium=email&utm_campaign=launch'
+      fr: 'Par exemple : utm_source=newsletter&utm_medium=email&utm_campaign=launch'
+      pt-PT: 'Por exemplo: utm_source=newsletter&utm_medium=email&utm_campaign=launch'
+      sv: 'Till exempel: utm_source=newsletter&utm_medium=email&utm_campaign=launch'
+    preview_text:
+      en: Appears alongside the subject line in some email clients
+      de: Wird in einigen E-Mail-Programmen neben der Betreffzeile angezeigt
+      es: Aparece junto al asunto en algunos clientes de correo
+      fr: Apparaît à côté de l'objet dans certains clients de messagerie
+      pt-PT: Aparece junto ao assunto em alguns clientes de email
+      sv: Visas bredvid ämnesraden i vissa e-postprogram
+  private_session:
+    slug:
+      en: Lowercase letters, numbers and dashes only (no spaces)
+      de: Nur Kleinbuchstaben, Zahlen und Bindestriche (keine Leerzeichen)
+      es: Solo letras minúsculas, números y guiones (sin espacios)
+      fr: Lettres minuscules, chiffres et tirets uniquement (pas d'espaces)
+      pt-PT: Apenas letras minúsculas, números e hífenes (sem espaços)
+      sv: Endast små bokstäver, siffror och bindestreck (inga mellanslag)
+    how_to_book:
+      en: Your email address, phone number or booking link, and anything people should know when booking
+      de: Ihre E-Mail-Adresse, Telefonnummer oder Ihr Buchungslink und alles, was man bei der Buchung wissen sollte
+      es: Tu correo electrónico, número de teléfono o enlace de reserva, y todo lo que deba saber la gente al reservar
+      fr: Votre adresse e-mail, numéro de téléphone ou lien de réservation, et tout ce que les gens doivent savoir pour réserver
+      pt-PT: O seu email, número de telefone ou ligação de reserva, e tudo o que as pessoas devem saber ao reservar
+      sv: Din e-postadress, ditt telefonnummer eller din bokningslänk, och sådant som folk bör veta när de bokar
+    description:
+      en: What happens in a session, who it suits and anything people should know beforehand
+      de: Was in einer Sitzung geschieht, für wen sie geeignet ist und was man vorab wissen sollte
+      es: Qué ocurre en una sesión, a quién le conviene y qué conviene saber de antemano
+      fr: Ce qui se passe pendant une séance, à qui elle convient et tout ce que les gens doivent savoir au préalable
+      pt-PT: O que acontece numa sessão, a quem se destina e o que as pessoas devem saber de antemão
+      sv: Vad som händer under en session, vem den passar och sådant som folk bör veta i förväg
+    location:
+      en: 'Where you offer it: a town or area is enough'
+      de: 'Wo Sie sie anbieten: Eine Stadt oder Region genügt'
+      es: 'Dónde la ofreces: basta con una ciudad o una zona'
+      fr: 'Où vous la proposez : une ville ou une zone suffit'
+      pt-PT: 'Onde a oferece: basta uma localidade ou zona'
+      sv: 'Var du erbjuder den: en ort eller ett område räcker'
+    max_participants:
+      en: 1 for one-to-one sessions, or the most you'll see at once. Leave it blank if there's no maximum
+      de: 1 für Einzelsitzungen, oder die höchste Zahl an Personen, die Sie gleichzeitig betreuen. Leer lassen, wenn es kein Maximum gibt
+      es: 1 para sesiones individuales, o el máximo de personas que atenderás a la vez. Déjalo en blanco si no hay máximo
+      fr: 1 pour les séances individuelles, ou le nombre maximal de personnes que vous recevez en même temps. Laissez vide s'il n'y a pas de maximum
+      pt-PT: 1 para sessões individuais, ou o máximo de pessoas que atende em simultâneo. Deixe em branco se não houver máximo
+      sv: 1 för enskilda sessioner, eller det högsta antal du tar emot samtidigt. Lämna tomt om det inte finns något tak
+    duration_or_range:
+      en: A number of minutes, like 60, or a range, like 60-90
+      de: Eine Anzahl von Minuten, wie 60, oder ein Bereich, wie 60-90
+      es: Un número de minutos, como 60, o un rango, como 60-90
+      fr: Un nombre de minutes, comme 60, ou une fourchette, comme 60-90
+      pt-PT: Um número de minutos, como 60, ou um intervalo, como 60-90
+      sv: Ett antal minuter, som 60, eller ett intervall, som 60-90
+    price_or_range:
+      en: A price, like 60, or a sliding scale, like 40-80
+      de: Ein Preis, wie 60, oder eine Preisspanne, wie 40-80
+      es: Un precio, como 60, o una escala variable, como 40-80
+      fr: Un prix, comme 60, ou un tarif échelonné, comme 40-80
+      pt-PT: Um preço, como 60, ou uma escala flexível, como 40-80
+      sv: Ett pris, som 60, eller en glidande skala, som 40-80
+    image:
+      en: 'Square images work best: images of other sizes will be cropped to a square. Defaults to your profile image'
+      de: 'Quadratische Bilder funktionieren am besten: Bilder anderer Größen werden auf ein Quadrat zugeschnitten. Standardmäßig wird Ihr Profilbild verwendet'
+      es: 'Las imágenes cuadradas quedan mejor: las de otros tamaños se recortarán a un cuadrado. Por defecto, tu imagen de perfil'
+      fr: 'Les images carrées donnent les meilleurs résultats : les images d''autres dimensions seront recadrées en carré. Par défaut, votre image de profil'
+      pt-PT: 'As imagens quadradas funcionam melhor: as imagens de outras dimensões serão cortadas em quadrado. Por defeito, usa a imagem do seu perfil'
+      sv: 'Kvadratiska bilder fungerar bäst: bilder i andra format beskärs till en kvadrat. Använder som standard din profilbild'
+    secret:
+      en: 'Leave it off the list of private sessions and your profile: only people with the link see it'
+      de: 'Nicht in der Liste der Einzelsitzungen und in Ihrem Profil aufführen: Nur Personen mit dem Link sehen sie'
+      es: 'No aparece en la lista de sesiones privadas ni en tu perfil: solo la ven quienes tengan el enlace'
+      fr: 'Ne l''affichez ni dans la liste des séances privées ni sur votre profil : seules les personnes disposant du lien la voient'
+      pt-PT: 'Não aparece na lista de sessões privadas nem no seu perfil: só quem tiver a ligação a vê'
+      sv: 'Utelämnas från listan över privata sessioner och från din profil: bara personer med länken ser den'
+  timetable:
+    scheduling_by_all:
+      en: By default, only admins can schedule activities
+      de: Standardmäßig können nur Administratoren Aktivitäten einplanen
+      es: Por defecto, solo los administradores pueden programar actividades
+      fr: Par défaut, seuls les administrateurs peuvent programmer des activités
+      pt-PT: Por defeito, apenas os administradores podem agendar atividades
+      sv: Som standard kan bara administratörer schemalägga aktiviteter

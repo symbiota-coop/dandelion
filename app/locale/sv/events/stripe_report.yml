@@ -1,5 +1,0 @@
-sv:
-  events:
-    stripe_report:
-      about: "Hämtas från Stripe när du laddar sidan, så återbetalningar som gjorts i Stripes översikt ingår. Debiteringar från den senaste minuten kanske inte syns ännu. Beloppen anges i den valuta som ditt Stripe-konto betalar ut i. Avgifter för tvister ingår inte."
-      charges: Debiteringar

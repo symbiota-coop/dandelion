@@ -1,7 +1,0 @@
-es:
-  emails:
-    rsvp_cancelled:
-      logo_alt: Dandelion
-      cancelled_html: Tu asistencia a <a href="%{url}">%{event}</a> se ha cancelado.
-      mistake: Si ha sido un error, puedes volver a confirmar tu asistencia desde la página del evento.
-      view_event: Ver evento

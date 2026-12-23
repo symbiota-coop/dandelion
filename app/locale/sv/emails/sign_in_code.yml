@@ -1,6 +1,0 @@
-sv:
-  emails:
-    sign_in_code:
-      requested: "Någon (förhoppningsvis du) har begärt en inloggningskod till Dandelion:"
-      best_wishes: Allt gott,
-      signature: Dandelion-teamet

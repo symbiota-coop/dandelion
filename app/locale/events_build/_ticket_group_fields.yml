@@ -1,0 +1,16 @@
+events_build:
+  _ticket_group_fields:
+    capacity:
+      en: Capacity
+      de: Kapazität
+      es: Aforo
+      fr: Capacité
+      pt-PT: Capacidade
+      sv: Kapacitet
+    capacity_tooltip:
+      en: Places in this group. Each ticket type can take up a different number of places
+      de: Plätze in dieser Gruppe. Jeder Tickettyp kann eine unterschiedliche Anzahl an Plätzen belegen
+      es: Plazas de este grupo. Cada tipo de entrada puede ocupar un número distinto de plazas
+      fr: Nombre de places de ce groupe. Chaque type de billet peut occuper un nombre de places différent
+      pt-PT: Lugares neste grupo. Cada tipo de bilhete pode ocupar um número diferente de lugares
+      sv: Platser i den här gruppen. Varje biljettyp kan ta upp ett olika antal platser

@@ -1,5 +1,0 @@
-sv:
-  purchase:
-    _started:
-      recording: Se en inspelning av det här evenemanget som började %{date} 🍿
-      started_ago: Det här evenemanget började för %{time} sedan

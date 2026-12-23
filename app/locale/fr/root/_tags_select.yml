@@ -1,5 +1,0 @@
-fr:
-  root:
-    _tags_select:
-      tags: Étiquettes
-      hint: "Appuyez sur la virgule pour ajouter une étiquette ou sur Entrée pour accepter une suggestion. Inutile de saisir #"

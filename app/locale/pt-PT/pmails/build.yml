@@ -1,8 +1,0 @@
-pt-PT:
-  pmails:
-    build:
-      people:
-        one: "%{count} pessoa"
-        other: "%{count} pessoas"
-      save_and_continue: Guardar e continuar
-      set_to_field: "Defina o campo Para"

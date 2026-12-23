@@ -1,0 +1,72 @@
+event_feedbacks:
+  _feedback_summary:
+    ai_generated_summary:
+      en: AI-generated summary ✨
+      de: KI-generierte Zusammenfassung ✨
+      es: Resumen de opiniones generado por IA ✨
+      fr: Résumé des avis généré par IA ✨
+      pt-PT: Resumo gerado por IA ✨
+      sv: AI-genererad sammanfattning ✨
+    generating:
+      en: Generating feedback summary…
+      de: Feedback-Zusammenfassung wird erstellt…
+      es: Generando el resumen de opiniones…
+      fr: Génération du résumé des avis…
+      pt-PT: A gerar o resumo do feedback…
+      sv: Skapar sammanfattning av feedbacken…
+    failed:
+      en: Couldn't generate a feedback summary ·
+      de: Die Feedback-Zusammenfassung konnte nicht erstellt werden ·
+      es: No se ha podido generar el resumen de opiniones ·
+      fr: Impossible de générer un résumé des avis ·
+      pt-PT: Não foi possível gerar um resumo do feedback ·
+      sv: Det gick inte att skapa en sammanfattning av feedbacken ·
+    try_again:
+      en: Try again
+      de: Erneut versuchen
+      es: Volver a intentarlo
+      fr: Réessayer
+      pt-PT: Tentar novamente
+      sv: Försök igen
+    refresh_summary:
+      en: Refresh feedback summary
+      de: Feedback-Zusammenfassung aktualisieren
+      es: Actualizar el resumen de opiniones
+      fr: Actualiser le résumé des avis
+      pt-PT: Atualizar o resumo do feedback
+      sv: Uppdatera sammanfattningen av feedbacken
+    last_updated_html:
+      en: Last updated %{time} ·
+      de: Zuletzt aktualisiert %{time} ·
+      es: Última actualización %{time} ·
+      fr: Dernière mise à jour %{time} ·
+      pt-PT: Última atualização %{time} ·
+      sv: Senast uppdaterad %{time} ·
+    refresh:
+      en: Refresh
+      de: Aktualisieren
+      es: Actualizar
+      fr: Actualiser
+      pt-PT: Atualizar
+      sv: Uppdatera
+    refresh_again:
+      en: Refresh again in %{time}
+      de: Erneut aktualisieren in %{time}
+      es: Podrás actualizar de nuevo en %{time}
+      fr: Actualiser à nouveau dans %{time}
+      pt-PT: Atualizar novamente dentro de %{time}
+      sv: Uppdatera igen om %{time}
+    remove_confirm:
+      en: Are you sure you want to remove this feedback summary?
+      de: Sind Sie sicher, dass Sie diese Feedback-Zusammenfassung entfernen möchten?
+      es: ¿Seguro que quieres eliminar este resumen de opiniones?
+      fr: Êtes-vous sûr de vouloir supprimer ce résumé des avis ?
+      pt-PT: Tem a certeza de que quer remover este resumo do feedback?
+      sv: Är du säker på att du vill ta bort den här sammanfattningen av feedbacken?
+    remove:
+      en: Remove
+      de: Entfernen
+      es: Eliminar
+      fr: Supprimer
+      pt-PT: Remover
+      sv: Ta bort

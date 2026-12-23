@@ -1,0 +1,9 @@
+pmails:
+  _block:
+    ago:
+      en: "%{time} ago"
+      de: "vor %{time}"
+      es: "hace %{time}"
+      fr: "il y a %{time}"
+      pt-PT: "há %{time}"
+      sv: "%{time} sedan"

@@ -1,0 +1,16 @@
+timetables:
+  _tactivity_form:
+    create:
+      en: Create activity
+      de: Aktivität erstellen
+      es: Crear actividad
+      fr: Créer l'activité
+      pt-PT: Criar atividade
+      sv: Skapa aktivitet
+    update:
+      en: Update activity
+      de: Aktivität aktualisieren
+      es: Actualizar actividad
+      fr: Mettre à jour l'activité
+      pt-PT: Atualizar atividade
+      sv: Uppdatera aktivitet

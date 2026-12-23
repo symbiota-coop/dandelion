@@ -1,0 +1,9 @@
+emails:
+  activity_application:
+    applied_html:
+      en: '%{name} applied to %{activity}. <a href="%{url}">View the application</a>'
+      de: '%{name} hat sich bei %{activity} beworben. <a href="%{url}">Bewerbung ansehen</a>'
+      es: '%{name} ha solicitado unirse a %{activity}. <a href="%{url}">Ver la solicitud</a>'
+      fr: '%{name} a candidaté à %{activity}. <a href="%{url}">Voir la candidature</a>'
+      pt-PT: '%{name} candidatou-se a %{activity}. <a href="%{url}">Ver a candidatura</a>'
+      sv: '%{name} ansökte till %{activity}. <a href="%{url}">Visa ansökan</a>'

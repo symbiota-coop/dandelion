@@ -1,5 +1,0 @@
-de:
-  emails:
-    refund_failed_ticket:
-      tried_html: "Wir haben versucht, das Ticket von %{name} (<a href=\"mailto:%{email}\">%{email}</a>) für die Veranstaltung <a href=\"%{url}\">%{event}</a> über %{provider} zu erstatten, haben aber einen Fehler erhalten:"
-      retry: Sie können die Rückerstattung in Ihrem %{provider}-Dashboard erneut versuchen.

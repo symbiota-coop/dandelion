@@ -1,5 +1,0 @@
-fr:
-  rpayments:
-    _build:
-      create: Créer le paiement
-      save: Enregistrer le paiement

@@ -1,0 +1,21 @@
+events:
+  _sessions_box:
+    sessions:
+      en:
+        one: "%{count} session"
+        other: "%{count} sessions"
+      de:
+        one: "%{count} Sitzung"
+        other: "%{count} Sitzungen"
+      es:
+        one: "%{count} sesión"
+        other: "%{count} sesiones"
+      fr:
+        one: "%{count} séance"
+        other: "%{count} séances"
+      pt-PT:
+        one: "%{count} sessão"
+        other: "%{count} sessões"
+      sv:
+        one: "%{count} session"
+        other: "%{count} sessioner"

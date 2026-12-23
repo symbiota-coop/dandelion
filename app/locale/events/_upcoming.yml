@@ -1,0 +1,9 @@
+events:
+  _upcoming:
+    title:
+      en: Upcoming %{name} events
+      de: Bevorstehende Veranstaltungen von %{name}
+      es: Próximos eventos de %{name}
+      fr: Prochains événements de %{name}
+      pt-PT: Próximos eventos de %{name}
+      sv: Kommande evenemang från %{name}

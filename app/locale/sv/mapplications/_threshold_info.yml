@@ -1,6 +1,0 @@
-sv:
-  mapplications:
-    _threshold_info:
-      accepted_upon: Ansökningar syns för alla nuvarande medlemmar och godkänns när de får %{threshold} %{vouchers}.
-      democratic: Det här antalet bestäms demokratiskt av alla medlemmar i sammankomsten.
-      visible: Ansökningar syns för alla nuvarande medlemmar.

@@ -1,0 +1,156 @@
+root:
+  dandelion_vs_luma:
+    strapline_html:
+      en: The top 5 reasons to choose <strong class="gradient-text">Dandelion over Luma</strong>
+      de: Die 5 wichtigsten Gründe, sich für <strong class="gradient-text">Dandelion statt Luma</strong> zu entscheiden
+      es: Las 5 mejores razones para elegir <strong class="gradient-text">Dandelion en lugar de Luma</strong>
+      fr: Les 5 meilleures raisons de choisir <strong class="gradient-text">Dandelion plutôt que Luma</strong>
+      pt-PT: As 5 principais razões para escolher o <strong class="gradient-text">Dandelion em vez do Luma</strong>
+      sv: De 5 främsta skälen att välja <strong class="gradient-text">Dandelion framför Luma</strong>
+    hero_intro:
+      en: Here's why organisers are choosing a fee-free, co-op-run alternative with a transparent reputation system.
+      de: Darum entscheiden sich Veranstalter für eine gebührenfreie, genossenschaftlich betriebene Alternative mit transparentem Reputationssystem.
+      es: Por qué cada vez más organizadores eligen una alternativa sin comisiones, gestionada como cooperativa y con un sistema de reputación transparente.
+      fr: Voici pourquoi les organisateurs choisissent une alternative sans frais, gérée en coopérative, avec un système de réputation transparent.
+      pt-PT: Eis por que razão os organizadores estão a escolher uma alternativa sem taxas, gerida por uma cooperativa, com um sistema de reputação transparente.
+      sv: Så här tänker arrangörer som väljer ett avgiftsfritt alternativ som drivs som kooperativ, med ett öppet omdömessystem.
+    list_an_event:
+      en: List an event
+      de: Veranstaltung eintragen
+      es: Publicar un evento
+      fr: Publier un événement
+      pt-PT: Publicar um evento
+      sv: Lägg upp ett evenemang
+    see_all_features:
+      en: See all features
+      de: Alle Funktionen ansehen
+      es: Ver todas las funciones
+      fr: Voir toutes les fonctionnalités
+      pt-PT: Ver todas as funcionalidades
+      sv: Se alla funktioner
+    why_switching:
+      en: Why organisers are switching
+      de: Warum Veranstalter wechseln
+      es: Por qué los organizadores se cambian
+      fr: Pourquoi les organisateurs changent
+      pt-PT: Por que razão os organizadores estão a mudar
+      sv: Därför byter arrangörer
+    ready:
+      en: Ready to make the switch?
+      de: Bereit für den Wechsel?
+      es: ¿Listo para dar el paso?
+      fr: Prêt à franchir le pas ?
+      pt-PT: Pronto para mudar?
+      sv: Redo att byta?
+    join:
+      en: Join a growing community of organisers creating soulful, participatory and regenerative events, on a platform that puts people before profit.
+      de: Werden Sie Teil einer wachsenden Community von Veranstaltern, die seelenvolle, partizipative und regenerative Veranstaltungen schaffen, auf einer Plattform, die Menschen vor Profit stellt.
+      es: Únete a una comunidad en crecimiento de organizadores que crean eventos con alma, participativos y regenerativos, en una plataforma que pone a las personas por delante del beneficio.
+      fr: Rejoignez une communauté grandissante d'organisateurs qui créent des événements inspirants, participatifs et régénératifs, sur une plateforme qui place les gens avant le profit.
+      pt-PT: Junte-se a uma comunidade crescente de organizadores que criam eventos com alma, participativos e regenerativos, numa plataforma que coloca as pessoas à frente do lucro.
+      sv: Gå med i en växande gemenskap av arrangörer som skapar själfulla, deltagande och regenerativa evenemang, på en plattform som sätter människor före vinst.
+    reason_1_title:
+      en: No platform fees, ever
+      de: Keine Plattformgebühren, niemals
+      es: Sin comisiones de plataforma, nunca
+      fr: Aucuns frais de plateforme, jamais
+      pt-PT: Sem taxas de plataforma, nunca
+      sv: Aldrig några plattformsavgifter
+    reason_1_desc:
+      en: Luma charges a 5% platform fee on paid tickets, or $59/month to remove it. On Dandelion, there are no platform fees, full stop. You only pay what the payment processor charges. That means more money goes directly to you and your event.
+      de: Luma erhebt auf kostenpflichtige Tickets eine Plattformgebühr von 5 % oder verlangt 59 $ im Monat, um sie zu entfernen. Bei Dandelion gibt es keine Plattformgebühren, Punkt. Sie zahlen nur, was der Zahlungsdienstleister berechnet. So landet mehr Geld direkt bei Ihnen und Ihrer Veranstaltung.
+      es: Luma cobra una comisión del 5 % sobre las entradas de pago, o 59 $ al mes por quitarla. En Dandelion no hay comisiones de plataforma, punto. Solo pagas lo que cobra el procesador de pagos. Así, más dinero llega directamente a ti y a tu evento.
+      fr: Luma prélève 5 % de frais de plateforme sur les billets payants, ou 59 $/mois pour les supprimer. Sur Dandelion, il n'y a aucuns frais de plateforme, point final. Vous ne payez que ce que facture le prestataire de paiement. Cela signifie que plus d'argent va directement à vous et à votre événement.
+      pt-PT: O Luma cobra uma taxa de plataforma de 5% sobre os bilhetes pagos, ou 59 $/mês para a eliminar. No Dandelion, não há taxas de plataforma, ponto final. Só paga o que o processador de pagamentos cobra. Isto significa que mais dinheiro vai diretamente para si e para o seu evento.
+      sv: Luma tar 5 % i plattformsavgift på betalbiljetter, eller 59 USD/månad för att slippa den. På Dandelion finns inga plattformsavgifter, punkt slut. Du betalar bara vad betalningsleverantören tar. Det betyder att mer pengar går direkt till dig och ditt evenemang.
+    reason_1_detail:
+      en: As a not-for-profit worker co-op, we don't need to extract fees to satisfy investors.
+      de: Als gemeinnützige Arbeitergenossenschaft müssen wir keine Gebühren abschöpfen, um Investoren zufriedenzustellen.
+      es: Como cooperativa de trabajo sin ánimo de lucro, no necesitamos sacar comisiones para contentar a inversores.
+      fr: En tant que coopérative de travailleurs à but non lucratif, nous n'avons pas besoin de prélever des frais pour satisfaire des investisseurs.
+      pt-PT: Como cooperativa de trabalhadores sem fins lucrativos, não precisamos de cobrar taxas para satisfazer investidores.
+      sv: Som ett ideellt arbetarkooperativ behöver vi inte ta ut avgifter för att nöja investerare.
+    reason_2_title:
+      en: Reputation, feedback and AI summaries
+      de: Reputation, Feedback und KI-Zusammenfassungen
+      es: Reputación, valoraciones y resúmenes con IA
+      fr: Réputation, avis et résumés par IA
+      pt-PT: Reputação, feedback e resumos com IA
+      sv: Rykte, feedback och AI-sammanfattningar
+    reason_2_desc:
+      en: On Dandelion, attendee ratings are public, building a visible reputation for you as an organiser, and AI-powered summaries surface actionable insights from your feedback. Luma has feedback too, but it's hidden and doesn't build reputation.
+      de: Bei Dandelion sind die Bewertungen der Teilnehmenden öffentlich und bauen für Sie als Veranstalter eine sichtbare Reputation auf, und KI-gestützte Zusammenfassungen machen aus Ihrem Feedback konkrete Erkenntnisse. Auch Luma hat Feedback, aber es ist verborgen und baut keine Reputation auf.
+      es: En Dandelion, las valoraciones de las personas asistentes son públicas y construyen una reputación visible para ti como organizador, y los resúmenes generados con IA extraen ideas útiles de tus valoraciones. Luma también tiene valoraciones, pero están ocultas y no generan reputación.
+      fr: Sur Dandelion, les notes des participants sont publiques, ce qui vous construit une réputation visible en tant qu'organisateur, et des résumés générés par IA font ressortir des enseignements concrets de vos avis. Luma propose aussi des avis, mais ils sont cachés et ne construisent aucune réputation.
+      pt-PT: No Dandelion, as avaliações dos participantes são públicas, construindo uma reputação visível para si como organizador, e os resumos com IA destacam informações úteis a partir do seu feedback. O Luma também tem feedback, mas está oculto e não constrói reputação.
+      sv: På Dandelion är deltagarnas betyg offentliga, vilket bygger ett synligt rykte för dig som arrangör, och AI-drivna sammanfattningar lyfter fram användbara insikter ur din feedback. Luma har också feedback, men den är dold och bygger inget rykte.
+    reason_2_detail:
+      en: A transparent reputation system that helps attendees find great organisers and helps you continuously improve.
+      de: Ein transparentes Reputationssystem, das Teilnehmenden hilft, großartige Veranstalter zu finden, und Ihnen hilft, sich stetig zu verbessern.
+      es: Un sistema de reputación transparente que ayuda a los asistentes a encontrar a grandes organizadores y a ti a mejorar continuamente.
+      fr: Un système de réputation transparent qui aide les participants à trouver d'excellents organisateurs et vous aide à vous améliorer en continu.
+      pt-PT: Um sistema de reputação transparente que ajuda os participantes a encontrar ótimos organizadores e o ajuda a melhorar continuamente.
+      sv: Ett öppet omdömessystem som hjälper deltagare att hitta bra arrangörer och hjälper dig att hela tiden bli bättre.
+    reason_3_title:
+      en: Full-width event banners
+      de: Banner in voller Breite
+      es: Banners de evento a todo el ancho
+      fr: Bannières d'événement pleine largeur
+      pt-PT: Banners de evento em largura total
+      sv: Evenemangsbanners i full bredd
+    reason_3_desc:
+      en: Dandelion gives your events the visual impact they deserve with full-width banner images that make your event page stand out. On Luma, your event imagery is constrained to a small box at the top of the page.
+      de: Dandelion verleiht Ihren Veranstaltungen die visuelle Wirkung, die sie verdienen, mit Bannerbildern in voller Breite, die Ihre Veranstaltungsseite hervorstechen lassen. Bei Luma ist Ihr Bildmaterial auf eine kleine Box am Seitenanfang beschränkt.
+      es: Dandelion da a tus eventos el impacto visual que merecen, con imágenes de banner a todo el ancho que hacen destacar la página de tu evento. En Luma, la imagen de tu evento queda limitada a un cuadro pequeño en la parte superior de la página.
+      fr: Dandelion donne à vos événements l'impact visuel qu'ils méritent grâce à des bannières pleine largeur qui font ressortir votre page d'événement. Sur Luma, l'image de votre événement est confinée dans un petit cadre en haut de la page.
+      pt-PT: O Dandelion dá aos seus eventos o impacto visual que merecem, com imagens de banner em largura total que fazem a página do seu evento destacar-se. No Luma, a imagem do seu evento fica limitada a uma pequena caixa no topo da página.
+      sv: Dandelion ger dina evenemang den visuella slagkraft de förtjänar, med bannerbilder i full bredd som får din evenemangssida att sticka ut. På Luma är bilderna för ditt evenemang instängda i en liten ruta högst upp på sidan.
+    reason_3_detail:
+      en: First impressions matter. A stunning full-width banner sets the tone for your event before attendees read a single word.
+      de: Der erste Eindruck zählt. Ein beeindruckendes Banner in voller Breite stimmt auf Ihre Veranstaltung ein, bevor die Teilnehmenden ein einziges Wort gelesen haben.
+      es: La primera impresión importa. Un banner espectacular a todo el ancho marca el tono de tu evento antes de que los asistentes lean una sola palabra.
+      fr: La première impression compte. Une superbe bannière pleine largeur donne le ton de votre événement avant même que les participants n'aient lu un seul mot.
+      pt-PT: As primeiras impressões contam. Um banner deslumbrante em largura total define o tom do seu evento antes de os participantes lerem uma única palavra.
+      sv: Första intrycket räknas. En slående banner i full bredd sätter tonen för ditt evenemang innan deltagarna hunnit läsa ett enda ord.
+    reason_4_title:
+      en: Run by a worker co-op, not venture capital
+      de: Betrieben von einer Arbeitergenossenschaft, nicht von Risikokapital
+      es: Gestionada por una cooperativa de trabajo, no por capital riesgo
+      fr: Gérée par une coopérative de travailleurs, pas par du capital-risque
+      pt-PT: Gerido por uma cooperativa de trabalhadores, não por capital de risco
+      sv: Drivs av ett arbetarkooperativ, inte riskkapital
+    reason_4_desc:
+      en: 'Luma is a VC-backed startup that needs to generate returns for investors. Dandelion is owned and run by the people who build it, a UK-based not-for-profit worker co-op. Our incentives are aligned with yours: making the best possible platform for event organisers.'
+      de: 'Luma ist ein von Risikokapital finanziertes Startup, das Renditen für Investoren erwirtschaften muss. Dandelion gehört den Menschen, die es entwickeln, und wird von ihnen betrieben: einer gemeinnützigen Arbeitergenossenschaft mit Sitz im Vereinigten Königreich. Unsere Interessen decken sich mit Ihren: die bestmögliche Plattform für Veranstalter zu schaffen.'
+      es: 'Luma es una startup respaldada por capital riesgo que necesita generar beneficios para sus inversores. Dandelion es propiedad de las personas que la construyen y la gestionan: una cooperativa de trabajo sin ánimo de lucro con sede en el Reino Unido. Nuestros incentivos van en la misma dirección que los tuyos: crear la mejor plataforma posible para quienes organizan eventos.'
+      fr: 'Luma est une start-up financée par du capital-risque, qui doit générer des rendements pour ses investisseurs. Dandelion appartient aux personnes qui la construisent et est gérée par elles : une coopérative de travailleurs à but non lucratif basée au Royaume-Uni. Nos intérêts sont alignés sur les vôtres : créer la meilleure plateforme possible pour les organisateurs d''événements.'
+      pt-PT: 'O Luma é uma startup financiada por capital de risco que precisa de gerar retorno para os investidores. O Dandelion pertence às pessoas que o constroem e é gerido por elas: uma cooperativa de trabalhadores sem fins lucrativos sediada no Reino Unido. Os nossos incentivos estão alinhados com os seus: criar a melhor plataforma possível para organizadores de eventos.'
+      sv: 'Luma är en riskkapitalfinansierad startup som måste ge avkastning till investerare. Dandelion ägs och drivs av de som bygger det, ett brittiskt ideellt arbetarkooperativ. Våra incitament är i linje med dina: att skapa bästa möjliga plattform för evenemangsarrangörer.'
+    reason_4_detail:
+      en: We'll never enshittify the platform, add intrusive ads, or chase growth metrics at the expense of our mission.
+      de: Wir werden die Plattform nie "enshittifizieren", aufdringliche Werbung einbauen oder Wachstumskennzahlen auf Kosten unserer Mission nachjagen.
+      es: Nunca degradaremos la plataforma, añadiremos anuncios intrusivos ni perseguiremos métricas de crecimiento a costa de nuestra misión.
+      fr: Nous ne dégraderons jamais la plateforme, n'ajouterons pas de publicités intrusives et ne courrons pas après les indicateurs de croissance au détriment de notre mission.
+      pt-PT: Nunca vamos degradar a plataforma, acrescentar anúncios intrusivos nem perseguir métricas de crescimento à custa da nossa missão.
+      sv: Vi kommer aldrig att förfula plattformen, lägga till påträngande reklam eller jaga tillväxtsiffror på bekostnad av vårt uppdrag.
+    reason_5_title:
+      en: Fair source and open data
+      de: Fair Source und offene Daten
+      es: Código de fuente justa y datos abiertos
+      fr: Fair source et données ouvertes
+      pt-PT: Fair source e dados abertos
+      sv: Fair source och öppna data
+    reason_5_desc:
+      en: 'Luma is a closed platform. Dandelion''s code is fair source and events are cross-posted to ATProto, so your content isn''t locked away in a walled garden. At the same time, Dandelion takes privacy seriously: we''re security audited and fully GDPR-compliant.'
+      de: 'Luma ist eine geschlossene Plattform. Der Code von Dandelion ist Fair Source und Veranstaltungen werden auch auf ATProto veröffentlicht, sodass Ihre Inhalte nicht in einem abgeschotteten Garten eingesperrt sind. Gleichzeitig nimmt Dandelion den Datenschutz ernst: Wir sind sicherheitsgeprüft und vollständig DSGVO-konform.'
+      es: 'Luma es una plataforma cerrada. El código de Dandelion es de fuente justa y los eventos se publican también en ATProto, así que tu contenido no queda encerrado en un jardín vallado. Al mismo tiempo, Dandelion se toma la privacidad en serio: contamos con auditoría de seguridad y cumplimos plenamente el RGPD.'
+      fr: 'Luma est une plateforme fermée. Le code de Dandelion est fair source et les événements sont publiés aussi sur ATProto, si bien que votre contenu n''est pas enfermé dans un jardin clos. Dandelion prend également la vie privée très au sérieux : nous avons fait l''objet d''un audit de sécurité et sommes entièrement conformes au RGPD.'
+      pt-PT: 'O Luma é uma plataforma fechada. O código do Dandelion é fair source e os eventos são publicados também no ATProto, para que o seu conteúdo não fique preso num jardim murado. Ao mesmo tempo, o Dandelion leva a privacidade a sério: temos auditorias de segurança e cumprimos totalmente o RGPD.'
+      sv: 'Luma är en sluten plattform. Dandelions kod är fair source och evenemang korspostas till ATProto, så ditt innehåll är inte inlåst i en sluten trädgård. Samtidigt tar Dandelion integritet på allvar: vi är säkerhetsgranskade och helt GDPR-kompatibla.'
+    reason_5_detail:
+      en: You can inspect how the platform works, and your events live on the open web, not just inside one company's silo.
+      de: Sie können nachvollziehen, wie die Plattform funktioniert, und Ihre Veranstaltungen leben im offenen Web, nicht nur im Silo eines einzelnen Unternehmens.
+      es: Puedes inspeccionar cómo funciona la plataforma, y tus eventos viven en la web abierta, no solo dentro del silo de una empresa.
+      fr: Vous pouvez inspecter le fonctionnement de la plateforme, et vos événements vivent sur le web ouvert, pas seulement dans le silo d'une entreprise.
+      pt-PT: Pode inspecionar o funcionamento da plataforma, e os seus eventos vivem na web aberta, não apenas dentro do silo de uma empresa.
+      sv: Du kan granska hur plattformen fungerar, och dina evenemang finns på det öppna nätet, inte bara inuti ett enda företags silo.

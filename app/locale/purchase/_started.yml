@@ -1,0 +1,16 @@
+purchase:
+  _started:
+    recording:
+      en: ! "Access a recording of this event that started on %{date} \U0001F37F"
+      de: ! "Zugang zu einer Aufzeichnung dieser Veranstaltung, die am %{date} begann \U0001F37F"
+      es: ! "Accede a una grabación de este evento que empezó el %{date} \U0001F37F"
+      fr: ! "Accéder à l'enregistrement de cet événement qui a commencé le %{date} \U0001F37F"
+      pt-PT: ! "Aceda a uma gravação deste evento, que começou em %{date} \U0001F37F"
+      sv: ! "Se en inspelning av det här evenemanget som började %{date} \U0001F37F"
+    started_ago:
+      en: This event started %{time} ago
+      de: Diese Veranstaltung hat vor %{time} begonnen
+      es: Este evento empezó hace %{time}
+      fr: Cet événement a commencé il y a %{time}
+      pt-PT: Este evento começou há %{time}
+      sv: Det här evenemanget började för %{time} sedan

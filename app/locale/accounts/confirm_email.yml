@@ -1,0 +1,30 @@
+accounts:
+  confirm_email:
+    signed_out:
+      en: "We signed out other browsers, as this account's email address hasn't been confirmed yet. If someone else might have set this account up, confirm your email address: that also replaces its password and disconnects any accounts like Google that were connected before, so they can't sign back in."
+      de: "Wir haben andere Browser abgemeldet, da die E-Mail-Adresse dieses Kontos noch nicht bestätigt wurde. Falls jemand anderes dieses Konto eingerichtet haben könnte, bestätigen Sie Ihre E-Mail-Adresse: Dadurch wird auch das Passwort ersetzt und alle zuvor verbundenen Konten wie Google werden getrennt, sodass sie sich nicht wieder anmelden können."
+      es: "Hemos cerrado la sesión en otros navegadores, porque la dirección de email de esta cuenta aún no está confirmada. Si alguien más puede haber creado esta cuenta, confirma tu dirección de email: así también se sustituye su contraseña y se desconectan las cuentas, como Google, que estuvieran conectadas antes, para que no puedan volver a iniciar sesión."
+      fr: "Nous avons déconnecté les autres navigateurs, car l'adresse e-mail de ce compte n'a pas encore été confirmée. Si quelqu'un d'autre a pu créer ce compte, confirmez votre adresse e-mail : cela remplace aussi son mot de passe et déconnecte les comptes tels que Google qui étaient reliés auparavant, afin qu'ils ne puissent plus se reconnecter."
+      pt-PT: "Terminámos a sessão nos outros navegadores, porque o endereço de email desta conta ainda não foi confirmado. Se outra pessoa puder ter criado esta conta, confirme o seu endereço de email: isso também substitui a palavra-passe e desliga quaisquer contas, como a Google, que estivessem ligadas anteriormente, para que não possam voltar a iniciar sessão."
+      sv: "Vi loggade ut andra webbläsare eftersom det här kontots e-postadress inte har bekräftats ännu. Om någon annan kan ha skapat det här kontot, bekräfta din e-postadress: det byter också ut kontots lösenord och kopplar bort konton som Google som var anslutna tidigare, så att de inte kan logga in igen."
+    confirm_html:
+      en: Confirm that <strong>%{email}</strong> is your email address?
+      de: Bestätigen Sie, dass <strong>%{email}</strong> Ihre E-Mail-Adresse ist?
+      es: "¿Confirmas que <strong>%{email}</strong> es tu dirección de email?"
+      fr: Confirmer que <strong>%{email}</strong> est votre adresse e-mail ?
+      pt-PT: Confirma que <strong>%{email}</strong> é o seu endereço de email?
+      sv: Bekräfta att <strong>%{email}</strong> är din e-postadress?
+    confirm_button:
+      en: Confirm my email address
+      de: Meine E-Mail-Adresse bestätigen
+      es: Confirmar mi dirección de email
+      fr: Confirmer mon adresse e-mail
+      pt-PT: Confirmar o meu endereço de email
+      sv: Bekräfta min e-postadress
+    not_now:
+      en: Not now
+      de: Nicht jetzt
+      es: Ahora no
+      fr: Pas maintenant
+      pt-PT: Agora não
+      sv: Inte nu

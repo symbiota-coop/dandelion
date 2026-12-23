@@ -1,5 +1,0 @@
-es:
-  root:
-    _tags_select:
-      tags: Etiquetas
-      hint: "Pulsa la coma para añadir una etiqueta o intro para aceptar una sugerencia. No hace falta #"

@@ -1,5 +1,0 @@
-de:
-  gatherings:
-    _joining_info:
-      join_html: Nichtmitglieder können über <a href="%{url}">%{url}</a> beitreten
-      apply_html: Nichtmitglieder können sich über <a href="%{url}">%{url}</a> bewerben

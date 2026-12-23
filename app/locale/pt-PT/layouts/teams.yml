@@ -1,8 +1,0 @@
-pt-PT:
-  layouts:
-    teams:
-      team_members: Membros da equipa
-      active_ago: Ativo há %{time}
-      leave_team: Sair da equipa
-      join: Juntar-se
-      edit_team: Editar equipa

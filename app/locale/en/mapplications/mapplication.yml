@@ -1,5 +1,0 @@
-en:
-  mapplications:
-    mapplication:
-      return_to: "applications"
-      title_html: "%{link}'s application"

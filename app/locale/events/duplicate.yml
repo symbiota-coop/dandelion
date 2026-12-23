@@ -1,0 +1,9 @@
+events:
+  duplicate:
+    duplicate_event:
+      en: Duplicate event
+      de: Veranstaltung duplizieren
+      es: Duplicar evento
+      fr: Dupliquer l'événement
+      pt-PT: Duplicar evento
+      sv: Duplicera evenemang

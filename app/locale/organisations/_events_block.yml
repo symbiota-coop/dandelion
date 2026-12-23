@@ -1,0 +1,9 @@
+organisations:
+  _events_block:
+    submit:
+      en: Submit an event for review
+      de: Veranstaltung zur Prüfung einreichen
+      es: Enviar un evento para su revisión
+      fr: Soumettre un événement pour relecture
+      pt-PT: Submeter um evento para revisão
+      sv: Skicka in ett evenemang för granskning

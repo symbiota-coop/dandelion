@@ -1,0 +1,142 @@
+pmails:
+  pmails:
+    new_message:
+      en: New message
+      de: Neue Nachricht
+      es: Nuevo mensaje
+      fr: Nouveau message
+      pt-PT: Nova mensagem
+      sv: Nytt meddelande
+    free_gift:
+      en: You've used your free gift of 1 email per month for up to %{limit} subscribers.
+      de: Sie haben Ihr kostenloses Geschenk von 1 E-Mail pro Monat für bis zu %{limit} Abonnenten bereits genutzt.
+      es: Has usado tu regalo gratuito de 1 correo al mes para hasta %{limit} suscriptores.
+      fr: Vous avez utilisé votre envoi gratuit d'1 e-mail par mois pour un maximum de %{limit} abonnés.
+      pt-PT: Já usou a sua oferta gratuita de 1 email por mês para até %{limit} subscritores.
+      sv: Du har använt din gratisgåva på 1 e-postmeddelande per månad till upp till %{limit} prenumeranter.
+    link_mailgun:
+      en: Link a Mailgun account to continue
+      de: Mailgun-Konto verknüpfen, um fortzufahren
+      es: Vincula una cuenta de Mailgun para continuar
+      fr: Associez un compte Mailgun pour continuer
+      pt-PT: Associe uma conta Mailgun para continuar
+      sv: Koppla ett Mailgun-konto för att fortsätta
+    being_sent:
+      en: Your message is being sent. This may take a few moments.
+      de: Ihre Nachricht wird gesendet. Das kann einen Moment dauern.
+      es: Tu mensaje se está enviando. Puede tardar unos instantes.
+      fr: Votre message est en cours d'envoi. Cela peut prendre quelques instants.
+      pt-PT: A sua mensagem está a ser enviada. Isto pode demorar alguns instantes.
+      sv: Ditt meddelande skickas. Det kan ta en liten stund.
+    to:
+      en: To
+      de: An
+      es: Para
+      fr: Destinataires
+      pt-PT: Para
+      sv: Till
+    everyone:
+      en: Everyone in %{name}
+      de: Alle in %{name}
+      es: Todas las personas de %{name}
+      fr: Tous les membres de %{name}
+      pt-PT: Todos em %{name}
+      sv: Alla i %{name}
+    monthly_donors:
+      en: Monthly donors
+      de: Monatliche Spendende
+      es: Donantes mensuales
+      fr: Donateurs mensuels
+      pt-PT: Doadores mensais
+      sv: Månatliga givare
+    not_monthly_donors:
+      en: People who aren't monthly donors
+      de: Personen, die keine monatlichen Spendenden sind
+      es: Personas que no son donantes mensuales
+      fr: Personnes qui ne font pas de don mensuel
+      pt-PT: Pessoas que não são doadores mensais
+      sv: Personer som inte är månatliga givare
+    waitlists:
+      en: Waitlists
+      de: Wartelisten
+      es: Listas de espera
+      fr: Listes d'attente
+      pt-PT: Listas de espera
+      sv: Väntelistor
+    subject:
+      en: Subject
+      de: Betreff
+      es: Asunto
+      fr: Objet
+      pt-PT: Assunto
+      sv: Ämne
+    from:
+      en: From
+      de: Von
+      es: De
+      fr: De
+      pt-PT: De
+      sv: Från
+    created_by:
+      en: Created by
+      de: Erstellt von
+      es: Creado por
+      fr: Créé par
+      pt-PT: Criada por
+      sv: Skapad av
+    status:
+      en: Status
+      de: Status
+      es: Estado
+      fr: Statut
+      pt-PT: Estado
+      sv: Status
+    sent:
+      en: Sent
+      de: Gesendet
+      es: Enviado
+      fr: Envoyé
+      pt-PT: Enviada
+      sv: Skickat
+    sending:
+      en: Sending
+      de: Wird gesendet
+      es: Enviando
+      fr: Envoi en cours
+      pt-PT: A enviar
+      sv: Skickas
+    created_at:
+      en: Created at %{time}
+      de: Erstellt am %{time}
+      es: Creado el %{time}
+      fr: Créé à %{time}
+      pt-PT: Criada em %{time}
+      sv: Skapad %{time}
+    last_saved_at:
+      en: Last saved at %{time}
+      de: Zuletzt gespeichert am %{time}
+      es: Guardado por última vez el %{time}
+      fr: Dernier enregistrement à %{time}
+      pt-PT: Guardada pela última vez em %{time}
+      sv: Senast sparad %{time}
+    queued_for_sending_at:
+      en: Queued for sending at %{time}
+      de: Zum Versand eingeplant für %{time}
+      es: En cola para enviarse el %{time}
+      fr: En file d'attente pour envoi à %{time}
+      pt-PT: Em fila para envio desde %{time}
+      sv: Köat för utskick %{time}
+    sent_at:
+      en: Sent at %{time}
+      de: Gesendet am %{time}
+      es: Enviado el %{time}
+      fr: Envoyé à %{time}
+      pt-PT: Enviada em %{time}
+      sv: Skickat %{time}
+    will_be_sent_at:
+      en: Will be sent at %{time}
+      de: Wird gesendet am %{time}
+      es: Se enviará el %{time}
+      fr: Sera envoyé à %{time}
+      pt-PT: Será enviada em %{time}
+      sv: Skickas %{time}

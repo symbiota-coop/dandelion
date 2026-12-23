@@ -1,9 +1,0 @@
-fr:
-  mapplications:
-    _mapplication_row:
-      accepted: Acceptée !
-      paused_by: Mise en pause par %{name}
-      accept: Accepter
-      unpause: Reprendre
-      pause: Mettre en pause
-      confirm_delete: Voulez-vous vraiment supprimer cette candidature ?

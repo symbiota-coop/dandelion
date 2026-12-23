@@ -1,9 +1,0 @@
-es:
-  event_feedbacks:
-    _rating_breakdown:
-      ratings:
-        one: "%{count} valoración"
-        other: "%{count} valoraciones"
-      star_ratings:
-        one: "%{count} valoración de %{stars} estrellas"
-        other: "%{count} valoraciones de %{stars} estrellas"

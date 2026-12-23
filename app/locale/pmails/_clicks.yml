@@ -1,0 +1,37 @@
+pmails:
+  _clicks:
+    link:
+      en: Link
+      de: Link
+      es: Enlace
+      fr: Lien
+      pt-PT: Ligação
+      sv: Länk
+    clicks:
+      en: Clicks
+      de: Klicks
+      es: Clics
+      fr: Clics
+      pt-PT: Cliques
+      sv: Klick
+    desktop:
+      en: Desktop
+      de: Desktop
+      es: Ordenador
+      fr: Ordinateur
+      pt-PT: Computador
+      sv: Dator
+    mobile:
+      en: Mobile
+      de: Mobil
+      es: Móvil
+      fr: Mobile
+      pt-PT: Telemóvel
+      sv: Mobil
+    tablet:
+      en: Tablet
+      de: Tablet
+      es: Tableta
+      fr: Tablette
+      pt-PT: Tablet
+      sv: Surfplatta

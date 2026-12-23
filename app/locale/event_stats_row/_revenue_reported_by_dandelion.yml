@@ -1,0 +1,28 @@
+event_stats_row:
+  _revenue_reported_by_dandelion:
+    from_orders_html:
+      en: '%{amount} from <a href="%{path}">%{orders}</a>'
+      de: '%{amount} aus <a href="%{path}">%{orders}</a>'
+      es: '%{amount} de <a href="%{path}">%{orders}</a>'
+      fr: '%{amount} sur <a href="%{path}">%{orders}</a>'
+      pt-PT: '%{amount} de <a href="%{path}">%{orders}</a>'
+      sv: '%{amount} från <a href="%{path}">%{orders}</a>'
+    orders:
+      en:
+        one: "%{count} order"
+        other: "%{count} orders"
+      de:
+        one: "%{count} Bestellung"
+        other: "%{count} Bestellungen"
+      es:
+        one: "%{count} pedido"
+        other: "%{count} pedidos"
+      fr:
+        one: "%{count} commande"
+        other: "%{count} commandes"
+      pt-PT:
+        one: "%{count} encomenda"
+        other: "%{count} encomendas"
+      sv:
+        one: "%{count} beställning"
+        other: "%{count} beställningar"

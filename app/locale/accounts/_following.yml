@@ -1,0 +1,16 @@
+accounts:
+  _following:
+    starred:
+      en: Starred
+      de: Markiert
+      es: Destacados
+      fr: Favoris
+      pt-PT: Favoritos
+      sv: Stjärnmärkta
+    everyone:
+      en: Everyone
+      de: Alle
+      es: Todos
+      fr: Tout le monde
+      pt-PT: Todos
+      sv: Alla

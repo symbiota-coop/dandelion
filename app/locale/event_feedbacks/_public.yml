@@ -1,0 +1,30 @@
+event_feedbacks:
+  _public:
+    show_extract:
+      en: Show an extract
+      de: Auszug anzeigen
+      es: Mostrar un extracto
+      fr: Afficher un extrait
+      pt-PT: Mostrar um excerto
+      sv: Visa ett utdrag
+    public_extract:
+      en: Public extract
+      de: Öffentlicher Auszug
+      es: Extracto público
+      fr: Extrait public
+      pt-PT: Excerto público
+      sv: Offentligt utdrag
+    placeholder:
+      en: Paste an extract here to show it publicly
+      de: Fügen Sie hier einen Auszug ein, um ihn öffentlich anzuzeigen
+      es: Pega aquí un extracto para mostrarlo públicamente
+      fr: Collez ici un extrait pour l'afficher publiquement
+      pt-PT: Cole aqui um excerto para o mostrar publicamente
+      sv: Klistra in ett utdrag här för att visa det offentligt
+    save_extract:
+      en: Save extract
+      de: Auszug speichern
+      es: Guardar extracto
+      fr: Enregistrer l'extrait
+      pt-PT: Guardar excerto
+      sv: Spara utdrag

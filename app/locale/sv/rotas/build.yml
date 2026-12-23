@@ -1,6 +1,0 @@
-sv:
-  rotas:
-    build:
-      return_to_shifts: pass
-      return_to_rota: schema
-      create: Skapa ett schema

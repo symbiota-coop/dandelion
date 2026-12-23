@@ -1,0 +1,16 @@
+events:
+  _block_main:
+    host_facilitators:
+      en: Host/facilitators
+      de: Gastgeber/Facilitators
+      es: Anfitrión/facilitadores
+      fr: Hôte/animateurs
+      pt-PT: Anfitrião/facilitadores
+      sv: Värd/facilitatorer
+    dates_times:
+      en: Dates/times
+      de: Daten/Zeiten
+      es: Fechas/horarios
+      fr: Dates/horaires
+      pt-PT: Datas/horas
+      sv: Datum/tider

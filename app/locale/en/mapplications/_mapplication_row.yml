@@ -1,9 +1,0 @@
-en:
-  mapplications:
-    _mapplication_row:
-      accepted: Accepted!
-      paused_by: Paused by %{name}
-      accept: Accept
-      unpause: Unpause
-      pause: Pause
-      confirm_delete: Are you sure you want to delete this application?

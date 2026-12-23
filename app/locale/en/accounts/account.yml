@@ -1,9 +1,0 @@
-en:
-  accounts:
-    account:
-      upcoming_events: Upcoming events
-      upcoming_events_featuring: Upcoming events featuring %{name} and %{pronoun} stars
-      private_sessions: Private sessions
-      feedback: Feedback on %{name}'s events
-      following: Following
-      followers: Followers

@@ -1,8 +1,0 @@
-pt-PT:
-  teams:
-    _teams:
-      team: Equipa
-      members: Membros
-      leave: Sair de %{name}?
-      remove: Remover esta pessoa de %{name}?
-      none: n/d

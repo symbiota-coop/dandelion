@@ -1,0 +1,37 @@
+organisation_tiers:
+  organisation_tiers:
+    intro:
+      en: Tiers allow you to give discounts to people making regular donations to your organisation.
+      de: Mit Stufen können Sie Personen, die regelmäßig an Ihre Organisation spenden, Rabatte gewähren.
+      es: Los niveles te permiten ofrecer descuentos a quienes hacen donaciones periódicas a tu organización.
+      fr: Les paliers vous permettent d'accorder des réductions aux personnes qui font des dons réguliers à votre organisation.
+      pt-PT: Os níveis permitem oferecer descontos a quem faz donativos regulares à sua organização.
+      sv: Med nivåer kan du ge rabatter till personer som donerar regelbundet till din organisation.
+    create:
+      en: Create a tier
+      de: Stufe erstellen
+      es: Crear un nivel
+      fr: Créer un palier
+      pt-PT: Criar um nível
+      sv: Skapa en nivå
+    tier_name:
+      en: Tier name
+      de: Name der Stufe
+      es: Nombre del nivel
+      fr: Nom du palier
+      pt-PT: Nome do nível
+      sv: Nivåns namn
+    threshold:
+      en: Threshold
+      de: Schwellenwert
+      es: Umbral
+      fr: Seuil
+      pt-PT: Limiar
+      sv: Tröskel
+    gocardless_id:
+      en: GoCardless ID
+      de: GoCardless-ID
+      es: ID de GoCardless
+      fr: Identifiant GoCardless
+      pt-PT: ID do GoCardless
+      sv: GoCardless-ID

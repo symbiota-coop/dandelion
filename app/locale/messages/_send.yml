@@ -1,0 +1,37 @@
+messages:
+  _send:
+    blocked_html:
+      en: You are not able to send messages. If you think this is a mistake, please <a href="mailto:%{email}">contact us</a>.
+      de: Sie können keine Nachrichten senden. Wenn Sie glauben, dass dies ein Fehler ist, <a href="mailto:%{email}">kontaktieren Sie uns</a> bitte.
+      es: No puedes enviar mensajes. Si crees que se trata de un error, <a href="mailto:%{email}">contacta con nosotros</a>.
+      fr: Vous ne pouvez pas envoyer de messages. Si vous pensez qu'il s'agit d'une erreur, <a href="mailto:%{email}">contactez-nous</a>.
+      pt-PT: Não pode enviar mensagens. Se acha que se trata de um engano, <a href="mailto:%{email}">contacte-nos</a>.
+      sv: Du kan inte skicka meddelanden. Om du tror att det är ett misstag, <a href="mailto:%{email}">kontakta oss</a>.
+    unable_html:
+      en: You must <a href="/accounts/edit">confirm your email address</a> and <a href="/donate">donate to Dandelion</a>, join a gathering or attend an event before messaging.
+      de: Bevor Sie Nachrichten senden können, müssen Sie <a href="/accounts/edit">Ihre E-Mail-Adresse bestätigen</a> und <a href="/donate">an Dandelion spenden</a>, einer Zusammenkunft beitreten oder an einer Veranstaltung teilnehmen.
+      es: Debes <a href="/accounts/edit">confirmar tu dirección de email</a> y <a href="/donate">donar a Dandelion</a>, unirte a un encuentro o asistir a un evento antes de enviar mensajes.
+      fr: Vous devez <a href="/accounts/edit">confirmer votre adresse e-mail</a> et <a href="/donate">faire un don à Dandelion</a>, rejoindre un rassemblement ou participer à un événement avant de pouvoir envoyer des messages.
+      pt-PT: Tem de <a href="/accounts/edit">confirmar o seu endereço de email</a> e <a href="/donate">fazer um donativo ao Dandelion</a>, juntar-se a um encontro ou participar num evento antes de enviar mensagens.
+      sv: Du måste <a href="/accounts/edit">bekräfta din e-postadress</a> och <a href="/donate">donera till Dandelion</a>, gå med i en sammankomst eller delta i ett evenemang innan du kan skicka meddelanden.
+    type_a_message:
+      en: Type a message
+      de: Nachricht eingeben
+      es: Escribe un mensaje
+      fr: Écrire un message
+      pt-PT: Escreva uma mensagem
+      sv: Skriv ett meddelande
+    placeholder:
+      en: Type a message...
+      de: Nachricht eingeben ...
+      es: Escribe un mensaje...
+      fr: Écrire un message...
+      pt-PT: Escreva uma mensagem...
+      sv: Skriv ett meddelande...
+    send:
+      en: Send
+      de: Senden
+      es: Enviar
+      fr: Envoyer
+      pt-PT: Enviar
+      sv: Skicka

@@ -1,7 +1,0 @@
-fr:
-  emails:
-    feedback_summary:
-      intro: "Un nouveau résumé généré par IA des avis sur les événements que vous avez animés est disponible :"
-      visible_html: 'Il est visible sur votre <a href="%{profile_url}">page de profil</a> et dans l''<a href="%{directory_url}">annuaire des animateurs</a>. Vous pouvez l''actualiser ou le supprimer via les liens de votre page de profil.'
-      questions: Si vous avez des questions, n'hésitez pas à répondre à cet e-mail.
-      best_wishes_html: Cordialement,<br> Dandelion

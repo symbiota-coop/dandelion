@@ -1,5 +1,0 @@
-fr:
-  accounts:
-    _atproto_form:
-      placeholder: handle.bsky.social
-      aria_label: Identifiant Bluesky

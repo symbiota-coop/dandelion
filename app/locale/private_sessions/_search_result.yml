@@ -1,0 +1,9 @@
+private_sessions:
+  _search_result:
+    with_html:
+      en: with <a class="text-reset" href="%{path}">%{name}</a>
+      de: mit <a class="text-reset" href="%{path}">%{name}</a>
+      es: con <a class="text-reset" href="%{path}">%{name}</a>
+      fr: avec <a class="text-reset" href="%{path}">%{name}</a>
+      pt-PT: com <a class="text-reset" href="%{path}">%{name}</a>
+      sv: med <a class="text-reset" href="%{path}">%{name}</a>

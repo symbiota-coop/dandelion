@@ -1,9 +1,0 @@
-pt-PT:
-  rotas:
-    rota:
-      add_someone: Adicionar alguém a um turno
-      edit: Editar escala
-      reorder: Reordenar
-      export_csv: Exportar como CSV
-      roles: Funções
-      slots: Horários

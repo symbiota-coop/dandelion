@@ -1,5 +1,0 @@
-es:
-  stats:
-    images:
-      title: Imágenes
-      description: "Comprueba que libvips, tal como está instalado en este servidor, lee, dibuja y escribe imágenes como necesitan las subidas y las páginas: cada formato, una subida guardada como JPEG, las miniaturas que piden las páginas y las iniciales de un avatar. Trabajan en memoria y no guardan nada. Las comprobaciones de producción miran lo que se ha guardado en las últimas %{hours} horas."

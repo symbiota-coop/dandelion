@@ -1,6 +1,0 @@
-de:
-  mapplications:
-    _threshold_info:
-      accepted_upon: Bewerbungen sind für alle bestehenden Mitglieder sichtbar und werden angenommen, sobald sie %{threshold} %{vouchers} erhalten.
-      democratic: Diese Zahl wird demokratisch von allen Mitgliedern der Zusammenkunft festgelegt.
-      visible: Bewerbungen sind für alle bestehenden Mitglieder sichtbar.

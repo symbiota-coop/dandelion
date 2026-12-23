@@ -1,0 +1,30 @@
+stats:
+  charts:
+    active_organisations:
+      en: Active organisations
+      de: Aktive Organisationen
+      es: Organizaciones activas
+      fr: Organisations actives
+      pt-PT: Organizações ativas
+      sv: Aktiva organisationer
+    orders:
+      en: Orders
+      de: Bestellungen
+      es: Pedidos
+      fr: Commandes
+      pt-PT: Encomendas
+      sv: Beställningar
+    accounts:
+      en: Accounts
+      de: Konten
+      es: Cuentas
+      fr: Comptes
+      pt-PT: Contas
+      sv: Konton
+    dominance:
+      en: Dominance of leading organisation
+      de: Dominanz der führenden Organisation
+      es: Dominio de la organización líder
+      fr: Part de l'organisation en tête
+      pt-PT: Predominância da organização principal
+      sv: Ledande organisations dominans

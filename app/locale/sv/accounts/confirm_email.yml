@@ -1,7 +1,0 @@
-sv:
-  accounts:
-    confirm_email:
-      signed_out: "Vi loggade ut andra webbläsare eftersom det här kontots e-postadress inte har bekräftats ännu. Om någon annan kan ha skapat det här kontot, bekräfta din e-postadress: det byter också ut kontots lösenord och kopplar bort konton som Google som var anslutna tidigare, så att de inte kan logga in igen."
-      confirm_html: Bekräfta att <strong>%{email}</strong> är din e-postadress?
-      confirm_button: Bekräfta min e-postadress
-      not_now: Inte nu

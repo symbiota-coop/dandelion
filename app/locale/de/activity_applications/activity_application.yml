@@ -1,6 +1,0 @@
-de:
-  activity_applications:
-    activity_application:
-      back: "Bewerbungen für %{activity}"
-      title_html: Bewerbung von <a class="text-body" href="%{account_path}">%{account_name}</a> für <a class="text-body" href="%{activity_path}">%{activity_name}</a>
-      discussion: Diskussion

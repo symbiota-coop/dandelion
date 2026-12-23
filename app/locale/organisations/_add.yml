@@ -1,0 +1,23 @@
+organisations:
+  _add:
+    search:
+      en: Search organisations
+      de: Organisationen suchen
+      es: Buscar organizaciones
+      fr: Rechercher des organisations
+      pt-PT: Pesquisar organizações
+      sv: Sök organisationer
+    add:
+      en: Add %{role}
+      de: "%{role} hinzufügen"
+      es: Añadir %{role}
+      fr: Ajouter %{role}
+      pt-PT: Adicionar %{role}
+      sv: Lägg till %{role}
+    remove:
+      en: Remove %{role}
+      de: "%{role} entfernen"
+      es: Quitar %{role}
+      fr: Retirer %{role}
+      pt-PT: Remover %{role}
+      sv: Ta bort %{role}

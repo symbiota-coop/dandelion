@@ -1,8 +1,0 @@
-en:
-  event_feedbacks:
-    event_feedback:
-      attendee: Attendee
-      anonymous: Anonymous
-      rating: Rating
-      your_response: Your response
-      delete_confirm: Are you sure you want to permanently delete this feedback? This cannot be undone.

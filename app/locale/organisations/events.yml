@@ -1,0 +1,9 @@
+organisations:
+  events:
+    heading_html:
+      en: <a href="/o/%{slug}">%{name}</a>'s events
+      de: Veranstaltungen von <a href="/o/%{slug}">%{name}</a>
+      es: Eventos de <a href="/o/%{slug}">%{name}</a>
+      fr: Événements de <a href="/o/%{slug}">%{name}</a>
+      pt-PT: Eventos de <a href="/o/%{slug}">%{name}</a>
+      sv: <a href="/o/%{slug}">%{name}s</a> evenemang

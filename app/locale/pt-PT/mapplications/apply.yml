@@ -1,9 +1,0 @@
-pt-PT:
-  mapplications:
-    apply:
-      preview: Pré-visualização do formulário de candidatura (já é membro de %{gathering})
-      accepted_title: Foi aceite em %{gathering}
-      check_email: Verifique a sua aplicação de email para encontrar uma ligação de início de sessão.
-      thanks: Obrigado pela candidatura
-      apply: Candidatar-se
-      confirm_not_robot: "Confirme que não é um robô"

@@ -1,0 +1,72 @@
+activities_and_local_groups:
+  _followers:
+    search_people:
+      en: Search people
+      de: Personen suchen
+      es: Buscar personas
+      fr: Rechercher des personnes
+      pt-PT: Pesquisar pessoas
+      sv: Sök personer
+    subscribed_to_mailer:
+      en: Subscribed to mailer
+      de: Newsletter abonniert
+      es: Suscrito a la newsletter
+      fr: Abonné à la newsletter
+      pt-PT: Subscrito na newsletter
+      sv: Prenumererar på nyhetsbrev
+    upload_csv:
+      en: Upload CSV
+      de: CSV hochladen
+      es: Subir CSV
+      fr: Importer un CSV
+      pt-PT: Carregar CSV
+      sv: Ladda upp CSV
+    download_csv:
+      en: Download CSV
+      de: CSV herunterladen
+      es: Descargar CSV
+      fr: Télécharger le CSV
+      pt-PT: Transferir CSV
+      sv: Ladda ner CSV
+    add_a_follower:
+      en: Add a follower
+      de: Follower hinzufügen
+      es: Añadir un seguidor
+      fr: Ajouter un abonné
+      pt-PT: Adicionar um seguidor
+      sv: Lägg till en följare
+    add_follower:
+      en: Add follower
+      de: Follower hinzufügen
+      es: Añadir seguidor
+      fr: Ajouter l'abonné
+      pt-PT: Adicionar seguidor
+      sv: Lägg till följare
+    subscribed:
+      en: Subscribed
+      de: Abonniert
+      es: Suscrito
+      fr: Abonné
+      pt-PT: Subscrito
+      sv: Prenumererar
+    following_since:
+      en: Following since
+      de: Folgt seit
+      es: Sigue desde
+      fr: Abonné depuis
+      pt-PT: A seguir desde
+      sv: Följer sedan
+    remove_confirm:
+      en: Are you sure you want to remove this person?
+      de: Möchten Sie diese Person wirklich entfernen?
+      es: ¿Seguro que quieres eliminar a esta persona?
+      fr: Voulez-vous vraiment retirer cette personne ?
+      pt-PT: Tem a certeza de que quer remover esta pessoa?
+      sv: Är du säker på att du vill ta bort den här personen?
+    csv_format:
+      en: "CSV, two columns, with headers: name, email"
+      de: "CSV, zwei Spalten, mit Kopfzeile: name, email"
+      es: "CSV, dos columnas, con encabezados: name, email"
+      fr: "CSV, deux colonnes, avec en-têtes : name, email"
+      pt-PT: "CSV, duas colunas, com cabeçalhos: name, email"
+      sv: "CSV, två kolumner, med rubriker: name, email"

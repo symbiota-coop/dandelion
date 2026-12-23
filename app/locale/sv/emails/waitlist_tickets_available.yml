@@ -1,7 +1,0 @@
-sv:
-  emails:
-    waitlist_tickets_available:
-      previously_ticket_type_html: 'Du gick tidigare med i väntelistan för %{ticket_type}-biljetter till <a href="%{url}">%{event}</a>.'
-      previously_event_html: 'Du gick tidigare med i väntelistan för <a href="%{url}">%{event}</a>.'
-      good_news_html: 'Goda nyheter! Det finns nu biljetter. <a href="%{url}">Boka nu innan de säljer slut igen</a>.'
-      get_tickets_html: '<a href="%{url}">Skaffa biljetter</a>'

@@ -1,0 +1,37 @@
+emails:
+  reminder_starred:
+    reminder_about:
+      en: Reminder about
+      de: Erinnerung an
+      es: Recordatorio sobre
+      fr: Rappel concernant
+      pt-PT: Lembrete sobre
+      sv: Påminnelse om
+    starred_html:
+      en: Just a reminder that your starred event <a href="%{url}">%{event}</a> takes place a week from now.
+      de: "Zur Erinnerung: Ihre markierte Veranstaltung <a href=\"%{url}\">%{event}</a> findet in einer Woche statt."
+      es: 'Solo un recordatorio: el evento que marcaste con estrella, <a href="%{url}">%{event}</a>, tiene lugar dentro de una semana.'
+      fr: "Petit rappel : votre événement favori <a href=\"%{url}\">%{event}</a> a lieu dans une semaine."
+      pt-PT: Apenas um lembrete de que o seu evento favorito <a href="%{url}">%{event}</a> se realiza daqui a uma semana.
+      sv: En påminnelse om att ditt stjärnmärkta evenemang <a href="%{url}">%{event}</a> äger rum om en vecka.
+    best_wishes:
+      en: Best wishes,
+      de: Beste Grüße
+      es: Un saludo,
+      fr: Cordialement,
+      pt-PT: Com os melhores cumprimentos,
+      sv: Allt gott,
+    signature:
+      en: Dandelion
+      de: Dandelion
+      es: Dandelion
+      fr: Dandelion
+      pt-PT: Dandelion
+      sv: Dandelion
+    opt_out:
+      en: Opt out of reminders
+      de: Erinnerungen abbestellen
+      es: Dejar de recibir recordatorios
+      fr: Ne plus recevoir de rappels
+      pt-PT: Deixar de receber lembretes
+      sv: Avsluta påminnelser

@@ -1,5 +1,0 @@
-en:
-  events:
-    _feedback:
-      events_of: Feedback on %{name} events
-      facilitator_events: Feedback on %{name}'s events

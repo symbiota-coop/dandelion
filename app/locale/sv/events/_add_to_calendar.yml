@@ -1,7 +1,0 @@
-sv:
-  events:
-    _add_to_calendar:
-      add_to_google_calendar: Lägg till i Google Kalender
-      google: Google
-      add_as_ics: Lägg till som ICS
-      ics: ICS

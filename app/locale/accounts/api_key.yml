@@ -1,0 +1,79 @@
+accounts:
+  api_key:
+    api_key:
+      en: API key
+      de: API-Schlüssel
+      es: Clave de API
+      fr: Clé d'API
+      pt-PT: Chave de API
+      sv: API-nyckel
+    api_key_intro_html:
+      en: 'Your API key connects Dandelion to <a href="/docs/integrations">Zapier and AI assistants</a>. Anyone with it can act as you, so keep it secret. If someone else might have it, replace it: anything using the old one stops working until you give it the new one.'
+      de: 'Ihr API-Schlüssel verbindet Dandelion mit <a href="/docs/integrations">Zapier und KI-Assistenten</a>. Jeder, der ihn hat, kann in Ihrem Namen handeln, also halten Sie ihn geheim. Falls jemand anderes ihn haben könnte, ersetzen Sie ihn: Alles, was den alten verwendet, funktioniert nicht mehr, bis Sie den neuen eingeben.'
+      es: 'Tu clave de API conecta Dandelion con <a href="/docs/integrations">Zapier y asistentes de IA</a>. Quien la tenga puede actuar en tu nombre, así que mantenla en secreto. Si alguien más puede tenerla, sustitúyela: todo lo que use la antigua dejará de funcionar hasta que le des la nueva.'
+      fr: 'Votre clé d''API relie Dandelion à <a href="/docs/integrations">Zapier et aux assistants IA</a>. Toute personne qui la possède peut agir en votre nom, gardez-la donc secrète. Si quelqu''un d''autre peut l''avoir, remplacez-la : tout ce qui utilise l''ancienne cesse de fonctionner jusqu''à ce que vous lui donniez la nouvelle.'
+      pt-PT: 'A sua chave de API liga a Dandelion ao <a href="/docs/integrations">Zapier e a assistentes de IA</a>. Quem a tiver pode agir em seu nome, por isso mantenha-a secreta. Se outra pessoa a puder ter, substitua-a: tudo o que usar a antiga deixa de funcionar até lhe dar a nova.'
+      sv: 'Din API-nyckel kopplar Dandelion till <a href="/docs/integrations">Zapier och AI-assistenter</a>. Den som har den kan agera som du, så håll den hemlig. Om någon annan kan ha den, byt ut den: allt som använder den gamla slutar fungera tills du ger det den nya.'
+    replace_api_key_confirm:
+      en: Replace your API key? Anything using the old one stops working.
+      de: Ihren API-Schlüssel ersetzen? Alles, was den alten verwendet, funktioniert nicht mehr.
+      es: "¿Quieres sustituir tu clave de API? Todo lo que use la antigua dejará de funcionar."
+      fr: Remplacer votre clé d'API ? Tout ce qui utilise l'ancienne cessera de fonctionner.
+      pt-PT: Substituir a sua chave de API? Tudo o que usar a antiga deixa de funcionar.
+      sv: Byta ut din API-nyckel? Allt som använder den gamla slutar fungera.
+    replace_api_key:
+      en: Replace API key
+      de: API-Schlüssel ersetzen
+      es: Sustituir clave de API
+      fr: Remplacer la clé d'API
+      pt-PT: Substituir chave de API
+      sv: Byt ut API-nyckel
+    calendar_key:
+      en: Calendar key
+      de: Kalenderschlüssel
+      es: Clave del calendario
+      fr: Clé de calendrier
+      pt-PT: Chave do calendário
+      sv: Kalendernyckel
+    calendar_key_intro_html:
+      en: 'Your calendar key is in the links to your calendar feeds, like <a href="/events/my">your events</a> and <a href="/birthdays">birthdays</a>, so calendar apps can show them. Anyone with it can see those feeds. If someone else might have it, replace it: calendars subscribed to your feeds need subscribing to again.'
+      de: 'Ihr Kalenderschlüssel steckt in den Links zu Ihren Kalender-Feeds, etwa <a href="/events/my">Ihre Veranstaltungen</a> und <a href="/birthdays">Geburtstage</a>, damit Kalender-Apps sie anzeigen können. Jeder, der ihn hat, kann diese Feeds sehen. Falls jemand anderes ihn haben könnte, ersetzen Sie ihn: Kalender, die Ihre Feeds abonniert haben, müssen erneut abonnieren.'
+      es: 'Tu clave del calendario está en los enlaces a tus calendarios, como <a href="/events/my">tus eventos</a> y <a href="/birthdays">cumpleaños</a>, para que las aplicaciones de calendario puedan mostrarlos. Quien la tenga puede ver esos calendarios. Si alguien más puede tenerla, sustitúyela: tendrás que volver a suscribir los calendarios suscritos a tus feeds.'
+      fr: 'Votre clé de calendrier se trouve dans les liens de vos flux de calendrier, comme <a href="/events/my">vos événements</a> et <a href="/birthdays">les anniversaires</a>, afin que les applications de calendrier puissent les afficher. Toute personne qui la possède peut voir ces flux. Si quelqu''un d''autre peut l''avoir, remplacez-la : les calendriers abonnés à vos flux devront se réabonner.'
+      pt-PT: 'A sua chave do calendário está nas ligações para os seus feeds de calendário, como <a href="/events/my">os seus eventos</a> e os <a href="/birthdays">aniversários</a>, para que as aplicações de calendário os possam mostrar. Quem a tiver pode ver esses feeds. Se outra pessoa a puder ter, substitua-a: os calendários subscritos nos seus feeds têm de ser subscritos novamente.'
+      sv: 'Din kalendernyckel finns i länkarna till dina kalenderflöden, som <a href="/events/my">dina evenemang</a> och <a href="/birthdays">födelsedagar</a>, så att kalenderappar kan visa dem. Den som har den kan se de flödena. Om någon annan kan ha den, byt ut den: kalendrar som prenumererar på dina flöden behöver prenumerera på nytt.'
+    subscribe:
+      en: "To subscribe in a calendar app, add one of these links:"
+      de: "Um in einer Kalender-App zu abonnieren, fügen Sie einen dieser Links hinzu:"
+      es: "Para suscribirte en una aplicación de calendario, añade uno de estos enlaces:"
+      fr: "Pour vous abonner dans une application de calendrier, ajoutez l'un de ces liens :"
+      pt-PT: "Para subscrever numa aplicação de calendário, adicione uma destas ligações:"
+      sv: "Om du vill prenumerera i en kalenderapp lägger du till någon av de här länkarna:"
+    your_events:
+      en: Your events
+      de: Ihre Veranstaltungen
+      es: Tus eventos
+      fr: Vos événements
+      pt-PT: Os seus eventos
+      sv: Dina evenemang
+    birthdays:
+      en: Birthdays
+      de: Geburtstage
+      es: Cumpleaños
+      fr: Anniversaires
+      pt-PT: Aniversários
+      sv: Födelsedagar
+    replace_calendar_key_confirm:
+      en: Replace your calendar key? Calendars subscribed to your feeds need subscribing to again.
+      de: Ihren Kalenderschlüssel ersetzen? Kalender, die Ihre Feeds abonniert haben, müssen erneut abonnieren.
+      es: "¿Quieres sustituir tu clave del calendario? Tendrás que volver a suscribir los calendarios suscritos a tus feeds."
+      fr: Remplacer votre clé de calendrier ? Les calendriers abonnés à vos flux devront se réabonner.
+      pt-PT: Substituir a sua chave do calendário? Os calendários subscritos nos seus feeds têm de ser subscritos novamente.
+      sv: Byta ut din kalendernyckel? Kalendrar som prenumererar på dina flöden behöver prenumerera på nytt.
+    replace_calendar_key:
+      en: Replace calendar key
+      de: Kalenderschlüssel ersetzen
+      es: Sustituir clave del calendario
+      fr: Remplacer la clé de calendrier
+      pt-PT: Substituir chave do calendário
+      sv: Byt ut kalendernyckel

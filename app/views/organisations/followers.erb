@@ -17,7 +17,7 @@
       <%= checkbox t('.admin'), slug: 'admin', form_group_class: 'col-12 col-sm-auto' %>
       <%= checkbox t('.event_manager'), slug: 'event_manager', form_group_class: 'col-12 col-sm-auto' %>
       <div class="form-group col-12 col-sm-auto">
-        <%= submit_tag t('.search'), class: 'btn btn-primary mb-0' %>
+        <%= submit_tag t('common.search'), class: 'btn btn-primary mb-0' %>
       </div>
     </div>
   <% end %>
@@ -36,7 +36,7 @@
 <div class="mb-3">
   <% form_tag "/o/#{@organisation.slug}/add_follower", style: 'display: none', id: 'add-follower-form' do %>
     <div class="input-group d-inline-flex w-auto">
-      <%= email_field_tag :email, class: 'form-control', placeholder: t('.email'), 'aria-label': t('.email') %>
+      <%= email_field_tag :email, class: 'form-control', placeholder: t('common.email'), 'aria-label': t('common.email') %>
       <%= submit_tag t('.add_follower'), class: 'btn btn-primary' %>
     </div>
   <% end %>
@@ -56,10 +56,10 @@
   <table class="table">
     <thead>
       <tr>
-        <th><%= t('.name') %></th>
+        <th><%= t('common.name') %></th>
         <th style="min-width: 8em"><%= t('.monthly_donation') %></th>
-        <th><%= t('.activities') %></th>
-        <th><%= t('.local_groups') %></th>
+        <th><%= t('common.activities') %></th>
+        <th><%= t('common.local_groups') %></th>
         <th><%= t('.subscribed') %></th>
         <th><%= t('.event_manager') %></th>
         <th><%= t('.credit_balance') %></th>

@@ -1,0 +1,30 @@
+events:
+  _ticket_price:
+    transferred:
+      en: Transferred
+      de: Übertragen
+      es: Transferido
+      fr: Transféré
+      pt-PT: Transferido
+      sv: Överförd
+    discount:
+      en: "%{code}: %{percentage}%"
+      de: "%{code}: %{percentage}%"
+      es: "%{code}: %{percentage}%"
+      fr: "%{code} : %{percentage} %"
+      pt-PT: "%{code}: %{percentage}%"
+      sv: "%{code}: %{percentage}%"
+    monthly_donor:
+      en: "Monthly donor: %{percentage}%"
+      de: "Monatliche Spende: %{percentage}%"
+      es: "Donante mensual: %{percentage}%"
+      fr: "Donateur mensuel : %{percentage} %"
+      pt-PT: "Doador mensal: %{percentage}%"
+      sv: "Månatlig givare: %{percentage}%"
+    incomplete:
+      en: This person is in the process of completing the order. If they don't complete it soon, the order will be removed.
+      de: Diese Person schließt gerade die Bestellung ab. Wenn sie sie nicht bald abschließt, wird die Bestellung entfernt.
+      es: Esta persona está completando el pedido. Si no lo completa pronto, el pedido se eliminará.
+      fr: Cette personne est en train de finaliser la commande. Si elle ne la termine pas rapidement, la commande sera supprimée.
+      pt-PT: Esta pessoa está a concluir a encomenda. Se não a concluir em breve, a encomenda será removida.
+      sv: Den här personen håller på att slutföra beställningen. Om den inte slutförs snart tas beställningen bort.
