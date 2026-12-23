@@ -10,8 +10,8 @@ end
 Mailgun::Client.prepend(RefuseMailgunInTests)
 
 # Nor OpenRouter: a test fakes what it needs (OpenRouter.chat, .embedding or .transcribe). Anything else gets the error
-# OpenRouter gives without a key, as tests had before without a network request, so chat and transcribe answer nil
-# and embedding nil. Splitting a search's words (SearchQuerySplitter) asks it for any search of events of two words
+# OpenRouter gives without a key, as tests had before without a network request, so chat, transcribe and
+# embedding answer nil
 module RefuseOpenRouterInTests
   private
 

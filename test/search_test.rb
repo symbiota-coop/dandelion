@@ -136,11 +136,10 @@ class SearchTest < ActiveSupport::TestCase
 
   test "each tab of the search links to its own listing's search for the same words" do
     {
-      # Events and private sessions have fields to split the words among (precise_search_test.rb), which the link does
-      'events' => '/search/precise?type=events&q=yoga+%26+tea',
+      'events' => '/events?search=1&q=yoga%20%26%20tea',
       'organisations' => '/organisations?q=yoga%20%26%20tea',
       'gatherings' => '/gatherings?q=yoga%20%26%20tea',
-      'private_sessions' => '/search/precise?type=private_sessions&q=yoga+%26+tea'
+      'private_sessions' => '/private_sessions?q=yoga%20%26%20tea'
     }.each do |type, href|
       visit "/search?q=yoga+%26+tea&type=#{type}"
       assert page.has_selector?('.nav-tabs .nav-link.active')

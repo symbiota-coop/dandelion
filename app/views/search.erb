@@ -1,8 +1,7 @@
 <form action="/search" id="search-form">
   <%# Each tab's own listing, with its filters, for the same words. People have no listing, so their tab keeps the line, hidden, and the tabs don't move as you switch %>
-  <%# The words are split among the listing's fields (POST /search/precise), or, where this search split them already (@split), the listing has them %>
-  <% precise_url = precise_search_url(@type, @split ? split_listing_params(@split) : { 'q' => @q.to_s }) %>
-  <% split_precise = !@split && SearchQuerySplitter::FIELDS.key?(@type) && @q.present? %>
+  <%# The words are split among the listing's fields, as this search split them if it did (@split) %>
+  <% precise_url = precise_search_url(@type, @split ? split_listing_params(@split) : split_search(@q, @type)) %>
   <%= partial :search_input, locals: { q: @q, input_class: 'mb-1' } %>
   <p class="mb-3">
     <% if precise_url %>
@@ -18,11 +17,7 @@
       <% elsif @type == 'events' && @search_pipeline == 'vector' %>
         <%= t('.ai_search_html') %>
       <% end %>
-      <% if split_precise %>
-        <a href="/search/precise?<%= Rack::Utils.build_query(type: @type, q: @q) %>" data-method="post"><%= t('.precise_html') %></a>
-      <% else %>
-        <a href="<%= precise_url %>"><%= t('.precise_html') %></a>
-      <% end %>
+      <a href="<%= precise_url %>"><%= t('.precise_html') %></a>
     <% else %>
       <span class="invisible" aria-hidden="true"><%= t('.precise_html') %></span>
     <% end %>

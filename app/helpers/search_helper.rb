@@ -106,11 +106,11 @@ Dandelion::App.helpers do
     results
   end
 
-  # The words split among the listing's fields (SearchQuerySplitter): the answer kept for them, or a new one while the
-  # splits are within their hourly cap. Nil when they can't be split
+  # The fields of the type's listing for these words: split among them where it has any (SearchQuerySplitter)
   def split_search(q, type)
-    today = Time.zone.today
-    SearchQuerySplitter.cached(q, type: type, today: today) || SearchQuerySplitter.split(q, type: type, today: today)
+    return { 'q' => q.to_s } unless SearchQuerySplitter::FIELDS.key?(type) && q.is_a?(String) && q.length <= 200
+
+    SearchQuerySplitter.split(q, type: type, today: Time.zone.today)
   end
 
   # /search's events, when the words name a place, dates or online or in person: those narrow the
@@ -118,8 +118,8 @@ Dandelion::App.helpers do
   # One word is a topic or a name, so isn't split. Sets @split to what was applied, which the page shows
   def split_events_search(q)
     return if !q.is_a?(String) || q.split.length < 2 || q.length > 200
-    return unless (fields = split_search(q, 'events'))
 
+    fields = split_search(q, 'events')
     @split = { 'q' => fields['q'] }
     # The dates go into the search's own start_time range, which Atlas filters both its text and vector searches on
     from = parse_date(fields['from'])

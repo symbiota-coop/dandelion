@@ -700,3 +700,169 @@ lib:
       fr: "lien vers une vidéo YouTube privée"
       pt-PT: ligação para vídeo privado do YouTube
       sv: länk till privat YouTube-video
+  # Phrases that SearchQuerySplitter (lib/search_query_splitter.rb) looks for in what people type in the search box, in
+  # any language whichever the page is in. Each is a list of ways to say it; capitals, accents and hyphens don't matter
+  search_query_splitter:
+    # Said before a place: in Devon, near Frome
+    near:
+      en: ["in", "near", "around"]
+      de: ["in", "bei", "nahe", "um", "in der Nähe von"]
+      es: ["en", "cerca de"]
+      fr: ["à", "en", "près de", "autour de"]
+      pt-PT: ["em", "no", "na", "perto de"]
+      sv: ["i", "nära"]
+    # A place after one of these is part of a name or a journey (the spirit of London, journey to Peru), not where to look
+    joining:
+      en: ["of", "to", "from", "the", "and", "with", "by", "for"]
+      de: ["von", "nach", "aus", "und", "mit", "für"]
+      es: ["de", "del", "desde", "y", "e", "con", "para"]
+      fr: ["de", "du", "des", "et", "avec", "pour"]
+      pt-PT: ["de", "da", "do", "e", "com", "para"]
+      sv: ["av", "från", "till", "och", "med", "för"]
+    # Said before a place for a part of it: East London
+    directions:
+      en: ["north", "south", "east", "west", "central"]
+      de: ["Nord", "Süd", "Ost", "West", "Zentral"]
+      es: ["norte", "sur", "este", "oeste", "centro"]
+      fr: ["nord", "sud", "est", "ouest", "centre"]
+      pt-PT: ["norte", "sul", "leste", "oeste", "centro"]
+      sv: ["norra", "södra", "östra", "västra", "centrala"]
+    online:
+      en: ["online"]
+      de: ["online"]
+      es: ["online", "en línea"]
+      fr: ["online", "en ligne"]
+      pt-PT: ["online"]
+      sv: ["online", "på nätet"]
+    in_person:
+      en: ["in person"]
+      de: ["vor Ort", "in Präsenz"]
+      es: ["en persona", "presencial"]
+      fr: ["en personne", "en présentiel"]
+      pt-PT: ["presencial", "em pessoa"]
+      sv: ["på plats"]
+    today:
+      en: ["today", "tonight", "this evening"]
+      de: ["heute", "heute Abend"]
+      es: ["hoy", "esta noche"]
+      fr: ["aujourd'hui", "ce soir"]
+      pt-PT: ["hoje", "hoje à noite", "esta noite"]
+      sv: ["idag", "i dag", "ikväll", "i kväll"]
+    tomorrow:
+      en: ["tomorrow"]
+      de: ["morgen"]
+      es: ["mañana"]
+      fr: ["demain"]
+      pt-PT: ["amanhã"]
+      sv: ["imorgon", "i morgon"]
+    this_weekend:
+      en: ["this weekend", "the weekend"]
+      de: ["dieses Wochenende", "am Wochenende"]
+      es: ["este fin de semana"]
+      fr: ["ce week-end"]
+      pt-PT: ["este fim de semana"]
+      sv: ["i helgen", "denna helg"]
+    next_weekend:
+      en: ["next weekend"]
+      de: ["nächstes Wochenende"]
+      es: ["próximo fin de semana"]
+      fr: ["week-end prochain", "le week-end prochain"]
+      pt-PT: ["próximo fim de semana"]
+      sv: ["nästa helg"]
+    this_week:
+      en: ["this week"]
+      de: ["diese Woche"]
+      es: ["esta semana"]
+      fr: ["cette semaine"]
+      pt-PT: ["esta semana"]
+      sv: ["denna vecka", "den här veckan"]
+    next_week:
+      en: ["next week"]
+      de: ["nächste Woche"]
+      es: ["próxima semana", "la próxima semana"]
+      fr: ["semaine prochaine", "la semaine prochaine"]
+      pt-PT: ["próxima semana", "na próxima semana"]
+      sv: ["nästa vecka"]
+    this_month:
+      en: ["this month"]
+      de: ["diesen Monat"]
+      es: ["este mes"]
+      fr: ["ce mois-ci"]
+      pt-PT: ["este mês"]
+      sv: ["denna månad", "den här månaden"]
+    next_month:
+      en: ["next month"]
+      de: ["nächsten Monat"]
+      es: ["próximo mes", "el próximo mes"]
+      fr: ["mois prochain", "le mois prochain"]
+      pt-PT: ["próximo mês", "no próximo mês"]
+      sv: ["nästa månad"]
+    on_weekday:
+      en: ["on %{weekday}", "this %{weekday}"]
+      de: ["am %{weekday}", "diesen %{weekday}"]
+      es: ["el %{weekday}", "este %{weekday}"]
+      fr: ["ce %{weekday}"]
+      pt-PT: ["na %{weekday}", "no %{weekday}", "esta %{weekday}", "este %{weekday}"]
+      sv: ["på %{weekday}", "nu på %{weekday}"]
+    next_weekday:
+      en: ["next %{weekday}"]
+      de: ["nächsten %{weekday}", "kommenden %{weekday}"]
+      es: ["próximo %{weekday}", "el próximo %{weekday}", "%{weekday} que viene"]
+      fr: ["%{weekday} prochain"]
+      pt-PT: ["próxima %{weekday}", "próximo %{weekday}"]
+      sv: ["nästa %{weekday}"]
+    # Said after a day: Friday night
+    part_of_day:
+      en: ["morning", "afternoon", "evening", "night"]
+      de: ["früh", "Nachmittag", "Abend"]
+      es: ["por la mañana", "por la tarde", "por la noche"]
+      fr: ["matin", "après-midi", "soir"]
+      pt-PT: ["de manhã", "à tarde", "à noite"]
+      sv: ["morgon", "eftermiddag", "kväll"]
+    # Said before a date: on 9 January
+    on_date:
+      en: ["on"]
+      de: ["am"]
+      es: ["el"]
+      fr: ["le"]
+      pt-PT: ["no dia", "dia", "em"]
+      sv: ["den"]
+    # Between a day and its month: 9th of January
+    of_month:
+      en: ["of"]
+      de: ["im"]
+      es: ["de"]
+      fr: ["de"]
+      pt-PT: ["de"]
+      sv: ["i"]
+    # Between two days: 9 to 10 January
+    to_date:
+      en: ["to"]
+      de: ["bis"]
+      es: ["al", "a"]
+      fr: ["au"]
+      pt-PT: ["a"]
+      sv: ["till"]
+    # Said before a month: in January
+    in_month:
+      en: ["in"]
+      de: ["im"]
+      es: ["en"]
+      fr: ["en"]
+      pt-PT: ["em"]
+      sv: ["i"]
+    # What the site lists, which says nothing once the rest has gone into a field: Stockholm events
+    events:
+      en: ["event", "events", "what's on", "whats on", "things to do"]
+      de: ["Veranstaltung", "Veranstaltungen", "Events"]
+      es: ["evento", "eventos"]
+      fr: ["événement", "événements"]
+      pt-PT: ["evento", "eventos"]
+      sv: ["evenemang"]
+    private_sessions:
+      en: ["session", "sessions", "private session", "private sessions"]
+      de: ["Sitzung", "Sitzungen"]
+      es: ["sesión", "sesiones"]
+      fr: ["séance", "séances"]
+      pt-PT: ["sessão", "sessões"]
+      sv: ["session", "sessioner"]

@@ -424,24 +424,6 @@ module Dandelion
       end
     end
 
-    # /search's precise search options: the words split among the listing's search fields ('yoga in devon' as yoga,
-    # near Devon) by SearchQuerySplitter, which costs an OpenRouter request for each new search, within a cap (SiteLimit).
-    # Where they can't be split, the listing searches all the words
-    post '/search/precise' do
-      type = params[:type]
-      q = params[:q]
-      halt 400 unless SearchQuerySplitter::FIELDS.key?(type) && q.is_a?(String) && q.strip.present? && q.length <= 200
-
-      redirect precise_search_url(type, split_search(q, type) || { 'q' => q })
-    end
-
-    # The same link opened in a new tab, which a browser asks for with a GET: all the words, as a GET doesn't ask the AI
-    get '/search/precise' do
-      halt 400 unless SearchQuerySplitter::FIELDS.key?(params[:type]) && params[:q].is_a?(String)
-
-      redirect precise_search_url(params[:type], { 'q' => params[:q] })
-    end
-
     %w[get post delete].each do |method|
       send(method, '/mcp') do
         status, headers, body = Dandelion::MCP.handle_http_request(request)

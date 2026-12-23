@@ -9,10 +9,7 @@ module SiteLimit
     # An OpenRouter transcription each
     voice_note: { limit: 60, period: 1.hour, what: 'voice notes were transcribed' },
     # Splitting a Stripe CSV can take seconds of a web process
-    stripe_row_splitter: { limit: 20, period: 10.minutes, what: 'Stripe CSVs were split' },
-    # An OpenRouter request each (SearchQuerySplitter), about $0.0001 to $0.0002 (Dec 2026), so at most about $13 a
-    # month. Past it, searches take all their words as they are
-    search_split: { limit: 100, period: 1.hour, what: 'searches were split by AI' }
+    stripe_row_splitter: { limit: 20, period: 10.minutes, what: 'Stripe CSVs were split' }
   }.freeze
 
   # Counts one more, and says whether that's still within the limit. The first one past it emails the admins
