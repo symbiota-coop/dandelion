@@ -9,6 +9,18 @@ class AccountsTest < ActiveSupport::TestCase
   include RecaptchaHelpers
   include SignInHelpers
 
+  # A unique index that production has, for this test only: left behind, it fails the tests after it in the same process
+  # that make duplicates on purpose (organisations/caches_test.rb)
+  def add_unique_index(model, key)
+    name = "#{model.name.underscore}_unique_for_test"
+    model.collection.indexes.create_one(key, unique: true, name: name)
+    (@unique_indexes ||= []) << [model, name]
+  end
+
+  teardown do
+    @unique_indexes&.each { |model, name| model.collection.indexes.drop_one(name) }
+  end
+
   # Stands in for the Places library, so places.js can be tested without a Google Maps key. places.js only asks
   # for the library as someone types, so this can replace importLibrary once the page has loaded. The setter
   # ignores the real API, which assigns its own importLibrary when it finishes loading
@@ -389,10 +401,9 @@ class AccountsTest < ActiveSupport::TestCase
   end
 
   test 'existing account created by a concurrent signup' do
-    # created first, as listing the indexes of a collection that doesn't exist yet raises
     existing_account = FactoryBot.create(:account)
     # the race only reaches the unique index, which the test database may not have
-    Account.collection.indexes.create_one({ email: 1 }, unique: true) unless Account.collection.indexes.any? { |index| index['unique'] && index['key'] == { 'email' => 1 } }
+    add_unique_index(Account, { email: 1 })
 
     # the other request inserts the account after this one's uniqueness check, so the insert hits the unique index
     uniqueness = Account.validators_on(:email).find { |validator| validator.is_a?(Mongoid::Validatable::UniquenessValidator) }
@@ -555,7 +566,7 @@ class AccountsTest < ActiveSupport::TestCase
     # the unique indexes behind the uniqueness validations, as in production, which the test database may not have
     [[Organisationship, { organisation_id: 1, account_id: 1 }], [Membership, { gathering_id: 1, account_id: 1 }],
      [Activityship, { activity_id: 1, account_id: 1 }], [Follow, { follower_id: 1, followee_id: 1 }]].each do |model, key|
-      model.collection.indexes.create_one(key, unique: true)
+      add_unique_index(model, key)
     end
     survivor = FactoryBot.create(:account)
     victim = FactoryBot.create(:account)
@@ -594,7 +605,7 @@ class AccountsTest < ActiveSupport::TestCase
   end
 
   test 'merging accounts that both applied to a gathering keeps the accepted application and its membership' do
-    Mapplication.collection.indexes.create_one({ gathering_id: 1, account_id: 1 }, unique: true)
+    add_unique_index(Mapplication, { gathering_id: 1, account_id: 1 })
     survivor = FactoryBot.create(:account)
     victim = FactoryBot.create(:account)
     voter = FactoryBot.create(:account)
