@@ -32,7 +32,7 @@ videos:
 workflows:
   # Auth: CLAUDE_CODE_OAUTH_TOKEN secret (a Claude subscription token, from `claude setup-token`)
   claude:
-    model: claude-opus-5-5
+    model: claude-opus-5-6
     effort: high
   # Auth: CODEX_AUTH_JSON secret, a copy of ~/.codex/auth.json from a ChatGPT login.
   # Only models offered to ChatGPT accounts work (see ~/.codex/models_cache.json).
