@@ -2,7 +2,7 @@ fr:
   events_build:
     build:
       onboarding_title: Créons maintenant un événement au sein de votre nouvelle organisation
-      onboarding_text: "Parcourez les onglets, puis cliquez sur « Créer un événement »."
+      onboarding_text: "Remplissez les premiers onglets, puis cliquez sur « Créer un événement » dans l'onglet Billets ou l'un des suivants."
       deleted: Cet événement a été supprimé et ne peut pas être enregistré.
       synced_html: Cet événement est synchronisé depuis un flux iCal externe%{source}. Les modifications seront écrasées à la prochaine synchronisation de l'organisation.
       synced_source_html: ' depuis <a target="_blank" href="%{url}">l''événement source</a>'
@@ -17,6 +17,7 @@ fr:
       tab_everything_else: Autres réglages
       tab_recording: Enregistrement
       tab_revenue: Revenus
+      remaining_tabs_optional: Les onglets restants sont facultatifs et vous pourrez les modifier plus tard.
       alternative_image: Afficher une autre image sur la page de l'événement
       search_accounts: Rechercher des comptes
       search_activities: Rechercher des activités

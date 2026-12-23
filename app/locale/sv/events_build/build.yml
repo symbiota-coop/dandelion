@@ -2,7 +2,7 @@ sv:
   events_build:
     build:
       onboarding_title: Nu skapar vi ett evenemang under din nya organisation
-      onboarding_text: Gå igenom flikarna och klicka sedan på ”Skapa evenemang”.
+      onboarding_text: Fyll i de första flikarna och klicka sedan på ”Skapa evenemang” på fliken Biljetter eller någon av flikarna efter den.
       deleted: Det här evenemanget har tagits bort och kan inte sparas.
       synced_html: Det här evenemanget synkas från ett externt iCal-flöde%{source}. Ändringar skrivs över nästa gång organisationen synkar.
       synced_source_html: ' till <a target="_blank" href="%{url}">källevenemanget</a>'
@@ -17,6 +17,7 @@ sv:
       tab_everything_else: Allt annat
       tab_recording: Inspelning
       tab_revenue: Intäkter
+      remaining_tabs_optional: Resten av flikarna är valfria och du kan ändra dem senare.
       alternative_image: Visa en alternativ bild på evenemangssidan
       search_accounts: Sök konton
       search_activities: Sök aktiviteter

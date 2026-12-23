@@ -2,7 +2,7 @@ de:
   events_build:
     build:
       onboarding_title: Erstellen wir nun eine Veranstaltung unter Ihrer neuen Organisation
-      onboarding_text: "Gehen Sie die Tabs durch und klicken Sie dann auf „Veranstaltung erstellen“."
+      onboarding_text: "Füllen Sie die ersten Tabs aus und klicken Sie dann im Tab „Tickets“ oder einem der folgenden Tabs auf „Veranstaltung erstellen“."
       deleted: Diese Veranstaltung wurde gelöscht und kann nicht gespeichert werden.
       synced_html: Diese Veranstaltung wird von einem externen iCal-Feed synchronisiert%{source}. Änderungen werden beim nächsten Abgleich der Organisation überschrieben.
       synced_source_html: ' mit <a target="_blank" href="%{url}">der Quellveranstaltung</a>'
@@ -17,6 +17,7 @@ de:
       tab_everything_else: Alles andere
       tab_recording: Aufzeichnung
       tab_revenue: Einnahmen
+      remaining_tabs_optional: Die übrigen Tabs sind optional und können später geändert werden.
       alternative_image: Ein alternatives Bild auf der Veranstaltungsseite anzeigen
       search_accounts: Konten suchen
       search_activities: Aktivitäten suchen

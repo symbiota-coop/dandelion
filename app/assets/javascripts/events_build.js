@@ -242,15 +242,29 @@ $(function () {
       clearInterval(draftInterval)
     })
 
-    $('.tab-pane').each(function () {
-      const tabPane = this
-      $('<a href="javascript:;" class="next btn btn-primary">' + t('events_build.next') + '</a>').appendTo(tabPane)
-      $(this).find('a.next').click(function () {
-        const nextTab = $(tabPane).next().attr('id')
-        $('#event-build-nav a[href="#' + nextTab + '"]').tab('show')
-      })
-    })
-    $('.tab-pane:last').find('a.next').remove()
+    // Next on every tab but the last, and Create event from the Tickets tab on, as the tabs after it are optional. With
+    // revenue sharing it's only on the last tab, Revenue, as the event may need a revenue sharer
+    const $tabs = $('#event-build-nav a[data-bs-toggle="tab"]')
+    const ticketsIndex = $tabs.index($('#event-build-nav a[href="#tab-tickets"]'))
+    const activeIndex = function () { return $tabs.index($tabs.filter('.active')) }
+    const $next = $('<a href="javascript:;" class="next btn btn-primary">' + t('events_build.next') + '</a>')
+      .on('click', function () { $tabs.eq(activeIndex() + 1).tab('show') })
+      .prependTo('#build-event-buttons')
+    const $create = $('#build-event-create')
+    const updateButtons = function () {
+      const index = activeIndex()
+      const last = index === $tabs.length - 1
+      const canCreate = last || (index >= ticketsIndex && !config.revenueSharingEnabled)
+      // Create event is the main button only once there's no Next. Its class changes while it's hidden (reading
+      // offsetWidth applies that), or the button would fade from one colour to the other
+      $create.hide().find('button').toggleClass('btn-primary', last).toggleClass('btn-secondary', !last)
+      void $create[0].offsetWidth
+      $create.toggle(canCreate)
+      $('#build-event-optional').toggle(canCreate && !last)
+      $next.toggle(!last)
+    }
+    $tabs.on('shown.bs.tab', updateButtons)
+    updateButtons()
   }
 
   $('label[for$="_email_greeting"], label[for$="_email_body"]').hide()

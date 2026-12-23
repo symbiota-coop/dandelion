@@ -34,7 +34,7 @@ Events in Dandelion must be created under an Organisation. (See [Organisations](
 
 - Go to your organisation's page
 - Click the organisation dropdown at the top of the main window and select Create an event
-- Provide the required details and click Create event. You will then notice a new dropdown containing further admin options for your event at the top of the main window.
+- Provide the required details and click Create event, which appears from the Tickets tab onwards (the tabs after it are optional, and you can change them later). If your organisation uses revenue sharing, it's on the last tab, Revenue. You will then notice a new dropdown containing further admin options for your event at the top of the main window.
 
 While you are creating an event, Dandelion autosaves a draft. If you leave and come back via **Drafts** on the create-event page, the form is restored including ticket types and ticket groups. <!-- claim: draft-autosave-restores-tickets --> (You still need to save the event before you can assign ticket types to new ticket groups.)
 

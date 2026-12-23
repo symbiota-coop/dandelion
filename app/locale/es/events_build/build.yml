@@ -2,7 +2,7 @@ es:
   events_build:
     build:
       onboarding_title: Ahora vamos a crear un evento en tu nueva organización
-      onboarding_text: Recorre las pestañas y haz clic en «Crear evento».
+      onboarding_text: Rellena las primeras pestañas y haz clic en «Crear evento» en la pestaña Entradas o en cualquiera de las siguientes.
       deleted: Este evento se ha eliminado y no se puede guardar.
       synced_html: Este evento se sincroniza desde un feed iCal externo%{source}. Los cambios se sobrescribirán la próxima vez que la organización sincronice.
       synced_source_html: ' con <a target="_blank" href="%{url}">el evento original</a>'
@@ -17,6 +17,7 @@ es:
       tab_everything_else: Todo lo demás
       tab_recording: Grabación
       tab_revenue: Ingresos
+      remaining_tabs_optional: Las demás pestañas son opcionales y puedes cambiarlas más adelante.
       alternative_image: Mostrar una imagen alternativa en la página del evento
       search_accounts: Buscar cuentas
       search_activities: Buscar actividades

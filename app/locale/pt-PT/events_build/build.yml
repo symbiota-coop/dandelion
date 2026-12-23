@@ -2,7 +2,7 @@ pt-PT:
   events_build:
     build:
       onboarding_title: Vamos agora criar um evento na sua nova organização
-      onboarding_text: Percorra os separadores e clique em "Criar evento".
+      onboarding_text: Preencha os primeiros separadores e clique em "Criar evento" no separador Bilhetes ou em qualquer um dos seguintes.
       deleted: Este evento foi eliminado e não pode ser guardado.
       synced_html: Este evento está sincronizado a partir de um feed iCal externo%{source}. As alterações serão substituídas na próxima vez que a organização sincronizar.
       synced_source_html: ' com <a target="_blank" href="%{url}">o evento de origem</a>'
@@ -17,6 +17,7 @@ pt-PT:
       tab_everything_else: Tudo o resto
       tab_recording: Gravação
       tab_revenue: Receitas
+      remaining_tabs_optional: Os restantes separadores são opcionais e pode alterá-los mais tarde.
       alternative_image: Mostrar uma imagem alternativa na página do evento
       search_accounts: Pesquisar contas
       search_activities: Pesquisar atividades

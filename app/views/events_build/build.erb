@@ -339,9 +339,6 @@
           <%= f.check_box_block :minimal_only %>
         <% end %>
 
-        <% if !@event.organisation.stripe_client_id && @event.new_record? %>
-          <%= f.submit_block %>
-        <% end %>
       </div>
       <% if @event.persisted? && @event.start_time && @event.past? %>
         <div role="tabpanel" class="tab-pane" id="tab-recording">
@@ -369,14 +366,20 @@
 
           <%= f.number_block :stripe_revenue_adjustment, disabled: revenue_fields_disabled %>
           <%= f.text_area_block :notes, rows: 2, autosize: true %>
-
-          <% if @event.new_record? %>
-            <%= f.submit_block %>
-          <% end %>
         </div>
       <% end %>
     </div>
-    <% if @event.persisted? && !@event.deleted? %>
+    <% if @event.new_record? %>
+      <%# events_build.js adds Next, and shows Create event from the Tickets tab on (only on the last tab with revenue sharing), so nobody publishes without seeing the tabs before it %>
+      <div class="ms-3">
+        <div id="build-event-buttons" class="d-flex flex-wrap gap-2">
+          <div id="build-event-create" style="display: none">
+            <%= f.submit_block %>
+          </div>
+        </div>
+        <p id="build-event-optional" class="text-body-secondary mt-2 mb-0" style="display: none"><%= t('.remaining_tabs_optional') %></p>
+      </div>
+    <% elsif !@event.deleted? %>
       <div class="ms-3">
         <%= f.submit_block %>
       </div>

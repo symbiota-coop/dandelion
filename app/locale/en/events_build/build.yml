@@ -2,7 +2,7 @@ en:
   events_build:
     build:
       onboarding_title: Now let's create an event under your new organisation
-      onboarding_text: Step through the tabs then click 'Create event'.
+      onboarding_text: Fill in the first few tabs, then click 'Create event' on the Tickets tab or any tab after it.
       deleted: This event has been deleted and cannot be saved.
       synced_html: This event is synced from an external iCal feed%{source}. Changes will be overwritten the next time the organisation syncs.
       synced_source_html: ' to <a target="_blank" href="%{url}">the source event</a>'
@@ -17,6 +17,7 @@ en:
       tab_everything_else: Everything else
       tab_recording: Recording
       tab_revenue: Revenue
+      remaining_tabs_optional: The remaining tabs are optional, and you can change them later.
       alternative_image: Show an alternative image on the event page
       search_accounts: Search accounts
       search_activities: Search activities
