@@ -5,9 +5,13 @@ require File.expand_path("#{File.dirname(__FILE__)}/test_config.rb")
 class WheelOfTheYearTest < ActiveSupport::TestCase
   include Capybara::DSL
 
+  # The page opens the next festival by itself, and clicking the open one closes it, so on some dates a click on the
+  # festival a test checks would close it. Opening one no test clicks makes the click open it whatever the date
+  WITH_ANOTHER_FESTIVAL_OPEN = '/wheel-of-the-year#beltane'.freeze
+
   test 'a festival opens with its dates, text and traditions, in English' do
     covers_route 'GET /wheel-of-the-year'
-    visit '/wheel-of-the-year'
+    visit WITH_ANOTHER_FESTIVAL_OPEN
     assert page.has_css?('h1', text: 'Wheel of the Year')
     click_on 'Northern'
     find('.segment[data-id="samhain"]').click
@@ -24,7 +28,7 @@ class WheelOfTheYearTest < ActiveSupport::TestCase
 
   test 'the page, its festivals and their dates are in the browser\'s language' do
     page.driver.browser.headers.set('Accept-Language' => 'de')
-    visit '/wheel-of-the-year'
+    visit WITH_ANOTHER_FESTIVAL_OPEN
     assert page.has_css?('h1', text: 'Jahreskreis')
     assert page.has_css?('html[lang="de"]', visible: false)
     click_on 'Nord'
