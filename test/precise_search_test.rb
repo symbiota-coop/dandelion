@@ -1,9 +1,11 @@
 require File.expand_path("#{File.dirname(__FILE__)}/test_config.rb")
+require_relative 'helpers/private_sessions_helpers'
 
 # Searches whose words are split among the listing's search fields (SearchQuerySplitter, whose rules are tested in
-# search_query_splitter_test.rb): /search's events, and its precise search options link
+# search_query_splitter_test.rb): /search's events and private sessions, and its precise search options link
 class PreciseSearchTest < ActiveSupport::TestCase
   include Capybara::DSL
+  include PrivateSessionsHelpers
 
   test "the precise search options have the words split among the private sessions listing's fields" do
     visit '/search?q=massage+in+Lisbon&type=private_sessions'
@@ -81,6 +83,60 @@ class PreciseSearchTest < ActiveSupport::TestCase
       assert page.has_no_content?('In the old town')
       assert_operator page.text.index('Sooner by the sea'), :<, page.text.index('Later by the sea')
     end
+  end
+
+  # A private session in person at coordinates
+  def session_at(title, coordinates, **attrs)
+    create_private_session(@offerer ||= FactoryBot.create(:account), title: title, tag_names: [], delivery: 'in_person', location: 'Somewhere', **attrs)
+      .tap { |private_session| private_session.set(coordinates: coordinates) }
+  end
+
+  test "a search of private sessions with a place searches the rest of the words among the place's sessions" do
+    covers_route 'GET /search'
+    session_at('Massage by the sea', IN_DEVON)
+    session_at('Massage in the old town', [18.07, 59.32])
+    session_at('Coaching by the sea', IN_DEVON)
+    session_at('Secret massage', IN_DEVON, secret: true)
+    Location.stub(:bounds_for, ->(place) { place == 'Devon' ? DEVON : nil }) do
+      visit '/search?q=massage+in+devon&type=private_sessions'
+      assert page.has_selector?('#search-split', text: 'Private sessions matching massage, near Devon.')
+      assert page.has_content?('Massage by the sea')
+      assert page.has_no_content?('Massage in the old town')
+      assert page.has_no_content?('Coaching by the sea')
+      assert page.has_no_content?('Secret massage')
+      assert page.has_link?('See precise search options', href: '/private_sessions?q=massage&near=Devon')
+    end
+  end
+
+  test 'words that name only a place list the private sessions there, most vouched for first' do
+    covers_route 'GET /search'
+    session_at('Coaching by the sea', IN_DEVON).set(vouches_count: 2)
+    session_at('Massage by the sea', IN_DEVON)
+    session_at('Massage in the old town', [18.07, 59.32])
+    Location.stub(:bounds_for, DEVON) do
+      visit '/search?q=private+sessions+in+devon&type=private_sessions'
+      assert page.has_selector?('#search-split', text: 'All private sessions near Devon.')
+      assert page.has_content?('Massage by the sea')
+      assert page.has_no_content?('Massage in the old town')
+      assert_operator page.text.index('Coaching by the sea'), :<, page.text.index('Massage by the sea')
+    end
+  end
+
+  test 'online or in person narrows the private sessions searched, one offered both ways being under each' do
+    covers_route 'GET /search'
+    session_at('Coaching face to face', IN_DEVON)
+    session_at('Coaching both ways', IN_DEVON, delivery: 'either')
+    create_private_session(@offerer, title: 'Coaching by video', delivery: 'online')
+    visit '/search?q=online+coaching&type=private_sessions'
+    assert page.has_selector?('#search-split', text: 'Private sessions matching coaching, online.')
+    assert page.has_content?('Coaching by video')
+    assert page.has_content?('Coaching both ways')
+    assert page.has_no_content?('Coaching face to face')
+    visit '/search?q=coaching+in+person&type=private_sessions'
+    assert page.has_selector?('#search-split', text: 'Private sessions matching coaching, in person.')
+    assert page.has_content?('Coaching face to face')
+    assert page.has_content?('Coaching both ways')
+    assert page.has_no_content?('Coaching by video')
   end
 
   test "one word isn't split, nor words that name no place, day or online" do

@@ -42,3 +42,17 @@ root:
       fr: Tous les événements %{filters}. <br class="d-sm-none">
       pt-PT: Todos os eventos %{filters}. <br class="d-sm-none">
       sv: Alla evenemang %{filters}. <br class="d-sm-none">
+    split_all_private_sessions_html:
+      en: All private sessions %{filters}. <br class="d-sm-none">
+      de: Alle Einzelsitzungen %{filters}. <br class="d-sm-none">
+      es: Todas las sesiones privadas %{filters}. <br class="d-sm-none">
+      fr: Toutes les séances privées %{filters}. <br class="d-sm-none">
+      pt-PT: Todas as sessões privadas %{filters}. <br class="d-sm-none">
+      sv: Alla privata sessioner %{filters}. <br class="d-sm-none">
+    split_private_sessions_html:
+      en: Private sessions matching <strong>%{q}</strong>, %{filters}. <br class="d-sm-none">
+      de: Einzelsitzungen zu <strong>%{q}</strong>, %{filters}. <br class="d-sm-none">
+      es: Sesiones privadas que coinciden con <strong>%{q}</strong>, %{filters}. <br class="d-sm-none">
+      fr: Séances privées correspondant à <strong>%{q}</strong>, %{filters}. <br class="d-sm-none">
+      pt-PT: Sessões privadas correspondentes a <strong>%{q}</strong>, %{filters}. <br class="d-sm-none">
+      sv: Privata sessioner som matchar <strong>%{q}</strong>, %{filters}. <br class="d-sm-none">

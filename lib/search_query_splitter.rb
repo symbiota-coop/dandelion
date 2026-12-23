@@ -1,6 +1,6 @@
 # Splits what someone typed in the search box among the fields of a listing's search form, as they'd have filled it in
-# themselves: 'yoga in devon tomorrow' is yoga, near Devon, from and to tomorrow. /search's events use it, and its precise
-# search options link. It goes by rules, as searches are simple (a topic, then perhaps a place, then perhaps a day) and an
+# themselves: 'yoga in devon tomorrow' is yoga, near Devon, from and to tomorrow. /search's events and private sessions use
+# it, and its precise search options link. It goes by rules, as searches are simple (a topic, then perhaps a place, then perhaps a day) and an
 # AI's answer took one to three seconds: it knows the places in config/search_places.yml, and days and dates in each
 # language people read the site in. What it doesn't recognise stays in the words searched for
 class SearchQuerySplitter

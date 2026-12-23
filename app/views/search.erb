@@ -6,9 +6,13 @@
   <p class="mb-3">
     <% if precise_url %>
       <% if @split %>
-        <%# What the words were split into (split_events_search) %>
+        <%# What the words were split into (split_full_search) %>
         <span id="search-split">
-          <% if @split['q'].length >= 3 %>
+          <% if @type == 'private_sessions' && @split['q'].length >= 3 %>
+            <%= t('.split_private_sessions_html', q: @split['q'], filters: split_filters_text(@split)) %>
+          <% elsif @type == 'private_sessions' %>
+            <%= t('.split_all_private_sessions_html', filters: split_filters_text(@split)) %>
+          <% elsif @split['q'].length >= 3 %>
             <%= t('.split_html', q: @split['q'], filters: split_filters_text(@split)) %>
           <% else %>
             <%= t('.split_all_html', filters: split_filters_text(@split)) %>
