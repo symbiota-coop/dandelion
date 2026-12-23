@@ -10,6 +10,7 @@ namespace :jobs do
 
   desc 'Start a delayed_job worker'
   task work: :environment do
+    VectorWarmUp.start
     Delayed::Worker.new.start
   end
 
