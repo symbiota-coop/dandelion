@@ -3567,14 +3567,15 @@ table.event-details td {
   border-bottom: 1px solid var(--bs-border-color);
 }
 
-.card-header.chill {
-  background: var(--bs-white) !important;
-  color: var(--bs-body-color) !important;
-  border: none !important;
+/* A card's header is white with a hairline under it, unless it takes a background class (text-bg-primary, for booking and paying) */
+.card-header:not([class*="bg-"]) {
+  background: var(--bs-white);
+  color: var(--bs-body-color);
+  border: none;
   position: relative;
 }
 
-.card-header.chill::after {
+.card-header:not([class*="bg-"])::after {
   content: '';
   position: absolute;
   bottom: 0;

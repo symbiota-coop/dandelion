@@ -54,6 +54,12 @@ module ERBLint
       SHOW = /(?<![\w-])show(?![\w-])/
       BUTTON_SHOW = '`.show` on a `.btn` is Bootstrap\'s open-dropdown state, which fills it in like `.active`: hook scripts on a class of our own (`form-toggle`).'
 
+      # A card's header is a plain .card-header, but for booking and paying, which are green, in these templates
+      CARD_HEADER = /(?<![\w-])card-header(?![\w-])/
+      CARD_HEADER_PRIMARY = /(?<![\w-])(?:text-)?bg-primary(?![\w-])/
+      BOOKING_TEMPLATES = %r{app/views/(?:purchase/\w+|events/(?:event|_sidebar|_success|_waitlist)|gatherings/_owed|design)\.erb\z}
+      CARD_HEADER_GREEN = 'Card headers are a plain `card-header`; `text-bg-primary` is only for booking and paying. If this is, add the template to `BOOKING_TEMPLATES`.'
+
       def run(processed_source)
         source = processed_source.file_content
 
@@ -66,6 +72,7 @@ module ERBLint
           classes = match[2].gsub(/<%.*?%>/m) { |erb| ' ' * erb.length } # Ruby inside the attribute isn't a class
           check_classes(processed_source, classes, match.begin(2), label: true)
           check_button_show(processed_source, classes, match.begin(2))
+          check_card_header(processed_source, classes, match.begin(2))
         end
 
         source.scan(SELECTS) do
@@ -103,6 +110,13 @@ module ERBLint
         return unless classes.match?(BUTTON) && (match = classes.match(SHOW))
 
         add(processed_source, (offset + match.begin(0))...(offset + match.end(0)), BUTTON_SHOW)
+      end
+
+      def check_card_header(processed_source, classes, offset)
+        return unless classes.match?(CARD_HEADER) && (green = classes.match(CARD_HEADER_PRIMARY))
+        return if processed_source.filename.match?(BOOKING_TEMPLATES)
+
+        add(processed_source, (offset + green.begin(0))...(offset + green.end(0)), CARD_HEADER_GREEN)
       end
 
       def add(processed_source, range, message)

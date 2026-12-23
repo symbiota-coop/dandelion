@@ -221,7 +221,8 @@ class LintTest < Minitest::Test
       %(<%= link_to 'x', '#', data: { toggle: 'dropdown' } %>) => /data-bs-\*/,
       '<select name="x" class="me-1">' => /form-select/,
       "<%= select_tag :x,\n  class: 'me-1', options: [] %>" => /form-select/,
-      '<a class="btn btn-sm btn-outline-primary show mb-1">' => /open-dropdown/
+      '<a class="btn btn-sm btn-outline-primary show mb-1">' => /open-dropdown/,
+      '<h3 class="card-header mb-1 text-bg-primary">' => /only for booking/
     }.each do |template, message|
       offenses = erb_offenses(template).select { |linter, _| linter == 'DesignClasses' }
       assert_equal 1, offenses.size, "DesignClasses on #{template}: #{offenses.inspect}"
@@ -239,6 +240,13 @@ class LintTest < Minitest::Test
       # ESLint checks the template's own scripts and event attributes
       %(<script>$('#x').addClass('d-none')</script><a onclick="$(this).removeClass('text-left')">)
     ].each { |template| assert_empty erb_offenses(template).reject { |linter, _| linter == 'UntranslatedText' }, template }
+
+    ['<h3 class="card-header">', '<h3 class="card-header bg-body-tertiary">', '<h3 class="card-header text-bg-danger">'].each do |template|
+      assert_empty erb_offenses(template), template
+    end
+    # Booking and paying are green
+    assert_empty erb_offenses('<h3 class="card-header text-bg-primary">', 'app/views/purchase/_x.erb')
+    assert_empty erb_offenses('<h3 class="card-header text-bg-primary">', 'app/views/events/_waitlist.erb')
   end
 
   def test_jquery_requests
