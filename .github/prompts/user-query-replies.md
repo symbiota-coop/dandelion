@@ -13,8 +13,8 @@ The Gmail tools list, read and draft; they can't send, so your drafts wait for S
    Dandelion!" (the email Dandelion sends when someone lists their first event, which invites them to reply), or a
    customer's email Stephen forwarded from stephen@symbiota.coop to stephen@dandelion.events (`get_thread` gives its
    message a `forwarded_from`, the customer, once Gmail has verified it came from stephen@symbiota.coop: without one,
-   skip it): skip everything else, even from Dandelion users, which Stephen answers himself. `get_thread` shows each
-   message's to and from.
+   skip it, giving its `forward_problem` as the reason): skip everything else, even from Dandelion users,
+   which Stephen answers himself. `get_thread` shows each message's to and from.
 3. Read each one that's left with `get_thread`, look into the query, and draft a reply with `create_draft`. A forward's
    draft goes to the customer, quoting their email, so answer them, not Stephen: the customer is the sender (below),
    and any note Stephen wrote above the forwarded email is his guidance for the reply.

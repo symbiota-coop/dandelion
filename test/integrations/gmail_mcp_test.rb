@@ -84,10 +84,13 @@ class IntegrationsGmailMcpTest < ActiveSupport::TestCase
       "From: o'neil@example.test" => "o'neil@example.test",
       'From: "Jo, the organiser" <jo@example.test>' => 'Jo the organiser <jo@example.test>',
       'From: "Jo, sam@example.test; Team: \\"Events\\"" <jo@example.test>' => 'Jo samexample.test Team Events <jo@example.test>',
+      'From: Neil, Jo <jo@example.test>' => 'Neil Jo <jo@example.test>',
       'From: Jo (Acme) <jo@example.test>' => 'Jo (Acme) <jo@example.test>'
     }.each do |from, customer|
       gmail = FakeGmail.new([forward(from)])
-      assert_equal customer, gmail.get_thread(THREAD_ID).last[:forwarded_from], from
+      message = gmail.get_thread(THREAD_ID).last
+      assert_equal customer, message[:forwarded_from], from
+      refute message.key?(:forward_problem), from
       assert_equal customer, drafted_to(gmail), from
     end
   end
@@ -99,7 +102,9 @@ class IntegrationsGmailMcpTest < ActiveSupport::TestCase
      'From: jo@example.test <sam@example.test>', 'From: Jo; Sam <sam@example.test>', 'From: Team: Sam <sam@example.test>',
      'From: "Jo" sam@example.test, <sam@example.test>', 'From: "Jo <sam@example.test>', 'From: Jo\\ <sam@example.test>'].each do |from|
       gmail = FakeGmail.new([forward(from)])
-      assert_nil gmail.get_thread(THREAD_ID).last[:forwarded_from], from
+      message = gmail.get_thread(THREAD_ID).last
+      assert_nil message[:forwarded_from], from
+      assert_match(/Couldn't read a single address/, message[:forward_problem], from)
       error = assert_raises(Gmail::Error, from) { gmail.create_draft(THREAD_ID, '<p>Yes.</p>') }
       assert_match(/Couldn't read a single address/, error.message)
       assert_empty gmail.drafts, from
@@ -108,6 +113,16 @@ class IntegrationsGmailMcpTest < ActiveSupport::TestCase
 
   def forwarded_from(authentication_results)
     FakeGmail.new([forward(CUSTOMER, authentication_results)]).get_thread(THREAD_ID).last[:forwarded_from]
+  end
+
+  test 'a forward Gmail did not verify says so, rather than that its From could not be read' do
+    gmail = FakeGmail.new([forward(CUSTOMER, 'mx.google.com; dkim=fail header.i=@symbiota.coop')])
+    message = gmail.get_thread(THREAD_ID).last
+    assert_nil message[:forwarded_from]
+    assert_match(/isn't a forward that Gmail verified/, message[:forward_problem])
+    error = assert_raises(Gmail::Error) { gmail.create_draft(THREAD_ID, '<p>Yes.</p>') }
+    assert_equal message[:forward_problem], error.message
+    assert_empty gmail.drafts
   end
 
   test 'a message whose From lists another mailbox before symbiota.coop is not read as its forward' do

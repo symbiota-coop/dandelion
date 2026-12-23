@@ -25,9 +25,10 @@ class Gmail
   # A single address, as a dot-atom local part (so an apostrophe, asterisk or plus stays in it) and a domain
   MAILBOX = %r{\A[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+\z}i
   # `Name <address>`, capturing the address. A From can list several mailboxes, so outside quotes the name can't hold
-  # what would end one or start another (`jo@example.test, Sam <sam@example.test>`): a comma, semicolon, colon, @ or
-  # backslash
-  NAMED_MAILBOX = /\A(?:"(?:[^"\\<>]|\\[^<>])*"|[^"\\<>,;:@])*<([^<>]*)>\z/
+  # what would end one or start another (`jo@example.test, Sam <sam@example.test>`): a semicolon, colon, @ or
+  # backslash. A comma alone is fine, as without an @ there's no other address before it, and Gmail's forwards leave
+  # the quotes off a name like `Neil, Jo`
+  NAMED_MAILBOX = /\A(?:"(?:[^"\\<>]|\\[^<>])*"|[^"\\<>;:@])*<([^<>]*)>\z/
   MAX_TEXT = 20_000 # characters of each message get_thread returns
   QUOTE_STYLE = 'margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex'.freeze
   # The tags the agent's HTML can keep, without attributes but for a link's http(s) or mailto href: an <img>, a
@@ -72,6 +73,7 @@ class Gmail
         subject: header(m, 'Subject'),
         mine: sent?(m),
         forwarded_from: forwarded(m)&.dig(:from),
+        forward_problem: forward_problem(m),
         text: text(m)[0, MAX_TEXT]
       }.compact
     end
@@ -90,10 +92,8 @@ class Gmail
     raise Error, 'The latest message has no Message-ID' unless message_id
 
     original = forwarded(inbound)
-    if !original && address(header(inbound, 'From')) == FORWARDER
-      raise Error, "The latest message is from #{FORWARDER}, but isn't a forward that Gmail verified came from it"
-    end
-    raise Error, "Couldn't read a single address in the forwarded email's From, so there's no one to reply to" if original && !original[:from]
+    problem = forward_problem(inbound)
+    raise Error, problem if problem
 
     to = original ? original[:from] : one_line(header(inbound, 'Reply-To') || header(inbound, 'From'))
     subject = one_line(original ? original[:subject] : header(inbound, 'Subject')).to_s.sub(/\A(fwd?|fw):\s*/i, '')
@@ -206,6 +206,18 @@ class Gmail
     name = fields['from'].to_s[/\A([^<]*)</, 1].to_s.delete('"<>,;:@\\\\*').strip
     from = name.empty? ? email : "#{name} <#{email}>" if email
     { from:, date: fields['date'], subject: fields['subject'], text: body.to_s.strip }
+  end
+
+  # Why a message from FORWARDER has no customer to reply to, or nil if it has one or is from someone else
+  def forward_problem(message)
+    return unless address(header(message, 'From')) == FORWARDER
+
+    original = forwarded(message)
+    if !original
+      "This message is from #{FORWARDER}, but isn't a forward that Gmail verified came from it"
+    elsif !original[:from]
+      "Couldn't read a single address in the forwarded email's From, so there's no one to reply to"
+    end
   end
 
   def draft?(message) = message['labelIds'].to_a.include?('DRAFT')
