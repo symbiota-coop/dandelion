@@ -264,7 +264,7 @@ Read `docs/agents/DEPENDENCIES.md` before adding or bumping a gem, an npm packag
 - Before adding a gem or a frontend package, check whether one we already have does the job: `Gemfile`, `frontend/package.json`
 - Gems: Bundler enforces the cooldown (`cooldown: 7`). npm: install with `--before=<the date a week ago>`. Yarn (`ckeditor/`) has no cooldown: check release dates yourself
 - Packages loaded from jsDelivr have their versions in `frontend/package.json` only, and load with `cdn_tag`. After adding or bumping one, run `rake frontend:integrity`
-- A nightly workflow opens a pull request updating everything to the newest releases out of the cooldown; to keep a package on a major version, add it to `HOLD` in `script/update_packages.rb`
+- A nightly workflow opens a pull request updating everything to the newest releases out of the cooldown, which merges itself once CI passes while the repository variable `PACKAGE_UPDATES_AUTO_MERGE` is `true`; to keep a package on a major version, add it to `HOLD` in `script/update_packages.rb`
 - CKEditor stays on 37 and iframe-resizer on 4, for their licences
 - The daily Codex review installs `@openai/codex@latest` on purpose: don't report it as a cooldown bug
 
