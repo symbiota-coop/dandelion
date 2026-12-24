@@ -90,6 +90,20 @@ class SearchQuerySplitterTest < ActiveSupport::TestCase
     })
   end
 
+  test 'Portuguese weekdays can be typed with a hyphen or a space' do
+    { 'segunda' => '2026-12-21', 'terça' => '2026-12-22', 'quarta' => '2026-12-23', 'quinta' => '2026-12-17', 'sexta' => '2026-12-18' }.each do |name, day|
+      # Today is a Thursday, so the next one is a week later
+      following = name == 'quinta' ? '2026-12-24' : day
+      ["#{name}-feira", "#{name} feira"].each do |weekday|
+        assert_splits({
+          "yoga #{weekday}" => { q: 'yoga', from: day, to: day },
+          "yoga na #{weekday}" => { q: 'yoga', from: day, to: day },
+          "yoga próxima #{weekday}" => { q: 'yoga', from: following, to: following }
+        })
+      end
+    end
+  end
+
   test 'online and in person are fields of their own, and what the site lists is left out once something else is' do
     assert_splits({
       'online breathwork' => { q: 'breathwork', online: '1' },
