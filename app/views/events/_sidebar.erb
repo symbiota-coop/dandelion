@@ -82,7 +82,7 @@
   </div>
   <script>
     $(function () {
-      $(window).scroll(function () {
+      $(window).on('scroll', function () {
         if (window.scrollY > ($('#purchase').offset()['top'] + $('#purchase').height() - fixedHeaderHeight())) {
           $('#get-tickets-sidebar').addClass('d-md-block').removeClass('d-md-none')
         } else {

@@ -64,7 +64,7 @@
       $(function () {
         $("#ticket_types").sortable({
           cursor: 'grabbing'
-        }).closest('form').submit(function () {
+        }).closest('form').on('submit', function () {
           $('.ticket_type').each(function (i) {
             $("input[name$='[order]']", this).val(i)
           })

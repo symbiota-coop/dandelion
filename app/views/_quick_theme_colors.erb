@@ -46,7 +46,7 @@
       updateQuickColorSelection()
       updateThemeCSS()
     })
-    $container.find('.quick-color-btn').click(function () {
+    $container.find('.quick-color-btn').on('click', function () {
       const color = $(this).data('color')
       if (color) {
         $input.val(color)

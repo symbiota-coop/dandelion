@@ -62,7 +62,7 @@
     <script>
       $(function () {
         placeAutocomplete('#account_location')
-        $('#account_location').keydown(function () {
+        $('#account_location').on('keydown', function () {
           $('#account-map').hide()
         });
       })

@@ -79,7 +79,7 @@
     </div>
     <script>
       $(function () {
-        $(window).scroll(function () {
+        $(window).on('scroll', function () {
           $('#get-tickets-fixed-bottom').toggle((window.scrollY + window.innerHeight) <= $('#purchase').offset()['top'])
         })
         $(window).scroll()

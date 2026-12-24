@@ -9,14 +9,14 @@ $(function () {
     return {}
   })()
 
-  $('#pay-form button[data-payment-method]').click(function () {
+  $('#pay-form button[data-payment-method]').on('click', function () {
     const method = $(this).attr('data-payment-method')
     $('input[type=hidden][name=payment_method]').attr('disabled', true)
       .filter(function () { return this.value === method }).removeAttr('disabled')
     $(this).attr('data-payment-method-clicked', true)
   })
 
-  $('#pay-form').submit(function () {
+  $('#pay-form').on('submit', function () {
     $('#pay-form button[data-payment-method-clicked] i').show()
 
     const handlers = gatheringPaymentHandlers(config)

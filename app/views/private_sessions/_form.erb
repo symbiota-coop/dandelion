@@ -2,15 +2,15 @@
 <script>
   $(function () {
     placeAutocomplete('#private_session_location')
-    $('#private_session_delivery').change(function () {
+    $('#private_session_delivery').on('change', function () {
       $('#private_session_location').closest('.mb-3').toggle($(this).val() !== 'online')
     }).change()
-    $('#change-currency').click(function () {
+    $('#change-currency').on('click', function () {
       $(this).hide()
       $('#private-session-currency').show()
       $('#private_session_currency').trigger('focus')
     })
-    $('#private_session_currency').change(function () {
+    $('#private_session_currency').on('change', function () {
       $('.money-symbol').text($.currencySymbol($(this).val()))
       $('#private-session-currency').hide()
       $('#change-currency').show()

@@ -33,7 +33,7 @@
         <% if !current_account || @membership %>
           <script>
             $(function () {
-              $('#apply').submit(function () {
+              $('#apply').on('submit', function () {
                 if ($(this).find('.g-recaptcha').length && (!grecaptcha || grecaptcha.getResponse().length === 0)) {
                   alert(<%== t('.confirm_not_robot').to_json %>);
                   return false

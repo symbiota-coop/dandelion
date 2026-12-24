@@ -65,7 +65,7 @@
     $radios.on('change', function() { paintStars(chosenRating()); });
     paintStars(chosenRating());
 
-    $($radios[0].form).submit(function() {
+    $($radios[0].form).on('submit', function() {
       if (!chosenRating()) {
         alert(<%== t('.provide_rating').to_json %>);
         return false;

@@ -12,7 +12,7 @@
   <script>
     $(function () {
 
-      $('#new-account-form').submit(function () {
+      $('#new-account-form').on('submit', function () {
         if ($(this).find('.g-recaptcha').length && (!grecaptcha || grecaptcha.getResponse().length === 0)) {
           alert(<%== t('.confirm_not_robot').to_json %>);
           return false

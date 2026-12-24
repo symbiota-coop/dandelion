@@ -1233,6 +1233,9 @@ class LintTest < Minitest::Test
       %($('#x').html('<p class="small text-secondary">')) => /text-body-secondary/,
       %($('#x').attr('data-toggle', 'tooltip')) => /data-bs-\*/,
       %($('#x').html('<select name="y">')) => /form-select/,
+      %($('#x').click(function () {})) => /\.on\('click'/,
+      %(/* global save */\n$('#x').change(save)) => /\.on\('click'/,
+      %($(window).scroll(() => {})) => /\.on\('click'/,
       %(fetch('/x').then(function (response) { return response.text() })) => /jQuery/,
       # Text people read, from app/locale
       %($('#x').text('Loading...')) => /app\/locale/,
@@ -1244,7 +1247,9 @@ class LintTest < Minitest::Test
       %(alert('Done')) => /app\/locale/
     }
     good = <<~JS
-      /* global data, el, url */
+      /* global data, el, url, rules */
+      $('#x').on('click', function () { $(this).blur() }).click()
+      rules.select(url)
       $('#x').html('<label class="form-label ms-2 media" data-bs-toggle="x"><select class="form-select">').addClass('text-end').removeClass('with-label')
       $('#x').text(t('loading')).attr('title', t('edit')).attr('data-x', 'Data').html('<i class="bi bi-x"></i> ').append(document.createTextNode(t('copied')))
       $('#x').html('<a href="' + url + '" class="btn">' + t('go') + '</a>').text(t('set_up').replace('%{name}', $('.card-header').text()))

@@ -129,7 +129,7 @@
                 if (filled) return
                 card.hide()
                 $('#payment-setup-links').append(
-                  $('<a href="javascript:;" class="d-inline-block me-3 mb-1">').text(<%== t('.set_up', name: '%{name}').to_json %>.replace('%{name}', card.find('.card-header').text())).click(function () {
+                  $('<a href="javascript:;" class="d-inline-block me-3 mb-1">').text(<%== t('.set_up', name: '%{name}').to_json %>.replace('%{name}', card.find('.card-header').text())).on('click', function () {
                     card.show()
                     $(window).scrollTop(card.offset().top - fixedHeaderHeight() - 36)
                     $(this).remove()

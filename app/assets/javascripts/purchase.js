@@ -41,7 +41,7 @@ $(function () {
     }
   })
 
-  $donationAmount.change(function () {
+  $donationAmount.on('change', function () {
     if ($donationAmount.val().length > 0) {
       const donationAmount = parseFloat($donationAmount.val())
       // A donation to Dandelion is the payment's application fee, which OrderBuilder refuses below the currency's
@@ -134,7 +134,7 @@ $(function () {
     quoteTimer = setTimeout(requestQuote, 250)
   }
 
-  $donationAmount.focus(function () {
+  $donationAmount.on('focus', function () {
     $('#donation-percent-buttons button').removeClass('active selected-percent')
   })
 
@@ -181,7 +181,7 @@ $(function () {
     })
   }
 
-  $('#donation-percent-buttons button').click(function () {
+  $('#donation-percent-buttons button').on('click', function () {
     $('#donation-percent-buttons button').removeClass('active selected-percent')
     $(this).addClass('active selected-percent')
     if (quote) { setDonationAmount() }
@@ -257,7 +257,7 @@ $(function () {
     $('input[type=hidden][name=payment_method]').prop('disabled', true)
       .filter(function () { return this.value === method }).prop('disabled', false)
   }
-  $('select[name^=quantities], #donation_amount').change(scheduleQuote)
+  $('select[name^=quantities], #donation_amount').on('change', scheduleQuote)
   requestQuote()
 
   function syncQuantitySelectPointerEvents ($selects) {
@@ -348,7 +348,7 @@ $(function () {
     }
   })
 
-  $('#details form button[data-payment-method]').click(function () {
+  $('#details form button[data-payment-method]').on('click', function () {
     const method = $(this).attr('data-payment-method')
     $('input[type=hidden][name=payment_method]').prop('disabled', true)
       .filter(function () { return this.value === method }).prop('disabled', false)
@@ -366,7 +366,7 @@ $(function () {
     syncPaymentButtonsDisabled()
     $('#details form button[data-payment-method-clicked] i').hide()
   })
-  $('#details form').submit(function () {
+  $('#details form').on('submit', function () {
     if (purchaseSubmitting) { return false }
 
     if (config.embedded) {

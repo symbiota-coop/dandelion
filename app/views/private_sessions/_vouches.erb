@@ -53,7 +53,7 @@
   <script>
     $(function () {
       // Edit shows the form in place of your testimonial
-      $('#edit-vouch').click(function () {
+      $('#edit-vouch').on('click', function () {
         $(this).hide()
         $('#own-vouch-testimonial').hide()
         $('#vouch-form').show()
