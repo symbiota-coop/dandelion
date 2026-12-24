@@ -187,18 +187,18 @@ Dandelion::App.helpers do
     return unless config
 
     scope = model_class.search_scope
+    # Handle exact match redirects (check original params[:q] for prefix), before the split takes words out of the name:
+    # private_session:"Online Coaching" is the one with that title, not an online one titled Coaching
+    if params[:q]&.starts_with?("#{search_prefix(model_class)}:")
+      exact_scope = scope.and(search_name_field(model_class) => q)
+      redirect config[:redirect_path].call(exact_scope.first) if exact_scope.count == 1
+    end
+
     if (split_scope = split_full_search(q, model_class))
       scope = split_scope
       q = @split['q']
     end
-    prefix = search_prefix(model_class)
     var_name = "@#{model_to_search_type(model_class)}"
-
-    # Handle exact match redirects (check original params[:q] for prefix)
-    if params[:q]&.starts_with?("#{prefix}:")
-      exact_scope = scope.and(search_name_field(model_class) => q)
-      redirect config[:redirect_path].call(exact_scope.first) if exact_scope.count == 1
-    end
 
     pipeline_metadata = {}
     results = if @split && q.length < 3
