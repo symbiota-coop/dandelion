@@ -44,15 +44,15 @@
                 title: <%== t('.saved').to_json %>,
                 trigger: 'manual',
                 placement: 'top'
-              });
+              })
             }
 
-            $(element).tooltip('show');
+            $(element).tooltip('show')
 
             setTimeout(function() {
-              $(element).tooltip('hide');
-              $(element.form).submit();
-            }, 500);
+              $(element).tooltip('hide')
+              $(element.form).submit()
+            }, 500)
           }
         </script>
         <p class="mb-3">

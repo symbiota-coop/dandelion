@@ -82,22 +82,22 @@
       <script>
         $(function() {
           $('.copy-link, .copy-link-icon').on('click', function(e) {
-            e.preventDefault();
-            var textToCopy = $('.copy-link').data('url');
-            var $clicked = $(this);
+            e.preventDefault()
+            var textToCopy = $('.copy-link').data('url')
+            var $clicked = $(this)
 
             navigator.clipboard.writeText(textToCopy).then(function() {
-              var tooltip = bootstrap.Tooltip.getOrCreateInstance($clicked[0]);
-              var title = $clicked.attr('data-bs-original-title');
-              tooltip.setContent({ '.tooltip-inner': 'Copied!' });
-              tooltip.show();
+              var tooltip = bootstrap.Tooltip.getOrCreateInstance($clicked[0])
+              var title = $clicked.attr('data-bs-original-title')
+              tooltip.setContent({ '.tooltip-inner': 'Copied!' })
+              tooltip.show()
               setTimeout(function() {
-                tooltip.hide();
-                tooltip.setContent({ '.tooltip-inner': title });
-              }, 2000);
-            });
-          });
-        });
+                tooltip.hide()
+                tooltip.setContent({ '.tooltip-inner': title })
+              }, 2000)
+            })
+          })
+        })
       </script>
 
     </td>

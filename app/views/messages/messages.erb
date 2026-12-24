@@ -17,13 +17,13 @@
           source: '/search?type=accounts',
           minLength: 3,
           create: function () {
-            $(this).data('ui-autocomplete')._renderItem = renderSearchAutocompleteItem;
+            $(this).data('ui-autocomplete')._renderItem = renderSearchAutocompleteItem
           },
           select: function(event, ui) {
-              $('#messages-search').val(ui.item.value);
-              $('#messages-search').closest('form').submit();
+              $('#messages-search').val(ui.item.value)
+              $('#messages-search').closest('form').submit()
             }
-        });
+        })
       })
     </script>
     <% form_tag '/search', method: :get, class: 'mb-3' do %>

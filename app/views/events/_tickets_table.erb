@@ -41,7 +41,7 @@
 
     $(document).ajaxStop(function() {
       if (!$('#tickets').hasClass('dataTable')) {
-        $('#tickets').DataTable({info: false, paging: false, searching: false, order: [[colIndex, "desc"]]});
+        $('#tickets').DataTable({info: false, paging: false, searching: false, order: [[colIndex, "desc"]]})
       }
     })
   })

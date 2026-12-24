@@ -12,8 +12,8 @@
     </div>
     <div class="col-12 col-sm-auto">
       <a class="btn btn-primary" href="javascript:;" onclick="
-          alert(<%= t('.csv_format').to_json %>);
-          $(this).hide();
+          alert(<%= t('.csv_format').to_json %>)
+          $(this).hide()
           $('#member-upload').show().find('input').click()
          "><%= t('.upload_csv') %></a>
       <a class="btn btn-primary" data-method="post" href="<%= resource_path %>/followers/csv"><%= t('.download_csv') %></a>

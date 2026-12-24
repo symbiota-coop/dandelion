@@ -24,7 +24,7 @@
       })
       table.on('draw.dt', function() {
         $("#event_stats th[data-sum], #event_stats th[data-money]").each(function() {
-          var index = $("#event_stats th").index(this);
+          var index = $("#event_stats th").index(this)
           var sum = 0
           $('#event_stats tbody tr').each(function() {
             var f = parseFloat($('td:eq('+index+')', this).attr('data-sort'))
@@ -33,13 +33,13 @@
             sum += f
           })
           if ($(this).is('[data-money]'))
-            $('tfoot th').eq(index).text(<%== money_symbol(organisation.currency).to_json %> + sum.toLocaleString());
+            $('tfoot th').eq(index).text(<%== money_symbol(organisation.currency).to_json %> + sum.toLocaleString())
           else
-            $('tfoot th').eq(index).html(sum);
-        });
+            $('tfoot th').eq(index).html(sum)
+        })
       })
       table.columns(eventStatsZeroColumns()).visible(false)
-      table.draw();
+      table.draw()
 
     })
   </script>

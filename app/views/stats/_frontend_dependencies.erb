@@ -58,43 +58,43 @@
       searching: false,
       info: false,
       order: [[6, 'desc']],
-    });
+    })
 
     function formatBytes(bytes) {
-      if (bytes === 0) return '0 B';
-      var k = 1024;
-      var sizes = ['B', 'KB', 'MB'];
-      var i = Math.floor(Math.log(bytes) / Math.log(k));
-      return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+      if (bytes === 0) return '0 B'
+      var k = 1024
+      var sizes = ['B', 'KB', 'MB']
+      var i = Math.floor(Math.log(bytes) / Math.log(k))
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i]
     }
 
     $('#frontend-deps-table tbody tr').each(function() {
-      var $row = $(this);
-      var $sizeCell = $row.find('.file-size');
-      var fileUrls = $row.data('file-urls');
+      var $row = $(this)
+      var $sizeCell = $row.find('.file-size')
+      var fileUrls = $row.data('file-urls')
 
       if (!fileUrls || !fileUrls.length) {
-        $sizeCell.html('<small>-</small>');
-        return;
+        $sizeCell.html('<small>-</small>')
+        return
       }
 
       var sizePromises = fileUrls.map(function(url) {
         return new Promise(function(resolve) {
           $.ajax({ url: url, method: 'HEAD' })
             .done(function(data, status, xhr) {
-              var contentLength = xhr.getResponseHeader('content-length');
-              resolve(contentLength ? parseInt(contentLength, 10) : 0);
+              var contentLength = xhr.getResponseHeader('content-length')
+              resolve(contentLength ? parseInt(contentLength, 10) : 0)
             })
-            .fail(function() { resolve(0); });
-        });
-      });
+            .fail(function() { resolve(0) })
+        })
+      })
 
       Promise.all(sizePromises).then(function(sizes) {
-        var totalSize = sizes.reduce(function(a, b) { return a + b; }, 0);
-        $sizeCell.attr('data-order', totalSize);
-        $sizeCell.html('<small>' + formatBytes(totalSize) + '</small>');
-        table.row($row).invalidate();
-      });
-    });
-  });
+        var totalSize = sizes.reduce(function(a, b) { return a + b }, 0)
+        $sizeCell.attr('data-order', totalSize)
+        $sizeCell.html('<small>' + formatBytes(totalSize) + '</small>')
+        table.row($row).invalidate()
+      })
+    })
+  })
 </script>

@@ -11,22 +11,22 @@
     <script>
       $(function () {
         if ($(window).width() > 992) {
-          $('.tactivity').draggable({revert: "invalid"});
+          $('.tactivity').draggable({revert: "invalid"})
           $('.tactivity-accept').droppable({
             drop: function (event, ui) {
               var tactivity = $(ui.draggable)
               var accept = $(this)
               $.post(<%== "/g/#{@gathering.slug}/tactivities/".to_json %> + $(tactivity).attr('data-tactivity-id') + '/schedule', {tslot_id: $(accept).attr('data-tslot-id'), space_id: $(accept).attr('data-space-id')}, function () {
-                $(accept).droppable("option", "disabled", true);
+                $(accept).droppable("option", "disabled", true)
                 if (tactivity.parent().hasClass('tactivity-accept'))
-                  $(tactivity.parent()).droppable("option", "disabled", false);
-                $(tactivity).detach().css({top: 0, left: 0}).appendTo(accept);
+                  $(tactivity.parent()).droppable("option", "disabled", false)
+                $(tactivity).detach().css({top: 0, left: 0}).appendTo(accept)
               })
             }
-          });
-          $('.tactivity-accept[data-tactivity-id]').droppable("option", "disabled", true);
+          })
+          $('.tactivity-accept[data-tactivity-id]').droppable("option", "disabled", true)
         }
-      });
+      })
     </script>
   <% end %>
   <% unscheduled = timetable.tactivities.includes(:account, attendances: :account).and(space_id: nil); if unscheduled.exists? %>

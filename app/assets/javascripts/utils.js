@@ -114,13 +114,13 @@ $.fn.once = function (key) {
 $.currencySymbol = function (currency) {
   try {
     const parts = new Intl.NumberFormat('en', { style: 'currency', currency: currency })
-      .formatToParts();
-    const symbol = parts.find(part => part.type === 'currency');
-    const symbolValue = symbol ? symbol.value : currency;
+      .formatToParts()
+    const symbol = parts.find(part => part.type === 'currency')
+    const symbolValue = symbol ? symbol.value : currency
 
-    return (symbolValue.length > 1 && symbolValue.endsWith('$')) ? currency : symbolValue;
+    return (symbolValue.length > 1 && symbolValue.endsWith('$')) ? currency : symbolValue
   } catch {
-    return currency;
+    return currency
   }
 }
 
@@ -162,8 +162,8 @@ $.deparam = function (query) {
 }
 
 $.fn.serializeObject = function () {
-  const o = {};
-  const a = this.serializeArray();
+  const o = {}
+  const a = this.serializeArray()
 
   function setNestedValue (obj, path, value) {
     const keys = path.replace(/\]/g, '').split('[')
@@ -189,7 +189,7 @@ $.fn.serializeObject = function () {
 
   $.each(a, function () {
     setNestedValue(o, this.name, this.value || '')
-  });
+  })
 
   // Handle CKEditor 5 fields (overwrite any existing value from hidden textarea)
   this.find('textarea.wysiwyg').each(function () {
@@ -211,7 +211,7 @@ $.fn.serializeObject = function () {
     current[keys[keys.length - 1]] = data
   })
 
-  return o;
+  return o
 };
 
 

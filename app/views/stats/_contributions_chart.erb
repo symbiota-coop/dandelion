@@ -4,24 +4,24 @@
 
 <script>
   $(function () {
-    Chart.register(ChartDataLabels);
+    Chart.register(ChartDataLabels)
 
-    var projectedRemainderLabel = <%== t('.projected_remainder').to_json %>;
-    var monthlyTotalLabel = <%== t('.monthly_total').to_json %>;
-    var projectedTotalLabel = <%== t('.projected_total').to_json %>;
-    var labels = <%== chart_labels.to_json %>;
-    var breakdownValues = <%== chart_breakdown_values.to_json %>;
-    var breakdownLabels = <%== chart_breakdown_labels.to_json %>;
-    var breakdownColors = <%== chart_breakdown_colors.to_json %>;
-    var actualData = <%== chart_actual_values.to_json %>;
-    var projectionData = <%== chart_projection_values.to_json %>;
-    var averageData = <%== chart_average_values.to_json %>;
+    var projectedRemainderLabel = <%== t('.projected_remainder').to_json %>
+    var monthlyTotalLabel = <%== t('.monthly_total').to_json %>
+    var projectedTotalLabel = <%== t('.projected_total').to_json %>
+    var labels = <%== chart_labels.to_json %>
+    var breakdownValues = <%== chart_breakdown_values.to_json %>
+    var breakdownLabels = <%== chart_breakdown_labels.to_json %>
+    var breakdownColors = <%== chart_breakdown_colors.to_json %>
+    var actualData = <%== chart_actual_values.to_json %>
+    var projectionData = <%== chart_projection_values.to_json %>
+    var averageData = <%== chart_average_values.to_json %>
     var totalData = actualData.map(function (actual, index) {
-      return (actual || 0) + (projectionData[index] || 0);
-    });
+      return (actual || 0) + (projectionData[index] || 0)
+    })
 
     function formatCurrency(value) {
-      return '£' + Math.round(value || 0).toLocaleString();
+      return '£' + Math.round(value || 0).toLocaleString()
     }
 
     var datasets = Object.keys(breakdownValues).map(function (key) {
@@ -33,8 +33,8 @@
         borderWidth: 1,
         data: breakdownValues[key],
         stack: 'contributions'
-      };
-    });
+      }
+    })
 
     datasets.push({
       type: 'bar',
@@ -44,7 +44,7 @@
       borderWidth: 1,
       data: projectionData,
       stack: 'contributions'
-    });
+    })
 
     datasets.push({
       type: 'line',
@@ -71,10 +71,10 @@
           size: 11
         },
         formatter: function(value) {
-          return value ? formatCurrency(value) : null;
+          return value ? formatCurrency(value) : null
         }
       }
-    });
+    })
 
     datasets.push({
       type: 'line',
@@ -88,7 +88,7 @@
       fill: false,
       stack: 'average_line',
       yAxisID: 'y'
-    });
+    })
 
     new Chart(document.getElementById(<%== "canvas-#{r}".to_json %>).getContext("2d"), {
       data: {
@@ -103,36 +103,36 @@
             position: 'bottom',
             labels: {
               filter: function(item) {
-                return item.text !== monthlyTotalLabel;
+                return item.text !== monthlyTotalLabel
               }
             }
           },
           tooltip: {
             filter: function(context) {
-              return context.dataset.label !== monthlyTotalLabel;
+              return context.dataset.label !== monthlyTotalLabel
             },
             callbacks: {
               label: function(context) {
                 if (context.dataset.type === 'line') {
-                  return context.dataset.label + ': ' + formatCurrency(context.parsed.y);
+                  return context.dataset.label + ': ' + formatCurrency(context.parsed.y)
                 }
 
-                var actual = actualData[context.dataIndex] || 0;
-                var projected = projectionData[context.dataIndex] || 0;
-                var isProjection = context.dataset.label === projectedRemainderLabel;
-                var value = isProjection ? actual + projected : context.parsed.y;
-                var label = isProjection ? projectedTotalLabel : context.dataset.label;
-                return label + ': ' + formatCurrency(value);
+                var actual = actualData[context.dataIndex] || 0
+                var projected = projectionData[context.dataIndex] || 0
+                var isProjection = context.dataset.label === projectedRemainderLabel
+                var value = isProjection ? actual + projected : context.parsed.y
+                var label = isProjection ? projectedTotalLabel : context.dataset.label
+                return label + ': ' + formatCurrency(value)
               }
             }
           },
           datalabels: {
             display: function(context) {
-              var value = context.dataset.data[context.dataIndex] || 0;
+              var value = context.dataset.data[context.dataIndex] || 0
               if (context.dataset.label === monthlyTotalLabel) {
-                return value > 0;
+                return value > 0
               }
-              return context.dataset.type !== 'line' && value >= 500;
+              return context.dataset.type !== 'line' && value >= 500
             },
             color: 'white',
             font: {
@@ -140,12 +140,12 @@
             },
             formatter: function(value, context) {
               if (context.dataset.label === monthlyTotalLabel) {
-                return formatCurrency(value);
+                return formatCurrency(value)
               }
               if (context.dataset.label === projectedRemainderLabel) {
-                return '+' + formatCurrency(value);
+                return '+' + formatCurrency(value)
               }
-              return formatCurrency(value);
+              return formatCurrency(value)
             }
           }
         },
@@ -164,12 +164,12 @@
             grace: '12%',
             ticks: {
               callback: function(value) {
-                return formatCurrency(value);
+                return formatCurrency(value)
               }
             }
           }
         }
       }
-    });
-  });
+    })
+  })
 </script>

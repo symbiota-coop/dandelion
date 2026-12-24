@@ -50,7 +50,7 @@
   <script>
     $(function() {
 
-      Chart.register(ChartDataLabels);
+      Chart.register(ChartDataLabels)
       Chart.defaults.set('plugins.datalabels', {
         color: 'white',
         font: {
@@ -83,10 +83,10 @@
           datalabels: {
             formatter: function(value, context) {
               if (context.datasetIndex === 1 && value !== null) {
-                var actualValue = context.chart.data.datasets[0].data[context.dataIndex];
-                return <%== (defined?(unit) ? unit : '').to_json %> + (actualValue + value).toLocaleString() + <%== (defined?(unit_after) ? unit_after : '').to_json %>;
+                var actualValue = context.chart.data.datasets[0].data[context.dataIndex]
+                return <%== (defined?(unit) ? unit : '').to_json %> + (actualValue + value).toLocaleString() + <%== (defined?(unit_after) ? unit_after : '').to_json %>
               }
-              return value ? <%== (defined?(unit) ? unit : '').to_json %> + value.toLocaleString() + <%== (defined?(unit_after) ? unit_after : '').to_json %> : null;
+              return value ? <%== (defined?(unit) ? unit : '').to_json %> + value.toLocaleString() + <%== (defined?(unit_after) ? unit_after : '').to_json %> : null
             }
           }
         },
@@ -105,8 +105,8 @@
           }
         }
       }
-    });
+    })
 
-    });
+    })
   </script>
 <% end %>

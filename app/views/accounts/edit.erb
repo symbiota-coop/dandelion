@@ -64,7 +64,7 @@
         placeAutocomplete('#account_location')
         $('#account_location').on('keydown', function () {
           $('#account-map').hide()
-        });
+        })
       })
     </script>
     <%= f.image_block :image, rotate: false %>
@@ -98,7 +98,7 @@
     <% if @account.memberships.exists? %>
       <script>
         $(function() {
-          var label = $('label[for=account_dietary_requirements]').css('display', 'block');
+          var label = $('label[for=account_dietary_requirements]').css('display', 'block')
           $(label).wrapInner('<div class="row justify-content-between g-0"><div class="col ms-2"></div></div>')
           $('.row', label).append('<div class="col-auto"></div>')
           $('.col-auto', label).append($('<span class="fw-normal">').text(<%== t('.dietary_requirements_shown').to_json %>))
@@ -119,7 +119,7 @@
   <script>
     $(function () {
       $('[data-privacy]').each(function () {
-        var dropdown = this;
+        var dropdown = this
         $('label[for=account_' + $(this).attr('data-privacy') + ']').css('display', 'block').each(function () {
           $(this).wrapInner('<div class="row justify-content-between g-0"><div class="col ms-2"></div></div>')
           $('.row', this).append('<div class="col-auto"></div>')

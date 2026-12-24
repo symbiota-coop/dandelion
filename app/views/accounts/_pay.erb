@@ -39,7 +39,7 @@
               <script>
                 $(function() {
                   $('.oc-tier').on('mouseenter', function() { $(this).children().addClass('bg-primary-hover text-white border-white') }).on('mouseleave', function() { $(this).children().removeClass('bg-primary-hover text-white border-white') })
-                });
+                })
               </script>
               <style>
                 @media (max-width: 575.98px) {
@@ -96,7 +96,7 @@
                 $('#pay-form button[data-payment-method-clicked] i').show()
                 $.post('/accounts/pay', $(this).serializeObject(), function (data) {
                   if (data['session_id']) {
-                    var stripe = Stripe(<%== ENV['STRIPE_PK'].to_json %>);
+                    var stripe = Stripe(<%== ENV['STRIPE_PK'].to_json %>)
                     stripe.redirectToCheckout({sessionId: data['session_id']})
                   }
                 }).fail(function () {

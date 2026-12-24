@@ -2,70 +2,70 @@
 
 <script>
   $(function () {
-    var currencyPrefix = <%== money_symbol(@event_boost.currency).to_json %>;
-    var minHourlyAmount = <%== @min_hourly_boost.to_f.to_json %>;
+    var currencyPrefix = <%== money_symbol(@event_boost.currency).to_json %>
+    var minHourlyAmount = <%== @min_hourly_boost.to_f.to_json %>
 
     function formatBoostInputNumber (n) {
-      if (typeof n !== 'number' || isNaN(n)) return '';
-      return n.toFixed(2).replace(/\.?0+$/, '').replace(/\.$/, '');
+      if (typeof n !== 'number' || isNaN(n)) return ''
+      return n.toFixed(2).replace(/\.?0+$/, '').replace(/\.$/, '')
     }
 
     function updateBoostTotal() {
-      var hours = parseInt($('#event_boost_hours').val(), 10);
-      var hourlyAmount = parseFloat($('#event_boost_hourly_amount').val());
+      var hours = parseInt($('#event_boost_hours').val(), 10)
+      var hourlyAmount = parseFloat($('#event_boost_hourly_amount').val())
 
       if (isNaN(hours) || isNaN(hourlyAmount)) {
-        $('#event-boost-total').text('');
-        return;
+        $('#event-boost-total').text('')
+        return
       }
 
-      var total = hours * hourlyAmount;
-      var totalStr = total.toFixed(2).replace(/\.?0+$/, '').replace(/\.$/, '');
-      $('#event-boost-total').text(currencyPrefix + totalStr);
+      var total = hours * hourlyAmount
+      var totalStr = total.toFixed(2).replace(/\.?0+$/, '').replace(/\.$/, '')
+      $('#event-boost-total').text(currencyPrefix + totalStr)
     }
 
     $('#event_boost_hourly_amount').on('change', function () {
-      var v = parseFloat($(this).val());
+      var v = parseFloat($(this).val())
       if (!isNaN(v) && v > 0 && v < minHourlyAmount) {
-        $(this).val(formatBoostInputNumber(minHourlyAmount));
-        updateBoostTotal();
+        $(this).val(formatBoostInputNumber(minHourlyAmount))
+        updateBoostTotal()
       }
-    });
+    })
 
     $('#event_boost_hourly_amount').on('blur', function () {
-      var v = parseFloat($(this).val());
+      var v = parseFloat($(this).val())
       if (!isNaN(v) && v > 0) {
-        $(this).val(formatBoostInputNumber(v));
+        $(this).val(formatBoostInputNumber(v))
       }
-    });
+    })
 
-    $('#event_boost_hours, #event_boost_hourly_amount').on('input', updateBoostTotal);
-    updateBoostTotal();
+    $('#event_boost_hours, #event_boost_hourly_amount').on('input', updateBoostTotal)
+    updateBoostTotal()
 
     $('#event-boost-form').on('submit', function () {
-      var $form = $(this);
-      var $button = $form.find('button[type=submit]');
+      var $form = $(this)
+      var $button = $form.find('button[type=submit]')
 
-      $button.find('i').show();
-      $form.css('opacity', 0.5);
+      $button.find('i').show()
+      $form.css('opacity', 0.5)
 
       $.post(<%== "/e/#{@event.slug}/boosts".to_json %>, $form.serializeObject(), function (data) {
         if (data.session_id) {
-          var stripe = Stripe(<%== ENV['STRIPE_PK'].to_json %>);
-          stripe.redirectToCheckout({sessionId: data.session_id});
+          var stripe = Stripe(<%== ENV['STRIPE_PK'].to_json %>)
+          stripe.redirectToCheckout({sessionId: data.session_id})
         } else if (data.error) {
-          alert(data.error);
+          alert(data.error)
         }
       }).fail(function (xhr) {
-        alert((xhr.responseJSON && xhr.responseJSON.error) || <%== t('.error_creating').to_json %>);
+        alert((xhr.responseJSON && xhr.responseJSON.error) || <%== t('.error_creating').to_json %>)
       }).always(function () {
-        $button.find('i').hide();
-        $form.css('opacity', 1);
-      });
+        $button.find('i').hide()
+        $form.css('opacity', 1)
+      })
 
-      return false;
-    });
-  });
+      return false
+    })
+  })
 </script>
 
 <div class="row">

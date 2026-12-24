@@ -4,9 +4,9 @@
 <%= cdn_tag 'cytoscape-cola', 'cytoscape-cola.js' %>
 
 <script>
-  var elements = <%== elements.to_json %>;
-  var link = <%== link.to_json %>;
-  var tapHandler = function() { window.open(link.prefix + this.data(link.data) + link.suffix, '_blank') };
+  var elements = <%== elements.to_json %>
+  var link = <%== link.to_json %>
+  var tapHandler = function() { window.open(link.prefix + this.data(link.data) + link.suffix, '_blank') }
 
   function drawNetwork() {
     var cy = cytoscape({
@@ -34,16 +34,16 @@
       ],
       layout: {
         name: 'cola',
-        nodeSpacing: function() { return 40; },
+        nodeSpacing: function() { return 40 },
       }
-    });
-    cy.minZoom(0.5);
-    cy.on('tap', 'node', tapHandler);
+    })
+    cy.minZoom(0.5)
+    cy.on('tap', 'node', tapHandler)
   }
 
   $(function() {
-    drawNetwork();
-    $(window).one('focus', function() { drawNetwork(); });
-  });
+    drawNetwork()
+    $(window).one('focus', function() { drawNetwork() })
+  })
 </script>
 <div id="cy" style="height: 37.5rem"></div>
