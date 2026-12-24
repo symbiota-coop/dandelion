@@ -20,7 +20,7 @@ class GatheringMemberPrivacyTest < ActiveSupport::TestCase
   # The points the page gives a members map
   def map_points
     assert page.has_css?('a.active[aria-label="Map view"]')
-    JSON.parse(page.html[/var points = (\[.*?\]);/, 1])
+    JSON.parse(page.html[/var points = (\[.*?\])$/, 1])
   end
 
   # The accounts a members map plots

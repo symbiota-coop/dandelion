@@ -74,8 +74,12 @@ class EventCohostPermissionsTest < ActiveSupport::TestCase
 
     sign_in(@account)
     visit "/e/#{@event.slug}"
-    add_cohost(@organisation)
+    within(cohosts_box) { find('#add-organisation').click }
+    find('.select2-search__field:focus').send_keys(@organisation.name)
+    find('.select2-results__option', text: @organisation.name).click
+    within(cohosts_box) { click_button 'Add co-host' }
 
+    assert page.has_css? "#{cohosts_box} .pagelet-form-error", text: 'already the host'
     assert page.has_no_css? "#{cohosts_box} a", text: @organisation.name
     assert_nil @event.cohostships.find_by(organisation: @organisation)
     assert_empty @event.reload.cohosts_ids_cache || []
