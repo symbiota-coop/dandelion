@@ -368,6 +368,25 @@ class OrdersTest < ActiveSupport::TestCase
     assert_equal [['friend@example.com']], emails_sent_by_jobs(:send_ticket).map(&:recipients)
   end
 
+  test "a ticketholder's email that isn't one is refused, saying why, and the organisers aren't told of it" do
+    create_complete_order_with_ticket
+    emails = recorded_emails do
+      visit "/e/#{@event.slug}?order_id=#{@order.token}"
+      change_ticketholder_field 'email', 'holder'
+      assert page.has_css? '.pagelet-form-error', text: 'Email'
+      assert page.has_no_css? '.tooltip', text: 'Saved'
+    end
+    assert_nil @ticket.reload.email
+    assert_empty emails
+
+    emails = recorded_emails do
+      change_ticketholder_field 'email', 'holder@example.com'
+      wait_until('email not saved') { @ticket.reload.email == 'holder@example.com' }
+      assert page.has_no_css? '.pagelet-form-error'
+    end
+    assert_equal 1, emails.length
+  end
+
   test 'the ticket keeps its token, which its PDF holds, when the ticketholder changes' do
     covers 'events/ticket-pdf-works-after-transfer@a22930'
     create_complete_order_with_ticket

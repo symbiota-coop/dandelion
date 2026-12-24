@@ -49,7 +49,7 @@ Dandelion::App.controller do
         @nickname = @provider.nickname.call(env['omniauth.auth'])
         erb :'accounts/confirm_provider'
       elsif account # not signed in
-        account.sign_ins.create(request: request)
+        account.sign_ins.create!(request: request)
         start_session!(account)
         flash[:notice] = t('controllers.auth.signed_in')
         redirect session.delete(:return_to) || '/'

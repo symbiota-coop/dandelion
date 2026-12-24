@@ -88,7 +88,7 @@ Dandelion::App.helpers do
   def handle_successful_account_creation
     flash[:notice] = t('helpers.accounts_helper.created_html')
     unless params[:recaptcha_skip_secret]
-      @account.sign_ins.create(request: request)
+      @account.sign_ins.create!(request: request)
       start_session!(@account)
     end
 

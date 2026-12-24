@@ -108,7 +108,7 @@ Dandelion::App.controller do
     membership_required!
     verdict = @mapplication.verdicts.build(mass_assigning(params[:verdict], Verdict))
     verdict.account = current_account
-    verdict.save
+    halt 422, verdict.errors.full_messages.to_sentence unless verdict.save
     200
   end
 

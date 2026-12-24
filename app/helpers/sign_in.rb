@@ -46,7 +46,7 @@ Dandelion::App.helpers do
     kick! notice: t('helpers.sign_in.code_invalid') if sign_in_code && !account.redeem_sign_in_code!(sign_in_code)
 
     account.clear_failed_sign_ins!
-    account.sign_ins.create(request: request, skip_increment: %w[unsubscribe give_feedback subscriptions].any? { |p| request.path.include?(p) })
+    account.sign_ins.create!(request: request, skip_increment: %w[unsubscribe give_feedback subscriptions].any? { |p| request.path.include?(p) })
     # Only a code confirms the email here: anyone the email reaches, mail scanners included, can open a link
     undone = confirm_email_of(account, same_browser: account_set_up_in_this_session?(account)) if sign_in_code && !account.email_confirmed?
     # A link to an unconfirmed account opened as a page in a browser that didn't set it up: on the first, sign out the rest,

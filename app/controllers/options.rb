@@ -82,7 +82,7 @@ Dandelion::App.controller do
     membership_required!
     # Admins add people to options that are by invitation, from /g/:slug/optionships/new
     halt 403 if @option.by_invitation
-    Optionship.create(account: current_account, option_id: params[:option_id], gathering: @gathering)
+    Optionship.create(account: current_account, option_id: params[:option_id], gathering: @gathering) # rubocop:disable Dandelion/UncheckedSave -- the table reloads, showing if it's full or they're in it
     200
   end
 

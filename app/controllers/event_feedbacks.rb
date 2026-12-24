@@ -148,7 +148,7 @@ Dandelion::App.controller do
     halt 403 unless @event_feedback.publicly_visible?
     @event_feedback.public_answers ||= @event_feedback.answers.map { |q, _a| [q, ''] }
     @event_feedback.public_answers[params[:i].to_i][1] = params[:public_answer]
-    @event_feedback.save
+    halt 422, @event_feedback.errors.full_messages.to_sentence unless @event_feedback.save
     200
   end
 end
