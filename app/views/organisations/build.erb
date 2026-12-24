@@ -14,7 +14,7 @@
           }, {
             intro: <%== t('.add_payment_details').to_json %>,
           }]
-        }).start();
+        }).start()
 
       }
 
@@ -47,7 +47,7 @@
           $(window).scrollTop($(form).find(":invalid").first().offset()['top'] - fixedHeaderHeight() - 36)
           $(form).find(":invalid").first().focus()
         }
-    });
+    })
 
     $('#organisation-build-nav a[data-bs-toggle="tab"]').on('shown.bs.tab', function () {
       window.scrollTo(0, 0)

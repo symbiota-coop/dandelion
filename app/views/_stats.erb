@@ -43,7 +43,7 @@ if youngest && oldest %>
       </div>
       <script>
         $(function() {
-          var ctx = document.getElementById("canvas-age").getContext("2d");
+          var ctx = document.getElementById("canvas-age").getContext("2d")
           var config = {
             type: 'doughnut',
             data: {
@@ -56,8 +56,8 @@ if youngest && oldest %>
             options: {
               responsive: true,
             }
-          };
-          window.ageChart = new Chart(ctx, config);
+          }
+          window.ageChart = new Chart(ctx, config)
         })
       </script>
 
@@ -106,7 +106,7 @@ if youngest && oldest %>
     </div>
     <script>
       $(function() {
-        var ctx = document.getElementById("canvas-gender").getContext("2d");
+        var ctx = document.getElementById("canvas-gender").getContext("2d")
         var config = {
           type: 'doughnut',
           data: {
@@ -119,8 +119,8 @@ if youngest && oldest %>
           options: {
             responsive: true,
           }
-        };
-        window.genderChart = new Chart(ctx, config);
+        }
+        window.genderChart = new Chart(ctx, config)
       })
     </script>
 

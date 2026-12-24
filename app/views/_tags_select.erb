@@ -15,10 +15,10 @@
       data: <%== tag_class.for_select.map { |t| { id: t, text: t } }.to_json %>,
       tokenSeparators: [',', '#'],
       createTag: function(params) {
-        var term = params.term.replace(/^#/, '').trim();
-        if (term === '') return null;
-        return { id: term, text: term };
+        var term = params.term.replace(/^#/, '').trim()
+        if (term === '') return null
+        return { id: term, text: term }
       }
-    });
+    })
   })
 </script>

@@ -1236,6 +1236,7 @@ class LintTest < Minitest::Test
       %($('#x').click(function () {})) => /\.on\('click'/,
       %(/* global save */\n$('#x').change(save)) => /\.on\('click'/,
       %($(window).scroll(() => {})) => /\.on\('click'/,
+      %($('#x').show();) => /semicolon/,
       %(fetch('/x').then(function (response) { return response.text() })) => /jQuery/,
       # Text people read, from app/locale
       %($('#x').text('Loading...')) => /app\/locale/,
@@ -1290,6 +1291,11 @@ class LintTest < Minitest::Test
     # Spaced, mixed-case event attributes, with HTML entities, which move no columns
     assert_match(/\A12:15 .*'x' is not defined/, messages[3])
     assert_match(/\A12:72 .*jQuery/, messages[4])
+
+    # Semicolons in the template, but not those put round an event attribute to lint it
+    messages, = node_lint('eslint', [[%(<a onclick="$(this).hide();">x</a>\n<a onclick="$(this).hide()">y</a>), 'app/views/x.erb']])
+    assert_equal 1, messages.size, messages.inspect
+    assert_match(/\A1:27 .*semicolon/, messages[0])
   end
 
   def test_stylelint_rules

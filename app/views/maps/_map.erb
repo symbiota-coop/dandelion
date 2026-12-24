@@ -23,8 +23,8 @@
 <script>
   $(function () {
 
-    var points = <%== map_points.to_json %>;
-    var polygonPaths = <%== polygon_paths.to_json %>;
+    var points = <%== map_points.to_json %>
+    var polygonPaths = <%== polygon_paths.to_json %>
 
     var config = {
       points: points,
@@ -34,20 +34,20 @@
       boundingBox: <%== (defined?(bounding_box) ? bounding_box : nil).to_json %>,
       pointsLimit: <%== MAP_POINTS_LIMIT.to_json %>,
       mapId: <%== (ENV['GOOGLE_MAPS_MAP_ID'] || 'DEMO_MAP_ID').to_json %>
-    };
+    }
 
     if (<%== start_on_interaction.to_json %>) {
-      var interactions = 'pointermove.mapStart pointerdown.mapStart touchstart.mapStart wheel.mapStart keydown.mapStart scroll.mapStart';
+      var interactions = 'pointermove.mapStart pointerdown.mapStart touchstart.mapStart wheel.mapStart keydown.mapStart scroll.mapStart'
       $(window).on(interactions, function () {
-        $(window).off('.mapStart');
-        $('#map-start').remove();
-        $('#map-canvas').show();
-        DandelionMap.initializeMap(config);
-      });
+        $(window).off('.mapStart')
+        $('#map-start').remove()
+        $('#map-canvas').show()
+        DandelionMap.initializeMap(config)
+      })
     } else {
-      DandelionMap.initializeMap(config);
+      DandelionMap.initializeMap(config)
     }
-  });
+  })
 </script>
 <style>
   #map-canvas > div { background-color: transparent !important; }

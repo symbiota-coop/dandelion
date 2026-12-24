@@ -116,11 +116,14 @@ function templateJs (template) {
 }
 
 // Puts back the columns an attribute's decoded entities moved
-function templateMessages (messages, shifts) {
+function templateMessages (messages, shifts, lines) {
   const original = (line, column) => column && column + (shifts[line - 1] || []).reduce((sum, [from, to, shift]) => column - 1 >= from && column - 1 < to ? sum + shift : sum, 0)
-  return messages.map((message) => ({ ...message, column: original(message.line, message.column), endColumn: original(message.endLine, message.endColumn) }))
+  return messages
+    .map((message) => ({ ...message, column: original(message.line, message.column), endColumn: original(message.endLine, message.endColumn) }))
+    // Not the semicolons templateJs put round an event attribute, only those in the template
+    .filter((message) => message.ruleId !== 'semi' || lines[message.line - 1][message.column - 1] === ';')
 }
-const templateShifts = new Map()
+const templates = new Map() // filename => what templateMessages needs of the template being linted
 
 const javascript = {
   ecmaVersion: 'latest',
@@ -154,6 +157,8 @@ const rules = {
   // Requests use jQuery, not fetch (templates get the same check from .erb_linters/jquery_requests.rb). Where an API needs a
   // real Promise (ClipboardItem), wrap the request: Promise.resolve($.get(url))
   'no-restricted-globals': ['error', { name: 'fetch', message: 'Use jQuery ($.get, $.getJSON, $.post, $.ajax) for requests, not fetch.' }],
+  // Statements end without a semicolon, but where the next line's start needs one
+  semi: ['error', 'never'],
   // Rules from the Design section of AGENTS.md (templates get the same checks from .erb_linters/design_classes.rb)
   'no-restricted-syntax': ['error',
     {
@@ -219,13 +224,13 @@ export default [
           scripts: {
             preprocess (template, filename) {
               const { text, shifts } = templateJs(template)
-              templateShifts.set(filename, shifts)
+              templates.set(filename, { shifts, lines: template.split('\n') })
               return [{ text, filename: 'scripts.js' }]
             },
             postprocess ([messages], filename) {
-              const shifts = templateShifts.get(filename)
-              templateShifts.delete(filename)
-              return templateMessages(messages, shifts)
+              const { shifts, lines } = templates.get(filename)
+              templates.delete(filename)
+              return templateMessages(messages, shifts, lines)
             }
           }
         }

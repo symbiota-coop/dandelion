@@ -23,7 +23,7 @@
   <script>
     $(function () {
       var colIndex = $("#summary th").toArray().indexOf($("th[data-col-name='value']")[0])
-      $('#summary').DataTable({info: false, paging: false, searching: false, order: [[colIndex, "desc"]]});
+      $('#summary').DataTable({info: false, paging: false, searching: false, order: [[colIndex, "desc"]]})
     })
   </script>
   <table class="table" id="summary">
