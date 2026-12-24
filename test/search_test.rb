@@ -225,6 +225,29 @@ class SearchTest < ActiveSupport::TestCase
     assert page.has_current_path?("/ps/#{private_session.slug}", ignore_query: true)
   end
 
+  test 'search with private session prefix redirects by the whole title, not by what is left once online is taken out of it' do
+    online_coaching = create_private_session(practitioner, title: 'Online Coaching', delivery: 'online')
+    coaching = create_private_session(practitioner(email: 'other@example.com'), title: 'Coaching', delivery: 'either')
+
+    visit '/search?q=private_session%3A%22Online%20Coaching%22'
+    assert page.has_current_path?("/ps/#{online_coaching.slug}", ignore_query: true)
+
+    # With none of that title, the results show rather than the one titled with the words left
+    online_coaching.destroy
+    visit '/search?q=private_session%3A%22Online%20Coaching%22'
+    assert page.has_selector?('.nav-tabs .nav-link.active', text: 'Private sessions')
+    assert page.has_current_path?('/search', ignore_query: true)
+    assert page.has_link?('Coaching', href: /#{coaching.slug}/)
+  end
+
+  test 'search with event prefix redirects by the whole name, not by what is left once online is taken out of it' do
+    create_event(as: :online_breathwork, name: 'Online Breathwork', location: 'Online', prices: [0])
+    create_event(as: :breathwork, name: 'Breathwork', location: 'Online', prices: [0])
+
+    visit '/search?q=event%3A%22Online%20Breathwork%22'
+    assert page.has_current_path?("/e/#{@online_breathwork.slug}", ignore_query: true)
+  end
+
   test 'search with event prefix redirects to event page when exact match' do
     create_event(name: 'Exact Match Event', prices: [0])
 
