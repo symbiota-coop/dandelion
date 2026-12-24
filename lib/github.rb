@@ -6,7 +6,7 @@ module Github
   def self.get(path, params = {})
     headers = { 'Accept' => 'application/vnd.github+json' }
     headers['Authorization'] = "Bearer #{ENV['GITHUB_ACCESS_TOKEN']}" if ENV['GITHUB_ACCESS_TOKEN']
-    response = Faraday.get("https://api.github.com/#{path}", params, headers)
+    response = Faraday.new(request: { open_timeout: 5, timeout: 10 }).get("https://api.github.com/#{path}", params, headers)
     raise "GitHub API #{response.status} for #{path}" unless response.success?
 
     JSON.parse(response.body)

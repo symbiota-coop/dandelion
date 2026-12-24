@@ -158,6 +158,8 @@ module OrganisationMonthlyDonations
 
   def patreon_connection
     Faraday.new(url: PATREON_API) do |f|
+      f.options.open_timeout = 5
+      f.options.timeout = 30
       f.request :url_encoded
       f.response :raise_error
       f.response :json

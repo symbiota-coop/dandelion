@@ -42,7 +42,10 @@ module EvmTransactions
         "https://celo.blockscout.com/api/v2/addresses/#{evm_address}/token-transfers"
       ].each do |url|
         response = begin
-          Faraday.get(url)
+          Faraday.get(url) do |request|
+            request.options.open_timeout = 5
+            request.options.timeout = 20
+          end
         rescue Faraday::Error
           nil
         end

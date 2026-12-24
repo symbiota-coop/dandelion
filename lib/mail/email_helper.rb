@@ -112,7 +112,7 @@ module EmailHelper
 
   # A YouTube video's title from its oEmbed, which needs no API key, or nil for a private, deleted or unknown video
   def self.youtube_title(video_id)
-    response = Faraday.get('https://www.youtube.com/oembed', url: "https://www.youtube.com/watch?v=#{video_id}", format: 'json')
+    response = Faraday.new(request: { open_timeout: 5, timeout: 10 }).get('https://www.youtube.com/oembed', url: "https://www.youtube.com/watch?v=#{video_id}", format: 'json')
     JSON.parse(response.body)['title'] if response.success?
   end
 

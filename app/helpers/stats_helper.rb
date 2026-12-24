@@ -353,11 +353,19 @@ Dandelion::App.helpers do
     { name: repo, version: versions.first, versions: versions }
   end
 
+  # Puma has few threads, so a registry that stops answering can't hold one for long
+  def package_registry_get(url)
+    Faraday.get(url) do |request|
+      request.options.open_timeout = 5
+      request.options.timeout = 10
+    end
+  end
+
   def fetch_npm_dependency(path)
     # jsDelivr npm format: 'package@version' => 'files' (the package may be scoped: '@scope/package@version')
     name, _, version = path.rpartition('@')
 
-    response = Faraday.get("https://registry.npmjs.org/#{name.gsub('/', '%2F')}")
+    response = package_registry_get("https://registry.npmjs.org/#{name.gsub('/', '%2F')}")
     return { name: name, version: version, source: 'npm' } unless response.status == 200
 
     data = JSON.parse(response.body)
@@ -383,14 +391,14 @@ Dandelion::App.helpers do
 
   # npm's downloads over the last week, the figure npmjs.com shows
   def fetch_npm_weekly_downloads(name)
-    response = Faraday.get("https://api.npmjs.org/downloads/point/last-week/#{name.gsub('/', '%2F')}")
+    response = package_registry_get("https://api.npmjs.org/downloads/point/last-week/#{name.gsub('/', '%2F')}")
     JSON.parse(response.body)['downloads'] if response.status == 200
   rescue StandardError
     nil
   end
 
   def fetch_gem_info(gem_name)
-    response = Faraday.get("https://rubygems.org/api/v1/gems/#{gem_name}.json")
+    response = package_registry_get("https://rubygems.org/api/v1/gems/#{gem_name}.json")
     return { name: gem_name } unless response.status == 200
 
     data = JSON.parse(response.body)
@@ -417,7 +425,7 @@ Dandelion::App.helpers do
 
   # A gem's stable releases, newest first, each with its number, platform and created_at
   def fetch_rubygems_versions(gem_name)
-    response = Faraday.get("https://rubygems.org/api/v1/versions/#{gem_name}.json")
+    response = package_registry_get("https://rubygems.org/api/v1/versions/#{gem_name}.json")
     return nil unless response.status == 200
 
     JSON.parse(response.body).reject { |entry| entry['prerelease'] }
@@ -429,7 +437,7 @@ Dandelion::App.helpers do
   def fetch_ruby_info(gemfile_version)
     ruby = { name: 'ruby', url: 'https://www.ruby-lang.org/en/downloads/releases/', version: RUBY_VERSION, gemfile_version: gemfile_version,
              homepage: 'https://www.ruby-lang.org', source_code: 'https://github.com/ruby/ruby', info: t('helpers.stats_helper.ruby_info') }
-    response = Faraday.get('https://raw.githubusercontent.com/ruby/www.ruby-lang.org/master/_data/releases.yml')
+    response = package_registry_get('https://raw.githubusercontent.com/ruby/www.ruby-lang.org/master/_data/releases.yml')
     return ruby unless response.status == 200
 
     releases = YAML.safe_load(response.body, permitted_classes: [Date]).to_h do |release|

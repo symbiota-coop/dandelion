@@ -26,6 +26,9 @@ class OpenRouter
 
   def initialize
     @client = Faraday.new(url: BASE_URL) do |conn|
+      # For calls that don't give their own (api_post): a long completion can take most of it
+      conn.options.timeout = 60
+      conn.options.open_timeout = 10
       conn.request :json
       conn.response :json
       # Only Faraday::RetriableResponse (retry_statuses), not timeouts — so embedding timeouts stay a hard cap.

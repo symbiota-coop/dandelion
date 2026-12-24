@@ -14,7 +14,7 @@ Dandelion::App.helpers do
   # Trades an OAuth code for the account's Stripe connection JSON. Returns nil when the code is spent or expired: Stripe's
   # codes are single-use, so that's a reload or back button, not a fault. Raises on any other failure
   def stripe_connect_token_exchange(client_secret:, code:)
-    response = Faraday.new { |f| f.request :url_encoded }.post(
+    response = Faraday.new(request: { open_timeout: 5, timeout: 20 }) { |f| f.request :url_encoded }.post(
       'https://connect.stripe.com/oauth/token',
       client_secret:, code:, grant_type: 'authorization_code'
     )

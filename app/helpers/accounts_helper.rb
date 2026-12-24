@@ -31,7 +31,7 @@ Dandelion::App.helpers do
   def validate_recaptcha(json: false)
     return unless ENV['RECAPTCHA_SECRET_KEY']
 
-    verify_response = Faraday.new { |f| f.request :url_encoded }.post(
+    verify_response = Faraday.new(request: { open_timeout: 5, timeout: 10 }) { |f| f.request :url_encoded }.post(
       ENV['RECAPTCHA_VERIFY_URL'],
       secret: ENV['RECAPTCHA_SECRET_KEY'],
       response: params['g-recaptcha-response']

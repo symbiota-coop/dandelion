@@ -35,6 +35,8 @@ module EventOpenCollective
     }
 
       conn = Faraday.new(url: 'https://api.opencollective.com/graphql/v2/') do |faraday|
+        faraday.options.open_timeout = 5
+        faraday.options.timeout = 30
         faraday.request  :url_encoded
         faraday.adapter  Faraday.default_adapter
         faraday.headers['Content-Type'] = 'application/json'
