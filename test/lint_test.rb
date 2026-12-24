@@ -75,6 +75,7 @@ class LintTest < Minitest::Test
   def test_cop_edge_cases
     {
       'Dandelion/ParamsBlank' => { 'params[:a][:b].present?' => 1, 'params.fetch(:a).present?' => 0, 'foo.dig(:a).present?' => 0, 'x.blank?' => 0 },
+      'Dandelion/MongoidOrder' => { "x&.order_by('a asc')" => 1, 'x.order({ a: 1 })' => 1, 'x.order(:a.desc, :b.asc)' => 1, "x.order('a asc')" => 0, 'x.order(y)' => 0, 'x.order' => 0, 'order(a: 1)' => 0 },
       'Dandelion/CapybaraRefuteHas' => {
         'refute has_css?(".x")' => 1, 'assert_equal false, page.has_sibling?("x")' => 1, 'assert_equal true, page.has_css?(".x")' => 0,
         'assert page.has_css?(".x")' => 0, 'refute page.has_no_css?(".x")' => 0, 'refute foo.valid?' => 0

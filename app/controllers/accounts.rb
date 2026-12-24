@@ -306,7 +306,7 @@ Dandelion::App.controller do
     sign_in_required!
     verification_required!(return_to: '/accounts/delete', notice: t('controllers.accounts.delete_account_code'))
     @account = current_account
-    @gatherings_as_only_admin = @account.gatherings_as_only_admin.order_by(name: 1).to_a
+    @gatherings_as_only_admin = @account.gatherings_as_only_admin.order('name asc').to_a
     erb :'accounts/delete'
   end
 
