@@ -29,13 +29,13 @@
             <% end %>
           </td>
           <td><code><%= dep[:version] %></code></td>
-          <%= partial 'stats/version_bump_cells', locals: { cells: dep[:version_bump_cells] } %>
-          <%= partial 'stats/release_date_cells', locals: { package: dep } %>
-          <%= partial 'stats/downloads_cell', locals: { package: dep } %>
+          <%= partial :'stats/version_bump_cells', locals: { cells: dep[:version_bump_cells] } %>
+          <%= partial :'stats/release_date_cells', locals: { package: dep } %>
+          <%= partial :'stats/downloads_cell', locals: { package: dep } %>
           <td class="file-size" data-order="0">
             <small class="text-body-secondary">...</small>
           </td>
-          <%= partial 'stats/package_info_cells', locals: { package: dep } %>
+          <%= partial :'stats/package_info_cells', locals: { package: dep } %>
           <td class="small" data-order="<%= dep[:loaded_on].empty? ? '' : dep[:loaded_on].first %>">
             <% if dep[:loaded_on].empty? %>
               <%= t('.every_page') %>

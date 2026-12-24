@@ -8,7 +8,7 @@
   <ul class="search-result-list">
     <% @option.members.each_with_index { |account,i| %>
     <li<% if i == 0 %> class="border-top-0"<% end %>>
-      <%= partial 'accounts/search_result', locals: { account: account } %>
+      <%= partial :'accounts/search_result', locals: { account: account } %>
     </li>
     <% } %>
   </ul>

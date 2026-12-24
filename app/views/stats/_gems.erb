@@ -26,10 +26,10 @@
               <span class="badge text-bg-danger ms-1" data-bs-toggle="tooltip" title="<%= t('.gemfile_tooltip', version: gem[:gemfile_version]) %>"><%= t('.gemfile_badge', version: gem[:gemfile_version]) %></span>
             <% end %>
           </td>
-          <%= partial 'stats/version_bump_cells', locals: { cells: gem[:version_bump_cells] } %>
-          <%= partial 'stats/release_date_cells', locals: { package: gem } %>
-          <%= partial 'stats/downloads_cell', locals: { package: gem } %>
-          <%= partial 'stats/package_info_cells', locals: { package: gem } %>
+          <%= partial :'stats/version_bump_cells', locals: { cells: gem[:version_bump_cells] } %>
+          <%= partial :'stats/release_date_cells', locals: { package: gem } %>
+          <%= partial :'stats/downloads_cell', locals: { package: gem } %>
+          <%= partial :'stats/package_info_cells', locals: { package: gem } %>
         </tr>
       <% end %>
     </tbody>
