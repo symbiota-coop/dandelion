@@ -84,7 +84,7 @@ class LintTest < Minitest::Test
         'assert !(a && b), "y"' => 1, 'assert x' => 0, 'refute x' => 0, 'assert !x == y' => 0
       },
       'Dandelion/MongoidWhere' => { "where('this.a < this.b')" => 1, 'where(a: 1)' => 1, 'x&.where(a: 1)' => 1 },
-      'Dandelion/MongoidOr' => { 'x.or(a: 1)' => 1, 'a or b' => 0 },
+      'Dandelion/MongoidOr' => { 'x.or(a: 1)' => 1, 'a or b' => 0, 'x.any_of({ a: 1 }, { b: 1 })' => 1, 'any_of({ a: 1 }, { b: 1 })' => 1, 'x&.any_of(a: 1)' => 1, "x.and('$or' => [{ a: 1 }])" => 0 },
       'Dandelion/UntranslatedString' => {
         'flash.now[:error] = "Oops"' => 1, %(flash[:notice] = "Deleted \#{n} things") => 1, %(flash[:notice] = "<i></i> \#{t('x.y')}") => 0,
         "link_to 'Edit', path, data: { confirm: 'Sure?' }" => 2, "button_to 'Go', path" => 1, "f.text_block :name, placeholder: 'Your name'" => 1,
