@@ -37,7 +37,7 @@ Dandelion::App.helpers do
     end
   end
 
-  def sign_in_from_email(account, sign_in_code: nil) # rubocop:disable Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity -- came in over the limit: split it rather than add to it
+  def sign_in_from_email(account, sign_in_code: nil)
     # Block switching only when the session still belongs to a different live account. Look it up afresh
     # (not the memoized current_account) so a deleted account or a revoked session can't block it
     session_owner = session_account

@@ -35,7 +35,7 @@ module Searchable
   SEARCH_WORD = /#{WORD_CHAR}(?:(?:#{WORD_CHAR}|#{APOSTROPHE_CHAR_CLASS}|\.)*#{WORD_CHAR})?/
 
   class_methods do
-    def search(query, scope = all, child_scope: nil, limit: nil, build_records: false, phrase_boost: 1, fuzzy_text: false, autocomplete: autocomplete_fields, vector_weight: nil, query_vector: nil, regex_search: Padrino.env != :production, pipeline_metadata: nil, emails: false, most_words: false) # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength, Metrics/ParameterLists, Metrics/PerceivedComplexity -- came in over the limit: split it rather than add to it
+    def search(query, scope = all, child_scope: nil, limit: nil, build_records: false, phrase_boost: 1, fuzzy_text: false, autocomplete: autocomplete_fields, vector_weight: nil, query_vector: nil, regex_search: Padrino.env != :production, pipeline_metadata: nil, emails: false, most_words: false)
       return none if query.blank?
       return none if query.length < 3 || query.length > 200
 

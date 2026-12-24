@@ -122,7 +122,7 @@ class Pmail
     end
   end
 
-  def assign_recipients_from_to_option # rubocop:disable Metrics/CyclomaticComplexity -- came in over the limit: split it rather than add to it
+  def assign_recipients_from_to_option
     # Resubmitting the current selection keeps it, even if its ticket group or ticket type has since been deleted
     return if persisted? && (changed & Pmail.recipient_fields).none? && to_option == to_selected
 
@@ -296,7 +296,7 @@ class Pmail
   end
 
   # rubocop:disable Dandelion/MailgunDirect -- newsletters pick their Mailgun account, domain and sender three ways, tag each send, check what the organisation's account has already sent, and can optimise delivery time
-  def send_batch_message(test_to: nil, check_already_sent: false) # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength, Metrics/PerceivedComplexity -- came in over the limit: split it rather than add to it
+  def send_batch_message(test_to: nil, check_already_sent: false)
     pmail_links.destroy_all
     mailgun_sto = nil
 

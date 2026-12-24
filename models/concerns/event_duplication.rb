@@ -1,7 +1,7 @@
 module EventDuplication
   extend ActiveSupport::Concern
 
-  def duplicate!(account) # rubocop:disable Metrics/AbcSize -- came in over the limit: split it rather than add to it
+  def duplicate!(account)
     event = Event.create!(
       duplicate: true,
       duplicated_from: self,

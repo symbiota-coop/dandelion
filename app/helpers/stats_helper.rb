@@ -214,7 +214,7 @@ Dandelion::App.helpers do
     end
   end
 
-  def version_bump_cells(current_version, version_strings) # rubocop:disable Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity -- came in over the limit: split it rather than add to it
+  def version_bump_cells(current_version, version_strings)
     return nil if version_strings.nil? || version_strings.empty?
 
     current = Gem::Version.new(current_version)

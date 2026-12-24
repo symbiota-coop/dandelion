@@ -104,7 +104,7 @@ module OrganisationCalendarImports
     end
   end
 
-  def sync_calendar_imports # rubocop:disable Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity -- came in over the limit: split it rather than add to it
+  def sync_calendar_imports
     names_by_feed = (calendar_import_feed_calendar_names || {}).stringify_keys
     normalized_feed_urls = calendar_import_urls_a.filter_map do |u|
       Organisation.normalize_feed_url(u)
@@ -197,7 +197,7 @@ module OrganisationCalendarImports
     { error: e.message, feed_url: feed_url }
   end
 
-  def upsert_calendar_import_event(ical_event, feed_url:) # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength, Metrics/PerceivedComplexity -- came in over the limit: split it rather than add to it
+  def upsert_calendar_import_event(ical_event, feed_url:)
     start_time = property_time(ical_event.dtstart)
     summary = property_text(ical_event.summary)
 

@@ -285,7 +285,7 @@ class Gathering
   # The filters above the members list: a select per question whose answers rule each other out (gender, shifts...),
   # each answer a [param value, label, memberships] triple, and a checkbox for each filter on its own. Filters combine
   # with AND
-  def member_filters # rubocop:disable Metrics/AbcSize -- came in over the limit: split it rather than add to it
+  def member_filters
     selects = []
     checkboxes = []
 

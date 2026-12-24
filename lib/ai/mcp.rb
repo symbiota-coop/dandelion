@@ -270,7 +270,7 @@ module Dandelion
     end
 
     # Generate Search and Get tools from MODEL_CONFIGS (lazy loaded)
-    def self.tools # rubocop:disable Metrics/AbcSize -- came in over the limit: split it rather than add to it
+    def self.tools
       @tools ||= [
         *MODEL_CONFIGS.flat_map do |model_name, config|
           finder_field = config[:finder_field]
@@ -374,7 +374,7 @@ module Dandelion
           annotations(read_only_hint: false, destructive_hint: false, idempotent_hint: false, open_world_hint: true)
 
           # **_rest ignores arguments the tool doesn't take, rather than failing the call
-          define_singleton_method(:call) do |slug: nil, id: nil, quantities: nil, prices: nil, answers: nil, accept_terms: false, idempotency_key: nil, buyer: nil, opt_ins: nil, # rubocop:disable Metrics/ParameterLists -- came in over the limit: split it rather than add to it
+          define_singleton_method(:call) do |slug: nil, id: nil, quantities: nil, prices: nil, answers: nil, accept_terms: false, idempotency_key: nil, buyer: nil, opt_ins: nil,
                                              discount_code: nil, payment_method: nil, secret_ticket_type_id: nil, donation_amount: nil, confirm_duplicate: false,
                                              confirm_email: false, attribution: nil, server_context: {}, **_rest|
             Dandelion::MCP.perform_create_checkout(server_context: server_context, slug: slug, id: id, quantities: quantities, prices: prices, answers: answers,

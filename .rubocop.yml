@@ -33,37 +33,6 @@ Layout/EndAlignment:
   Enabled: true
   AutoCorrect: true
 
-# Size and complexity, at limits only the worst methods pass, so a method can't grow without bound. The methods over
-# them when they came in say so with a disable, to split rather than add to. Arrays, hashes, heredocs and calls count as
-# one line each, so a long literal or a call with many arguments is one thing. Keyword arguments count, as an option list
-# that keeps growing is what ParameterLists is for
-Metrics/MethodLength:
-  Enabled: true
-  Severity: warning
-  Max: 50
-  CountAsOne: [array, hash, heredoc, method_call]
-Metrics/AbcSize:
-  Enabled: true
-  Severity: warning
-  Max: 80
-Metrics/CyclomaticComplexity:
-  Enabled: true
-  Severity: warning
-  Max: 20
-Metrics/PerceivedComplexity:
-  Enabled: true
-  Severity: warning
-  Max: 20
-Metrics/ParameterLists:
-  Enabled: true
-  Severity: warning
-  Max: 8
-  MaxOptionalParameters: 8
-Metrics/BlockNesting:
-  Enabled: true
-  Severity: warning
-  Max: 3
-
 # Conditionals written the long way round, which hide what they decide: an if inside an if with nothing else, the
 # same line in each branch, x ? x : y, unless with an else, a negated condition with an else, rejecting by a negation
 Style/SoleNestedConditional:

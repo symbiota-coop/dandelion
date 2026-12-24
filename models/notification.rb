@@ -61,7 +61,7 @@ class Notification
     circle.is_a?(Gathering) ? { 'gathering_unsubscribe_token' => account.unsubscribe_token_for(circle) } : {}
   end
 
-  def sentence # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity -- came in over the limit: split it rather than add to it
+  def sentence
     case type.to_sym
     when :created_gathering
       gathering = notifiable
@@ -200,7 +200,7 @@ class Notification
     end.html_safe
   end
 
-  def link # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity -- came in over the limit: split it rather than add to it
+  def link
     case type.to_sym
     when :created_gathering
       [I18n.t('models.notification.link_view_gathering'), "#{ENV['BASE_URI']}/g/#{circle.slug}"]
@@ -248,7 +248,7 @@ class Notification
     end
   end
 
-  def icon # rubocop:disable Metrics/CyclomaticComplexity -- came in over the limit: split it rather than add to it
+  def icon
     case type.to_sym
     when :created_gathering, :joined_team, :created_team
       'bi-people-fill'

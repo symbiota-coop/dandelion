@@ -74,7 +74,7 @@ module PmailMailgun
     "#{base_url}?#{params.to_query}"
   end
 
-  def metrics # rubocop:disable Metrics/AbcSize, Metrics/MethodLength -- came in over the limit: split it rather than add to it
+  def metrics
     credentials = mailgun_credentials
     return nil unless credentials[:api_key] && credentials[:domain]
 

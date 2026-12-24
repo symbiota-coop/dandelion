@@ -393,7 +393,7 @@ class Order
     notifications.create! circle: circle, type: 'created_order'
   end
 
-  def self.generate_csv(account:, event: nil) # rubocop:disable Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity -- came in over the limit: split it rather than add to it
+  def self.generate_csv(account:, event: nil)
     orders = self
     CSV.generate do |csv|
       row = %w[name firstname lastname email event_name event_slug event_start_time event_end_time description value discounted_ticket_revenue donation_revenue currency opt_in_organisation opt_in_facilitator hear_about via created_at]

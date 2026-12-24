@@ -1,5 +1,5 @@
 Dandelion::App.helpers do
-  def dropdown_nav(items, # rubocop:disable Metrics/ParameterLists -- came in over the limit: split it rather than add to it
+  def dropdown_nav(items,
                    container_class: 'btn-group',
                    container_id: '',
                    button_class: 'btn btn-outline-primary dropdown-toggle',
@@ -34,7 +34,7 @@ Dandelion::App.helpers do
     s.html_safe
   end
 
-  def ul_nav(items, # rubocop:disable Metrics/ParameterLists -- came in over the limit: split it rather than add to it
+  def ul_nav(items,
              prefix: '',
              ul_class: 'navbar-nav',
              li_class: 'nav-item',

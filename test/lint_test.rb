@@ -610,7 +610,7 @@ class LintTest < Minitest::Test
   # Every language in app/locale has every English key (Translation::LOCALES), with no %{values} English lacks, the same %recipient.x%
   # variables, HTML tags and plural forms, and no keys English lacks but the frameworks' own (dates, numbers, errors,
   # Mongoid's field labels, will_paginate's), which English takes from the gems
-  def test_translations_complete # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity -- came in over the limit: split it rather than add to it
+  def test_translations_complete
     plural = ->(value) { value.is_a?(Hash) && value.key?('other') && (value.keys - %w[zero one two few many other]).empty? }
     flatten = lambda do |hash, prefix, out|
       hash.each do |key, value|

@@ -41,7 +41,7 @@ class IntegrationsAsnBlockingTest < ActiveSupport::TestCase
   # country for an ASN not in details). Yields what's recorded: the bodies of the rule PATCHes, and the ASNs Radar was
   # asked about. Radar times out for the ASNs in bot_timeouts and details_timeouts, and answers details_errors'
   # ASNs' details with that HTTP status and Cloudflare's JSON error body
-  def with_cloudflare(rule_answer: rule('1'), rows: [], bot: {}, details: {}, patch_answer: { 'success' => true }, ruleset_status: 200, bot_timeouts: [], details_timeouts: [], details_errors: {}) # rubocop:disable Metrics/ParameterLists -- came in over the limit: split it rather than add to it
+  def with_cloudflare(rule_answer: rule('1'), rows: [], bot: {}, details: {}, patch_answer: { 'success' => true }, ruleset_status: 200, bot_timeouts: [], details_timeouts: [], details_errors: {})
     calls = { patches: [], radar: [] }
     stubs = Faraday::Adapter::Test::Stubs.new do |stub|
       stub.get(RULESET_PATH) do

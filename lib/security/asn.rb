@@ -161,7 +161,7 @@ module Asn
     windows.sort_by { |w| -w[:start].to_i }
   end
 
-  def self.suspicious_windows(rows:, hours:, legit_asns:, window_length:, listed_from:, threshold:) # rubocop:disable Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity -- came in over the limit: split it rather than add to it
+  def self.suspicious_windows(rows:, hours:, legit_asns:, window_length:, listed_from:, threshold:)
     windows = []
     tz = TZInfo::Timezone.get(TIMEZONE)
     now = tz.to_local(Time.now.utc)
@@ -292,7 +292,7 @@ module Asn
     response.is_a?(Hash) && response['success'] == true
   end
 
-  def self.autoblock # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength, Metrics/PerceivedComplexity -- came in over the limit: split it rather than add to it
+  def self.autoblock
     puts '[ASN autoblock] start'
     rule = nil
     rows = nil
