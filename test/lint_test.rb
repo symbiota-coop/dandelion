@@ -84,6 +84,11 @@ class LintTest < Minitest::Test
         'assert_not x, "y"' => 1, 'assert !x.y?' => 1, 'assert !!x' => 1, 'assert_not !x' => 1, 'assert((not x))' => 1,
         'assert !(a && b), "y"' => 1, 'assert x' => 0, 'refute x' => 0, 'assert !x == y' => 0
       },
+      'Dandelion/UncheckedSave' => {
+        "x.save\ny" => 1, "x&.create(a: 1)\ny" => 1, "x.save if z\ny" => 1, "if z\n  x.update_attributes(a)\nend\ny" => 1, "begin\n  x.save\nrescue Foo\nend\ny" => 1,
+        "case z\nwhen 1 then x.save\nend\ny" => 1, "x.save!\ny" => 0, "a = x.save\ny" => 0, "a = begin\n  x.save\nrescue Foo\nend\ny" => 0, "if x.save\n  z\nend\ny" => 0,
+        "halt 422 unless x.save\ny" => 0, "x.create(a: 1).b\ny" => 0, "def z\n  y\n  x.save\nend" => 0, "save\ny" => 0
+      },
       'Dandelion/MongoidWhere' => { "where('this.a < this.b')" => 1, 'where(a: 1)' => 1, 'x&.where(a: 1)' => 1 },
       'Dandelion/HttpTimeout' => {
         '::Faraday.post(url, timeout)' => 1, 'Faraday.get(url, { open_timeout: 5 })' => 1, 'Faraday.new { |f| f.options.open_timeout = 5 }' => 1,

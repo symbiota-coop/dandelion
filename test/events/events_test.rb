@@ -467,6 +467,21 @@ class EventsTest < ActiveSupport::TestCase
     assert_equal 0, other_event.event_sessions.count
   end
 
+  test 'a session that ends before it starts, and a facilitator who is one already, are refused with why' do
+    create_event(prices: [0])
+    sign_in_with_rack(@account)
+    session = { start_time: (@event.start_time + 1.hour).iso8601, end_time: (@event.start_time + 30.minutes).iso8601 }
+    post "/e/#{@event.slug}/event_sessions/new", event_session: session
+    assert_equal 422, last_response.status
+    assert_includes last_response.body, 'End time'
+    assert_equal 0, @event.event_sessions.count
+
+    facilitator = FactoryBot.create(:account)
+    2.times { post "/e/#{@event.slug}/event_facilitations/new", event_facilitation: { account_id: facilitator.id } }
+    assert_equal 422, last_response.status
+    assert_equal 1, @event.event_facilitations.and(account: facilitator).count
+  end
+
   test 'event edit ignores deleted_at and timestamps from params' do
     create_event(prices: [0])
     created_at = @event.created_at

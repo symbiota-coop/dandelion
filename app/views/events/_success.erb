@@ -33,6 +33,12 @@
       <% unless @event.evergreen? %>
         <script>
           function showSavedTooltipAndSubmit(element) {
+            // The server refuses it, saying why by the field, so don't say it's saved
+            if (!element.checkValidity()) {
+              $(element.form).submit()
+              return
+            }
+
             if (!bootstrap.Tooltip.getInstance(element)) {
               $(element).tooltip({
                 title: <%== t('.saved').to_json %>,

@@ -83,7 +83,7 @@ module Dandelion
         sign_in_via_api_key
       end
       set_locale
-      PageView.create(request: request) if !request.head? && File.extname(request.path).blank? && !request.xhr? && !request.is_crawler? && !request.path.match?(%r{\A/z(/|\.|\z)})
+      PageView.create!(request: request) if !request.head? && File.extname(request.path).blank? && !request.xhr? && !request.is_crawler? && !request.path.match?(%r{\A/z(/|\.|\z)})
       @adjectives = t('controllers.app.adjectives')
       @og_desc = t('controllers.app.og_desc', adjectives: @adjectives.join(' · '))
       @og_image = "#{ENV['BASE_URI']}/images/link.png"
@@ -292,8 +292,7 @@ module Dandelion
       upload = current_account.uploads.new(file: params[:upload])
       # image? reads the header with libvips, so only on the bytes of an image it may read (ImageSignature)
       halt 422, { error: { message: t('controllers.app.upload_images_only') } }.to_json unless upload.file && ImageSignature.allowed?(upload.file) && upload.file.image?
-      upload.save
-      halt 422, { error: { message: t('controllers.app.upload_failed') } }.to_json unless upload.persisted?
+      halt 422, { error: { message: t('controllers.app.upload_failed') } }.to_json unless upload.save
       { default: upload.file.url }.to_json
     end
 

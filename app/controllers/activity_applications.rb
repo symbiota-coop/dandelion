@@ -112,10 +112,11 @@ Dandelion::App.controller do
     halt 400 unless ActivityApplication.statuses.include?(params[:status])
     newly_accepted = params[:status] == 'Accepted' && !@activity_application.accepted?
     @activity_application.status = params[:status]
-    @activity_application.accept if newly_accepted
     @activity_application.statused_by = current_account
     @activity_application.statused_at = Time.now
-    @activity_application.save
+    halt 422, @activity_application.errors.full_messages.to_sentence unless @activity_application.save
+    # Only once it's saved, as it emails the applicant
+    @activity_application.accept if newly_accepted
     200
   end
 

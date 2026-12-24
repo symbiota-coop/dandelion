@@ -203,6 +203,10 @@ Dandelion/CapybaraHasNoAfterClick:
 Dandelion/RefuteNot:
   Include:
     - test/**/*.rb
+# What a route or helper ignores, someone was told had worked; models and jobs have no one to tell
+Dandelion/UncheckedSave:
+  Include:
+    - app/**/*.rb
 # Tests reach nothing outside
 Dandelion/HttpTimeout:
   Exclude:

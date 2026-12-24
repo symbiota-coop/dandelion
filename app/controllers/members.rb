@@ -80,7 +80,7 @@ Dandelion::App.controller do
         @account = Account.new(mass_assigning(params[:account], Account))
         @account.password = Account.generate_password # not used
         if @account.save
-          @account.sign_ins.create(request: request)
+          @account.sign_ins.create!(request: request)
           start_session!(@account)
         else
           flash[:error] = t('controllers.members.account_save_error_html')

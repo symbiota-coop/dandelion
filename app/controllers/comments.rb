@@ -11,7 +11,9 @@ Dandelion::App.controller do
     halt 403 unless commentable_viewer?(@commentable, account)
 
     unless account.block_reply_by_email
+      # rubocop:disable Dandelion/UncheckedSave -- Mailgun's webhook: no one to tell, and an error would have it try again
       @post.comments.create account: account, body: plain_text, via_email: true
+      # rubocop:enable Dandelion/UncheckedSave
     end
     200
   end
@@ -130,7 +132,7 @@ Dandelion::App.controller do
     @comment = Comment.find(params[:id]) || not_found
     @commentable = @comment.commentable
     commentable_viewers_only!
-    @comment.comment_reactions.create account: current_account, body: params[:body]
+    @comment.comment_reactions.create account: current_account, body: params[:body] # rubocop:disable Dandelion/UncheckedSave -- a second reaction is a double click, and the first stands
     200
   end
 
@@ -225,7 +227,7 @@ Dandelion::App.controller do
     @post = Post.find(params[:post_id]) || not_found
     @commentable = @post.commentable
     commentable_viewers_only!
-    @post.subscriptions.create(account: current_account)
+    @post.subscriptions.create(account: current_account) # rubocop:disable Dandelion/UncheckedSave -- fails only if they already subscribe
     200
   end
 
