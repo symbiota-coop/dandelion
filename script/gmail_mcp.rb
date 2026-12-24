@@ -131,7 +131,7 @@ class Gmail
       req['Content-Type'] = 'application/json'
       req.body = body.to_json
     end
-    res = Net::HTTP.start(uri.host, uri.port, use_ssl: true) { |http| http.request(req) }
+    res = Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 10, read_timeout: 60) { |http| http.request(req) }
     raise Error, "Gmail #{method.upcase} #{path}: #{res.code} #{res.body}" unless res.is_a?(Net::HTTPSuccess)
 
     res.body.to_s.empty? ? {} : JSON.parse(res.body)
@@ -141,8 +141,10 @@ class Gmail
   def access_token
     return @access_token if @access_token && Time.now < @expires_at
 
-    res = Net::HTTP.post_form(URI('https://oauth2.googleapis.com/token'), client_id: @client_id, client_secret: @client_secret,
-                                                                          refresh_token: @refresh_token, grant_type: 'refresh_token')
+    uri = URI('https://oauth2.googleapis.com/token')
+    req = Net::HTTP::Post.new(uri)
+    req.set_form_data(client_id: @client_id, client_secret: @client_secret, refresh_token: @refresh_token, grant_type: 'refresh_token')
+    res = Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 10, read_timeout: 60) { |http| http.request(req) }
     raise Error, "Couldn't refresh the Gmail access token: #{res.code} #{res.body}" unless res.is_a?(Net::HTTPSuccess)
 
     token = JSON.parse(res.body)

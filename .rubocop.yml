@@ -203,6 +203,10 @@ Dandelion/CapybaraHasNoAfterClick:
 Dandelion/RefuteNot:
   Include:
     - test/**/*.rb
+# Tests reach nothing outside
+Dandelion/HttpTimeout:
+  Exclude:
+    - test/**/*
 Dandelion/IpRateLimit:
   Include:
     - lib/**/*.rb

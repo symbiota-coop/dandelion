@@ -51,7 +51,7 @@ class StripeTransaction
 
     uri = URI(run.result.url)
     csv = nil
-    Net::HTTP.start(uri.host, uri.port, use_ssl: true) do |http|
+    Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 10, read_timeout: 60) do |http|
       request = Net::HTTP::Get.new uri.request_uri
       request.basic_auth organisation.stripe_sk, ''
       response = http.request request
