@@ -622,7 +622,7 @@ class Account
     ]).map { |doc| { id: doc['_id'], current: doc, expected: {}, duplicates: [] } }
 
     rows = with_organisationships + without_organisationships
-    accounts = Account.in(id: rows.pluck(:id)).index_by(&:id)
+    accounts = Account.and(:id.in => rows.pluck(:id)).index_by(&:id)
     ids = ->(list) { Array(list).map(&:to_s).sort }
 
     out_of_sync = rows.filter_map do |row|

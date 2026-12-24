@@ -598,7 +598,7 @@ class Event
       { '$project' => { '_id' => 1 } }
     ]).map { |doc| doc['_id'] }
 
-    Event.unscoped.in(id: ids).only(:name, :slug, :deleted_at, :organisation_id, :cohosts_ids_cache, :hosts_ids_cache).map do |event|
+    Event.unscoped.and(:id.in => ids).only(:name, :slug, :deleted_at, :organisation_id, :cohosts_ids_cache, :hosts_ids_cache).map do |event|
       expected = event.hosts_ids_for(event.cohosts_ids_cache)
       entry = { event: event, current: (event.hosts_ids_cache || []).map(&:to_s), expected: expected.map(&:to_s) }
       event.set(hosts_ids_cache: expected) if fix
@@ -615,7 +615,7 @@ class Event
       { '$project' => { 'current' => sorted_ids('$cohosts_ids_cache'), 'expected' => sorted_ids('$cohostships.organisation_id') } },
       { '$match' => { '$expr' => { '$ne' => ['$current', '$expected'] } } }
     ]).to_a
-    events = Event.unscoped.in(id: rows.pluck('_id')).index_by(&:id)
+    events = Event.unscoped.and(:id.in => rows.pluck('_id')).index_by(&:id)
 
     rows.filter_map do |row|
       next unless (event = events[row['_id']])

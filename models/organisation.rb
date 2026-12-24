@@ -132,7 +132,7 @@ class Organisation
                                  .pluck(:organisation_id, :account_id, :monthly_donation_amount, :monthly_donation_currency)
                                  .group_by(&:first)
     # Donors whose accounts still exist, as monthly_donors finds them
-    donor_account_ids = Account.in(id: donor_rows.values.flatten(1).map(&:second).uniq).pluck(:id).to_set
+    donor_account_ids = Account.and(:id.in => donor_rows.values.flatten(1).map(&:second).uniq).pluck(:id).to_set
 
     operations = current.filter_map do |id, counts|
       rows = donor_rows[id] || []

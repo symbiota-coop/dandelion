@@ -279,7 +279,7 @@ class Order
     Event.unscoped do
       order = Order.unscoped.find(order_id)
       return unless order
-      order.refund_contacts = Account.in(id: contact_ids).to_a if contact_ids
+      order.refund_contacts = Account.and(:id.in => contact_ids).to_a if contact_ids
       order.refund
     end
   end

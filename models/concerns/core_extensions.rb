@@ -354,7 +354,7 @@ module CoreExtensions
 
       foreign_key = association.options[:inverse_of] ? "#{association.options[:inverse_of]}_id" : association.foreign_key.to_s
       rows = victim.send(association.name)
-      rows.not_in(_id: absorb_duplicate_rows!(klass, foreign_key, rows)).update_all(foreign_key => id)
+      rows.and(:id.nin => absorb_duplicate_rows!(klass, foreign_key, rows)).update_all(foreign_key => id)
     end
   end
 
