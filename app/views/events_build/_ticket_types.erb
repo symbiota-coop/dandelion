@@ -24,7 +24,7 @@
 <template id="ticket_type_template">
   <div class="ticket_type bg-body-tertiary shadow-sm pt-3 pb-0 ps-3 pe-5 mb-3">
     <span class="ticket-type-grip" title="<%= t('.drag_to_reorder') %>"><i class="bi bi-grip-vertical"></i></span>
-    <%= partial 'events_build/ticket_type_fields', locals: { form: nil, currency: f.object.currency, show_donation_field: show_donation_field, persisted_ticket_groups: persisted_ticket_groups } %>
+    <%= partial :'events_build/ticket_type_fields', locals: { form: nil, currency: f.object.currency, show_donation_field: show_donation_field, persisted_ticket_groups: persisted_ticket_groups } %>
 
     <a class="btn btn-sm text-body remove-ticket-type" href="javascript:;" onclick="$(this).closest('.ticket_type').remove()">
       <i class="bi bi-x-lg"></i>
@@ -41,7 +41,7 @@
       <% f.fields_for :ticket_types, f.object.ticket_types.sort_by(&:order) do |o| %>
         <div class="ticket_type bg-body-tertiary shadow-sm pt-3 pb-0 ps-3 pe-5 mb-3">
           <span class="ticket-type-grip" title="<%= t('.drag_to_reorder') %>"><i class="bi bi-grip-vertical"></i></span>
-          <%= partial 'events_build/ticket_type_fields', locals: { form: o, currency: f.object.currency, show_donation_field: show_donation_field, persisted_ticket_groups: persisted_ticket_groups } %>
+          <%= partial :'events_build/ticket_type_fields', locals: { form: o, currency: f.object.currency, show_donation_field: show_donation_field, persisted_ticket_groups: persisted_ticket_groups } %>
 
           <% if o.object.new_record? %>
             <a class="btn btn-sm text-body remove-ticket-type" href="javascript:;" onclick="$(this).closest('.ticket_type').remove()">

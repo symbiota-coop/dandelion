@@ -13,7 +13,7 @@
   <ul class="search-result-list">
     <% @accounts.each { |account| %>
     <li>
-      <%= partial 'accounts/search_result', locals: { account: account, facilitator_info: true } %>
+      <%= partial :'accounts/search_result', locals: { account: account, facilitator_info: true } %>
     </li>
     <% } %>
   </ul>

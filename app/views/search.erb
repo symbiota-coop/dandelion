@@ -44,14 +44,14 @@
     <ul class="search-result-list mb-3">
       <% @accounts.each { |account| %>
       <li>
-        <%= partial 'accounts/search_result', locals: { account: account } %>
+        <%= partial :'accounts/search_result', locals: { account: account } %>
       </li>
       <% } %>
     </ul>
     <%= will_paginate @accounts, page_links: false, renderer: WillPaginate::ViewHelpers::BootstrapRenderer %>
   <% when 'events' %>
     <div class="mt-4">
-      <%= partial 'events/blocks', locals: { events: @events } %>
+      <%= partial :'events/blocks', locals: { events: @events } %>
     </div>
     <%= will_paginate @events, page_links: false, renderer: WillPaginate::ViewHelpers::BootstrapRenderer %>
   <% when 'organisations' %>
