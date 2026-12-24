@@ -186,6 +186,14 @@ Dandelion::App.helpers do
     DragonflyJob.with_prefetched(images) { yield events }
   end
 
+  # Yields with the urls of the images that these events' blocks (events/_block) show, small and full size, found in one
+  # query rather than two for each block. Blocks already in the fragment cache, after prefetch_fragments, need none
+  def with_event_block_images(events)
+    events = events.reject { |event| fragment_prefetched?(event_block_cache_key(event)) }
+    images = events.filter_map { |event| event.image_source(@organisation)&.image }.flat_map { |image| [image.thumb('32x32'), image.thumb('992x992')] }
+    images.any? ? DragonflyJob.with_prefetched(images) { yield } : yield
+  end
+
   # The stats page, or with table=1 just its table, which the page loads in a request of its own so it shows before the
   # rows are worked out
   def event_stats_page(organisation)

@@ -33,6 +33,12 @@ Dandelion::App.helpers do
     @fragments = keys.index_with(nil).merge(Fragment.and(:key.in => keys).index_by(&:key))
   end
 
+  # Whether prefetch_fragments found this key's fragment, still to be used, so cp won't render it
+  def fragment_prefetched?(key)
+    fragment = @fragments && @fragments[Fragment.localized_key(key)]
+    fragment.present? && fragment.expires > Time.now
+  end
+
   def stash_partial(slug, locals: {}, key: slug)
     # if Padrino.env == :development
     #   partial(slug, locals: locals)

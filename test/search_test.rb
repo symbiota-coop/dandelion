@@ -110,6 +110,27 @@ class SearchTest < ActiveSupport::TestCase
     assert page.has_content?('Full Page Event Search')
   end
 
+  test "the events found have their images' urls looked up together, and not at all once their blocks are cached" do
+    image_uid = Dragonfly.app.store(File.binread('app/assets/images/test-event.jpg'))
+    %i[event1 event2 event3].each do |name|
+      create_event(as: name, name: "Sound #{name}")
+      instance_variable_get(:"@#{name}").set(has_image: true, image_uid: image_uid, image_width_unmagic: 1920, image_height_unmagic: 1080)
+    end
+    image_lookups = lambda do
+      commands = mongo_commands_during do
+        visit '/search?q=Sound&type=events'
+        assert page.has_selector?('#events .block-image img', count: 3)
+      end
+      commands.count { |command| command['find'] == 'dragonfly_jobs' }
+    end
+    # Makes the images and their jobs
+    image_lookups.call
+    assert_equal 2, DragonflyJob.count
+    assert_equal 0, image_lookups.call
+    Fragment.delete_all
+    assert_equal 1, image_lookups.call
+  end
+
   test 'full page search for accounts' do
     FactoryBot.create(:account, name: 'Full Page Account Search', has_signed_in: true)
 
