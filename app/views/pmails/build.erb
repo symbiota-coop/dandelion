@@ -12,7 +12,7 @@
       window.open(<%== "/pmails/#{@pmail.id}/preview?#{@scope}".to_json %>, null, 'scrollbars=yes,width=800,height=600,left=150,top=150').focus();
     }
 
-    $('#pmail-form').submit(function() {
+    $('#pmail-form').on('submit', function() {
       if($('#pmail_to_option').val().length == 0) {
         alert(<%== t('.set_to_field').to_json %>)
         return false

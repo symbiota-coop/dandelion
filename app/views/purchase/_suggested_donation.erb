@@ -74,7 +74,7 @@
         <% if donation[:minimum] %>
           <script>
             $(function() {
-              $('#donation_amount').change(function() {
+              $('#donation_amount').on('change', function() {
                 if ($(this).val() < <%== donation[:minimum].to_json %>)
                   $(this).val(<%== donation[:minimum].to_s.to_json %>)
               })

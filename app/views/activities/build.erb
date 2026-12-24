@@ -3,7 +3,7 @@
 <% end %>
 <script>
   $(function () {
-    $('#activity_privacy').change(function () {
+    $('#activity_privacy').on('change', function () {
       if ($(this).val() === 'closed') {
         $('#application-options').show()
       } else {

@@ -51,7 +51,7 @@ function runEvmPaymentFlow (config, data, options) {
     ethereum.request({ method: 'eth_accounts' }).then(accounts => {
       if (accounts.length) { return pay(accounts[0]) }
       $('#pay-with-evm').find('.card-body p.web3wallet').html('<a href="javascript:;">' + t('evm_payment.connect_wallet') + '</a>')
-      $('#pay-with-evm').find('.card-body p.web3wallet a').click(function () {
+      $('#pay-with-evm').find('.card-body p.web3wallet a').on('click', function () {
         ethereum.request({
           method: 'eth_requestAccounts'
         }).then(requestedAccounts => pay(requestedAccounts[0]))

@@ -30,7 +30,7 @@
       input.appendTo(criterion)
       cross.appendTo(criterion)
 
-      select.change(function () {
+      select.on('change', function () {
         var valueEl = criterion.children().eq(2)
         var valToUse = inputValue != null ? inputValue : (valueEl.is('select') ? valueEl.find('option:selected').val() : valueEl.val())
         var parts = select.val().split('.')
@@ -58,7 +58,7 @@
         }
       })
 
-      cross.click(function () {
+      cross.on('click', function () {
         $(this).parent().remove()
       })
 
@@ -83,7 +83,7 @@
       criterion.appendTo('#criteria')
     }
 
-    $('#addCriterion').click(function () {
+    $('#addCriterion').on('click', function () {
       addCriterion(null, 'in', null)
     })
 

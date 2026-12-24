@@ -38,7 +38,7 @@
               <p class="mb-2"><%= t('.monthly') %></p>
               <script>
                 $(function() {
-                  $('.oc-tier').hover(function() { $(this).children().addClass('bg-primary-hover text-white border-white') }, function() { $(this).children().removeClass('bg-primary-hover text-white border-white') })
+                  $('.oc-tier').on('mouseenter', function() { $(this).children().addClass('bg-primary-hover text-white border-white') }).on('mouseleave', function() { $(this).children().removeClass('bg-primary-hover text-white border-white') })
                 });
               </script>
               <style>
@@ -85,14 +85,14 @@
           <script>
             $(function () {
 
-              $('#pay-form button[data-payment-method]').click(function () {
+              $('#pay-form button[data-payment-method]').on('click', function () {
                 const method = $(this).attr('data-payment-method')
                 $('input[type=hidden][name=payment_method]').attr('disabled', true)
                   .filter(function () { return this.value === method }).removeAttr('disabled')
                 $(this).attr('data-payment-method-clicked', true)
               })
 
-              $('#pay-form').submit(function () {
+              $('#pay-form').on('submit', function () {
                 $('#pay-form button[data-payment-method-clicked] i').show()
                 $.post('/accounts/pay', $(this).serializeObject(), function (data) {
                   if (data['session_id']) {

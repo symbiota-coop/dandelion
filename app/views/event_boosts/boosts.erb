@@ -42,7 +42,7 @@
     $('#event_boost_hours, #event_boost_hourly_amount').on('input', updateBoostTotal);
     updateBoostTotal();
 
-    $('#event-boost-form').submit(function () {
+    $('#event-boost-form').on('submit', function () {
       var $form = $(this);
       var $button = $form.find('button[type=submit]');
 

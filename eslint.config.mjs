@@ -137,6 +137,9 @@ const untranslatedText = {
   message: "Text people read comes from app/locale (AGENTS.md, Translation): t('key') for js.key in app/locale/js.yml, or <%== t('...').to_json %> in a template."
 }
 
+// jQuery's deprecated shorthands for .on(event, ...)
+const jqueryEvents = 'blur|change|click|contextmenu|dblclick|focus|focusin|focusout|keydown|keypress|keyup|mousedown|mouseenter|mouseleave|mousemove|mouseout|mouseover|mouseup|submit'
+
 const rules = {
   // Top-level functions are shared with other scripts and inline <script>s, so only flag unused locals
   'no-unused-vars': ['error', { vars: 'local' }],
@@ -153,6 +156,11 @@ const rules = {
   'no-restricted-globals': ['error', { name: 'fetch', message: 'Use jQuery ($.get, $.getJSON, $.post, $.ajax) for requests, not fetch.' }],
   // Rules from the Design section of AGENTS.md (templates get the same checks from .erb_linters/design_classes.rb)
   'no-restricted-syntax': ['error',
+    {
+      // Given a handler: .click() with none triggers the event, and an API of another library's can share a name
+      selector: `CallExpression[callee.property.name=/^(${jqueryEvents})$/][arguments.0.type=/^((Arrow)?FunctionExpression|Identifier)$/], CallExpression[callee.property.name=/^(hover|select|scroll|resize)$/][arguments.0.type=/^(Arrow)?FunctionExpression$/]`,
+      message: "Bind events with .on('click', ...), not jQuery's deprecated .click(...), .change(...) and the like."
+    },
     {
       selector: [
         strings('/(^|\\s)d-none(\\s|$)/', classCalls),

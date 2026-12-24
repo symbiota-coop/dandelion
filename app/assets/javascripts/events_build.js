@@ -238,7 +238,7 @@ $(function () {
       }, 'json')
     }
     const draftInterval = setInterval(saveDraft, 10 * 1000)
-    $('#build-event').submit(function () {
+    $('#build-event').on('submit', function () {
       clearInterval(draftInterval)
     })
 
@@ -290,7 +290,7 @@ $(function () {
     $('#page-image-fields').show()
   })
 
-  $('#event_evergreen').change(function () {
+  $('#event_evergreen').on('change', function () {
     if ($(this).is(':checked')) {
       $(this).closest('.form-check').parent().show()
       $('#time-fields, .evergreen-hide').hide()
@@ -324,7 +324,7 @@ $(function () {
   placeAutocomplete('#event_location')
 
   // Ensure end_time can't be before start_time
-  $('#event_start_time').change(function () {
+  $('#event_start_time').on('change', function () {
     const startPicker = $('#event_start_time')[0]._flatpickr
     const endPicker = $('#event_end_time')[0]._flatpickr
     if (startPicker && endPicker) {
@@ -333,7 +333,7 @@ $(function () {
   })
 
   // Image validation and hints
-  $('#event_image').change(function () {
+  $('#event_image').on('change', function () {
     const fileUpload = this
     const reader = new FileReader()
 
@@ -385,13 +385,13 @@ $(function () {
     }
   }
 
-  $('#event_currency').change(function () {
+  $('#event_currency').on('change', function () {
     if (typeof $.currencySymbol !== 'undefined') {
       $('.money-symbol').text($.currencySymbol($(this).val()))
     }
   })
 
-  $('#event_suggested_donation').keyup(function () {
+  $('#event_suggested_donation').on('keyup', function () {
     if ($(this).val().length > 0) $('#donation-options').show()
     else $('#donation-options').hide()
   }).keyup()
@@ -403,7 +403,7 @@ $(function () {
 
   // Revenue share UI if Stripe connected
   if (config.revenueSharingEnabled) {
-    $('#event_revenue_sharer_id').change(function () {
+    $('#event_revenue_sharer_id').on('change', function () {
       if ($(this).val()) {
         $('#revenue-share').show()
         $('#event_profit_share_to_organiser').val(0)
@@ -416,7 +416,7 @@ $(function () {
       }
     }).change()
 
-    $('#event_revenue_share_to_revenue_sharer').change(function () {
+    $('#event_revenue_share_to_revenue_sharer').on('change', function () {
       if ($('#event_revenue_sharer_id').val()) {
         $('#event_profit_share_to_coordinator, #event_profit_share_to_category_steward, #event_profit_share_to_social_media, #event_profit_share_to_organisation').parent().find('.input-group-text').text('/' + (100 - $('#event_revenue_share_to_revenue_sharer').val()))
       }
@@ -425,7 +425,7 @@ $(function () {
     $('#event_revenue_share_to_revenue_sharer, #event_profit_share_to_organiser, #event_profit_share_to_coordinator, #event_profit_share_to_category_steward, #event_profit_share_to_social_media, #event_profit_share_to_organisation')
       .wrap('<div class="input-group" style="width: 10em"></div>')
       .after('<span class="input-group-text">%</span>')
-      .change(function () {
+      .on('change', function () {
         const sum = $.map($('#event_revenue_share_to_revenue_sharer, #event_profit_share_to_organiser, #event_profit_share_to_coordinator, #event_profit_share_to_category_steward, #event_profit_share_to_social_media'), function (el) {
           return parseInt($(el).val()) || 0
         }).reduce(function (a, b) { return a + b })
@@ -435,7 +435,7 @@ $(function () {
   }
 
   // Prevent double-submit
-  $('#build-event').submit(function () {
+  $('#build-event').on('submit', function () {
     $(this).find('button[type=submit]').prop('disabled', true)
   })
 
