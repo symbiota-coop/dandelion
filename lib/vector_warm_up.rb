@@ -5,7 +5,7 @@
 module VectorWarmUp
   # Still warm after gaps of 3 minutes, sometimes cold after 11
   INTERVAL = 5.minutes
-  # As many results as /search asks for, so as many of the index's vectors are read
+  # As many results as /search asks for
   LIMIT = 100
   # Records to pick from, as one just saved may have no embedding yet
   SAMPLE_SIZE = 5
@@ -37,7 +37,7 @@ module VectorWarmUp
     end
 
     # Searches as /search does, but with the embedding of a random record that searches cover, so it asks OpenRouter for
-    # nothing and reads a different part of the index each time
+    # nothing
     def warm(model)
       record = model.and(:id.in => model.search_scope.pluck(:id).sample(SAMPLE_SIZE), Searchable::EMBEDDING_FIELD.to_sym.ne => nil)
                     .only(:_id, :name, Searchable::EMBEDDING_FIELD).first

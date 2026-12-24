@@ -158,13 +158,15 @@ module Searchable
                             end
 
             fetch_limit = limit ? limit * 2 : 100
-            num_candidates = 20 * fetch_limit
 
+            # exact compares the query with every vector the filter leaves (about 1,000 of 19,500 events, Dec 2026) rather
+            # than going through the index's graph of them all, which MongoDB says is slow when a filter excludes 90% or
+            # more: 17 of 58 searches took over half a second. It suits up to about 10,000 vectors
             vector_search_stage = {
               index: VECTOR_INDEX,
               path: EMBEDDING_FIELD,
               queryVector: query_vector,
-              numCandidates: num_candidates,
+              exact: true,
               limit: fetch_limit
             }
             vector_search_stage[:filter] = vector_filter if vector_filter

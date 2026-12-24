@@ -550,6 +550,16 @@ class SearchTest < ActiveSupport::TestCase
     assert_equal vector, vector_search[:queryVector]
   end
 
+  test 'the vector search compares every event the filter leaves, with no candidates to pick, which Atlas refuses beside exact' do
+    collection = CapturingCollection.new
+    search_with_vector_stub(collection)
+
+    vector_search = collection.pipelines.first.first.dig(:$rankFusion, :input, :pipelines, :vectorPipeline, 0, :$vectorSearch)
+    assert_equal true, vector_search[:exact]
+    refute vector_search.key?(:numCandidates)
+    assert_equal [0.1, 0.2, 0.3], vector_search[:queryVector]
+  end
+
   test "the whole-word check searches for a whole token as Atlas sees it, not part of one like O'Sullivan's Sullivan" do
     older = FactoryBot.create(:account, name: 'Bartholomew Smith', created_at: 1.day.ago)
     FactoryBot.create(:account, name: "Clare O'Sullivan")

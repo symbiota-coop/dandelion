@@ -208,8 +208,7 @@ Dandelion::App.helpers do
               else
                 # Narrowed by a place or online or in person, which Atlas matches after taking its top results (twice the
                 # limit from each of its text and vector searches), so more of them: 'yoga' is in 247 of the ~1000 events
-                # searched (Dec 2026), and its top 200 missed some in Devon. 250 is the most whose vector search's
-                # candidates (20 times its results) Atlas allows, 10,000
+                # searched (Dec 2026), and its top 200 missed some in Devon
                 limit = @split ? 250 : 100
                 model_class.search(q, scope, limit: limit, build_records: true, phrase_boost: 1.5, fuzzy_text: true, vector_weight: 0.5,
                                              pipeline_metadata: pipeline_metadata)
