@@ -1,0 +1,80 @@
+name: Merge Package Updates
+
+# Rebase-merges the nightly package updates pull request (package-updates.yml) once CI passes, while the repository
+# variable PACKAGE_UPDATES_AUTO_MERGE is true (Settings > Secrets and variables > Actions > Variables). With it unset or
+# anything else, the pull request waits for someone to merge it.
+#
+# Not GitHub's own auto-merge, which needs required checks on master, and those would apply to every push there.
+#
+# It merges only the commit CI passed on, and only if every commit is the package updates workflow's: with anyone else's
+# on the branch (a fix for a breaking update, say), it's left for someone to merge.
+#
+# Auth: PACKAGE_UPDATES_TOKEN (see package-updates.yml), as a merge with the workflow's own token starts no workflows on
+# master and can't change workflow files (the actions' pins). Nothing from the pull request is checked out or run here
+
+on:
+  # zizmor: ignore[dangerous-triggers] -- runs only after CI on this repo's own package-updates branch, never a fork's, and checks out and runs none of its code
+  workflow_run:
+    workflows: [Ruby]
+    types: [completed]
+
+permissions: {}
+
+concurrency:
+  group: package-updates-merge
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: >-
+      vars.PACKAGE_UPDATES_AUTO_MERGE == 'true' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.head_branch == 'package-updates'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    # To find the pull request and read its checks
+    permissions:
+      actions: read
+      checks: read
+      contents: read
+      pull-requests: read
+      statuses: read
+    env:
+      GH_REPO: ${{ github.repository }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+
+    steps:
+      - name: Find the pull request
+        id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          number=$(gh api "repos/$GH_REPO/pulls?state=open&base=master&head=$GITHUB_REPOSITORY_OWNER:package-updates" --jq '.[] | select(.head.sha == env.HEAD_SHA) | .number')
+          if [ -z "$number" ]; then
+            echo "No open package updates pull request at $HEAD_SHA: it was merged, closed or updated since"
+            exit 0
+          fi
+          others=$(gh api "repos/$GH_REPO/pulls/$number/commits?per_page=100" --jq '.[] | select(.commit.author.email != "41898231+github-actions[bot]@users.noreply.github.com") | .sha')
+          if [ -n "$others" ]; then
+            echo "::notice::Not merging #$number, as it has commits the package updates workflow didn't make: ${others//$'\n'/ }"
+            exit 0
+          fi
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+
+      # Ruby has passed, but CodeQL may still be running
+      - name: Wait for the other checks
+        if: steps.find.outputs.number
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ steps.find.outputs.number }}
+        run: gh pr checks "$NUMBER" --watch --fail-fast --interval 30
+
+      # GitHub refuses if the branch has moved on from the commit in sha
+      - name: Rebase and merge
+        if: steps.find.outputs.number
+        env:
+          GH_TOKEN: ${{ secrets.PACKAGE_UPDATES_TOKEN }}
+          NUMBER: ${{ steps.find.outputs.number }}
+        run: gh api --method PUT "repos/$GH_REPO/pulls/$NUMBER/merge" -f merge_method=rebase -f sha="$HEAD_SHA" --jq .message
