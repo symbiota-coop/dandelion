@@ -69,10 +69,10 @@ class Ticket
     self.payment_completed = true if complimentary || price == 0 || (price.nil? && !variable_price_ticket)
 
     self.original_ticket_type_name = ticket_type.name if ticket_type && !original_ticket_type_name
-    self.currency = (order.try(:currency) || event.try(:currency)) unless currency
-    self.organisation_revenue_share = order.try(:organisation_revenue_share) unless organisation_revenue_share
-    self.percentage_discount = order.try(:percentage_discount) unless percentage_discount
-    self.percentage_discount_monthly_donor = order.try(:percentage_discount_monthly_donor) unless percentage_discount_monthly_donor
+    self.currency = (order&.currency || event&.currency) unless currency
+    self.organisation_revenue_share = order&.organisation_revenue_share unless organisation_revenue_share
+    self.percentage_discount = order&.percentage_discount unless percentage_discount
+    self.percentage_discount_monthly_donor = order&.percentage_discount_monthly_donor unless percentage_discount_monthly_donor
 
     self.discounted_price = calculate_discounted_price if reprice || percentage_discount_changed? || percentage_discount_monthly_donor_changed?
 
@@ -180,8 +180,8 @@ class Ticket
     # Not only while the event allows resales: tickets left on resale when they were turned off are those whose places
     # were already held (Event#put_back_tickets_on_resale_that_fit)
     claim_tickets_on_resale_replaced.each { |resold_ticket| complete_resale(resold_ticket) }
-    event.waitships.find_by(account: account).try(:destroy)
-    ticket_type.ticket_type_waitships.find_by(account: account).try(:destroy) if ticket_type && account
+    event.waitships.find_by(account: account)&.destroy
+    ticket_type.ticket_type_waitships.find_by(account: account)&.destroy if ticket_type && account
     join_gathering
   end
 
@@ -250,7 +250,7 @@ class Ticket
       email: email_visible && account ? account.email : '',
       ordered_for_name: name,
       ordered_for_email: email_visible ? email : '',
-      ticket_type: ticket_type.try(:name),
+      ticket_type: ticket_type&.name,
       price: discounted_price,
       currency: currency,
       checked_in: checked_in,
@@ -374,7 +374,7 @@ class Ticket
   end
 
   def summary
-    "#{event.try(:name)} : #{account.email} : #{ticket_type.try(:name)}"
+    "#{event&.name} : #{account.email} : #{ticket_type&.name}"
   end
 
   def circle

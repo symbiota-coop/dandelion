@@ -265,7 +265,7 @@ Dandelion::App.controller do
   post '/e/:slug/event_facilitations/destroy' do
     @event = event_from_params
     event_admins_only!
-    @event.event_facilitations.find_by(account_id: params[:account_id]).try(:destroy)
+    @event.event_facilitations.find_by(account_id: params[:account_id])&.destroy
     redirect back
   end
 
@@ -294,7 +294,7 @@ Dandelion::App.controller do
     @event = event_from_params
     event_admins_only!
     kick!(redirect_url: "/e/#{@event.slug}") unless event_cohost_remover?
-    @event.cohostships.find_by(organisation_id: params[:organisation_id]).try(:destroy)
+    @event.cohostships.find_by(organisation_id: params[:organisation_id])&.destroy
     redirect back
   end
 
@@ -371,7 +371,7 @@ Dandelion::App.controller do
   post '/e/:slug/event_sessions/destroy' do
     @event = event_from_params
     event_admins_only!
-    @event.event_sessions.find(params[:event_session_id]).try(:destroy)
+    @event.event_sessions.find(params[:event_session_id])&.destroy
     redirect back
   end
 

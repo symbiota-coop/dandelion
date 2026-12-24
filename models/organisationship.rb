@@ -271,7 +271,7 @@ class Organisationship
   end
 
   def monthly_donor_discount
-    organisation_tier.try(:discount) || 0
+    organisation_tier&.discount || 0
   end
 
   def absorb_duplicate!(victim)

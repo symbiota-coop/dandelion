@@ -61,7 +61,7 @@ Dandelion::App.controller :dadmin do
               record = dadmin_lookup_record(@model, fieldname, resource)
               "#{record ? record.send(dadmin_lookup_method(record.class)) : id} (id:#{id})"
             elsif %i[date datetime].include?(options[:type])
-              resource.send(fieldname).try(:iso8601)
+              resource.send(fieldname)&.iso8601
             else
               resource.send(fieldname)
             end

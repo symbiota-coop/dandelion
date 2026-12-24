@@ -30,7 +30,7 @@
       <%= partial :'events/ticket_holder', locals: { ticket: ticket } %>
     </td>
     <td>
-      <%= ticket.ticket_type.try(:name) %>
+      <%= ticket.ticket_type&.name %>
     </td>
     <td nowrap>
       <abbr title="<%= ticket.public_id %>" data-bs-toggle="tooltip">

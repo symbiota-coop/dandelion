@@ -34,7 +34,7 @@
       <%= partial :'accounts/account', locals: { account: waitship.account, show_email: v } %>
     </td>
     <td>
-      <%= Sanitize.fragment(waitship.ticket_type.try(:name).to_s) %>
+      <%= Sanitize.fragment(waitship.ticket_type&.name.to_s) %>
     </td>
     <td>
       <%= waitship.created_at %>

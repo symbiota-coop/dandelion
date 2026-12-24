@@ -101,10 +101,10 @@ module EventAccounting
       percent_requested = 5
       percentage_of_ticket_sales = Money.new(tickets.complete.sum(:discounted_price) * (percent_requested.to_f / 100) * 100, currency).exchange_to('GBP')
       [cap, percentage_of_ticket_sales].min
-    elsif organisation.try(:fixed_contribution_gbp)
+    elsif organisation&.fixed_contribution_gbp
       Money.new(organisation.fixed_contribution_gbp * 100, 'GBP')
     else
-      percent_requested = organisation.try(:percent_requested) || 1
+      percent_requested = organisation&.percent_requested || 1
       Money.new(tickets.complete.sum(:discounted_price) * (percent_requested.to_f / 100) * 100, currency).exchange_to('GBP')
     end
   rescue Money::Bank::UnknownRate, Money::Currency::UnknownCurrency => e

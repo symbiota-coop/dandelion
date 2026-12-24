@@ -21,7 +21,7 @@ Dandelion::App.controller do
 
     halt 401 unless @organisation.mailgun_webhook_authentic?(event['signature'])
 
-    if (pmail_id = event['event-data']['tags'].try(:first)) && (url = event['event-data']['url'])
+    if (pmail_id = event['event-data']['tags']&.first) && (url = event['event-data']['url'])
       pmail = @organisation.pmails.find(pmail_id) || not_found
       uri = HttpUrl.parse(url) || halt(406)
 

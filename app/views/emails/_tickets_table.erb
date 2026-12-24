@@ -7,7 +7,7 @@
         </td>
         <td>
           <% if defined?(account) %>
-            <% when_date, when_times = event.when_details_parts(account.try(:time_zone), with_zone: true) %>
+            <% when_date, when_times = event.when_details_parts(account&.time_zone, with_zone: true) %>
             <%= when_date %>
             <div class="text-body-secondary" style="font-size: 90%;">
               <%= when_times %>

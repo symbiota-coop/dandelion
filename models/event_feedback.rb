@@ -124,7 +124,7 @@ class EventFeedback
       to: account,
       subject: -> { I18n.t('models.event_feedback.response_subject', organisation_name: event.organisation.name, event_name: event.name) },
       locals: { event_feedback: self, event: event },
-      reply_to: event.email || event.organisation.try(:reply_to)
+      reply_to: event.email || event.organisation&.reply_to
     )
   end
   handle_asynchronously :send_response

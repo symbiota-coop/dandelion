@@ -35,7 +35,7 @@ Dandelion::App.controller do
                   rescue StandardError
                     nil
                   end
-                  ProviderLink.find_for(@provider.display_name, provider_uid).try(:account)
+                  ProviderLink.find_for(@provider.display_name, provider_uid)&.account
                 end
       if current_account && env['omniauth.auth']['provider'] != 'account' # already signed in; ask before connecting
         if account # someone's already connected

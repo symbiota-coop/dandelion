@@ -32,7 +32,7 @@ module Refundable
     # the refund had failed. A provider that can refund less than was asked for (Stripe, when some was refunded
     # already) returns the amount it refunded
     begin
-      notify_of_refund(amount: result.is_a?(Numeric) ? result : amount || try(:value))
+      notify_of_refund(amount: result.is_a?(Numeric) ? result : amount || value)
     rescue StandardError => e
       ErrorReporting.capture_exception(e, context: { model: self.class.name, id: id.to_s })
     end

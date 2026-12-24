@@ -32,7 +32,7 @@ Dandelion::App.helpers do
     purchase_analytics.merge(
       content_type: 'product',
       content_ids: ticket_type_ids.present? ? ticket_type_ids : [@order.event_id.to_s],
-      content_name: @order.event.try(:name),
+      content_name: @order.event&.name,
       num_items: @order.tickets.count
     ).except(:order_id).compact
   end

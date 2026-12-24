@@ -36,7 +36,7 @@ class AnalyticsProvider
   def self.google_ads_conversions(organisation:, event: nil)
     [organisation, event]
       .compact
-      .filter_map { |record| record.try(:google_ads_conversion) }
+      .filter_map { |record| record.google_ads_conversion }
       .uniq { |conversion| [conversion[:id], conversion[:label]] }
   end
 
@@ -49,7 +49,7 @@ class AnalyticsProvider
     [organisation, event].compact.any? do |record|
       next unless applies_to?(record.class)
 
-      identity_fields.any? { |field| record.try(field).present? }
+      identity_fields.any? { |field| record.respond_to?(field) && record.public_send(field).present? }
     end
   end
 end

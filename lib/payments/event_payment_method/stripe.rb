@@ -75,7 +75,7 @@ class EventPaymentMethod
         items << {
           name: event.name,
           description: order.description(include_donations: !untaxed_donation_cents.positive?),
-          images: [event_image.try(:url)].compact,
+          images: [event_image&.url].compact,
           amount: ticket_cents,
           currency: order.currency,
           quantity: 1,

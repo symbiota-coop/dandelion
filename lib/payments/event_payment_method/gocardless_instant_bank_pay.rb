@@ -37,7 +37,7 @@ class EventPaymentMethod
       payment_id = record.gocardless_payment_id
       return if payment_id.blank?
 
-      amount ||= record.try(:value)
+      amount ||= record.value
 
       client = GoCardlessPro::Client.new(access_token: record.event.organisation.gocardless_access_token)
       refund_amount = (amount * 100).to_i
