@@ -560,6 +560,26 @@ class SearchTest < ActiveSupport::TestCase
     assert_equal [0.1, 0.2, 0.3], vector_search[:queryVector]
   end
 
+  test "words searched for again use the embedding they had, whatever their capitals and spaces, and other words don't" do
+    asked = []
+    embedding = lambda do |query, **|
+      asked << query
+      [asked.length.to_f]
+    end
+    OpenRouter.stub(:embedding, embedding) do
+      assert_equal [1.0], Searchable.query_embedding('Sound bath')
+      assert_equal [1.0], Searchable.query_embedding(' sound  BATH ')
+      assert_equal [2.0], Searchable.query_embedding('sound healing')
+    end
+    assert_equal ['Sound bath', 'sound healing'], asked
+  end
+
+  test "an embedding that fails isn't kept, so the next search asks again" do
+    OpenRouter.stub(:embedding, ->(*, **) { raise Faraday::TimeoutError }) { assert_nil Searchable.query_embedding('Sound bath') }
+    OpenRouter.stub(:embedding, nil) { assert_nil Searchable.query_embedding('Sound bath') }
+    OpenRouter.stub(:embedding, [0.5]) { assert_equal [0.5], Searchable.query_embedding('Sound bath') }
+  end
+
   test "the whole-word check searches for a whole token as Atlas sees it, not part of one like O'Sullivan's Sullivan" do
     older = FactoryBot.create(:account, name: 'Bartholomew Smith', created_at: 1.day.ago)
     FactoryBot.create(:account, name: "Clare O'Sullivan")
