@@ -1,0 +1,42 @@
+rotas:
+  _shift_summary:
+    your_shifts:
+      en: Your shifts
+      de: Ihre Schichten
+      es: Tus turnos
+      fr: Vos créneaux
+      pt-PT: Os seus turnos
+      sv: Dina pass
+    points:
+      en:
+        one: "%{number} point"
+        other: "%{number} points"
+      de:
+        one: "%{number} Punkt"
+        other: "%{number} Punkte"
+      es:
+        one: "%{number} punto"
+        other: "%{number} puntos"
+      fr:
+        one: "%{number} point"
+        other: "%{number} points"
+      pt-PT:
+        one: "%{number} ponto"
+        other: "%{number} pontos"
+      sv:
+        one: "%{number} poäng"
+        other: "%{number} poäng"
+    resign_confirm:
+      en: Resign from this shift?
+      de: Sich aus dieser Schicht austragen?
+      es: "¿Quieres dejar este turno?"
+      fr: Se retirer de ce créneau ?
+      pt-PT: Desistir deste turno?
+      sv: Avanmäla dig från det här passet?
+    remove_confirm:
+      en: Remove this person from this shift?
+      de: Diese Person aus dieser Schicht entfernen?
+      es: "¿Quieres quitar a esta persona de este turno?"
+      fr: Retirer cette personne de ce créneau ?
+      pt-PT: Remover esta pessoa deste turno?
+      sv: Ta bort den här personen från passet?

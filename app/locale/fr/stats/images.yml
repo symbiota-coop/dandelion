@@ -1,5 +1,0 @@
-fr:
-  stats:
-    images:
-      title: Images
-      description: "Vérifie que libvips, tel qu'il est installé sur ce serveur, lit, dessine et écrit les images comme les importations et les pages en ont besoin : chaque format, une importation enregistrée en JPEG, les miniatures demandées par les pages et les initiales d'un avatar. Ces vérifications travaillent en mémoire et n'enregistrent rien. Les vérifications de production examinent ce qui a été enregistré au cours des %{hours} dernières heures."

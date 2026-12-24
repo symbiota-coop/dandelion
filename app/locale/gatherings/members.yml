@@ -1,0 +1,77 @@
+gatherings:
+  members:
+    search_members:
+      en: Search members
+      de: Mitglieder suchen
+      es: Buscar miembros
+      fr: Rechercher des membres
+      pt-PT: Pesquisar membros
+      sv: Sök medlemmar
+    any:
+      en: Any %{label}
+      de: Beliebig (%{label})
+      es: Cualquier %{label}
+      fr: "%{label} (tous)"
+      pt-PT: Qualquer %{label}
+      sv: Valfri %{label}
+    details:
+      en: Details
+      de: Details
+      es: Detalles
+      fr: Détails
+      pt-PT: Detalhes
+      sv: Detaljer
+    pictures:
+      en: Pictures
+      de: Bilder
+      es: Fotos
+      fr: Photos
+      pt-PT: Fotografias
+      sv: Bilder
+    dietary_requirements:
+      en: Dietary requirements
+      de: Ernährungsanforderungen
+      es: Requisitos dietéticos
+      fr: Régimes alimentaires
+      pt-PT: Restrições alimentares
+      sv: Kostönskemål
+    add_member:
+      en: Add member
+      de: Mitglied hinzufügen
+      es: Añadir miembro
+      fr: Ajouter un membre
+      pt-PT: Adicionar membro
+      sv: Lägg till medlem
+    invitations_remaining:
+      en:
+        one: "%{count} invitation remaining"
+        other: "%{count} invitations remaining"
+      de:
+        one: "%{count} Einladung übrig"
+        other: "%{count} Einladungen übrig"
+      es:
+        one: "Queda %{count} invitación"
+        other: "Quedan %{count} invitaciones"
+      fr:
+        one: "%{count} invitation restante"
+        other: "%{count} invitations restantes"
+      pt-PT:
+        one: "%{count} convite restante"
+        other: "%{count} convites restantes"
+      sv:
+        one: "%{count} inbjudan kvar"
+        other: "%{count} inbjudningar kvar"
+    csv:
+      en: CSV
+      de: CSV
+      es: CSV
+      fr: CSV
+      pt-PT: CSV
+      sv: CSV
+    no_dietary_requirements:
+      en: No dietary requirements
+      de: Keine Ernährungsanforderungen
+      es: Sin requisitos dietéticos
+      fr: Aucun régime alimentaire
+      pt-PT: Sem restrições alimentares
+      sv: Inga kostönskemål

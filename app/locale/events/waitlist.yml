@@ -1,0 +1,16 @@
+events:
+  waitlist:
+    search_waitlist:
+      en: Search waitlist
+      de: Warteliste durchsuchen
+      es: Buscar en la lista de espera
+      fr: Rechercher dans la liste d'attente
+      pt-PT: Pesquisar lista de espera
+      sv: Sök i väntelistan
+    joined:
+      en: Joined
+      de: Beigetreten
+      es: Fecha de alta
+      fr: Inscrit le
+      pt-PT: Entrou em
+      sv: Gick med

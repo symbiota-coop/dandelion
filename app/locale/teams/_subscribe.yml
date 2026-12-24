@@ -1,0 +1,16 @@
+teams:
+  _subscribe:
+    notifications_off:
+      en: Email notifications off
+      de: E-Mail-Benachrichtigungen aus
+      es: Notificaciones por email desactivadas
+      fr: Notifications par e-mail désactivées
+      pt-PT: Notificações por email desativadas
+      sv: E-postaviseringar av
+    notifications_on:
+      en: Email notifications on
+      de: E-Mail-Benachrichtigungen an
+      es: Notificaciones por email activadas
+      fr: Notifications par e-mail activées
+      pt-PT: Notificações por email ativadas
+      sv: E-postaviseringar på

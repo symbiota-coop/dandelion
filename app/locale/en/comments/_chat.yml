@@ -1,8 +1,0 @@
-en:
-  comments:
-    _chat:
-      notifications_on: Email notifications on
-      notifications_off: Email notifications off
-      subscribed:
-        one: "%{count} person subscribed"
-        other: "%{count} people subscribed"

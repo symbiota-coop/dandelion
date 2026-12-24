@@ -1,9 +1,0 @@
-fr:
-  accounts:
-    requested_sign_in_code:
-      title: Connexion
-      sent_to_html: Un code de connexion a été envoyé à %{email}. Consultez votre application de messagerie et collez le code ci-dessous ✨
-      your_email_address: votre adresse e-mail
-      no_code_html: (Si vous ne recevez pas de code dans les 2 minutes, écrivez-nous à <a href="mailto:%{email}">%{email}</a>.)
-      code: Code
-      submit: Valider

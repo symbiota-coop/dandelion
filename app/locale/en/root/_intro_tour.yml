@@ -1,8 +1,0 @@
-en:
-  root:
-    _intro_tour:
-      hi: "Hi %{name}!"
-      welcome: Welcome to Dandelion!
-      newsfeed: Here's the newsfeed, where you'll see activity relevant to you
-      upcoming: Here's where you'll see your upcoming events
-      first_event: Time to find your first event!

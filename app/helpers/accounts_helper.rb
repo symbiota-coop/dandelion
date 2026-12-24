@@ -31,7 +31,7 @@ Dandelion::App.helpers do
   def validate_recaptcha(json: false)
     return unless ENV['RECAPTCHA_SECRET_KEY']
 
-    verify_response = Faraday.new { |f| f.request :url_encoded }.post(
+    verify_response = Faraday.new(request: { open_timeout: 5, timeout: 10 }) { |f| f.request :url_encoded }.post(
       ENV['RECAPTCHA_VERIFY_URL'],
       secret: ENV['RECAPTCHA_SECRET_KEY'],
       response: params['g-recaptcha-response']
@@ -66,6 +66,13 @@ Dandelion::App.helpers do
     redirect back
   end
 
+  # Someone's organisationship, activityship or local_groupship, to make them an admin. It's never created here: that
+  # would make anyone on the site a follower without asking them, and an organisation's admins see its followers' emails.
+  # Someone who doesn't follow yet is added by their email first, which the admin then already knows
+  def followership_to_make_admin!(followerships, account_id)
+    followerships.find_by(account_id: account_id) || halt(422, t('helpers.accounts_helper.only_followers_made_admins'))
+  end
+
   def load_context
     if params[:organisation_id]
       @organisation = Organisation.find(params[:organisation_id])
@@ -81,7 +88,7 @@ Dandelion::App.helpers do
   def handle_successful_account_creation
     flash[:notice] = t('helpers.accounts_helper.created_html')
     unless params[:recaptcha_skip_secret]
-      @account.sign_ins.create(request: request)
+      @account.sign_ins.create!(request: request)
       start_session!(@account)
     end
 

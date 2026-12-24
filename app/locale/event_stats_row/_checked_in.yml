@@ -1,0 +1,9 @@
+event_stats_row:
+  _checked_in:
+    tickets_sold:
+      en: "%{checked_in}/%{total} tickets sold"
+      de: "%{checked_in}/%{total} Tickets verkauft"
+      es: "%{checked_in}/%{total} entradas vendidas"
+      fr: "%{checked_in}/%{total} billets vendus"
+      pt-PT: "%{checked_in}/%{total} bilhetes vendidos"
+      sv: "%{checked_in}/%{total} sålda biljetter"

@@ -1,6 +1,0 @@
-fr:
-  emails:
-    reminder:
-      reminder_about: Rappel concernant
-      cancel_rsvp_html: <a href="%recipient.cancel_rsvp_url%">Annulez votre réponse</a> si vous ne pouvez plus venir (vous devrez peut-être demander un lien de connexion).
-      opt_out: Ne plus recevoir de rappels

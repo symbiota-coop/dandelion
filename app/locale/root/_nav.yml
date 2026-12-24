@@ -1,0 +1,72 @@
+root:
+  _nav:
+    admin:
+      en: Admin
+      de: Administration
+      es: Administración
+      fr: Administration
+      pt-PT: Administração
+      sv: Administration
+    contributions_this_month:
+      en: Contributions this month (projected for the month)
+      de: Beiträge diesen Monat (Prognose für den Monat)
+      es: Contribuciones de este mes (previsión para el mes)
+      fr: Contributions ce mois-ci (prévision pour le mois)
+      pt-PT: Contribuições deste mês (previsão para o mês)
+      sv: Bidrag denna månad (prognos för månaden)
+    ci_status:
+      en: CI status
+      de: CI-Status
+      es: Estado de CI
+      fr: Statut de la CI
+      pt-PT: Estado do CI
+      sv: CI-status
+    home:
+      en: Home
+      de: Startseite
+      es: Inicio
+      fr: Accueil
+      pt-PT: Início
+      sv: Hem
+    create_organisation:
+      en: Create an organisation
+      de: Organisation erstellen
+      es: Crear una organización
+      fr: Créer une organisation
+      pt-PT: Criar uma organização
+      sv: Skapa en organisation
+    all_organisations:
+      en: All organisations
+      de: Alle Organisationen
+      es: Todas las organizaciones
+      fr: Toutes les organisations
+      pt-PT: Todas as organizações
+      sv: Alla organisationer
+    private_sessions:
+      en: Private sessions
+      de: Einzelsitzungen
+      es: Sesiones privadas
+      fr: Séances privées
+      pt-PT: Sessões privadas
+      sv: Privata sessioner
+    create_gathering:
+      en: Create a gathering
+      de: Zusammenkunft erstellen
+      es: Crear un encuentro
+      fr: Créer un rassemblement
+      pt-PT: Criar um encontro
+      sv: Skapa en sammankomst
+    all_gatherings:
+      en: All gatherings
+      de: Alle Zusammenkünfte
+      es: Todos los encuentros
+      fr: Tous les rassemblements
+      pt-PT: Todos os encontros
+      sv: Alla sammankomster
+    notifications:
+      en: Notifications
+      de: Benachrichtigungen
+      es: Notificaciones
+      fr: Notifications
+      pt-PT: Notificações
+      sv: Notiser

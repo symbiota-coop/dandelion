@@ -1,0 +1,16 @@
+inventory:
+  build:
+    back_to:
+      en: inventory
+      de: Inventar
+      es: inventario
+      fr: inventaire
+      pt-PT: inventário
+      sv: inventarier
+    add_an_item:
+      en: Add an item
+      de: Gegenstand hinzufügen
+      es: Añadir un artículo
+      fr: Ajouter un article
+      pt-PT: Adicionar um item
+      sv: Lägg till en artikel

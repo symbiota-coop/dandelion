@@ -1,0 +1,42 @@
+mapplications:
+  pending:
+    search_applicants:
+      en: Search applicants
+      de: Bewerbende suchen
+      es: Buscar solicitantes
+      fr: Rechercher des candidats
+      pt-PT: Pesquisar candidatos
+      sv: Sök sökande
+    details:
+      en: Details
+      de: Details
+      es: Detalles
+      fr: Détails
+      pt-PT: Detalhes
+      sv: Detaljer
+    pictures:
+      en: Pictures
+      de: Bilder
+      es: Imágenes
+      fr: Photos
+      pt-PT: Fotografias
+      sv: Bilder
+    view_paused:
+      en:
+        one: View %{count} paused application
+        other: View %{count} paused applications
+      de:
+        one: "%{count} pausierte Bewerbung ansehen"
+        other: "%{count} pausierte Bewerbungen ansehen"
+      es:
+        one: Ver %{count} solicitud pausada
+        other: Ver %{count} solicitudes pausadas
+      fr:
+        one: Voir %{count} candidature en pause
+        other: Voir %{count} candidatures en pause
+      pt-PT:
+        one: Ver %{count} candidatura em pausa
+        other: Ver %{count} candidaturas em pausa
+      sv:
+        one: Visa %{count} pausad ansökan
+        other: Visa %{count} pausade ansökningar

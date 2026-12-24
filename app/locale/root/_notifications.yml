@@ -1,0 +1,9 @@
+root:
+  _notifications:
+    all_html:
+      en: All notifications <i class="bi bi-arrow-right"></i>
+      de: Alle Benachrichtigungen <i class="bi bi-arrow-right"></i>
+      es: Todas las notificaciones <i class="bi bi-arrow-right"></i>
+      fr: Toutes les notifications <i class="bi bi-arrow-right"></i>
+      pt-PT: Todas as notificações <i class="bi bi-arrow-right"></i>
+      sv: Alla notiser <i class="bi bi-arrow-right"></i>

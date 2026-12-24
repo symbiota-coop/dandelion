@@ -1,0 +1,93 @@
+root:
+  daily:
+    title:
+      en: The Dandelion Daily
+      de: The Dandelion Daily
+      es: El Dandelion Daily
+      fr: The Dandelion Daily
+      pt-PT: The Dandelion Daily
+      sv: The Dandelion Daily
+    editions:
+      en: "Editions:"
+      de: "Ausgaben:"
+      es: "Ediciones:"
+      fr: "Éditions :"
+      pt-PT: "Edições:"
+      sv: "Utgåvor:"
+    motto:
+      en: Printed by a co-op, given as a gift
+      de: Von einer Genossenschaft gedruckt, als Geschenk gegeben
+      es: Impreso por una cooperativa, entregado como regalo
+      fr: Imprimé par une coopérative, offert en cadeau
+      pt-PT: Impresso por uma cooperativa, oferecido como presente
+      sv: Tryckt av ett kooperativ, given som en gåva
+    number:
+      en: "No. %{number}"
+      de: "Nr. %{number}"
+      es: "N.º %{number}"
+      fr: "N° %{number}"
+      pt-PT: "N.º %{number}"
+      sv: "Nr %{number}"
+    previous_edition:
+      en: Previous edition
+      de: Vorherige Ausgabe
+      es: Edición anterior
+      fr: Édition précédente
+      pt-PT: Edição anterior
+      sv: Föregående utgåva
+    next_edition:
+      en: Next edition
+      de: Nächste Ausgabe
+      es: Edición siguiente
+      fr: Édition suivante
+      pt-PT: Edição seguinte
+      sv: Nästa utgåva
+    price:
+      en: "Price: free"
+      de: "Preis: kostenlos"
+      es: "Precio: gratis"
+      fr: "Prix : gratuit"
+      pt-PT: "Preço: grátis"
+      sv: "Pris: gratis"
+    still_at_printers:
+      en: Still at the printers
+      de: Noch in der Druckerei
+      es: Todavía en la imprenta
+      fr: Encore à l'imprimerie
+      pt-PT: Ainda na tipografia
+      sv: Fortfarande hos tryckeriet
+    not_available:
+      en: Not available
+      de: Nicht verfügbar
+      es: No disponible
+      fr: Non disponible
+      pt-PT: Indisponível
+      sv: Inte tillgänglig
+    not_out_location:
+      en: "This edition of the Daily isn't out yet. %{location} gets one on days with news, so check back soon!"
+      de: "Diese Ausgabe des Daily ist noch nicht erschienen. %{location} bekommt eine an Tagen mit Neuigkeiten, schauen Sie also bald wieder vorbei!"
+      es: "Esta edición del Daily aún no ha salido. %{location} recibe una los días con noticias, ¡así que vuelve pronto!"
+      fr: "Cette édition du Daily n'est pas encore parue. %{location} en reçoit une les jours où il y a des nouvelles, revenez bientôt !"
+      pt-PT: "Esta edição do Daily ainda não saiu. %{location} recebe uma nos dias em que há novidades, por isso volte em breve!"
+      sv: "Den här utgåvan av Daily har inte kommit ut än. %{location} får en de dagar det finns nyheter, så titta in snart igen!"
+    not_out:
+      en: "This edition of the Daily isn't out yet. Check back soon!"
+      de: "Diese Ausgabe des Daily ist noch nicht erschienen. Schauen Sie bald wieder vorbei!"
+      es: "Esta edición del Daily aún no ha salido. ¡Vuelve pronto!"
+      fr: "Cette édition du Daily n'est pas encore parue. Revenez bientôt !"
+      pt-PT: "Esta edição do Daily ainda não saiu. Volte em breve!"
+      sv: "Den här utgåvan av Daily har inte kommit ut än. Titta in snart igen!"
+    no_daily:
+      en: "There's no Daily for this day."
+      de: "Für diesen Tag gibt es kein Daily."
+      es: "No hay Daily para este día."
+      fr: "Il n'y a pas de Daily pour ce jour."
+      pt-PT: "Não há Daily para este dia."
+      sv: "Det finns ingen Daily för den här dagen."
+    read_latest:
+      en: Read the latest Daily
+      de: Das neueste Daily lesen
+      es: Leer el último Daily
+      fr: Lire le dernier Daily
+      pt-PT: Ler o Daily mais recente
+      sv: Läs den senaste Daily

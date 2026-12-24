@@ -1,6 +1,0 @@
-de:
-  organisations:
-    calendar_import:
-      intro_html: Fügen Sie pro Zeile eine iCal-URL von Luma, Google Calendar, Outlook oder iCloud hinzu. Nach dem Speichern importiert Dandelion bevorstehende Veranstaltungen und hält sie synchron. <a target="_blank" href="/docs/organisations#ical-sync">Mehr erfahren</a>
-      last_synced: Zuletzt synchronisiert am %{time}
-      save_and_sync: Speichern und synchronisieren

@@ -1,0 +1,177 @@
+organisations:
+  build:
+    set_up:
+      en: "Set up %{name}"
+      de: "%{name} einrichten"
+      es: "Configurar %{name}"
+      fr: "Configurer %{name}"
+      pt-PT: "Configurar %{name}"
+      sv: "Konfigurera %{name}"
+    need_support:
+      en: Need support? Check out the docs
+      de: Brauchen Sie Hilfe? Lesen Sie die Dokumentation
+      es: "¿Necesitas ayuda? Consulta la documentación"
+      fr: Besoin d'aide ? Consultez la documentation
+      pt-PT: Precisa de ajuda? Consulte a documentação
+      sv: Behöver du hjälp? Läs dokumentationen
+    tab_basics:
+      en: Basics
+      de: Grundlagen
+      es: Básicos
+      fr: Informations de base
+      pt-PT: Básico
+      sv: Grunder
+    tab_payments:
+      en: Payments
+      de: Zahlungen
+      es: Pagos
+      fr: Paiements
+      pt-PT: Pagamentos
+      sv: Betalningar
+    tab_emails:
+      en: Emails
+      de: E-Mails
+      es: Emails
+      fr: E-mails
+      pt-PT: Emails
+      sv: E-post
+    tab_mailgun:
+      en: Mailgun
+      de: Mailgun
+      es: Mailgun
+      fr: Mailgun
+      pt-PT: Mailgun
+      sv: Mailgun
+    tab_analytics:
+      en: Analytics
+      de: Statistiken
+      es: Analítica
+      fr: Statistiques
+      pt-PT: Análises
+      sv: Statistik
+    tab_everything_else:
+      en: Everything else
+      de: Alles andere
+      es: Todo lo demás
+      fr: Autres réglages
+      pt-PT: Tudo o resto
+      sv: Allt annat
+    tab_experimental:
+      en: Experimental
+      de: Experimentell
+      es: Experimental
+      fr: Expérimental
+      pt-PT: Experimental
+      sv: Experimentellt
+    onboarding_create_title:
+      en: Let's create your first organisation
+      de: Erstellen wir Ihre erste Organisation
+      es: Vamos a crear tu primera organización
+      fr: Créons votre première organisation
+      pt-PT: Vamos criar a sua primeira organização
+      sv: Låt oss skapa din första organisation
+    onboarding_create_text:
+      en: All events on Dandelion exist under an organisation. Enter the organisation name and customise the URL.
+      de: Alle Veranstaltungen auf Dandelion gehören zu einer Organisation. Geben Sie den Namen der Organisation ein und passen Sie die URL an.
+      es: Todos los eventos de Dandelion pertenecen a una organización. Introduce el nombre de la organización y personaliza la URL.
+      fr: Tous les événements sur Dandelion appartiennent à une organisation. Saisissez le nom de l'organisation et personnalisez l'URL.
+      pt-PT: Todos os eventos no Dandelion pertencem a uma organização. Introduza o nome da organização e personalize o URL.
+      sv: Alla evenemang på Dandelion tillhör en organisation. Ange organisationens namn och anpassa webbadressen.
+    onboarding_payments_title:
+      en: Set up payments
+      de: Zahlungen einrichten
+      es: Configura los pagos
+      fr: Configurer les paiements
+      pt-PT: Configurar pagamentos
+      sv: Ställ in betalningar
+    onboarding_payments_text:
+      en: To accept payments, add details for Stripe or another payment processor.
+      de: Um Zahlungen anzunehmen, hinterlegen Sie Angaben zu Stripe oder einem anderen Zahlungsdienstleister.
+      es: Para aceptar pagos, añade los datos de Stripe u otro procesador de pagos.
+      fr: Pour accepter des paiements, ajoutez les informations de Stripe ou d'un autre prestataire de paiement.
+      pt-PT: Para aceitar pagamentos, adicione os dados do Stripe ou de outro processador de pagamentos.
+      sv: För att ta emot betalningar, lägg till uppgifter för Stripe eller en annan betalningsleverantör.
+    payment_required:
+      en: To accept payments, you must add details for at least one payment processor.
+      de: Um Zahlungen anzunehmen, müssen Sie Angaben zu mindestens einem Zahlungsdienstleister hinterlegen.
+      es: Para aceptar pagos, debes añadir los datos de al menos un procesador de pagos.
+      fr: Pour accepter des paiements, vous devez ajouter les informations d'au moins un prestataire de paiement.
+      pt-PT: Para aceitar pagamentos, tem de adicionar os dados de pelo menos um processador de pagamentos.
+      sv: För att ta emot betalningar måste du lägga till uppgifter för minst en betalningsleverantör.
+    magic_tags:
+      en: "Magic tags:"
+      de: "Magic Tags:"
+      es: "Etiquetas mágicas:"
+      fr: "Balises magiques :"
+      pt-PT: "Etiquetas mágicas:"
+      sv: "Magiska taggar:"
+    mailgun_link_html:
+      en: If you'd like to use Dandelion's mailer to email everyone following your organisation, or people following your organisation's activities and local groups, you'll need to link a <a href="https://www.mailgun.com/pricing/">paid Mailgun account</a> (from $15/month for 10,000 emails).
+      de: Wenn Sie den Newsletter von Dandelion nutzen möchten, um allen zu mailen, die Ihrer Organisation folgen, oder Personen, die den Aktivitäten und Lokalgruppen Ihrer Organisation folgen, müssen Sie ein <a href="https://www.mailgun.com/pricing/">kostenpflichtiges Mailgun-Konto</a> verknüpfen (ab 15 $/Monat für 10.000 E-Mails).
+      es: Si quieres usar la newsletter de Dandelion para escribir a todas las personas que siguen tu organización, o a quienes siguen las actividades y los grupos locales de tu organización, tendrás que vincular una <a href="https://www.mailgun.com/pricing/">cuenta de Mailgun de pago</a> (desde 15 $/mes por 10 000 emails).
+      fr: Si vous souhaitez utiliser la newsletter de Dandelion pour écrire à tous les abonnés de votre organisation, ou aux personnes qui suivent les activités et les groupes locaux de votre organisation, vous devrez associer un <a href="https://www.mailgun.com/pricing/">compte Mailgun payant</a> (à partir de 15 $ par mois pour 10 000 e-mails).
+      pt-PT: Se quiser usar a newsletter do Dandelion para enviar emails a todos os seguidores da sua organização, ou às pessoas que seguem as atividades e os grupos locais da sua organização, terá de associar uma <a href="https://www.mailgun.com/pricing/">conta Mailgun paga</a> (a partir de 15 $/mês para 10 000 emails).
+      sv: Om du vill använda Dandelions nyhetsbrev för att mejla alla som följer din organisation, eller personer som följer organisationens aktiviteter och lokalgrupper, behöver du koppla ett <a href="https://www.mailgun.com/pricing/">betalt Mailgun-konto</a> (från 15 USD/månad för 10 000 e-postmeddelanden).
+    mailgun_free_gift:
+      en: "(We offer a free gift of 1 email per month for up to %{limit} subscribers, and you can always email event attendees even without providing these details.)"
+      de: "(Wir bieten ein kostenloses Geschenk von 1 E-Mail pro Monat für bis zu %{limit} Abonnenten, und Sie können Teilnehmenden einer Veranstaltung immer auch ohne diese Angaben mailen.)"
+      es: "(Ofrecemos un regalo gratuito de 1 email al mes para hasta %{limit} suscriptores, y siempre puedes escribir a las personas asistentes a un evento aunque no indiques estos datos.)"
+      fr: "(Nous offrons l'envoi gratuit d'1 e-mail par mois pour un maximum de %{limit} abonnés, et vous pouvez toujours écrire aux participants à un événement sans fournir ces informations.)"
+      pt-PT: "(Oferecemos gratuitamente 1 email por mês até %{limit} subscritores, e pode sempre enviar emails aos participantes dos eventos mesmo sem fornecer estes dados.)"
+      sv: "(Vi erbjuder en gratisgåva på 1 e-postmeddelande per månad till upp till %{limit} prenumeranter, och du kan alltid mejla deltagare på dina evenemang även utan att ange de här uppgifterna.)"
+    search_accounts:
+      en: Search accounts
+      de: Konten suchen
+      es: Buscar cuentas
+      fr: Rechercher des comptes
+      pt-PT: Pesquisar contas
+      sv: Sök konton
+    view_account:
+      en: View account
+      de: Konto ansehen
+      es: Ver cuenta
+      fr: Voir le compte
+      pt-PT: Ver conta
+      sv: Visa konto
+    update:
+      en: Update organisation
+      de: Organisation aktualisieren
+      es: Actualizar organización
+      fr: Mettre à jour l'organisation
+      pt-PT: Atualizar organização
+      sv: Uppdatera organisation
+    save_and_continue:
+      en: Save and continue
+      de: Speichern und fortfahren
+      es: Guardar y continuar
+      fr: Enregistrer et continuer
+      pt-PT: Guardar e continuar
+      sv: Spara och fortsätt
+    nice_one:
+      en: "Nice one!"
+      de: "Sehr gut!"
+      es: "¡Bien hecho!"
+      fr: "Bravo !"
+      pt-PT: "Muito bem!"
+      sv: "Bra jobbat!"
+    first_organisation:
+      en: "You've created your first organisation \U0001F389"
+      de: "Sie haben Ihre erste Organisation erstellt \U0001F389"
+      es: "Has creado tu primera organización \U0001F389"
+      fr: "Vous avez créé votre première organisation \U0001F389"
+      pt-PT: "Criou a sua primeira organização \U0001F389"
+      sv: "Du har skapat din första organisation \U0001F389"
+    admin_dropdown:
+      en: "Here's the admin dropdown for the organisation"
+      de: "Hier ist das Administrator-Dropdown der Organisation"
+      es: "Este es el menú de administración de la organización"
+      fr: "Voici le menu d'administration de l'organisation"
+      pt-PT: "Aqui está o menu de administração da organização"
+      sv: "Här är administratörsmenyn för organisationen"
+    add_payment_details:
+      en: "To accept payments, now add details for Stripe or another payment processor."
+      de: "Um Zahlungen anzunehmen, hinterlegen Sie jetzt Angaben zu Stripe oder einem anderen Zahlungsdienstleister."
+      es: "Para aceptar pagos, añade ahora los datos de Stripe u otro procesador de pagos."
+      fr: "Pour accepter des paiements, ajoutez maintenant les informations de Stripe ou d'un autre prestataire de paiement."
+      pt-PT: "Para aceitar pagamentos, adicione agora os dados do Stripe ou de outro processador de pagamentos."
+      sv: "För att ta emot betalningar, lägg nu till uppgifter för Stripe eller en annan betalningsleverantör."

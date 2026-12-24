@@ -19,7 +19,7 @@
     <p class="text-body-secondary"><%= t('.no_events') %></p>
   <% elsif params[:show_more] && event_count > 6 %>
     <div class="text-center mt-3">
-      <a onclick="$('.event-block').show(); $(this).hide();" href="javascript:;"><%= t('.show_more') %></a>
+      <a onclick="$('.event-block').show(); $(this).hide()" href="javascript:;"><%= t('.show_more') %></a>
     </div>
   <% end %>
   <% if more_events %>

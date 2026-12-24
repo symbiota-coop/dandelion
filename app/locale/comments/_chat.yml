@@ -1,0 +1,35 @@
+comments:
+  _chat:
+    notifications_on:
+      en: Email notifications on
+      de: E-Mail-Benachrichtigungen an
+      es: Notificaciones por email activadas
+      fr: Notifications par e-mail activées
+      pt-PT: Notificações por email ativadas
+      sv: E-postaviseringar på
+    notifications_off:
+      en: Email notifications off
+      de: E-Mail-Benachrichtigungen aus
+      es: Notificaciones por email desactivadas
+      fr: Notifications par e-mail désactivées
+      pt-PT: Notificações por email desativadas
+      sv: E-postaviseringar av
+    subscribed:
+      en:
+        one: "%{count} person subscribed"
+        other: "%{count} people subscribed"
+      de:
+        one: "%{count} Person abonniert"
+        other: "%{count} Personen abonniert"
+      es:
+        one: "%{count} persona suscrita"
+        other: "%{count} personas suscritas"
+      fr:
+        one: "%{count} personne abonnée"
+        other: "%{count} personnes abonnées"
+      pt-PT:
+        one: "%{count} pessoa subscreveu"
+        other: "%{count} pessoas subscreveram"
+      sv:
+        one: "%{count} person prenumererar"
+        other: "%{count} personer prenumererar"

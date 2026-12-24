@@ -1,0 +1,9 @@
+events:
+  _blocks:
+    boosted_by_html:
+      en: Boosted by <a class="text-body-secondary" href="%{path}">%{name}</a>
+      de: Hervorgehoben von <a class="text-body-secondary" href="%{path}">%{name}</a>
+      es: Destacado por <a class="text-body-secondary" href="%{path}">%{name}</a>
+      fr: Mis en avant par <a class="text-body-secondary" href="%{path}">%{name}</a>
+      pt-PT: Destacado por <a class="text-body-secondary" href="%{path}">%{name}</a>
+      sv: Lyft av <a class="text-body-secondary" href="%{path}">%{name}</a>

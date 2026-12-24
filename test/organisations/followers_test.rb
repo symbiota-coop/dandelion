@@ -319,6 +319,46 @@ class OrganisationFollowersTest < ActiveSupport::TestCase
     assert_equal ["Monthly donation ended for #{@organisation.name}: Lapsed"], emails.map(&:subject_line).grep(/ended/)
   end
 
+  test "a GoCardless sync skips an active donor whose lock it can't get, and records and clears the others" do
+    create_organisation(currency: 'GBP', gocardless_access_token: 'token', gocardless_subscriptions: true)
+    held, second, lapsed = %w[held second lapsed].map do |name|
+      @organisation.organisationships.create!(account: FactoryBot.create(:account, name: name.capitalize, email: "#{name}@example.com"), monthly_donation_method: 'GoCardless',
+                                              monthly_donation_amount: 5, monthly_donation_currency: 'GBP', sent_monthly_donation_welcome: true)
+    end
+    customer = ->(name) { api_object(given_name: name.capitalize, family_name: 'Donor', email: "#{name}@example.com", postal_code: nil) }
+    client = gocardless_client([[gocardless_subscription(1, amount: 1000, currency: 'GBP'), customer.call('held')],
+                                [gocardless_subscription(2, amount: 1500, currency: 'GBP'), customer.call('second')]])
+    # Another request holds the first listed donor's lock while the sync records them, and lets it go as soon as the
+    # sync gives up on them, so it's free again by the time the sync clears lapsed donors
+    taken = Queue.new
+    release = Queue.new
+    holder = Thread.new { RecordLock.hold(held) { taken << true; release.pop(timeout: 30) } }
+    assert taken.pop(timeout: 5)
+    reported = []
+    reporting = lambda do |error, context: nil, **|
+      reported << [error.class, context[:organisationship_id]]
+      release << true
+      holder.join
+    end
+
+    emails = recorded_emails do
+      GoCardlessPro::Client.stub(:new, client) do
+        RecordLock.stub(:wait, 0.2) do
+          ErrorReporting.stub(:capture_exception, reporting) { @organisation.sync_with_gocardless }
+        end
+      end
+    end
+    release << true
+    holder.join
+
+    assert_equal [[OrganisationMonthlyDonations::DonorBusy, held.id.to_s]], reported
+    assert_equal ['GoCardless', 5.0], [held.reload.monthly_donation_method, held.monthly_donation_amount]
+    assert_equal ['GoCardless', 15.0], [second.reload.monthly_donation_method, second.monthly_donation_amount]
+    assert_nil lapsed.reload.monthly_donation_method
+    assert_nil @organisation.reload.gocardless_sync_error
+    assert_equal ["Monthly donation ended for #{@organisation.name}: Lapsed"], emails.map(&:subject_line).grep(/ended/)
+  end
+
   test 'syncing GoCardless records active subscribers as monthly donors and clears those who stopped' do
     covers 'organisations/monthly-donors-synced@c49f69'
     create_organisation(currency: 'GBP', gocardless_access_token: 'token', gocardless_subscriptions: true)
@@ -523,5 +563,54 @@ class OrganisationFollowersTest < ActiveSupport::TestCase
     click_button 'Add follower'
     assert page.has_content? 'That person is already following the organisation'
     assert_equal 1, Account.and(email: 'new.follower@example.com').count
+  end
+
+  test "someone who doesn't follow can't be made an admin, which would make them a follower and show their email" do
+    covers 'organisations/only-followers-made-admins@7eda4a'
+    covers_route 'POST /o/:slug/organisationships/admin'
+    create_organisation
+    stranger = FactoryBot.create(:account, email: 'stranger@example.com', email_privacy: 'Only me')
+    sign_in_with_rack(@account)
+    post "/o/#{@organisation.slug}/organisationships/admin", organisationship: { account_id: stranger.id }
+    assert_equal 422, last_response.status
+    assert_nil @organisation.organisationships.find_by(account: stranger)
+    get "/o/#{@organisation.slug}/followers"
+    assert last_response.ok?
+    refute_includes last_response.body, stranger.email
+
+    @organisation.organisationships.create!(account: stranger)
+    post "/o/#{@organisation.slug}/organisationships/admin", organisationship: { account_id: stranger.id }
+    assert last_response.redirect?
+    assert @organisation.organisationships.find_by(account: stranger).admin?
+    get "/o/#{@organisation.slug}/followers"
+    assert_includes last_response.body, stranger.email
+  end
+
+  test "an admin choosing someone who doesn't follow as an admin is told to add them as a follower first, then can" do
+    covers 'organisations/only-followers-made-admins@7eda4a'
+    covers_route 'POST /o/:slug/organisationships/admin'
+    create_organisation
+    colleague = FactoryBot.create(:account, name: 'Cole League', email: 'colleague@example.com', has_signed_in: true)
+    admins_box = "[data-pagelet-url='/o/#{@organisation.slug}/organisationships/admins']"
+    choose_as_admin = lambda do
+      visit "/o/#{@organisation.slug}"
+      within(admins_box) { find('.add-role-toggle').click }
+      choose_in_lookup('organisationship_account_id', colleague.name)
+      within(admins_box) { click_button 'Add admin' }
+    end
+
+    sign_in(@account)
+    choose_as_admin.call
+    assert page.has_css? "#{admins_box} .pagelet-form-error", text: 'Only followers can be made admins. Add this person as a follower first.'
+    assert_nil @organisation.organisationships.find_by(account: colleague)
+
+    visit "/o/#{@organisation.slug}/followers"
+    click_link 'Add a follower'
+    fill_in 'Email', with: colleague.email
+    click_button 'Add follower'
+    assert page.has_content? colleague.name
+    choose_as_admin.call
+    assert page.has_css? "#{admins_box} img[alt='#{colleague.name}']"
+    assert @organisation.organisationships.find_by(account: colleague).admin?
   end
 end

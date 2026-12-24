@@ -1,0 +1,23 @@
+activity_applications:
+  _application_form_preview:
+    full_name:
+      en: Full name
+      de: Vollständiger Name
+      es: Nombre completo
+      fr: Nom complet
+      pt-PT: Nome completo
+      sv: Fullständigt namn
+    photo:
+      en: Photo
+      de: Foto
+      es: Foto
+      fr: Photo
+      pt-PT: Fotografia
+      sv: Foto
+    date_of_birth:
+      en: Date of birth
+      de: Geburtsdatum
+      es: Fecha de nacimiento
+      fr: Date de naissance
+      pt-PT: Data de nascimento
+      sv: Födelsedatum

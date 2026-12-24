@@ -1,0 +1,93 @@
+gatherings:
+  build:
+    next:
+      en: Next
+      de: Weiter
+      es: Siguiente
+      fr: Suivant
+      pt-PT: Seguinte
+      sv: Nästa
+    support:
+      en: Need support? Check out the docs
+      de: Brauchen Sie Hilfe? Schauen Sie in die Dokumentation
+      es: ¿Necesitas ayuda? Consulta la documentación
+      fr: "Besoin d'aide ? Consultez la documentation"
+      pt-PT: Precisa de ajuda? Consulte a documentação
+      sv: Behöver du hjälp? Läs dokumentationen
+    tab_basics:
+      en: Basics
+      de: Grundlagen
+      es: Básicos
+      fr: Informations de base
+      pt-PT: Básico
+      sv: Grunder
+    tab_joining:
+      en: Joining
+      de: Beitritt
+      es: Incorporación
+      fr: Adhésion
+      pt-PT: Adesão
+      sv: Att gå med
+    tab_welcome:
+      en: Welcome
+      de: Willkommen
+      es: Bienvenida
+      fr: Accueil
+      pt-PT: Boas-vindas
+      sv: Välkomst
+    tab_payments:
+      en: Payments
+      de: Zahlungen
+      es: Pagos
+      fr: Paiements
+      pt-PT: Pagamentos
+      sv: Betalningar
+    tab_features:
+      en: Features
+      de: Funktionen
+      es: Funciones
+      fr: Fonctionnalités
+      pt-PT: Funcionalidades
+      sv: Funktioner
+    joining_questions_placeholder:
+      en: "e.g. How did you hear about the gathering?\nWhen do you plan to arrive?"
+      de: "z. B. Wie haben Sie von der Zusammenkunft erfahren?\nWann planen Sie anzureisen?"
+      es: "p. ej. ¿Cómo conociste el encuentro?\n¿Cuándo piensas llegar?"
+      fr: "p. ex. Comment avez-vous entendu parler du rassemblement ?\nQuand prévoyez-vous d'arriver ?"
+      pt-PT: "p. ex. Como soube do encontro?\nQuando planeia chegar?"
+      sv: "t.ex. Hur hörde du talas om sammankomsten?\nNär planerar du att komma?"
+    application_questions_placeholder:
+      en: "e.g. How did you hear about the gathering?\nWhy do you want to participate?"
+      de: "z. B. Wie haben Sie von der Zusammenkunft erfahren?\nWarum möchten Sie teilnehmen?"
+      es: "p. ej. ¿Cómo conociste el encuentro?\n¿Por qué quieres participar?"
+      fr: "p. ex. Comment avez-vous entendu parler du rassemblement ?\nPourquoi souhaitez-vous y participer ?"
+      pt-PT: "p. ex. Como soube do encontro?\nPorque quer participar?"
+      sv: "t.ex. Hur hörde du talas om sammankomsten?\nVarför vill du delta?"
+    payments_warning:
+      en: To accept payments, you must add details for at least one payment processor.
+      de: Um Zahlungen anzunehmen, müssen Sie Angaben zu mindestens einem Zahlungsdienstleister hinzufügen.
+      es: Para aceptar pagos, debes añadir los datos de al menos un procesador de pagos.
+      fr: Pour accepter des paiements, vous devez renseigner les informations d'au moins un prestataire de paiement.
+      pt-PT: Para aceitar pagamentos, tem de adicionar os dados de pelo menos um processador de pagamentos.
+      sv: För att ta emot betalningar måste du lägga till uppgifter för minst en betalningsleverantör.
+    stripe:
+      en: Stripe
+      de: Stripe
+      es: Stripe
+      fr: Stripe
+      pt-PT: Stripe
+      sv: Stripe
+    experimental:
+      en: Experimental
+      de: Experimentell
+      es: Experimental
+      fr: Expérimental
+      pt-PT: Experimental
+      sv: Experimentell
+    stripe_help_html:
+      en: Don't know where to find your Stripe API keys? <a target="_blank" href="https://support.stripe.com/questions/locate-api-keys-in-the-dashboard">Check this help page on Stripe's site</a>
+      de: Sie wissen nicht, wo Sie Ihre Stripe-API-Schlüssel finden? <a target="_blank" href="https://support.stripe.com/questions/locate-api-keys-in-the-dashboard">Sehen Sie sich diese Hilfeseite auf der Website von Stripe an</a>
+      es: ¿No sabes dónde encontrar tus claves de API de Stripe? <a target="_blank" href="https://support.stripe.com/questions/locate-api-keys-in-the-dashboard">Consulta esta página de ayuda en el sitio de Stripe</a>
+      fr: Vous ne savez pas où trouver vos clés API Stripe ? <a target="_blank" href="https://support.stripe.com/questions/locate-api-keys-in-the-dashboard">Consultez cette page d'aide sur le site de Stripe</a>
+      pt-PT: Não sabe onde encontrar as suas chaves de API do Stripe? <a target="_blank" href="https://support.stripe.com/questions/locate-api-keys-in-the-dashboard">Consulte esta página de ajuda no site do Stripe</a>
+      sv: Vet du inte var du hittar dina Stripe API-nycklar? <a target="_blank" href="https://support.stripe.com/questions/locate-api-keys-in-the-dashboard">Läs den här hjälpsidan på Stripes webbplats</a>

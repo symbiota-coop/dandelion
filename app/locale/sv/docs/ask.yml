@@ -1,8 +1,0 @@
-sv:
-  docs:
-    ask:
-      finding: Letar efter ett svar
-      thinking: Tänker...
-      no_js_html: JavaScript behövs för att svara här. <a target="_blank" rel="noopener noreferrer" href="https://deepwiki.com/symbiota-coop/dandelion">Fråga på DeepWiki</a>.
-      view_answer: Visa det här svaret på DeepWiki
-      ask_another_html: Ställ en ny fråga. Svaren kommer från <a target="_blank" rel="noopener noreferrer" href="https://deepwiki.com/symbiota-coop/dandelion">vår DeepWiki</a>.

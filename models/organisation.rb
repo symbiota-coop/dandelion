@@ -132,7 +132,7 @@ class Organisation
                                  .pluck(:organisation_id, :account_id, :monthly_donation_amount, :monthly_donation_currency)
                                  .group_by(&:first)
     # Donors whose accounts still exist, as monthly_donors finds them
-    donor_account_ids = Account.in(id: donor_rows.values.flatten(1).map(&:second).uniq).pluck(:id).to_set
+    donor_account_ids = Account.and(:id.in => donor_rows.values.flatten(1).map(&:second).uniq).pluck(:id).to_set
 
     operations = current.filter_map do |id, counts|
       rows = donor_rows[id] || []
@@ -204,7 +204,7 @@ class Organisation
   # an order whose payment confirms days later (GoCardless) still reaches the top of the feed; orders from before
   # completed_at existed sort last, newest first, so the same ones fill the end of the feed on every poll
   def admin_orders(limit: 100)
-    Order.complete.and(:event_id.in => events_including_cohosted.hinted(Event::HOSTS_INDEX).pluck(:id)).includes(:account, :event).order(completed_at: :desc, created_at: :desc).limit(limit)
+    Order.complete.and(:event_id.in => events_including_cohosted.hinted(Event::HOSTS_INDEX).pluck(:id)).includes(:account, :event).order('completed_at desc, created_at desc').limit(limit)
   end
 
   # A local group's option in the events page's Location select, which is also what's geocoded when it's picked:

@@ -1,0 +1,23 @@
+accounts:
+  _new:
+    already_member:
+      en: Already a member?
+      de: Schon Mitglied?
+      es: ¿Ya eres miembro?
+      fr: 'Déjà membre ?'
+      pt-PT: Já é membro?
+      sv: Redan medlem?
+    sign_up_with:
+      en: Sign up with
+      de: Registrieren mit
+      es: Regístrate con
+      fr: S'inscrire avec
+      pt-PT: Registar-se com
+      sv: Registrera dig med
+    confirm_not_robot:
+      en: "Please confirm you are not a robot"
+      de: "Bitte bestätigen Sie, dass Sie kein Roboter sind"
+      es: "Confirma que no eres un robot"
+      fr: "Veuillez confirmer que vous n'êtes pas un robot"
+      pt-PT: "Confirme que não é um robô"
+      sv: "Bekräfta att du inte är en robot"

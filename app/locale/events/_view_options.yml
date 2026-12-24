@@ -1,0 +1,58 @@
+events:
+  _view_options:
+    list:
+      en: List
+      de: Liste
+      es: Lista
+      fr: Liste
+      pt-PT: Lista
+      sv: Lista
+    grid:
+      en: Grid
+      de: Raster
+      es: Cuadrícula
+      fr: Grille
+      pt-PT: Grelha
+      sv: Rutnät
+    calendar:
+      en: Calendar
+      de: Kalender
+      es: Calendario
+      fr: Calendrier
+      pt-PT: Calendário
+      sv: Kalender
+    event_date:
+      en: Event date
+      de: Veranstaltungsdatum
+      es: Fecha del evento
+      fr: Date de l'événement
+      pt-PT: Data do evento
+      sv: Evenemangsdatum
+    most_recently_created:
+      en: Most recently created
+      de: Zuletzt erstellt
+      es: Creados más recientemente
+      fr: Créés le plus récemment
+      pt-PT: Criados mais recentemente
+      sv: Senast skapade
+    random:
+      en: Random
+      de: Zufällig
+      es: Aleatorio
+      fr: Aléatoire
+      pt-PT: Aleatório
+      sv: Slumpmässigt
+    trending:
+      en: Trending
+      de: Im Trend
+      es: Tendencias
+      fr: Tendance
+      pt-PT: Em destaque
+      sv: Populärt just nu
+    ical_feed:
+      en: iCal feed
+      de: iCal-Feed
+      es: Feed de iCal
+      fr: Flux iCal
+      pt-PT: Feed iCal
+      sv: iCal-flöde

@@ -1,5 +1,0 @@
-sv:
-  events:
-    _star:
-      star: Stjärnmärk det här evenemanget (visas bland dina kommande evenemang)
-      unstar: Ta bort stjärnmärkningen

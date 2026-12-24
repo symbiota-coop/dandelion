@@ -1,8 +1,0 @@
-fr:
-  pmails:
-    build:
-      people:
-        one: "%{count} personne"
-        other: "%{count} personnes"
-      save_and_continue: Enregistrer et continuer
-      set_to_field: "Veuillez renseigner le champ Destinataires"

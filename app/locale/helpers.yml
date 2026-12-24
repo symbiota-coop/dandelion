@@ -1,0 +1,1072 @@
+helpers:
+  search_helper:
+    split_near:
+      en: near %{place}
+      de: in der Nähe von %{place}
+      es: cerca de %{place}
+      fr: près de %{place}
+      pt-PT: perto de %{place}
+      sv: nära %{place}
+    split_from_to:
+      en: from %{from} to %{to}
+      de: vom %{from} bis %{to}
+      es: del %{from} al %{to}
+      fr: du %{from} au %{to}
+      pt-PT: de %{from} a %{to}
+      sv: "%{from}–%{to}"
+    split_from:
+      en: from %{date}
+      de: ab %{date}
+      es: desde el %{date}
+      fr: à partir du %{date}
+      pt-PT: a partir de %{date}
+      sv: från %{date}
+    split_to:
+      en: until %{date}
+      de: bis %{date}
+      es: hasta el %{date}
+      fr: jusqu'au %{date}
+      pt-PT: até %{date}
+      sv: till och med %{date}
+    split_on:
+      en: on %{date}
+      de: am %{date}
+      es: el %{date}
+      fr: le %{date}
+      pt-PT: a %{date}
+      sv: den %{date}
+    split_online:
+      en: online
+      de: online
+      es: en línea
+      fr: en ligne
+      pt-PT: online
+      sv: online
+    split_in_person:
+      en: in person
+      de: vor Ort
+      es: presenciales
+      fr: en personne
+      pt-PT: presenciais
+      sv: på plats
+    followers:
+      en:
+        one: 1 follower
+        other: "%{count} followers"
+      de:
+        one: 1 Follower
+        other: "%{count} Follower"
+      es:
+        one: 1 seguidor
+        other: "%{count} seguidores"
+      fr:
+        one: 1 abonné
+        other: "%{count} abonnés"
+      pt-PT:
+        one: 1 seguidor
+        other: "%{count} seguidores"
+      sv:
+        one: 1 följare
+        other: "%{count} följare"
+    members:
+      en:
+        one: 1 member
+        other: "%{count} members"
+      de:
+        one: 1 Mitglied
+        other: "%{count} Mitglieder"
+      es:
+        one: 1 miembro
+        other: "%{count} miembros"
+      fr:
+        one: 1 membre
+        other: "%{count} membres"
+      pt-PT:
+        one: 1 membro
+        other: "%{count} membros"
+      sv:
+        one: 1 medlem
+        other: "%{count} medlemmar"
+  gatherings_helper:
+    columns:
+      name:
+        en: "Name"
+        de: "Name"
+        es: "Nombre"
+        fr: "Nom"
+        pt-PT: "Nome"
+        sv: "Namn"
+      following:
+        en: "Following"
+        de: "Folgt"
+        es: "Sigue a"
+        fr: "Suit"
+        pt-PT: "Segue"
+        sv: "Följer"
+      proposed_by:
+        en: "Proposed by"
+        de: "Vorgeschlagen von"
+        es: "Propuesto por"
+        fr: "Proposé par"
+        pt-PT: "Proposto por"
+        sv: "Föreslagen av"
+      accepted_at:
+        en: "Accepted at"
+        de: "Angenommen am"
+        es: "Aceptado el"
+        fr: "Accepté le"
+        pt-PT: "Aceite em"
+        sv: "Godkänd"
+      suggested_magic_number:
+        en: "Suggested magic number"
+        de: "Vorgeschlagene magische Zahl"
+        es: "Número mágico sugerido"
+        fr: "Nombre magique suggéré"
+        pt-PT: "Número mágico sugerido"
+        sv: "Föreslaget magiskt tal"
+      tickets:
+        en: "Tickets"
+        de: "Tickets"
+        es: "Entradas"
+        fr: "Billets"
+        pt-PT: "Bilhetes"
+        sv: "Biljetter"
+      choices:
+        en: "Choices"
+        de: "Auswahl"
+        es: "Elecciones"
+        fr: "Choix"
+        pt-PT: "Escolhas"
+        sv: "Val"
+      requested_contribution:
+        en: "Requested contribution"
+        de: "Gewünschter Beitrag"
+        es: "Contribución solicitada"
+        fr: "Contribution demandée"
+        pt-PT: "Contribuição pedida"
+        sv: "Begärt bidrag"
+      paid:
+        en: "Paid"
+        de: "Bezahlt"
+        es: "Pagado"
+        fr: "Payé"
+        pt-PT: "Pago"
+        sv: "Betalt"
+      shifts:
+        en: "Shifts"
+        de: "Schichten"
+        es: "Turnos"
+        fr: "Créneaux"
+        pt-PT: "Turnos"
+        sv: "Pass"
+      invitations:
+        en: "Invitations"
+        de: "Einladungen"
+        es: "Invitaciones"
+        fr: "Invitations"
+        pt-PT: "Convites"
+        sv: "Inbjudningar"
+    processed_via_dandelion:
+      en: "(%{amount} processed via Dandelion)"
+      de: "(%{amount} über Dandelion abgewickelt)"
+      es: "(%{amount} procesados a través de Dandelion)"
+      fr: "(%{amount} traités via Dandelion)"
+      pt-PT: "(%{amount} processados através do Dandelion)"
+      sv: "(%{amount} hanterades via Dandelion)"
+  access_control:
+    no_access:
+      en: You don't have access to that page
+      de: Sie haben keinen Zugriff auf diese Seite
+      es: No tienes acceso a esa página
+      fr: Vous n'avez pas accès à cette page
+      pt-PT: Não tem acesso a essa página
+      sv: Du har inte åtkomst till den sidan
+    sign_in_required:
+      en: Please sign up or sign in to continue
+      de: Bitte registrieren Sie sich oder melden Sie sich an, um fortzufahren
+      es: Regístrate o inicia sesión para continuar
+      fr: Veuillez vous inscrire ou vous connecter pour continuer
+      pt-PT: Registe-se ou inicie sessão para continuar
+      sv: Registrera dig eller logga in för att fortsätta
+    membership_required:
+      en: You must be a member of that gathering to access that page
+      de: Sie müssen Mitglied dieser Zusammenkunft sein, um auf diese Seite zuzugreifen
+      es: Debes ser miembro de ese encuentro para acceder a esa página
+      fr: Vous devez être membre de ce rassemblement pour accéder à cette page
+      pt-PT: Tem de ser membro desse encontro para aceder a essa página
+      sv: Du måste vara medlem i den sammankomsten för att komma åt den sidan
+  accounts_helper:
+    bot:
+      en: Our systems think you're a bot. Please try a different device or browser, or email %{email} if you keep having trouble.
+      de: Unsere Systeme halten Sie für einen Bot. Bitte versuchen Sie es mit einem anderen Gerät oder Browser oder schreiben Sie an %{email}, falls weiterhin Probleme auftreten.
+      es: Nuestros sistemas creen que eres un bot. Prueba con otro dispositivo o navegador, o escribe a %{email} si sigues teniendo problemas.
+      fr: Nos systèmes pensent que vous êtes un robot. Veuillez essayer avec un autre appareil ou navigateur, ou écrivez à %{email} si le problème persiste.
+      pt-PT: Os nossos sistemas acham que é um bot. Experimente outro dispositivo ou navegador, ou envie um email para %{email} se continuar a ter problemas.
+      sv: Våra system tror att du är en bot. Prova en annan enhet eller webbläsare, eller mejla %{email} om det fortsätter att krångla.
+    email_required:
+      en: Please provide an email address
+      de: Bitte geben Sie eine E-Mail-Adresse an
+      es: Indica una dirección de correo electrónico
+      fr: Veuillez indiquer une adresse e-mail
+      pt-PT: Indique um endereço de email
+      sv: Ange en e-postadress
+    not_saved_html:
+      en: <strong>Oops.</strong> Some errors prevented the account from being saved.
+      de: <strong>Hoppla.</strong> Aufgrund von Fehlern konnte das Konto nicht gespeichert werden.
+      es: <strong>Vaya.</strong> Unos errores han impedido guardar la cuenta.
+      fr: "<strong>Oups.</strong> Des erreurs ont empêché l'enregistrement du compte."
+      pt-PT: <strong>Ups.</strong> Alguns erros impediram que a conta fosse guardada.
+      sv: <strong>Hoppsan.</strong> Några fel gjorde att kontot inte kunde sparas.
+    created_html:
+      en: <strong>Awesome!</strong> Your account was created successfully.
+      de: <strong>Super!</strong> Ihr Konto wurde erfolgreich erstellt.
+      es: <strong>¡Genial!</strong> Tu cuenta se ha creado correctamente.
+      fr: "<strong>Parfait !</strong> Votre compte a bien été créé."
+      pt-PT: <strong>Fantástico!</strong> A sua conta foi criada com sucesso.
+      sv: <strong>Härligt!</strong> Ditt konto har skapats.
+    on_the_list:
+      en: OK, you're on the list!
+      de: OK, Sie stehen auf der Liste!
+      es: ¡Listo, estás en la lista!
+      fr: "C'est bon, vous êtes sur la liste !"
+      pt-PT: Pronto, está na lista!
+      sv: Bra, du står på listan!
+    already_registered:
+      en: There's already an account registered under that email address. You can request a sign in code below.
+      de: Unter dieser E-Mail-Adresse ist bereits ein Konto registriert. Sie können unten einen Anmeldecode anfordern.
+      es: Ya hay una cuenta registrada con ese correo electrónico. Puedes pedir un código de inicio de sesión más abajo.
+      fr: Un compte est déjà enregistré avec cette adresse e-mail. Vous pouvez demander un code de connexion ci-dessous.
+      pt-PT: Já existe uma conta registada com esse endereço de email. Pode pedir um código de início de sessão abaixo.
+      sv: Det finns redan ett konto med den e-postadressen. Du kan begära en inloggningskod nedan.
+    only_followers_made_admins:
+      en: Only followers can be made admins. Add this person as a follower first.
+      de: Nur Follower können zu Administratoren gemacht werden. Fügen Sie diese Person zuerst als Follower hinzu.
+      es: Solo los seguidores pueden ser administradores. Añade primero a esta persona como seguidor.
+      fr: Seuls les abonnés peuvent devenir administrateurs. Ajoutez d'abord cette personne aux abonnés.
+      pt-PT: Só os seguidores podem ser administradores. Adicione primeiro esta pessoa como seguidor.
+      sv: Bara följare kan bli administratörer. Lägg först till personen som följare.
+  almanac_helper:
+    moon:
+      new_moon:
+        en: New moon
+        de: Neumond
+        es: Luna nueva
+        fr: Nouvelle lune
+        pt-PT: Lua nova
+        sv: Nymåne
+      waxing_crescent:
+        en: Waxing crescent
+        de: Zunehmende Sichel
+        es: Luna creciente
+        fr: Premier croissant
+        pt-PT: Lua crescente
+        sv: Växande skära
+      first_quarter:
+        en: First quarter
+        de: Erstes Viertel
+        es: Cuarto creciente
+        fr: Premier quartier
+        pt-PT: Quarto crescente
+        sv: Första kvarteret
+      waxing_gibbous:
+        en: Waxing gibbous
+        de: Zunehmender Mond
+        es: Gibosa creciente
+        fr: Lune gibbeuse croissante
+        pt-PT: Crescente gibosa
+        sv: Växande måne
+      full_moon:
+        en: Full moon
+        de: Vollmond
+        es: Luna llena
+        fr: Pleine lune
+        pt-PT: Lua cheia
+        sv: Fullmåne
+      waning_gibbous:
+        en: Waning gibbous
+        de: Abnehmender Mond
+        es: Gibosa menguante
+        fr: Lune gibbeuse décroissante
+        pt-PT: Minguante gibosa
+        sv: Avtagande måne
+      last_quarter:
+        en: Last quarter
+        de: Letztes Viertel
+        es: Cuarto menguante
+        fr: Dernier quartier
+        pt-PT: Quarto minguante
+        sv: Sista kvarteret
+      waning_crescent:
+        en: Waning crescent
+        de: Abnehmende Sichel
+        es: Luna menguante
+        fr: Dernier croissant
+        pt-PT: Lua minguante
+        sv: Avtagande skära
+  events_helper:
+    columns:
+      activity:
+        en: Activity
+        de: Aktivität
+        es: Actividad
+        fr: Activité
+        pt-PT: Atividade
+        sv: Aktivitet
+      buttons:
+        en: Buttons
+        de: Buttons
+        es: Botones
+        fr: Boutons
+        pt-PT: Botões
+        sv: Knappar
+      checked_in:
+        en: Checked in
+        de: Eingecheckt
+        es: Con check-in
+        fr: Enregistrés
+        pt-PT: Check-in feito
+        sv: Incheckad
+      coordinator:
+        en: Coordinator
+        de: Koordinator
+        es: Coordinador
+        fr: Coordinateur
+        pt-PT: Coordenador
+        sv: Koordinator
+      date:
+        en: Date
+        de: Datum
+        es: Fecha
+        fr: Date
+        pt-PT: Data
+        sv: Datum
+      donations:
+        en: Donations
+        de: Spenden
+        es: Donaciones
+        fr: Dons
+        pt-PT: Donativos
+        sv: Donationer
+      facebook_event:
+        en: Facebook event
+        de: Facebook-Veranstaltung
+        es: Evento de Facebook
+        fr: Événement Facebook
+        pt-PT: Evento no Facebook
+        sv: Facebook-evenemang
+      facilitators:
+        en: Facilitators
+        de: Facilitators
+        es: Facilitadores
+        fr: Animateurs
+        pt-PT: Facilitadores
+        sv: Facilitatorer
+      feedback:
+        en: Feedback
+        de: Feedback
+        es: Opiniones
+        fr: Avis
+        pt-PT: Feedback
+        sv: Feedback
+      local_group:
+        en: Local group
+        de: Lokalgruppe
+        es: Grupo local
+        fr: Groupe local
+        pt-PT: Grupo local
+        sv: Lokalgrupp
+      name:
+        en: Name
+        de: Name
+        es: Nombre
+        fr: Nom
+        pt-PT: Nome
+        sv: Namn
+      organiser:
+        en: Organiser
+        de: Organisator
+        es: Organizador
+        fr: Organisateur
+        pt-PT: Organizador
+        sv: Arrangör
+      profit:
+        en: Profit
+        de: Gewinn
+        es: Beneficio
+        fr: Bénéfice
+        pt-PT: Lucro
+        sv: Vinst
+      profit_including_donations_after_allocations:
+        en: Profit including donations after allocations
+        de: Gewinn einschließlich Spenden nach Zuweisungen
+        es: Beneficio incluidas las donaciones tras las asignaciones
+        fr: Bénéfice dons inclus, après répartition
+        pt-PT: Lucro incluindo donativos após atribuições
+        sv: Vinst inklusive donationer efter fördelning
+      profit_less_donations_after_allocations:
+        en: Profit less donations after allocations
+        de: Gewinn abzüglich Spenden nach Zuweisungen
+        es: Beneficio sin donaciones tras las asignaciones
+        fr: Bénéfice hors dons, après répartition
+        pt-PT: Lucro sem donativos após atribuições
+        sv: Vinst exklusive donationer efter fördelning
+      profit_less_donations_before_allocations:
+        en: Profit less donations before allocations
+        de: Gewinn abzüglich Spenden vor Zuweisungen
+        es: Beneficio sin donaciones antes de las asignaciones
+        fr: Bénéfice hors dons, avant répartition
+        pt-PT: Lucro sem donativos antes das atribuições
+        sv: Vinst exklusive donationer före fördelning
+      remaining_to_be_paid:
+        en: Remaining to be paid
+        de: Noch zu zahlen
+        es: Pendiente de pago
+        fr: Reste à payer
+        pt-PT: Por pagar
+        sv: Återstår att betala
+      revenue_reported_by_dandelion:
+        en: Revenue reported by dandelion
+        de: Von Dandelion gemeldeter Umsatz
+        es: Ingresos según Dandelion
+        fr: Revenus déclarés par Dandelion
+        pt-PT: Receita indicada pelo Dandelion
+        sv: Intäkter enligt Dandelion
+      revenue_reported_by_stripe:
+        en: Revenue reported by stripe
+        de: Von Stripe gemeldeter Umsatz
+        es: Ingresos según Stripe
+        fr: Revenus déclarés par Stripe
+        pt-PT: Receita indicada pela Stripe
+        sv: Intäkter enligt Stripe
+      stripe_fees:
+        en: Stripe fees
+        de: Stripe-Gebühren
+        es: Comisiones de Stripe
+        fr: Frais Stripe
+        pt-PT: Taxas da Stripe
+        sv: Stripe-avgifter
+      tags:
+        en: Tags
+        de: Tags
+        es: Etiquetas
+        fr: Étiquettes
+        pt-PT: Etiquetas
+        sv: Taggar
+      ticket_revenue:
+        en: Ticket revenue
+        de: Ticketumsatz
+        es: Ingresos por entradas
+        fr: Revenus des billets
+        pt-PT: Receita de bilhetes
+        sv: Biljettintäkter
+      ticket_revenue_to_organisation:
+        en: Ticket revenue to organisation
+        de: Ticketumsatz an die Organisation
+        es: Ingresos por entradas para la organización
+        fr: Revenus des billets pour l'organisation
+        pt-PT: Receita de bilhetes para a organização
+        sv: Biljettintäkter till organisationen
+      ticket_revenue_to_revenue_sharer:
+        en: Ticket revenue to revenue sharer
+        de: Ticketumsatz an den Umsatzbeteiligten
+        es: Ingresos por entradas para quien comparte ingresos
+        fr: Revenus des billets pour le partenaire de partage des revenus
+        pt-PT: Receita de bilhetes para o parceiro de partilha de receitas
+        sv: Biljettintäkter till intäktsdelaren
+      tickets_sold:
+        en: Tickets sold
+        de: Verkaufte Tickets
+        es: Entradas vendidas
+        fr: Billets vendus
+        pt-PT: Bilhetes vendidos
+        sv: Sålda biljetter
+      views:
+        en: Views
+        de: Aufrufe
+        es: Visitas
+        fr: Vues
+        pt-PT: Visualizações
+        sv: Visningar
+      allocated_to_organiser:
+        en: Allocated to organiser
+        de: Dem Organisator zugewiesen
+        es: Asignado al organizador
+        fr: Réparti à l'organisateur
+        pt-PT: Atribuído ao organizador
+        sv: Tilldelat arrangören
+      remaining_to_organiser:
+        en: Remaining to organiser
+        de: Verbleibend für den Organisator
+        es: Pendiente para el organizador
+        fr: Reste à l'organisateur
+        pt-PT: Em falta para o organizador
+        sv: Återstår till arrangören
+      allocated_to_coordinator:
+        en: Allocated to coordinator
+        de: Dem Koordinator zugewiesen
+        es: Asignado al coordinador
+        fr: Réparti au coordinateur
+        pt-PT: Atribuído ao coordenador
+        sv: Tilldelat koordinatorn
+      remaining_to_coordinator:
+        en: Remaining to coordinator
+        de: Verbleibend für den Koordinator
+        es: Pendiente para el coordinador
+        fr: Reste au coordinateur
+        pt-PT: Em falta para o coordenador
+        sv: Återstår till koordinatorn
+      allocated_to_category_steward:
+        en: Allocated to category steward
+        de: Dem Kategorie-Verantwortlichen zugewiesen
+        es: Asignado al responsable de categoría
+        fr: Réparti au responsable de catégorie
+        pt-PT: Atribuído ao responsável de categoria
+        sv: Tilldelat kategoriansvarig
+      remaining_to_category_steward:
+        en: Remaining to category steward
+        de: Verbleibend für den Kategorie-Verantwortlichen
+        es: Pendiente para el responsable de categoría
+        fr: Reste au responsable de catégorie
+        pt-PT: Em falta para o responsável de categoria
+        sv: Återstår till kategoriansvarig
+      allocated_to_social_media:
+        en: Allocated to social media
+        de: Social Media zugewiesen
+        es: Asignado a redes sociales
+        fr: Réparti aux réseaux sociaux
+        pt-PT: Atribuído às redes sociais
+        sv: Tilldelat sociala medier
+      remaining_to_social_media:
+        en: Remaining to social media
+        de: Verbleibend für Social Media
+        es: Pendiente para redes sociales
+        fr: Reste aux réseaux sociaux
+        pt-PT: Em falta para as redes sociais
+        sv: Återstår till sociala medier
+    ical_starts:
+      en: '%{name} starts'
+      de: '%{name} beginnt'
+      es: 'Empieza %{name}'
+      fr: "%{name} commence"
+      pt-PT: '%{name} começa'
+      sv: '%{name} startar'
+    revenue_reported_by_dandelion:
+      en: Revenue reported by Dandelion
+      de: Von Dandelion gemeldeter Umsatz
+      es: Ingresos según Dandelion
+      fr: Revenus déclarés par Dandelion
+      pt-PT: Receitas reportadas pelo Dandelion
+      sv: Intäkter enligt Dandelion
+    revenue_reported_by_stripe:
+      en: Revenue reported by Stripe
+      de: Von Stripe gemeldeter Umsatz
+      es: Ingresos según Stripe
+      fr: Revenus déclarés par Stripe
+      pt-PT: Receitas reportadas pelo Stripe
+      sv: Intäkter enligt Stripe
+    profit_less_donations_before_allocations:
+      en: Profit less donations, before allocations
+      de: Gewinn abzüglich Spenden, vor Zuweisungen
+      es: Beneficio sin donaciones, antes de las asignaciones
+      fr: Bénéfice hors dons, avant répartition
+      pt-PT: Lucro sem donativos, antes das atribuições
+      sv: Vinst exklusive donationer, före fördelning
+    profit_less_donations_after_allocations:
+      en: Profit less donations, after allocations
+      de: Gewinn abzüglich Spenden, nach Zuweisungen
+      es: Beneficio sin donaciones, tras las asignaciones
+      fr: Bénéfice hors dons, après répartition
+      pt-PT: Lucro sem donativos, após as atribuições
+      sv: Vinst exklusive donationer, efter fördelning
+    profit_including_donations_after_allocations:
+      en: Profit including donations, after allocations
+      de: Gewinn einschließlich Spenden, nach Zuweisungen
+      es: Beneficio incluidas las donaciones, tras las asignaciones
+      fr: Bénéfice dons inclus, après répartition
+      pt-PT: Lucro com donativos, após as atribuições
+      sv: Vinst inklusive donationer, efter fördelning
+  helpers:
+    pagination_models:
+      charge:
+        en:
+          one: charge
+          other: charges
+        de:
+          one: Abbuchung
+          other: Abbuchungen
+        es:
+          one: cargo
+          other: cargos
+        fr:
+          one: paiement
+          other: paiements
+        pt-PT:
+          one: cobrança
+          other: cobranças
+        sv:
+          one: debitering
+          other: debiteringar
+      ticket:
+        en:
+          one: ticket
+          other: tickets
+        de:
+          one: Ticket
+          other: Tickets
+        es:
+          one: entrada
+          other: entradas
+        fr:
+          one: billet
+          other: billets
+        pt-PT:
+          one: bilhete
+          other: bilhetes
+        sv:
+          one: biljett
+          other: biljetter
+      person:
+        en:
+          one: person
+          other: people
+        de:
+          one: Person
+          other: Personen
+        es:
+          one: persona
+          other: personas
+        fr:
+          one: personne
+          other: personnes
+        pt-PT:
+          one: pessoa
+          other: pessoas
+        sv:
+          one: person
+          other: personer
+      donation:
+        en:
+          one: donation
+          other: donations
+        de:
+          one: Spende
+          other: Spenden
+        es:
+          one: donación
+          other: donaciones
+        fr:
+          one: don
+          other: dons
+        pt-PT:
+          one: donativo
+          other: donativos
+        sv:
+          one: donation
+          other: donationer
+      order:
+        en:
+          one: order
+          other: orders
+        de:
+          one: Bestellung
+          other: Bestellungen
+        es:
+          one: pedido
+          other: pedidos
+        fr:
+          one: commande
+          other: commandes
+        pt-PT:
+          one: encomenda
+          other: encomendas
+        sv:
+          one: beställning
+          other: beställningar
+      application:
+        en:
+          one: application
+          other: applications
+        de:
+          one: Bewerbung
+          other: Bewerbungen
+        es:
+          one: solicitud
+          other: solicitudes
+        fr:
+          one: candidature
+          other: candidatures
+        pt-PT:
+          one: candidatura
+          other: candidaturas
+        sv:
+          one: ansökan
+          other: ansökningar
+    pagination_none:
+      en: No %{things} found
+      de: Keine %{things} gefunden
+      es: No se han encontrado %{things}
+      fr: Aucun résultat (%{things})
+      pt-PT: Nenhum resultado em %{things}
+      sv: Inga %{things} hittades
+    pagination_one_html:
+      en: Displaying <b>1</b> %{thing}
+      de: Angezeigt wird <b>1</b> %{thing}
+      es: Mostrando <b>1</b> %{thing}
+      fr: Affichage de <b>1</b> %{thing}
+      pt-PT: A mostrar <b>1</b> %{thing}
+      sv: Visar <b>1</b> %{thing}
+    pagination_all_html:
+      en: Displaying <b>all %{total}</b> %{things}
+      de: Angezeigt werden <b>alle %{total}</b> %{things}
+      es: Mostrando <b>todos los %{total}</b> %{things}
+      fr: Affichage de <b>tous les %{total}</b> %{things}
+      pt-PT: A mostrar <b>todos os %{total}</b> %{things}
+      sv: Visar <b>alla %{total}</b> %{things}
+    pagination_page_html:
+      en: Displaying %{things} <b>%{from} - %{to}</b> of <b>%{total}</b> in total
+      de: Angezeigt werden %{things} <b>%{from} - %{to}</b> von insgesamt <b>%{total}</b>
+      es: Mostrando %{things} <b>%{from} - %{to}</b> de <b>%{total}</b> en total
+      fr: Affichage de %{things} <b>%{from} - %{to}</b> sur <b>%{total}</b> au total
+      pt-PT: A mostrar %{things} <b>%{from} - %{to}</b> de <b>%{total}</b> no total
+      sv: Visar %{things} <b>%{from} - %{to}</b> av totalt <b>%{total}</b>
+    not_attended:
+      en: You didn't attend that event!
+      de: Sie haben an dieser Veranstaltung nicht teilgenommen!
+      es: No asististe a ese evento
+      fr: Vous n'avez pas participé à cet événement !
+      pt-PT: Não participou nesse evento!
+      sv: Du deltog inte i det evenemanget!
+    already_left_feedback:
+      en: You've already left feedback on that event
+      de: Sie haben bereits Feedback zu dieser Veranstaltung hinterlassen
+      es: Ya has dejado tu opinión sobre ese evento
+      fr: Vous avez déjà laissé un avis sur cet événement
+      pt-PT: Já deixou feedback sobre esse evento
+      sv: Du har redan lämnat feedback på det evenemanget
+  markup_helpers:
+    show_transcript:
+      en: Show transcript
+      de: Transkript anzeigen
+      es: Mostrar transcripción
+      fr: Afficher la transcription
+      pt-PT: Mostrar transcrição
+      sv: Visa utskrift
+  sign_in:
+    link_invalid:
+      en: That sign in link isn't valid any longer. Please sign in again.
+      de: Dieser Anmeldelink ist nicht mehr gültig. Bitte melden Sie sich erneut an.
+      es: Ese enlace de inicio de sesión ya no es válido. Inicia sesión de nuevo.
+      fr: Ce lien de connexion n'est plus valide. Veuillez vous reconnecter.
+      pt-PT: Essa ligação de início de sessão já não é válida. Inicie sessão novamente.
+      sv: Den inloggningslänken är inte giltig längre. Logga in igen.
+    site_admin_no_link:
+      en: Site admins sign in with a password or a sign in code rather than a link in an email. Sign in to continue.
+      de: Website-Administratoren melden sich mit einem Passwort oder einem Anmeldecode an, nicht über einen Link in einer E-Mail. Melden Sie sich an, um fortzufahren.
+      es: Los administradores del sitio inician sesión con una contraseña o un código de inicio de sesión, no con un enlace enviado por correo. Inicia sesión para continuar.
+      fr: Les administrateurs du site se connectent avec un mot de passe ou un code de connexion plutôt qu'avec un lien envoyé par e-mail. Connectez-vous pour continuer.
+      pt-PT: Os administradores do site iniciam sessão com uma palavra-passe ou um código de início de sessão, e não com uma ligação num email. Inicie sessão para continuar.
+      sv: Webbplatsadministratörer loggar in med lösenord eller inloggningskod i stället för en länk i ett e-postmeddelande. Logga in för att fortsätta.
+    code_invalid:
+      en: That sign in code isn't valid any longer. Please request a new one.
+      de: Dieser Anmeldecode ist nicht mehr gültig. Bitte fordern Sie einen neuen an.
+      es: Ese código de inicio de sesión ya no es válido. Pide uno nuevo.
+      fr: Ce code de connexion n'est plus valide. Veuillez en demander un nouveau.
+      pt-PT: Esse código de início de sessão já não é válido. Peça um novo.
+      sv: Den inloggningskoden är inte giltig längre. Begär en ny.
+    signed_in_with_code:
+      en: Signed in with a sign in code
+      de: Mit einem Anmeldecode angemeldet
+      es: Has iniciado sesión con un código
+      fr: Connexion avec un code de connexion
+      pt-PT: Sessão iniciada com um código de início de sessão
+      sv: Du loggade in med en inloggningskod
+    signed_in_via_link:
+      en: Signed in via a link
+      de: Über einen Link angemeldet
+      es: Has iniciado sesión con un enlace
+      fr: Connexion via un lien
+      pt-PT: Sessão iniciada através de uma ligação
+      sv: Du loggade in via en länk
+    confirmed_elsewhere:
+      en: Your email address was confirmed. It was confirmed in a different browser from the one that set this account up, so we signed out other browsers and replaced its password, API key and calendar key.
+      de: Ihre E-Mail-Adresse wurde bestätigt. Die Bestätigung erfolgte in einem anderen Browser als dem, mit dem dieses Konto eingerichtet wurde. Deshalb haben wir andere Browser abgemeldet und das Passwort, den API-Schlüssel und den Kalenderschlüssel des Kontos ersetzt.
+      es: Se ha confirmado tu correo electrónico. Se confirmó desde un navegador distinto del que creó esta cuenta, así que hemos cerrado la sesión en los demás navegadores y hemos cambiado su contraseña, su clave de API y su clave de calendario.
+      fr: Votre adresse e-mail a été confirmée. Elle l'a été dans un autre navigateur que celui qui a servi à créer ce compte. Nous avons donc déconnecté les autres navigateurs et remplacé le mot de passe, la clé d'API et la clé d'agenda du compte.
+      pt-PT: O seu endereço de email foi confirmado. Foi confirmado num navegador diferente daquele que criou esta conta, por isso terminámos a sessão nos outros navegadores e substituímos a palavra-passe, a chave de API e a chave do calendário.
+      sv: Din e-postadress har bekräftats. Den bekräftades i en annan webbläsare än den som skapade kontot, så vi har loggat ut andra webbläsare och bytt ut kontots lösenord, API-nyckel och kalendernyckel.
+    confirmed_elsewhere_providers:
+      en:
+        one: Your email address was confirmed. It was confirmed in a different browser from the one that set this account up, so we signed out other browsers and replaced its password, API key and calendar key. %{providers} had been connected to this account before its email address was confirmed, so we disconnected it. If that was you, connect it again from your account settings.
+        other: Your email address was confirmed. It was confirmed in a different browser from the one that set this account up, so we signed out other browsers and replaced its password, API key and calendar key. %{providers} had been connected to this account before its email address was confirmed, so we disconnected them. If that was you, connect them again from your account settings.
+      de:
+        one: Ihre E-Mail-Adresse wurde bestätigt. Die Bestätigung erfolgte in einem anderen Browser als dem, mit dem dieses Konto eingerichtet wurde. Deshalb haben wir andere Browser abgemeldet und das Passwort, den API-Schlüssel und den Kalenderschlüssel des Kontos ersetzt. %{providers} war mit diesem Konto verbunden, bevor die E-Mail-Adresse bestätigt wurde, daher haben wir die Verbindung getrennt. Falls Sie das waren, verbinden Sie es erneut in Ihren Kontoeinstellungen.
+        other: Ihre E-Mail-Adresse wurde bestätigt. Die Bestätigung erfolgte in einem anderen Browser als dem, mit dem dieses Konto eingerichtet wurde. Deshalb haben wir andere Browser abgemeldet und das Passwort, den API-Schlüssel und den Kalenderschlüssel des Kontos ersetzt. %{providers} waren mit diesem Konto verbunden, bevor die E-Mail-Adresse bestätigt wurde, daher haben wir die Verbindungen getrennt. Falls Sie das waren, verbinden Sie sie erneut in Ihren Kontoeinstellungen.
+      es:
+        one: Se ha confirmado tu correo electrónico. Se confirmó desde un navegador distinto del que creó esta cuenta, así que hemos cerrado la sesión en los demás navegadores y hemos cambiado su contraseña, su clave de API y su clave de calendario. %{providers} estaba conectado a esta cuenta antes de confirmar su correo electrónico, así que lo hemos desconectado. Si fuiste tú, vuelve a conectarlo desde los ajustes de tu cuenta.
+        other: Se ha confirmado tu correo electrónico. Se confirmó desde un navegador distinto del que creó esta cuenta, así que hemos cerrado la sesión en los demás navegadores y hemos cambiado su contraseña, su clave de API y su clave de calendario. %{providers} estaban conectados a esta cuenta antes de confirmar su correo electrónico, así que los hemos desconectado. Si fuiste tú, vuelve a conectarlos desde los ajustes de tu cuenta.
+      fr:
+        one: Votre adresse e-mail a été confirmée. Elle l'a été dans un autre navigateur que celui qui a servi à créer ce compte. Nous avons donc déconnecté les autres navigateurs et remplacé le mot de passe, la clé d'API et la clé d'agenda du compte. %{providers} était connecté à ce compte avant la confirmation de l'adresse e-mail, nous l'avons donc déconnecté. Si c'était bien vous, reconnectez-le depuis les paramètres de votre compte.
+        other: Votre adresse e-mail a été confirmée. Elle l'a été dans un autre navigateur que celui qui a servi à créer ce compte. Nous avons donc déconnecté les autres navigateurs et remplacé le mot de passe, la clé d'API et la clé d'agenda du compte. %{providers} étaient connectés à ce compte avant la confirmation de l'adresse e-mail, nous les avons donc déconnectés. Si c'était bien vous, reconnectez-les depuis les paramètres de votre compte.
+      pt-PT:
+        one: O seu endereço de email foi confirmado. Foi confirmado num navegador diferente daquele que criou esta conta, por isso terminámos a sessão nos outros navegadores e substituímos a palavra-passe, a chave de API e a chave do calendário. %{providers} estava ligado a esta conta antes de o endereço de email ser confirmado, por isso desligámo-lo. Se foi você, ligue-o novamente nas definições da conta.
+        other: O seu endereço de email foi confirmado. Foi confirmado num navegador diferente daquele que criou esta conta, por isso terminámos a sessão nos outros navegadores e substituímos a palavra-passe, a chave de API e a chave do calendário. %{providers} estavam ligados a esta conta antes de o endereço de email ser confirmado, por isso desligámo-los. Se foi você, ligue-os novamente nas definições da conta.
+      sv:
+        one: Din e-postadress har bekräftats. Den bekräftades i en annan webbläsare än den som skapade kontot, så vi har loggat ut andra webbläsare och bytt ut kontots lösenord, API-nyckel och kalendernyckel. %{providers} hade kopplats till kontot innan e-postadressen bekräftades, så vi har kopplat bort den. Om det var du kan du koppla den igen från dina kontoinställningar.
+        other: Din e-postadress har bekräftats. Den bekräftades i en annan webbläsare än den som skapade kontot, så vi har loggat ut andra webbläsare och bytt ut kontots lösenord, API-nyckel och kalendernyckel. %{providers} hade kopplats till kontot innan e-postadressen bekräftades, så vi har kopplat bort dem. Om det var du kan du koppla dem igen från dina kontoinställningar.
+    code_emailed:
+      en: We've emailed you a sign in code to confirm it's you. %{notice}
+      de: Wir haben Ihnen einen Anmeldecode per E-Mail geschickt, um zu bestätigen, dass Sie es sind. %{notice}
+      es: Te hemos enviado por correo un código de inicio de sesión para confirmar que eres tú. %{notice}
+      fr: "Nous vous avons envoyé par e-mail un code de connexion pour confirmer votre identité. %{notice}"
+      pt-PT: Enviámos-lhe por email um código de início de sessão para confirmar a sua identidade. %{notice}
+      sv: Vi har mejlat dig en inloggningskod för att bekräfta att det är du. %{notice}
+  subgroups_helper:
+    csv_emailed:
+      en: You will receive the CSV via email shortly.
+      de: Sie erhalten die CSV-Datei in Kürze per E-Mail.
+      es: Recibirás el CSV por correo electrónico en breve.
+      fr: Vous recevrez bientôt le CSV par e-mail.
+      pt-PT: Receberá o CSV por email em breve.
+      sv: Du får CSV-filen via e-post inom kort.
+    followers_importing:
+      en: The followers will be added shortly. Refresh the page to check progress.
+      de: Die Follower werden in Kürze hinzugefügt. Laden Sie die Seite neu, um den Fortschritt zu prüfen.
+      es: Los seguidores se añadirán en breve. Actualiza la página para ver el progreso.
+      fr: Les abonnés seront ajoutés sous peu. Actualisez la page pour suivre la progression.
+      pt-PT: Os seguidores serão adicionados em breve. Atualize a página para ver o progresso.
+      sv: Följarna läggs till inom kort. Ladda om sidan för att se hur det går.
+    created:
+      en: The %{kind} was created.
+      de: '%{kind} wurde erstellt.'
+      es: '%{kind}: creado correctamente.'
+      fr: "Création réussie (%{kind})."
+      pt-PT: '%{kind}: criado com sucesso.'
+      sv: "%{kind} skapades."
+    saved:
+      en: The %{kind} was saved.
+      de: '%{kind} wurde gespeichert.'
+      es: '%{kind}: guardado correctamente.'
+      fr: "Enregistrement réussi (%{kind})."
+      pt-PT: '%{kind}: guardado com sucesso.'
+      sv: "%{kind} sparades."
+    error_saving:
+      en: There was an error saving the %{kind}
+      de: 'Beim Speichern von %{kind} ist ein Fehler aufgetreten'
+      es: 'Se ha producido un error al guardar: %{kind}'
+      fr: "Une erreur s'est produite lors de l'enregistrement (%{kind})"
+      pt-PT: Ocorreu um erro ao guardar (%{kind})
+      sv: Det gick inte att spara %{kind}
+    already_following:
+      en: That person is already following the %{kind}
+      de: Diese Person folgt %{kind} bereits
+      es: 'Esa persona ya sigue: %{kind}'
+      fr: "Cette personne suit déjà cet élément (%{kind})"
+      pt-PT: Essa pessoa já segue (%{kind})
+      sv: Den personen följer redan %{kind}
+    unsubscribed:
+      en: You were unsubscribed from %{name}.
+      de: Sie wurden von %{name} abgemeldet.
+      es: Te has dado de baja de %{name}.
+      fr: Vous avez été désabonné de %{name}.
+      pt-PT: A sua subscrição de %{name} foi cancelada.
+      sv: Du har avregistrerats från %{name}.
+  stripe_connect_helper:
+    link_expired:
+      en: That Stripe connection link has already been used or has expired. Please try connecting again.
+      de: Dieser Stripe-Verbindungslink wurde bereits verwendet oder ist abgelaufen. Bitte versuchen Sie erneut, die Verbindung herzustellen.
+      es: Ese enlace de conexión de Stripe ya se ha usado o ha caducado. Intenta conectar de nuevo.
+      fr: Ce lien de connexion Stripe a déjà été utilisé ou a expiré. Veuillez réessayer de vous connecter.
+      pt-PT: Essa ligação ao Stripe já foi utilizada ou expirou. Tente ligar novamente.
+      sv: Den Stripe-anslutningslänken har redan använts eller har gått ut. Försök ansluta igen.
+  stats_helper:
+    account_organisation_caches:
+      en: Account organisation caches
+      de: Organisations-Caches der Konten
+      es: Cachés de organizaciones de la cuenta
+      fr: Caches d'organisations des comptes
+      pt-PT: Caches de organizações da conta
+      sv: Kontons organisationscacher
+    account_organisation_caches_description:
+      en: Each account's organisation_ids_cache, organisation_ids_public_cache, subscribed_organisation_ids_cache and unsubscribed_organisation_ids_cache against its organisationships, and duplicate organisationships
+      de: Die organisation_ids_cache, organisation_ids_public_cache, subscribed_organisation_ids_cache und unsubscribed_organisation_ids_cache jedes Kontos im Vergleich zu seinen Organisationsmitgliedschaften sowie doppelte Organisationsmitgliedschaften
+      es: organisation_ids_cache, organisation_ids_public_cache, subscribed_organisation_ids_cache y unsubscribed_organisation_ids_cache de cada cuenta frente a sus organisationships, y organisationships duplicadas
+      fr: organisation_ids_cache, organisation_ids_public_cache, subscribed_organisation_ids_cache et unsubscribed_organisation_ids_cache de chaque compte comparés à ses adhésions aux organisations, et adhésions en double
+      pt-PT: Cada organisation_ids_cache, organisation_ids_public_cache, subscribed_organisation_ids_cache e unsubscribed_organisation_ids_cache da conta face às suas organisationships, e organisationships duplicadas
+      sv: Varje kontos organisation_ids_cache, organisation_ids_public_cache, subscribed_organisation_ids_cache och unsubscribed_organisation_ids_cache jämfört med dess organisationskopplingar, samt dubbla organisationskopplingar
+    event_co_hosts:
+      en: Event co-hosts
+      de: Mitgastgeber von Veranstaltungen
+      es: Coanfitriones del evento
+      fr: Co-hôtes des événements
+      pt-PT: Coanfitriões do evento
+      sv: Evenemangens medvärdar
+    event_co_hosts_description:
+      en: Each event's cohosts_ids_cache against its cohostships
+      de: Die cohosts_ids_cache jeder Veranstaltung im Vergleich zu ihren Mitgastgeberschaften
+      es: cohosts_ids_cache de cada evento frente a sus cohostships
+      fr: cohosts_ids_cache de chaque événement comparé à ses co-hôtes
+      pt-PT: A cohosts_ids_cache de cada evento face às suas cohostships
+      sv: Varje evenemangs cohosts_ids_cache jämfört med dess medvärdskap
+    event_hosts:
+      en: Event hosts
+      de: Gastgeber von Veranstaltungen
+      es: Anfitriones del evento
+      fr: Hôtes des événements
+      pt-PT: Anfitriões do evento
+      sv: Evenemangens värdar
+    event_hosts_description:
+      en: Each event's hosts_ids_cache against its organisation and cohosts_ids_cache
+      de: Die hosts_ids_cache jeder Veranstaltung im Vergleich zu ihrer Organisation und cohosts_ids_cache
+      es: hosts_ids_cache de cada evento frente a su organización y a cohosts_ids_cache
+      fr: hosts_ids_cache de chaque événement comparé à son organisation et à cohosts_ids_cache
+      pt-PT: A hosts_ids_cache de cada evento face à sua organização e à cohosts_ids_cache
+      sv: Varje evenemangs hosts_ids_cache jämfört med dess organisation och cohosts_ids_cache
+    hinted_by_code:
+      en: Hinted by code
+      de: Per Code mit Hint versehen
+      es: Indicado por el código
+      fr: Indiqué par le code
+      pt-PT: Indicado pelo código
+      sv: Angivet i koden
+    beside_filtered_index:
+      en: Beside a filtered index
+      de: Neben einem gefilterten Index
+      es: Junto a un índice filtrado
+      fr: À côté d'un index filtré
+      pt-PT: Ao lado de um índice filtrado
+      sv: Bredvid ett filtrerat index
+    ttl_at_field_value:
+      en: at field value
+      de: beim Feldwert
+      es: en el valor del campo
+      fr: à la valeur du champ
+      pt-PT: no valor do campo
+      sv: vid fältets värde
+    ttl_hours:
+      en:
+        one: '%{count} hour'
+        other: '%{count} hours'
+      de:
+        one: '%{count} Stunde'
+        other: '%{count} Stunden'
+      es:
+        one: '%{count} hora'
+        other: '%{count} horas'
+      fr:
+        one: "%{count} heure"
+        other: "%{count} heures"
+      pt-PT:
+        one: '%{count} hora'
+        other: '%{count} horas'
+      sv:
+        one: '%{count} timme'
+        other: '%{count} timmar'
+    ttl_days:
+      en:
+        one: '%{count} day'
+        other: '%{count} days'
+      de:
+        one: '%{count} Tag'
+        other: '%{count} Tage'
+      es:
+        one: '%{count} día'
+        other: '%{count} días'
+      fr:
+        one: "%{count} jour"
+        other: "%{count} jours"
+      pt-PT:
+        one: '%{count} dia'
+        other: '%{count} dias'
+      sv:
+        one: '%{count} dag'
+        other: '%{count} dagar'
+    ttl_months:
+      en:
+        one: '%{count} month (~%{days} days)'
+        other: '%{count} months (~%{days} days)'
+      de:
+        one: '%{count} Monat (~%{days} Tage)'
+        other: '%{count} Monate (~%{days} Tage)'
+      es:
+        one: '%{count} mes (~%{days} días)'
+        other: '%{count} meses (~%{days} días)'
+      fr:
+        one: "%{count} mois (~%{days} jours)"
+        other: "%{count} mois (~%{days} jours)"
+      pt-PT:
+        one: '%{count} mês (~%{days} dias)'
+        other: '%{count} meses (~%{days} dias)'
+      sv:
+        one: '%{count} månad (~%{days} dagar)'
+        other: '%{count} månader (~%{days} dagar)'
+    short_minutes:
+      en: '%{count}m'
+      de: '%{count} Min.'
+      es: '%{count} min'
+      fr: "%{count} min"
+      pt-PT: '%{count}m'
+      sv: '%{count} min'
+    short_hours:
+      en: '%{count}h'
+      de: '%{count} Std.'
+      es: '%{count} h'
+      fr: "%{count} h"
+      pt-PT: '%{count}h'
+      sv: '%{count} h'
+    short_days:
+      en: '%{count}d'
+      de: '%{count} T.'
+      es: '%{count} d'
+      fr: "%{count} j"
+      pt-PT: '%{count}d'
+      sv: '%{count} d'
+    short_years:
+      en: '%{count}y'
+      de: '%{count} J.'
+      es: '%{count} a'
+      fr: "%{count} a"
+      pt-PT: '%{count}a'
+      sv: '%{count} år'
+    duration_ms:
+      en: '%{value} ms'
+      de: '%{value} ms'
+      es: '%{value} ms'
+      fr: "%{value} ms"
+      pt-PT: '%{value} ms'
+      sv: '%{value} ms'
+    duration_s:
+      en: '%{value} s'
+      de: '%{value} s'
+      es: '%{value} s'
+      fr: "%{value} s"
+      pt-PT: '%{value} s'
+      sv: '%{value} s'
+    duration_min:
+      en: '%{value} min'
+      de: '%{value} Min.'
+      es: '%{value} min'
+      fr: "%{value} min"
+      pt-PT: '%{value} min'
+      sv: '%{value} min'
+    duration_h:
+      en: '%{value} h'
+      de: '%{value} Std.'
+      es: '%{value} h'
+      fr: "%{value} h"
+      pt-PT: '%{value} h'
+      sv: '%{value} h'
+    ruby_info:
+      en: The Ruby running the app
+      de: Das Ruby, in dem die App läuft
+      es: El Ruby con el que se ejecuta la app
+      fr: La version de Ruby qui exécute l'application
+      pt-PT: O Ruby em que a aplicação está a correr
+      sv: Den Ruby-version som kör appen
+  date_helpers:
+    starts:
+      en: Starts %{date}
+      de: Beginnt %{date}
+      es: Empieza el %{date}
+      fr: Début le %{date}
+      pt-PT: Começa %{date}
+      sv: Startar %{date}

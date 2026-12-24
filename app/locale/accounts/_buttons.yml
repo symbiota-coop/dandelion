@@ -1,0 +1,16 @@
+accounts:
+  _buttons:
+    view_full_profile:
+      en: View full profile
+      de: Vollständiges Profil ansehen
+      es: Ver perfil completo
+      fr: Voir le profil complet
+      pt-PT: Ver perfil completo
+      sv: Visa hela profilen
+    message:
+      en: Message
+      de: Nachricht
+      es: Mensaje
+      fr: Message
+      pt-PT: Mensagem
+      sv: Meddelande

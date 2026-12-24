@@ -68,7 +68,7 @@ Check out the video below, which does assume you have a [Stripe](https://stripe.
 
 It can also work to use both: you can sell tickets to an Event, and choose to automatically add anyone that buys a ticket to one of your Gatherings. <!-- claim: ticket-buyers-join-gathering -->
 
-As the gathering's admins can see its members' email addresses, linking an event to a gathering is only for admins of the gathering who can also see the event's attendee emails: admins and event managers of the event's organisation or a cohost, or any event admin once **Allow all event admins to view attendee emails** is on. <!-- claim: link-gathering-email-viewers --> Ticket buyers added this way don't follow the gathering's other members, so joining doesn't show them their 'People I follow' details. <!-- claim: ticket-buyers-dont-follow-members -->
+As the gathering's admins can see its members' email addresses, linking an event to a gathering is only for admins of the gathering who can also see the event's attendee emails: admins and event managers of the event's organisation or a cohost, or any event admin once **Allow all event admins to view attendee emails** is on. <!-- claim: link-gathering-email-viewers --> Ticket buyers added this way don't follow the gathering's other members, and the members don't follow them, so joining shows neither the other's 'People I follow' details. <!-- claim: ticket-buyers-dont-follow-members -->
 
 ## Gathering access
 
@@ -80,7 +80,11 @@ Filters on the members list combine: only members matching all of them are shown
 
 A gathering always keeps at least one admin: its only admin can't leave the gathering, be unadmined or be removed until someone else has been made an admin. <!-- claim: only-admin-stays --> Nor can they delete their account while they're the only admin of any gathering: they'll need to make someone else an admin of it, or delete it, first. <!-- claim: only-admin-keeps-account --> Two admins leaving, unadmining or removing each other at the same time can't both go. <!-- claim: admins-going-at-once -->
 
-Being in a gathering doesn't share your phone number, dietary requirements or location beyond what your profile's privacy settings already show. <!-- claim: nothing-shared-by-joining --> Each member chooses, under **What you share** beside the gathering's page, whether to share their phone number, dietary requirements and location with the gathering's admins or with everyone in it, and only they can change it. <!-- claim: members-choose-sharing --> A rota's CSV shows a member's phone number, the dietary requirements view their dietary requirements, and the members map their area, to those they share it with or whom their profile shows it to. <!-- claim: sharing-applies --> Until they've chosen, the gathering's page asks them to. <!-- claim: sharing-asked -->
+Being in a gathering doesn't share your phone number, dietary requirements or location beyond what your profile's privacy settings already show. <!-- claim: nothing-shared-by-joining -->
+
+By default your profile shows your email, phone number and location to the people you follow, and members who were let in to a gathering follow each other automatically, so they can see each other's. Someone is let in when the gathering's members or an admin accept their application, or when another member adds them, though then they follow no one themselves unless they had applied. <!-- claim: let-in-members-follow --> Anyone who joins with the link, by buying a ticket or by applying where the magic number is 0 follows no one and is followed by no one, so joining that way shows no one's. <!-- claim: open-joiners-dont-follow -->
+
+Each member chooses, under **What you share** beside the gathering's page, whether to share their phone number, dietary requirements and location with the gathering's admins or with everyone in it, and only they can change it. <!-- claim: members-choose-sharing --> A rota's CSV shows a member's phone number, the dietary requirements view their dietary requirements, and the members map their area, to those they share it with or whom their profile shows it to. <!-- claim: sharing-applies --> Until they've chosen, the gathering's page asks them to. <!-- claim: sharing-asked -->
 
 ## Applications
 

@@ -7,10 +7,10 @@
         </td>
         <td>
           <% if defined?(account) %>
-            <% when_parts = event.when_details(account.try(:time_zone), with_zone: true).split(', ') %>
-            <%= when_parts[0] %>
+            <% when_date, when_times = event.when_details_parts(account&.time_zone, with_zone: true) %>
+            <%= when_date %>
             <div class="text-body-secondary" style="font-size: 90%;">
-              <%= when_parts[1..].join(', ') %>
+              <%= when_times %>
             </div>
           <% else %>
             %recipient.when_parts_0%

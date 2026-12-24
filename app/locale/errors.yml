@@ -1,0 +1,204 @@
+# Validation messages that errors.add(:field, :name) gives: errors.messages.<name> for any model, or
+# mongoid.errors.models.<model>.<name> for one (ActiveModel looks there first), rather than a key per message
+# A language whose words agree with the field (gender, number) can say it for one: errors.attributes.<field>.<name>,
+# or mongoid.errors.models.<model>.attributes.<field>.<name>
+errors:
+  messages:
+    before_start_time:
+      en: must be after the start time
+      de: muss nach der Startzeit liegen
+      es: debe ser posterior a la hora de inicio
+      fr: doit être postérieure à l'heure de début
+      pt-PT: tem de ser posterior à hora de início
+      sv: måste vara efter starttiden
+    full:
+      en: is full
+      de: ist voll
+      es: está lleno
+      fr: est complet
+      pt-PT: está cheio
+      sv: är full
+    hex_color:
+      en: 'must be a valid hex color (e.g. #ABCDEF)'
+      de: 'muss eine gültige Hex-Farbe sein (z. B. #ABCDEF)'
+      es: 'debe ser un color hexadecimal válido (p. ej. #ABCDEF)'
+      fr: 'doit être une couleur hexadécimale valide (par ex. #ABCDEF)'
+      pt-PT: 'tem de ser uma cor hexadecimal válida (p. ex. #ABCDEF)'
+      sv: 'måste vara en giltig hex-färg (t.ex. #ABCDEF)'
+    image_format:
+      en: must be a %{formats} image
+      de: muss ein Bild im Format %{formats} sein
+      es: debe ser una imagen %{formats}
+      fr: doit être une image %{formats}
+      pt-PT: deve ser uma imagem %{formats}
+      sv: måste vara en %{formats}-bild
+    image_not_landscape:
+      en: must be more wide than high
+      de: muss breiter als hoch sein
+      es: debe ser más ancha que alta
+      fr: doit être plus large que haute
+      pt-PT: deve ser mais larga do que alta
+      sv: måste vara bredare än den är hög
+    image_too_large:
+      en: must be smaller than 20 MB
+      de: muss kleiner als 20 MB sein
+      es: debe pesar menos de 20 MB
+      fr: doit faire moins de 20 Mo
+      pt-PT: deve ter menos de 20 MB
+      sv: måste vara mindre än 20 MB
+    image_too_narrow:
+      en: must be at least 992px wide
+      de: muss mindestens 992 px breit sein
+      es: debe tener al menos 992 px de ancho
+      fr: doit faire au moins 992 px de large
+      pt-PT: deve ter pelo menos 992px de largura
+      sv: måste vara minst 992 px bred
+    image_unsupported:
+      en: is not supported or corrupted
+      de: wird nicht unterstützt oder ist beschädigt
+      es: no es compatible o está dañada
+      fr: n'est pas prise en charge ou est corrompue
+      pt-PT: não é suportada ou está corrompida
+      sv: stöds inte eller är skadad
+    negative:
+      en: cannot be negative
+      de: darf nicht negativ sein
+      es: no puede ser negativo
+      fr: ne peut pas être négatif
+      pt-PT: não pode ser negativo
+      sv: får inte vara negativt
+    not_an_image:
+      en: must be an image
+      de: muss ein Bild sein
+      es: debe ser una imagen
+      fr: doit être une image
+      pt-PT: deve ser uma imagem
+      sv: måste vara en bild
+    not_positive:
+      en: must be positive
+      de: muss positiv sein
+      es: debe ser positivo
+      fr: doit être positif
+      pt-PT: tem de ser positivo
+      sv: måste vara positivt
+    required_with_stripe_pk:
+      en: must be present if Stripe public key is present
+      de: muss angegeben sein, wenn der öffentliche Stripe-Schlüssel angegeben ist
+      es: debe indicarse si se indica la clave pública de Stripe
+      fr: doit être renseignée si la clé publique Stripe est renseignée
+      pt-PT: tem de estar preenchida se a chave pública do Stripe estiver preenchida
+      sv: måste anges om Stripe-publik nyckel är angiven
+    tax_rate_id:
+      en: must start with txr_
+      de: muss mit txr_ beginnen
+      es: debe empezar por txr_
+      fr: doit commencer par txr_
+      pt-PT: tem de começar por txr_
+      sv: måste börja med txr_
+    unchangeable:
+      en: cannot be changed
+      de: kann nicht geändert werden
+      es: no se puede cambiar
+      fr: ne peut pas être modifié
+      pt-PT: não pode ser alterado
+      sv: kan inte ändras
+  attributes:
+    option:
+      full:
+        es: está llena
+        fr: est complète
+        pt-PT: está cheia
+    date_of_birth:
+      invalid:
+        es: no es válida
+        pt-PT: é inválida
+    url:
+      invalid:
+        es: no es válida
+        sv: är ogiltig
+    organisation:
+      unchangeable:
+        fr: ne peut pas être modifiée
+    capacity:
+      greater_than:
+        fr: doit être supérieure à %{count}
+    event_image_required_width:
+      greater_than:
+        fr: doit être supérieure à %{count}
+    event_image_required_height:
+      greater_than:
+        fr: doit être supérieure à %{count}
+    to_option:
+      invalid:
+        pt-PT: é inválida
+    percentage_discount:
+      not_positive:
+        sv: måste vara positiv
+mongoid:
+  errors:
+    models:
+      event:
+        has_orders:
+          en: cannot be changed as the event has orders
+          de: kann nicht geändert werden, da die Veranstaltung Bestellungen hat
+          es: no se puede cambiar porque el evento tiene pedidos
+          fr: ne peut pas être modifié car l'événement a des commandes
+          pt-PT: não pode ser alterado porque o evento tem encomendas
+          sv: kan inte ändras eftersom evenemanget har beställningar
+        locked_setting:
+          en: "- you cannot change this setting"
+          de: "– Sie können diese Einstellung nicht ändern"
+          es: "- no puedes cambiar este ajuste"
+          fr: "- vous ne pouvez pas modifier ce paramètre"
+          pt-PT: "- não pode alterar esta definição"
+          sv: "– du kan inte ändra den här inställningen"
+        other_organisation:
+          en: must belong to this organisation
+          de: muss zu dieser Organisation gehören
+          es: debe pertenecer a esta organización
+          fr: doit appartenir à cette organisation
+          pt-PT: tem de pertencer a esta organização
+          sv: måste tillhöra den här organisationen
+        attributes:
+          revenue_share_to_revenue_sharer:
+            has_orders:
+              fr: ne peut pas être modifiée car l'événement a des commandes
+      organisation:
+        gocardless_webhook_secret_required:
+          en: requires GoCardless webhook secret
+          de: erfordert das GoCardless-Webhook-Secret
+          es: requiere el secreto del webhook de GoCardless
+          fr: nécessite le secret de webhook GoCardless
+          pt-PT: requer o segredo do webhook do GoCardless
+          sv: kräver GoCardless-webhookhemlighet
+        mailgun_incomplete:
+          en: must be provided if other Mailgun details have been provided
+          de: muss angegeben sein, wenn andere Mailgun-Angaben gemacht wurden
+          es: debe indicarse si se han indicado otros datos de Mailgun
+          fr: doit être renseignée si d'autres informations Mailgun ont été renseignées
+          pt-PT: tem de ser indicada se os outros dados do Mailgun tiverem sido indicados
+          sv: måste anges om andra Mailgun-uppgifter har angetts
+        attributes:
+          gocardless_instalments:
+            gocardless_webhook_secret_required:
+              fr: nécessitent le secret de webhook GoCardless
+          mailgun_domain:
+            mailgun_incomplete:
+              fr: doit être renseigné si d'autres informations Mailgun ont été renseignées
+              pt-PT: tem de ser indicado se os outros dados do Mailgun tiverem sido indicados
+      private_session:
+        range_order:
+          en: must go from the lower to the higher number
+          de: muss von der niedrigeren zur höheren Zahl gehen
+          es: debe ir del número menor al mayor
+          fr: doit aller du nombre le plus bas au plus haut
+          pt-PT: tem de ir do número mais baixo para o mais alto
+          sv: måste gå från det lägre till det högre talet
+      tactivity:
+        other_timetable:
+          en: must belong to the same timetable
+          de: muss zum selben Programm gehören
+          es: debe pertenecer al mismo programa
+          fr: doit appartenir au même programme
+          pt-PT: tem de pertencer ao mesmo horário
+          sv: måste tillhöra samma schema

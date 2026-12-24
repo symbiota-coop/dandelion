@@ -1,4 +1,0 @@
-sv:
-  emails:
-    accepted:
-      body_html: Du har blivit godkänd till aktiviteten %{activity} och kan nu <a href="%{url}">boka biljetter till evenemang inom %{activity}</a>.

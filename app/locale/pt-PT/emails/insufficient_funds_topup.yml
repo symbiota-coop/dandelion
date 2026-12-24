@@ -1,6 +1,0 @@
-pt-PT:
-  emails:
-    insufficient_funds_topup:
-      declined: Tentámos repor automaticamente a contribuição para %{organisation} com o seu cartão guardado, mas o pagamento foi recusado por falta de fundos no cartão.
-      retry_html: Voltaremos a tentar amanhã, caso se trate de um problema temporário. Também pode <a href="%{url}">visitar a sua página de contribuição</a> para atualizar o método de pagamento.
-      thanks: Obrigado por apoiar o Dandelion!

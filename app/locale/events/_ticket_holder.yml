@@ -1,0 +1,16 @@
+events:
+  _ticket_holder:
+    ordered_for:
+      en: ordered for
+      de: bestellt für
+      es: pedido para
+      fr: commandé pour
+      pt-PT: encomendado para
+      sv: beställd för
+    deleted_account:
+      en: (deleted account)
+      de: (gelöschtes Konto)
+      es: (cuenta eliminada)
+      fr: (compte supprimé)
+      pt-PT: (conta eliminada)
+      sv: (borttaget konto)

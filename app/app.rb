@@ -83,7 +83,7 @@ module Dandelion
         sign_in_via_api_key
       end
       set_locale
-      PageView.create(request: request) if !request.head? && File.extname(request.path).blank? && !request.xhr? && !request.is_crawler? && !request.path.match?(%r{\A/z(/|\.|\z)})
+      PageView.create!(request: request) if !request.head? && File.extname(request.path).blank? && !request.xhr? && !request.is_crawler? && !request.path.match?(%r{\A/z(/|\.|\z)})
       @adjectives = t('controllers.app.adjectives')
       @og_desc = t('controllers.app.og_desc', adjectives: @adjectives.join(' · '))
       @og_image = "#{ENV['BASE_URI']}/images/link.png"
@@ -159,6 +159,8 @@ module Dandelion
           notifications = current_account.network_notifications.includes(:circle, :notifiable).order('created_at desc').paginate(page: params[:page])
           partial :newsfeed, locals: { notifications: notifications, include_circle_name: true }
         else
+          # The homepage's newsfeed lists the notifications, so visiting it counts as viewing them
+          current_account.checked_notifications!
           @body_class = 'canvas'
           erb :home_signed_in
         end
@@ -190,8 +192,7 @@ module Dandelion
 
     post '/checked_notifications' do
       sign_in_required!
-      Fragment.in_every_locale("/notifications?account_id=#{current_account.id}").destroy_all
-      current_account.set(last_checked_notifications: Time.now)
+      current_account.checked_notifications!
       200
     end
 
@@ -246,10 +247,11 @@ module Dandelion
       { text: text.strip }.to_json
     end
 
+    # Whom an @ in a comment box suggests (comments.js): the people you follow and the other members of your gatherings
     get '/network', provides: :json do
       sign_in_required!
       if (@q = params[:q])
-        @accounts = current_account.network
+        @accounts = Account.and(:id.in => current_account.network_ids | current_account.fellow_member_ids)
         @accounts = @accounts.and(:id.in => Account.search(@q, @accounts).pluck(:id))
         @accounts.map do |account|
           { key: account.name, value: account.username, image: account.image_thumb_or_gravatar_url, avatar_class: account.avatar_class }
@@ -290,8 +292,7 @@ module Dandelion
       upload = current_account.uploads.new(file: params[:upload])
       # image? reads the header with libvips, so only on the bytes of an image it may read (ImageSignature)
       halt 422, { error: { message: t('controllers.app.upload_images_only') } }.to_json unless upload.file && ImageSignature.allowed?(upload.file) && upload.file.image?
-      upload.save
-      halt 422, { error: { message: t('controllers.app.upload_failed') } }.to_json unless upload.persisted?
+      halt 422, { error: { message: t('controllers.app.upload_failed') } }.to_json unless upload.save
       { default: upload.file.url }.to_json
     end
 
@@ -420,24 +421,6 @@ module Dandelion
         perform_full_search(@q, model_class)
         erb :search
       end
-    end
-
-    # /search's precise search options: the words split among the listing's search fields ('yoga in devon' as yoga,
-    # near Devon) by SearchQuerySplitter, which costs an OpenRouter request for each new search, within a cap (SiteLimit).
-    # Where they can't be split, the listing searches all the words
-    post '/search/precise' do
-      type = params[:type]
-      q = params[:q]
-      halt 400 unless SearchQuerySplitter::FIELDS.key?(type) && q.is_a?(String) && q.strip.present? && q.length <= 200
-
-      redirect precise_search_url(type, split_search(q, type) || { 'q' => q })
-    end
-
-    # The same link opened in a new tab, which a browser asks for with a GET: all the words, as a GET doesn't ask the AI
-    get '/search/precise' do
-      halt 400 unless SearchQuerySplitter::FIELDS.key?(params[:type]) && params[:q].is_a?(String)
-
-      redirect precise_search_url(params[:type], { 'q' => params[:q] })
     end
 
     %w[get post delete].each do |method|

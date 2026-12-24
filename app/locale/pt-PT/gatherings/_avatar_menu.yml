@@ -1,6 +1,0 @@
-pt-PT:
-  gatherings:
-    _avatar_menu:
-      aria_edit: "%{name}: editar"
-      aria_edit_or_remove: "%{name}: editar ou remover"
-      remove_confirm: Remover?

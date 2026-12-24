@@ -1,5 +1,0 @@
-es:
-  budget:
-    build:
-      back: presupuesto
-      list_an_expense: Añadir un gasto

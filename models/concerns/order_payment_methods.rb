@@ -88,7 +88,7 @@ module OrderPaymentMethods
       )
       true
     rescue GoCardlessPro::InvalidStateError => e
-      return true if e.try(:idempotent_creation_conflict?)
+      return true if e.idempotent_creation_conflict?
       return false if e.message.to_s.include?('cancelled')
 
       raise

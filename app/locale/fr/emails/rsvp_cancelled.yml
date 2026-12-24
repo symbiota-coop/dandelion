@@ -1,7 +1,0 @@
-fr:
-  emails:
-    rsvp_cancelled:
-      logo_alt: Dandelion
-      cancelled_html: Votre réponse pour <a href="%{url}">%{event}</a> a été annulée.
-      mistake: Si c'était une erreur, vous pouvez répondre à nouveau depuis la page de l'événement.
-      view_event: Voir l'événement

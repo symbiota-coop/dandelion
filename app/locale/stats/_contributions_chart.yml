@@ -1,0 +1,30 @@
+stats:
+  _contributions_chart:
+    projected_remainder:
+      en: Projected remainder
+      de: Voraussichtlicher Rest
+      es: Resto previsto
+      fr: Reste projeté
+      pt-PT: Restante projetado
+      sv: Beräknat återstående
+    monthly_total:
+      en: Monthly total
+      de: Monatssumme
+      es: Total mensual
+      fr: Total mensuel
+      pt-PT: Total mensal
+      sv: Månadstotal
+    projected_total:
+      en: Projected total
+      de: Voraussichtliche Summe
+      es: Total previsto
+      fr: Total projeté
+      pt-PT: Total projetado
+      sv: Beräknad total
+    three_month_average:
+      en: 3-month average
+      de: 3-Monats-Durchschnitt
+      es: Media de 3 meses
+      fr: Moyenne sur 3 mois
+      pt-PT: Média de 3 meses
+      sv: Tremånadersmedelvärde

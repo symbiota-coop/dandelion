@@ -1,7 +1,0 @@
-es:
-  events:
-    event_feedbacks:
-      from_ratings:
-        one: "/5 de %{count} valoración"
-        other: "/5 de %{count} valoraciones"
-      ai_generated: Generado con IA ✨

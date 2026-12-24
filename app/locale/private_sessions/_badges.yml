@@ -1,0 +1,49 @@
+private_sessions:
+  _badges:
+    secret:
+      en: Secret
+      de: Geheim
+      es: Secreta
+      fr: Secrète
+      pt-PT: Secreta
+      sv: Hemlig
+    location_and_online:
+      en: "%{location} & Online"
+      de: "%{location} & online"
+      es: "%{location} y en línea"
+      fr: "%{location} et en ligne"
+      pt-PT: "%{location} e online"
+      sv: "%{location} och online"
+    in_person_and_online:
+      en: In person & Online
+      de: Vor Ort & online
+      es: Presencial y en línea
+      fr: En personne et en ligne
+      pt-PT: Presencial e online
+      sv: På plats och online
+    online:
+      en: Online
+      de: Online
+      es: En línea
+      fr: En ligne
+      pt-PT: Online
+      sv: Online
+    vouched_by:
+      en:
+        one: Vouched for by %{count} person
+        other: Vouched for by %{count} people
+      de:
+        one: Empfohlen von %{count} Person
+        other: Empfohlen von %{count} Personen
+      es:
+        one: Recomendada por %{count} persona
+        other: Recomendada por %{count} personas
+      fr:
+        one: Recommandée par %{count} personne
+        other: Recommandée par %{count} personnes
+      pt-PT:
+        one: Recomendada por %{count} pessoa
+        other: Recomendada por %{count} pessoas
+      sv:
+        one: Rekommenderas av %{count} person
+        other: Rekommenderas av %{count} personer

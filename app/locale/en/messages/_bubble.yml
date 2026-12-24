@@ -1,4 +1,0 @@
-en:
-  messages:
-    _bubble:
-      read_html: <b>Read</b> %{time}

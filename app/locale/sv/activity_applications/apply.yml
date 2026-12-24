@@ -1,8 +1,0 @@
-sv:
-  activity_applications:
-    apply:
-      preview: Förhandsvisning av ansökningsformuläret (du är redan medlem i %{activity})
-      thanks_html: Tack för din ansökan till <a href="%{path}">%{name}</a>
-      get_back: Vi återkommer så snart vi kan!
-      title_html: Ansök till <a href="%{path}">%{name}</a>
-      apply: Ansök

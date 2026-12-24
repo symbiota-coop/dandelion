@@ -1,0 +1,23 @@
+docs:
+  _question:
+    thanks:
+      en: Thanks for your message. We'll get back to you as soon as possible.
+      de: Vielen Dank für Ihre Nachricht. Wir melden uns so bald wie möglich bei Ihnen.
+      es: Gracias por tu mensaje. Te responderemos lo antes posible.
+      fr: Merci pour votre message. Nous vous répondrons dès que possible.
+      pt-PT: Obrigado pela sua mensagem. Responderemos o mais depressa possível.
+      sv: Tack för ditt meddelande. Vi återkommer så snart vi kan.
+    help:
+      en: How can we help?
+      de: Wie können wir helfen?
+      es: ¿En qué podemos ayudarte?
+      fr: Comment pouvons-nous vous aider ?
+      pt-PT: Como podemos ajudar?
+      sv: Hur kan vi hjälpa dig?
+    send:
+      en: Send
+      de: Senden
+      es: Enviar
+      fr: Envoyer
+      pt-PT: Enviar
+      sv: Skicka

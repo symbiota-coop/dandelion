@@ -1,7 +1,0 @@
-de:
-  private_sessions:
-    _vouches:
-      vouches: Empfehlungen
-      none: Bisher hat niemand dieses Angebot empfohlen
-      vouch_for_this_service: Dieses Angebot empfehlen
-      vouch: Empfehlen

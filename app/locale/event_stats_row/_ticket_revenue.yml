@@ -1,0 +1,30 @@
+event_stats_row:
+  _ticket_revenue:
+    reported_by_dandelion:
+      en: Reported by Dandelion
+      de: Gemeldet von Dandelion
+      es: Según Dandelion
+      fr: Selon Dandelion
+      pt-PT: Segundo o Dandelion
+      sv: Rapporterat av Dandelion
+    reported_by_stripe:
+      en: Reported by Stripe
+      de: Gemeldet von Stripe
+      es: Según Stripe
+      fr: Selon Stripe
+      pt-PT: Segundo o Stripe
+      sv: Rapporterat av Stripe
+    credit_applied:
+      en: "%{amount} credit applied"
+      de: "%{amount} Guthaben angewendet"
+      es: "%{amount} de crédito aplicado"
+      fr: "%{amount} de crédit appliqué"
+      pt-PT: "%{amount} de crédito aplicado"
+      sv: "%{amount} tillgodohavande använt"
+    discounts:
+      en: "%{amount} discounts"
+      de: "%{amount} Rabatte"
+      es: "%{amount} en descuentos"
+      fr: "%{amount} de réductions"
+      pt-PT: "%{amount} de descontos"
+      sv: "%{amount} rabatter"

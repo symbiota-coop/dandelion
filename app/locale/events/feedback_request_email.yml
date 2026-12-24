@@ -1,0 +1,9 @@
+events:
+  feedback_request_email:
+    preview_title:
+      en: Feedback request email preview
+      de: Vorschau der Feedback-Anfrage-E-Mail
+      es: Vista previa del email de solicitud de opiniones
+      fr: Aperçu de l'e-mail de demande d'avis
+      pt-PT: Pré-visualização do email de pedido de feedback
+      sv: Förhandsgranskning av mejlet med feedbackförfrågan

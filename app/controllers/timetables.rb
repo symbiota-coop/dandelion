@@ -86,7 +86,8 @@ Dandelion::App.controller do
     @timetable = @gathering.timetables.find(params[:timetable_id]) || not_found
     @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
-    Space.create(name: params[:name], timetable: @timetable)
+    space = Space.new(name: params[:name], timetable: @timetable)
+    halt 422, space.errors.full_messages.to_sentence unless space.save
     200
   end
 
@@ -116,7 +117,8 @@ Dandelion::App.controller do
     @timetable = @gathering.timetables.find(params[:timetable_id]) || not_found
     @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
-    Tslot.create(name: params[:name], timetable: @timetable)
+    tslot = Tslot.new(name: params[:name], timetable: @timetable)
+    halt 422, tslot.errors.full_messages.to_sentence unless tslot.save
     200
   end
 
@@ -227,7 +229,7 @@ Dandelion::App.controller do
     @gathering = gathering_from_params
     @tactivity = @gathering.tactivities.find(params[:id]) || not_found
     membership_required!
-    @tactivity.attendances.create account: current_account
+    @tactivity.attendances.create account: current_account # rubocop:disable Dandelion/UncheckedSave -- fails only if they're already going
     request.xhr? ? 200 : redirect(back)
   end
 
@@ -235,7 +237,7 @@ Dandelion::App.controller do
     @gathering = gathering_from_params
     @tactivity = @gathering.tactivities.find(params[:id]) || not_found
     membership_required!
-    @tactivity.attendances.find_by(account: current_account).try(:destroy)
+    @tactivity.attendances.find_by(account: current_account)&.destroy
     request.xhr? ? 200 : redirect(back)
   end
 end

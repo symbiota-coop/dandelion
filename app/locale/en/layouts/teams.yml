@@ -1,8 +1,0 @@
-en:
-  layouts:
-    teams:
-      team_members: Team members
-      active_ago: Active %{time} ago
-      leave_team: Leave team
-      join: Join
-      edit_team: Edit team

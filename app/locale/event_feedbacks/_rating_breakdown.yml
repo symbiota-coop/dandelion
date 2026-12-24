@@ -1,0 +1,40 @@
+event_feedbacks:
+  _rating_breakdown:
+    ratings:
+      en:
+        one: "%{count} rating"
+        other: "%{count} ratings"
+      de:
+        one: "%{count} Bewertung"
+        other: "%{count} Bewertungen"
+      es:
+        one: "%{count} valoración"
+        other: "%{count} valoraciones"
+      fr:
+        one: "%{count} note"
+        other: "%{count} notes"
+      pt-PT:
+        one: "%{count} avaliação"
+        other: "%{count} avaliações"
+      sv:
+        one: "%{count} betyg"
+        other: "%{count} betyg"
+    star_ratings:
+      en:
+        one: "%{count} %{stars}-star rating"
+        other: "%{count} %{stars}-star ratings"
+      de:
+        one: "%{count} Bewertung mit %{stars} Sternen"
+        other: "%{count} Bewertungen mit %{stars} Sternen"
+      es:
+        one: "%{count} valoración de %{stars} estrellas"
+        other: "%{count} valoraciones de %{stars} estrellas"
+      fr:
+        one: "%{count} note de %{stars} étoiles"
+        other: "%{count} notes de %{stars} étoiles"
+      pt-PT:
+        one: "%{count} avaliação de %{stars} estrelas"
+        other: "%{count} avaliações de %{stars} estrelas"
+      sv:
+        one: "%{count} betyg med %{stars} stjärnor"
+        other: "%{count} betyg med %{stars} stjärnor"

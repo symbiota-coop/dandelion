@@ -58,7 +58,7 @@ module EmailFields
       'firstname' => account ? account.greeting_name : I18n.t('models.pmail.firstname_fallback', locale: locale),
       'lastname' => account&.lastname || '',
       'fullname' => account&.name.to_s,
-      'event_when' => event.when_details(account.try(:time_zone)) || ''
+      'event_when' => event.when_details(account&.time_zone) || ''
     }
 
     if orders.present?

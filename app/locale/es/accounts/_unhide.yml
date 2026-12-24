@@ -1,4 +1,0 @@
-es:
-  accounts:
-    _unhide:
-      private_html: Tu perfil es actualmente privado y solo tú puedes verlo. <a data-method="post" href="/accounts/unhide">Hacer público mi perfil</a>

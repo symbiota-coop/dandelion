@@ -1,0 +1,65 @@
+purchase:
+  _suggested_donation:
+    add_to_dandelion:
+      en: Add a donation to Dandelion
+      de: Eine Spende an Dandelion hinzufügen
+      es: Añadir una donación a Dandelion
+      fr: Ajouter un don à Dandelion
+      pt-PT: Adicionar um donativo ao Dandelion
+      sv: Lägg till en donation till Dandelion
+    modal_title:
+      en: Please will you include a %{amount} donation?
+      de: Möchten Sie eine Spende von %{amount} hinzufügen?
+      es: "¿Quieres incluir una donación de %{amount}?"
+      fr: Voulez-vous bien inclure un don de %{amount} ?
+      pt-PT: Pode incluir um donativo de %{amount}?
+      sv: Vill du lägga till en donation på %{amount}?
+    about_dandelion:
+      en: Dandelion is part of a not-for-profit worker co-operative. We don't charge platform fees, and instead rely on the generosity of people like you.
+      de: Dandelion ist Teil einer gemeinnützigen Arbeitergenossenschaft. Wir erheben keine Plattformgebühren, sondern sind auf die Großzügigkeit von Menschen wie Ihnen angewiesen.
+      es: Dandelion forma parte de una cooperativa de trabajo sin ánimo de lucro. No cobramos comisiones por usar la plataforma y dependemos de la generosidad de personas como tú.
+      fr: Dandelion fait partie d'une coopérative de travailleurs à but non lucratif. Nous ne prélevons aucun frais de plateforme et comptons plutôt sur la générosité de personnes comme vous.
+      pt-PT: O Dandelion faz parte de uma cooperativa de trabalhadores sem fins lucrativos. Não cobramos taxas de plataforma e contamos, em vez disso, com a generosidade de pessoas como si.
+      sv: Dandelion är en del av ett ideellt arbetarkooperativ. Vi tar inga plattformsavgifter utan förlitar oss i stället på generositeten hos människor som du.
+    small_donation:
+      en: Will you include a small donation to help us keep the platform running?
+      de: Möchten Sie eine kleine Spende hinzufügen, damit wir die Plattform weiter betreiben können?
+      es: "¿Quieres incluir una pequeña donación para ayudarnos a mantener la plataforma?"
+      fr: Voulez-vous inclure un petit don pour nous aider à faire fonctionner la plateforme ?
+      pt-PT: Pode incluir um pequeno donativo para nos ajudar a manter a plataforma a funcionar?
+      sv: Vill du lägga till en liten donation för att hjälpa oss hålla plattformen igång?
+    donate_nothing:
+      en: Donate nothing
+      de: Nichts spenden
+      es: No donar nada
+      fr: Ne rien donner
+      pt-PT: Não doar nada
+      sv: Donera ingenting
+    donate_another:
+      en: Donate another amount
+      de: Anderen Betrag spenden
+      es: Donar otra cantidad
+      fr: Donner un autre montant
+      pt-PT: Doar outro valor
+      sv: Donera ett annat belopp
+    donate_amount:
+      en: Donate %{amount}
+      de: "%{amount} spenden"
+      es: Donar %{amount}
+      fr: Donner %{amount}
+      pt-PT: Doar %{amount}
+      sv: Donera %{amount}
+    add_to:
+      en: Add a donation to %{name}
+      de: Eine Spende an %{name} hinzufügen
+      es: Añadir una donación a %{name}
+      fr: Ajouter un don à %{name}
+      pt-PT: Adicionar um donativo a %{name}
+      sv: Lägg till en donation till %{name}
+    minimum:
+      en: "(minimum %{amount})"
+      de: "(mindestens %{amount})"
+      es: "(mínimo %{amount})"
+      fr: "(minimum %{amount})"
+      pt-PT: "(mínimo %{amount})"
+      sv: "(minst %{amount})"

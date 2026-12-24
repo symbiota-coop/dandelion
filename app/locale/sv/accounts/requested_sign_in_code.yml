@@ -1,9 +1,0 @@
-sv:
-  accounts:
-    requested_sign_in_code:
-      title: Logga in
-      sent_to_html: En inloggningskod skickades till %{email}. Kolla din e-postapp och klistra in koden nedan ✨
-      your_email_address: din e-postadress
-      no_code_html: (Om du inte får någon kod inom 2 minuter, mejla <a href="mailto:%{email}">%{email}</a>.)
-      code: Kod
-      submit: Skicka

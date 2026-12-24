@@ -1,6 +1,0 @@
-pt-PT:
-  rotas:
-    build:
-      return_to_shifts: turnos
-      return_to_rota: escala
-      create: Criar uma escala

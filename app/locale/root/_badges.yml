@@ -1,0 +1,30 @@
+root:
+  _badges:
+    no_fees_html:
+      en: '<a target="_blank" href="/docs/events#fees-and-payouts">No platform fees</a>: we seek to inspire a culture of gifting'
+      de: '<a target="_blank" href="/docs/events#fees-and-payouts">Keine Plattformgebühren</a>: Wir möchten eine Kultur des Schenkens fördern'
+      es: '<a target="_blank" href="/docs/events#fees-and-payouts">Sin comisiones de plataforma</a>: buscamos inspirar una cultura del regalo'
+      fr: '<a target="_blank" href="/docs/events#fees-and-payouts">Aucuns frais de plateforme</a> : nous voulons inspirer une culture du don'
+      pt-PT: '<a target="_blank" href="/docs/events#fees-and-payouts">Sem taxas da plataforma</a>: procuramos inspirar uma cultura de dádiva'
+      sv: '<a target="_blank" href="/docs/events#fees-and-payouts">Inga plattformsavgifter</a>: vi vill inspirera till en gåvokultur'
+    coop_alt:
+      en: Co-operatives UK certified member
+      de: Zertifiziertes Mitglied von Co-operatives UK
+      es: Miembro certificado de Co-operatives UK
+      fr: Membre certifié de Co-operatives UK
+      pt-PT: Membro certificado da Co-operatives UK
+      sv: Certifierad medlem av Co-operatives UK
+    coop_html:
+      en: 'Run by a <a target="_blank" href="https://symbiota.coop/">not-for-profit<br class="principle-break"> worker&nbsp;co-operative</a>'
+      de: 'Betrieben von einer <a target="_blank" href="https://symbiota.coop/">gemeinnützigen<br class="principle-break"> Arbeitsgenossenschaft</a>'
+      es: 'Gestionado por una <a target="_blank" href="https://symbiota.coop/">cooperativa<br class="principle-break"> de&nbsp;trabajo sin ánimo de lucro</a>'
+      fr: 'Gérée par une <a target="_blank" href="https://symbiota.coop/">coopérative<br class="principle-break"> de travailleurs&nbsp;à but non lucratif</a>'
+      pt-PT: 'Gerida por uma <a target="_blank" href="https://symbiota.coop/">cooperativa de trabalhadores<br class="principle-break"> sem fins&nbsp;lucrativos</a>'
+      sv: 'Drivs av ett <a target="_blank" href="https://symbiota.coop/">ideellt<br class="principle-break"> arbetar&shy;kooperativ</a>'
+    open_html:
+      en: '<a target="_blank" href="https://github.com/symbiota-coop/dandelion">Fair&nbsp;source</a> and <a target="_blank" href="https://overreacted.io/open-social/">open&nbsp;data</a> on&nbsp;ATProto'
+      de: '<a target="_blank" href="https://github.com/symbiota-coop/dandelion">Fair&nbsp;Source</a> und <a target="_blank" href="https://overreacted.io/open-social/">offene&nbsp;Daten</a> auf&nbsp;ATProto'
+      es: '<a href="https://github.com/symbiota-coop/dandelion" target="_blank">Fair&nbsp;source</a> y <a target="_blank" href="https://overreacted.io/open-social/">datos&nbsp;abiertos</a> en&nbsp;ATProto'
+      fr: '<a target="_blank" href="https://github.com/symbiota-coop/dandelion">Fair&nbsp;source</a> et <a target="_blank" href="https://overreacted.io/open-social/">données&nbsp;ouvertes</a> sur&nbsp;ATProto'
+      pt-PT: '<a target="_blank" href="https://github.com/symbiota-coop/dandelion">Fair&nbsp;source</a> e <a target="_blank" href="https://overreacted.io/open-social/">dados&nbsp;abertos</a> no&nbsp;ATProto'
+      sv: '<a target="_blank" href="https://github.com/symbiota-coop/dandelion">Fair&nbsp;source</a> och <a target="_blank" href="https://overreacted.io/open-social/">öppen&nbsp;data</a> på&nbsp;ATProto'

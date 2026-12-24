@@ -1,0 +1,23 @@
+events:
+  ticket_type_waitlists:
+    search_waitlists:
+      en: Search ticket type waitlists
+      de: Wartelisten der Tickettypen durchsuchen
+      es: Buscar en las listas de espera de tipos de entrada
+      fr: Rechercher dans les listes d'attente des types de billet
+      pt-PT: Pesquisar listas de espera de tipos de bilhete
+      sv: Sök i biljettypernas väntelistor
+    ticket_type:
+      en: Ticket type
+      de: Tickettyp
+      es: Tipo de entrada
+      fr: Type de billet
+      pt-PT: Tipo de bilhete
+      sv: Biljettyp
+    joined:
+      en: Joined
+      de: Beigetreten
+      es: Fecha de alta
+      fr: Inscrit le
+      pt-PT: Entrou em
+      sv: Gick med

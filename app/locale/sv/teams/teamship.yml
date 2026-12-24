@@ -1,6 +1,0 @@
-sv:
-  teams:
-    teamship:
-      return_to: team
-      add: Lägg till någon i ett team
-      edit: Redigera teammedlem

@@ -1,0 +1,16 @@
+root:
+  _view_as:
+    view_as:
+      en: View as
+      de: Ansicht als
+      es: Ver como
+      fr: Afficher en tant que
+      pt-PT: Ver como
+      sv: Visa som
+    view:
+      en: "%{label} view"
+      de: "Ansicht: %{label}"
+      es: "Vista %{label}"
+      fr: "Vue %{label}"
+      pt-PT: "Vista %{label}"
+      sv: "Vy: %{label}"

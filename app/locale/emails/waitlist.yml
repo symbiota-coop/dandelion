@@ -1,0 +1,23 @@
+emails:
+  waitlist:
+    joined_ticket_type:
+      en: "%{name} joined the waitlist for %{ticket_type} tickets for %{event}"
+      de: "%{name} hat sich auf die Warteliste für %{ticket_type}-Tickets für %{event} gesetzt"
+      es: "%{name} se ha apuntado a la lista de espera de entradas %{ticket_type} para %{event}"
+      fr: "%{name} s'est inscrit sur la liste d'attente pour les billets %{ticket_type} de %{event}"
+      pt-PT: "%{name} entrou na lista de espera de bilhetes %{ticket_type} para %{event}"
+      sv: "%{name} gick med i väntelistan för %{ticket_type}-biljetter till %{event}"
+    joined_event:
+      en: "%{name} joined the waitlist for %{event}"
+      de: "%{name} hat sich auf die Warteliste für %{event} gesetzt"
+      es: "%{name} se ha apuntado a la lista de espera de %{event}"
+      fr: "%{name} s'est inscrit sur la liste d'attente de %{event}"
+      pt-PT: "%{name} entrou na lista de espera de %{event}"
+      sv: "%{name} gick med i väntelistan för %{event}"
+    view_waitlist_html:
+      en: '<a href="%{url}">View waitlist</a>'
+      de: '<a href="%{url}">Warteliste ansehen</a>'
+      es: '<a href="%{url}">Ver lista de espera</a>'
+      fr: '<a href="%{url}">Voir la liste d''attente</a>'
+      pt-PT: '<a href="%{url}">Ver lista de espera</a>'
+      sv: '<a href="%{url}">Visa väntelistan</a>'

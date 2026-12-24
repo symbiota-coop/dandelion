@@ -21,7 +21,7 @@
       <% end %>
     </p>
   <% end %>
-  <% close_divs = ''; comment.post.comments.order_by(:created_at.desc)[1..].each { |comment| next if comment.body.nil? %>
+  <% close_divs = ''; comment.post.comments.order('created_at desc')[1..].each { |comment| next if comment.body.nil? %>
   <p><%= t('.wrote', date: comment.created_at, name: comment.account.name) %></p>
   <%== '<div class="quoted">' %>
   <p><%= comment.body_with_additions %></p>

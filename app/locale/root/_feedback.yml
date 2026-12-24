@@ -1,0 +1,37 @@
+root:
+  _feedback:
+    title:
+      en: Give us feedback on Dandelion
+      de: Geben Sie uns Feedback zu Dandelion
+      es: Danos tu opinión sobre Dandelion
+      fr: Donnez-nous votre avis sur Dandelion
+      pt-PT: Envie-nos feedback sobre o Dandelion
+      sv: Ge oss feedback på Dandelion
+    thanks:
+      en: Thank you for your feedback!
+      de: Vielen Dank für Ihr Feedback!
+      es: ¡Gracias por tu opinión!
+      fr: Merci pour votre avis !
+      pt-PT: Obrigado pelo seu feedback!
+      sv: Tack för din feedback!
+    placeholder:
+      en: Send your thoughts, praise, suggestions or report an issue
+      de: Senden Sie uns Ihre Gedanken, Ihr Lob, Vorschläge oder melden Sie ein Problem
+      es: Envía tus ideas, elogios, sugerencias o informa de un problema
+      fr: Envoyez-nous vos réflexions, vos compliments, vos suggestions ou signalez un problème
+      pt-PT: Envie as suas ideias, elogios, sugestões ou reporte um problema
+      sv: Skicka dina tankar, beröm, förslag eller rapportera ett problem
+    record_voice_note:
+      en: Record a voice note
+      de: Sprachnachricht aufnehmen
+      es: Grabar una nota de voz
+      fr: Enregistrer un message vocal
+      pt-PT: Gravar uma nota de voz
+      sv: Spela in ett röstmeddelande
+    send:
+      en: Send feedback
+      de: Feedback senden
+      es: Enviar opinión
+      fr: Envoyer l'avis
+      pt-PT: Enviar feedback
+      sv: Skicka feedback

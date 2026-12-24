@@ -33,20 +33,26 @@
       <% unless @event.evergreen? %>
         <script>
           function showSavedTooltipAndSubmit(element) {
+            // The server refuses it, saying why by the field, so don't say it's saved
+            if (!element.checkValidity()) {
+              $(element.form).submit()
+              return
+            }
+
             if (!bootstrap.Tooltip.getInstance(element)) {
               $(element).tooltip({
                 title: <%== t('.saved').to_json %>,
                 trigger: 'manual',
                 placement: 'top'
-              });
+              })
             }
 
-            $(element).tooltip('show');
+            $(element).tooltip('show')
 
             setTimeout(function() {
-              $(element).tooltip('hide');
-              $(element.form).submit();
-            }, 500);
+              $(element).tooltip('hide')
+              $(element.form).submit()
+            }, 500)
           }
         </script>
         <p class="mb-3">
@@ -58,7 +64,7 @@
           <div class="alert alert-primary ticket">
             <h4 class="mb-2">
               <i class="bi bi-ticket-detailed-fill"></i>
-              <%= ticket.ticket_type.try(:name) %>
+              <%= ticket.ticket_type&.name %>
             </h4>
             <div class="row">
               <div class="col-6">

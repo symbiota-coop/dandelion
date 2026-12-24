@@ -1,0 +1,9 @@
+gatherings:
+  _membership_modal:
+    title_html:
+      en: <a href="/u/%{username}">%{name}</a> in %{gathering}
+      de: <a href="/u/%{username}">%{name}</a> bei %{gathering}
+      es: <a href="/u/%{username}">%{name}</a> en %{gathering}
+      fr: <a href="/u/%{username}">%{name}</a> dans %{gathering}
+      pt-PT: <a href="/u/%{username}">%{name}</a> em %{gathering}
+      sv: <a href="/u/%{username}">%{name}</a> i %{gathering}

@@ -1,0 +1,152 @@
+stats:
+  indexes:
+    title:
+      en: Indexes
+      de: Indizes
+      es: Índices
+      fr: Index
+      pt-PT: Índices
+      sv: Index
+    description_html:
+      en: "Every index, with how many times queries have used it since the server last restarted (<code>$indexStats</code>, counted on the node that answers). An index no query has used costs space and slows writes, but check it over a long enough time before dropping it, from the console. Only indexes that could be dropped count as unused: not TTL indexes, which MongoDB's TTL monitor uses rather than queries, nor unique ones, which refuse duplicates on write (which doesn't count as a use), nor those marked to keep, which queries would break without."
+      de: "Jeder Index, mit der Anzahl, wie oft Abfragen ihn seit dem letzten Neustart des Servers verwendet haben (<code>$indexStats</code>, gezählt auf dem antwortenden Knoten). Ein Index, den keine Abfrage verwendet hat, kostet Speicherplatz und verlangsamt Schreibvorgänge. Prüfen Sie ihn aber über einen ausreichend langen Zeitraum, bevor Sie ihn über die Konsole löschen. Nur Indizes, die gelöscht werden könnten, zählen als ungenutzt: nicht TTL-Indizes, die der TTL-Monitor von MongoDB statt Abfragen verwendet, nicht eindeutige Indizes, die beim Schreiben Duplikate verweigern (was nicht als Verwendung zählt), und nicht die als beizubehalten markierten, ohne die Abfragen nicht mehr funktionieren würden."
+      es: "Cada índice, con las veces que las consultas lo han usado desde el último reinicio del servidor (<code>$indexStats</code>, contadas en el nodo que responde). Un índice que ninguna consulta ha usado ocupa espacio y ralentiza las escrituras, pero revísalo durante un periodo suficientemente largo antes de eliminarlo, desde la consola. Solo cuentan como sin uso los índices que se podrían eliminar: no los índices TTL, que usa el monitor TTL de MongoDB y no las consultas, ni los únicos, que rechazan duplicados al escribir (algo que no cuenta como uso), ni los marcados para conservar, sin los cuales las consultas fallarían."
+      fr: "Chaque index, avec le nombre de fois où les requêtes l'ont utilisé depuis le dernier redémarrage du serveur (<code>$indexStats</code>, compté sur le nœud qui répond). Un index qu'aucune requête n'a utilisé occupe de l'espace et ralentit les écritures, mais observez-le sur une période assez longue avant de le supprimer, depuis la console. Seuls les index qui pourraient être supprimés comptent comme inutilisés : pas les index TTL, que le moniteur TTL de MongoDB utilise plutôt que les requêtes, ni les index uniques, qui refusent les doublons à l'écriture (ce qui ne compte pas comme une utilisation), ni ceux marqués à conserver, sans lesquels des requêtes échoueraient."
+      pt-PT: "Todos os índices, com o número de vezes que foram usados em consultas desde a última reinicialização do servidor (<code>$indexStats</code>, contado no nó que responde). Um índice que nenhuma consulta usou ocupa espaço e torna as escritas mais lentas, mas verifique durante um período suficientemente longo antes de o eliminar, a partir da consola. Só contam como não usados os índices que podem ser eliminados: não os índices TTL, que são usados pelo monitor de TTL do MongoDB e não por consultas, nem os únicos, que recusam duplicados na escrita (o que não conta como uso), nem os marcados para manter, sem os quais as consultas falhariam."
+      sv: "Varje index, med hur många gånger frågor har använt det sedan servern senast startades om (<code>$indexStats</code>, räknat på den nod som svarar). Ett index som ingen fråga har använt tar plats och gör skrivningar långsammare, men följ det under tillräckligt lång tid innan du tar bort det, från konsolen. Bara index som kan tas bort räknas som oanvända: inte TTL-index, som MongoDB:s TTL-övervakning använder i stället för frågor, inte heller unika index, som vägrar dubbletter vid skrivning (vilket inte räknas som användning), och inte de som är markerade att behållas, eftersom frågor skulle gå sönder utan dem."
+    unused_only:
+      en: Unused only
+      de: Nur ungenutzte
+      es: Solo sin uso
+      fr: Inutilisés uniquement
+      pt-PT: Apenas não usados
+      sv: Endast oanvända
+    ttl_only:
+      en: TTL only
+      de: Nur TTL
+      es: Solo TTL
+      fr: TTL uniquement
+      pt-PT: Apenas TTL
+      sv: Endast TTL
+    count:
+      en:
+        one: "%{count} index"
+        other: "%{count} indices"
+      de:
+        one: "%{count} Index"
+        other: "%{count} Indizes"
+      es:
+        one: "%{count} índice"
+        other: "%{count} índices"
+      fr:
+        one: "%{count} index"
+        other: "%{count} index"
+      pt-PT:
+        one: "%{count} índice"
+        other: "%{count} índices"
+      sv:
+        one: "%{count} index"
+        other: "%{count} index"
+    none_unused:
+      en: None unused
+      de: Keine ungenutzt
+      es: Ninguno sin uso
+      fr: Aucun inutilisé
+      pt-PT: Nenhum não usado
+      sv: Inga oanvända
+    unused_summary:
+      en:
+        one: "%{count} unused index, %{size}"
+        other: "%{count} unused indices, %{size}"
+      de:
+        one: "%{count} ungenutzter Index, %{size}"
+        other: "%{count} ungenutzte Indizes, %{size}"
+      es:
+        one: "%{count} índice sin uso, %{size}"
+        other: "%{count} índices sin uso, %{size}"
+      fr:
+        one: "%{count} index inutilisé, %{size}"
+        other: "%{count} index inutilisés, %{size}"
+      pt-PT:
+        one: "%{count} índice não usado, %{size}"
+        other: "%{count} índices não usados, %{size}"
+      sv:
+        one: "%{count} oanvänt index, %{size}"
+        other: "%{count} oanvända index, %{size}"
+    collection:
+      en: Collection
+      de: Collection
+      es: Colección
+      fr: Collection
+      pt-PT: Coleção
+      sv: Samling
+    index:
+      en: Index
+      de: Index
+      es: Índice
+      fr: Index
+      pt-PT: Índice
+      sv: Index
+    key:
+      en: Key
+      de: Schlüssel
+      es: Clave
+      fr: Clé
+      pt-PT: Chave
+      sv: Nyckel
+    options:
+      en: Options
+      de: Optionen
+      es: Opciones
+      fr: Options
+      pt-PT: Opções
+      sv: Alternativ
+    size:
+      en: Size
+      de: Größe
+      es: Tamaño
+      fr: Taille
+      pt-PT: Tamanho
+      sv: Storlek
+    uses:
+      en: Uses
+      de: Verwendungen
+      es: Usos
+      fr: Utilisations
+      pt-PT: Utilizações
+      sv: Användningar
+    since:
+      en: Since
+      de: Seit
+      es: Desde
+      fr: Depuis
+      pt-PT: Desde
+      sv: Sedan
+    keep:
+      en: Keep
+      de: Beibehalten
+      es: Conservar
+      fr: Conserver
+      pt-PT: Manter
+      sv: Behåll
+    unused:
+      en: Unused
+      de: Ungenutzt
+      es: Sin uso
+      fr: Inutilisé
+      pt-PT: Não usado
+      sv: Oanvänt
+    unique:
+      en: "Unique"
+      de: "Eindeutig"
+      es: "Único"
+      fr: "Unique"
+      pt-PT: "Único"
+      sv: "Unikt"
+    ttl:
+      en: "TTL: %{duration}"
+      de: "TTL: %{duration}"
+      es: "TTL: %{duration}"
+      fr: "TTL : %{duration}"
+      pt-PT: "TTL: %{duration}"
+      sv: "TTL: %{duration}"

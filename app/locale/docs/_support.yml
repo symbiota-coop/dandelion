@@ -1,0 +1,44 @@
+docs:
+  _support:
+    ai_heading:
+      en: Get an instant answer from AI
+      de: Sofort eine Antwort von der KI erhalten
+      es: Obtén una respuesta instantánea de la IA
+      fr: Obtenir une réponse instantanée de l'IA
+      pt-PT: Obtenha uma resposta instantânea de IA
+      sv: Få ett snabbt svar från AI
+    answers_from_html:
+      en: Answers come from <a target="_blank" rel="noopener noreferrer" href="https://deepwiki.com/symbiota-coop/dandelion">our DeepWiki</a>.
+      de: Die Antworten stammen von <a target="_blank" rel="noopener noreferrer" href="https://deepwiki.com/symbiota-coop/dandelion">unserem DeepWiki</a>.
+      es: Las respuestas provienen de <a target="_blank" rel="noopener noreferrer" href="https://deepwiki.com/symbiota-coop/dandelion">nuestro DeepWiki</a>.
+      fr: Les réponses proviennent de <a target="_blank" rel="noopener noreferrer" href="https://deepwiki.com/symbiota-coop/dandelion">notre DeepWiki</a>.
+      pt-PT: As respostas vêm do <a target="_blank" rel="noopener noreferrer" href="https://deepwiki.com/symbiota-coop/dandelion">nosso DeepWiki</a>.
+      sv: Svaren kommer från <a target="_blank" rel="noopener noreferrer" href="https://deepwiki.com/symbiota-coop/dandelion">vår DeepWiki</a>.
+    human_heading:
+      en: Get an answer from a human
+      de: Eine Antwort von einem Menschen erhalten
+      es: Obtén una respuesta de una persona
+      fr: Obtenir une réponse d'un humain
+      pt-PT: Obtenha uma resposta de uma pessoa
+      sv: Få svar från en människa
+    email_or_write_html:
+      en: You can email us at <a href="mailto:%{email}">%{email}</a> or write in the box below.
+      de: Sie können uns eine E-Mail an <a href="mailto:%{email}">%{email}</a> schreiben oder das Feld unten verwenden.
+      es: Puedes escribirnos a <a href="mailto:%{email}">%{email}</a> o usar el cuadro de abajo.
+      fr: Vous pouvez nous écrire à <a href="mailto:%{email}">%{email}</a> ou utiliser le champ ci-dessous.
+      pt-PT: Pode enviar-nos um email para <a href="mailto:%{email}">%{email}</a> ou escrever na caixa abaixo.
+      sv: Du kan mejla oss på <a href="mailto:%{email}">%{email}</a> eller skriva i rutan nedan.
+    email_html:
+      en: You can email us at <a href="mailto:%{email}">%{email}</a>.
+      de: Sie können uns eine E-Mail an <a href="mailto:%{email}">%{email}</a> schreiben.
+      es: Puedes escribirnos a <a href="mailto:%{email}">%{email}</a>.
+      fr: Vous pouvez nous écrire à <a href="mailto:%{email}">%{email}</a>.
+      pt-PT: Pode enviar-nos um email para <a href="mailto:%{email}">%{email}</a>.
+      sv: Du kan mejla oss på <a href="mailto:%{email}">%{email}</a>.
+    include_links:
+      en: Please include links to any relevant events.
+      de: Bitte fügen Sie Links zu den betreffenden Veranstaltungen bei.
+      es: Incluye enlaces a los eventos relevantes.
+      fr: Merci d'inclure les liens vers les événements concernés.
+      pt-PT: Inclua ligações para os eventos relevantes.
+      sv: Ta gärna med länkar till relevanta evenemang.

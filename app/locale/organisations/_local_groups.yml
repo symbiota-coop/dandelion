@@ -1,0 +1,9 @@
+organisations:
+  _local_groups:
+    create:
+      en: Create a local group
+      de: Lokalgruppe erstellen
+      es: Crear un grupo local
+      fr: Créer un groupe local
+      pt-PT: Criar um grupo local
+      sv: Skapa en lokalgrupp

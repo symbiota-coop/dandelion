@@ -17,7 +17,7 @@ Dandelion::App.helpers do
       if fragment && fragment.expires > Time.now
         fragment.value
       else
-        fragment.try(:destroy)
+        fragment&.destroy
         begin
           Fragment.create(event: event, key: key, value: render.call, expires: expires).value
         rescue Mongo::Error::OperationFailure # protect against race condition
@@ -31,6 +31,12 @@ Dandelion::App.helpers do
   def prefetch_fragments(keys)
     keys = keys.map { |key| Fragment.localized_key(key) }
     @fragments = keys.index_with(nil).merge(Fragment.and(:key.in => keys).index_by(&:key))
+  end
+
+  # Whether prefetch_fragments found this key's fragment, still to be used, so cp won't render it
+  def fragment_prefetched?(key)
+    fragment = @fragments && @fragments[Fragment.localized_key(key)]
+    fragment.present? && fragment.expires > Time.now
   end
 
   def stash_partial(slug, locals: {}, key: slug)

@@ -1,5 +1,0 @@
-sv:
-  root:
-    not_found:
-      title: Hmm, vi kunde inte hitta den sidan.
-      try_search_html: Kanske vill du prova <a href="/search">sökningen</a>?

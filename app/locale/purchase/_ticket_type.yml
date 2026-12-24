@@ -1,0 +1,86 @@
+purchase:
+  _ticket_type:
+    other_tickets:
+      en: Other tickets
+      de: Weitere Tickets
+      es: Otras entradas
+      fr: Autres billets
+      pt-PT: Outros bilhetes
+      sv: Andra biljetter
+    secret_link:
+      en: Available to you as you used a secret link
+      de: Für Sie verfügbar, da Sie einen geheimen Link verwendet haben
+      es: Disponible para ti porque has usado un enlace secreto
+      fr: Disponible pour vous car vous avez utilisé un lien secret
+      pt-PT: Disponível para si por ter usado uma ligação secreta
+      sv: Tillgänglig för dig eftersom du använde en hemlig länk
+    monthly_donors_tooltip:
+      en: "Available to those donating %{amount}+/month"
+      de: "Verfügbar für Personen, die %{amount}+/Monat spenden"
+      es: "Disponible para quienes donan %{amount}+/mes"
+      fr: "Disponible pour les personnes qui donnent %{amount}+/mois"
+      pt-PT: "Disponível para quem doa %{amount}+/mês"
+      sv: "Tillgänglig för dem som donerar %{amount}+/månad"
+    left:
+      en: "%{number} left"
+      de: "%{number} übrig"
+      es: "quedan %{number}"
+      fr: "%{number} restant(s)"
+      pt-PT: "Restam %{number}"
+      sv: "%{number} kvar"
+    drag_html:
+      en: Drag<span class="d-sm-none"> me</span><span class="d-none d-sm-inline"> the slider</span>
+      de: <span class="d-sm-none">Ziehen Sie mich</span><span class="d-none d-sm-inline">Ziehen Sie den Regler</span>
+      es: Arrastra<span class="d-sm-none"> el control</span><span class="d-none d-sm-inline"> el deslizador</span>
+      fr: Faites glisser<span class="d-sm-none"> ici</span><span class="d-none d-sm-inline"> le curseur</span>
+      pt-PT: Arraste<span class="d-sm-none">-me</span><span class="d-none d-sm-inline"> o cursor</span>
+      sv: Dra<span class="d-sm-none"> mig</span><span class="d-none d-sm-inline"> i reglaget</span>
+    drag_the_slider:
+      en: Drag the slider
+      de: Ziehen Sie den Regler
+      es: Arrastra el deslizador
+      fr: Faites glisser le curseur
+      pt-PT: Arraste o cursor
+      sv: Dra i reglaget
+    set_a_price_html:
+      en: Set a price<span class="d-none d-sm-inline"> first</span>
+      de: <span class="d-none d-sm-inline">Zuerst </span>einen Preis festlegen
+      es: Fija un precio<span class="d-none d-sm-inline"> primero</span>
+      fr: Fixez un prix<span class="d-none d-sm-inline"> d'abord</span>
+      pt-PT: Defina um preço<span class="d-none d-sm-inline"> primeiro</span>
+      sv: Ange ett pris<span class="d-none d-sm-inline"> först</span>
+    sales_closed:
+      en: Sales closed
+      de: Verkauf beendet
+      es: Venta cerrada
+      fr: Ventes terminées
+      pt-PT: Vendas encerradas
+      sv: Försäljningen är stängd
+    become_a_member:
+      en: Become a member
+      de: Mitglied werden
+      es: Hazte miembro
+      fr: Devenir membre
+      pt-PT: Tornar-se membro
+      sv: Bli medlem
+    monthly_donors_only:
+      en: "Available to those donating %{amount}+/month"
+      de: "Verfügbar für Personen, die %{amount}+/Monat spenden"
+      es: "Disponible para quienes donan %{amount}+/mes"
+      fr: "Disponible pour les personnes qui donnent %{amount}+/mois"
+      pt-PT: "Disponível para quem doa %{amount}+/mês"
+      sv: "Tillgänglig för dem som donerar %{amount}+/månad"
+    join_waitlist:
+      en: Join waitlist
+      de: Auf die Warteliste
+      es: Unirse a la lista de espera
+      fr: Rejoindre la liste d'attente
+      pt-PT: Entrar na lista de espera
+      sv: Gå med i väntelistan
+    sold_out:
+      en: Sold out
+      de: Ausverkauft
+      es: Agotadas
+      fr: Complet
+      pt-PT: Esgotado
+      sv: Slutsåld

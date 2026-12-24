@@ -1,0 +1,65 @@
+stats:
+  contributions:
+    legacy_total:
+      en: Legacy total
+      de: Altbestand gesamt
+      es: Total anterior
+      fr: Total historique
+      pt-PT: Total anterior
+      sv: Tidigare total
+    total:
+      en: Total
+      de: Gesamt
+      es: Total
+      fr: Total
+      pt-PT: Total
+      sv: Total
+    this_month:
+      en: This month
+      de: Diesen Monat
+      es: Este mes
+      fr: Ce mois-ci
+      pt-PT: Este mês
+      sv: Denna månad
+    projected:
+      en: Projected %{amount}
+      de: Prognose %{amount}
+      es: Previsto %{amount}
+      fr: Prévision %{amount}
+      pt-PT: Previsão de %{amount}
+      sv: Beräknat %{amount}
+    three_month_average:
+      en: 3-month average
+      de: 3-Monats-Durchschnitt
+      es: Media de 3 meses
+      fr: Moyenne sur 3 mois
+      pt-PT: Média de 3 meses
+      sv: Genomsnitt för 3 månader
+    complete_months_only:
+      en: Complete months only
+      de: Nur vollständige Monate
+      es: Solo meses completos
+      fr: Mois complets uniquement
+      pt-PT: Apenas meses completos
+      sv: Endast fullständiga månader
+    best_month:
+      en: Best month
+      de: Bester Monat
+      es: Mejor mes
+      fr: Meilleur mois
+      pt-PT: Melhor mês
+      sv: Bästa månad
+    last_refreshed_html:
+      en: Last refreshed %{time}
+      de: Zuletzt aktualisiert %{time}
+      es: Última actualización %{time}
+      fr: Dernière actualisation %{time}
+      pt-PT: Última atualização %{time}
+      sv: Senast uppdaterad %{time}
+    no_data:
+      en: No monthly contribution data has been calculated yet
+      de: Es wurden noch keine monatlichen Beitragsdaten berechnet
+      es: Aún no se han calculado datos de contribuciones mensuales
+      fr: Aucune donnée de contribution mensuelle n'a encore été calculée
+      pt-PT: Ainda não foram calculados dados mensais de contribuições
+      sv: Inga månatliga bidragsdata har beräknats ännu

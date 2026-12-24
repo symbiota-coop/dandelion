@@ -1,0 +1,84 @@
+events:
+  _orders:
+    order_number:
+      en: "Order #%{number}"
+      de: "Bestellung Nr. %{number}"
+      es: "Pedido n.º %{number}"
+      fr: "Commande n° %{number}"
+      pt-PT: "Encomenda n.º %{number}"
+      sv: "Beställning #%{number}"
+    view_confirmation:
+      en: View confirmation email
+      de: Bestätigungs-E-Mail ansehen
+      es: Ver email de confirmación
+      fr: Voir l'e-mail de confirmation
+      pt-PT: Ver email de confirmação
+      sv: Visa bekräftelsemejl
+    edit_ticketholders:
+      en: Edit ticketholders
+      de: Ticketinhaber bearbeiten
+      es: Editar titulares de entradas
+      fr: Modifier les détenteurs de billets
+      pt-PT: Editar titulares dos bilhetes
+      sv: Redigera biljettinnehavare
+    cancel_confirm:
+      en: Are you sure you want to cancel your RSVP?
+      de: Sind Sie sicher, dass Sie Ihre Anmeldung stornieren möchten?
+      es: ¿Seguro que quieres cancelar tu confirmación de asistencia?
+      fr: Voulez-vous vraiment annuler votre réservation ?
+      pt-PT: Tem a certeza de que quer cancelar a sua reserva?
+      sv: Är du säker på att du vill avboka din anmälan?
+    cancel_rsvp:
+      en: Cancel RSVP
+      de: Anmeldung stornieren
+      es: Cancelar asistencia
+      fr: Annuler la réservation
+      pt-PT: Cancelar reserva
+      sv: Avboka anmälan
+    on_resale:
+      en: On resale
+      de: Im Wiederverkauf
+      es: En reventa
+      fr: En revente
+      pt-PT: À venda em revenda
+      sv: Till återförsäljning
+    remove_resale:
+      en: Remove from resale
+      de: Aus dem Wiederverkauf nehmen
+      es: Quitar de la reventa
+      fr: Retirer de la revente
+      pt-PT: Retirar da revenda
+      sv: Ta bort från återförsäljning
+    mark_resale:
+      en: Mark for resale
+      de: Für den Wiederverkauf markieren
+      es: Marcar para reventa
+      fr: Mettre en revente
+      pt-PT: Marcar para revenda
+      sv: Markera för återförsäljning
+    complimentary:
+      en:
+        one: Complimentary ticket
+        other: Complimentary tickets
+      de:
+        one: Freikarte
+        other: Freikarten
+      es:
+        one: Entrada de cortesía
+        other: Entradas de cortesía
+      fr:
+        one: Billet offert
+        other: Billets offerts
+      pt-PT:
+        one: Bilhete de cortesia
+        other: Bilhetes de cortesia
+      sv:
+        one: Gratisbiljett
+        other: Gratisbiljetter
+    ticket:
+      en: Ticket
+      de: Ticket
+      es: Entrada
+      fr: Billet
+      pt-PT: Bilhete
+      sv: Biljett

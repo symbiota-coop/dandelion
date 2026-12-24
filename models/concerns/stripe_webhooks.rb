@@ -14,7 +14,7 @@ module StripeWebhooks
       w = Stripe::WebhookEndpoint.list({ limit: 100, starting_after: starting_after }, opts)
       webhooks += w.data
       has_more = w.has_more
-      starting_after = w.data.last.try(:id)
+      starting_after = w.data.last&.id
     end
     webhooks
   end

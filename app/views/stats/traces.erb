@@ -36,7 +36,7 @@
 <script>
   $(function () {
     $('#trace-name').select2({ theme: 'bootstrap-5', width: '20rem' })
-    $('#delete-traces-toggle').click(function () {
+    $('#delete-traces-toggle').on('click', function () {
       $(this).parent().hide()
       $('#delete-traces').show()
     })

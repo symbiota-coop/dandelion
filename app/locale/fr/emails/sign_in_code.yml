@@ -1,6 +1,0 @@
-fr:
-  emails:
-    sign_in_code:
-      requested: "Quelqu'un (vous, on l'espère) a demandé un code de connexion pour Dandelion :"
-      best_wishes: Cordialement,
-      signature: L'équipe Dandelion

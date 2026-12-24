@@ -1,0 +1,89 @@
+date:
+  formats:
+    month_year:
+      en: "%b %Y"
+      de: "%b %Y"
+      es: "%b %Y"
+      fr: "%b %Y"
+      pt-PT: "%b %Y"
+      sv: "%b %Y"
+# The app's own date and time formats (lib/patches/date_formats.rb): %{day} is the day of the month, an ordinal
+# (5th) when ordinal_days is true; the other codes are strftime's
+dandelion_dates:
+  ordinal_days:
+    en: true
+    de: false
+    es: false
+    fr: false
+    pt-PT: false
+    sv: false
+  twelve_hour:
+    en: true
+    de: false
+    es: false
+    fr: false
+    pt-PT: false
+    sv: false
+  on_the_hour:
+    en: "%{hour}"
+    de: "%{hour} Uhr"
+    es: "%{hour} h"
+    fr: "%{hour} h"
+    pt-PT: "%{hour}h"
+    sv: "%{hour}:00"
+  default:
+    en: "%a %{day} %b %Y"
+    de: "%a, %{day}. %b %Y"
+    es: "%a %{day} %b %Y"
+    fr: "%a %{day} %b %Y"
+    pt-PT: "%a, %{day} de %b de %Y"
+    sv: "%a %{day} %b %Y"
+  no_year:
+    en: "%a %{day} %B"
+    de: "%a, %{day}. %B"
+    es: "%a %{day} %B"
+    fr: "%a %{day} %B"
+    pt-PT: "%a, %{day} de %B"
+    sv: "%a %{day} %B"
+  short_no_year:
+    en: "%a %{day} %b"
+    de: "%a, %{day}. %b"
+    es: "%a %{day} %b"
+    fr: "%a %{day} %b"
+    pt-PT: "%a, %{day} de %b"
+    sv: "%a %{day} %b"
+  birthday:
+    en: "%{day} %b"
+    de: "%{day}. %b"
+    es: "%{day} %b"
+    fr: "%{day} %b"
+    pt-PT: "%{day} de %b"
+    sv: "%{day} %b"
+  day_month:
+    en: "%{day} %B"
+    de: "%{day}. %B"
+    es: "%{day} de %B"
+    fr: "%{day} %B"
+    pt-PT: "%{day} de %B"
+    sv: "%{day} %B"
+  day_alone:
+    en: "%{day}"
+    de: "%{day}."
+    es: "%{day}"
+    fr: "%{day}"
+    pt-PT: "%{day}"
+    sv: "%{day}"
+  post:
+    en: "%{plain_day} %b"
+    de: "%{plain_day}. %b"
+    es: "%{plain_day} %b"
+    fr: "%{plain_day} %b"
+    pt-PT: "%{plain_day} de %b"
+    sv: "%{plain_day} %b"
+  post_with_year:
+    en: "%{plain_day} %b %Y"
+    de: "%{plain_day}. %b %Y"
+    es: "%{plain_day} %b %Y"
+    fr: "%{plain_day} %b %Y"
+    pt-PT: "%{plain_day} de %b de %Y"
+    sv: "%{plain_day} %b %Y"

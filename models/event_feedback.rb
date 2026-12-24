@@ -124,7 +124,7 @@ class EventFeedback
       to: account,
       subject: -> { I18n.t('models.event_feedback.response_subject', organisation_name: event.organisation.name, event_name: event.name) },
       locals: { event_feedback: self, event: event },
-      reply_to: event.email || event.organisation.try(:reply_to)
+      reply_to: event.email || event.organisation&.reply_to
     )
   end
   handle_asynchronously :send_response
@@ -166,18 +166,20 @@ class EventFeedback
   handle_asynchronously :generate_public_answers
 
   def public_answer_extract(answer)
-    candidate = OpenRouter.chat(%(Pick one or two sentences from the feedback below to quote publicly.
+    candidate = OpenRouter.chat(%(Pick one or two sentences from the feedback below to quote publicly, as praise for the event.
 
 Further instructions (don't mention in your response):
 - Copy the sentences verbatim
 - Do not add quotation marks or any other text
-- Prefer the most vivid, specific, or complimentary sentences
-- If nothing is suitable to quote publicly, return nothing
+- Only pick sentences that praise the event or say what someone enjoyed or got from it, preferring the most vivid and specific
+- Never pick a suggestion, request, question or criticism, even a polite one, or a sentence that contains one. One short sentence of praise is better than adding one of these
+- If no sentence is praise, reply with just NONE
 
 The feedback:
 
 #{answer})).to_s.strip.gsub(/\A["“”']+|["“”']+\z/, '').strip
-    return unless candidate.present?
+    # Checked here as well as against the answer, which may have 'none' in it ('second to none')
+    return if candidate.blank? || candidate.match?(/\Anone\.?\z/i)
 
     normalised_answer = normalised_public_text(answer)
     from_answer = candidate.split(/(?<=[.!?])\s+/).map(&:strip).reject(&:blank?).all? { |sentence| normalised_answer.include?(normalised_public_text(sentence)) }

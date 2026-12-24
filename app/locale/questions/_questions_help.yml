@@ -1,0 +1,72 @@
+questions:
+  _questions_help:
+    one_per_line:
+      en: One question per line
+      de: Eine Frage pro Zeile
+      es: Una pregunta por línea
+      fr: Une question par ligne
+      pt-PT: Uma pergunta por linha
+      sv: En fråga per rad
+    text_fields:
+      en: "Text fields like: question?"
+      de: "Textfelder wie: Frage?"
+      es: "Campos de texto como: pregunta?"
+      fr: "Champs de texte comme : question ?"
+      pt-PT: "Campos de texto como: pergunta?"
+      sv: "Textfält som: fråga?"
+    checkboxes:
+      en: "Checkboxes like: [question?]"
+      de: "Kontrollkästchen wie: [Frage?]"
+      es: "Casillas como: [pregunta?]"
+      fr: "Cases à cocher comme : [question ?]"
+      pt-PT: "Caixas de seleção como: [pergunta?]"
+      sv: "Kryssrutor som: [fråga?]"
+    multiple_checkboxes:
+      en: "Multiple checkboxes like: question? [option1, option2, option3]"
+      de: "Mehrere Kontrollkästchen wie: Frage? [Option1, Option2, Option3]"
+      es: "Varias casillas como: pregunta? [option1, option2, option3]"
+      fr: "Cases à cocher multiples comme : question ? [option1, option2, option3]"
+      pt-PT: "Várias caixas de seleção como: pergunta? [option1, option2, option3]"
+      sv: "Flera kryssrutor som: fråga? [alternativ1, alternativ2, alternativ3]"
+    select_fields:
+      en: "Select fields like: question? <option1, option2, option3>"
+      de: "Auswahlfelder wie: Frage? <Option1, Option2, Option3>"
+      es: "Campos de selección como: pregunta? <option1, option2, option3>"
+      fr: "Listes déroulantes comme : question ? <option1, option2, option3>"
+      pt-PT: "Campos de escolha como: pergunta? <option1, option2, option3>"
+      sv: "Rullgardinsfält som: fråga? <option1, option2, option3>"
+    date_fields:
+      en: "Date fields like: {question?}"
+      de: "Datumsfelder wie: {Frage?}"
+      es: "Campos de fecha como: {pregunta?}"
+      fr: "Champs de date comme : {question ?}"
+      pt-PT: "Campos de data como: {pergunta?}"
+      sv: "Datumfält som: {fråga?}"
+    headers:
+      en: "Headers like: # header"
+      de: "Überschriften wie: # Überschrift"
+      es: "Encabezados como: # encabezado"
+      fr: "Titres comme : # titre"
+      pt-PT: "Cabeçalhos como: # cabeçalho"
+      sv: "Rubriker som: # rubrik"
+    standard_text:
+      en: "Standard text like: - text"
+      de: "Standardtext wie: - Text"
+      es: "Texto normal como: - texto"
+      fr: "Texte simple comme : - texte"
+      pt-PT: "Texto simples como: - texto"
+      sv: "Vanlig text som: - text"
+    required:
+      en: End a line with a star * to make the question required
+      de: Beenden Sie eine Zeile mit einem Stern *, um die Frage zu einer Pflichtfrage zu machen
+      es: Termina una línea con un asterisco * para que la pregunta sea obligatoria
+      fr: Terminez une ligne par une étoile * pour rendre la question obligatoire
+      pt-PT: Termine uma linha com um asterisco * para tornar a pergunta obrigatória
+      sv: Avsluta en rad med en stjärna * för att göra frågan obligatorisk
+    view_answers_html:
+      en: View answers on the <a target="_blank" href="%{url}">Orders</a> page
+      de: Antworten auf der Seite <a target="_blank" href="%{url}">Bestellungen</a> ansehen
+      es: Consulta las respuestas en la página de <a target="_blank" href="%{url}">pedidos</a>
+      fr: Consultez les réponses sur la page <a target="_blank" href="%{url}">Commandes</a>
+      pt-PT: Veja as respostas na página de <a target="_blank" href="%{url}">Encomendas</a>
+      sv: Se svaren på sidan <a target="_blank" href="%{url}">Beställningar</a>

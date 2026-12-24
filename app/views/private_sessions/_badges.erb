@@ -1,5 +1,5 @@
 <% if private_session.secret %>
-  <span class="badge text-bg-warning"><%= t('.secret') %></span>
+  <span class="badge text-bg-secondary"><%= t('.secret') %></span>
 <% end %>
 <% if private_session.group_size_label %>
   <span class="badge text-bg-secondary"><%= private_session.group_size_label %></span>
@@ -27,7 +27,7 @@
   <a class="badge text-bg-primary text-decoration-none<%= ' tag-item' if tag_limit %>"<% if tag_limit && index >= tag_limit %> style="display: none"<% end %><% if defined?(target) && target %> target="<%= target %>"<% end %> href="/private_sessions?<%= Rack::Utils.build_query(tag: tag_name) %>"><%= tag_name %></a>
 <% end %>
 <% if tag_limit && private_session.tags.count > tag_limit %>
-  <a href="javascript:;" onclick="$(this).parent().find('.tag-item').show(); $(this).remove();">
+  <a href="javascript:;" onclick="$(this).parent().find('.tag-item').show(); $(this).remove()">
     <i class="bi bi-three-dots"></i>
   </a>
 <% end %>

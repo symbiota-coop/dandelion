@@ -1,0 +1,37 @@
+docs:
+  ask:
+    finding:
+      en: Finding an answer
+      de: Antwort wird gesucht
+      es: Buscando una respuesta
+      fr: Recherche d'une réponse
+      pt-PT: A procurar uma resposta
+      sv: Letar efter ett svar
+    thinking:
+      en: Thinking...
+      de: Denke nach ...
+      es: Pensando...
+      fr: Réflexion en cours...
+      pt-PT: A pensar...
+      sv: Tänker...
+    no_js_html:
+      en: JavaScript is needed to answer here. <a target="_blank" rel="noopener noreferrer" href="https://deepwiki.com/symbiota-coop/dandelion">Ask on DeepWiki</a>.
+      de: Zum Beantworten hier wird JavaScript benötigt. <a target="_blank" rel="noopener noreferrer" href="https://deepwiki.com/symbiota-coop/dandelion">Fragen Sie auf DeepWiki</a>.
+      es: Se necesita JavaScript para responder aquí. <a target="_blank" rel="noopener noreferrer" href="https://deepwiki.com/symbiota-coop/dandelion">Pregunta en DeepWiki</a>.
+      fr: JavaScript est nécessaire pour répondre ici. <a target="_blank" rel="noopener noreferrer" href="https://deepwiki.com/symbiota-coop/dandelion">Posez votre question sur DeepWiki</a>.
+      pt-PT: É necessário JavaScript para responder aqui. <a target="_blank" rel="noopener noreferrer" href="https://deepwiki.com/symbiota-coop/dandelion">Pergunte no DeepWiki</a>.
+      sv: JavaScript behövs för att svara här. <a target="_blank" rel="noopener noreferrer" href="https://deepwiki.com/symbiota-coop/dandelion">Fråga på DeepWiki</a>.
+    view_answer:
+      en: View this answer on DeepWiki
+      de: Diese Antwort auf DeepWiki ansehen
+      es: Ver esta respuesta en DeepWiki
+      fr: Voir cette réponse sur DeepWiki
+      pt-PT: Ver esta resposta no DeepWiki
+      sv: Visa det här svaret på DeepWiki
+    ask_another_html:
+      en: Ask another question. Answers come from <a target="_blank" rel="noopener noreferrer" href="https://deepwiki.com/symbiota-coop/dandelion">our DeepWiki</a>.
+      de: Eine weitere Frage stellen. Die Antworten stammen von <a target="_blank" rel="noopener noreferrer" href="https://deepwiki.com/symbiota-coop/dandelion">unserem DeepWiki</a>.
+      es: Haz otra pregunta. Las respuestas provienen de <a target="_blank" rel="noopener noreferrer" href="https://deepwiki.com/symbiota-coop/dandelion">nuestro DeepWiki</a>.
+      fr: Posez une autre question. Les réponses proviennent de <a target="_blank" rel="noopener noreferrer" href="https://deepwiki.com/symbiota-coop/dandelion">notre DeepWiki</a>.
+      pt-PT: Faça outra pergunta. As respostas vêm do <a target="_blank" rel="noopener noreferrer" href="https://deepwiki.com/symbiota-coop/dandelion">nosso DeepWiki</a>.
+      sv: Ställ en ny fråga. Svaren kommer från <a target="_blank" rel="noopener noreferrer" href="https://deepwiki.com/symbiota-coop/dandelion">vår DeepWiki</a>.

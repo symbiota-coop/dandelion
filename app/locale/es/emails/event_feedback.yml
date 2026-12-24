@@ -1,7 +1,0 @@
-es:
-  emails:
-    event_feedback:
-      star_feedback: "Opinión de %{rating} estrellas"
-      feedback_from_anonymous: Opinión de Anónimo
-      feedback_from_html: Opinión de <a href="%{url}">%{name}</a>
-      see_all: Ver todas las opiniones de este evento

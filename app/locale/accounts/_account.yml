@@ -1,0 +1,9 @@
+accounts:
+  _account:
+    admin:
+      en: Admin
+      de: Administrator
+      es: Administrador
+      fr: Administrateur
+      pt-PT: Administrador
+      sv: Administratör

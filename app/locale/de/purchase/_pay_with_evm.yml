@@ -1,7 +1,0 @@
-de:
-  purchase:
-    _pay_with_evm:
-      pay_with: Mit %{name} bezahlen
-      qr_valora: "oder verwenden Sie diesen QR-Code mit Valora:"
-      manual_transaction: Sie führen eine manuelle Transaktion durch? Das Einfügen dieser Angaben ist einfacher, wenn Sie zuerst die Ansicht erweitern („Expand view“).
-      looking: Ihre Transaktion wird gesucht ...

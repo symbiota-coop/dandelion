@@ -1,9 +1,7 @@
 <div class="row justify-content-center">
   <div class="col col-lg-4">
     <div class="card" id="sign_in">
-      <div class="card-header text-bg-primary">
-        <h2 class="text-center my-0"><%= t('.title') %></h2>
-      </div>
+      <h2 class="card-header"><%= t('.title') %></h2>
       <div class="card-body">
         <p><%= t('.sent_to_html', email: @show_email ? @account.email : t('.your_email_address')) %></p>
 

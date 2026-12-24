@@ -1,0 +1,93 @@
+events:
+  _stripe_charges_table:
+    charge_id:
+      en: Charge ID
+      de: Zahlungs-ID
+      es: ID del cargo
+      fr: ID du paiement
+      pt-PT: ID do pagamento
+      sv: Debiterings-ID
+    original_amount:
+      en: Original amount
+      de: Ursprünglicher Betrag
+      es: Importe original
+      fr: Montant initial
+      pt-PT: Montante original
+      sv: Ursprungligt belopp
+    paid_to_revenue_sharer:
+      en: Paid to revenue sharer
+      de: An Umsatzbeteiligte ausgezahlt
+      es: Pagado a quien comparte ingresos
+      fr: Versé au partenaire de partage des revenus
+      pt-PT: Pago ao parceiro de partilha de receitas
+      sv: Betalt till intäktsdelare
+    application_fee:
+      en: Application fee
+      de: Anwendungsgebühr
+      es: Comisión de la aplicación
+      fr: Frais d'application
+      pt-PT: Taxa de aplicação
+      sv: Applikationsavgift
+    balance:
+      en: Balance
+      de: Saldo
+      es: Saldo
+      fr: Solde
+      pt-PT: Saldo
+      sv: Saldo
+    order:
+      en: Order
+      de: Bestellung
+      es: Pedido
+      fr: Commande
+      pt-PT: Encomenda
+      sv: Beställning
+    created_at:
+      en: Created at
+      de: Erstellt am
+      es: Creado el
+      fr: Créé le
+      pt-PT: Criado em
+      sv: Skapad
+    deleted_account:
+      en: (deleted account)
+      de: (gelöschtes Konto)
+      es: (cuenta eliminada)
+      fr: (compte supprimé)
+      pt-PT: (conta eliminada)
+      sv: (borttaget konto)
+    deleted_account_plain:
+      en: (deleted account)
+      de: (gelöschtes Konto)
+      es: (cuenta eliminada)
+      fr: (compte supprimé)
+      pt-PT: (conta eliminada)
+      sv: (borttaget konto)
+    refunded:
+      en: Refunded
+      de: Erstattet
+      es: Reembolsado
+      fr: Remboursé
+      pt-PT: Reembolsado
+      sv: Återbetalad
+    partial_refund:
+      en: Partial refund
+      de: Teilerstattung
+      es: Reembolso parcial
+      fr: Remboursement partiel
+      pt-PT: Reembolso parcial
+      sv: Delvis återbetalning
+    order_on:
+      en: "%{name} on %{date}"
+      de: "%{name} am %{date}"
+      es: "%{name} el %{date}"
+      fr: "%{name} le %{date}"
+      pt-PT: "%{name} em %{date}"
+      sv: "%{name} den %{date}"
+    transferred:
+      en: Transferred
+      de: Übertragen
+      es: Transferido
+      fr: Transféré
+      pt-PT: Transferido
+      sv: Överförd

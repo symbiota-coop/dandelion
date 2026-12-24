@@ -1,7 +1,0 @@
-en:
-  events:
-    _check_in_list_table:
-      ticket_type: Ticket type
-      ticket_id: Ticket ID
-      created_at: Created at
-      checked_in: Checked in

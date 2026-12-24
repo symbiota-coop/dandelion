@@ -1,7 +1,0 @@
-en:
-  root:
-    _badges:
-      no_fees_html: '<a target="_blank" href="/docs/events#fees-and-payouts">No platform fees</a>: we seek to inspire a culture of gifting'
-      coop_alt: Co-operatives UK certified member
-      coop_html: 'Run by a <a target="_blank" href="https://symbiota.coop/">not-for-profit<br class="principle-break"> worker&nbsp;co-operative</a>'
-      open_html: '<a target="_blank" href="https://github.com/symbiota-coop/dandelion">Fair&nbsp;source</a> and <a target="_blank" href="https://overreacted.io/open-social/">open&nbsp;data</a> on&nbsp;ATProto'

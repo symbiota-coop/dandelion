@@ -1,0 +1,96 @@
+stats:
+  organisations:
+    events_between:
+      en: Events between
+      de: Veranstaltungen zwischen
+      es: Eventos entre
+      fr: Événements entre le
+      pt-PT: Eventos entre
+      sv: Evenemang mellan
+    and:
+      en: and
+      de: und
+      es: y
+      fr: et le
+      pt-PT: e
+      sv: och
+    sold:
+      en: "%{organisations} sold %{tickets} worth %{total}"
+      de: "%{organisations} haben %{tickets} im Wert von %{total} verkauft"
+      es: "%{organisations} han vendido %{tickets} por valor de %{total}"
+      fr: "%{organisations} ont vendu %{tickets} pour une valeur de %{total}"
+      pt-PT: "%{organisations} venderam %{tickets} no valor de %{total}"
+      sv: "%{organisations} sålde %{tickets} till ett värde av %{total}"
+    organisations_count:
+      en:
+        one: "%{count} organisation"
+        other: "%{count} organisations"
+      de:
+        one: "%{count} Organisation"
+        other: "%{count} Organisationen"
+      es:
+        one: "%{count} organización"
+        other: "%{count} organizaciones"
+      fr:
+        one: "%{count} organisation"
+        other: "%{count} organisations"
+      pt-PT:
+        one: "%{count} organização"
+        other: "%{count} organizações"
+      sv:
+        one: "%{count} organisation"
+        other: "%{count} organisationer"
+    tickets_count:
+      en:
+        one: "%{count} ticket"
+        other: "%{count} tickets"
+      de:
+        one: "%{count} Ticket"
+        other: "%{count} Tickets"
+      es:
+        one: "%{count} entrada"
+        other: "%{count} entradas"
+      fr:
+        one: "%{count} billet"
+        other: "%{count} billets"
+      pt-PT:
+        one: "%{count} bilhete"
+        other: "%{count} bilhetes"
+      sv:
+        one: "%{count} biljett"
+        other: "%{count} biljetter"
+    top_listed:
+      en: The top %{count} organisations are listed
+      de: Die Top %{count} Organisationen werden aufgelistet
+      es: Se muestran las %{count} organizaciones principales
+      fr: Les %{count} premières organisations sont listées
+      pt-PT: São listadas as %{count} principais organizações
+      sv: De %{count} främsta organisationerna visas
+    value:
+      en: Value
+      de: Wert
+      es: Valor
+      fr: Valeur
+      pt-PT: Valor
+      sv: Värde
+    created_at:
+      en: Created at
+      de: Erstellt am
+      es: Creada el
+      fr: Créée le
+      pt-PT: Criada em
+      sv: Skapad
+    suggested_contribution:
+      en: Suggested contribution
+      de: Empfohlener Beitrag
+      es: Contribución sugerida
+      fr: Contribution suggérée
+      pt-PT: Contribuição sugerida
+      sv: Föreslaget bidrag
+    auto_top_up:
+      en: Auto top-up
+      de: Automatisches Aufladen
+      es: Recarga automática
+      fr: Rechargement automatique
+      pt-PT: Carregamento automático
+      sv: Automatisk påfyllning

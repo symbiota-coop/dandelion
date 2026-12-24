@@ -1,0 +1,51 @@
+accounts:
+  sign_in:
+    title:
+      en: Welcome back
+      de: Willkommen zurück
+      es: Hola de nuevo
+      fr: Content de vous revoir
+      pt-PT: Olá de novo
+      sv: Välkommen tillbaka
+    sign_in_with:
+      en: 'Sign in with '
+      de: 'Anmelden mit '
+      es: 'Iniciar sesión con '
+      fr: 'Se connecter avec '
+      pt-PT: 'Iniciar sessão com '
+      sv: 'Logga in med '
+    password:
+      en: Password
+      de: Passwort
+      es: Contraseña
+      fr: Mot de passe
+      pt-PT: Palavra-passe
+      sv: Lösenord
+    forgot_password:
+      en: Forgot your password, or no password?
+      de: Passwort vergessen oder kein Passwort?
+      es: ¿Has olvidado tu contraseña o no tienes una?
+      fr: Mot de passe oublié, ou pas de mot de passe ?
+      pt-PT: Esqueceu-se da palavra-passe, ou não tem palavra-passe?
+      sv: Glömt lösenordet, eller har du inget lösenord?
+    get_code:
+      en: Get a sign in code to your email
+      de: Anmeldecode per E-Mail erhalten
+      es: Recibir un código de inicio de sesión por email
+      fr: Recevoir un code de connexion par e-mail
+      pt-PT: Receber um código de início de sessão no seu email
+      sv: Få en inloggningskod till din e-post
+    not_registered:
+      en: Not yet registered?
+      de: Noch nicht registriert?
+      es: ¿Aún no te has registrado?
+      fr: 'Pas encore inscrit ?'
+      pt-PT: Ainda não está registado?
+      sv: Inte registrerad än?
+    get_code_button:
+      en: Get code
+      de: Code anfordern
+      es: Recibir código
+      fr: Recevoir le code
+      pt-PT: Receber código
+      sv: Få kod

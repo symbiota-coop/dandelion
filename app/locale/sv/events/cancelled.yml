@@ -1,5 +1,0 @@
-sv:
-  events:
-    cancelled:
-      title: Det här evenemanget har ställts in
-      see_other_html: <a href="%{path}">Se andra evenemang från %{name}</a>

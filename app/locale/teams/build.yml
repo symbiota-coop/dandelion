@@ -1,0 +1,23 @@
+teams:
+  build:
+    return_to_teams:
+      en: teams
+      de: Teams
+      es: equipos
+      fr: équipes
+      pt-PT: equipas
+      sv: team
+    return_to_team:
+      en: team
+      de: Team
+      es: equipo
+      fr: équipe
+      pt-PT: equipa
+      sv: team
+    create:
+      en: Create a team
+      de: Team erstellen
+      es: Crear un equipo
+      fr: Créer une équipe
+      pt-PT: Criar uma equipa
+      sv: Skapa ett team

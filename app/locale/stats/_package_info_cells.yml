@@ -1,0 +1,16 @@
+stats:
+  _package_info_cells:
+    homepage:
+      en: Homepage
+      de: Startseite
+      es: Página web
+      fr: Page d'accueil
+      pt-PT: Página inicial
+      sv: Hemsida
+    source_code:
+      en: Source code
+      de: Quellcode
+      es: Código fuente
+      fr: Code source
+      pt-PT: Código-fonte
+      sv: Källkod

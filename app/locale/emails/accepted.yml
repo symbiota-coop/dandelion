@@ -1,0 +1,9 @@
+emails:
+  accepted:
+    body_html:
+      en: You've been accepted to the %{activity} activity and can now <a href="%{url}">book tickets to %{activity} events</a>.
+      de: Sie wurden für die Aktivität %{activity} angenommen und können jetzt <a href="%{url}">Tickets für Veranstaltungen von %{activity} buchen</a>.
+      es: Te han aceptado en la actividad %{activity} y ya puedes <a href="%{url}">reservar entradas para los eventos de %{activity}</a>.
+      fr: Vous avez été accepté dans l'activité %{activity} et pouvez désormais <a href="%{url}">réserver des billets pour les événements %{activity}</a>.
+      pt-PT: Foi aceite na atividade %{activity} e já pode <a href="%{url}">reservar bilhetes para eventos de %{activity}</a>.
+      sv: Du har blivit godkänd till aktiviteten %{activity} och kan nu <a href="%{url}">boka biljetter till evenemang inom %{activity}</a>.

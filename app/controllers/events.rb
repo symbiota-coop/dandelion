@@ -338,7 +338,7 @@ Dandelion::App.controller do
   post '/e/:slug/do_star' do
     sign_in_required!
     @event = event_from_params
-    @event.event_stars.create(account: current_account)
+    @event.event_stars.create(account: current_account) # rubocop:disable Dandelion/UncheckedSave -- fails only if they've already starred it
     200
   end
 
@@ -346,7 +346,7 @@ Dandelion::App.controller do
     sign_in_required!
     @event = event_from_params
     @event_star = @event.event_stars.find_by(account: current_account)
-    @event_star.try(:destroy)
+    @event_star&.destroy
     200
   end
 

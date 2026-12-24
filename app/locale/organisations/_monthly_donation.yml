@@ -1,0 +1,37 @@
+organisations:
+  _monthly_donation:
+    other:
+      en: "Other"
+      de: "Andere"
+      es: "Otro"
+      fr: "Autre"
+      pt-PT: "Outro"
+      sv: "Annat"
+    per_month:
+      en: "%{amount}/month"
+      de: "%{amount}/Monat"
+      es: "%{amount}/mes"
+      fr: "%{amount}/mois"
+      pt-PT: "%{amount}/mês"
+      sv: "%{amount}/månad"
+    via:
+      en: via %{method}
+      de: über %{method}
+      es: mediante %{method}
+      fr: via %{method}
+      pt-PT: através de %{method}
+      sv: via %{method}
+    since:
+      en: since %{date}
+      de: seit %{date}
+      es: desde %{date}
+      fr: depuis le %{date}
+      pt-PT: desde %{date}
+      sv: sedan %{date}
+    annual:
+      en: Paid annually
+      de: Jährlich bezahlt
+      es: Pago anual
+      fr: Payé annuellement
+      pt-PT: Pago anualmente
+      sv: Betalas årligen

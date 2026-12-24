@@ -1,6 +1,0 @@
-pt-PT:
-  events:
-    _feedback_cell:
-      unsubscribed: Cancelou a subscrição dos emails de feedback
-      resend: Reenviar email de feedback
-      send: Enviar email de feedback

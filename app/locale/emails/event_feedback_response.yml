@@ -1,0 +1,16 @@
+emails:
+  event_feedback_response:
+    responded_html:
+      en: '%{organisation} responded to your feedback on <a href="%{url}">%{event}</a>:'
+      de: '%{organisation} hat auf Ihr Feedback zu <a href="%{url}">%{event}</a> geantwortet:'
+      es: '%{organisation} ha respondido a tu opinión sobre <a href="%{url}">%{event}</a>:'
+      fr: '%{organisation} a répondu à votre avis sur <a href="%{url}">%{event}</a> :'
+      pt-PT: '%{organisation} respondeu ao seu feedback sobre <a href="%{url}">%{event}</a>:'
+      sv: '%{organisation} svarade på din feedback om <a href="%{url}">%{event}</a>:'
+    replied:
+      en: "%{organisation} replied"
+      de: "%{organisation} hat geantwortet"
+      es: "%{organisation} ha respondido"
+      fr: "%{organisation} a répondu"
+      pt-PT: "%{organisation} respondeu"
+      sv: "%{organisation} svarade"

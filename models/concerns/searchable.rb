@@ -7,6 +7,8 @@ module Searchable
   # The field holding OpenRouter embeddings (see OpenRouter::EMBEDDING_DEFAULTS) and the Atlas Vector Search index on it
   EMBEDDING_FIELD = 'voyage_embedding'.freeze
   VECTOR_INDEX = 'voyage_vector_index'.freeze
+  # How long a search's embedding is kept, for the same words searched for again (or the next page of their results)
+  QUERY_EMBEDDING_TTL = 30.days
   # Atlas Search (mongot) timeout. Distinct from MongoDB MaxTimeMSExpired (code 50).
   MONGOT_TIMEOUT_CODE = 65_160
 
@@ -33,6 +35,30 @@ module Searchable
   # damp_resonance_8 and Mr.Smith one each), starting and ending with a letter, digit or underscore
   # ('trees' is trees)
   SEARCH_WORD = /#{WORD_CHAR}(?:(?:#{WORD_CHAR}|#{APOSTROPHE_CHAR_CLASS}|\.)*#{WORD_CHAR})?/
+
+  class << self
+    attr_writer :query_embedding_cache
+
+    def query_embedding_cache
+      @query_embedding_cache ||= RedisCache.store
+    end
+
+    # The embedding of what someone searched for, from Redis if it's been searched for lately, as asking OpenRouter takes
+    # about 0.4s. The words are kept only as a digest, with the model and dimensions, so changing either starts afresh.
+    # Nil, and not kept, if OpenRouter fails or is slow
+    def query_embedding(query)
+      words = query.squish.downcase
+      key = "query-embedding:#{Digest::SHA256.hexdigest([*OpenRouter::EMBEDDING_DEFAULTS.values_at(:model, :dimensions), words].join(':'))}"
+      cached = query_embedding_cache.read(key)
+      return cached if cached
+
+      embedding = OpenRouter.embedding(query, input_type: 'search_query', timeout: VECTOR_EMBEDDING_TIMEOUT_SECONDS)
+      query_embedding_cache.write(key, embedding, expires_in: QUERY_EMBEDDING_TTL) if embedding.present?
+      embedding
+    rescue StandardError # rubocop:disable Dandelion/SwallowedError -- search goes on by text when the embedding can't be had (OpenRouter down or slow), which would otherwise report on every search; /stats/atlas checks vector search works
+      nil
+    end
+  end
 
   class_methods do
     def search(query, scope = all, child_scope: nil, limit: nil, build_records: false, phrase_boost: 1, fuzzy_text: false, autocomplete: autocomplete_fields, vector_weight: nil, query_vector: nil, regex_search: Padrino.env != :production, pipeline_metadata: nil, emails: false, most_words: false)
@@ -138,11 +164,7 @@ module Searchable
         # Vector search when asked for and the model has embeddings, with the query's embedding unless given one
         # (query_vector: /stats/atlas searches with a stored event's)
         if vector_weight && vector_weight > 0 && fields.key?(EMBEDDING_FIELD)
-          query_vector ||= begin
-            OpenRouter.embedding(query, input_type: 'search_query', timeout: VECTOR_EMBEDDING_TIMEOUT_SECONDS)
-          rescue StandardError # rubocop:disable Dandelion/SwallowedError -- search goes on by text when the embedding can't be had (OpenRouter down or slow), which would otherwise report on every search; /stats/atlas checks vector search works
-            nil
-          end
+          query_vector ||= Searchable.query_embedding(query)
         else
           query_vector = nil
         end
@@ -158,13 +180,15 @@ module Searchable
                             end
 
             fetch_limit = limit ? limit * 2 : 100
-            num_candidates = 20 * fetch_limit
 
+            # exact compares the query with every vector the filter leaves (about 1,000 of 19,500 events, Dec 2026) rather
+            # than going through the index's graph of them all, which MongoDB says is slow when a filter excludes 90% or
+            # more: 17 of 58 searches took over half a second. It suits up to about 10,000 vectors
             vector_search_stage = {
               index: VECTOR_INDEX,
               path: EMBEDDING_FIELD,
               queryVector: query_vector,
-              numCandidates: num_candidates,
+              exact: true,
               limit: fetch_limit
             }
             vector_search_stage[:filter] = vector_filter if vector_filter

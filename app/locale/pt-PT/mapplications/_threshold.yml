@@ -1,8 +1,0 @@
-pt-PT:
-  mapplications:
-    _threshold:
-      places_remaining:
-        one: "%{count} vaga restante"
-        other: "%{count} vagas restantes"
-      automatically_accepting: A aceitar automaticamente candidaturas com %{threshold} %{vouchers}
-      magic_number: Qual acha que deve ser o número mágico?

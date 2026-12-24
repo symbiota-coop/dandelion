@@ -1,0 +1,35 @@
+pmails:
+  build:
+    people:
+      en:
+        one: "%{count} person"
+        other: "%{count} people"
+      de:
+        one: "%{count} Person"
+        other: "%{count} Personen"
+      es:
+        one: "%{count} persona"
+        other: "%{count} personas"
+      fr:
+        one: "%{count} personne"
+        other: "%{count} personnes"
+      pt-PT:
+        one: "%{count} pessoa"
+        other: "%{count} pessoas"
+      sv:
+        one: "%{count} person"
+        other: "%{count} personer"
+    save_and_continue:
+      en: Save and continue
+      de: Speichern und fortfahren
+      es: Guardar y continuar
+      fr: Enregistrer et continuer
+      pt-PT: Guardar e continuar
+      sv: Spara och fortsätt
+    set_to_field:
+      en: "Please set the To field"
+      de: "Bitte füllen Sie das Feld „An“ aus"
+      es: "Indica el campo Para"
+      fr: "Veuillez renseigner le champ Destinataires"
+      pt-PT: "Defina o campo Para"
+      sv: "Fyll i fältet Till"

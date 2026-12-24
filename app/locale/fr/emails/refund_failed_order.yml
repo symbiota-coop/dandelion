@@ -1,5 +1,0 @@
-fr:
-  emails:
-    refund_failed_order:
-      tried_html: "Nous avons essayé de rembourser la commande de %{name} (<a href=\"mailto:%{email}\">%{email}</a>) pour l'événement <a href=\"%{url}\">%{event}</a> via %{provider}, mais nous avons reçu une erreur :"
-      retry: Vous pouvez retenter le remboursement depuis votre tableau de bord %{provider}.

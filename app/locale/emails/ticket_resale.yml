@@ -1,0 +1,51 @@
+emails:
+  ticket_resale:
+    body_html:
+      en: 'FYI, %{name} (<a href="mailto:%{email}">%{email}</a>) purchased a resale ticket for the event <a href="%{event_url}">%{event_name}</a> from %{previous_name} (<a href="mailto:%{previous_email}">%{previous_email}</a>).'
+      de: 'Zur Information: %{name} (<a href="mailto:%{email}">%{email}</a>) hat ein Wiederverkaufsticket für die Veranstaltung <a href="%{event_url}">%{event_name}</a> von %{previous_name} (<a href="mailto:%{previous_email}">%{previous_email}</a>) gekauft.'
+      es: 'Solo para que lo sepas: %{name} (<a href="mailto:%{email}">%{email}</a>) ha comprado una entrada de reventa para el evento <a href="%{event_url}">%{event_name}</a> a %{previous_name} (<a href="mailto:%{previous_email}">%{previous_email}</a>).'
+      fr: 'Pour information, %{name} (<a href="mailto:%{email}">%{email}</a>) a acheté un billet revendu pour l''événement <a href="%{event_url}">%{event_name}</a> à %{previous_name} (<a href="mailto:%{previous_email}">%{previous_email}</a>).'
+      pt-PT: 'Para sua informação, %{name} (<a href="mailto:%{email}">%{email}</a>) comprou um bilhete de revenda para o evento <a href="%{event_url}">%{event_name}</a> a %{previous_name} (<a href="mailto:%{previous_email}">%{previous_email}</a>).'
+      sv: 'Bara så att du vet: %{name} (<a href="mailto:%{email}">%{email}</a>) har köpt en återförsäljningsbiljett till evenemanget <a href="%{event_url}">%{event_name}</a> av %{previous_name} (<a href="mailto:%{previous_email}">%{previous_email}</a>).'
+    credit_refund_price:
+      en: " (%{amount})"
+      de: " (%{amount})"
+      es: " (%{amount})"
+      fr: " (%{amount})"
+      pt-PT: " (%{amount})"
+      sv: " (%{amount})"
+    credit_refund:
+      en: "Dandelion did not refund this ticket automatically. It was bought in an order that used credit or a fixed discount, so its price%{price} may be more than was paid for it: the order paid %{total} in all. Please refund the original ticketholder what they paid for this ticket."
+      de: "Dandelion hat dieses Ticket nicht automatisch erstattet. Es wurde in einer Bestellung gekauft, bei der Guthaben oder ein fester Rabatt verwendet wurde, daher kann sein Preis%{price} höher sein als der dafür gezahlte Betrag: Die Bestellung hat insgesamt %{total} bezahlt. Bitte erstatten Sie dem ursprünglichen Ticketinhaber, was er für dieses Ticket bezahlt hat."
+      es: "Dandelion no ha reembolsado esta entrada automáticamente. Se compró en un pedido que usó crédito o un descuento fijo, así que su precio%{price} puede ser mayor que lo que se pagó por ella: el pedido pagó %{total} en total. Reembolsa a la persona que tenía la entrada originalmente lo que pagó por esta."
+      fr: "Dandelion n'a pas remboursé ce billet automatiquement. Il a été acheté dans une commande qui utilisait du crédit ou une réduction fixe, son prix%{price} peut donc être supérieur à ce qui a été payé : la commande a payé %{total} au total. Veuillez rembourser au premier détenteur du billet ce qu'il a payé pour ce billet."
+      pt-PT: "O Dandelion não reembolsou este bilhete automaticamente. Foi comprado numa encomenda que utilizou crédito ou um desconto fixo, pelo que o seu preço%{price} pode ser superior ao que foi pago: a encomenda pagou %{total} no total. Reembolse o primeiro titular do bilhete pelo valor que pagou por este bilhete."
+      sv: "Dandelion återbetalade inte den här biljetten automatiskt. Den köptes i en beställning som använde tillgodohavande eller en fast rabatt, så dess pris%{price} kan vara högre än vad som betalades för den: beställningen betalade %{total} totalt. Återbetala vad den ursprungliga biljettinnehavaren betalade för den här biljetten."
+    manual_refund_amount:
+      en: " (%{amount})"
+      de: " (%{amount})"
+      es: " (%{amount})"
+      fr: " (%{amount})"
+      pt-PT: " (%{amount})"
+      sv: " (%{amount})"
+    manual_refund_intro:
+      en: "Dandelion could not refund this ticket automatically%{amount}."
+      de: "Dandelion konnte dieses Ticket%{amount} nicht automatisch erstatten."
+      es: "Dandelion no ha podido reembolsar esta entrada automáticamente%{amount}."
+      fr: "Dandelion n'a pas pu rembourser ce billet automatiquement%{amount}."
+      pt-PT: "O Dandelion não conseguiu reembolsar este bilhete automaticamente%{amount}."
+      sv: "Dandelion kunde inte återbetala den här biljetten automatiskt%{amount}."
+    gocardless_html:
+      en: 'It was paid by GoCardless instalments, so please refund any collected payments and cancel remaining instalments from the <a href="https://manage.gocardless.com/">GoCardless dashboard</a>.'
+      de: 'Es wurde in GoCardless-Raten bezahlt. Bitte erstatten Sie daher bereits eingezogene Zahlungen und stornieren Sie die verbleibenden Raten im <a href="https://manage.gocardless.com/">GoCardless-Dashboard</a>.'
+      es: 'Se pagó mediante cuotas de GoCardless, así que reembolsa los pagos ya cobrados y cancela las cuotas restantes desde el <a href="https://manage.gocardless.com/">panel de GoCardless</a>.'
+      fr: 'Il a été payé en plusieurs fois via GoCardless, veuillez donc rembourser les paiements déjà prélevés et annuler les échéances restantes depuis le <a href="https://manage.gocardless.com/">tableau de bord GoCardless</a>.'
+      pt-PT: 'Foi pago em prestações através do GoCardless, pelo que deve reembolsar os pagamentos já cobrados e cancelar as prestações restantes no <a href="https://manage.gocardless.com/">painel do GoCardless</a>.'
+      sv: 'Den betalades med GoCardless-delbetalningar, så återbetala eventuella inkasserade betalningar och avbryt återstående delbetalningar från <a href="https://manage.gocardless.com/">GoCardless-översikten</a>.'
+    refund_separately:
+      en: "Please refund the original ticketholder separately."
+      de: "Bitte erstatten Sie dem ursprünglichen Ticketinhaber den Betrag separat."
+      es: "Reembolsa por separado a la persona que tenía la entrada originalmente."
+      fr: "Veuillez rembourser séparément le premier détenteur du billet."
+      pt-PT: "Reembolse o primeiro titular do bilhete separadamente."
+      sv: "Återbetala den ursprungliga biljettinnehavaren separat."

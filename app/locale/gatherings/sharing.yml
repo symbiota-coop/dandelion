@@ -1,0 +1,51 @@
+gatherings:
+  sharing:
+    lead:
+      en: What do you want to share with %{name}?
+      de: Was möchten Sie mit %{name} teilen?
+      es: "¿Qué quieres compartir con %{name}?"
+      fr: Que souhaitez-vous partager avec %{name} ?
+      pt-PT: O que quer partilhar com %{name}?
+      sv: Vad vill du dela med %{name}?
+    privacy:
+      en: Your profile's privacy settings always apply. Here you can share more with this gathering only.
+      de: Die Datenschutzeinstellungen Ihres Profils gelten immer. Hier können Sie nur mit dieser Zusammenkunft mehr teilen.
+      es: Los ajustes de privacidad de tu perfil siempre se aplican. Aquí puedes compartir más solo con este encuentro.
+      fr: Les paramètres de confidentialité de votre profil s'appliquent toujours. Ici, vous pouvez partager davantage avec ce rassemblement uniquement.
+      pt-PT: As definições de privacidade do seu perfil aplicam-se sempre. Aqui pode partilhar mais apenas com este encontro.
+      sv: Din profils sekretessinställningar gäller alltid. Här kan du dela mer enbart med den här sammankomsten.
+    open:
+      en: Anyone with the link can join this gathering, so everyone in it may include people you don't know.
+      de: Alle mit dem Link können dieser Zusammenkunft beitreten, daher können darin auch Menschen sein, die Sie nicht kennen.
+      es: Cualquiera que tenga el enlace puede unirse a este encuentro, así que puede haber personas que no conoces.
+      fr: Toute personne disposant du lien peut rejoindre ce rassemblement, ses membres peuvent donc inclure des personnes que vous ne connaissez pas.
+      pt-PT: Qualquer pessoa com a ligação pode aderir a este encontro, pelo que todos os membros podem incluir pessoas que não conhece.
+      sv: Alla som har länken kan gå med i den här sammankomsten, så alla i den kan inkludera personer du inte känner.
+    no_one_else:
+      en: No one else
+      de: Niemand sonst
+      es: Nadie más
+      fr: Personne d'autre
+      pt-PT: Mais ninguém
+      sv: Ingen annan
+    profile_option:
+      en: Only who your profile shows it to (%{level})
+      de: Nur für diejenigen, denen Ihr Profil es anzeigt (%{level})
+      es: Solo a quienes se lo muestra tu perfil (%{level})
+      fr: Seulement les personnes auxquelles votre profil le montre (%{level})
+      pt-PT: Apenas quem o seu perfil permite (%{level})
+      sv: Bara de som din profil visar det för (%{level})
+    not_added_html:
+      en: 'You haven''t added one: <a href="/accounts/edit">edit your profile</a>'
+      de: 'Sie haben noch nichts hinzugefügt: <a href="/accounts/edit">Profil bearbeiten</a>'
+      es: 'No has añadido ninguno: <a href="/accounts/edit">edita tu perfil</a>'
+      fr: 'Vous n''en avez pas ajouté : <a href="/accounts/edit">modifiez votre profil</a>'
+      pt-PT: 'Ainda não adicionou: <a href="/accounts/edit">edite o seu perfil</a>'
+      sv: 'Du har inte lagt till något: <a href="/accounts/edit">redigera din profil</a>'
+    location_note:
+      en: Shown as an area on the members map, not your address
+      de: Wird als Gebiet auf der Mitgliederkarte angezeigt, nicht als Ihre Adresse
+      es: Se muestra como una zona en el mapa de miembros, no tu dirección
+      fr: Affichée comme une zone sur la carte des membres, pas votre adresse
+      pt-PT: Mostrada como uma área no mapa de membros, não a sua morada
+      sv: Visas som ett område på medlemskartan, inte din adress

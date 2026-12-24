@@ -1,0 +1,58 @@
+events:
+  _locked:
+    duplicate_unlock_html:
+      en: "This is a duplicate of %{original}, currently visible to event admins only: make your edits, then uncheck the Locked checkbox and save to unlock it."
+      de: "Dies ist ein Duplikat von %{original} und derzeit nur für Veranstaltungsadministratoren sichtbar: Nehmen Sie Ihre Änderungen vor, deaktivieren Sie dann das Kontrollkästchen „Gesperrt“ und speichern Sie, um die Sperre aufzuheben."
+      es: "Este evento es un duplicado de %{original} y ahora mismo solo lo ven los administradores del evento: haz tus cambios, luego desmarca la casilla Bloqueado y guarda para desbloquearlo."
+      fr: "Ceci est un doublon de %{original}, actuellement visible uniquement des administrateurs de l'événement : faites vos modifications, puis décochez la case Verrouillé et enregistrez pour le déverrouiller."
+      pt-PT: "Este evento é um duplicado de %{original}, atualmente visível apenas para os administradores do evento: faça as suas alterações, desmarque a caixa Bloqueado e guarde para o desbloquear."
+      sv: "Det här är en kopia av %{original} som just nu bara är synlig för evenemangets administratörer: gör dina ändringar, avmarkera sedan rutan Låst och spara för att låsa upp den."
+    duplicate_unlock_edit_html:
+      en: "This is a duplicate of %{original}, currently visible to event admins only: <a href=\"%{path}\">make your edits</a>, then uncheck the Locked checkbox and save to unlock it."
+      de: "Dies ist ein Duplikat von %{original} und derzeit nur für Veranstaltungsadministratoren sichtbar: <a href=\"%{path}\">Nehmen Sie Ihre Änderungen vor</a>, deaktivieren Sie dann das Kontrollkästchen „Gesperrt“ und speichern Sie, um die Sperre aufzuheben."
+      es: "Este evento es un duplicado de %{original} y ahora mismo solo lo ven los administradores del evento: <a href=\"%{path}\">haz tus cambios</a>, luego desmarca la casilla Bloqueado y guarda para desbloquearlo."
+      fr: "Ceci est un doublon de %{original}, actuellement visible uniquement des administrateurs de l'événement : <a href=\"%{path}\">faites vos modifications</a>, puis décochez la case Verrouillé et enregistrez pour le déverrouiller."
+      pt-PT: "Este evento é um duplicado de %{original}, atualmente visível apenas para os administradores do evento: <a href=\"%{path}\">faça as suas alterações</a>, desmarque a caixa Bloqueado e guarde para o desbloquear."
+      sv: "Det här är en kopia av %{original} som just nu bara är synlig för evenemangets administratörer: <a href=\"%{path}\">gör dina ändringar</a>, avmarkera sedan rutan Låst och spara för att låsa upp den."
+    duplicate_html:
+      en: This is a duplicate of %{original}. Make your edits here.
+      de: Dies ist ein Duplikat von %{original}. Nehmen Sie Ihre Änderungen hier vor.
+      es: Este evento es un duplicado de %{original}. Haz tus cambios aquí.
+      fr: Ceci est un doublon de %{original}. Faites vos modifications ici.
+      pt-PT: Este evento é um duplicado de %{original}. Faça aqui as suas alterações.
+      sv: Det här är en kopia av %{original}. Gör dina ändringar här.
+    add_payment_details_html:
+      en: You must <a href="%{path}">add details for Stripe or another payment processor in the Payments tab of your organisation</a> to take payments.
+      de: Sie müssen <a href="%{path}">im Tab „Zahlungen“ Ihrer Organisation Angaben zu Stripe oder einem anderen Zahlungsdienstleister hinzufügen</a>, um Zahlungen anzunehmen.
+      es: Para cobrar pagos, debes <a href="%{path}">añadir los datos de Stripe u otro procesador de pagos en la pestaña Pagos de tu organización</a>.
+      fr: Vous devez <a href="%{path}">ajouter les informations de Stripe ou d'un autre prestataire de paiement dans l'onglet Paiements de votre organisation</a> pour encaisser des paiements.
+      pt-PT: Para receber pagamentos, tem de <a href="%{path}">adicionar os dados do Stripe ou de outro processador de pagamentos no separador Pagamentos da sua organização</a>.
+      sv: Du måste <a href="%{path}">lägga till uppgifter för Stripe eller en annan betalningsleverantör på fliken Betalningar i din organisation</a> för att kunna ta emot betalningar.
+    locked_admin:
+      en: This event is currently locked and visible to event admins only.
+      de: Diese Veranstaltung ist derzeit gesperrt und nur für Veranstaltungsadministratoren sichtbar.
+      es: Este evento está bloqueado y ahora mismo solo lo ven los administradores del evento.
+      fr: Cet événement est actuellement verrouillé et visible uniquement des administrateurs de l'événement.
+      pt-PT: Este evento está atualmente bloqueado e visível apenas para os administradores do evento.
+      sv: Det här evenemanget är just nu låst och bara synligt för evenemangets administratörer.
+    unlock:
+      en: Uncheck the Locked checkbox and save to unlock it.
+      de: Deaktivieren Sie das Kontrollkästchen „Gesperrt“ und speichern Sie, um die Sperre aufzuheben.
+      es: Desmarca la casilla Bloqueado y guarda para desbloquearlo.
+      fr: Décochez la case Verrouillé et enregistrez pour le déverrouiller.
+      pt-PT: Desmarque a caixa Bloqueado e guarde para o desbloquear.
+      sv: Avmarkera rutan Låst och spara för att låsa upp det.
+    edit_and_unlock_html:
+      en: <a href="%{path}">Edit the event</a>, uncheck the Locked checkbox and save to unlock it.
+      de: <a href="%{path}">Bearbeiten Sie die Veranstaltung</a>, deaktivieren Sie das Kontrollkästchen „Gesperrt“ und speichern Sie, um die Sperre aufzuheben.
+      es: <a href="%{path}">Edita el evento</a>, desmarca la casilla Bloqueado y guarda para desbloquearlo.
+      fr: <a href="%{path}">Modifiez l'événement</a>, décochez la case Verrouillé et enregistrez pour le déverrouiller.
+      pt-PT: <a href="%{path}">Edite o evento</a>, desmarque a caixa Bloqueado e guarde para o desbloquear.
+      sv: <a href="%{path}">Redigera evenemanget</a>, avmarkera rutan Låst och spara för att låsa upp det.
+    submitted:
+      en: The event has been submitted for review. It's currently locked and visible to event admins only.
+      de: Die Veranstaltung wurde zur Prüfung eingereicht. Sie ist derzeit gesperrt und nur für Veranstaltungsadministratoren sichtbar.
+      es: El evento se ha enviado para su revisión. Ahora mismo está bloqueado y solo lo ven los administradores del evento.
+      fr: L'événement a été soumis pour relecture. Il est actuellement verrouillé et visible uniquement des administrateurs de l'événement.
+      pt-PT: O evento foi submetido para revisão. Está atualmente bloqueado e visível apenas para os administradores do evento.
+      sv: Evenemanget har skickats in för granskning. Det är just nu låst och bara synligt för evenemangets administratörer.

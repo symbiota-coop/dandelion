@@ -1,5 +1,0 @@
-sv:
-  stats:
-    atlas:
-      title: Atlas
-      description_html: "CI körs på vanlig MongoDB, och utvecklingsmiljön och testerna söker med reguljära uttryck, så de här kontrollerna prövar de funktioner som bara finns i Atlas, på den här databasen: varje sökbar modells Atlas Search-index, och sökningar via <code>Searchable</code> efter en nyligen skapad post med ett helt ord, med början av ett ord (autocomplete) och med dess embedding (<code>$vectorSearch</code> med <code>$rankFusion</code>), samt att ett kontos e-postadress, eller delen från @, bara hittar kontot för dem som kan se e-postadresser."

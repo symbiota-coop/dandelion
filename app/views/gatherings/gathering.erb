@@ -6,7 +6,7 @@
     </div>
     <% if @gathering.intro_for_members %>
       <div class="card mb-3">
-        <h3 class="card-header text-bg-primary"><%= t('.welcome', name: @gathering.name) %></h3>
+        <h3 class="card-header"><%= t('.welcome', name: @gathering.name) %></h3>
         <div class="card-body">
           <div class="wysiwyg">
             <%== Sanitize.fragment(Rinku.auto_link(@gathering.intro_for_members), Sanitize::Config::DANDELION) %>
@@ -22,7 +22,7 @@
       <p class="text-body-secondary small"><%= @gathering.location %></p>
     <% end %>
     <div class="card mb-3">
-      <h3 class="card-header chill"><%= t('.online_now') %></h3>
+      <h3 class="card-header"><%= t('.online_now') %></h3>
       <div class="card-body">
         <div class="image-wall">
           <% @gathering.members.and(:last_active.gt => 5.minutes.ago).each { |account| %>

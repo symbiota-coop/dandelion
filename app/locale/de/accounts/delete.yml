@@ -1,6 +1,0 @@
-de:
-  accounts:
-    delete:
-      only_admin: "Sie sind der einzige Administrator dieser Zusammenkünfte. Machen Sie jemand anderen zum Administrator jeder Zusammenkunft oder löschen Sie sie, bevor Sie Ihr Konto löschen:"
-      instructions: Um Ihr Konto vollständig zu entfernen, geben Sie Ihre E-Mail-Adresse (%{email}) in das Feld unten ein und klicken Sie auf „Konto löschen“.
-      delete_account: Konto löschen

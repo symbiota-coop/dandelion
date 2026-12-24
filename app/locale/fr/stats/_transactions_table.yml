@@ -1,7 +1,0 @@
-fr:
-  stats:
-    _transactions_table:
-      first_of: "10 sur %{total}"
-      count: Nombre
-      total: Total
-      xhr: XHR

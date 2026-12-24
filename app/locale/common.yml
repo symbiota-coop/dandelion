@@ -1,0 +1,262 @@
+# Short labels that read the same wherever they're used (AGENTS.md, Translation): a key whose text is one of
+# these in every language uses it instead (test_common_labels). Add one only for a label that needs no context
+common:
+  search:
+    en: Search
+    de: Suchen
+    es: Buscar
+    fr: Rechercher
+    pt-PT: Pesquisar
+    sv: Sök
+  name:
+    en: Name
+    de: Name
+    es: Nombre
+    fr: Nom
+    pt-PT: Nome
+    sv: Namn
+  close:
+    en: Close
+    de: Schließen
+    es: Cerrar
+    fr: Fermer
+    pt-PT: Fechar
+    sv: Stäng
+  email:
+    en: Email
+    de: E-Mail
+    es: Email
+    fr: E-mail
+    pt-PT: Email
+    sv: E-post
+  description:
+    en: Description
+    de: Beschreibung
+    es: Descripción
+    fr: Description
+    pt-PT: Descrição
+    sv: Beskrivning
+  location:
+    en: Location
+    de: Ort
+    es: Ubicación
+    fr: Lieu
+    pt-PT: Localização
+    sv: Plats
+  delete:
+    en: Delete
+    de: Löschen
+    es: Eliminar
+    fr: Supprimer
+    pt-PT: Eliminar
+    sv: Ta bort
+  edit:
+    en: Edit
+    de: Bearbeiten
+    es: Editar
+    fr: Modifier
+    pt-PT: Editar
+    sv: Redigera
+  save:
+    en: Save
+    de: Speichern
+    es: Guardar
+    fr: Enregistrer
+    pt-PT: Guardar
+    sv: Spara
+  remove:
+    en: Remove
+    de: Entfernen
+    es: Quitar
+    fr: Retirer
+    pt-PT: Remover
+    sv: Ta bort
+  sort_by:
+    en: Sort by
+    de: Sortieren nach
+    es: Ordenar por
+    fr: Trier par
+    pt-PT: Ordenar por
+    sv: Sortera efter
+  date:
+    en: Date
+    de: Datum
+    es: Fecha
+    fr: Date
+    pt-PT: Data
+    sv: Datum
+  map:
+    en: Map
+    de: Karte
+    es: Mapa
+    fr: Carte
+    pt-PT: Mapa
+    sv: Karta
+  sign_in:
+    en: Sign in
+    de: Anmelden
+    es: Iniciar sesión
+    fr: Se connecter
+    pt-PT: Iniciar sessão
+    sv: Logga in
+  sign_up:
+    en: Sign up
+    de: Registrieren
+    es: Registrarse
+    fr: S'inscrire
+    pt-PT: Registar-se
+    sv: Registrera dig
+  online:
+    en: Online
+    de: Online
+    es: Online
+    fr: En ligne
+    pt-PT: Online
+    sv: Online
+  in_person:
+    en: In person
+    de: Vor Ort
+    es: Presencial
+    fr: En personne
+    pt-PT: Presencial
+    sv: På plats
+  amount:
+    en: Amount
+    de: Betrag
+    es: Importe
+    fr: Montant
+    pt-PT: Valor
+    sv: Belopp
+  gender:
+    en: Gender
+    de: Geschlecht
+    es: Género
+    fr: Genre
+    pt-PT: Género
+    sv: Kön
+  events:
+    en: Events
+    de: Veranstaltungen
+    es: Eventos
+    fr: Événements
+    pt-PT: Eventos
+    sv: Evenemang
+  event:
+    en: Event
+    de: Veranstaltung
+    es: Evento
+    fr: Événement
+    pt-PT: Evento
+    sv: Evenemang
+  organisations:
+    en: Organisations
+    de: Organisationen
+    es: Organizaciones
+    fr: Organisations
+    pt-PT: Organizações
+    sv: Organisationer
+  organisation:
+    en: Organisation
+    de: Organisation
+    es: Organización
+    fr: Organisation
+    pt-PT: Organização
+    sv: Organisation
+  activities:
+    en: Activities
+    de: Aktivitäten
+    es: Actividades
+    fr: Activités
+    pt-PT: Atividades
+    sv: Aktiviteter
+  gatherings:
+    en: Gatherings
+    de: Zusammenkünfte
+    es: Encuentros
+    fr: Rassemblements
+    pt-PT: Encontros
+    sv: Sammankomster
+  local_groups:
+    en: Local groups
+    de: Lokalgruppen
+    es: Grupos locales
+    fr: Groupes locaux
+    pt-PT: Grupos locais
+    sv: Lokalgrupper
+  facilitators:
+    en: Facilitators
+    de: Facilitators
+    es: Facilitadores
+    fr: Animateurs
+    pt-PT: Facilitadores
+    sv: Facilitatorer
+  tickets:
+    en: Tickets
+    de: Tickets
+    es: Entradas
+    fr: Billets
+    pt-PT: Bilhetes
+    sv: Biljetter
+  feedback:
+    en: Feedback
+    de: Feedback
+    es: Opiniones
+    fr: Avis
+    pt-PT: Feedback
+    sv: Feedback
+  discount:
+    en: Discount
+    de: Rabatt
+    es: Descuento
+    fr: Réduction
+    pt-PT: Desconto
+    sv: Rabatt
+  donations:
+    en: Donations
+    de: Spenden
+    es: Donaciones
+    fr: Dons
+    pt-PT: Donativos
+    sv: Donationer
+  messages:
+    en: Messages
+    de: Nachrichten
+    es: Mensajes
+    fr: Messages
+    pt-PT: Mensagens
+    sv: Meddelanden
+  links:
+    en: Links
+    de: Links
+    es: Enlaces
+    fr: Liens
+    pt-PT: Ligações
+    sv: Länkar
+  all_events:
+    en: All events
+    de: Alle Veranstaltungen
+    es: Todos los eventos
+    fr: Tous les événements
+    pt-PT: Todos os eventos
+    sv: Alla evenemang
+  create_an_event:
+    en: Create an event
+    de: Veranstaltung erstellen
+    es: Crear un evento
+    fr: Créer un événement
+    pt-PT: Criar um evento
+    sv: Skapa ett evenemang
+  qr_code:
+    en: QR code
+    de: QR-Code
+    es: Código QR
+    fr: Code QR
+    pt-PT: Código QR
+    sv: QR-kod
+  version:
+    en: Version
+    de: Version
+    es: Versión
+    fr: Version
+    pt-PT: Versão
+    sv: Version

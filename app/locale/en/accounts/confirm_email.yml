@@ -1,7 +1,0 @@
-en:
-  accounts:
-    confirm_email:
-      signed_out: "We signed out other browsers, as this account's email address hasn't been confirmed yet. If someone else might have set this account up, confirm your email address: that also replaces its password and disconnects any accounts like Google that were connected before, so they can't sign back in."
-      confirm_html: Confirm that <strong>%{email}</strong> is your email address?
-      confirm_button: Confirm my email address
-      not_now: Not now

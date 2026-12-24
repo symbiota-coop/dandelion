@@ -12,7 +12,7 @@ namespace :frontend do
 
     # When each version of a package was published, from the npm registry, fetched once per package
     release_times = Hash.new do |h, package|
-      response = Faraday.get("https://registry.npmjs.org/#{package}")
+      response = Faraday.new(request: { open_timeout: 10, timeout: 60 }).get("https://registry.npmjs.org/#{package}")
       raise "#{package}: npm registry #{response.status}" unless response.status == 200
 
       h[package] = JSON.parse(response.body)['time']
@@ -31,7 +31,7 @@ namespace :frontend do
         raise "#{package}@#{version}: released #{format("%.1f", age / 86_400)} days ago, under the 7-day cooldown" if age < 7 * 86_400
       end
 
-      response = Faraday.get(url)
+      response = Faraday.new(request: { open_timeout: 10, timeout: 60 }).get(url)
       raise "#{url}: #{response.status}" unless response.status == 200
       # jsDelivr minifies a .min file a package doesn't have itself, and its output can change: load the package's own file
       raise "#{url}: minified by jsDelivr, not in the package" if response.body[0, 500].include?('Minified by jsDelivr')

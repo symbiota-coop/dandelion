@@ -1,0 +1,44 @@
+membership_row:
+  _actions:
+    only_admin_hint:
+      en: Make someone else an admin before unadmining or removing them
+      de: Machen Sie zuerst jemand anderen zum Administrator, bevor Sie diese Person als Administrator entfernen oder aus der Zusammenkunft entfernen
+      es: Nombra administrador a otra persona antes de quitarle el rol de administrador o eliminarla
+      fr: Nommez un autre administrateur avant de retirer les droits d'administrateur de cette personne ou de la retirer
+      pt-PT: Torne outra pessoa administradora antes de remover os direitos de administrador ou de a remover
+      sv: Gör någon annan till administratör innan du tar bort administratörsrollen eller tar bort personen
+    only_admin:
+      en: Only admin
+      de: Einziger Administrator
+      es: Único administrador
+      fr: Seul administrateur
+      pt-PT: Único administrador
+      sv: Enda administratören
+    unadmin:
+      en: Unadmin
+      de: Administratorrolle entziehen
+      es: Quitar administrador
+      fr: Retirer les droits d'administrateur
+      pt-PT: Remover administrador
+      sv: Ta bort som administratör
+    make_admin:
+      en: Make admin
+      de: Zum Administrator machen
+      es: Hacer administrador
+      fr: Nommer administrateur
+      pt-PT: Tornar administrador
+      sv: Gör till administratör
+    confirm_remove:
+      en: Are you sure you want to remove this person from the gathering?
+      de: Möchten Sie diese Person wirklich aus der Zusammenkunft entfernen?
+      es: ¿Seguro que quieres eliminar a esta persona del encuentro?
+      fr: Voulez-vous vraiment retirer cette personne du rassemblement ?
+      pt-PT: Tem a certeza de que quer remover esta pessoa do encontro?
+      sv: Är du säker på att du vill ta bort den här personen från sammankomsten?
+    remove:
+      en: Remove
+      de: Entfernen
+      es: Eliminar
+      fr: Retirer
+      pt-PT: Remover
+      sv: Ta bort

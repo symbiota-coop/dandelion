@@ -1,7 +1,0 @@
-pt-PT:
-  gatherings:
-    join:
-      preview: Pré-visualização do formulário de adesão (já é membro de %{name})
-      full: "%{name} está agora cheio, com todas as %{limit} vagas preenchidas"
-      join: Aderir
-      confirm_not_robot: "Confirme que não é um robô"

@@ -1,0 +1,61 @@
+timetables:
+  _attendees:
+    you:
+      en: You're interested
+      de: Sie sind interessiert
+      es: Te interesa
+      fr: Vous êtes intéressé
+      pt-PT: Tem interesse
+      sv: Du är intresserad
+    you_and_others:
+      en:
+        one: You and %{count} other interested
+        other: You and %{count} others interested
+      de:
+        one: Sie und %{count} weitere Person interessiert
+        other: Sie und %{count} weitere Personen interessiert
+      es:
+        one: A ti y a %{count} persona más os interesa
+        other: A ti y a %{count} personas más os interesa
+      fr:
+        one: Vous et %{count} autre personne intéressée
+        other: Vous et %{count} autres personnes intéressées
+      pt-PT:
+        one: Você e mais %{count} pessoa com interesse
+        other: Você e mais %{count} pessoas com interesse
+      sv:
+        one: Du och %{count} till är intresserade
+        other: Du och %{count} till är intresserade
+    people:
+      en:
+        one: "%{count} person interested"
+        other: "%{count} people interested"
+      de:
+        one: "%{count} Person interessiert"
+        other: "%{count} Personen interessiert"
+      es:
+        one: A %{count} persona le interesa
+        other: A %{count} personas les interesa
+      fr:
+        one: "%{count} personne intéressée"
+        other: "%{count} personnes intéressées"
+      pt-PT:
+        one: "%{count} pessoa com interesse"
+        other: "%{count} pessoas com interesse"
+      sv:
+        one: "%{count} person är intresserad"
+        other: "%{count} personer är intresserade"
+    no_longer:
+      en: No longer interested
+      de: Nicht mehr interessiert
+      es: Ya no me interesa
+      fr: Plus intéressé
+      pt-PT: Deixou de ter interesse
+      sv: Inte längre intresserad
+    interested:
+      en: Interested
+      de: Interessiert
+      es: Me interesa
+      fr: Intéressé
+      pt-PT: Tenho interesse
+      sv: Intresserad

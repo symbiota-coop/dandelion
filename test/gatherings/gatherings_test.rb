@@ -358,6 +358,13 @@ class GatheringsTest < ActiveSupport::TestCase
     assert_equal member_membership.id, spend.membership_id
   end
 
+  # A new member of @gathering whose application its admin accepted
+  def accepted_applicant
+    FactoryBot.create(:account).tap do |account|
+      assert @gathering.mapplications.create!(account: account, status: 'pending', processed_by: @account).accept
+    end
+  end
+
   test 'members added by someone else do not follow existing members' do
     create_gathering
     admin = @account
@@ -366,11 +373,11 @@ class GatheringsTest < ActiveSupport::TestCase
     assert Follow.find_by(follower: admin, followee: added)
     assert_nil Follow.find_by(follower: added, followee: admin)
 
-    joiner = FactoryBot.create(:account)
-    @gathering.memberships.create! account: joiner
-    assert Follow.find_by(follower: joiner, followee: admin)
-    assert Follow.find_by(follower: admin, followee: joiner)
-    assert_nil Follow.find_by(follower: added, followee: joiner)
+    applicant = accepted_applicant
+    assert Follow.find_by(follower: applicant, followee: admin)
+    assert Follow.find_by(follower: admin, followee: applicant)
+    assert Follow.find_by(follower: applicant, followee: added)
+    assert_nil Follow.find_by(follower: added, followee: applicant)
   end
 
   test 'applications submitted while signed out for an existing account do not make the account follow members' do
@@ -389,8 +396,10 @@ class GatheringsTest < ActiveSupport::TestCase
 
     mapplication = @gathering.mapplications.find_by(account: victim)
     assert mapplication.submitted_signed_out
+    mapplication.verdicts.create!(type: 'proposer', account: admin)
     mapplication.accept
     assert @gathering.memberships.find_by(account: victim).added_without_applying
+    assert Follow.find_by(follower: admin, followee: victim)
     assert_nil Follow.find_by(follower: victim, followee: admin)
   end
 
@@ -413,9 +422,9 @@ class GatheringsTest < ActiveSupport::TestCase
     adder.destroy
     assert_nil @gathering.memberships.find_by(account: added).added_by_id
 
-    joiner = FactoryBot.create(:account)
-    @gathering.memberships.create! account: joiner
-    assert_nil Follow.find_by(follower: added, followee: joiner)
+    applicant = accepted_applicant
+    assert Follow.find_by(follower: @account, followee: applicant)
+    assert_nil Follow.find_by(follower: added, followee: applicant)
   end
 
   test 'gathering welcome email cannot exfiltrate a sign-in token via an image' do
@@ -469,8 +478,8 @@ class GatheringsTest < ActiveSupport::TestCase
     assert @gathering.memberships.find_by(account: buyer)
   end
 
-  test "ticket buyers added to a gathering don't follow its members" do
-    covers 'gatherings/ticket-buyers-dont-follow-members@9bcb5e'
+  test "ticket buyers added to a gathering don't follow its members, nor are followed by them or by whoever is let in later" do
+    covers 'gatherings/ticket-buyers-dont-follow-members@8dfe17'
     create_gathering
     create_event(prices: [10], gathering: @gathering)
     buyer = FactoryBot.create(:account, phone: '+44 7700 900000', phone_privacy: 'People I follow')
@@ -483,6 +492,25 @@ class GatheringsTest < ActiveSupport::TestCase
     refute Follow.find_by(follower: buyer, followee: @account)
     # So the gathering's admin isn't in their network, and doesn't see their 'People I follow' details
     refute buyer.network.find(@account.id)
+
+    # Nor does the buyer see the members', whenever they joined
+    applicant = accepted_applicant
+    assert Follow.find_by(follower: applicant, followee: @account)
+    assert_equal [], buyer.follower_ids
+
+    # An applicant who buys a ticket is let in once their application is accepted, not before
+    applicant = FactoryBot.create(:account)
+    mapplication = @gathering.mapplications.create!(account: applicant, status: 'pending')
+    order = @event.orders.create!(account: applicant, currency: @event.currency, value: 10, payment_completed: false)
+    order.tickets.create!(event: @event, account: applicant, ticket_type: @event.ticket_types.first, price: 10)
+    order.payment_completed!
+    assert @gathering.memberships.find_by(account: applicant)
+    assert_equal [[], []], [applicant.follower_ids, applicant.network_ids]
+    mapplication.set(processed_by_id: @account.id)
+    assert mapplication.accept
+    assert_includes applicant.follower_ids, @account.id
+    assert_includes applicant.network_ids, @account.id
+    refute_includes applicant.network_ids, buyer.id
   end
 
   test 'anyone with the link can join an open gathering' do

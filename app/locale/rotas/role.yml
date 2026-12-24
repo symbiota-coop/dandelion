@@ -1,0 +1,9 @@
+rotas:
+  role:
+    return_to:
+      en: rota
+      de: Dienstplan
+      es: cuadrante
+      fr: planning
+      pt-PT: escala
+      sv: schema

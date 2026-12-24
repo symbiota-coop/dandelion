@@ -1,8 +1,0 @@
-fr:
-  purchase:
-    _terms_and_conditions:
-      title: Conditions générales
-      agree: J'accepte les conditions générales
-      by_proceeding_html: "En poursuivant, vous acceptez également les <a target=\"_blank\" href=\"/terms\">conditions générales</a> de Dandelion et reconnaissez que cet événement est organisé par %{responsible}, qui en assume la responsabilité financière et juridique."
-      by_proceeding_with_url_html: "En poursuivant, vous acceptez les conditions générales de <a target=\"_blank\" href=\"/terms\">Dandelion</a> et de <a href=\"%{url}\" target=\"_blank\">%{organisation}</a> et reconnaissez que cet événement est organisé par %{responsible}, qui en assume la responsabilité financière et juridique."
-      by_proceeding_default_html: "En poursuivant, vous acceptez les <a target=\"_blank\" href=\"/terms\">conditions générales</a> de Dandelion et reconnaissez que cet événement est organisé par %{responsible}, qui en assume la responsabilité financière et juridique."

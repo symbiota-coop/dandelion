@@ -1,5 +1,0 @@
-es:
-  organisation_tiers:
-    build:
-      return_to: niveles
-      create: Crear un nivel

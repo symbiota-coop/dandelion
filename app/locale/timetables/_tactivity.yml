@@ -1,0 +1,42 @@
+timetables:
+  _tactivity:
+    by_html:
+      en: by %{link}
+      de: von %{link}
+      es: por %{link}
+      fr: par %{link}
+      pt-PT: por %{link}
+      sv: av %{link}
+    comments:
+      en:
+        one: "%{count} comment"
+        other: "%{count} comments"
+      de:
+        one: "%{count} Kommentar"
+        other: "%{count} Kommentare"
+      es:
+        one: "%{count} comentario"
+        other: "%{count} comentarios"
+      fr:
+        one: "%{count} commentaire"
+        other: "%{count} commentaires"
+      pt-PT:
+        one: "%{count} comentário"
+        other: "%{count} comentários"
+      sv:
+        one: "%{count} kommentar"
+        other: "%{count} kommentarer"
+    unschedule_confirm:
+      en: Are you sure you want to unschedule this activity?
+      de: Möchten Sie diese Aktivität wirklich aus dem Programm nehmen?
+      es: "¿Seguro que quieres quitar esta actividad del programa?"
+      fr: Voulez-vous vraiment retirer cette activité du programme ?
+      pt-PT: Tem a certeza de que quer remover esta atividade do horário?
+      sv: Är du säker på att du vill ta bort den här aktiviteten från schemat?
+    unschedule:
+      en: Unschedule
+      de: Aus dem Programm nehmen
+      es: Quitar del programa
+      fr: Retirer du programme
+      pt-PT: Remover do horário
+      sv: Ta bort från schemat

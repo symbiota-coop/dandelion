@@ -1,8 +1,0 @@
-en:
-  emails:
-    reminder_starred:
-      reminder_about: Reminder about
-      starred_html: Just a reminder that your starred event <a href="%{url}">%{event}</a> takes place a week from now.
-      best_wishes: Best wishes,
-      signature: Dandelion
-      opt_out: Opt out of reminders

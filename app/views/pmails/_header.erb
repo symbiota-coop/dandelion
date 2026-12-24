@@ -61,7 +61,7 @@
           <button type="submit" name="send_test" value="1" class="btn btn-primary mb-1"><%= t('.send_test', email: current_account.email) %></button>
           <button type="submit" name="send" value="1" class="btn btn-primary mb-1" data-confirm="<%= t('.confirm_send', count: send_count) %>"><%= t('.send') %></button>
           <% if !@pmail.mailable.is_a?(Event) && @pmail.organisation.mailgun_api_key %>
-            <a href="javascript:;" onclick="$(this).parent().hide(); $('#send_later').show().find('input').prop('disabled', false).attr('required', true); " class="btn btn-primary mb-1"><%= t('.send_later') %></a>
+            <a href="javascript:;" onclick="$(this).parent().hide(); $('#send_later').show().find('input').prop('disabled', false).attr('required', true) " class="btn btn-primary mb-1"><%= t('.send_later') %></a>
           <% end %>
           <button type="submit" name="duplicate" value="1" class="btn btn-outline-primary mb-1"><%= t('.duplicate') %></button>
         <% end %>

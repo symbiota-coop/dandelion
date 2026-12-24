@@ -9,7 +9,7 @@ name: Issue to PR (Claude)
 # issues event never comes: instead, when a review on master finishes, find-bug-issues picks out the bug issues its bots
 # opened during it
 #
-# Auth: CLAUDE_CODE_OAUTH_TOKEN secret (see .github/models.env). Claude pushes and opens the pull request with the
+# Auth: CLAUDE_CODE_OAUTH_TOKEN secret (see config/models.yml). Claude pushes and opens the pull request with the
 # Claude GitHub App's token, which the action gets with the workflow's OIDC token (id-token: write), so the pull request
 # starts CI, as one opened with the workflow's own token wouldn't. The action also refuses actors without write access
 
@@ -97,9 +97,9 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Load models
-        run: | # zizmor: ignore[github-env] -- from master's models.env, which checkout fetches for workflow_run too, not the triggering run's code
-          grep -E "^[A-Z_]+=" .github/models.env >> "$GITHUB_ENV"
+      - name: Load model
+        run: | # zizmor: ignore[github-env] -- from master's models.yml, which checkout fetches for workflow_run too, not the triggering run's code
+          yq -o=json .workflows.claude config/models.yml | jq -er '"CLAUDE_MODEL=\(.model)", "CLAUDE_EFFORT=\(.effort)"' >> "$GITHUB_ENV"
 
       - name: Install Ruby
         uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
@@ -162,7 +162,7 @@ jobs:
             echo 'EOF'
           } >> "$GITHUB_OUTPUT"
 
-      - uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
+      - uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
         with:
           display_report: true
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}

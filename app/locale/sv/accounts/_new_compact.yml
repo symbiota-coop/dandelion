@@ -1,9 +1,0 @@
-sv:
-  accounts:
-    _new_compact:
-      subscribe: Prenumerera
-      get_updates_from: Få e-postuppdateringar från %{name}
-      get_updates_from_and_organisation: Få e-postuppdateringar från %{name} och %{organisation}
-      postcode: Postnummer
-      country: Land
-      confirm_not_robot: "Bekräfta att du inte är en robot"

@@ -1,0 +1,72 @@
+purchase:
+  _purchase:
+    select_tickets:
+      en: Select tickets
+      de: Tickets auswählen
+      es: Seleccionar entradas
+      fr: Sélectionner des billets
+      pt-PT: Selecionar bilhetes
+      sv: Välj biljetter
+    total:
+      en: Total
+      de: Gesamt
+      es: Total
+      fr: Total
+      pt-PT: Total
+      sv: Totalt
+    credit:
+      en: Credit
+      de: Guthaben
+      es: Crédito
+      fr: Crédit
+      pt-PT: Crédito
+      sv: Tillgodohavande
+    balance:
+      en: Balance
+      de: Restbetrag
+      es: Saldo
+      fr: Solde
+      pt-PT: Saldo
+      sv: Saldo
+    register_for_free:
+      en: Register for free
+      de: Kostenlos anmelden
+      es: Registrarme gratis
+      fr: S'inscrire gratuitement
+      pt-PT: Registar-se gratuitamente
+      sv: Anmäl dig gratis
+    your_details:
+      en: Your details
+      de: Ihre Angaben
+      es: Tus datos
+      fr: Vos informations
+      pt-PT: Os seus dados
+      sv: Dina uppgifter
+    signed_in_as:
+      en: Signed in as %{name} (%{email})
+      de: Angemeldet als %{name} (%{email})
+      es: Sesión iniciada como %{name} (%{email})
+      fr: Connecté en tant que %{name} (%{email})
+      pt-PT: Sessão iniciada como %{name} (%{email})
+      sv: Inloggad som %{name} (%{email})
+    payment_continues_html:
+      en: Payment continues in a new tab. If it didn't open, <a target="_blank" rel="noopener">continue to payment</a>.
+      de: Die Zahlung wird in einem neuen Tab fortgesetzt. Falls er sich nicht geöffnet hat, <a target="_blank" rel="noopener">fahren Sie mit der Zahlung fort</a>.
+      es: El pago continúa en una pestaña nueva. Si no se ha abierto, <a target="_blank" rel="noopener">continúa con el pago</a>.
+      fr: Le paiement se poursuit dans un nouvel onglet. S'il ne s'est pas ouvert, <a target="_blank" rel="noopener">continuez vers le paiement</a>.
+      pt-PT: O pagamento continua num novo separador. Se não abriu, <a target="_blank" rel="noopener">continue para o pagamento</a>.
+      sv: Betalningen fortsätter i en ny flik. Om den inte öppnades kan du <a target="_blank" rel="noopener">fortsätta till betalningen</a>.
+    card_error_title:
+      en: There was an error processing the transaction
+      de: Bei der Verarbeitung der Transaktion ist ein Fehler aufgetreten
+      es: Se ha producido un error al procesar la transacción
+      fr: Une erreur est survenue lors du traitement de la transaction
+      pt-PT: Ocorreu um erro ao processar a transação
+      sv: Ett fel uppstod när transaktionen behandlades
+    not_charged:
+      en: You have not be charged. Please refresh the page to try again.
+      de: Ihnen wurde nichts berechnet. Bitte laden Sie die Seite neu, um es erneut zu versuchen.
+      es: No se te ha cobrado nada. Actualiza la página para volver a intentarlo.
+      fr: Vous n'avez pas été débité. Veuillez actualiser la page pour réessayer.
+      pt-PT: Não lhe foi cobrado qualquer valor. Atualize a página para tentar novamente.
+      sv: Du har inte debiterats. Ladda om sidan och försök igen.

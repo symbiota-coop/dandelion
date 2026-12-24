@@ -1,0 +1,16 @@
+gatherings:
+  _names_toggle:
+    show_pictures:
+      en: "Show pictures"
+      de: "Bilder anzeigen"
+      es: "Mostrar fotos"
+      fr: "Afficher les photos"
+      pt-PT: "Mostrar fotografias"
+      sv: "Visa bilder"
+    show_names:
+      en: Show names
+      de: Namen anzeigen
+      es: Mostrar nombres
+      fr: Afficher les noms
+      pt-PT: Mostrar nomes
+      sv: Visa namn

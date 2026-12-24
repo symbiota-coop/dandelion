@@ -1,0 +1,9 @@
+events:
+  _cohosts_box:
+    role:
+      en: "co-host"
+      de: "Mitveranstalter"
+      es: "coorganizador"
+      fr: "co-organisateur"
+      pt-PT: "coorganizador"
+      sv: "medarrangör"

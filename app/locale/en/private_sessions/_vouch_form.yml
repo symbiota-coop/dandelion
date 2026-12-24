@@ -1,8 +1,0 @@
-en:
-  private_sessions:
-    _vouch_form:
-      testimonial: Testimonial (optional)
-      name_and_picture: Your name and picture show with your vouch
-      vouch: Vouch
-      remove_confirm: Remove your vouch for this service?
-      remove: Remove my vouch

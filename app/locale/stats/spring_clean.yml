@@ -1,0 +1,51 @@
+stats:
+  spring_clean:
+    title:
+      en: Spring clean
+      de: Frühjahrsputz
+      es: Limpieza de primavera
+      fr: Grand ménage
+      pt-PT: Limpeza de primavera
+      sv: Vårstädning
+    intro:
+      en: Organisations and gatherings that look abandoned, oldest first, for deleting from their own pages. Nothing is deleted here.
+      de: Organisationen und Zusammenkünfte, die verlassen wirken, die ältesten zuerst, zum Löschen auf ihren eigenen Seiten. Hier wird nichts gelöscht.
+      es: Organizaciones y encuentros que parecen abandonados, los más antiguos primero, para eliminarlos desde sus propias páginas. Aquí no se elimina nada.
+      fr: Organisations et rassemblements qui semblent abandonnés, du plus ancien au plus récent, à supprimer depuis leurs propres pages. Rien n'est supprimé ici.
+      pt-PT: Organizações e encontros que parecem abandonados, os mais antigos primeiro, para eliminar a partir das suas próprias páginas. Nada é eliminado aqui.
+      sv: Organisationer och sammankomster som verkar övergivna, äldst först, att ta bort från sina egna sidor. Inget tas bort här.
+    organisations_description:
+      en: Over a year old, with no image, only the follower who made it, and no events, activities, local groups, mailings or anything else
+      de: Über ein Jahr alt, ohne Bild, nur mit dem Follower, der sie erstellt hat, und ohne Veranstaltungen, Aktivitäten, Lokalgruppen, Mailings oder sonstige Inhalte
+      es: Con más de un año, sin imagen, con un solo seguidor (quien la creó) y sin eventos, actividades, grupos locales, envíos ni nada más
+      fr: Créées il y a plus d'un an, sans image, avec pour seul abonné la personne qui les a créées, et sans événements, activités, groupes locaux, envois ni quoi que ce soit d'autre
+      pt-PT: Com mais de um ano, sem imagem, apenas com o seguidor que a criou e sem eventos, atividades, grupos locais, envios de email nem qualquer outra coisa
+      sv: Över ett år gamla, utan bild, med bara den följare som skapade dem, och utan evenemang, aktiviteter, lokalgrupper, utskick eller något annat
+    gatherings_description:
+      en: Listed and over a month old, with only the member who made it, and no options, timetables, rotas, payments or anything else but its teams
+      de: Gelistet und über einen Monat alt, nur mit dem Mitglied, das sie erstellt hat, und ohne Optionen, Programme, Dienstpläne, Zahlungen oder sonstige Inhalte außer ihren Teams
+      es: Listados, con más de un mes, con un solo miembro (quien lo creó) y sin opciones, programas, cuadrantes, pagos ni nada más salvo sus equipos
+      fr: Listés et créés il y a plus d'un mois, avec pour seul membre la personne qui les a créés, et sans options, programmes, plannings, paiements ni quoi que ce soit d'autre que leurs équipes
+      pt-PT: Listados e com mais de um mês, apenas com o membro que o criou e sem opções, horários, escalas, pagamentos nem qualquer outra coisa além das suas equipas
+      sv: Listade och över en månad gamla, med bara den medlem som skapade dem, och utan alternativ, scheman, pass, betalningar eller något annat än sina team
+    none:
+      en: None
+      de: Keine
+      es: Ninguno
+      fr: Aucun
+      pt-PT: Nenhum
+      sv: Inga
+    created_by:
+      en: Created by
+      de: Erstellt von
+      es: Creado por
+      fr: Créé par
+      pt-PT: Criado por
+      sv: Skapad av
+    created:
+      en: Created
+      de: Erstellt
+      es: Creado
+      fr: Créé
+      pt-PT: Criado
+      sv: Skapad

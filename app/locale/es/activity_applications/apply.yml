@@ -1,8 +1,0 @@
-es:
-  activity_applications:
-    apply:
-      preview: Vista previa del formulario de solicitud (ya eres miembro de %{activity})
-      thanks_html: Gracias por solicitar unirte a <a href="%{path}">%{name}</a>
-      get_back: "¡Te responderemos lo antes posible!"
-      title_html: Solicitar unirte a <a href="%{path}">%{name}</a>
-      apply: Enviar solicitud

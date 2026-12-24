@@ -1,9 +1,0 @@
-pt-PT:
-  activity_applications:
-    _status:
-      accepted: Aceite
-      rejected_contacted: Rejeitada, contactado
-      rejected_to_contact: Rejeitada, a contactar
-      to_interview: Para entrevista
-      on_hold: Em espera
-      pending: Pendente

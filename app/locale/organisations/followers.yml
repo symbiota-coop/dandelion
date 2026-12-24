@@ -1,0 +1,142 @@
+organisations:
+  followers:
+    other:
+      en: "Other"
+      de: "Andere"
+      es: "Otro"
+      fr: "Autre"
+      pt-PT: "Outro"
+      sv: "Annat"
+    search_people:
+      en: Search people
+      de: Personen suchen
+      es: Buscar personas
+      fr: Rechercher des personnes
+      pt-PT: Pesquisar pessoas
+      sv: Sök personer
+    monthly_donor:
+      en: Monthly donor
+      de: Monatliche Spende
+      es: Donante mensual
+      fr: Donateur mensuel
+      pt-PT: Doador mensal
+      sv: Månatlig givare
+    all:
+      en: All
+      de: Alle
+      es: Todos
+      fr: Tous
+      pt-PT: Todos
+      sv: Alla
+    none:
+      en: None
+      de: Keine
+      es: Ninguno
+      fr: Aucun
+      pt-PT: Nenhum
+      sv: Inga
+    connected_to_stripe:
+      en: Connected to Stripe
+      de: Mit Stripe verbunden
+      es: Conectado a Stripe
+      fr: Connecté à Stripe
+      pt-PT: Ligado ao Stripe
+      sv: Kopplad till Stripe
+    subscribed_to_mailer:
+      en: Subscribed to mailer
+      de: Newsletter abonniert
+      es: Suscrito a la newsletter
+      fr: Abonné à la newsletter
+      pt-PT: Subscrito na newsletter
+      sv: Prenumererar på nyhetsbrevet
+    admin:
+      en: Admin
+      de: Administrator
+      es: Administrador
+      fr: Administrateur
+      pt-PT: Administrador
+      sv: Administratör
+    event_manager:
+      en: Event manager
+      de: Veranstaltungsmanager
+      es: Gestor de eventos
+      fr: Gestionnaire d'événements
+      pt-PT: Gestor de eventos
+      sv: Evenemangsansvarig
+    upload_csv:
+      en: Upload CSV
+      de: CSV hochladen
+      es: Subir CSV
+      fr: Importer un CSV
+      pt-PT: Carregar CSV
+      sv: Ladda upp CSV
+    download_csv:
+      en: Download CSV
+      de: CSV herunterladen
+      es: Descargar CSV
+      fr: Télécharger le CSV
+      pt-PT: Transferir CSV
+      sv: Ladda ner CSV
+    add_a_follower:
+      en: Add a follower
+      de: Follower hinzufügen
+      es: Añadir un seguidor
+      fr: Ajouter un abonné
+      pt-PT: Adicionar um seguidor
+      sv: Lägg till en följare
+    add_follower:
+      en: Add follower
+      de: Follower hinzufügen
+      es: Añadir seguidor
+      fr: Ajouter l'abonné
+      pt-PT: Adicionar seguidor
+      sv: Lägg till följare
+    monthly_donation:
+      en: Monthly donation
+      de: Monatliche Spende
+      es: Donación mensual
+      fr: Don mensuel
+      pt-PT: Donativo mensal
+      sv: Månatlig donation
+    subscribed:
+      en: Subscribed
+      de: Abonniert
+      es: Suscrito
+      fr: Abonné
+      pt-PT: Subscrito
+      sv: Prenumererar
+    credit_balance:
+      en: Credit balance
+      de: Guthaben
+      es: Saldo de crédito
+      fr: Solde de crédit
+      pt-PT: Saldo de crédito
+      sv: Tillgodohavande
+    following_since:
+      en: Following since
+      de: Folgt seit
+      es: Sigue desde
+      fr: Abonné depuis
+      pt-PT: A seguir desde
+      sv: Följer sedan
+    notes:
+      en: Notes
+      de: Notizen
+      es: Notas
+      fr: Notes
+      pt-PT: Notas
+      sv: Anteckningar
+    remove_confirm:
+      en: Are you sure you want to remove this person from this organisation?
+      de: Sind Sie sicher, dass Sie diese Person aus dieser Organisation entfernen möchten?
+      es: ¿Seguro que quieres eliminar a esta persona de esta organización?
+      fr: Êtes-vous sûr de vouloir retirer cette personne de cette organisation ?
+      pt-PT: Tem a certeza de que quer remover esta pessoa desta organização?
+      sv: Är du säker på att du vill ta bort den här personen från organisationen?
+    csv_format:
+      en: "CSV, two columns, with headers: name, email"
+      de: "CSV, zwei Spalten, mit Kopfzeile: name, email"
+      es: "CSV, dos columnas, con encabezados: name, email"
+      fr: "CSV, deux colonnes, avec en-têtes : name, email"
+      pt-PT: "CSV, duas colunas, com cabeçalhos: name, email"
+      sv: "CSV, två kolumner, med rubriker: name, email"

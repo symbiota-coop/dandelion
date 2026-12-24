@@ -1,7 +1,0 @@
-es:
-  event_stats_row:
-    _feedback:
-      responses:
-        one: "%{count} respuesta"
-        other: "%{count} respuestas"
-      average_rating: Valoración media %{rating}

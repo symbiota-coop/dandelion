@@ -258,14 +258,15 @@ Dandelion::App.controller do
   post '/e/:slug/event_facilitations/new' do
     @event = event_from_params
     event_admins_only!
-    @event.event_facilitations.create(account_id: params[:event_facilitation][:account_id])
+    event_facilitation = @event.event_facilitations.build(account_id: params[:event_facilitation][:account_id])
+    halt 422, event_facilitation.errors.full_messages.to_sentence unless event_facilitation.save
     redirect back
   end
 
   post '/e/:slug/event_facilitations/destroy' do
     @event = event_from_params
     event_admins_only!
-    @event.event_facilitations.find_by(account_id: params[:account_id]).try(:destroy)
+    @event.event_facilitations.find_by(account_id: params[:account_id])&.destroy
     redirect back
   end
 
@@ -285,7 +286,8 @@ Dandelion::App.controller do
     if params[:cohostship] && params[:cohostship][:organisation_id]
       @organisation = Organisation.find(params[:cohostship][:organisation_id]) || not_found
       organisation_admins_or_event_managers_only! if @organisation.restrict_cohosting?
-      @event.cohostships.create(organisation: @organisation)
+      cohostship = @event.cohostships.build(organisation: @organisation)
+      halt 422, cohostship.errors.full_messages.to_sentence unless cohostship.save
     end
     redirect back
   end
@@ -294,7 +296,7 @@ Dandelion::App.controller do
     @event = event_from_params
     event_admins_only!
     kick!(redirect_url: "/e/#{@event.slug}") unless event_cohost_remover?
-    @event.cohostships.find_by(organisation_id: params[:organisation_id]).try(:destroy)
+    @event.cohostships.find_by(organisation_id: params[:organisation_id])&.destroy
     redirect back
   end
 
@@ -364,14 +366,15 @@ Dandelion::App.controller do
   post '/e/:slug/event_sessions/new' do
     @event = event_from_params
     event_admins_only!
-    @event.event_sessions.create(mass_assigning(params[:event_session], EventSession))
+    event_session = @event.event_sessions.build(mass_assigning(params[:event_session], EventSession))
+    halt 422, event_session.errors.full_messages.to_sentence unless event_session.save
     redirect back
   end
 
   post '/e/:slug/event_sessions/destroy' do
     @event = event_from_params
     event_admins_only!
-    @event.event_sessions.find(params[:event_session_id]).try(:destroy)
+    @event.event_sessions.find(params[:event_session_id])&.destroy
     redirect back
   end
 

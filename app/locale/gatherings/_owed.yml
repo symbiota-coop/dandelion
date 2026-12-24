@@ -1,0 +1,37 @@
+gatherings:
+  _owed:
+    owe:
+      en: "You owe %{owed}. (You've paid %{paid} of a requested contribution of %{requested}.)"
+      de: "Sie schulden %{owed}. (Sie haben %{paid} von einem erbetenen Beitrag von %{requested} bezahlt.)"
+      es: "Debes %{owed}. (Has pagado %{paid} de una contribución solicitada de %{requested}.)"
+      fr: "Vous devez %{owed}. (Vous avez payé %{paid} sur une contribution demandée de %{requested}.)"
+      pt-PT: "Deve %{owed}. (Pagou %{paid} de uma contribuição solicitada de %{requested}.)"
+      sv: "Du är skyldig %{owed}. (Du har betalat %{paid} av ett begärt bidrag på %{requested}.)"
+    pay_with:
+      en: Pay with %{chain}
+      de: Mit %{chain} bezahlen
+      es: Pagar con %{chain}
+      fr: Payer avec %{chain}
+      pt-PT: Pagar com %{chain}
+      sv: Betala med %{chain}
+    qr:
+      en: "or use this QR code with Valora:"
+      de: "oder verwenden Sie diesen QR-Code mit Valora:"
+      es: "o usa este código QR con Valora:"
+      fr: "ou utilisez ce code QR avec Valora :"
+      pt-PT: "ou utilize este código QR com a Valora:"
+      sv: "eller använd den här QR-koden med Valora:"
+    manual:
+      en: Making a manual transaction? You will find pasting these details easier if you 'Expand view' first.
+      de: Sie führen eine manuelle Transaktion durch? Das Einfügen dieser Angaben ist einfacher, wenn Sie zuerst auf „Ansicht erweitern“ klicken.
+      es: ¿Vas a hacer una transacción manual? Te será más fácil pegar estos datos si primero pulsas «Ampliar vista».
+      fr: Vous effectuez une transaction manuelle ? Il sera plus facile de coller ces informations si vous cliquez d'abord sur « Agrandir la vue ».
+      pt-PT: Vai fazer uma transação manual? Será mais fácil colar estes detalhes se primeiro clicar em 'Expand view'.
+      sv: Gör du en manuell transaktion? Det blir enklare att klistra in de här uppgifterna om du först väljer ”Expand view”.
+    looking:
+      en: Looking for your transaction...
+      de: Ihre Transaktion wird gesucht …
+      es: Buscando tu transacción...
+      fr: Recherche de votre transaction…
+      pt-PT: A procurar a sua transação...
+      sv: Letar efter din transaktion...

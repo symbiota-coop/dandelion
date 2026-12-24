@@ -1,0 +1,9 @@
+events:
+  _check_in_toggle:
+    checked_in:
+      en: Checked in
+      de: Eingecheckt
+      es: Con check-in
+      fr: Enregistré
+      pt-PT: Check-in feito
+      sv: Incheckad

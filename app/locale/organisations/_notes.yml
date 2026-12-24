@@ -1,0 +1,16 @@
+organisations:
+  _notes:
+    notes:
+      en: Notes
+      de: Notizen
+      es: Notas
+      fr: Notes
+      pt-PT: Notas
+      sv: Anteckningar
+    save:
+      en: Save notes
+      de: Notizen speichern
+      es: Guardar notas
+      fr: Enregistrer les notes
+      pt-PT: Guardar notas
+      sv: Spara anteckningar

@@ -1,0 +1,121 @@
+stats:
+  traces:
+    title:
+      en: Traces
+      de: Traces
+      es: Trazas
+      fr: Traces
+      pt-PT: Traces
+      sv: Traces
+    intro_html:
+      en: "Transactions and their spans, saved by Sentry's <code>before_send_transaction</code>."
+      de: "Transaktionen und ihre Spans, gespeichert von Sentrys <code>before_send_transaction</code>."
+      es: "Transacciones y sus spans, guardados por <code>before_send_transaction</code> de Sentry."
+      fr: "Transactions et leurs spans, enregistrées par <code>before_send_transaction</code> de Sentry."
+      pt-PT: "Transações e os seus spans, guardados pelo <code>before_send_transaction</code> do Sentry."
+      sv: "Transaktioner och deras spans, sparade av Sentrys <code>before_send_transaction</code>."
+    transaction:
+      en: Transaction
+      de: Transaktion
+      es: Transacción
+      fr: Transaction
+      pt-PT: Transação
+      sv: Transaktion
+    all:
+      en: All
+      de: Alle
+      es: Todas
+      fr: Toutes
+      pt-PT: Todas
+      sv: Alla
+    xhr:
+      en: XHR
+      de: XHR
+      es: XHR
+      fr: XHR
+      pt-PT: XHR
+      sv: XHR
+    yes_option:
+      en: "Yes"
+      de: "Ja"
+      es: "Sí"
+      fr: "Oui"
+      pt-PT: "Sim"
+      sv: "Ja"
+    no_option:
+      en: "No"
+      de: "Nein"
+      es: "No"
+      fr: "Non"
+      pt-PT: "Não"
+      sv: "Nej"
+    at_least:
+      en: At least (ms)
+      de: Mindestens (ms)
+      es: Al menos (ms)
+      fr: Au moins (ms)
+      pt-PT: Pelo menos (ms)
+      sv: Minst (ms)
+    delete_old:
+      en: Delete old traces
+      de: Alte Traces löschen
+      es: Eliminar trazas antiguas
+      fr: Supprimer les anciennes traces
+      pt-PT: Eliminar traces antigos
+      sv: Ta bort gamla traces
+    delete_before:
+      en: Delete traces from commits before
+      de: Traces von Commits löschen vor
+      es: Eliminar trazas de commits anteriores a
+      fr: Supprimer les traces des commits antérieurs à
+      pt-PT: Eliminar traces de commits anteriores a
+      sv: Ta bort traces från commits före
+    delete_confirm:
+      en: Delete every trace saved by an earlier commit?
+      de: Alle Traces löschen, die von einem früheren Commit gespeichert wurden?
+      es: ¿Eliminar todas las trazas guardadas por un commit anterior?
+      fr: Supprimer toutes les traces enregistrées par un commit antérieur ?
+      pt-PT: Eliminar todos os traces guardados por um commit anterior?
+      sv: Ta bort alla traces som sparats av en tidigare commit?
+    none:
+      en: No traces saved yet
+      de: Noch keine Traces gespeichert
+      es: Aún no hay trazas guardadas
+      fr: Aucune trace enregistrée pour le moment
+      pt-PT: Ainda não há traces guardados
+      sv: Inga traces sparade ännu
+    time:
+      en: Time
+      de: Zeit
+      es: Tiempo
+      fr: Temps
+      pt-PT: Tempo
+      sv: Tid
+    duration:
+      en: Duration
+      de: Dauer
+      es: Duración
+      fr: Durée
+      pt-PT: Duração
+      sv: Varaktighet
+    spans:
+      en: Spans
+      de: Spans
+      es: Spans
+      fr: Spans
+      pt-PT: Spans
+      sv: Spans
+    commit:
+      en: Commit
+      de: Commit
+      es: Commit
+      fr: Commit
+      pt-PT: Commit
+      sv: Commit
+    ms:
+      en: "%{ms} ms"
+      de: "%{ms} ms"
+      es: "%{ms} ms"
+      fr: "%{ms} ms"
+      pt-PT: "%{ms} ms"
+      sv: "%{ms} ms"

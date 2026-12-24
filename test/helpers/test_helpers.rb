@@ -116,7 +116,7 @@ module TestHelpers
 
   def assert_associated(entity, account, association_name)
     assert entity.send(association_name).find_by(account: account),
-           "Expected #{account.email} to be associated with #{entity.class.name} '#{entity.try(:name) || entity.id}'"
+           "Expected #{account.email} to be associated with #{entity.class.name} '#{entity.respond_to?(:name) ? entity.name : entity.id}'"
   end
 
   def assert_cannot_reassign_organisation_or_account(record)

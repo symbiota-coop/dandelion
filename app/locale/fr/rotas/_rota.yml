@@ -1,8 +1,0 @@
-fr:
-  rotas:
-    _rota:
-      points:
-        one: "%{number} point"
-        other: "%{number} points"
-      new_role: Nouveau rôle
-      new_slot: Nouvelle place

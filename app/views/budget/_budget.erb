@@ -106,7 +106,7 @@
         <th><%= t('.paid_by') %></th>
         <th><%= t('.reimbursed') %></th>
       </tr>
-      <% @gathering.spends.sort_by { |spend| [spend.reimbursed ? 1 : 0, spend.team.try(:name) || '', -spend.amount] }.each { |spend| %>
+      <% @gathering.spends.sort_by { |spend| [spend.reimbursed ? 1 : 0, spend.team&.name || '', -spend.amount] }.each { |spend| %>
       <tr>
         <td>
           <a href="/g/<%= @gathering.slug %>/spends/<%= spend.id %>/edit" data-open-in-modal>

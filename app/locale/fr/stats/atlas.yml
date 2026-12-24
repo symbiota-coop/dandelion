@@ -1,5 +1,0 @@
-fr:
-  stats:
-    atlas:
-      title: Atlas
-      description_html: "La CI s'exécute sur un MongoDB ordinaire, et le développement et les tests utilisent la recherche par expression régulière. Ces vérifications portent donc sur les fonctionnalités propres à Atlas, sur cette base de données : l'index Atlas Search de chaque modèle interrogeable, et les recherches via <code>Searchable</code> d'un enregistrement récent par mot entier, par début de mot (saisie semi-automatique) et par son embedding (<code>$vectorSearch</code> avec <code>$rankFusion</code>), ainsi que le fait que l'e-mail d'un compte, ou la partie qui suit le @, ne le trouve que pour les personnes autorisées à voir les e-mails."

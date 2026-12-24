@@ -1,8 +1,0 @@
-en:
-  events:
-    events:
-      list_an_event: List an event
-      want_to_list_html: Want to list an event? First you'll need to <a href="/o/new">create an organisation</a>
-      create_under: Create an event under
-      or_create_organisation_html: or <a href="/o/new">create a new organisation</a>
-      view_your_events: View your upcoming and past events

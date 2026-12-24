@@ -1,6 +1,0 @@
-fr:
-  events_build:
-    _drafts:
-      title: Brouillons
-      saved_ago: enregistré il y a %{time}
-      delete_draft: Supprimer le brouillon

@@ -1,0 +1,17 @@
+organisations:
+  payments:
+    _paypal:
+      title:
+        en: PayPal
+        de: PayPal
+        es: PayPal
+        fr: PayPal
+        pt-PT: PayPal
+        sv: PayPal
+      setup_html:
+        en: Create an app under <code>Apps &amp; Credentials</code> in the <a href="https://developer.paypal.com/dashboard/applications/live">PayPal Developer Dashboard</a> and copy the live client ID and secret.
+        de: Erstellen Sie im <a href="https://developer.paypal.com/dashboard/applications/live">PayPal Developer Dashboard</a> unter <code>Apps &amp; Credentials</code> eine App und kopieren Sie die Live-Client-ID und das Secret.
+        es: Crea una aplicación en <code>Apps &amp; Credentials</code> del <a href="https://developer.paypal.com/dashboard/applications/live">panel para desarrolladores de PayPal</a> y copia el ID de cliente y el secreto reales.
+        fr: Créez une application sous <code>Apps &amp; Credentials</code> dans le <a href="https://developer.paypal.com/dashboard/applications/live">tableau de bord développeur PayPal</a> et copiez l'identifiant client et le secret live.
+        pt-PT: Crie uma aplicação em <code>Apps &amp; Credentials</code> no <a href="https://developer.paypal.com/dashboard/applications/live">painel de programadores do PayPal</a> e copie o ID de cliente e o segredo de produção.
+        sv: Skapa en app under <code>Apps &amp; Credentials</code> i <a href="https://developer.paypal.com/dashboard/applications/live">PayPal Developer Dashboard</a> och kopiera det skarpa klient-ID:t och hemligheten.

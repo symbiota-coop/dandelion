@@ -17,7 +17,7 @@
 </style>
 <script>
   $(function() {
-    $('#cohosts input').change(function() {
+    $('#cohosts input').on('change', function() {
       this.form.submit()
     })
     $('label[for="cohostship_featured"]').text('').show()

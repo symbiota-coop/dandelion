@@ -20,7 +20,7 @@ class GetWritesTest < ActiveSupport::TestCase
   end
 
   test 'a GET route that writes outside the allowlist fails the test, naming the route, the collection and what to do' do
-    PageView.stub(:create, ->(**) { Stash.create!(key: 'written by a GET', value: 'x') }) { get '/' }
+    PageView.stub(:create!, ->(**) { Stash.create!(key: 'written by a GET', value: 'x') }) { get '/' }
     assert Stash.find_by(key: 'written by a GET'), 'the stub was reached'
     message = get_writes_failure
     assert_includes message, 'GET /: insert stashes'

@@ -1,0 +1,4970 @@
+mongoid:
+  attributes:
+    account:
+      name:
+        en: Full name
+        de: Vollständiger Name
+        es: Nombre completo
+        fr: Nom complet
+        pt-PT: Nome completo
+        sv: Fullständigt namn
+      image:
+        en: Photo
+        de: Foto
+        es: Foto
+        fr: Photo
+        pt-PT: Fotografia
+        sv: Foto
+      phone:
+        en: Phone number
+        de: Telefonnummer
+        es: Número de teléfono
+        fr: Numéro de téléphone
+        pt-PT: Número de telemóvel
+        sv: Telefonnummer
+      unsubscribed:
+        en: Opt out of all emails from Dandelion
+        de: Alle E-Mails von Dandelion abbestellen
+        es: No recibir ningún correo de Dandelion
+        fr: Ne plus recevoir aucun e-mail de Dandelion
+        pt-PT: Não receber qualquer email do Dandelion
+        sv: Avregistrera mig från all e-post från Dandelion
+      unsubscribed_messages:
+        en: Opt out of email notifications of direct messages
+        de: E-Mail-Benachrichtigungen über Direktnachrichten abbestellen
+        es: No recibir notificaciones por correo de mensajes directos
+        fr: Ne plus recevoir de notifications par e-mail des messages privés
+        pt-PT: Não receber notificações por email de mensagens diretas
+        sv: Avregistrera mig från e-postaviseringar om direktmeddelanden
+      unsubscribed_feedback:
+        en: Opt out of requests for feedback
+        de: Feedback-Anfragen abbestellen
+        es: No recibir solicitudes de opiniones
+        fr: Ne plus recevoir de demandes d'avis
+        pt-PT: Não receber pedidos de feedback
+        sv: Avregistrera mig från förfrågningar om feedback
+      unsubscribed_reminders:
+        en: Opt out of event reminders
+        de: Veranstaltungserinnerungen abbestellen
+        es: No recibir recordatorios de eventos
+        fr: Ne plus recevoir de rappels d'événements
+        pt-PT: Não receber lembretes de eventos
+        sv: Avregistrera mig från evenemangspåminnelser
+      hidden:
+        en: Make my profile private and visible only to me
+        de: Mein Profil privat und nur für mich sichtbar machen
+        es: Hacer mi perfil privado y visible solo para mí
+        fr: Rendre mon profil privé et visible uniquement par moi
+        pt-PT: Tornar o meu perfil privado e visível apenas para mim
+        sv: Gör min profil privat och synlig bara för mig
+      hear_about:
+        en: How did you hear about this event?
+        de: Wie haben Sie von dieser Veranstaltung erfahren?
+        es: "¿Cómo has conocido este evento?"
+        fr: Comment avez-vous entendu parler de cet événement ?
+        pt-PT: Como teve conhecimento deste evento?
+        sv: Hur hörde du talas om det här evenemanget?
+      locale:
+        en: Language
+        de: Sprache
+        es: Idioma
+        fr: Langue
+        pt-PT: Idioma
+        sv: Språk
+      name_transliterated:
+        de: Transliterierter Name
+        es: Nombre transliterado
+        fr: Nom translittéré
+        pt-PT: Nome transliterado
+        sv: Transkriberat namn
+      email:
+        de: E-Mail
+        es: Email
+        fr: E-mail
+        pt-PT: Email
+        sv: E-post
+      username:
+        de: Benutzername
+        es: Nombre de usuario
+        fr: Nom d'utilisateur
+        pt-PT: Nome de utilizador
+        sv: Användarnamn
+      website:
+        de: Website
+        es: Sitio web
+        fr: Site web
+        pt-PT: Website
+        sv: Webbplats
+      gender:
+        de: Geschlecht
+        es: Género
+        fr: Genre
+        pt-PT: Género
+        sv: Kön
+      date_of_birth:
+        de: Geburtsdatum
+        es: Fecha de nacimiento
+        fr: Date de naissance
+        pt-PT: Data de nascimento
+        sv: Födelsedatum
+      dietary_requirements:
+        de: Ernährungsbedürfnisse
+        es: Requisitos dietéticos
+        fr: Régime alimentaire
+        pt-PT: Restrições alimentares
+        sv: Kostönskemål
+      time_zone:
+        de: Zeitzone
+        es: Zona horaria
+        fr: Fuseau horaire
+        pt-PT: Fuso horário
+        sv: Tidszon
+      crypted_password:
+        de: Verschlüsseltes Passwort
+        es: Contraseña cifrada
+        fr: Mot de passe chiffré
+        pt-PT: Palavra-passe encriptada
+        sv: Krypterat lösenord
+      has_image:
+        de: Hat Bild
+        es: Tiene imagen
+        fr: A une image
+        pt-PT: Tem imagem
+        sv: Har bild
+      sign_ins_count:
+        de: Anzahl der Anmeldungen
+        es: Número de inicios de sesión
+        fr: Nombre de connexions
+        pt-PT: Número de inícios de sessão
+        sv: Antal inloggningar
+      link_token:
+        de: Link-Token
+        es: Token de enlace
+        fr: Jeton de lien
+        pt-PT: Token de ligação
+        sv: Länktoken
+      sign_in_code_digest:
+        de: Digest des Anmeldecodes
+        es: Resumen del código de inicio de sesión
+        fr: Empreinte du code de connexion
+        pt-PT: Resumo do código de início de sessão
+        sv: Sammandrag av inloggningskod
+      sign_in_code_nonce:
+        de: Nonce des Anmeldecodes
+        es: Nonce del código de inicio de sesión
+        fr: Nonce du code de connexion
+        pt-PT: Nonce do código de início de sessão
+        sv: Engångsvärde för inloggningskod
+      sign_in_code_expires_at:
+        de: Anmeldecode läuft ab am
+        es: Caducidad del código de inicio de sesión
+        fr: Le code de connexion expire le
+        pt-PT: Expiração do código de início de sessão
+        sv: Inloggningskoden går ut
+      session_token:
+        de: Sitzungs-Token
+        es: Token de sesión
+        fr: Jeton de session
+        pt-PT: Token de sessão
+        sv: Sessionstoken
+      api_key:
+        de: API-Schlüssel
+        es: Clave de API
+        fr: Clé d'API
+        pt-PT: Chave da API
+        sv: API-nyckel
+      ics_key:
+        de: ICS-Schlüssel
+        es: Clave ICS
+        fr: Clé ICS
+        pt-PT: Chave ICS
+        sv: ICS-nyckel
+      last_active:
+        de: Zuletzt aktiv
+        es: Última actividad
+        fr: Dernière activité
+        pt-PT: Última atividade
+        sv: Senast aktiv
+      last_checked_notifications:
+        de: Benachrichtigungen zuletzt geprüft
+        es: Últimas notificaciones revisadas
+        fr: Notifications consultées pour la dernière fois
+        pt-PT: Últimas notificações verificadas
+        sv: Notiser senast kontrollerade
+      last_checked_messages:
+        de: Nachrichten zuletzt geprüft
+        es: Últimos mensajes revisados
+        fr: Messages consultés pour la dernière fois
+        pt-PT: Últimas mensagens verificadas
+        sv: Meddelanden senast kontrollerade
+      location:
+        de: Ort
+        es: Ubicación
+        fr: Lieu
+        pt-PT: Localização
+        sv: Plats
+      coordinates:
+        de: Koordinaten
+        es: Coordenadas
+        fr: Coordonnées
+        pt-PT: Coordenadas
+        sv: Koordinater
+      map_hex:
+        de: Karten-Hex
+        es: Hexágono del mapa
+        fr: Hexagone de carte
+        pt-PT: Hex do mapa
+        sv: Kartruta
+      default_currency:
+        de: Standardwährung
+        es: Moneda predeterminada
+        fr: Devise par défaut
+        pt-PT: Moeda predefinida
+        sv: Standardvaluta
+      bio:
+        de: Über mich
+        es: Biografía
+        fr: Biographie
+        pt-PT: Biografia
+        sv: Presentation
+      can_message:
+        de: Kann Nachrichten senden
+        es: Puede enviar mensajes
+        fr: Peut envoyer des messages
+        pt-PT: Pode enviar mensagens
+        sv: Kan skicka meddelanden
+      blocked_from_messaging:
+        de: Für Nachrichten gesperrt
+        es: Bloqueado para enviar mensajes
+        fr: Bloqué de la messagerie
+        pt-PT: Bloqueado de enviar mensagens
+        sv: Blockerad från att skicka meddelanden
+      failed_sign_in_attempts:
+        de: Fehlgeschlagene Anmeldeversuche
+        es: Intentos fallidos de inicio de sesión
+        fr: Tentatives de connexion échouées
+        pt-PT: Tentativas de início de sessão falhadas
+        sv: Misslyckade inloggningsförsök
+      password_sign_in_paused_until:
+        de: Anmeldung per Passwort pausiert bis
+        es: Inicio de sesión con contraseña en pausa hasta
+        fr: Connexion par mot de passe suspendue jusqu'au
+        pt-PT: Início de sessão com palavra-passe suspenso até
+        sv: Inloggning med lösenord pausad till
+      minimal_head:
+        de: Minimaler Head
+        es: Cabecera mínima
+        fr: En-tête minimal
+        pt-PT: Head mínimo
+        sv: Minimal head
+      theme_color:
+        de: Designfarbe
+        es: Color del tema
+        fr: Couleur du thème
+        pt-PT: Cor do tema
+        sv: Temafärg
+      feedback_summary:
+        de: Feedback-Zusammenfassung
+        es: Resumen de valoraciones
+        fr: Résumé des avis
+        pt-PT: Resumo do feedback
+        sv: Sammanfattning av feedback
+      feedback_summary_last_refreshed_at:
+        de: Feedback-Zusammenfassung zuletzt aktualisiert am
+        es: Resumen de valoraciones actualizado por última vez
+        fr: Résumé des avis actualisé pour la dernière fois le
+        pt-PT: Resumo do feedback atualizado pela última vez em
+        sv: Sammanfattning av feedback senast uppdaterad
+      feedback_summary_requested_at:
+        de: Feedback-Zusammenfassung angefordert am
+        es: Resumen de valoraciones solicitado
+        fr: Résumé des avis demandé le
+        pt-PT: Resumo do feedback pedido em
+        sv: Sammanfattning av feedback begärd
+      feedback_summary_failed_at:
+        de: Feedback-Zusammenfassung fehlgeschlagen am
+        es: Resumen de valoraciones fallido
+        fr: Échec du résumé des avis le
+        pt-PT: Resumo do feedback falhou em
+        sv: Sammanfattning av feedback misslyckades
+      youtube_video_url:
+        de: YouTube-Video-URL
+        es: URL del vídeo de YouTube
+        fr: URL de la vidéo YouTube
+        pt-PT: URL do vídeo do YouTube
+        sv: URL till YouTube-video
+      sent_first_event_email:
+        de: Erste Veranstaltungs-E-Mail gesendet
+        es: Primer email de evento enviado
+        fr: E-mail du premier événement envoyé
+        pt-PT: Email do primeiro evento enviado
+        sv: Skickat första evenemangsmejlet
+      event_feedbacks_as_facilitator_count:
+        de: Anzahl der Veranstaltungs-Feedbacks als Facilitator
+        es: Número de valoraciones como facilitador
+        fr: Nombre d'avis sur les événements en tant qu'animateur
+        pt-PT: Número de feedbacks de eventos como facilitador
+        sv: Antal feedback på evenemang som facilitator
+      event_feedbacks_as_facilitator_average_rating:
+        de: Durchschnittliche Bewertung der Veranstaltungs-Feedbacks als Facilitator
+        es: Puntuación media como facilitador
+        fr: Note moyenne des avis sur les événements en tant qu'animateur
+        pt-PT: Avaliação média de feedbacks de eventos como facilitador
+        sv: Genomsnittligt betyg på evenemang som facilitator
+      past_events_as_facilitator_count:
+        de: Anzahl vergangener Veranstaltungen als Facilitator
+        es: Número de eventos pasados como facilitador
+        fr: Nombre d'événements passés en tant qu'animateur
+        pt-PT: Número de eventos passados como facilitador
+        sv: Antal tidigare evenemang som facilitator
+      event_tag_names:
+        de: Namen der Veranstaltungs-Tags
+        es: Nombres de etiquetas de eventos
+        fr: Noms des étiquettes d'événement
+        pt-PT: Nomes das etiquetas de eventos
+        sv: Taggnamn för evenemang
+      email_confirmed:
+        de: E-Mail bestätigt
+        es: Email confirmado
+        fr: E-mail confirmé
+        pt-PT: Email confirmado
+        sv: E-post bekräftad
+      updated_profile:
+        de: Profil aktualisiert
+        es: Perfil actualizado
+        fr: Profil mis à jour
+        pt-PT: Perfil atualizado
+        sv: Uppdaterad profil
+      admin:
+        de: Administrator
+        es: Administrador
+        fr: Administrateur
+        pt-PT: Administrador
+        sv: Administratör
+      block_reply_by_email:
+        de: Antworten per E-Mail blockieren
+        es: Bloquear respuestas por email
+        fr: Bloquer les réponses par e-mail
+        pt-PT: Bloquear resposta por email
+        sv: Blockera svar via e-post
+      seen_intro_tour:
+        de: Einführungstour gesehen
+        es: Visita introductoria vista
+        fr: A vu la visite d'introduction
+        pt-PT: Visita de introdução vista
+        sv: Har sett introduktionsrundan
+      has_signed_in:
+        de: Hat sich angemeldet
+        es: Ha iniciado sesión
+        fr: S'est connecté
+        pt-PT: Já iniciou sessão
+        sv: Har loggat in
+      legacy_sessions_revoked:
+        de: Alte Sitzungen widerrufen
+        es: Sesiones antiguas revocadas
+        fr: Anciennes sessions révoquées
+        pt-PT: Sessões antigas revogadas
+        sv: Äldre sessioner återkallade
+      ended_sessions_for_email_sign_in:
+        de: Sitzungen für Anmeldung per E-Mail beendet
+        es: Sesiones finalizadas por inicio de sesión con email
+        fr: Sessions terminées pour la connexion par e-mail
+        pt-PT: Sessões terminadas para início de sessão por email
+        sv: Avslutade sessioner vid inloggning via e-post
+      confirm_email_prompt_owed:
+        de: E-Mail-Bestätigung ausstehend
+        es: Aviso de confirmación de email pendiente
+        fr: Invite de confirmation de l'e-mail due
+        pt-PT: Pedido de confirmação de email pendente
+        sv: Påminnelse om att bekräfta e-post återstår
+      email_privacy:
+        de: Datenschutz der E-Mail
+        es: Privacidad del email
+        fr: Confidentialité de l'e-mail
+        pt-PT: Privacidade do email
+        sv: Sekretess för e-post
+      location_privacy:
+        de: Datenschutz des Orts
+        es: Privacidad de la ubicación
+        fr: Confidentialité de la localisation
+        pt-PT: Privacidade da localização
+        sv: Sekretess för plats
+      phone_privacy:
+        de: Datenschutz der Telefonnummer
+        es: Privacidad del teléfono
+        fr: Confidentialité du téléphone
+        pt-PT: Privacidade do telemóvel
+        sv: Sekretess för telefon
+      website_privacy:
+        de: Datenschutz der Website
+        es: Privacidad del sitio web
+        fr: Confidentialité du site web
+        pt-PT: Privacidade do website
+        sv: Sekretess för webbplats
+      date_of_birth_privacy:
+        de: Datenschutz des Geburtsdatums
+        es: Privacidad de la fecha de nacimiento
+        fr: Confidentialité de la date de naissance
+        pt-PT: Privacidade da data de nascimento
+        sv: Sekretess för födelsedatum
+      gender_privacy:
+        de: Datenschutz des Geschlechts
+        es: Privacidad del género
+        fr: Confidentialité du genre
+        pt-PT: Privacidade do género
+        sv: Sekretess för kön
+      bio_privacy:
+        de: Datenschutz von Über mich
+        es: Privacidad de la biografía
+        fr: Confidentialité de la biographie
+        pt-PT: Privacidade da biografia
+        sv: Sekretess för presentation
+      last_active_privacy:
+        de: Datenschutz von Zuletzt aktiv
+        es: Privacidad de la última actividad
+        fr: Confidentialité de la dernière activité
+        pt-PT: Privacidade da última atividade
+        sv: Sekretess för senast aktiv
+      organisations_privacy:
+        de: Datenschutz der Organisationen
+        es: Privacidad de las organizaciones
+        fr: Confidentialité des organisations
+        pt-PT: Privacidade das organizações
+        sv: Sekretess för organisationer
+      local_groups_privacy:
+        de: Datenschutz der Lokalgruppen
+        es: Privacidad de los grupos locales
+        fr: Confidentialité des groupes locaux
+        pt-PT: Privacidade dos grupos locais
+        sv: Sekretess för lokalgrupper
+      activities_privacy:
+        de: Datenschutz der Aktivitäten
+        es: Privacidad de las actividades
+        fr: Confidentialité des activités
+        pt-PT: Privacidade das atividades
+        sv: Sekretess för aktiviteter
+      gatherings_privacy:
+        de: Datenschutz der Zusammenkünfte
+        es: Privacidad de los encuentros
+        fr: Confidentialité des rassemblements
+        pt-PT: Privacidade dos encontros
+        sv: Sekretess för sammankomster
+      following_privacy:
+        de: Datenschutz der Gefolgten
+        es: Privacidad de los seguidos
+        fr: Confidentialité des abonnements
+        pt-PT: Privacidade de quem segue
+        sv: Sekretess för följer
+      followers_privacy:
+        de: Datenschutz der Follower
+        es: Privacidad de los seguidores
+        fr: Confidentialité des abonnés
+        pt-PT: Privacidade dos seguidores
+        sv: Sekretess för följare
+    activity:
+      privacy:
+        en: Access
+        de: Zugang
+        es: Acceso
+        fr: Accès
+        pt-PT: Acesso
+        sv: Åtkomst
+      email:
+        en: Contact email
+        de: Kontakt-E-Mail
+        es: Correo electrónico de contacto
+        fr: E-mail de contact
+        pt-PT: Email de contacto
+        sv: Kontakt-e-post
+      slug:
+        en: URL
+        de: URL
+        es: URL
+        fr: URL
+        pt-PT: URL
+        sv: URL
+      hide_image:
+        en: Don't ask for photo
+        de: Nicht nach einem Foto fragen
+        es: No pedir foto
+        fr: Ne pas demander de photo
+        pt-PT: Não pedir fotografia
+        sv: Be inte om foto
+      hide_location:
+        en: Don't ask for location
+        de: Nicht nach dem Standort fragen
+        es: No pedir ubicación
+        fr: Ne pas demander le lieu
+        pt-PT: Não pedir localização
+        sv: Be inte om plats
+      hide_date_of_birth:
+        en: Don't ask for date of birth
+        de: Nicht nach dem Geburtsdatum fragen
+        es: No pedir fecha de nacimiento
+        fr: Ne pas demander la date de naissance
+        pt-PT: Não pedir data de nascimento
+        sv: Be inte om födelsedatum
+      hide_gender:
+        en: Don't ask for gender
+        de: Nicht nach dem Geschlecht fragen
+        es: No pedir género
+        fr: Ne pas demander le genre
+        pt-PT: Não pedir género
+        sv: Be inte om kön
+      name:
+        de: Name
+        es: Nombre
+        fr: Nom
+        pt-PT: Nome
+        sv: Namn
+      website:
+        de: Website
+        es: Sitio web
+        fr: Site web
+        pt-PT: Website
+        sv: Webbplats
+      intro_text:
+        de: Einleitungstext
+        es: Texto de presentación
+        fr: Texte d'introduction
+        pt-PT: Texto de introdução
+        sv: Introduktionstext
+      has_image:
+        de: Hat Bild
+        es: Tiene imagen
+        fr: A une image
+        pt-PT: Tem imagem
+        sv: Har bild
+      application_questions:
+        de: Bewerbungsfragen
+        es: Preguntas de la solicitud
+        fr: Questions de candidature
+        pt-PT: Perguntas da candidatura
+        sv: Ansökningsfrågor
+      thank_you_message:
+        de: Dankesnachricht
+        es: Mensaje de agradecimiento
+        fr: Message de remerciement
+        pt-PT: Mensagem de agradecimento
+        sv: Tackmeddelande
+      locked:
+        de: Gesperrt
+        es: Bloqueado
+        fr: Verrouillé
+        pt-PT: Bloqueada
+        sv: Låst
+      extra_info_for_application_form:
+        de: Zusätzliche Informationen für das Bewerbungsformular
+        es: Información adicional para el formulario de solicitud
+        fr: Informations supplémentaires pour le formulaire de candidature
+        pt-PT: Informação adicional para o formulário de candidatura
+        sv: Extra information för ansökningsformuläret
+      extra_info_for_acceptance_email:
+        de: Zusätzliche Informationen für die Zusage-E-Mail
+        es: Información adicional para el email de aceptación
+        fr: Informations supplémentaires pour l'e-mail d'acceptation
+        pt-PT: Informação adicional para o email de aceitação
+        sv: Extra information för mejlet vid godkännande
+      feedback_summary:
+        de: Feedback-Zusammenfassung
+        es: Resumen de valoraciones
+        fr: Résumé des avis
+        pt-PT: Resumo do feedback
+        sv: Sammanfattning av feedback
+      feedback_summary_last_refreshed_at:
+        de: Feedback-Zusammenfassung zuletzt aktualisiert am
+        es: Resumen de valoraciones actualizado por última vez
+        fr: Résumé des avis actualisé pour la dernière fois le
+        pt-PT: Resumo do feedback atualizado pela última vez em
+        sv: Sammanfattning av feedback senast uppdaterad
+      feedback_summary_requested_at:
+        de: Feedback-Zusammenfassung angefordert am
+        es: Resumen de valoraciones solicitado
+        fr: Résumé des avis demandé le
+        pt-PT: Resumo do feedback pedido em
+        sv: Sammanfattning av feedback begärd
+      feedback_summary_failed_at:
+        de: Feedback-Zusammenfassung fehlgeschlagen am
+        es: Resumen de valoraciones fallido
+        fr: Échec du résumé des avis le
+        pt-PT: Resumo do feedback falhou em
+        sv: Sammanfattning av feedback misslyckades
+    carousel:
+      button:
+        en: Show button
+        de: Button anzeigen
+        es: Mostrar botón
+        fr: Afficher le bouton
+        pt-PT: Mostrar botão
+        sv: Visa knapp
+      hidden:
+        en: Hide carousel
+        de: Karussell ausblenden
+        es: Ocultar carrusel
+        fr: Masquer le carrousel
+        pt-PT: Ocultar carrossel
+        sv: Dölj karusell
+      name:
+        de: Name
+        es: Nombre
+        fr: Nom
+        pt-PT: Nome
+        sv: Namn
+      weeks:
+        de: Wochen
+        es: Semanas
+        fr: Semaines
+        pt-PT: Semanas
+        sv: Veckor
+      o:
+        de: O
+        es: O
+        fr: O
+        pt-PT: Ordem
+        sv: O
+      tag_names:
+        de: Tag-Namen
+        es: Nombres de etiquetas
+        fr: Noms des étiquettes
+        pt-PT: Nomes das etiquetas
+        sv: Taggnamn
+      update_tag_names:
+        de: Tag-Namen aktualisieren
+        es: Actualizar nombres de etiquetas
+        fr: Mettre à jour les noms des étiquettes
+        pt-PT: Atualizar nomes das etiquetas
+        sv: Uppdatera taggnamn
+    comment:
+      force:
+        en: Send to people that have unsubscribed from Dandelion emails (use with care!)
+        de: An Personen senden, die Dandelion-E-Mails abbestellt haben (mit Vorsicht verwenden!)
+        es: >-
+          Enviar a las personas que se han dado de baja de los correos de Dandelion (¡úsalo con cuidado!)
+        fr: Envoyer aux personnes qui se sont désabonnées des e-mails de Dandelion (à utiliser avec précaution !)
+        pt-PT: Enviar a pessoas que cancelaram a subscrição dos emails do Dandelion (usar com cuidado!)
+        sv: Skicka till personer som har avregistrerat sig från e-post från Dandelion (använd med försiktighet!)
+      commentable_type:
+        de: Typ des kommentierten Objekts
+        es: Tipo de elemento comentable
+        fr: Type de commentable
+        pt-PT: Tipo de comentável
+        sv: Typ av kommenterbart objekt
+      body:
+        de: Text
+        es: Contenido
+        fr: Corps
+        pt-PT: Texto
+        sv: Text
+      sent_at:
+        de: Gesendet am
+        es: Enviado
+        fr: Envoyé le
+        pt-PT: Enviado em
+        sv: Skickat
+    event:
+      description:
+        en: Public event description
+        de: Öffentliche Beschreibung der Veranstaltung
+        es: Descripción pública del evento
+        fr: Description publique de l'événement
+        pt-PT: Descrição pública do evento
+        sv: Offentlig evenemangsbeskrivning
+      name:
+        en: Event title
+        de: Titel der Veranstaltung
+        es: Título del evento
+        fr: Titre de l'événement
+        pt-PT: Título do evento
+        sv: Evenemangets titel
+      slug:
+        en: Short URL
+        de: Kurz-URL
+        es: URL corta
+        fr: URL courte
+        pt-PT: URL curto
+        sv: Kort webbadress
+      email:
+        en: Contact email
+        de: Kontakt-E-Mail
+        es: Email de contacto
+        fr: E-mail de contact
+        pt-PT: Email de contacto
+        sv: Kontakt-e-post
+      questions:
+        en: Further questions to ask on the order form
+        de: Weitere Fragen im Bestellformular
+        es: Preguntas adicionales para el formulario del pedido
+        fr: Autres questions à poser dans le formulaire de commande
+        pt-PT: Perguntas adicionais no formulário de encomenda
+        sv: Fler frågor att ställa i beställningsformuläret
+      facebook_event_url:
+        en: Facebook event URL
+        de: URL der Facebook-Veranstaltung
+        es: URL del evento de Facebook
+        fr: URL de l'événement Facebook
+        pt-PT: URL do evento no Facebook
+        sv: Webbadress till Facebook-evenemanget
+      show_emails:
+        en: Allow all event admins to view email addresses of attendees
+        de: Allen Veranstaltungsadministratoren erlauben, die E-Mail-Adressen der Teilnehmenden einzusehen
+        es: >-
+          Permitir que todos los administradores del evento vean los emails de las personas asistentes
+        fr: Autoriser tous les administrateurs de l'événement à voir les adresses e-mail des participants
+        pt-PT: Permitir que todos os administradores do evento vejam os emails dos participantes
+        sv: Låt alla evenemangsadministratörer se deltagarnas e-postadresser
+      opt_in_organisation:
+        en: Allow people to opt in to emails from the host organisation(s)
+        de: Personen erlauben, E-Mails der gastgebenden Organisation(en) zu abonnieren
+        es: >-
+          Permitir que las personas se suscriban a los correos de las organizaciones anfitrionas
+        fr: Permettre aux personnes de s'abonner aux e-mails de la ou des organisations hôtes
+        pt-PT: Permitir que as pessoas subscrevam emails da(s) organização(ões) anfitriã(s)
+        sv: Låt folk välja att få e-post från värdorganisationerna
+      opt_in_facilitator:
+        en: Allow people to opt in to emails from facilitators
+        de: Personen erlauben, E-Mails von Facilitators zu abonnieren
+        es: Permitir que las personas se suscriban a los correos de los facilitadores
+        fr: Permettre aux personnes de s'abonner aux e-mails des animateurs
+        pt-PT: Permitir que as pessoas subscrevam emails dos facilitadores
+        sv: Låt folk välja att få e-post från facilitatorer
+      redirect_url:
+        en: Redirect URL after successful payment
+        de: Weiterleitungs-URL nach erfolgreicher Zahlung
+        es: URL de redirección tras un pago correcto
+        fr: URL de redirection après un paiement réussi
+        pt-PT: URL de redirecionamento após pagamento bem-sucedido
+        sv: Webbadress att skickas till efter lyckad betalning
+      add_a_donation_to:
+        en: Text beside donation field
+        de: Text neben dem Spendenfeld
+        es: Texto junto al campo de donación
+        fr: Texte à côté du champ de don
+        pt-PT: Texto junto ao campo de donativo
+        sv: Text bredvid donationsfältet
+      donation_text:
+        en: Text below donation field
+        de: Text unter dem Spendenfeld
+        es: Texto bajo el campo de donación
+        fr: Texte sous le champ de don
+        pt-PT: Texto abaixo do campo de donativo
+        sv: Text under donationsfältet
+      start_time:
+        en: Start date/time
+        de: Startdatum/-zeit
+        es: Fecha y hora de inicio
+        fr: Date et heure de début
+        pt-PT: Data/hora de início
+        sv: Startdatum/-tid
+      end_time:
+        en: End date/time
+        de: Enddatum/-zeit
+        es: Fecha y hora de fin
+        fr: Date et heure de fin
+        pt-PT: Data/hora de fim
+        sv: Slutdatum/-tid
+      extra_info_for_ticket_email:
+        en: Extra info for order confirmation email
+        de: Zusätzliche Infos für die Bestellbestätigung
+        es: Información adicional para el correo de confirmación del pedido
+        fr: Informations supplémentaires pour l'e-mail de confirmation de commande
+        pt-PT: Informações adicionais para o email de confirmação da encomenda
+        sv: Extra information för beställningsbekräftelsen
+      extra_info_for_recording_email:
+        en: Extra info for order confirmation email
+        de: Zusätzliche Infos für die Bestellbestätigung
+        es: Información adicional para el correo de confirmación del pedido
+        fr: Informations supplémentaires pour l'e-mail de confirmation de commande
+        pt-PT: Informações adicionais para o email de confirmação da encomenda
+        sv: Extra information för beställningsbekräftelsen
+      purchase_url:
+        en: Ticket purchase URL
+        de: URL für den Ticketkauf
+        es: URL de compra de entradas
+        fr: URL d'achat des billets
+        pt-PT: URL de compra de bilhetes
+        sv: Webbadress för biljettköp
+      no_discounts:
+        en: No discounts for monthly donors
+        de: Keine Rabatte für monatliche Spendende
+        es: Sin descuentos para donantes mensuales
+        fr: Pas de réductions pour les donateurs mensuels
+        pt-PT: Sem descontos para dadores mensais
+        sv: Inga rabatter för månadsgivare
+      notes:
+        en: Private notes
+        de: Private Notizen
+        es: Notas privadas
+        fr: Notes privées
+        pt-PT: Notas privadas
+        sv: Privata anteckningar
+      ask_hear_about:
+        en: Ask people how they heard about the event
+        de: Personen fragen, wie sie von der Veranstaltung erfahren haben
+        es: Preguntar a las personas cómo han conocido el evento
+        fr: Demander aux personnes comment elles ont entendu parler de l'événement
+        pt-PT: Perguntar às pessoas como souberam do evento
+        sv: Fråga folk hur de hörde talas om evenemanget
+      capacity:
+        en: Total capacity
+        de: Gesamtkapazität
+        es: Aforo total
+        fr: Capacité totale
+        pt-PT: Capacidade total
+        sv: Total kapacitet
+      gathering_id:
+        en: Add people that buy tickets to this gathering
+        de: Personen, die Tickets kaufen, dieser Zusammenkunft hinzufügen
+        es: Añadir a este encuentro a las personas que compren entradas
+        fr: Ajouter les personnes qui achètent des billets à ce rassemblement
+        pt-PT: Adicionar a este encontro as pessoas que compram bilhetes
+        sv: Lägg till personer som köper biljetter i den här sammankomsten
+      send_order_notifications:
+        en: Send email notifications of orders and waitlist registrations
+        de: E-Mail-Benachrichtigungen über Bestellungen und Wartelisteneinträge senden
+        es: Enviar notificaciones por correo de pedidos y registros en la lista de espera
+        fr: Envoyer des notifications par e-mail pour les commandes et les inscriptions sur liste d'attente
+        pt-PT: Enviar notificações por email de encomendas e inscrições na lista de espera
+        sv: Skicka e-postaviseringar om beställningar och registreringar på väntelistan
+      reminder_hours_before:
+        en: Hours before the event to send the reminder email
+        de: Stunden vor der Veranstaltung, zu denen die Erinnerungs-E-Mail gesendet wird
+        es: Horas antes del evento para enviar el correo de recordatorio
+        fr: Nombre d'heures avant l'événement pour envoyer l'e-mail de rappel
+        pt-PT: Horas antes do evento para enviar o email de lembrete
+        sv: Antal timmar före evenemanget som påminnelsemejlet skickas
+      feedback_hours_after:
+        en: Hours after the event to send the feedback request email
+        de: Stunden nach der Veranstaltung, zu denen die Feedback-Anfrage gesendet wird
+        es: Horas después del evento para enviar el correo de solicitud de opiniones
+        fr: Nombre d'heures après l'événement pour envoyer l'e-mail de demande d'avis
+        pt-PT: Horas após o evento para enviar o email de pedido de feedback
+        sv: Antal timmar efter evenemanget som feedbackförfrågan skickas
+      oc_slug:
+        en: Open Collective event slug
+        de: Open-Collective-Slug der Veranstaltung
+        es: Slug del evento en Open Collective
+        fr: Identifiant d'événement Open Collective
+        pt-PT: Slug do evento no OpenCollective
+        sv: Open Collective-evenemangets slug
+      no_tickets_pdf:
+        en: Don't include tickets PDF in confirmation email
+        de: Tickets-PDF nicht in die Bestätigungs-E-Mail aufnehmen
+        es: No incluir el PDF de las entradas en el correo de confirmación
+        fr: Ne pas inclure le PDF des billets dans l'e-mail de confirmation
+        pt-PT: Não incluir o PDF dos bilhetes no email de confirmação
+        sv: Bifoga inte biljett-PDF i bekräftelsemejlet
+      send_ticketholder_confirmation:
+        en: Send order confirmation to other ticketholders
+        de: Bestellbestätigung an weitere Ticketinhaber senden
+        es: Enviar la confirmación del pedido a los demás titulares de entradas
+        fr: Envoyer la confirmation de commande aux autres détenteurs de billets
+        pt-PT: Enviar a confirmação da encomenda aos restantes titulares de bilhete
+        sv: Skicka beställningsbekräftelse till andra biljettinnehavare
+      hide_few_left:
+        en: Hide 'few tickets left' labels
+        de: Hinweise „Nur noch wenige Tickets“ ausblenden
+        es: Ocultar las etiquetas de «quedan pocas entradas»
+        fr: Masquer les étiquettes « il reste peu de billets »
+        pt-PT: Ocultar etiquetas de «poucos bilhetes disponíveis»
+        sv: Dölj etiketten ”få biljetter kvar”
+      rsvp_button_text:
+        en: RSVP button
+        de: Zusage-Schaltfläche
+        es: Botón de confirmar asistencia
+        fr: Bouton de confirmation de présence
+        pt-PT: Botão de confirmação de presença
+        sv: Anmälningsknapp
+      thank_you_text:
+        en: Thank you text
+        de: Dankestext
+        es: Texto de agradecimiento
+        fr: Texte de remerciement
+        pt-PT: Texto de agradecimento
+        sv: Tacktext
+      tax_rate_id:
+        en: Stripe tax rate ID
+        de: Stripe-Steuersatz-ID
+        es: ID del tipo impositivo de Stripe
+        fr: ID du taux de taxe Stripe
+        pt-PT: ID da taxa de imposto do Stripe
+        sv: Stripe-skattesats-ID
+      gocardless_instalment_count:
+        en: GoCardless instalments
+        de: GoCardless-Raten
+        es: Cuotas de GoCardless
+        fr: Mensualités GoCardless
+        pt-PT: Prestações GoCardless
+        sv: GoCardless-delbetalningar
+      carousel_text:
+        en: Preview text
+        de: Vorschautext
+        es: Texto de vista previa
+        fr: Texte d'aperçu
+        pt-PT: Texto de pré-visualização
+        sv: Förhandsvisningstext
+      page_image:
+        en: Event page image
+        de: Bild der Veranstaltungsseite
+        es: Imagen de la página del evento
+        fr: Image de la page de l'événement
+        pt-PT: Imagem da página do evento
+        sv: Bild på evenemangssidan
+      match_phrase:
+        en: Dropdown match phrase
+        de: Suchbegriff für das Dropdown
+        es: Frase de coincidencia del desplegable
+        fr: Expression de correspondance du menu déroulant
+        pt-PT: Expressão de correspondência do menu pendente
+        sv: Matchningsfras för rullgardinsmeny
+      minimal_only:
+        en: Show only in embeds
+        de: Nur in eingebetteten Ansichten anzeigen
+        es: Mostrar solo en contenido incrustado
+        fr: Afficher uniquement dans les intégrations
+        pt-PT: Mostrar apenas em conteúdos incorporados
+        sv: Visa bara i inbäddningar
+      theme_color:
+        en: Theme color
+        de: Designfarbe
+        es: Color del tema
+        fr: Couleur du thème
+        pt-PT: Cor do tema
+        sv: Temafärg
+      hide_waitlist:
+        en: Hide waitlist
+        de: Warteliste ausblenden
+        es: Ocultar lista de espera
+        fr: Masquer la liste d'attente
+        pt-PT: Ocultar lista de espera
+        sv: Dölj väntelistan
+      allow_ticket_type_waitlists:
+        en: Waitlists for ticket types
+        de: Wartelisten für Tickettypen
+        es: Listas de espera por tipo de entrada
+        fr: Listes d'attente par type de billet
+        pt-PT: Listas de espera para tipos de bilhete
+        sv: Väntelistor för biljettyper
+      no_sales_after_end_time:
+        en: No sales after event ends
+        de: Kein Verkauf nach Ende der Veranstaltung
+        es: Sin ventas cuando termine el evento
+        fr: Pas de ventes après la fin de l'événement
+        pt-PT: Sem vendas após o fim do evento
+        sv: Ingen försäljning efter evenemangets slut
+      show_after_start_time:
+        en: Show after start time
+        de: Nach der Startzeit anzeigen
+        es: Mostrar después de la hora de inicio
+        fr: Afficher après l'heure de début
+        pt-PT: Mostrar após a hora de início
+        sv: Visa efter starttiden
+      evergreen:
+        en: Evergreen
+        de: Dauerveranstaltung
+        es: Permanente
+        fr: Permanent
+        pt-PT: Permanente
+        sv: Återkommande
+      update_activity_events:
+        en: Update all future events in this activity with the same key information
+        de: Alle künftigen Veranstaltungen dieser Aktivität mit denselben wichtigen Angaben aktualisieren
+        es: >-
+          Actualizar todos los eventos futuros de esta actividad con la misma información clave
+        fr: Mettre à jour tous les événements à venir de cette activité avec les mêmes informations clés
+        pt-PT: Atualizar todos os eventos futuros desta atividade com as mesmas informações principais
+        sv: Uppdatera alla kommande evenemang i den här aktiviteten med samma nyckelinformation
+      terms_and_conditions_url:
+        en: Terms and conditions URL
+        de: URL der Geschäftsbedingungen
+        es: URL de los términos y condiciones
+        fr: URL des conditions générales
+        pt-PT: URL dos termos e condições
+        sv: Webbadress till villkoren
+      terms_and_conditions:
+        en: Terms and conditions
+        de: Geschäftsbedingungen
+        es: Términos y condiciones
+        fr: Conditions générales
+        pt-PT: Termos e condições
+        sv: Villkor
+      ticket_email_title:
+        en: Order confirmation email subject
+        de: Betreff der Bestellbestätigung
+        es: Asunto del correo de confirmación del pedido
+        fr: Objet de l'e-mail de confirmation de commande
+        pt-PT: Assunto do email de confirmação da encomenda
+        sv: Ämne för beställningsbekräftelsen
+      ticket_email_greeting:
+        en: Order confirmation email greeting
+        de: Begrüßung der Bestellbestätigung
+        es: Saludo del correo de confirmación del pedido
+        fr: Formule d'accueil de l'e-mail de confirmation de commande
+        pt-PT: Saudação do email de confirmação da encomenda
+        sv: Hälsning i beställningsbekräftelsen
+      recording_email_title:
+        en: Order confirmation email subject for the recording of the event
+        de: Betreff der Bestellbestätigung für die Aufzeichnung der Veranstaltung
+        es: Asunto del correo de confirmación del pedido para la grabación del evento
+        fr: Objet de l'e-mail de confirmation de commande pour l'enregistrement de l'événement
+        pt-PT: Assunto do email de confirmação da encomenda para a gravação do evento
+        sv: Ämne för beställningsbekräftelsen för evenemangets inspelning
+      recording_email_greeting:
+        en: Order confirmation email greeting for the recording of the event
+        de: Begrüßung der Bestellbestätigung für die Aufzeichnung der Veranstaltung
+        es: Saludo del correo de confirmación del pedido para la grabación del evento
+        fr: Formule d'accueil de l'e-mail de confirmation de commande pour l'enregistrement de l'événement
+        pt-PT: Saudação do email de confirmação da encomenda para a gravação do evento
+        sv: Hälsning i beställningsbekräftelsen för evenemangets inspelning
+      reminder_email_title:
+        en: Reminder email subject
+        de: Betreff der Erinnerungs-E-Mail
+        es: Asunto del correo de recordatorio
+        fr: Objet de l'e-mail de rappel
+        pt-PT: Assunto do email de lembrete
+        sv: Ämne för påminnelsemejlet
+      reminder_email_body:
+        en: Reminder email body
+        de: Text der Erinnerungs-E-Mail
+        es: Cuerpo del correo de recordatorio
+        fr: Corps de l'e-mail de rappel
+        pt-PT: Corpo do email de lembrete
+        sv: Innehåll i påminnelsemejlet
+      feedback_email_title:
+        en: Feedback request email subject
+        de: Betreff der Feedback-Anfrage
+        es: Asunto del correo de solicitud de opiniones
+        fr: Objet de l'e-mail de demande d'avis
+        pt-PT: Assunto do email de pedido de feedback
+        sv: Ämne för feedbackförfrågan
+      feedback_email_body:
+        en: Feedback request email body
+        de: Text der Feedback-Anfrage
+        es: Cuerpo del correo de solicitud de opiniones
+        fr: Corps de l'e-mail de demande d'avis
+        pt-PT: Corpo do email de pedido de feedback
+        sv: Innehåll i feedbackförfrågan
+      facebook_pixel_id:
+        en: Facebook Pixel ID
+        de: Facebook-Pixel-ID
+        es: ID del píxel de Facebook
+        fr: ID du pixel Facebook
+        pt-PT: ID do Facebook Pixel
+        sv: Facebook Pixel-ID
+      google_ads_conversion_id:
+        en: Google Ads conversion ID
+        de: Google-Ads-Conversion-ID
+        es: ID de conversión de Google Ads
+        fr: ID de conversion Google Ads
+        pt-PT: ID de conversão do Google Ads
+        sv: Google Ads-konverterings-ID
+      google_ads_conversion_label:
+        en: Google Ads conversion label
+        de: Google-Ads-Conversion-Label
+        es: Etiqueta de conversión de Google Ads
+        fr: Libellé de conversion Google Ads
+        pt-PT: Etiqueta de conversão do Google Ads
+        sv: Google Ads-konverteringsetikett
+      google_ads_enhanced_conversions:
+        en: Google Ads Enhanced Conversions
+        de: Google Ads Enhanced Conversions
+        es: Conversiones mejoradas de Google Ads
+        fr: Conversions optimisées Google Ads
+        pt-PT: Conversões otimizadas do Google Ads
+        sv: Google Ads Enhanced Conversions
+      deleted_at:
+        de: Gelöscht am
+        es: Eliminado
+        fr: Supprimé le
+        pt-PT: Eliminado em
+        sv: Borttagen
+      location:
+        de: Ort
+        es: Ubicación
+        fr: Lieu
+        pt-PT: Localização
+        sv: Plats
+      coordinates:
+        de: Koordinaten
+        es: Coordenadas
+        fr: Coordonnées
+        pt-PT: Coordenadas
+        sv: Koordinater
+      image_width_unmagic:
+        de: Bildbreite (nicht magisch)
+        es: Ancho de imagen sin procesar
+        fr: Largeur de l'image (non magique)
+        pt-PT: Largura da imagem (fixa)
+        sv: Bildbredd (omagisk)
+      image_height_unmagic:
+        de: Bildhöhe (nicht magisch)
+        es: Alto de imagen sin procesar
+        fr: Hauteur de l'image (non magique)
+        pt-PT: Altura da imagem (fixa)
+        sv: Bildhöjd (omagisk)
+      has_image:
+        de: Hat Bild
+        es: Tiene imagen
+        fr: A une image
+        pt-PT: Tem imagem
+        sv: Har bild
+      feedback_questions:
+        de: Feedback-Fragen
+        es: Preguntas de valoración
+        fr: Questions d'avis
+        pt-PT: Perguntas de feedback
+        sv: Feedbackfrågor
+      sent_feedback_requests_at:
+        de: Feedback-Anfragen gesendet am
+        es: Solicitudes de valoraciones enviadas
+        fr: Demandes d'avis envoyées le
+        pt-PT: Pedidos de feedback enviados em
+        sv: Förfrågningar om feedback skickade
+      sent_reminders_at:
+        de: Erinnerungen gesendet am
+        es: Recordatorios enviados
+        fr: Rappels envoyés le
+        pt-PT: Lembretes enviados em
+        sv: Påminnelser skickade
+      sent_star_reminders_at:
+        de: Erinnerungen für markierte Veranstaltungen gesendet am
+        es: Recordatorios de estrellas enviados
+        fr: Rappels des favoris envoyés le
+        pt-PT: Lembretes de favoritos enviados em
+        sv: Påminnelser till stjärnmärkta skickade
+      suggested_donation:
+        de: Vorgeschlagene Spende
+        es: Donación sugerida
+        fr: Don suggéré
+        pt-PT: Donativo sugerido
+        sv: Föreslagen donation
+      minimum_donation:
+        de: Mindestspende
+        es: Donación mínima
+        fr: Don minimum
+        pt-PT: Donativo mínimo
+        sv: Lägsta donation
+      cancelled:
+        de: Abgesagt
+        es: Cancelado
+        fr: Annulé
+        pt-PT: Cancelado
+        sv: Inställt
+      cancellation_message:
+        de: Nachricht zur Absage
+        es: Mensaje de cancelación
+        fr: Message d'annulation
+        pt-PT: Mensagem de cancelamento
+        sv: Meddelande om inställt evenemang
+      currency:
+        de: Währung
+        es: Moneda
+        fr: Devise
+        pt-PT: Moeda
+        sv: Valuta
+      time_zone:
+        de: Zeitzone
+        es: Zona horaria
+        fr: Fuseau horaire
+        pt-PT: Fuso horário
+        sv: Tidszon
+      select_tickets_intro:
+        de: Einleitung zur Ticketauswahl
+        es: Introducción de la selección de entradas
+        fr: Introduction de la sélection des billets
+        pt-PT: Introdução da seleção de bilhetes
+        sv: Inledning till biljettval
+      select_tickets_outro:
+        de: Abschluss der Ticketauswahl
+        es: Cierre de la selección de entradas
+        fr: Conclusion de la sélection des billets
+        pt-PT: Conclusão da seleção de bilhetes
+        sv: Avslutning på biljettval
+      select_tickets_title:
+        de: Titel der Ticketauswahl
+        es: Título de la selección de entradas
+        fr: Titre de la sélection des billets
+        pt-PT: Título da seleção de bilhetes
+        sv: Rubrik för biljettval
+      fixed_contribution_gbp:
+        de: Fester Beitrag in GBP
+        es: Contribución fija (GBP)
+        fr: Contribution fixe (GBP)
+        pt-PT: Contribuição fixa (GBP)
+        sv: Fast bidrag (GBP)
+      cap_gbp:
+        de: Obergrenze in GBP
+        es: Límite (GBP)
+        fr: Plafond (GBP)
+        pt-PT: Limite (GBP)
+        sv: Tak (GBP)
+      promotion_fee_gbp:
+        de: Werbegebühr in GBP
+        es: Comisión de promoción (GBP)
+        fr: Frais de promotion (GBP)
+        pt-PT: Taxa de promoção (GBP)
+        sv: Marknadsföringsavgift (GBP)
+      voyage_embedding:
+        de: Voyage-Embedding
+        es: Embedding de Voyage
+        fr: Embedding Voyage
+        pt-PT: Embedding Voyage
+        sv: Voyage-inbäddning
+      atproto_uri:
+        de: ATProto-URI
+        es: URI de ATProto
+        fr: URI ATProto
+        pt-PT: URI do ATProto
+        sv: ATProto-URI
+      calendar_import_feed_url:
+        de: Feed-URL für den Kalenderimport
+        es: URL del feed de importación de calendario
+        fr: URL du flux d'import de calendrier
+        pt-PT: URL do feed de importação de calendário
+        sv: Feed-URL för kalenderimport
+      calendar_import_source_url:
+        de: Quell-URL für den Kalenderimport
+        es: URL de origen de importación de calendario
+        fr: URL source de l'import de calendrier
+        pt-PT: URL de origem da importação de calendário
+        sv: Käll-URL för kalenderimport
+      calendar_import_last_synced_at:
+        de: Kalenderimport zuletzt synchronisiert am
+        es: Última sincronización de importación de calendario
+        fr: Dernière synchronisation de l'import de calendrier
+        pt-PT: Última sincronização da importação de calendário
+        sv: Kalenderimport senast synkroniserad
+      locked_error:
+        de: Sperrfehler
+        es: Error de bloqueo
+        fr: Erreur de verrouillage
+        pt-PT: Erro de bloqueio
+        sv: Låsningsfel
+      locked_error_provider:
+        de: Anbieter des Sperrfehlers
+        es: Proveedor del error de bloqueo
+        fr: Fournisseur de l'erreur de verrouillage
+        pt-PT: Fornecedor do erro de bloqueio
+        sv: Leverantör av låsningsfel
+      page_views_count:
+        de: Anzahl der Seitenaufrufe
+        es: Número de visitas a la página
+        fr: Nombre de pages vues
+        pt-PT: Número de visualizações da página
+        sv: Antal sidvisningar
+      revenue_share_to_revenue_sharer:
+        de: Umsatzbeteiligung für den Umsatzbeteiligten
+        es: Reparto de ingresos para quien los comparte
+        fr: Part des revenus pour le bénéficiaire de revenus
+        pt-PT: Partilha de receita para o parceiro de receita
+        sv: Intäktsandel till intäktsdelare
+      profit_share_to_organiser:
+        de: Gewinnbeteiligung für den Organisator
+        es: Reparto de beneficios para el organizador
+        fr: Part des bénéfices pour l'organisateur
+        pt-PT: Partilha de lucro para o organizador
+        sv: Vinstandel till arrangör
+      profit_share_to_coordinator:
+        de: Gewinnbeteiligung für den Koordinator
+        es: Reparto de beneficios para el coordinador
+        fr: Part des bénéfices pour le coordinateur
+        pt-PT: Partilha de lucro para o coordenador
+        sv: Vinstandel till koordinator
+      profit_share_to_category_steward:
+        de: Gewinnbeteiligung für den Kategorie-Betreuer
+        es: Reparto de beneficios para el responsable de categoría
+        fr: Part des bénéfices pour le responsable de catégorie
+        pt-PT: Partilha de lucro para o responsável da categoria
+        sv: Vinstandel till kategoriansvarig
+      profit_share_to_social_media:
+        de: Gewinnbeteiligung für Social Media
+        es: Reparto de beneficios para redes sociales
+        fr: Part des bénéfices pour les réseaux sociaux
+        pt-PT: Partilha de lucro para as redes sociais
+        sv: Vinstandel till sociala medier
+      stripe_revenue_adjustment:
+        de: Stripe-Umsatzanpassung
+        es: Ajuste de ingresos de Stripe
+        fr: Ajustement des revenus Stripe
+        pt-PT: Ajuste de receita do Stripe
+        sv: Justering av Stripe-intäkter
+      hide_deleted_filters:
+        de: Gelöschte Filter verbergen
+        es: Ocultar filtros eliminados
+        fr: Masquer les filtres supprimés
+        pt-PT: Ocultar filtros eliminados
+        sv: Dölj borttagna filter
+      hide_discussion:
+        de: Diskussion verbergen
+        es: Ocultar conversación
+        fr: Masquer la discussion
+        pt-PT: Ocultar discussão
+        sv: Dölj diskussion
+      monthly_donors_only:
+        de: Nur für monatliche Spender
+        es: Solo donantes mensuales
+        fr: Donateurs mensuels uniquement
+        pt-PT: Apenas doadores mensais
+        sv: Endast för månadsgivare
+      locked:
+        de: Gesperrt
+        es: Bloqueado
+        fr: Verrouillé
+        pt-PT: Bloqueado
+        sv: Låst
+      secret:
+        de: Geheim
+        es: Secreto
+        fr: Secret
+        pt-PT: Secreto
+        sv: Hemlig
+      featured:
+        de: Hervorgehoben
+        es: Destacado
+        fr: À la une
+        pt-PT: Em destaque
+        sv: Utvald
+      hide_organisation_footer:
+        de: Fußzeile der Organisation verbergen
+        es: Ocultar el pie de página de la organización
+        fr: Masquer le pied de page de l'organisation
+        pt-PT: Ocultar rodapé da organização
+        sv: Dölj organisationens sidfot
+      raw_description:
+        de: Rohbeschreibung
+        es: Descripción sin procesar
+        fr: Description brute
+        pt-PT: Descrição em bruto
+        sv: Obehandlad beskrivning
+      trending:
+        de: Im Trend
+        es: Tendencia
+        fr: Tendance
+        pt-PT: Em tendência
+        sv: Trendande
+      hide_from_carousels:
+        de: In Karussells verbergen
+        es: Ocultar de los carruseles
+        fr: Masquer des carrousels
+        pt-PT: Ocultar dos carrosséis
+        sv: Dölj från karuseller
+      enable_resales:
+        de: Weiterverkäufe aktivieren
+        es: Activar reventas
+        fr: Activer les reventes
+        pt-PT: Ativar revendas
+        sv: Aktivera återförsäljning
+      donations_to_organisation:
+        de: Spenden an die Organisation
+        es: Donaciones a la organización
+        fr: Dons à l'organisation
+        pt-PT: Donativos para a organização
+        sv: Donationer till organisationen
+      browsable:
+        de: Durchsuchbar
+        es: Explorable
+        fr: Consultable
+        pt-PT: Navegável
+        sv: Sökbar
+      hide_unavailable_tickets:
+        de: Nicht verfügbare Tickets verbergen
+        es: Ocultar entradas no disponibles
+        fr: Masquer les billets indisponibles
+        pt-PT: Ocultar bilhetes indisponíveis
+        sv: Dölj biljetter som inte är tillgängliga
+      hidden_from_homepage:
+        de: Auf der Startseite verborgen
+        es: Oculto de la página de inicio
+        fr: Masqué de la page d'accueil
+        pt-PT: Oculto da página inicial
+        sv: Dold från startsidan
+      blank_price_for_free_tickets:
+        de: Leerer Preis für kostenlose Tickets
+        es: Precio en blanco para entradas gratuitas
+        fr: Prix vide pour les billets gratuits
+        pt-PT: Preço em branco para bilhetes gratuitos
+        sv: Tomt pris för gratisbiljetter
+      ai_tagged:
+        de: Von KI mit Tags versehen
+        es: Etiquetado por IA
+        fr: Étiqueté par l'IA
+        pt-PT: Etiquetado por IA
+        sv: AI-taggad
+      has_organisation:
+        de: Hat Organisation
+        es: Tiene organización
+        fr: A une organisation
+        pt-PT: Tem organização
+        sv: Har organisation
+      direct_charges:
+        de: Direkte Abbuchungen
+        es: Cargos directos
+        fr: Paiements directs
+        pt-PT: Cobranças diretas
+        sv: Direkta debiteringar
+      always_show_full_ticket_form:
+        de: Immer das vollständige Ticketformular anzeigen
+        es: Mostrar siempre el formulario completo de entradas
+        fr: Toujours afficher le formulaire de billet complet
+        pt-PT: Mostrar sempre o formulário de bilhete completo
+        sv: Visa alltid hela biljettformuläret
+      has_recording:
+        de: Hat Aufzeichnung
+        es: Tiene grabación
+        fr: A un enregistrement
+        pt-PT: Tem gravação
+        sv: Har inspelning
+      terms_and_conditions_check_box:
+        de: Kontrollkästchen für die Geschäftsbedingungen
+        es: Casilla de términos y condiciones
+        fr: Case à cocher des conditions générales
+        pt-PT: Caixa de seleção dos termos e condições
+        sv: Kryssruta för villkor
+      refund_deleted_orders:
+        de: Gelöschte Bestellungen erstatten
+        es: Reembolsar pedidos eliminados
+        fr: Rembourser les commandes supprimées
+        pt-PT: Reembolsar encomendas eliminadas
+        sv: Återbetala borttagna beställningar
+      page_image_width_unmagic:
+        de: Seitenbildbreite (nicht magisch)
+        es: Ancho de la imagen de página sin procesar
+        fr: Largeur de l'image de la page (non magique)
+        pt-PT: Largura da imagem da página (fixa)
+        sv: Sidbildens bredd (omagisk)
+      page_image_height_unmagic:
+        de: Seitenbildhöhe (nicht magisch)
+        es: Alto de la imagen de página sin procesar
+        fr: Hauteur de l'image de la page (non magique)
+        pt-PT: Altura da imagem da página (fixa)
+        sv: Sidbildens höjd (omagisk)
+      tag_names:
+        de: Tag-Namen
+        es: Nombres de etiquetas
+        fr: Noms des étiquettes
+        pt-PT: Nomes das etiquetas
+        sv: Taggnamn
+      update_tag_names:
+        de: Tag-Namen aktualisieren
+        es: Actualizar nombres de etiquetas
+        fr: Mettre à jour les noms des étiquettes
+        pt-PT: Atualizar nomes das etiquetas
+        sv: Uppdatera taggnamn
+    gathering:
+      slug:
+        en: URL
+        de: URL
+        es: URL
+        fr: URL
+        pt-PT: URL
+        sv: Webbadress
+      intro_for_non_members:
+        en: Intro for non-members
+        de: Einführung für Nicht-Mitglieder
+        es: Introducción para quienes no son miembros
+        fr: Introduction pour les non-membres
+        pt-PT: Introdução para não membros
+        sv: Introduktion för icke-medlemmar
+      paypal_email:
+        en: PayPal email
+        de: PayPal-E-Mail
+        es: Email de PayPal
+        fr: E-mail PayPal
+        pt-PT: Email do PayPal
+        sv: PayPal-e-post
+      fixed_threshold:
+        en: Magic number
+        de: Magische Zahl
+        es: Número mágico
+        fr: Nombre magique
+        pt-PT: Número mágico
+        sv: Magiskt tal
+      democratic_threshold:
+        en: Allow all gathering members to suggest a magic number, and use the median
+        de: Allen Mitgliedern der Zusammenkunft erlauben, eine magische Zahl vorzuschlagen, und den Median verwenden
+        es: >-
+          Permitir que todos los miembros del encuentro propongan un número mágico, y usar la mediana
+        fr: Permettre à tous les membres du rassemblement de proposer un nombre magique, et utiliser la médiane
+        pt-PT: Permitir que todos os membros do encontro sugiram um número mágico, e usar a mediana
+        sv: Låt alla medlemmar i sammankomsten föreslå ett magiskt tal, och använd medianen
+      require_reason_proposer:
+        en: Proposers must provide a reason
+        de: Befürwortende müssen eine Begründung angeben
+        es: Quienes proponen deben indicar un motivo
+        fr: Les parrains doivent indiquer une raison
+        pt-PT: Os proponentes têm de indicar um motivo
+        sv: Förslagsställare måste ange en anledning
+      require_reason_supporter:
+        en: Supporters must provide a reason
+        de: Unterstützende müssen eine Begründung angeben
+        es: Quienes apoyan deben indicar un motivo
+        fr: Les soutiens doivent indiquer une raison
+        pt-PT: Os apoiantes têm de indicar um motivo
+        sv: Stödjare måste ange en anledning
+      hide_members_on_application_form:
+        en: Don't show existing members on the application form
+        de: Bestehende Mitglieder im Bewerbungsformular nicht anzeigen
+        es: No mostrar a los miembros actuales en el formulario de solicitud
+        fr: Ne pas afficher les membres actuels sur le formulaire de candidature
+        pt-PT: Não mostrar os membros atuais no formulário de candidatura
+        sv: Visa inte befintliga medlemmar i ansökningsformuläret
+      invitations_granted:
+        en: People may invite this many others by default
+        de: Personen dürfen standardmäßig so viele weitere einladen
+        es: Las personas pueden invitar a tantas otras por defecto
+        fr: Les personnes peuvent inviter ce nombre d'autres personnes par défaut
+        pt-PT: As pessoas podem convidar este número de pessoas por predefinição
+        sv: Folk får bjuda in så här många andra som standard
+      hide_invitations:
+        en: Make the number of invitations granted visible to admins only
+        de: Die Anzahl der gewährten Einladungen nur für Administratoren sichtbar machen
+        es: >-
+          Hacer que el número de invitaciones concedidas sea visible solo para los administradores
+        fr: Rendre le nombre d'invitations accordées visible uniquement par les administrateurs
+        pt-PT: Tornar o número de convites concedidos visível apenas para os administradores
+        sv: Gör antalet beviljade inbjudningar synligt bara för administratörer
+      clear_up_optionships:
+        en: Periodically remove people from unpaid options
+        de: Personen regelmäßig aus unbezahlten Optionen entfernen
+        es: Quitar periódicamente a las personas de las opciones sin pagar
+        fr: Retirer périodiquement les personnes des options impayées
+        pt-PT: Remover periodicamente pessoas das opções por pagar
+        sv: Ta regelbundet bort personer från obetalda alternativ
+      enable_contributions:
+        en: Enable Choose & Pay
+        de: Choose & Pay aktivieren
+        es: Activar Elegir y pagar
+        fr: Activer Choisir et payer
+        pt-PT: Ativar Escolher e Pagar
+        sv: Aktivera Välj & betala
+      stripe_endpoint_secret:
+        en: Stripe endpoint secret
+        de: Stripe-Endpoint-Secret
+        es: Secreto del endpoint de Stripe
+        fr: Secret de point de terminaison Stripe
+        pt-PT: Segredo do endpoint do Stripe
+        sv: Stripe-endpointhemlighet
+      stripe_pk:
+        en: Stripe public key
+        de: Öffentlicher Stripe-Schlüssel
+        es: Clave pública de Stripe
+        fr: Clé publique Stripe
+        pt-PT: Chave pública do Stripe
+        sv: Stripe-publik nyckel
+      stripe_sk:
+        en: Stripe secret key
+        de: Geheimer Stripe-Schlüssel
+        es: Clave secreta de Stripe
+        fr: Clé secrète Stripe
+        pt-PT: Chave secreta do Stripe
+        sv: Stripe-hemlig nyckel
+      evm_address:
+        en: EVM address
+        de: EVM-Adresse
+        es: Dirección EVM
+        fr: Adresse EVM
+        pt-PT: Endereço EVM
+        sv: EVM-adress
+      privacy:
+        en: Access
+        de: Zugang
+        es: Acceso
+        fr: Accès
+        pt-PT: Acesso
+        sv: Åtkomst
+      listed:
+        en: List this gathering publicly
+        de: Diese Zusammenkunft öffentlich auflisten
+        es: Mostrar este encuentro en listados públicos
+        fr: Lister ce rassemblement publiquement
+        pt-PT: Listar este encontro publicamente
+        sv: Lista den här sammankomsten offentligt
+      enable_rotas:
+        en: Enable shifts
+        de: Schichten aktivieren
+        es: Activar turnos
+        fr: Activer les créneaux
+        pt-PT: Ativar turnos
+        sv: Aktivera pass
+      hide_paid:
+        en: Hide financial columns in member list
+        de: Finanzspalten in der Mitgliederliste ausblenden
+        es: Ocultar las columnas financieras en la lista de miembros
+        fr: Masquer les colonnes financières dans la liste des membres
+        pt-PT: Ocultar colunas financeiras na lista de membros
+        sv: Dölj ekonomikolumner i medlemslistan
+      name:
+        de: Name
+        es: Nombre
+        fr: Nom
+        pt-PT: Nome
+        sv: Namn
+      location:
+        de: Ort
+        es: Ubicación
+        fr: Lieu
+        pt-PT: Localização
+        sv: Plats
+      coordinates:
+        de: Koordinaten
+        es: Coordenadas
+        fr: Coordonnées
+        pt-PT: Coordenadas
+        sv: Koordinater
+      image_width_unmagic:
+        de: Bildbreite (nicht magisch)
+        es: Ancho de imagen sin procesar
+        fr: Largeur de l'image (non magique)
+        pt-PT: Largura da imagem (fixa)
+        sv: Bildbredd (omagisk)
+      image_height_unmagic:
+        de: Bildhöhe (nicht magisch)
+        es: Alto de imagen sin procesar
+        fr: Hauteur de l'image (non magique)
+        pt-PT: Altura da imagem (fixa)
+        sv: Bildhöjd (omagisk)
+      has_image:
+        de: Hat Bild
+        es: Tiene imagen
+        fr: A une image
+        pt-PT: Tem imagem
+        sv: Har bild
+      intro_for_members:
+        de: Einleitung für Mitglieder
+        es: Presentación para miembros
+        fr: Introduction pour les membres
+        pt-PT: Introdução para membros
+        sv: Introduktion för medlemmar
+      welcome_email:
+        de: Willkommens-E-Mail
+        es: Email de bienvenida
+        fr: E-mail de bienvenue
+        pt-PT: Email de boas-vindas
+        sv: Välkomstmejl
+      application_questions:
+        de: Bewerbungsfragen
+        es: Preguntas de la solicitud
+        fr: Questions de candidature
+        pt-PT: Perguntas da candidatura
+        sv: Ansökningsfrågor
+      joining_questions:
+        de: Beitrittsfragen
+        es: Preguntas para unirse
+        fr: Questions d'adhésion
+        pt-PT: Perguntas de adesão
+        sv: Frågor vid anslutning
+      member_limit:
+        de: Mitgliederlimit
+        es: Límite de miembros
+        fr: Limite de membres
+        pt-PT: Limite de membros
+        sv: Medlemsgräns
+      proposing_delay:
+        de: Verzögerung beim Vorschlagen
+        es: Retraso de propuestas
+        fr: Délai de proposition
+        pt-PT: Atraso na proposta
+        sv: Fördröjning av förslag
+      processed_via_dandelion:
+        de: Über Dandelion abgewickelt
+        es: Procesado a través de Dandelion
+        fr: Traité via Dandelion
+        pt-PT: Processado através do Dandelion
+        sv: Hanterad via Dandelion
+      balance:
+        de: Guthaben
+        es: Saldo
+        fr: Solde
+        pt-PT: Saldo
+        sv: Saldo
+      currency:
+        de: Währung
+        es: Moneda
+        fr: Devise
+        pt-PT: Moeda
+        sv: Valuta
+      redirect_on_acceptance:
+        de: Weiterleitung bei Zusage
+        es: Redirigir al aceptar
+        fr: Rediriger à l'acceptation
+        pt-PT: Redirecionar após aceitação
+        sv: Skicka vidare vid godkännande
+      redirect_home:
+        de: Zur Startseite weiterleiten
+        es: Redirigir a la página de inicio
+        fr: Rediriger vers l'accueil
+        pt-PT: Redirecionar para a página inicial
+        sv: Skicka vidare till startsidan
+      choose_and_pay_label:
+        de: Bezeichnung für „Wählen und bezahlen“
+        es: Etiqueta de elegir y pagar
+        fr: Libellé Choisir et payer
+        pt-PT: Etiqueta de Escolher e Pagar
+        sv: Etikett för välj och betala
+      membership_count:
+        de: Anzahl der Mitgliedschaften
+        es: Número de miembros
+        fr: Nombre d'adhésions
+        pt-PT: Número de membros
+        sv: Antal medlemskap
+      enable_teams:
+        de: Teams aktivieren
+        es: Activar equipos
+        fr: Activer les équipes
+        pt-PT: Ativar equipas
+        sv: Aktivera team
+      enable_timetables:
+        de: Programme aktivieren
+        es: Activar programas
+        fr: Activer les programmes
+        pt-PT: Ativar horários
+        sv: Aktivera scheman
+      enable_shift_worth:
+        de: Schichtwert aktivieren
+        es: Activar valor de los turnos
+        fr: Activer la valeur des créneaux
+        pt-PT: Ativar valor dos turnos
+        sv: Aktivera passvärde
+      enable_inventory:
+        de: Inventar aktivieren
+        es: Activar inventario
+        fr: Activer l'inventaire
+        pt-PT: Ativar inventário
+        sv: Aktivera inventarier
+      enable_budget:
+        de: Budget aktivieren
+        es: Activar presupuesto
+        fr: Activer le budget
+        pt-PT: Ativar orçamento
+        sv: Aktivera budget
+      enable_partial_payments:
+        de: Teilzahlungen aktivieren
+        es: Activar pagos parciales
+        fr: Activer les paiements partiels
+        pt-PT: Ativar pagamentos parciais
+        sv: Aktivera delbetalningar
+      enable_supporters:
+        de: Unterstützer aktivieren
+        es: Activar partidarios
+        fr: Activer les soutiens
+        pt-PT: Ativar apoiantes
+        sv: Aktivera stödjare
+      anonymise_supporters:
+        de: Unterstützer anonymisieren
+        es: Anonimizar partidarios
+        fr: Anonymiser les soutiens
+        pt-PT: Tornar apoiantes anónimos
+        sv: Anonymisera stödjare
+    inventory_item:
+      name:
+        en: Item name
+        de: Gegenstandsname
+        es: Nombre del artículo
+        fr: Nom de l'article
+        pt-PT: Nome do item
+        sv: Föremålets namn
+      description:
+        de: Beschreibung
+        es: Descripción
+        fr: Description
+        pt-PT: Descrição
+        sv: Beskrivning
+    local_group:
+      slug:
+        en: URL
+        de: URL
+        es: URL
+        fr: URL
+        pt-PT: URL
+        sv: URL
+      hide_members:
+        en: Hide member map
+        de: Mitgliederkarte ausblenden
+        es: Ocultar el mapa de miembros
+        fr: Masquer la carte des membres
+        pt-PT: Ocultar mapa de membros
+        sv: Dölj medlemskarta
+      name:
+        de: Name
+        es: Nombre
+        fr: Nom
+        pt-PT: Nome
+        sv: Namn
+      intro_text:
+        de: Einleitungstext
+        es: Texto de presentación
+        fr: Texte d'introduction
+        pt-PT: Texto de introdução
+        sv: Introduktionstext
+      geometry:
+        de: Geometrie
+        es: Geometría
+        fr: Géométrie
+        pt-PT: Geometria
+        sv: Geometri
+      area:
+        de: Gebiet
+        es: Área
+        fr: Zone
+        pt-PT: Área
+        sv: Område
+      type:
+        de: Typ
+        es: Tipo
+        fr: Type
+        pt-PT: Tipo
+        sv: Typ
+    option:
+      split_cost:
+        en: Split cost between participants
+        de: Kosten auf die Teilnehmenden aufteilen
+        es: Repartir el coste entre las personas participantes
+        fr: Répartir le coût entre les participants
+        pt-PT: Dividir o custo entre os participantes
+        sv: Dela kostnaden mellan deltagarna
+      name:
+        de: Name
+        es: Nombre
+        fr: Nom
+        pt-PT: Nome
+        sv: Namn
+      description:
+        de: Beschreibung
+        es: Descripción
+        fr: Description
+        pt-PT: Descrição
+        sv: Beskrivning
+      capacity:
+        de: Kapazität
+        es: Aforo
+        fr: Capacité
+        pt-PT: Capacidade
+        sv: Kapacitet
+      cost:
+        de: Kosten
+        es: Coste
+        fr: Coût
+        pt-PT: Custo
+        sv: Kostnad
+      type:
+        de: Typ
+        es: Tipo
+        fr: Type
+        pt-PT: Tipo
+        sv: Typ
+      by_invitation:
+        de: Nur auf Einladung
+        es: Solo por invitación
+        fr: Sur invitation
+        pt-PT: Por convite
+        sv: Endast efter inbjudan
+      hide_members:
+        de: Mitglieder verbergen
+        es: Ocultar miembros
+        fr: Masquer les membres
+        pt-PT: Ocultar membros
+        sv: Dölj medlemmar
+      order:
+        de: Reihenfolge
+        es: Pedido
+        fr: Commande
+        pt-PT: Ordem
+        sv: Ordning
+    organisation:
+      name:
+        en: Organisation name
+        de: Name der Organisation
+        es: Nombre de la organización
+        fr: Nom de l'organisation
+        pt-PT: Nome da organização
+        sv: Organisationens namn
+      slug:
+        en: URL
+        de: URL
+        es: URL
+        fr: URL
+        pt-PT: URL
+        sv: Webbadress
+      intro_text:
+        en: Intro text for organisation homepage
+        de: Einführungstext für die Startseite der Organisation
+        es: Texto de introducción para la página de inicio de la organización
+        fr: Texte d'introduction de la page d'accueil de l'organisation
+        pt-PT: Texto de introdução para a página inicial da organização
+        sv: Introduktionstext för organisationens startsida
+      extra_info_for_ticket_email:
+        en: Extra info for order confirmation email
+        de: Zusätzliche Infos für die Bestellbestätigung
+        es: Información adicional para el correo de confirmación del pedido
+        fr: Informations supplémentaires pour l'e-mail de confirmation de commande
+        pt-PT: Informações adicionais para o email de confirmação da encomenda
+        sv: Extra information för beställningsbekräftelsen
+      plausible_analytics_domain:
+        en: Plausible Analytics domain
+        de: Plausible-Analytics-Domain
+        es: Dominio de Plausible Analytics
+        fr: Domaine Plausible Analytics
+        pt-PT: Domínio do Plausible Analytics
+        sv: Plausible Analytics-domän
+      simple_analytics_domain:
+        en: Simple Analytics domain
+        de: Simple-Analytics-Domain
+        es: Dominio de Simple Analytics
+        fr: Domaine Simple Analytics
+        pt-PT: Domínio do Simple Analytics
+        sv: Simple Analytics-domän
+      mailgun_api_key:
+        en: Mailgun API key
+        de: Mailgun-API-Schlüssel
+        es: Clave de API de Mailgun
+        fr: Clé d'API Mailgun
+        pt-PT: Chave de API do Mailgun
+        sv: Mailgun API-nyckel
+      mailgun_webhook_signing_key:
+        en: Mailgun webhook signing key
+        de: Mailgun-Webhook-Signaturschlüssel
+        es: Clave de firma del webhook de Mailgun
+        fr: Clé de signature des webhooks Mailgun
+        pt-PT: Chave de assinatura do webhook do Mailgun
+        sv: Mailgun-webhooknyckel för signering
+      calendar_import_urls:
+        en: iCal URLs
+        de: iCal-URLs
+        es: URL de iCal
+        fr: URL iCal
+        pt-PT: URLs de iCal
+        sv: iCal-webbadresser
+      collect_location:
+        en: Ask for location of ticket buyers
+        de: Nach dem Standort der Ticketkäufer fragen
+        es: Pedir la ubicación de quienes compran entradas
+        fr: Demander le lieu de résidence des acheteurs de billets
+        pt-PT: Pedir a localização dos compradores de bilhetes
+        sv: Fråga efter biljettköpares plats
+      collect_phone:
+        en: Ask for phone number of ticket buyers
+        de: Nach der Telefonnummer der Ticketkäufer fragen
+        es: Pedir el número de teléfono de quienes compran entradas
+        fr: Demander le numéro de téléphone des acheteurs de billets
+        pt-PT: Pedir o número de telemóvel dos compradores de bilhetes
+        sv: Fråga efter biljettköpares telefonnummer
+      reply_to:
+        en: Reply address for ticket emails
+        de: Antwortadresse für Ticket-E-Mails
+        es: Dirección de respuesta para los correos de entradas
+        fr: Adresse de réponse pour les e-mails de billets
+        pt-PT: Endereço de resposta para os emails de bilhetes
+        sv: Svarsadress för biljettmejl
+      minimal_head:
+        en: Extra content for &lt;head&gt; when embedding events page
+        de: Zusätzlicher Inhalt für &lt;head&gt; beim Einbetten der Veranstaltungsseite
+        es: Contenido adicional para &lt;head&gt; al incrustar la página de eventos
+        fr: Contenu supplémentaire pour &lt;head&gt; lors de l'intégration de la page des événements
+        pt-PT: Conteúdo adicional para &lt;head&gt; ao incorporar a página de eventos
+        sv: Extra innehåll för &lt;head&gt; när evenemangssidan bäddas in
+      theme_color:
+        en: Theme color
+        de: Designfarbe
+        es: Color del tema
+        fr: Couleur du thème
+        pt-PT: Cor do tema
+        sv: Temafärg
+      welcome_from:
+        en: Welcome email from
+        de: Absender der Willkommens-E-Mail
+        es: Remitente del correo de bienvenida
+        fr: Expéditeur de l'e-mail de bienvenue
+        pt-PT: Remetente do email de boas-vindas
+        sv: Avsändare för välkomstmejlet
+      welcome_subject:
+        en: Welcome email subject
+        de: Betreff der Willkommens-E-Mail
+        es: Asunto del correo de bienvenida
+        fr: Objet de l'e-mail de bienvenue
+        pt-PT: Assunto do email de boas-vindas
+        sv: Ämne för välkomstmejlet
+      welcome_body:
+        en: Welcome email body
+        de: Text der Willkommens-E-Mail
+        es: Cuerpo del correo de bienvenida
+        fr: Corps de l'e-mail de bienvenue
+        pt-PT: Corpo do email de boas-vindas
+        sv: Innehåll i välkomstmejlet
+      monthly_donation_welcome_from:
+        en: Welcome email for new monthly donors from
+        de: Absender der Willkommens-E-Mail für neue monatliche Spendende
+        es: Remitente del correo de bienvenida para nuevos donantes mensuales
+        fr: Expéditeur de l'e-mail de bienvenue pour les nouveaux donateurs mensuels
+        pt-PT: Remetente do email de boas-vindas para novos doadores mensais
+        sv: Avsändare för välkomstmejlet till nya månadsgivare
+      monthly_donation_welcome_subject:
+        en: Welcome email for new monthly donors subject
+        de: Betreff der Willkommens-E-Mail für neue monatliche Spendende
+        es: Asunto del correo de bienvenida para nuevos donantes mensuales
+        fr: Objet de l'e-mail de bienvenue pour les nouveaux donateurs mensuels
+        pt-PT: Assunto do email de boas-vindas para novos doadores mensais
+        sv: Ämne för välkomstmejlet till nya månadsgivare
+      monthly_donation_welcome_body:
+        en: Welcome email for new monthly donors body
+        de: Text der Willkommens-E-Mail für neue monatliche Spendende
+        es: Cuerpo del correo de bienvenida para nuevos donantes mensuales
+        fr: Corps de l'e-mail de bienvenue pour les nouveaux donateurs mensuels
+        pt-PT: Corpo do email de boas-vindas para novos doadores mensais
+        sv: Innehåll i välkomstmejlet till nya månadsgivare
+      become_a_member_url:
+        en: Become a member URL
+        de: URL zum Mitgliedwerden
+        es: URL para hacerse miembro
+        fr: URL pour devenir membre
+        pt-PT: URL para se tornar membro
+        sv: Webbadress för att bli medlem
+      terms_and_conditions_url:
+        en: Terms and conditions URL
+        de: URL der Geschäftsbedingungen
+        es: URL de los términos y condiciones
+        fr: URL des conditions générales
+        pt-PT: URL dos termos e condições
+        sv: Webbadress till villkoren
+      add_a_donation_to:
+        en: Text beside donation field
+        de: Text neben dem Spendenfeld
+        es: Texto junto al campo de donación
+        fr: Texte à côté du champ de don
+        pt-PT: Texto junto ao campo de donativo
+        sv: Text bredvid donationsfältet
+      donation_text:
+        en: Text below donation field
+        de: Text unter dem Spendenfeld
+        es: Texto bajo el campo de donación
+        fr: Texte sous le champ de don
+        pt-PT: Texto abaixo do campo de donativo
+        sv: Text under donationsfältet
+      show_details_table_in_ticket_emails:
+        en: Show header with date and location icons in ticket emails
+        de: Kopfzeile mit Datums- und Ortssymbolen in Ticket-E-Mails anzeigen
+        es: Mostrar en los correos de entradas una cabecera con iconos de fecha y ubicación
+        fr: Afficher dans les e-mails de billets un en-tête avec les icônes de date et de lieu
+        pt-PT: Mostrar cabeçalho com ícones de data e local nos emails de bilhetes
+        sv: Visa rubrik med datum- och platsikoner i biljettmejl
+      show_ticketholder_link_in_ticket_emails:
+        en: Show link for people to provide details of ticketholders in ticket emails
+        de: Link in Ticket-E-Mails anzeigen, über den Personen Angaben zu Ticketinhabern machen können
+        es: >-
+          Mostrar en los correos de entradas un enlace para que las personas indiquen los datos de los titulares de entradas
+        fr: Afficher dans les e-mails de billets un lien permettant d'indiquer les coordonnées des détenteurs de billets
+        pt-PT: Mostrar nos emails de bilhetes uma ligação para as pessoas indicarem os dados dos titulares dos bilhetes
+        sv: Visa länk i biljettmejl där folk kan ange uppgifter om biljettinnehavare
+      event_image_required_width:
+        en: Event image width
+        de: Breite des Veranstaltungsbilds
+        es: Ancho de la imagen del evento
+        fr: Largeur de l'image de l'événement
+        pt-PT: Largura da imagem do evento
+        sv: Bredd på evenemangsbild
+      event_image_required_height:
+        en: Event image height
+        de: Höhe des Veranstaltungsbilds
+        es: Alto de la imagen del evento
+        fr: Hauteur de l'image de l'événement
+        pt-PT: Altura da imagem do evento
+        sv: Höjd på evenemangsbild
+      restrict_cohosting:
+        en: Restrict cohosting to admins and event managers
+        de: Mitgastgeberschaft auf Administratoren und Veranstaltungsmanager beschränken
+        es: Limitar la coanfitrionía a administradores y gestores de eventos
+        fr: Réserver la co-organisation aux administrateurs et aux gestionnaires d'événements
+        pt-PT: Restringir a coanfitrião a administradores e gestores de eventos
+        sv: Begränsa medvärdskap till administratörer och evenemangsansvariga
+      atproto_handle:
+        en: Bluesky/ATProto handle
+        de: Bluesky/ATProto-Handle
+        es: Usuario de Bluesky/ATProto
+        fr: Identifiant Bluesky/ATProto
+        pt-PT: Identificador Bluesky/ATProto
+        sv: Bluesky/ATProto-handle
+      atproto_app_password:
+        en: Bluesky/ATProto app password
+        de: Bluesky/ATProto-App-Passwort
+        es: Contraseña de aplicación de Bluesky/ATProto
+        fr: Mot de passe d'application Bluesky/ATProto
+        pt-PT: Palavra-passe de aplicação Bluesky/ATProto
+        sv: Bluesky/ATProto-applösenord
+      affiliate_credit_percentage:
+        en: Order reward %
+        de: Bestellprämie in %
+        es: "% de recompensa por pedido"
+        fr: "% de récompense par commande"
+        pt-PT: Recompensa por encomenda %
+        sv: Belöning för beställning, %
+      allow_event_submissions:
+        en: Allow anyone to submit events for review
+        de: Allen erlauben, Veranstaltungen zur Prüfung einzureichen
+        es: Permitir que cualquiera envíe eventos para su revisión
+        fr: Permettre à toute personne de soumettre des événements pour validation
+        pt-PT: Permitir que qualquer pessoa submeta eventos para revisão
+        sv: Låt vem som helst skicka in evenemang för granskning
+      ticket_email_title:
+        en: Order confirmation email subject
+        de: Betreff der Bestellbestätigung
+        es: Asunto del correo de confirmación del pedido
+        fr: Objet de l'e-mail de confirmation de commande
+        pt-PT: Assunto do email de confirmação da encomenda
+        sv: Ämne för beställningsbekräftelsen
+      ticket_email_greeting:
+        en: Order confirmation email greeting
+        de: Begrüßung der Bestellbestätigung
+        es: Saludo del correo de confirmación del pedido
+        fr: Formule d'accueil de l'e-mail de confirmation de commande
+        pt-PT: Saudação do email de confirmação da encomenda
+        sv: Hälsning i beställningsbekräftelsen
+      recording_email_title:
+        en: Order confirmation email subject for recordings of past events
+        de: Betreff der Bestellbestätigung für Aufzeichnungen vergangener Veranstaltungen
+        es: Asunto del correo de confirmación del pedido para grabaciones de eventos pasados
+        fr: Objet de l'e-mail de confirmation de commande pour les enregistrements d'événements passés
+        pt-PT: Assunto do email de confirmação da encomenda para gravações de eventos passados
+        sv: Ämne för beställningsbekräftelsen för inspelningar av tidigare evenemang
+      recording_email_greeting:
+        en: Order confirmation email greeting for recordings of past events
+        de: Begrüßung der Bestellbestätigung für Aufzeichnungen vergangener Veranstaltungen
+        es: Saludo del correo de confirmación del pedido para grabaciones de eventos pasados
+        fr: Formule d'accueil de l'e-mail de confirmation de commande pour les enregistrements d'événements passés
+        pt-PT: Saudação do email de confirmação da encomenda para gravações de eventos passados
+        sv: Hälsning i beställningsbekräftelsen för inspelningar av tidigare evenemang
+      reminder_email_title:
+        en: Reminder email subject
+        de: Betreff der Erinnerungs-E-Mail
+        es: Asunto del correo de recordatorio
+        fr: Objet de l'e-mail de rappel
+        pt-PT: Assunto do email de lembrete
+        sv: Ämne för påminnelsemejlet
+      reminder_email_body:
+        en: Reminder email body
+        de: Text der Erinnerungs-E-Mail
+        es: Cuerpo del correo de recordatorio
+        fr: Corps de l'e-mail de rappel
+        pt-PT: Corpo do email de lembrete
+        sv: Innehåll i påminnelsemejlet
+      feedback_email_title:
+        en: Feedback request email subject
+        de: Betreff der Feedback-Anfrage
+        es: Asunto del correo de solicitud de opiniones
+        fr: Objet de l'e-mail de demande d'avis
+        pt-PT: Assunto do email de pedido de feedback
+        sv: Ämne för feedbackförfrågan
+      feedback_email_body:
+        en: Feedback request email body
+        de: Text der Feedback-Anfrage
+        es: Cuerpo del correo de solicitud de opiniones
+        fr: Corps de l'e-mail de demande d'avis
+        pt-PT: Corpo do email de pedido de feedback
+        sv: Innehåll i feedbackförfrågan
+      stripe_client_id:
+        en: Stripe client ID
+        de: Stripe-Client-ID
+        es: ID de cliente de Stripe
+        fr: ID client Stripe
+        pt-PT: ID de cliente do Stripe
+        sv: Stripe-klient-ID
+      stripe_endpoint_secret:
+        en: Stripe endpoint secret
+        de: Stripe-Endpoint-Secret
+        es: Secreto del endpoint de Stripe
+        fr: Secret de point de terminaison Stripe
+        pt-PT: Segredo do endpoint do Stripe
+        sv: Stripe-endpointhemlighet
+      stripe_pk:
+        en: Stripe public key
+        de: Öffentlicher Stripe-Schlüssel
+        es: Clave pública de Stripe
+        fr: Clé publique Stripe
+        pt-PT: Chave pública do Stripe
+        sv: Stripe-publik nyckel
+      stripe_sk:
+        en: Stripe secret key
+        de: Geheimer Stripe-Schlüssel
+        es: Clave secreta de Stripe
+        fr: Clé secrète Stripe
+        pt-PT: Chave secreta do Stripe
+        sv: Stripe-hemlig nyckel
+      mollie_api_key:
+        en: Mollie API key
+        de: Mollie-API-Schlüssel
+        es: Clave de API de Mollie
+        fr: Clé d'API Mollie
+        pt-PT: Chave de API do Mollie
+        sv: Mollie API-nyckel
+      paypal_client_id:
+        en: PayPal client ID
+        de: PayPal-Client-ID
+        es: ID de cliente de PayPal
+        fr: ID client PayPal
+        pt-PT: ID de cliente do PayPal
+        sv: PayPal-klient-ID
+      paypal_secret:
+        en: PayPal secret
+        de: PayPal-Secret
+        es: Secreto de PayPal
+        fr: Secret PayPal
+        pt-PT: Segredo do PayPal
+        sv: PayPal-hemlighet
+      paypal_sandbox:
+        en: Use PayPal sandbox
+        de: PayPal-Sandbox verwenden
+        es: Usar el sandbox de PayPal
+        fr: Utiliser le bac à sable PayPal
+        pt-PT: Usar a sandbox do PayPal
+        sv: Använd PayPal-sandbox
+      gocardless_access_token:
+        en: GoCardless access token
+        de: GoCardless-Zugriffstoken
+        es: Token de acceso de GoCardless
+        fr: Jeton d'accès GoCardless
+        pt-PT: Token de acesso do GoCardless
+        sv: GoCardless-åtkomsttoken
+      gocardless_endpoint_secret:
+        en: GoCardless webhook secret
+        de: GoCardless-Webhook-Secret
+        es: Secreto del webhook de GoCardless
+        fr: Secret de webhook GoCardless
+        pt-PT: Segredo do webhook do GoCardless
+        sv: GoCardless-webhookhemlighet
+      gocardless_instant_bank_pay:
+        en: Enable GoCardless Instant Bank Pay
+        de: GoCardless Instant Bank Pay aktivieren
+        es: Activar GoCardless Instant Bank Pay
+        fr: Activer GoCardless Instant Bank Pay
+        pt-PT: Ativar GoCardless Instant Bank Pay
+        sv: Aktivera GoCardless Instant Bank Pay
+      gocardless_instalments:
+        en: Enable GoCardless Instalments
+        de: GoCardless-Ratenzahlung aktivieren
+        es: Activar pagos a plazos de GoCardless
+        fr: Activer les mensualités GoCardless
+        pt-PT: Ativar prestações do GoCardless
+        sv: Aktivera GoCardless Instalments
+      gocardless_subscriptions:
+        en: Register people with active GoCardless subscriptions as monthly donors
+        de: Personen mit aktiven GoCardless-Abonnements als monatliche Spendende registrieren
+        es: >-
+          Registrar como donantes mensuales a las personas con suscripciones activas de GoCardless
+        fr: Enregistrer les personnes ayant un abonnement GoCardless actif comme donateurs mensuels
+        pt-PT: Registar pessoas com subscrições GoCardless ativas como doadores mensais
+        sv: Registrera personer med aktiva GoCardless-prenumerationer som månadsgivare
+      patreon_client_id:
+        en: Patreon client ID
+        de: Patreon-Client-ID
+        es: ID de cliente de Patreon
+        fr: ID client Patreon
+        pt-PT: ID de cliente do Patreon
+        sv: Patreon-klient-ID
+      patreon_client_secret:
+        en: Patreon client secret
+        de: Patreon-Client-Secret
+        es: Secreto de cliente de Patreon
+        fr: Secret client Patreon
+        pt-PT: Segredo de cliente do Patreon
+        sv: Patreon-klienthemlighet
+      patreon_refresh_token:
+        en: Patreon creator's refresh token
+        de: Refresh-Token des Patreon-Creators
+        es: Token de actualización del creador de Patreon
+        fr: Jeton d'actualisation du créateur Patreon
+        pt-PT: Token de atualização do criador do Patreon
+        sv: Patreon-skaparens uppdateringstoken
+      evm_address:
+        en: EVM address
+        de: EVM-Adresse
+        es: Dirección EVM
+        fr: Adresse EVM
+        pt-PT: Endereço EVM
+        sv: EVM-adress
+      oc_slug:
+        en: Open Collective slug
+        de: Open-Collective-Slug
+        es: Slug de Open Collective
+        fr: Identifiant Open Collective
+        pt-PT: Slug do Open Collective
+        sv: Open Collective-slug
+      tax_rate_id:
+        en: Stripe tax rate ID
+        de: Stripe-Steuersatz-ID
+        es: ID del tipo impositivo de Stripe
+        fr: ID du taux de taxe Stripe
+        pt-PT: ID da taxa de imposto do Stripe
+        sv: Stripe-skattesats-ID
+      facebook_pixel_id:
+        en: Facebook Pixel ID
+        de: Facebook-Pixel-ID
+        es: ID del píxel de Facebook
+        fr: ID du pixel Facebook
+        pt-PT: ID do Facebook Pixel
+        sv: Facebook Pixel-ID
+      google_ads_conversion_id:
+        en: Google Ads conversion ID
+        de: Google-Ads-Conversion-ID
+        es: ID de conversión de Google Ads
+        fr: ID de conversion Google Ads
+        pt-PT: ID de conversão do Google Ads
+        sv: Google Ads-konverterings-ID
+      google_ads_conversion_label:
+        en: Google Ads conversion label
+        de: Google-Ads-Conversion-Label
+        es: Etiqueta de conversión de Google Ads
+        fr: Libellé de conversion Google Ads
+        pt-PT: Etiqueta de conversão do Google Ads
+        sv: Google Ads-konverteringsetikett
+      google_ads_enhanced_conversions:
+        en: Google Ads Enhanced Conversions
+        de: Google Ads Enhanced Conversions
+        es: Conversiones mejoradas de Google Ads
+        fr: Conversions optimisées Google Ads
+        pt-PT: Conversões otimizadas do Google Ads
+        sv: Google Ads Enhanced Conversions
+      website:
+        de: Website
+        es: Sitio web
+        fr: Site web
+        pt-PT: Website
+        sv: Webbplats
+      image_width_unmagic:
+        de: Bildbreite (nicht magisch)
+        es: Ancho de imagen sin procesar
+        fr: Largeur de l'image (non magique)
+        pt-PT: Largura da imagem (fixa)
+        sv: Bildbredd (omagisk)
+      image_height_unmagic:
+        de: Bildhöhe (nicht magisch)
+        es: Alto de imagen sin procesar
+        fr: Hauteur de l'image (non magique)
+        pt-PT: Altura da imagem (fixa)
+        sv: Bildhöjd (omagisk)
+      has_image:
+        de: Hat Bild
+        es: Tiene imagen
+        fr: A une image
+        pt-PT: Tem imagem
+        sv: Har bild
+      mailgun_domain:
+        de: Mailgun-Domain
+        es: Dominio de Mailgun
+        fr: Domaine Mailgun
+        pt-PT: Domínio do Mailgun
+        sv: Mailgun-domän
+      mailgun_region:
+        de: Mailgun-Region
+        es: Región de Mailgun
+        fr: Région Mailgun
+        pt-PT: Região do Mailgun
+        sv: Mailgun-region
+      mailgun_sto:
+        de: Mailgun STO
+        es: Mailgun STO
+        fr: Mailgun STO
+        pt-PT: STO do Mailgun
+        sv: Mailgun STO
+      calendar_import_last_synced_at:
+        de: Kalenderimport zuletzt synchronisiert am
+        es: Última sincronización de importación de calendario
+        fr: Dernière synchronisation de l'import de calendrier
+        pt-PT: Última sincronização da importação de calendário
+        sv: Kalenderimport senast synkroniserad
+      calendar_import_last_sync_error:
+        de: Letzter Synchronisierungsfehler des Kalenderimports
+        es: Último error de sincronización de importación de calendario
+        fr: Dernière erreur de synchronisation de l'import de calendrier
+        pt-PT: Último erro de sincronização da importação de calendário
+        sv: Senaste synkroniseringsfel vid kalenderimport
+      calendar_import_feed_calendar_names:
+        de: Kalendernamen des Kalenderimport-Feeds
+        es: Nombres de calendarios del feed de importación de calendario
+        fr: Noms des calendriers du flux d'import de calendrier
+        pt-PT: Nomes dos calendários do feed de importação
+        sv: Kalendernamn i feeden för kalenderimport
+      location:
+        de: Ort
+        es: Ubicación
+        fr: Lieu
+        pt-PT: Localização
+        sv: Plats
+      coordinates:
+        de: Koordinaten
+        es: Coordenadas
+        fr: Coordonnées
+        pt-PT: Coordenadas
+        sv: Koordinater
+      post_url:
+        de: Beitrags-URL
+        es: URL de la publicación
+        fr: URL de la publication
+        pt-PT: URL de publicação
+        sv: Inläggs-URL
+      event_footer:
+        de: Fußzeile der Veranstaltung
+        es: Pie de página del evento
+        fr: Pied de page de l'événement
+        pt-PT: Rodapé do evento
+        sv: Evenemangens sidfot
+      theme_background_color:
+        de: Hintergrundfarbe des Designs
+        es: Color de fondo del tema
+        fr: Couleur d'arrière-plan du thème
+        pt-PT: Cor de fundo do tema
+        sv: Temats bakgrundsfärg
+      near_select_suffix:
+        de: Suffix der Umkreisauswahl
+        es: Sufijo del selector de proximidad
+        fr: Suffixe de proximité
+        pt-PT: Sufixo do seletor de proximidade
+        sv: Suffix för val av närhet
+      followers_count:
+        de: Anzahl der Follower
+        es: Número de seguidores
+        fr: Nombre d'abonnés
+        pt-PT: Número de seguidores
+        sv: Antal följare
+      subscribed_accounts_count:
+        de: Anzahl der abonnierenden Konten
+        es: Número de cuentas suscritas
+        fr: Nombre de comptes abonnés
+        pt-PT: Número de contas subscritas
+        sv: Antal prenumererande konton
+      monthly_donors_count:
+        de: Anzahl der monatlichen Spender
+        es: Número de donantes mensuales
+        fr: Nombre de donateurs mensuels
+        pt-PT: Número de doadores mensais
+        sv: Antal månadsgivare
+      monthly_donations_count:
+        de: Anzahl der monatlichen Spenden
+        es: Número de donaciones mensuales
+        fr: Nombre de dons mensuels
+        pt-PT: Número de donativos mensais
+        sv: Antal månadsdonationer
+      currency:
+        de: Währung
+        es: Moneda
+        fr: Devise
+        pt-PT: Moeda
+        sv: Valuta
+      events_banner:
+        de: Veranstaltungsbanner
+        es: Banner de eventos
+        fr: Bannière des événements
+        pt-PT: Faixa de eventos
+        sv: Banner för evenemang
+      banned_emails:
+        de: Gesperrte E-Mail-Adressen
+        es: Emails bloqueados
+        fr: E-mails bannis
+        pt-PT: Emails banidos
+        sv: Spärrade e-postadresser
+      paid_up:
+        de: Bezahlt
+        es: Al corriente de pago
+        fr: À jour des paiements
+        pt-PT: Em dia
+        sv: Betalat
+      paid_up_fraction:
+        de: Bezahlter Anteil
+        es: Fracción pagada
+        fr: Fraction payée
+        pt-PT: Fração em dia
+        sv: Betald andel
+      send_ticket_emails_from_organisation:
+        de: Ticket-E-Mails im Namen der Organisation senden
+        es: Enviar los emails de entradas desde la organización
+        fr: Envoyer les e-mails de billets depuis l'organisation
+        pt-PT: Enviar emails de bilhetes a partir da organização
+        sv: Skicka biljettmejl från organisationen
+      show_sign_in_link_in_ticket_emails:
+        de: Anmelde-Link in Ticket-E-Mails anzeigen
+        es: Mostrar el enlace de inicio de sesión en los emails de entradas
+        fr: Afficher le lien de connexion dans les e-mails de billets
+        pt-PT: Mostrar ligação de início de sessão nos emails de bilhetes
+        sv: Visa inloggningslänk i biljettmejl
+      experimental:
+        de: Experimentell
+        es: Experimental
+        fr: Expérimental
+        pt-PT: Experimental
+        sv: Experimentell
+      unsanitized_ok:
+        de: Unbereinigt zulässig
+        es: Permitir sin sanear
+        fr: Non nettoyé accepté
+        pt-PT: Sem sanitização permitido
+        sv: Osanerat är OK
+      can_set_contribution:
+        de: Kann Beitrag festlegen
+        es: Puede fijar la contribución
+        fr: Peut définir la contribution
+        pt-PT: Pode definir a contribuição
+        sv: Kan ange bidrag
+      contribution_not_required:
+        de: Beitrag nicht erforderlich
+        es: Contribución no obligatoria
+        fr: Contribution non obligatoire
+        pt-PT: Contribuição não necessária
+        sv: Bidrag krävs inte
+      ical_full:
+        de: Vollständiges iCal
+        es: iCal completo
+        fr: iCal complet
+        pt-PT: iCal completo
+        sv: Fullständig iCal
+      allow_purchase_url:
+        de: Kauf-URL erlauben
+        es: Permitir URL de compra
+        fr: Autoriser l'URL d'achat
+        pt-PT: Permitir URL de compra
+        sv: Tillåt köp-URL
+      change_select_tickets_title:
+        de: Titel der Ticketauswahl ändern
+        es: Cambiar el título de la selección de entradas
+        fr: Modifier le titre de la sélection des billets
+        pt-PT: Alterar o título da seleção de bilhetes
+        sv: Ändra rubrik för biljettval
+      psychedelic:
+        de: Psychedelisch
+        es: Psicodélico
+        fr: Psychédélique
+        pt-PT: Psicadélico
+        sv: Psykedelisk
+      hide_few_left:
+        de: Hinweis „Nur noch wenige“ verbergen
+        es: Ocultar «quedan pocas»
+        fr: Masquer « il en reste peu »
+        pt-PT: Ocultar "poucos restantes"
+        sv: Dölj "få kvar"
+      terms_and_conditions:
+        de: Geschäftsbedingungen
+        es: Términos y condiciones
+        fr: Conditions générales
+        pt-PT: Termos e condições
+        sv: Villkor
+      terms_and_conditions_check_box:
+        de: Kontrollkästchen für die Geschäftsbedingungen
+        es: Casilla de términos y condiciones
+        fr: Case à cocher des conditions générales
+        pt-PT: Caixa de seleção dos termos e condições
+        sv: Kryssruta för villkor
+      require_organiser_or_revenue_sharer:
+        de: Organisator oder Umsatzbeteiligten verlangen
+        es: Exigir organizador o quien comparte ingresos
+        fr: Exiger un organisateur ou un bénéficiaire de revenus
+        pt-PT: Exigir organizador ou parceiro de receita
+        sv: Kräv arrangör eller intäktsdelare
+      hide_ticket_revenue:
+        de: Ticketeinnahmen verbergen
+        es: Ocultar ingresos de entradas
+        fr: Masquer les recettes des billets
+        pt-PT: Ocultar receita de bilhetes
+        sv: Dölj biljettintäkter
+      allow_iframes:
+        de: iFrames erlauben
+        es: Permitir iframes
+        fr: Autoriser les iframes
+        pt-PT: Permitir iframes
+        sv: Tillåt iframes
+      time_zone:
+        de: Zeitzone
+        es: Zona horaria
+        fr: Fuseau horaire
+        pt-PT: Fuso horário
+        sv: Tidszon
+      fixed_contribution_gbp:
+        de: Fester Beitrag in GBP
+        es: Contribución fija (GBP)
+        fr: Contribution fixe (GBP)
+        pt-PT: Contribuição fixa (GBP)
+        sv: Fast bidrag (GBP)
+      feedback_summary:
+        de: Feedback-Zusammenfassung
+        es: Resumen de valoraciones
+        fr: Résumé des avis
+        pt-PT: Resumo do feedback
+        sv: Sammanfattning av feedback
+      feedback_summary_last_refreshed_at:
+        de: Feedback-Zusammenfassung zuletzt aktualisiert am
+        es: Resumen de valoraciones actualizado por última vez
+        fr: Résumé des avis actualisé pour la dernière fois le
+        pt-PT: Resumo do feedback atualizado pela última vez em
+        sv: Sammanfattning av feedback senast uppdaterad
+      feedback_summary_requested_at:
+        de: Feedback-Zusammenfassung angefordert am
+        es: Resumen de valoraciones solicitado
+        fr: Résumé des avis demandé le
+        pt-PT: Resumo do feedback pedido em
+        sv: Sammanfattning av feedback begärd
+      feedback_summary_failed_at:
+        de: Feedback-Zusammenfassung fehlgeschlagen am
+        es: Resumen de valoraciones fallido
+        fr: Échec du résumé des avis le
+        pt-PT: Resumo do feedback falhou em
+        sv: Sammanfattning av feedback misslyckades
+      use_event_slugs_in_order_descriptions:
+        de: Veranstaltungs-Slugs in Bestellbeschreibungen verwenden
+        es: Usar los slugs de eventos en las descripciones de pedidos
+        fr: Utiliser les slugs d'événement dans les descriptions de commande
+        pt-PT: Usar slugs de eventos nas descrições das encomendas
+        sv: Använd evenemangens slug i orderbeskrivningar
+      percent_requested:
+        de: Angefragter Prozentsatz
+        es: Porcentaje solicitado
+        fr: Pourcentage demandé
+        pt-PT: Percentagem pedida
+        sv: Begärd procentandel
+      event_types:
+        de: Veranstaltungstypen
+        es: Tipos de evento
+        fr: Types d'événement
+        pt-PT: Tipos de evento
+        sv: Evenemangstyper
+      start_date_placeholder:
+        de: Platzhalter für das Startdatum
+        es: Texto de ejemplo de la fecha de inicio
+        fr: Texte indicatif de la date de début
+        pt-PT: Marcador da data de início
+        sv: Platshållare för startdatum
+      end_date_placeholder:
+        de: Platzhalter für das Enddatum
+        es: Texto de ejemplo de la fecha de fin
+        fr: Texte indicatif de la date de fin
+        pt-PT: Marcador da data de fim
+        sv: Platshållare för slutdatum
+      event_types_placeholder:
+        de: Platzhalter für Veranstaltungstypen
+        es: Texto de ejemplo de los tipos de evento
+        fr: Texte indicatif des types d'événement
+        pt-PT: Marcador dos tipos de evento
+        sv: Platshållare för evenemangstyper
+      hide_from_homepage:
+        de: Auf der Startseite verbergen
+        es: Ocultar de la página de inicio
+        fr: Masquer de la page d'accueil
+        pt-PT: Ocultar da página inicial
+        sv: Dölj från startsidan
+      event_questions_to_include_in_metadata:
+        de: Veranstaltungsfragen, die in die Metadaten aufgenommen werden
+        es: Preguntas del evento que incluir en los metadatos
+        fr: Questions de l'événement à inclure dans les métadonnées
+        pt-PT: Perguntas do evento a incluir nos metadados
+        sv: Evenemangsfrågor att ta med i metadata
+      atproto_did:
+        de: ATProto-DID
+        es: DID de ATProto
+        fr: DID ATProto
+        pt-PT: DID do ATProto
+        sv: ATProto DID
+      no_referrer:
+        de: Kein Referrer
+        es: Sin referente
+        fr: Sans référent
+        pt-PT: Sem referenciador
+        sv: Ingen referent
+      referred_at:
+        de: Empfohlen am
+        es: Referido
+        fr: Référé le
+        pt-PT: Referenciado em
+        sv: Hänvisad
+      disable_new_account_form:
+        de: Formular für neue Konten deaktivieren
+        es: Desactivar el formulario de cuenta nueva
+        fr: Désactiver le formulaire de nouveau compte
+        pt-PT: Desativar formulário de nova conta
+        sv: Inaktivera formuläret för nya konton
+      stripe_connect_json:
+        de: Stripe-Connect-JSON
+        es: JSON de Stripe Connect
+        fr: JSON Stripe Connect
+        pt-PT: JSON do Stripe Connect
+        sv: Stripe Connect-JSON
+      stripe_account_json:
+        de: Stripe-Konto-JSON
+        es: JSON de la cuenta de Stripe
+        fr: JSON du compte Stripe
+        pt-PT: JSON da conta Stripe
+        sv: Stripe-konto-JSON
+      card_last4:
+        de: Letzte 4 Ziffern der Karte
+        es: Últimos 4 dígitos de la tarjeta
+        fr: 4 derniers chiffres de la carte
+        pt-PT: Últimos 4 dígitos do cartão
+        sv: Kortets fyra sista siffror
+      billing_address_collection:
+        de: Erfassung der Rechnungsadresse
+        es: Recopilación de la dirección de facturación
+        fr: Collecte de l'adresse de facturation
+        pt-PT: Recolha da morada de faturação
+        sv: Insamling av faktureringsadress
+      gocardless_filter:
+        de: GoCardless-Filter
+        es: Filtro de GoCardless
+        fr: Filtre GoCardless
+        pt-PT: Filtro do GoCardless
+        sv: GoCardless-filter
+      gocardless_sync_error:
+        de: GoCardless-Synchronisierungsfehler
+        es: Error de sincronización de GoCardless
+        fr: Erreur de synchronisation GoCardless
+        pt-PT: Erro de sincronização do GoCardless
+        sv: GoCardless-synkroniseringsfel
+      patreon_sync_error:
+        de: Patreon-Synchronisierungsfehler
+        es: Error de sincronización de Patreon
+        fr: Erreur de synchronisation Patreon
+        pt-PT: Erro de sincronização do Patreon
+        sv: Patreon-synkroniseringsfel
+    organisation_tier:
+      gc_plan_id:
+        en: GoCardless plan ID
+        de: GoCardless-Plan-ID
+        es: ID del plan de GoCardless
+        fr: ID de plan GoCardless
+        pt-PT: ID do plano GoCardless
+        sv: GoCardless-plan-ID
+      name:
+        de: Name
+        es: Nombre
+        fr: Nom
+        pt-PT: Nome
+        sv: Namn
+      description:
+        de: Beschreibung
+        es: Descripción
+        fr: Description
+        pt-PT: Descrição
+        sv: Beskrivning
+      threshold:
+        de: Schwelle
+        es: Umbral
+        fr: Seuil
+        pt-PT: Limiar
+        sv: Tröskel
+      discount:
+        de: Rabatt
+        es: Descuento
+        fr: Réduction
+        pt-PT: Desconto
+        sv: Rabatt
+    pmail:
+      to_option:
+        en: To
+        de: An
+        es: Para
+        fr: À
+        pt-PT: Para
+        sv: Till
+      event_id:
+        en: Exclude people attending this event
+        de: Personen ausschließen, die an dieser Veranstaltung teilnehmen
+        es: Excluir a las personas que asisten a este evento
+        fr: Exclure les personnes qui participent à cet événement
+        pt-PT: Excluir pessoas que participam neste evento
+        sv: Utesluta personer som deltar i det här evenemanget
+      activity_id:
+        en: Exclude people attending upcoming events in this activity
+        de: Personen ausschließen, die an bevorstehenden Veranstaltungen dieser Aktivität teilnehmen
+        es: Excluir a las personas que asisten a próximos eventos de esta actividad
+        fr: Exclure les personnes qui participent aux prochains événements de cette activité
+        pt-PT: Excluir pessoas que participam em próximos eventos desta atividade
+        sv: Utesluta personer som deltar i kommande evenemang i den här aktiviteten
+      local_group_id:
+        en: Exclude people in this local group
+        de: Personen in dieser Lokalgruppe ausschließen
+        es: Excluir a las personas de este grupo local
+        fr: Exclure les personnes de ce groupe local
+        pt-PT: Excluir pessoas deste grupo local
+        sv: Utesluta personer i den här lokalgruppen
+      link_params:
+        en: Parameters to add to links
+        de: Parameter, die an Links angehängt werden
+        es: Parámetros que añadir a los enlaces
+        fr: Paramètres à ajouter aux liens
+        pt-PT: Parâmetros a adicionar às ligações
+        sv: Parametrar att lägga till i länkar
+      token:
+        de: Token
+        es: Token
+        fr: Jeton
+        pt-PT: Token
+        sv: Token
+      mailable_type:
+        de: Typ des E-Mail-Objekts
+        es: Tipo de elemento enviable
+        fr: Type de mailable
+        pt-PT: Tipo de enviável
+        sv: Typ av mejlbart objekt
+      from:
+        de: Von
+        es: Remitente
+        fr: De
+        pt-PT: De
+        sv: Från
+      subject:
+        de: Betreff
+        es: Asunto
+        fr: Objet
+        pt-PT: Assunto
+        sv: Ämne
+      preview_text:
+        de: Vorschautext
+        es: Texto de vista previa
+        fr: Texte d'aperçu
+        pt-PT: Texto de pré-visualização
+        sv: Förhandsgranskningstext
+      recipient_kind:
+        de: Empfängerart
+        es: Tipo de destinatario
+        fr: Type de destinataire
+        pt-PT: Tipo de destinatário
+        sv: Typ av mottagare
+      body:
+        de: Text
+        es: Contenido
+        fr: Corps
+        pt-PT: Corpo
+        sv: Text
+      will_send_at:
+        de: Wird gesendet am
+        es: Se enviará
+        fr: Sera envoyé le
+        pt-PT: Será enviada em
+        sv: Skickas
+      requested_send_at:
+        de: Gewünschter Sendezeitpunkt
+        es: Envío solicitado
+        fr: Envoi demandé le
+        pt-PT: Envio pedido para
+        sv: Begärd sändningstid
+      sent_at:
+        de: Gesendet am
+        es: Enviado
+        fr: Envoyé le
+        pt-PT: Enviada em
+        sv: Skickat
+      markdown:
+        de: Markdown
+        es: Markdown
+        fr: Markdown
+        pt-PT: Markdown
+        sv: Markdown
+      gift:
+        de: Geschenk
+        es: Regalo
+        fr: Cadeau
+        pt-PT: Oferta
+        sv: Gåva
+      file:
+        de: Datei
+        es: Archivo
+        fr: Fichier
+        pt-PT: Ficheiro
+        sv: Fil
+    private_session:
+      title:
+        en: Name of the session
+        de: Name der Sitzung
+        es: Nombre de la sesión
+        fr: Nom de la séance
+        pt-PT: Nome da sessão
+        sv: Sessionens namn
+      slug:
+        en: URL
+        de: URL
+        es: URL
+        fr: URL
+        pt-PT: URL
+        sv: URL
+      delivery:
+        en: In person or online
+        de: Vor Ort oder online
+        es: Presencial u online
+        fr: En personne ou en ligne
+        pt-PT: Presencial ou online
+        sv: På plats eller online
+      duration_or_range:
+        en: Length (minutes)
+        de: Dauer (Minuten)
+        es: Duración (minutos)
+        fr: Durée (minutes)
+        pt-PT: Duração (minutos)
+        sv: Längd (minuter)
+      price_or_range:
+        en: Price
+        de: Preis
+        es: Precio
+        fr: Prix
+        pt-PT: Preço
+        sv: Pris
+      max_participants:
+        en: Maximum number of people
+        de: Maximale Personenzahl
+        es: Número máximo de personas
+        fr: Nombre maximal de personnes
+        pt-PT: Número máximo de pessoas
+        sv: Högsta antal personer
+      secret:
+        en: Secret
+        de: Geheim
+        es: Secreta
+        fr: Secrète
+        pt-PT: Secreta
+        sv: Hemlig
+      description:
+        de: Beschreibung
+        es: Descripción
+        fr: Description
+        pt-PT: Descrição
+        sv: Beskrivning
+      how_to_book:
+        de: So buchen Sie
+        es: Cómo reservar
+        fr: Comment réserver
+        pt-PT: Como reservar
+        sv: Så bokar du
+      location:
+        de: Ort
+        es: Ubicación
+        fr: Lieu
+        pt-PT: Localização
+        sv: Plats
+      coordinates:
+        de: Koordinaten
+        es: Coordenadas
+        fr: Coordonnées
+        pt-PT: Coordenadas
+        sv: Koordinater
+      duration_min:
+        de: Mindestdauer
+        es: Duración mínima
+        fr: Durée minimale
+        pt-PT: Duração mínima
+        sv: Kortaste längd
+      duration_max:
+        de: Höchstdauer
+        es: Duración máxima
+        fr: Durée maximale
+        pt-PT: Duração máxima
+        sv: Längsta längd
+      price:
+        de: Preis
+        es: Precio
+        fr: Prix
+        pt-PT: Preço
+        sv: Pris
+      price_min:
+        de: Mindestpreis
+        es: Precio mínimo
+        fr: Prix minimal
+        pt-PT: Preço mínimo
+        sv: Lägsta pris
+      price_max:
+        de: Höchstpreis
+        es: Precio máximo
+        fr: Prix maximal
+        pt-PT: Preço máximo
+        sv: Högsta pris
+      currency:
+        de: Währung
+        es: Moneda
+        fr: Devise
+        pt-PT: Moeda
+        sv: Valuta
+      has_image:
+        de: Hat Bild
+        es: Tiene imagen
+        fr: A une image
+        pt-PT: Tem imagem
+        sv: Har bild
+      vouches_count:
+        de: Anzahl der Empfehlungen
+        es: Número de avales
+        fr: Nombre de recommandations
+        pt-PT: Número de recomendações
+        sv: Antal rekommendationer
+      tag_names:
+        de: Tag-Namen
+        es: Nombres de etiquetas
+        fr: Noms des étiquettes
+        pt-PT: Nomes das etiquetas
+        sv: Taggnamn
+      update_tag_names:
+        de: Tag-Namen aktualisieren
+        es: Actualizar nombres de etiquetas
+        fr: Mettre à jour les noms des étiquettes
+        pt-PT: Atualizar nomes das etiquetas
+        sv: Uppdatera taggnamn
+    shift:
+      rslot_id:
+        en: Slot
+        de: Slot
+        es: Franja
+        fr: Créneau
+        pt-PT: Vaga
+        sv: Tidslucka
+    spend:
+      amount:
+        en: Cost
+        de: Kosten
+        es: Coste
+        fr: Coût
+        pt-PT: Custo
+        sv: Kostnad
+      account_id:
+        en: Paid by
+        de: Bezahlt von
+        es: Pagado por
+        fr: Payé par
+        pt-PT: Pago por
+        sv: Betalat av
+      item:
+        de: Artikel
+        es: Artículo
+        fr: Article
+        pt-PT: Item
+        sv: Föremål
+      reimbursed:
+        de: Erstattet
+        es: Reembolsado
+        fr: Remboursé
+        pt-PT: Reembolsado
+        sv: Ersatt
+    tactivity:
+      name:
+        en: Activity name
+        de: Name der Aktivität
+        es: Nombre de la actividad
+        fr: Nom de l'activité
+        pt-PT: Nome da atividade
+        sv: Aktivitetens namn
+      tslot_id:
+        en: Slot
+        de: Slot
+        es: Franja
+        fr: Créneau
+        pt-PT: Vaga
+        sv: Tidslucka
+      description:
+        de: Beschreibung
+        es: Descripción
+        fr: Description
+        pt-PT: Descrição
+        sv: Beskrivning
+      has_image:
+        de: Hat Bild
+        es: Tiene imagen
+        fr: A une image
+        pt-PT: Tem imagem
+        sv: Har bild
+    timetable:
+      scheduling_by_all:
+        en: Allow all members to schedule activities
+        de: Allen Mitgliedern erlauben, Aktivitäten einzuplanen
+        es: Permitir que todos los miembros programen actividades
+        fr: Autoriser tous les membres à programmer des activités
+        pt-PT: Permitir que todos os membros agendem atividades
+        sv: Låt alla medlemmar schemalägga aktiviteter
+      name:
+        de: Name
+        es: Nombre
+        fr: Nom
+        pt-PT: Nome
+        sv: Namn
+      description:
+        de: Beschreibung
+        es: Descripción
+        fr: Description
+        pt-PT: Descrição
+        sv: Beskrivning
+      hide_schedule:
+        de: Zeitplan verbergen
+        es: Ocultar programa
+        fr: Masquer le programme
+        pt-PT: Ocultar programação
+        sv: Dölj schema
+    account_contribution:
+      amount:
+        de: Betrag
+        es: Importe
+        fr: Montant
+        pt-PT: Montante
+        sv: Belopp
+      currency:
+        de: Währung
+        es: Moneda
+        fr: Devise
+        pt-PT: Moeda
+        sv: Valuta
+      payment_intent:
+        de: Payment Intent
+        es: Intención de pago
+        fr: Intention de paiement
+        pt-PT: Intenção de pagamento
+        sv: Betalningsavsikt
+      payment_completed:
+        de: Zahlung abgeschlossen
+        es: Pago completado
+        fr: Paiement terminé
+        pt-PT: Pagamento concluído
+        sv: Betalning genomförd
+      source:
+        de: Quelle
+        es: Origen
+        fr: Source
+        pt-PT: Origem
+        sv: Källa
+    account_notification_cache:
+      expires_at:
+        de: Läuft ab am
+        es: Caduca
+        fr: Expire le
+        pt-PT: Expira em
+        sv: Går ut
+    account_recommendation_cache:
+      recommended_at:
+        de: Empfohlen am
+        es: Recomendado
+        fr: Recommandé le
+        pt-PT: Recomendado em
+        sv: Rekommenderad
+    activity_application:
+      answers:
+        de: Antworten
+        es: Respuestas
+        fr: Réponses
+        pt-PT: Respostas
+        sv: Svar
+      status:
+        de: Status
+        es: Estado
+        fr: Statut
+        pt-PT: Estado
+        sv: Status
+      statused_at:
+        de: Status gesetzt am
+        es: Estado cambiado
+        fr: Statut défini le
+        pt-PT: Estado atualizado em
+        sv: Status ändrad
+      word_count:
+        de: Wortanzahl
+        es: Número de palabras
+        fr: Nombre de mots
+        pt-PT: Número de palavras
+        sv: Antal ord
+      via:
+        de: Über
+        es: Vía
+        fr: Via
+        pt-PT: Através de
+        sv: Via
+    activityship:
+      admin:
+        de: Administrator
+        es: Administrador
+        fr: Administrateur
+        pt-PT: Administrador
+        sv: Administratör
+      unsubscribed:
+        de: Abgemeldet
+        es: Baja de emails
+        fr: Désabonné
+        pt-PT: Subscrição cancelada
+        sv: Avprenumererad
+      hide_membership:
+        de: Mitgliedschaft verbergen
+        es: Ocultar membresía
+        fr: Masquer l'adhésion
+        pt-PT: Ocultar adesão
+        sv: Dölj medlemskap
+      receive_feedback:
+        de: Feedback erhalten
+        es: Recibir valoraciones
+        fr: Recevoir des avis
+        pt-PT: Receber feedback
+        sv: Ta emot feedback
+    attachment:
+      file_name:
+        de: Dateiname
+        es: Nombre del archivo
+        fr: Nom du fichier
+        pt-PT: Nome do ficheiro
+        sv: Filnamn
+      cid:
+        de: CID
+        es: CID
+        fr: CID
+        pt-PT: CID
+        sv: CID
+    cohostship:
+      image_width_unmagic:
+        de: Bildbreite (nicht magisch)
+        es: Ancho de imagen sin procesar
+        fr: Largeur de l'image (non magique)
+        pt-PT: Largura da imagem (fixa)
+        sv: Bildbredd (omagisk)
+      image_height_unmagic:
+        de: Bildhöhe (nicht magisch)
+        es: Alto de imagen sin procesar
+        fr: Hauteur de l'image (non magique)
+        pt-PT: Altura da imagem (fixa)
+        sv: Bildhöjd (omagisk)
+      has_image:
+        de: Hat Bild
+        es: Tiene imagen
+        fr: A une image
+        pt-PT: Tem imagem
+        sv: Har bild
+      featured:
+        de: Hervorgehoben
+        es: Destacado
+        fr: À la une
+        pt-PT: Em destaque
+        sv: Utvald
+    comment_reaction:
+      commentable_type:
+        de: Typ des kommentierten Objekts
+        es: Tipo de elemento comentable
+        fr: Type de commentable
+        pt-PT: Tipo de comentável
+        sv: Typ av kommenterbart objekt
+      body:
+        de: Text
+        es: Contenido
+        fr: Corps
+        pt-PT: Texto
+        sv: Text
+    crediting:
+      amount:
+        de: Betrag
+        es: Importe
+        fr: Montant
+        pt-PT: Montante
+        sv: Belopp
+      currency:
+        de: Währung
+        es: Moneda
+        fr: Devise
+        pt-PT: Moeda
+        sv: Valuta
+    discount_code:
+      codeable_type:
+        de: Typ des Code-Objekts
+        es: Tipo de elemento con código
+        fr: Type de codable
+        pt-PT: Tipo de codificável
+        sv: Typ av kodbart objekt
+      code:
+        de: Code
+        es: Código
+        fr: Code
+        pt-PT: Código
+        sv: Kod
+      description:
+        de: Beschreibung
+        es: Descripción
+        fr: Description
+        pt-PT: Descrição
+        sv: Beskrivning
+      percentage_discount:
+        de: Prozentualer Rabatt
+        es: Descuento porcentual
+        fr: Réduction en pourcentage
+        pt-PT: Desconto percentual
+        sv: Procentrabatt
+      fixed_discount_amount:
+        de: Fester Rabattbetrag
+        es: Importe de descuento fijo
+        fr: Montant de la réduction fixe
+        pt-PT: Montante do desconto fixo
+        sv: Fast rabattbelopp
+      fixed_discount_currency:
+        de: Währung des festen Rabatts
+        es: Moneda del descuento fijo
+        fr: Devise de la réduction fixe
+        pt-PT: Moeda do desconto fixo
+        sv: Valuta för fast rabatt
+      filter:
+        de: Filter
+        es: Filtro
+        fr: Filtre
+        pt-PT: Filtro
+        sv: Filter
+      maximum_uses:
+        de: Höchstzahl der Verwendungen
+        es: Usos máximos
+        fr: Nombre maximal d'utilisations
+        pt-PT: Máximo de utilizações
+        sv: Högsta antal användningar
+    donation:
+      deleted_at:
+        de: Gelöscht am
+        es: Eliminado
+        fr: Supprimé le
+        pt-PT: Eliminado em
+        sv: Borttagen
+      amount:
+        de: Betrag
+        es: Importe
+        fr: Montant
+        pt-PT: Montante
+        sv: Belopp
+      currency:
+        de: Währung
+        es: Moneda
+        fr: Devise
+        pt-PT: Moeda
+        sv: Valuta
+      application_fee_paid_to_dandelion:
+        de: An Dandelion gezahlte Anwendungsgebühr
+        es: Comisión de aplicación pagada a Dandelion
+        fr: Frais d'application versés à Dandelion
+        pt-PT: Taxa de aplicação paga ao Dandelion
+        sv: Ansökningsavgift betald till Dandelion
+      payment_completed:
+        de: Zahlung abgeschlossen
+        es: Pago completado
+        fr: Paiement terminé
+        pt-PT: Pagamento concluído
+        sv: Betalning genomförd
+      transferred:
+        de: Übertragen
+        es: Transferido
+        fr: Transféré
+        pt-PT: Transferido
+        sv: Överförd
+    draft:
+      model:
+        de: Modell
+        es: Modelo
+        fr: Modèle
+        pt-PT: Modelo
+        sv: Modell
+      name:
+        de: Name
+        es: Nombre
+        fr: Nom
+        pt-PT: Nome
+        sv: Namn
+      url:
+        de: URL
+        es: URL
+        fr: URL
+        pt-PT: URL
+        sv: URL
+      json:
+        de: JSON
+        es: JSON
+        fr: JSON
+        pt-PT: JSON
+        sv: JSON
+    dragonfly_job:
+      signature:
+        de: Signatur
+        es: Firma
+        fr: Signature
+        pt-PT: Assinatura
+        sv: Signatur
+      uid:
+        de: UID
+        es: UID
+        fr: UID
+        pt-PT: UID
+        sv: UID
+    event_boost:
+      start_time:
+        de: Startzeit
+        es: Hora de inicio
+        fr: Heure de début
+        pt-PT: Hora de início
+        sv: Starttid
+      end_time:
+        de: Endzeit
+        es: Hora de fin
+        fr: Heure de fin
+        pt-PT: Hora de fim
+        sv: Sluttid
+      hours:
+        de: Stunden
+        es: Horas
+        fr: Heures
+        pt-PT: Horas
+        sv: Timmar
+      currency:
+        de: Währung
+        es: Moneda
+        fr: Devise
+        pt-PT: Moeda
+        sv: Valuta
+      hourly_amount:
+        de: Stundenbetrag
+        es: Importe por hora
+        fr: Montant horaire
+        pt-PT: Montante por hora
+        sv: Timbelopp
+      total_amount:
+        de: Gesamtbetrag
+        es: Importe total
+        fr: Montant total
+        pt-PT: Montante total
+        sv: Totalbelopp
+      hourly_weight_gbp_pence:
+        de: Stundengewichtung in GBP-Pence
+        es: Peso por hora (peniques GBP)
+        fr: Pondération horaire (pence GBP)
+        pt-PT: Peso por hora (pence GBP)
+        sv: Timvikt (GBP pence)
+      payment_intent:
+        de: Payment Intent
+        es: Intención de pago
+        fr: Intention de paiement
+        pt-PT: Intenção de pagamento
+        sv: Betalningsavsikt
+      payment_completed:
+        de: Zahlung abgeschlossen
+        es: Pago completado
+        fr: Paiement terminé
+        pt-PT: Pagamento concluído
+        sv: Betalning genomförd
+    event_feedback:
+      deleted_at:
+        de: Gelöscht am
+        es: Eliminado
+        fr: Supprimé le
+        pt-PT: Eliminado em
+        sv: Borttagen
+      answers:
+        de: Antworten
+        es: Respuestas
+        fr: Réponses
+        pt-PT: Respostas
+        sv: Svar
+      publicly_visible:
+        de: Öffentlich sichtbar
+        es: Visible públicamente
+        fr: Visible publiquement
+        pt-PT: Visível publicamente
+        sv: Offentligt synlig
+      anonymous:
+        de: Anonym
+        es: Anónimo
+        fr: Anonyme
+        pt-PT: Anónimo
+        sv: Anonym
+      public_answers:
+        de: Öffentliche Antworten
+        es: Respuestas públicas
+        fr: Réponses publiques
+        pt-PT: Respostas públicas
+        sv: Offentliga svar
+      rating:
+        de: Bewertung
+        es: Puntuación
+        fr: Note
+        pt-PT: Avaliação
+        sv: Betyg
+      response:
+        de: Antwort
+        es: Respuesta
+        fr: Réponse
+        pt-PT: Resposta
+        sv: Svar
+      has_public_answers:
+        de: Hat öffentliche Antworten
+        es: Tiene respuestas públicas
+        fr: A des réponses publiques
+        pt-PT: Tem respostas públicas
+        sv: Har offentliga svar
+    event_session:
+      start_time:
+        de: Startzeit
+        es: Hora de inicio
+        fr: Heure de début
+        pt-PT: Hora de início
+        sv: Starttid
+      end_time:
+        de: Endzeit
+        es: Hora de fin
+        fr: Heure de fin
+        pt-PT: Hora de fim
+        sv: Sluttid
+    event_tag:
+      name:
+        de: Name
+        es: Nombre
+        fr: Nom
+        pt-PT: Nome
+        sv: Namn
+    follow:
+      starred:
+        de: Markiert
+        es: Destacado con estrella
+        fr: Favori
+        pt-PT: Favorito
+        sv: Stjärnmärkt
+    fragment:
+      key:
+        de: Schlüssel
+        es: Clave
+        fr: Clé
+        pt-PT: Chave
+        sv: Nyckel
+      value:
+        de: Wert
+        es: Valor
+        fr: Valeur
+        pt-PT: Valor
+        sv: Värde
+      expires:
+        de: Läuft ab
+        es: Caduca
+        fr: Expire
+        pt-PT: Expira
+        sv: Går ut
+    local_groupship:
+      admin:
+        de: Administrator
+        es: Administrador
+        fr: Administrateur
+        pt-PT: Administrador
+        sv: Administratör
+      unsubscribed:
+        de: Abgemeldet
+        es: Baja de emails
+        fr: Désabonné
+        pt-PT: Subscrição cancelada
+        sv: Avprenumererad
+      hide_membership:
+        de: Mitgliedschaft verbergen
+        es: Ocultar membresía
+        fr: Masquer l'adhésion
+        pt-PT: Ocultar adesão
+        sv: Dölj medlemskap
+      receive_feedback:
+        de: Feedback erhalten
+        es: Recibir valoraciones
+        fr: Recevoir des avis
+        pt-PT: Receber feedback
+        sv: Ta emot feedback
+    location:
+      name:
+        de: Name
+        es: Nombre
+        fr: Nom
+        pt-PT: Nome
+        sv: Namn
+      query:
+        de: Suchanfrage
+        es: Consulta
+        fr: Requête
+        pt-PT: Pesquisa
+        sv: Sökfråga
+      events_count:
+        de: Anzahl der Veranstaltungen
+        es: Número de eventos
+        fr: Nombre d'événements
+        pt-PT: Número de eventos
+        sv: Antal evenemang
+      signal_group_link:
+        de: Link zur Signal-Gruppe
+        es: Enlace del grupo de Signal
+        fr: Lien du groupe Signal
+        pt-PT: Ligação do grupo de Signal
+        sv: Länk till Signal-grupp
+      summary:
+        de: Zusammenfassung
+        es: Resumen
+        fr: Résumé
+        pt-PT: Resumo
+        sv: Sammanfattning
+    mapplication:
+      status:
+        de: Status
+        es: Estado
+        fr: Statut
+        pt-PT: Estado
+        sv: Status
+      answers:
+        de: Antworten
+        es: Respuestas
+        fr: Réponses
+        pt-PT: Respostas
+        sv: Svar
+      submitted_signed_out:
+        de: Abgemeldet eingereicht
+        es: Enviado sin sesión iniciada
+        fr: Soumis sans être connecté
+        pt-PT: Submetida sem sessão iniciada
+        sv: Skickad utloggad
+    membership:
+      paid:
+        de: Bezahlt
+        es: Pagado
+        fr: Payé
+        pt-PT: Pago
+        sv: Betald
+      desired_threshold:
+        de: Gewünschte Schwelle
+        es: Umbral deseado
+        fr: Seuil souhaité
+        pt-PT: Limiar desejado
+        sv: Önskad tröskel
+      requested_contribution:
+        de: Gewünschter Beitrag
+        es: Contribución solicitada
+        fr: Contribution demandée
+        pt-PT: Contribuição pedida
+        sv: Begärt bidrag
+      invitations_granted:
+        de: Gewährte Einladungen
+        es: Invitaciones concedidas
+        fr: Invitations accordées
+        pt-PT: Convites concedidos
+        sv: Beviljade inbjudningar
+      shift_points_required:
+        de: Erforderliche Schichtpunkte
+        es: Puntos de turno necesarios
+        fr: Points de créneaux requis
+        pt-PT: Pontos de turno necessários
+        sv: Pass-poäng som krävs
+      answers:
+        de: Antworten
+        es: Respuestas
+        fr: Réponses
+        pt-PT: Respostas
+        sv: Svar
+      admin:
+        de: Administrator
+        es: Administrador
+        fr: Administrateur
+        pt-PT: Administrador
+        sv: Administratör
+      unsubscribed:
+        de: Abgemeldet
+        es: Baja de emails
+        fr: Désabonné
+        pt-PT: Subscrição cancelada
+        sv: Avprenumererad
+      hide_from_sidebar:
+        de: In der Seitenleiste verbergen
+        es: Ocultar de la barra lateral
+        fr: Masquer de la barre latérale
+        pt-PT: Ocultar da barra lateral
+        sv: Dölj från sidofältet
+      added_without_applying:
+        de: Ohne Bewerbung hinzugefügt
+        es: Añadido sin solicitud
+        fr: Ajouté sans candidature
+        pt-PT: Adicionado sem candidatura
+        sv: Tillagd utan ansökan
+      phone_shared_with:
+        de: Telefonnummer geteilt mit
+        es: Teléfono compartido con
+        fr: Téléphone partagé avec
+        pt-PT: Telemóvel partilhado com
+        sv: Telefon delad med
+      dietary_requirements_shared_with:
+        de: Ernährungsbedürfnisse geteilt mit
+        es: Requisitos dietéticos compartidos con
+        fr: Régime alimentaire partagé avec
+        pt-PT: Restrições alimentares partilhadas com
+        sv: Kostönskemål delade med
+      location_shared_with:
+        de: Ort geteilt mit
+        es: Ubicación compartida con
+        fr: Localisation partagée avec
+        pt-PT: Localização partilhada com
+        sv: Plats delad med
+      sharing_chosen_at:
+        de: Freigabe gewählt am
+        es: Preferencias de compartición elegidas
+        fr: Partage choisi le
+        pt-PT: Partilha escolhida em
+        sv: Delning vald
+    message:
+      body:
+        de: Text
+        es: Contenido
+        fr: Corps
+        pt-PT: Texto
+        sv: Text
+    message_receipt:
+      received_at:
+        de: Empfangen am
+        es: Recibido
+        fr: Reçu le
+        pt-PT: Recebida em
+        sv: Mottaget
+    notification:
+      circle_type:
+        de: Kreistyp
+        es: Tipo de círculo
+        fr: Type de cercle
+        pt-PT: Tipo de círculo
+        sv: Cirkeltyp
+      notifiable_type:
+        de: Typ des Benachrichtigungsobjekts
+        es: Tipo de elemento notificable
+        fr: Type de notifiable
+        pt-PT: Tipo de notificável
+        sv: Typ av notifierbart objekt
+      type:
+        de: Typ
+        es: Tipo
+        fr: Type
+        pt-PT: Tipo
+        sv: Typ
+    open_router_generation:
+      prompt:
+        de: Prompt
+        es: Indicación
+        fr: Invite
+        pt-PT: Prompt
+        sv: Prompt
+      response:
+        de: Antwort
+        es: Respuesta
+        fr: Réponse
+        pt-PT: Resposta
+        sv: Svar
+      model:
+        de: Modell
+        es: Modelo
+        fr: Modèle
+        pt-PT: Modelo
+        sv: Modell
+      source:
+        de: Quelle
+        es: Origen
+        fr: Source
+        pt-PT: Origem
+        sv: Källa
+    order:
+      deleted_at:
+        de: Gelöscht am
+        es: Eliminado
+        fr: Supprimé le
+        pt-PT: Eliminada em
+        sv: Borttagen
+      value:
+        de: Wert
+        es: Valor
+        fr: Valeur
+        pt-PT: Valor
+        sv: Värde
+      original_description:
+        de: Ursprüngliche Beschreibung
+        es: Descripción original
+        fr: Description d'origine
+        pt-PT: Descrição original
+        sv: Ursprunglig beskrivning
+      percentage_discount:
+        de: Prozentualer Rabatt
+        es: Descuento porcentual
+        fr: Réduction en pourcentage
+        pt-PT: Desconto percentual
+        sv: Procentrabatt
+      percentage_discount_monthly_donor:
+        de: Prozentualer Rabatt für monatliche Spender
+        es: Descuento porcentual para donantes mensuales
+        fr: Réduction en pourcentage pour les donateurs mensuels
+        pt-PT: Desconto percentual para doador mensal
+        sv: Procentrabatt för månadsgivare
+      payment_completed:
+        de: Zahlung abgeschlossen
+        es: Pago completado
+        fr: Paiement terminé
+        pt-PT: Pagamento concluído
+        sv: Betalning genomförd
+      application_fee_amount:
+        de: Betrag der Anwendungsgebühr
+        es: Importe de la comisión de aplicación
+        fr: Montant des frais d'application
+        pt-PT: Montante da taxa de aplicação
+        sv: Ansökningsavgift
+      application_fee_paid_to_dandelion:
+        de: An Dandelion gezahlte Anwendungsgebühr
+        es: Comisión de aplicación pagada a Dandelion
+        fr: Frais d'application versés à Dandelion
+        pt-PT: Taxa de aplicação paga ao Dandelion
+        sv: Ansökningsavgift betald till Dandelion
+      currency:
+        de: Währung
+        es: Moneda
+        fr: Devise
+        pt-PT: Moeda
+        sv: Valuta
+      opt_in_organisation:
+        de: Zustimmung für die Organisation
+        es: Aceptación de la organización
+        fr: Abonnement à l'organisation
+        pt-PT: Aceitou emails da organização
+        sv: Samtycke till organisation
+      opt_in_facilitator:
+        de: Zustimmung für Facilitators
+        es: Aceptación del facilitador
+        fr: Abonnement à l'animateur
+        pt-PT: Aceitou emails do facilitador
+        sv: Samtycke till facilitator
+      credit_applied:
+        de: Angerechnetes Guthaben
+        es: Crédito aplicado
+        fr: Crédit appliqué
+        pt-PT: Crédito aplicado
+        sv: Tillämpad tillgodohavande
+      fixed_discount_applied:
+        de: Angewandter fester Rabatt
+        es: Descuento fijo aplicado
+        fr: Réduction fixe appliquée
+        pt-PT: Desconto fixo aplicado
+        sv: Tillämpad fast rabatt
+      organisation_revenue_share:
+        de: Umsatzanteil der Organisation
+        es: Reparto de ingresos de la organización
+        fr: Part des revenus de l'organisation
+        pt-PT: Partilha de receita da organização
+        sv: Organisationens intäktsandel
+      hear_about:
+        de: Woher bekannt
+        es: Cómo lo conoció
+        fr: Comment vous avez connu l'événement
+        pt-PT: Como soube
+        sv: Hur de hörde talas om oss
+      via:
+        de: Über
+        es: Vía
+        fr: Via
+        pt-PT: Através de
+        sv: Via
+      http_referrer:
+        de: HTTP-Referrer
+        es: Referente HTTP
+        fr: Référent HTTP
+        pt-PT: Referenciador HTTP
+        sv: HTTP-referent
+      answers:
+        de: Antworten
+        es: Respuestas
+        fr: Réponses
+        pt-PT: Respostas
+        sv: Svar
+      transferred:
+        de: Übertragen
+        es: Transferido
+        fr: Transféré
+        pt-PT: Transferida
+        sv: Överförd
+      restored:
+        de: Wiederhergestellt
+        es: Restaurado
+        fr: Restauré
+        pt-PT: Restaurada
+        sv: Återställd
+      completing_at:
+        de: Abschluss am
+        es: Completándose
+        fr: Fin prévue le
+        pt-PT: A concluir em
+        sv: Slutförs
+      completed_at:
+        de: Abgeschlossen am
+        es: Completado
+        fr: Terminé le
+        pt-PT: Concluída em
+        sv: Slutförd
+      idempotency_key:
+        de: Idempotenzschlüssel
+        es: Clave de idempotencia
+        fr: Clé d'idempotence
+        pt-PT: Chave de idempotência
+        sv: Idempotensnyckel
+      checkout_url:
+        de: Checkout-URL
+        es: URL de pago
+        fr: URL de paiement
+        pt-PT: URL de checkout
+        sv: Kassa-URL
+      donation_via_modal:
+        de: Spende über Modal
+        es: Donación mediante ventana modal
+        fr: Don via une fenêtre modale
+        pt-PT: Donativo através de modal
+        sv: Donation via dialogruta
+      token:
+        de: Token
+        es: Token
+        fr: Jeton
+        pt-PT: Token
+        sv: Token
+      payment_intent:
+        de: Payment Intent
+        es: Intención de pago
+        fr: Intention de paiement
+        pt-PT: Intenção de pagamento
+        sv: Betalningsavsikt
+      evm_secret:
+        de: EVM-Secret
+        es: Secreto EVM
+        fr: Secret EVM
+        pt-PT: Segredo EVM
+        sv: EVM-hemlighet
+      evm_value:
+        de: EVM-Wert
+        es: Valor EVM
+        fr: Valeur EVM
+        pt-PT: Valor EVM
+        sv: EVM-värde
+      oc_secret:
+        de: OC-Secret
+        es: Secreto de Open Collective
+        fr: Secret OC
+        pt-PT: Segredo do Open Collective
+        sv: Open Collective-hemlighet
+      affiliate_type:
+        de: Affiliate-Typ
+        es: Tipo de afiliado
+        fr: Type d'affilié
+        pt-PT: Tipo de afiliado
+        sv: Typ av affiliate
+    organisation_contribution:
+      amount:
+        de: Betrag
+        es: Importe
+        fr: Montant
+        pt-PT: Montante
+        sv: Belopp
+      currency:
+        de: Währung
+        es: Moneda
+        fr: Devise
+        pt-PT: Moeda
+        sv: Valuta
+      payment_intent:
+        de: Payment Intent
+        es: Intención de pago
+        fr: Intention de paiement
+        pt-PT: Intenção de pagamento
+        sv: Betalningsavsikt
+      payment_completed:
+        de: Zahlung abgeschlossen
+        es: Pago completado
+        fr: Paiement terminé
+        pt-PT: Pagamento concluído
+        sv: Betalning genomförd
+    organisation_edge:
+      mutual_followers:
+        de: Gemeinsame Follower
+        es: Seguidores en común
+        fr: Abonnés communs
+        pt-PT: Seguidores em comum
+        sv: Gemensamma följare
+    organisationship:
+      stripe_connect_json:
+        de: Stripe-Connect-JSON
+        es: JSON de Stripe Connect
+        fr: JSON Stripe Connect
+        pt-PT: JSON do Stripe Connect
+        sv: Stripe Connect-JSON
+      stripe_account_json:
+        de: Stripe-Konto-JSON
+        es: JSON de la cuenta de Stripe
+        fr: JSON du compte Stripe
+        pt-PT: JSON da conta Stripe
+        sv: Stripe-konto-JSON
+      monthly_donation_method:
+        de: Methode der monatlichen Spende
+        es: Método de donación mensual
+        fr: Mode de paiement du don mensuel
+        pt-PT: Método do donativo mensal
+        sv: Metod för månadsdonation
+      monthly_donation_amount:
+        de: Betrag der monatlichen Spende
+        es: Importe de la donación mensual
+        fr: Montant du don mensuel
+        pt-PT: Montante do donativo mensal
+        sv: Belopp för månadsdonation
+      monthly_donation_currency:
+        de: Währung der monatlichen Spende
+        es: Moneda de la donación mensual
+        fr: Devise du don mensuel
+        pt-PT: Moeda do donativo mensal
+        sv: Valuta för månadsdonation
+      monthly_donation_start_date:
+        de: Startdatum der monatlichen Spende
+        es: Fecha de inicio de la donación mensual
+        fr: Date de début du don mensuel
+        pt-PT: Data de início do donativo mensal
+        sv: Startdatum för månadsdonation
+      monthly_donation_postcode:
+        de: Postleitzahl der monatlichen Spende
+        es: Código postal de la donación mensual
+        fr: Code postal du don mensuel
+        pt-PT: Código postal do donativo mensal
+        sv: Postnummer för månadsdonation
+      monthly_donation_annual:
+        de: Monatliche Spende jährlich
+        es: Donación mensual anual
+        fr: Don mensuel annuel
+        pt-PT: Donativo mensal anual
+        sv: Årlig månadsdonation
+      monthly_donation_revision:
+        de: Revision der monatlichen Spende
+        es: Revisión de la donación mensual
+        fr: Révision du don mensuel
+        pt-PT: Revisão do donativo mensal
+        sv: Revidering av månadsdonation
+      coordinates:
+        de: Koordinaten
+        es: Coordenadas
+        fr: Coordonnées
+        pt-PT: Coordenadas
+        sv: Koordinater
+      notes:
+        de: Notizen
+        es: Notas
+        fr: Notes
+        pt-PT: Notas
+        sv: Anteckningar
+      admin:
+        de: Administrator
+        es: Administrador
+        fr: Administrateur
+        pt-PT: Administrador
+        sv: Administratör
+      event_manager:
+        de: Veranstaltungsmanager
+        es: Gestor de eventos
+        fr: Gestionnaire d'événement
+        pt-PT: Gestor de eventos
+        sv: Evenemangsansvarig
+      unsubscribed:
+        de: Abgemeldet
+        es: Baja de emails
+        fr: Désabonné
+        pt-PT: Subscrição cancelada
+        sv: Avprenumererad
+      hide_membership:
+        de: Mitgliedschaft verbergen
+        es: Ocultar membresía
+        fr: Masquer l'adhésion
+        pt-PT: Ocultar adesão
+        sv: Dölj medlemskap
+      receive_feedback:
+        de: Feedback erhalten
+        es: Recibir valoraciones
+        fr: Recevoir des avis
+        pt-PT: Receber feedback
+        sv: Ta emot feedback
+      sent_welcome:
+        de: Willkommensnachricht gesendet
+        es: Bienvenida enviada
+        fr: Accueil envoyé
+        pt-PT: Boas-vindas enviadas
+        sv: Välkomstmejl skickat
+      sent_monthly_donation_welcome:
+        de: Willkommensnachricht für monatliche Spende gesendet
+        es: Bienvenida de donación mensual enviada
+        fr: Accueil du don mensuel envoyé
+        pt-PT: Boas-vindas de donativo mensal enviadas
+        sv: Välkomstmejl för månadsdonation skickat
+    page_view:
+      path:
+        de: Pfad
+        es: Ruta
+        fr: Chemin
+        pt-PT: Caminho
+        sv: Sökväg
+      query_string:
+        de: Query-String
+        es: Cadena de consulta
+        fr: Chaîne de requête
+        pt-PT: Cadeia de consulta
+        sv: Frågesträng
+      user_agent:
+        de: User-Agent
+        es: Agente de usuario
+        fr: Agent utilisateur
+        pt-PT: User agent
+        sv: Användaragent
+      referrer:
+        de: Referrer
+        es: Referente
+        fr: Référent
+        pt-PT: Referenciador
+        sv: Referent
+      ip:
+        de: IP
+        es: IP
+        fr: IP
+        pt-PT: IP
+        sv: IP
+      country:
+        de: Land
+        es: País
+        fr: Pays
+        pt-PT: País
+        sv: Land
+      x_requested_with:
+        de: X-Requested-With
+        es: X-Requested-With
+        fr: X-Requested-With
+        pt-PT: X-Requested-With
+        sv: X-Requested-With
+    payment:
+      gathering_name:
+        de: Name der Zusammenkunft
+        es: Nombre del encuentro
+        fr: Nom du rassemblement
+        pt-PT: Nome do encontro
+        sv: Sammankomstens namn
+      amount:
+        de: Betrag
+        es: Importe
+        fr: Montant
+        pt-PT: Montante
+        sv: Belopp
+      currency:
+        de: Währung
+        es: Moneda
+        fr: Devise
+        pt-PT: Moeda
+        sv: Valuta
+      payment_intent:
+        de: Payment Intent
+        es: Intención de pago
+        fr: Intention de paiement
+        pt-PT: Intenção de pagamento
+        sv: Betalningsavsikt
+      evm_secret:
+        de: EVM-Secret
+        es: Secreto EVM
+        fr: Secret EVM
+        pt-PT: Segredo EVM
+        sv: EVM-hemlighet
+      evm_amount:
+        de: EVM-Betrag
+        es: Importe EVM
+        fr: Montant EVM
+        pt-PT: Montante EVM
+        sv: EVM-belopp
+      payment_completed:
+        de: Zahlung abgeschlossen
+        es: Pago completado
+        fr: Paiement terminé
+        pt-PT: Pagamento concluído
+        sv: Betalning genomförd
+    photo:
+      photoable_type:
+        de: Typ des Foto-Objekts
+        es: Tipo de elemento con foto
+        fr: Type de photographiable
+        pt-PT: Tipo de fotografável
+        sv: Typ av fotobart objekt
+      has_image:
+        de: Hat Bild
+        es: Tiene imagen
+        fr: A une image
+        pt-PT: Tem imagem
+        sv: Har bild
+    pmail_link:
+      url:
+        de: URL
+        es: URL
+        fr: URL
+        pt-PT: URL
+        sv: URL
+      clicks:
+        de: Klicks
+        es: Clics
+        fr: Clics
+        pt-PT: Cliques
+        sv: Klick
+      desktop_clicks:
+        de: Klicks am Desktop
+        es: Clics en ordenador
+        fr: Clics sur ordinateur
+        pt-PT: Cliques em computador
+        sv: Klick på dator
+      mobile_clicks:
+        de: Klicks am Smartphone
+        es: Clics en móvil
+        fr: Clics sur mobile
+        pt-PT: Cliques em telemóvel
+        sv: Klick på mobil
+      tablet_clicks:
+        de: Klicks am Tablet
+        es: Clics en tableta
+        fr: Clics sur tablette
+        pt-PT: Cliques em tablet
+        sv: Klick på surfplatta
+      other_clicks:
+        de: Sonstige Klicks
+        es: Otros clics
+        fr: Autres clics
+        pt-PT: Outros cliques
+        sv: Andra klick
+    polygon:
+      coordinates:
+        de: Koordinaten
+        es: Coordenadas
+        fr: Coordonnées
+        pt-PT: Coordenadas
+        sv: Koordinater
+      type:
+        de: Typ
+        es: Tipo
+        fr: Type
+        pt-PT: Tipo
+        sv: Typ
+    post:
+      commentable_type:
+        de: Typ des kommentierten Objekts
+        es: Tipo de elemento comentable
+        fr: Type de commentable
+        pt-PT: Tipo de comentável
+        sv: Typ av kommenterbart objekt
+      subject:
+        de: Betreff
+        es: Asunto
+        fr: Objet
+        pt-PT: Assunto
+        sv: Ämne
+    private_session_tag:
+      name:
+        de: Name
+        es: Nombre
+        fr: Nom
+        pt-PT: Nome
+        sv: Namn
+    private_session_vouch:
+      testimonial:
+        de: Empfehlung
+        es: Testimonio
+        fr: Témoignage
+        pt-PT: Testemunho
+        sv: Omdöme
+    provider_link:
+      provider:
+        de: Anbieter
+        es: Proveedor
+        fr: Fournisseur
+        pt-PT: Fornecedor
+        sv: Leverantör
+      omniauth_hash:
+        de: Omniauth-Hash
+        es: Hash de Omniauth
+        fr: Hash Omniauth
+        pt-PT: Hash do OmniAuth
+        sv: Omniauth-hash
+      before_email_confirmed:
+        de: Vor E-Mail-Bestätigung
+        es: Antes de confirmar el email
+        fr: Avant la confirmation de l'e-mail
+        pt-PT: Antes de o email ser confirmado
+        sv: Innan e-post bekräftades
+    role:
+      name:
+        de: Name
+        es: Nombre
+        fr: Nom
+        pt-PT: Nome
+        sv: Namn
+      o:
+        de: O
+        es: O
+        fr: O
+        pt-PT: Ordem
+        sv: O
+      worth:
+        de: Wert
+        es: Valor
+        fr: Valeur
+        pt-PT: Valor
+        sv: Värde
+    rota:
+      name:
+        de: Name
+        es: Nombre
+        fr: Nom
+        pt-PT: Nome
+        sv: Namn
+      description:
+        de: Beschreibung
+        es: Descripción
+        fr: Description
+        pt-PT: Descrição
+        sv: Beskrivning
+    rpayment:
+      amount:
+        de: Betrag
+        es: Importe
+        fr: Montant
+        pt-PT: Montante
+        sv: Belopp
+      currency:
+        de: Währung
+        es: Moneda
+        fr: Devise
+        pt-PT: Moeda
+        sv: Valuta
+      role:
+        de: Rolle
+        es: Rol
+        fr: Rôle
+        pt-PT: Função
+        sv: Roll
+      notes:
+        de: Notizen
+        es: Notas
+        fr: Notes
+        pt-PT: Notas
+        sv: Anteckningar
+    rslot:
+      name:
+        de: Name
+        es: Nombre
+        fr: Nom
+        pt-PT: Nome
+        sv: Namn
+      o:
+        de: O
+        es: O
+        fr: O
+        pt-PT: Ordem
+        sv: O
+      worth:
+        de: Wert
+        es: Valor
+        fr: Valeur
+        pt-PT: Valor
+        sv: Värde
+    sign_in:
+      path:
+        de: Pfad
+        es: Ruta
+        fr: Chemin
+        pt-PT: Caminho
+        sv: Sökväg
+      query_string:
+        de: Query-String
+        es: Cadena de consulta
+        fr: Chaîne de requête
+        pt-PT: Cadeia de consulta
+        sv: Frågesträng
+      user_agent:
+        de: User-Agent
+        es: Agente de usuario
+        fr: Agent utilisateur
+        pt-PT: User agent
+        sv: Användaragent
+      referrer:
+        de: Referrer
+        es: Referente
+        fr: Référent
+        pt-PT: Referenciador
+        sv: Referent
+      ip:
+        de: IP
+        es: IP
+        fr: IP
+        pt-PT: IP
+        sv: IP
+      country:
+        de: Land
+        es: País
+        fr: Pays
+        pt-PT: País
+        sv: Land
+      x_requested_with:
+        de: X-Requested-With
+        es: X-Requested-With
+        fr: X-Requested-With
+        pt-PT: X-Requested-With
+        sv: X-Requested-With
+    space:
+      name:
+        de: Name
+        es: Nombre
+        fr: Nom
+        pt-PT: Nome
+        sv: Namn
+      o:
+        de: O
+        es: O
+        fr: O
+        pt-PT: Ordem
+        sv: O
+      has_image:
+        de: Hat Bild
+        es: Tiene imagen
+        fr: A une image
+        pt-PT: Tem imagem
+        sv: Har bild
+    stash:
+      key:
+        de: Schlüssel
+        es: Clave
+        fr: Clé
+        pt-PT: Chave
+        sv: Nyckel
+      value:
+        de: Wert
+        es: Valor
+        fr: Valeur
+        pt-PT: Valor
+        sv: Värde
+    stripe_charge:
+      amount:
+        de: Betrag
+        es: Importe
+        fr: Montant
+        pt-PT: Montante
+        sv: Belopp
+      application_fee:
+        de: Anwendungsgebühr
+        es: Comisión de aplicación
+        fr: Frais d'application
+        pt-PT: Taxa de aplicação
+        sv: Ansökningsavgift
+      application_fee_amount:
+        de: Betrag der Anwendungsgebühr
+        es: Importe de la comisión de aplicación
+        fr: Montant des frais d'application
+        pt-PT: Montante da taxa de aplicação
+        sv: Ansökningsavgift
+      balance_transaction:
+        de: Guthabentransaktion
+        es: Transacción de saldo
+        fr: Transaction de solde
+        pt-PT: Transação de saldo
+        sv: Saldotransaktion
+      created:
+        de: Erstellt
+        es: Creado
+        fr: Créé
+        pt-PT: Criada
+        sv: Skapad
+      currency:
+        de: Währung
+        es: Moneda
+        fr: Devise
+        pt-PT: Moeda
+        sv: Valuta
+      customer:
+        de: Kunde
+        es: Cliente
+        fr: Client
+        pt-PT: Cliente
+        sv: Kund
+      description:
+        de: Beschreibung
+        es: Descripción
+        fr: Description
+        pt-PT: Descrição
+        sv: Beskrivning
+      destination:
+        de: Ziel
+        es: Destino
+        fr: Destination
+        pt-PT: Destino
+        sv: Mål
+      payment_intent:
+        de: Payment Intent
+        es: Intención de pago
+        fr: Intention de paiement
+        pt-PT: Intenção de pagamento
+        sv: Betalningsavsikt
+      de_donation_revenue:
+        de: DE-Spendeneinnahmen
+        es: Ingresos por donaciones (EUR)
+        fr: Recettes des dons (DE)
+        pt-PT: Receita de donativos (DE)
+        sv: Donationsintäkter (DE)
+      de_ticket_revenue:
+        de: DE-Ticketeinnahmen
+        es: Ingresos por entradas (EUR)
+        fr: Recettes des billets (DE)
+        pt-PT: Receita de bilhetes (DE)
+        sv: Biljettintäkter (DE)
+      de_discounted_ticket_revenue:
+        de: DE-Ticketeinnahmen nach Rabatt
+        es: Ingresos por entradas con descuento (EUR)
+        fr: Recettes des billets réduits (DE)
+        pt-PT: Receita de bilhetes com desconto (DE)
+        sv: Rabatterade biljettintäkter (DE)
+      de_percentage_discount:
+        de: DE-Prozentrabatt
+        es: Descuento porcentual (EUR)
+        fr: Réduction en pourcentage (DE)
+        pt-PT: Desconto percentual (DE)
+        sv: Procentrabatt (DE)
+      de_percentage_discount_monthly_donor:
+        de: DE-Prozentrabatt für monatliche Spender
+        es: Descuento porcentual para donantes mensuales (EUR)
+        fr: Réduction en pourcentage pour les donateurs mensuels (DE)
+        pt-PT: Desconto percentual para doador mensal (DE)
+        sv: Procentrabatt för månadsgivare (DE)
+      de_credit_applied:
+        de: DE-Angerechnetes Guthaben
+        es: Crédito aplicado (EUR)
+        fr: Crédit appliqué (DE)
+        pt-PT: Crédito aplicado (DE)
+        sv: Tillämpat tillgodohavande (DE)
+      de_fixed_discount_applied:
+        de: DE-Angewandter fester Rabatt
+        es: Descuento fijo aplicado (EUR)
+        fr: Réduction fixe appliquée (DE)
+        pt-PT: Desconto fixo aplicado (DE)
+        sv: Tillämpad fast rabatt (DE)
+      balance_float:
+        de: Guthaben (Dezimalzahl)
+        es: Saldo (decimal)
+        fr: Solde (décimal)
+        pt-PT: Saldo (decimal)
+        sv: Saldoreserv
+      fees_float:
+        de: Gebühren (Dezimalzahl)
+        es: Comisiones (decimal)
+        fr: Frais (décimal)
+        pt-PT: Taxas (decimal)
+        sv: Avgiftsreserv
+    stripe_transaction:
+      created_utc:
+        de: Erstellt (UTC)
+        es: Creado (UTC)
+        fr: Créé le (UTC)
+        pt-PT: Criada (UTC)
+        sv: Skapad (UTC)
+      available_on_utc:
+        de: Verfügbar ab (UTC)
+        es: Disponible el (UTC)
+        fr: Disponible le (UTC)
+        pt-PT: Disponível em (UTC)
+        sv: Tillgänglig (UTC)
+      currency:
+        de: Währung
+        es: Moneda
+        fr: Devise
+        pt-PT: Moeda
+        sv: Valuta
+      gross:
+        de: Brutto
+        es: Bruto
+        fr: Brut
+        pt-PT: Bruto
+        sv: Brutto
+      fee:
+        de: Gebühr
+        es: Comisión
+        fr: Frais
+        pt-PT: Taxa
+        sv: Avgift
+      net:
+        de: Netto
+        es: Neto
+        fr: Net
+        pt-PT: Líquido
+        sv: Netto
+      reporting_category:
+        de: Berichtskategorie
+        es: Categoría de informe
+        fr: Catégorie de rapport
+        pt-PT: Categoria de relatório
+        sv: Rapporteringskategori
+      description:
+        de: Beschreibung
+        es: Descripción
+        fr: Description
+        pt-PT: Descrição
+        sv: Beskrivning
+      customer_facing_amount:
+        de: Für Kunden sichtbarer Betrag
+        es: Importe visible para el cliente
+        fr: Montant affiché au client
+        pt-PT: Montante visível para o cliente
+        sv: Belopp som kunden ser
+      customer_facing_currency:
+        de: Für Kunden sichtbare Währung
+        es: Moneda visible para el cliente
+        fr: Devise affichée au client
+        pt-PT: Moeda visível para o cliente
+        sv: Valuta som kunden ser
+      automatic_payout_effective_at:
+        de: Automatische Auszahlung wirksam am
+        es: Pago automático efectivo
+        fr: Versement automatique effectif le
+        pt-PT: Pagamento automático efetivo em
+        sv: Automatisk utbetalning gäller från
+    subscription:
+      commentable_type:
+        de: Typ des kommentierten Objekts
+        es: Tipo de elemento comentable
+        fr: Type de commentable
+        pt-PT: Tipo de comentável
+        sv: Typ av kommenterbart objekt
+    team:
+      name:
+        de: Name
+        es: Nombre
+        fr: Nom
+        pt-PT: Nome
+        sv: Namn
+      intro:
+        de: Einleitung
+        es: Presentación
+        fr: Introduction
+        pt-PT: Introdução
+        sv: Introduktion
+      budget:
+        de: Budget
+        es: Presupuesto
+        fr: Budget
+        pt-PT: Orçamento
+        sv: Budget
+    teamship:
+      unsubscribed:
+        de: Abgemeldet
+        es: Baja de emails
+        fr: Désabonné
+        pt-PT: Subscrição cancelada
+        sv: Avprenumererad
+    ticket:
+      deleted_at:
+        de: Gelöscht am
+        es: Eliminado
+        fr: Supprimé le
+        pt-PT: Eliminado em
+        sv: Borttagen
+      payment_intent:
+        de: Payment Intent
+        es: Intención de pago
+        fr: Intention de paiement
+        pt-PT: Intenção de pagamento
+        sv: Betalningsavsikt
+      token:
+        de: Token
+        es: Token
+        fr: Jeton
+        pt-PT: Token
+        sv: Token
+      price:
+        de: Preis
+        es: Precio
+        fr: Prix
+        pt-PT: Preço
+        sv: Pris
+      discounted_price:
+        de: Preis nach Rabatt
+        es: Precio con descuento
+        fr: Prix réduit
+        pt-PT: Preço com desconto
+        sv: Rabatterat pris
+      id_string:
+        de: ID-Zeichenfolge
+        es: ID (texto)
+        fr: ID (texte)
+        pt-PT: Identificador
+        sv: ID-sträng
+      currency:
+        de: Währung
+        es: Moneda
+        fr: Devise
+        pt-PT: Moeda
+        sv: Valuta
+      percentage_discount:
+        de: Prozentualer Rabatt
+        es: Descuento porcentual
+        fr: Réduction en pourcentage
+        pt-PT: Desconto percentual
+        sv: Procentrabatt
+      percentage_discount_monthly_donor:
+        de: Prozentualer Rabatt für monatliche Spender
+        es: Descuento porcentual para donantes mensuales
+        fr: Réduction en pourcentage pour les donateurs mensuels
+        pt-PT: Desconto percentual para doador mensal
+        sv: Procentrabatt för månadsgivare
+      organisation_revenue_share:
+        de: Umsatzanteil der Organisation
+        es: Reparto de ingresos de la organización
+        fr: Part des revenus de l'organisation
+        pt-PT: Partilha de receita da organização
+        sv: Organisationens intäktsandel
+      checked_in:
+        de: Eingecheckt
+        es: Check-in realizado
+        fr: Enregistré
+        pt-PT: Check-in feito
+        sv: Incheckad
+      checked_in_at:
+        de: Eingecheckt um
+        es: Check-in
+        fr: Enregistré le
+        pt-PT: Check-in feito em
+        sv: Incheckad
+      name:
+        de: Name
+        es: Nombre
+        fr: Nom
+        pt-PT: Nome
+        sv: Namn
+      email:
+        de: E-Mail
+        es: Email
+        fr: E-mail
+        pt-PT: Email
+        sv: E-post
+      payment_completed:
+        de: Zahlung abgeschlossen
+        es: Pago completado
+        fr: Paiement terminé
+        pt-PT: Pagamento concluído
+        sv: Betalning genomförd
+      transferred:
+        de: Übertragen
+        es: Transferido
+        fr: Transféré
+        pt-PT: Transferido
+        sv: Överförd
+      made_available_at:
+        de: Verfügbar gemacht am
+        es: Disponible desde
+        fr: Rendu disponible le
+        pt-PT: Disponibilizado em
+        sv: Gjord tillgänglig
+      original_ticket_type_name:
+        de: Ursprünglicher Name des Tickettyps
+        es: Nombre original del tipo de entrada
+        fr: Nom d'origine du type de billet
+        pt-PT: Nome do tipo de bilhete original
+        sv: Ursprungligt namn på biljettyp
+    ticket_group:
+      name:
+        de: Name
+        es: Nombre
+        fr: Nom
+        pt-PT: Nome
+        sv: Namn
+      capacity:
+        de: Kapazität
+        es: Aforo
+        fr: Capacité
+        pt-PT: Capacidade
+        sv: Kapacitet
+    ticket_type:
+      token:
+        de: Token
+        es: Token
+        fr: Jeton
+        pt-PT: Token
+        sv: Token
+      name:
+        de: Name
+        es: Nombre
+        fr: Nom
+        pt-PT: Nome
+        sv: Namn
+      description:
+        de: Beschreibung
+        es: Descripción
+        fr: Description
+        pt-PT: Descrição
+        sv: Beskrivning
+      price:
+        de: Preis
+        es: Precio
+        fr: Prix
+        pt-PT: Preço
+        sv: Pris
+      quantity:
+        de: Anzahl
+        es: Cantidad
+        fr: Quantité
+        pt-PT: Quantidade
+        sv: Antal
+      order:
+        de: Reihenfolge
+        es: Pedido
+        fr: Commande
+        pt-PT: Ordem
+        sv: Ordning
+      hidden:
+        de: Verborgen
+        es: Oculto
+        fr: Masqué
+        pt-PT: Oculto
+        sv: Dold
+      range_min:
+        de: Mindestbetrag
+        es: Mínimo del rango
+        fr: Minimum de la fourchette
+        pt-PT: Mínimo do intervalo
+        sv: Lägsta intervallvärde
+      range_max:
+        de: Höchstbetrag
+        es: Máximo del rango
+        fr: Maximum de la fourchette
+        pt-PT: Máximo do intervalo
+        sv: Högsta intervallvärde
+      max_quantity_per_transaction:
+        de: Höchstanzahl pro Transaktion
+        es: Cantidad máxima por transacción
+        fr: Quantité maximale par transaction
+        pt-PT: Quantidade máxima por transação
+        sv: Högsta antal per transaktion
+      minimum_monthly_donation:
+        de: Mindestbetrag der monatlichen Spende
+        es: Donación mensual mínima
+        fr: Don mensuel minimum
+        pt-PT: Donativo mensal mínimo
+        sv: Lägsta månadsdonation
+      sales_end:
+        de: Verkaufsende
+        es: Fin de las ventas
+        fr: Fin des ventes
+        pt-PT: Fim das vendas
+        sv: Försäljningen slutar
+      slots:
+        de: Plätze
+        es: Franjas
+        fr: Créneaux
+        pt-PT: Vagas
+        sv: Platser
+      price_or_range:
+        de: Preis oder Preisspanne
+        es: Precio o rango
+        fr: Prix ou fourchette
+        pt-PT: Preço ou intervalo
+        sv: Pris eller intervall
+      price_or_range_submitted:
+        de: Eingereichter Preis oder Preisspanne
+        es: Precio o rango enviado
+        fr: Prix ou fourchette soumis
+        pt-PT: Preço ou intervalo submetido
+        sv: Inskickat pris eller intervall
+    trace:
+      name:
+        de: Name
+        es: Nombre
+        fr: Nom
+        pt-PT: Nome
+        sv: Namn
+      status:
+        de: Status
+        es: Estado
+        fr: Statut
+        pt-PT: Estado
+        sv: Status
+      http_status:
+        de: HTTP-Status
+        es: Estado HTTP
+        fr: Statut HTTP
+        pt-PT: Estado HTTP
+        sv: HTTP-status
+      url:
+        de: URL
+        es: URL
+        fr: URL
+        pt-PT: URL
+        sv: URL
+      user_agent:
+        de: User-Agent
+        es: Agente de usuario
+        fr: Agent utilisateur
+        pt-PT: User agent
+        sv: Användaragent
+      http_method:
+        de: HTTP-Methode
+        es: Método HTTP
+        fr: Méthode HTTP
+        pt-PT: Método HTTP
+        sv: HTTP-metod
+      release:
+        de: Release
+        es: Versión
+        fr: Version
+        pt-PT: Versão
+        sv: Release
+      release_committed_at:
+        de: Release committet am
+        es: Fecha de la versión
+        fr: Version validée le
+        pt-PT: Versão submetida em
+        sv: Release incheckad
+      xhr:
+        de: XHR
+        es: XHR
+        fr: XHR
+        pt-PT: XHR
+        sv: XHR
+      started_at:
+        de: Gestartet am
+        es: Inicio
+        fr: Commencé le
+        pt-PT: Iniciado em
+        sv: Startad
+      duration_ms:
+        de: Dauer (ms)
+        es: Duración (ms)
+        fr: Durée (ms)
+        pt-PT: Duração (ms)
+        sv: Längd (ms)
+      span_count:
+        de: Anzahl der Spans
+        es: Número de spans
+        fr: Nombre de segments
+        pt-PT: Número de spans
+        sv: Antal spann
+      spans_zstd:
+        de: Spans (zstd)
+        es: Spans (zstd)
+        fr: Segments zstd
+        pt-PT: Spans (zstd)
+        sv: Spann (zstd)
+      search_spans:
+        de: Such-Spans
+        es: Spans de búsqueda
+        fr: Segments de recherche
+        pt-PT: Spans de pesquisa
+        sv: Sökspann
+    tslot:
+      name:
+        de: Name
+        es: Nombre
+        fr: Nom
+        pt-PT: Nome
+        sv: Namn
+      o:
+        de: O
+        es: O
+        fr: O
+        pt-PT: Ordem
+        sv: O
+    upload:
+      file_name:
+        de: Dateiname
+        es: Nombre del archivo
+        fr: Nom du fichier
+        pt-PT: Nome do ficheiro
+        sv: Filnamn
+    verdict:
+      type:
+        de: Typ
+        es: Tipo
+        fr: Type
+        pt-PT: Tipo
+        sv: Typ
+      reason:
+        de: Grund
+        es: Motivo
+        fr: Raison
+        pt-PT: Motivo
+        sv: Anledning
+    voption:
+      text:
+        de: Text
+        es: Texto
+        fr: Texte
+        pt-PT: Texto
+        sv: Text

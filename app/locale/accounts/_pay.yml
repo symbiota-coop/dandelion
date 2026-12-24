@@ -1,0 +1,72 @@
+accounts:
+  _pay:
+    intro_html:
+      en: Dandelion operates on a donation/gift economy basis.<br><span class="highlight">We rely on your generosity.</span>
+      de: Dandelion funktioniert nach dem Prinzip einer Spenden- und Geschenkökonomie.<br><span class="highlight">Wir sind auf Ihre Großzügigkeit angewiesen.</span>
+      es: Dandelion funciona con una economía basada en donaciones y regalos.<br><span class="highlight">Contamos con tu generosidad.</span>
+      fr: Dandelion fonctionne selon une économie du don et du cadeau.<br><span class="highlight">Nous comptons sur votre générosité.</span>
+      pt-PT: A Dandelion funciona com base numa economia de donativos/dádivas.<br><span class="highlight">Contamos com a sua generosidade.</span>
+      sv: Dandelion drivs som en donations- och gåvoekonomi.<br><span class="highlight">Vi förlitar oss på din generositet.</span>
+    thanks_html:
+      en: Thanks for contributing %{time} ago.<br>Will you chip in again so we can remain ad-free?
+      de: Danke für Ihren Beitrag vor %{time}.<br>Unterstützen Sie uns erneut, damit wir werbefrei bleiben können?
+      es: Gracias por contribuir hace %{time}.<br>¿Nos echas una mano otra vez para que sigamos sin publicidad?
+      fr: Merci pour votre contribution il y a %{time}.<br>Voulez-vous donner à nouveau pour que nous restions sans publicité ?
+      pt-PT: Obrigado por contribuir há %{time}.<br>Quer voltar a ajudar para continuarmos sem publicidade?
+      sv: Tack för ditt bidrag för %{time} sedan.<br>Vill du bidra igen så att vi kan fortsätta vara reklamfria?
+    chip_in:
+      en: Will you chip in so we can remain ad-free?
+      de: Unterstützen Sie uns, damit wir werbefrei bleiben können?
+      es: ¿Nos echas una mano para que sigamos sin publicidad?
+      fr: Voulez-vous contribuer pour que nous restions sans publicité ?
+      pt-PT: Quer ajudar para continuarmos sem publicidade?
+      sv: Vill du bidra så att vi kan fortsätta vara reklamfria?
+    monthly:
+      en: "Make a monthly contribution:"
+      de: "Monatlichen Beitrag leisten:"
+      es: "Haz una contribución mensual:"
+      fr: "Faire une contribution mensuelle :"
+      pt-PT: "Faça uma contribuição mensal:"
+      sv: "Ge ett månatligt bidrag:"
+    seed:
+      en: ! "Seed \U0001F331"
+      de: ! "Samen \U0001F331"
+      es: ! "Semilla \U0001F331"
+      fr: ! "Graine \U0001F331"
+      pt-PT: ! "Semente \U0001F331"
+      sv: ! "Frö \U0001F331"
+    butterfly:
+      en: ! "Butterfly \U0001F98B"
+      de: ! "Schmetterling \U0001F98B"
+      es: ! "Mariposa \U0001F98B"
+      fr: ! "Papillon \U0001F98B"
+      pt-PT: ! "Borboleta \U0001F98B"
+      sv: ! "Fjäril \U0001F98B"
+    bee:
+      en: ! "Bee \U0001F41D"
+      de: ! "Biene \U0001F41D"
+      es: ! "Abeja \U0001F41D"
+      fr: ! "Abeille \U0001F41D"
+      pt-PT: ! "Abelha \U0001F41D"
+      sv: ! "Bi \U0001F41D"
+    or_one_off:
+      en: "or make a one-off donation:"
+      de: "oder einmalig spenden:"
+      es: "o haz una donación única:"
+      fr: "ou faire un don ponctuel :"
+      pt-PT: "ou faça um donativo único:"
+      sv: "eller ge en engångsdonation:"
+    one_off:
+      en: "Make a one-off donation:"
+      de: "Einmalig spenden:"
+      es: "Haz una donación única:"
+      fr: "Faire un don ponctuel :"
+      pt-PT: "Faça um donativo único:"
+      sv: "Ge en engångsdonation:"
+    contribute_via_card:
+      en: Contribute via card
+      de: Per Karte beitragen
+      es: Contribuir con tarjeta
+      fr: Contribuer par carte
+      pt-PT: Contribuir por cartão
+      sv: Bidra med kort

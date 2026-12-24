@@ -1,4 +1,0 @@
-sv:
-  event_feedbacks:
-    _home:
-      account_on_event_html: <a href="/u/%{username}">%{account}</a> på <a href="/e/%{slug}">%{event}</a>

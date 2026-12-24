@@ -10,6 +10,74 @@ class EventCreationTest < ActiveSupport::TestCase
       start_time: 1.month.from_now.strftime('%Y-%m-%d %H:%M'), end_time: (1.month.from_now + 2.hours).strftime('%Y-%m-%d %H:%M') }.merge(attrs)
   end
 
+  # The URL's hash changes last, once the buttons are updated: the tab itself is active before then, when a check that a
+  # button isn't there would pass whatever happens to it next. After it those checks take wait: 0, as retrying for 10
+  # seconds runs into the draft's autosave, whose change of URL can make a button that's there look gone
+  def assert_tab_shown(id)
+    assert page.has_current_path?(/##{id}\z/, url: true)
+  end
+
+  test 'the create button shows from the Tickets tab on, beside Next until the last tab' do
+    create_organisation
+    sign_in(@account)
+    visit "/events/new?organisation_id=#{@organisation.id}"
+    optional = 'The remaining tabs are optional'
+    fill_in 'Event title*', with: 'Quick to create'
+    execute_script %{$('#event_start_time').val('#{1.month.from_now.to_fs(:db_local)}')}
+    execute_script %{$('#event_end_time').val('#{(1.month.from_now + 2.hours).to_fs(:db_local)}')}
+    assert page.has_css?('a.next.btn-primary', text: 'Next')
+    assert page.has_no_button?('Create event', wait: 0)
+
+    click_link 'Next'
+    assert_tab_shown 'tab-description'
+    assert page.has_no_button?('Create event', wait: 0)
+    assert page.has_no_content?(optional, wait: 0)
+
+    click_link 'Next'
+    assert_tab_shown 'tab-tickets'
+    assert page.has_css?('button.btn-secondary', text: 'Create event', count: 1)
+    assert page.has_css?('a.next.btn-primary', text: 'Next')
+    assert page.has_content?(optional)
+
+    click_link 'Everything else'
+    assert_tab_shown 'tab-everything-else'
+    assert page.has_css?('button.btn-primary', text: 'Create event', count: 1)
+    assert page.has_no_link?('Next', wait: 0)
+    assert page.has_no_content?(optional, wait: 0)
+
+    # Back to Basics hides it again
+    click_link 'Basics'
+    assert_tab_shown 'tab-basics'
+    assert page.has_link?('Next')
+    assert page.has_no_button?('Create event', wait: 0)
+
+    click_link 'Tickets'
+    click_button 'Create event'
+    assert page.has_current_path?(%r{\A/e/[^/?]+\?created=1\z})
+    assert @organisation.events.find_by(name: 'Quick to create')
+  end
+
+  test 'with revenue sharing, the create button shows only on the last tab, Revenue' do
+    create_organisation
+    @organisation.set(stripe_client_id: 'ca_test')
+    sign_in(@account)
+    visit "/events/new?organisation_id=#{@organisation.id}"
+    fill_in 'Event title*', with: 'Shared revenue'
+    execute_script %{$('#event_start_time').val('#{1.month.from_now.to_fs(:db_local)}')}
+    execute_script %{$('#event_end_time').val('#{(1.month.from_now + 2.hours).to_fs(:db_local)}')}
+
+    click_link 'Tickets'
+    assert_tab_shown 'tab-tickets'
+    assert page.has_link?('Next')
+    assert page.has_no_button?('Create event', wait: 0)
+    assert page.has_no_content?('The remaining tabs are optional', wait: 0)
+
+    click_link 'Revenue'
+    assert_tab_shown 'tab-revenue'
+    assert page.has_css?('button.btn-primary', text: 'Create event', count: 1)
+    assert page.has_no_link?('Next', wait: 0)
+  end
+
   test "an activity's or local group's admin starts an event for its organisation" do
     covers_route 'GET /events/new'
     create_organisation

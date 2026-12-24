@@ -1,4 +1,0 @@
-es:
-  pmails:
-    _block:
-      ago: "hace %{time}"

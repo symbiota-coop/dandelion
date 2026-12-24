@@ -1,0 +1,16 @@
+events:
+  ticket_types:
+    ticket_type:
+      en: Ticket type
+      de: Tickettyp
+      es: Tipo de entrada
+      fr: Type de billet
+      pt-PT: Tipo de bilhete
+      sv: Biljettyp
+    photos:
+      en: Photos
+      de: Fotos
+      es: Fotos
+      fr: Photos
+      pt-PT: Fotografias
+      sv: Foton

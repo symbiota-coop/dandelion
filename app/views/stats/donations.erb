@@ -14,14 +14,14 @@
   <%= t('.raised', events: t('.events', count: @rows.count), total: @total.format(no_cents: true), donations: t('.donations_count', count: @donations_count)) %>
 </p>
 <% if @rows.count > @listed %>
-  <p class="text-muted"><%= t('.top_listed', count: @listed) %></p>
+  <p class="text-body-secondary"><%= t('.top_listed', count: @listed) %></p>
 <% end %>
 
 <div class="mt-3">
   <script>
     $(function () {
       var colIndex = $("#donations th").toArray().indexOf($("th[data-col-name='amount']")[0])
-      $('#donations').DataTable({info: false, paging: false, searching: false, order: [[colIndex, "desc"]]});
+      $('#donations').DataTable({info: false, paging: false, searching: false, order: [[colIndex, "desc"]]})
     })
   </script>
   <table class="table" id="donations">

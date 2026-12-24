@@ -1,0 +1,9 @@
+messages:
+  _dropdown:
+    all_messages_html:
+      en: All messages <i class="bi bi-arrow-right"></i>
+      de: Alle Nachrichten <i class="bi bi-arrow-right"></i>
+      es: Todos los mensajes <i class="bi bi-arrow-right"></i>
+      fr: Tous les messages <i class="bi bi-arrow-right"></i>
+      pt-PT: Todas as mensagens <i class="bi bi-arrow-right"></i>
+      sv: Alla meddelanden <i class="bi bi-arrow-right"></i>

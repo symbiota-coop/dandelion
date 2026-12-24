@@ -1,0 +1,9 @@
+organisations:
+  banned_emails:
+    intro:
+      en: Prevent the following email addresses from purchasing tickets to your events. One email address per line.
+      de: Verhindern Sie, dass die folgenden E-Mail-Adressen Tickets für Ihre Veranstaltungen kaufen. Eine E-Mail-Adresse pro Zeile.
+      es: Impide que las siguientes direcciones de email compren entradas para tus eventos. Una dirección de email por línea.
+      fr: Empêchez les adresses e-mail suivantes d'acheter des billets pour vos événements. Une adresse e-mail par ligne.
+      pt-PT: Impeça os seguintes endereços de email de comprar bilhetes para os seus eventos. Um endereço de email por linha.
+      sv: Hindra följande e-postadresser från att köpa biljetter till dina evenemang. En e-postadress per rad.

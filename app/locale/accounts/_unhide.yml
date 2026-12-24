@@ -1,0 +1,9 @@
+accounts:
+  _unhide:
+    private_html:
+      en: Your profile is currently private and visible only to you. <a data-method="post" href="/accounts/unhide">Make my profile public</a>
+      de: Ihr Profil ist derzeit privat und nur für Sie sichtbar. <a data-method="post" href="/accounts/unhide">Mein Profil öffentlich machen</a>
+      es: Tu perfil es actualmente privado y solo tú puedes verlo. <a data-method="post" href="/accounts/unhide">Hacer público mi perfil</a>
+      fr: Votre profil est actuellement privé et visible uniquement par vous. <a data-method="post" href="/accounts/unhide">Rendre mon profil public</a>
+      pt-PT: O seu perfil é atualmente privado e só é visível para si. <a data-method="post" href="/accounts/unhide">Tornar o meu perfil público</a>
+      sv: Din profil är för närvarande privat och syns bara för dig. <a data-method="post" href="/accounts/unhide">Gör min profil offentlig</a>

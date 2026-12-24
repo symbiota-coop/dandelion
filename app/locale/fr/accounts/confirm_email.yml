@@ -1,7 +1,0 @@
-fr:
-  accounts:
-    confirm_email:
-      signed_out: "Nous avons déconnecté les autres navigateurs, car l'adresse e-mail de ce compte n'a pas encore été confirmée. Si quelqu'un d'autre a pu créer ce compte, confirmez votre adresse e-mail : cela remplace aussi son mot de passe et déconnecte les comptes tels que Google qui étaient reliés auparavant, afin qu'ils ne puissent plus se reconnecter."
-      confirm_html: Confirmer que <strong>%{email}</strong> est votre adresse e-mail ?
-      confirm_button: Confirmer mon adresse e-mail
-      not_now: Pas maintenant

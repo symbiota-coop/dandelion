@@ -1,0 +1,44 @@
+accounts:
+  account:
+    upcoming_events:
+      en: Upcoming events
+      de: Bevorstehende Veranstaltungen
+      es: Próximos eventos
+      fr: Événements à venir
+      pt-PT: Próximos eventos
+      sv: Kommande evenemang
+    upcoming_events_featuring:
+      en: Upcoming events featuring %{name} and %{pronoun} stars
+      de: Bevorstehende Veranstaltungen mit %{name} und den von %{name} markierten Personen
+      es: Próximos eventos con %{name} y las personas que %{name} ha marcado
+      fr: Événements à venir avec %{name} et les personnes que %{name} a mises en favori
+      pt-PT: Próximos eventos com %{name} e as pessoas que %{name} marcou como favoritas
+      sv: Kommande evenemang med %{name} och personer som %{name} har stjärnmärkt
+    private_sessions:
+      en: Private sessions
+      de: Einzelsitzungen
+      es: Sesiones privadas
+      fr: Séances privées
+      pt-PT: Sessões privadas
+      sv: Privata sessioner
+    feedback:
+      en: Feedback on %{name}'s events
+      de: Feedback zu den Veranstaltungen von %{name}
+      es: Opiniones sobre los eventos de %{name}
+      fr: Avis sur les événements de %{name}
+      pt-PT: Feedback sobre os eventos de %{name}
+      sv: Feedback på %{name}s evenemang
+    following:
+      en: Following
+      de: Folgt
+      es: Siguiendo
+      fr: Abonnements
+      pt-PT: A seguir
+      sv: Följer
+    followers:
+      en: Followers
+      de: Follower
+      es: Seguidores
+      fr: Abonnés
+      pt-PT: Seguidores
+      sv: Följare

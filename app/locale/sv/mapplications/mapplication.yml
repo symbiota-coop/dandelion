@@ -1,5 +1,0 @@
-sv:
-  mapplications:
-    mapplication:
-      return_to: "ansökningar"
-      title_html: "%{link}s ansökan"

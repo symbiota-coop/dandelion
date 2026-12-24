@@ -1,0 +1,9 @@
+events:
+  _ticket_type:
+    deleted:
+      en: Ticket type has been deleted
+      de: Der Tickettyp wurde gelöscht
+      es: El tipo de entrada se ha eliminado
+      fr: Le type de billet a été supprimé
+      pt-PT: O tipo de bilhete foi eliminado
+      sv: Biljettypen har tagits bort

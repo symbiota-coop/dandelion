@@ -1,8 +1,0 @@
-sv:
-  organisation_tiers:
-    organisation_tiers:
-      intro: Med nivåer kan du ge rabatter till personer som donerar regelbundet till din organisation.
-      create: Skapa en nivå
-      tier_name: Nivåns namn
-      threshold: Tröskel
-      gocardless_id: GoCardless-ID

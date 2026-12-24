@@ -1,9 +1,0 @@
-de:
-  organisations:
-    _events_search_form:
-      between: Veranstaltungen zwischen
-      and: und
-      containing: mit dem Wort
-      near: in der Nähe von
-      event_type: Veranstaltungsart
-      members_events: Veranstaltungen von Mitgliedern

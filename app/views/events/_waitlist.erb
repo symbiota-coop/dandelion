@@ -31,9 +31,9 @@
       <script>
         $(function () {
 
-          $('#waitlist-form').submit(function () {
+          $('#waitlist-form').on('submit', function () {
             if ($(this).find('.g-recaptcha').length && (!grecaptcha || grecaptcha.getResponse().length === 0)) {
-              alert(<%== t('.confirm_not_robot').to_json %>);
+              alert(<%== t('.confirm_not_robot').to_json %>)
               return false
             }
           })

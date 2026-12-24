@@ -1,9 +1,0 @@
-sv:
-  accounts:
-    email:
-      email_confirmed_html: Din e-postadress är <strong>%{email}</strong> och är bekräftad.
-      email_unconfirmed_html: Din e-postadress är <strong>%{email}</strong>.
-      not_confirmed_html: 'Den är inte bekräftad än: <a data-method="post" href="/confirm_email">skicka bekräftelsemejlet igen</a>.'
-      new_email: Ny e-postadress
-      confirm_note: Vi skickar en länk till den nya adressen så att du kan bekräfta den.
-      change_email: Ändra e-postadress

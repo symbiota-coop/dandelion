@@ -47,8 +47,8 @@ class Donation
 
   before_validation do
     self.amount = amount.round(2)
-    self.currency = order.try(:currency) || event.try(:currency)
-    self.application_fee_paid_to_dandelion = order.try(:application_fee_paid_to_dandelion)
+    self.currency = order&.currency || event&.currency
+    self.application_fee_paid_to_dandelion = order&.application_fee_paid_to_dandelion
     errors.add(:amount, I18n.t('models.donation.amount_minimum_is_0_01')) if amount < 0.01
     errors.add(:amount, I18n.t('models.donation.amount_is_insufficient')) if !event.donations_to_dandelion? && event.minimum_donation && amount < event.minimum_donation
   end

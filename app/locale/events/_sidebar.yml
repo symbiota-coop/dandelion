@@ -1,0 +1,79 @@
+events:
+  _sidebar:
+    thanks_for_attending:
+      en: Thanks for attending!
+      de: Danke für Ihre Teilnahme!
+      es: "¡Gracias por asistir!"
+      fr: Merci d'avoir participé !
+      pt-PT: Obrigado por participar!
+      sv: Tack för att du deltog!
+    your_orders:
+      en: Your orders
+      de: Ihre Bestellungen
+      es: Tus pedidos
+      fr: Vos commandes
+      pt-PT: As suas encomendas
+      sv: Dina beställningar
+    your_tickets:
+      en: Your tickets
+      de: Ihre Tickets
+      es: Tus entradas
+      fr: Vos billets
+      pt-PT: Os seus bilhetes
+      sv: Dina biljetter
+    your_rating:
+      en: "Your rating:"
+      de: "Ihre Bewertung:"
+      es: "Tu valoración:"
+      fr: "Votre note :"
+      pt-PT: "A sua avaliação:"
+      sv: "Ditt betyg:"
+    give_feedback:
+      en: Give feedback
+      de: Feedback geben
+      es: Dar tu opinión
+      fr: Donner votre avis
+      pt-PT: Dar feedback
+      sv: Ge feedback
+    messages_from_facilitators:
+      en: Messages from facilitators
+      de: Nachrichten von Facilitators
+      es: Mensajes de los facilitadores
+      fr: Messages des animateurs
+      pt-PT: Mensagens dos facilitadores
+      sv: Meddelanden från facilitatorer
+    select_tickets:
+      en: Select tickets
+      de: Tickets auswählen
+      es: Seleccionar entradas
+      fr: Choisir des billets
+      pt-PT: Selecionar bilhetes
+      sv: Välj biljetter
+    book_via:
+      en: Book via %{host}
+      de: Buchen über %{host}
+      es: Reservar a través de %{host}
+      fr: Réserver via %{host}
+      pt-PT: Reservar através de %{host}
+      sv: Boka via %{host}
+    thanks:
+      en: Thanks!
+      de: Danke!
+      es: "¡Gracias!"
+      fr: Merci !
+      pt-PT: Obrigado!
+      sv: Tack!
+    be_in_touch:
+      en: We'll be in touch if we are able to issue more tickets.
+      de: Wir melden uns, falls wir weitere Tickets ausgeben können.
+      es: Nos pondremos en contacto contigo si podemos emitir más entradas.
+      fr: Nous vous contacterons si nous pouvons émettre d'autres billets.
+      pt-PT: Entraremos em contacto se pudermos disponibilizar mais bilhetes.
+      sv: Vi hör av oss om vi kan ge ut fler biljetter.
+    get_tickets:
+      en: Get tickets
+      de: Tickets erhalten
+      es: Conseguir entradas
+      fr: Obtenir des billets
+      pt-PT: Obter bilhetes
+      sv: Skaffa biljetter

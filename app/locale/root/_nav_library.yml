@@ -1,0 +1,16 @@
+root:
+  _nav_library:
+    books:
+      en: Books
+      de: Bücher
+      es: Libros
+      fr: Livres
+      pt-PT: Livros
+      sv: Böcker
+    films:
+      en: Films
+      de: Filme
+      es: Películas
+      fr: Films
+      pt-PT: Filmes
+      sv: Filmer

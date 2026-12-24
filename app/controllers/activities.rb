@@ -111,7 +111,7 @@ Dandelion::App.controller do
   post '/o/:organisation_slug/a/:slug/activityships/admin' do
     @activity = activity_from_params
     activity_admins_only!
-    @activity.activityships.find_or_create_by(account_id: params[:activityship][:account_id]).set(admin: true)
+    followership_to_make_admin!(@activity.activityships, params[:activityship][:account_id]).set(admin: true)
     redirect back
   end
 

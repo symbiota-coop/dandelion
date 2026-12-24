@@ -1,0 +1,30 @@
+comments:
+  _comment_form:
+    write_comment:
+      en: Write a comment...
+      de: Kommentar schreiben ...
+      es: Escribe un comentario...
+      fr: Écrire un commentaire...
+      pt-PT: Escreva um comentário...
+      sv: Skriv en kommentar...
+    write_comment_optional:
+      en: Write a comment... (optional)
+      de: Kommentar schreiben ... (optional)
+      es: Escribe un comentario... (opcional)
+      fr: Écrire un commentaire... (facultatif)
+      pt-PT: Escreva um comentário... (opcional)
+      sv: Skriv en kommentar... (valfritt)
+    add_later:
+      en: Add files, photos and polls after posting
+      de: Dateien, Fotos und Umfragen nach dem Veröffentlichen hinzufügen
+      es: Añade archivos, fotos y encuestas después de publicar
+      fr: Ajoutez des fichiers, photos et sondages après la publication
+      pt-PT: Adicione ficheiros, fotografias e sondagens depois de publicar
+      sv: Lägg till filer, foton och omröstningar efter att du har publicerat
+    post:
+      en: Post
+      de: Veröffentlichen
+      es: Publicar
+      fr: Publier
+      pt-PT: Publicar
+      sv: Publicera

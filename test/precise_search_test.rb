@@ -1,48 +1,17 @@
 require File.expand_path("#{File.dirname(__FILE__)}/test_config.rb")
+require_relative 'helpers/private_sessions_helpers'
 
-# Searches whose words are split among the listing's search fields by AI (SearchQuerySplitter): /search's events, and
-# its precise search options link. OpenRouter is faked, and the splitter's Redis cache kept in memory for each test
+# Searches whose words are split among the listing's search fields (SearchQuerySplitter, whose rules are tested in
+# search_query_splitter_test.rb): /search's events and private sessions, and its precise search options link
 class PreciseSearchTest < ActiveSupport::TestCase
   include Capybara::DSL
-  include Rack::Test::Methods
+  include PrivateSessionsHelpers
 
-  # OpenRouter's chat, faked: answers with answer (or raises it), and records each prompt and its options
-  def stub_chat(answer, &)
-    calls = []
-    chat = lambda do |prompt, **options|
-      calls << { prompt: prompt, options: options }
-      raise answer if answer.is_a?(Class) && answer < Exception
-
-      answer
-    end
-    SearchQuerySplitter.stub(:cache, ActiveSupport::Cache::MemoryStore.new) do
-      OpenRouter.stub(:chat, chat, &)
-    end
-    calls
-  end
-
-  def yoga_in_devon
-    { 'q' => 'yoga', 'near' => 'devon', 'from' => nil, 'to' => nil, 'online' => false, 'in_person' => false }
-  end
-
-  test "the words of a search are split among the private sessions listing's fields" do
-    covers_route 'POST /search/precise'
-    answer = { 'q' => 'massage', 'near' => 'Lisbon', 'online' => false, 'in_person' => false }
-    calls = stub_chat(answer) do
-      visit '/search?q=massage+in+Lisbon&type=private_sessions'
-      click_link 'See precise search options'
-      assert page.has_field?('near', with: 'Lisbon')
-      assert page.has_field?('private-sessions-search-q', with: 'massage')
-    end
-    assert_equal 1, calls.length
-    assert_includes calls[0][:prompt], 'Search: massage in Lisbon'
-    assert_equal %w[q near online in_person], calls[0][:options][:schema][:required]
-  end
-
-  test 'the prompt gives the AI today, so it can find dates in the words' do
-    calls = stub_chat(yoga_in_devon) { post '/search/precise', type: 'events', q: 'yoga in devon this weekend' }
-    assert_match(/Today is \w+day \d{4}-\d\d-\d\d/, calls[0][:prompt])
-    assert_equal %w[q near from to online in_person], calls[0][:options][:schema][:required]
+  test "the precise search options have the words split among the private sessions listing's fields" do
+    visit '/search?q=massage+in+Lisbon&type=private_sessions'
+    click_link 'See precise search options'
+    assert page.has_field?('near', with: 'Lisbon')
+    assert page.has_field?('private-sessions-search-q', with: 'massage')
   end
 
   test "organisations and gatherings have only words to search for, so their link isn't split" do
@@ -53,115 +22,12 @@ class PreciseSearchTest < ActiveSupport::TestCase
     end
   end
 
-  test 'the split takes dates in order and online or in person, not both' do
-    covers_route 'POST /search/precise'
-    answer = { 'q' => 'breathwork', 'near' => nil, 'from' => '2027-01-09', 'to' => '2027-01-10', 'online' => true, 'in_person' => false }
-    stub_chat(answer) { post '/search/precise', type: 'events', q: 'online breathwork 9-10 jan' }
-    assert_equal 302, last_response.status
-    assert_equal '/events?search=1&q=breathwork&from=2027-01-09&to=2027-01-10&online=1', URI(last_response.location).request_uri
-
-    answer = { 'q' => 'breathwork', 'near' => ' ', 'from' => '2027-01-10', 'to' => '2027-01-09', 'online' => true, 'in_person' => true }
-    stub_chat(answer) { post '/search/precise', type: 'events', q: 'breathwork' }
-    assert_equal '/events?search=1&q=breathwork&from=2027-01-10', URI(last_response.location).request_uri
-
-    answer = { 'q' => '', 'near' => 'Lisbon', 'from' => 'next week', 'to' => nil, 'online' => false, 'in_person' => true }
-    stub_chat(answer) { post '/search/precise', type: 'events', q: 'in person in Lisbon' }
-    assert_equal '/events?search=1&near=Lisbon&in_person=1', URI(last_response.location).request_uri
-  end
-
-  test 'private sessions are split among their own fields, which have no dates' do
-    covers_route 'POST /search/precise'
-    answer = { 'q' => 'massage', 'near' => 'Bristol', 'from' => '2027-01-09', 'to' => nil, 'online' => false, 'in_person' => false }
-    calls = stub_chat(answer) { post '/search/precise', type: 'private_sessions', q: 'massage in Bristol in january' }
-    assert_equal '/private_sessions?q=massage&near=Bristol', URI(last_response.location).request_uri
-    assert_equal %w[q near online in_person], calls[0][:options][:schema][:required]
-    assert_not_includes calls[0][:prompt], 'from and to'
-  end
-
-  test "words that can't be split are all searched for, as when the AI fails or times out" do
-    covers_route 'POST /search/precise'
-    [Faraday::TimeoutError, JSON::ParserError, TypeError, nil, { 'near' => 'devon' }].each do |answer|
-      calls = stub_chat(answer) { post '/search/precise', type: 'events', q: 'yoga in devon' }
-      assert_equal 1, calls.length
-      assert_equal '/events?search=1&q=yoga%20in%20devon', URI(last_response.location).request_uri, answer.inspect
-    end
-  end
-
-  test 'a search split once is split from the cache after, until the next day' do
-    covers_route 'POST /search/precise'
-    calls = stub_chat(yoga_in_devon) do
-      post '/search/precise', type: 'events', q: 'yoga in devon'
-      post '/search/precise', type: 'events', q: ' Yoga in Devon '
-      assert_equal '/events?search=1&q=yoga&near=devon', URI(last_response.location).request_uri
-      travel_to(1.day.from_now) { post '/search/precise', type: 'events', q: 'yoga in devon' }
-    end
-    assert_equal 2, calls.length
-  end
-
-  test 'searches are split up to a cap an hour, shared by everyone, and the admins are emailed when it is reached' do
-    covers_route 'POST /search/precise'
-    admin = FactoryBot.create(:account, admin: true)
-    limit = SiteLimit::LIMITS[:search_split][:limit]
-    emails = nil
-    # Counted by the hour, so from the start of one
-    travel_to(Time.zone.at(((Time.now.to_i / 1.hour) * 1.hour) + 1.minute))
-    calls = stub_chat(yoga_in_devon) do
-      emails = recorded_emails do
-        (limit - 1).times { |i| post '/search/precise', type: 'events', q: "yoga in devon #{i}" }
-        # Signed in or not, it's the same cap
-        sign_in_with_rack(FactoryBot.create(:account))
-        post '/search/precise', type: 'events', q: 'yoga in devon'
-        assert_equal '/events?search=1&q=yoga&near=devon', URI(last_response.location).request_uri
-
-        clear_cookies
-        post '/search/precise', type: 'events', q: 'yoga by the sea'
-        assert_equal '/events?search=1&q=yoga%20by%20the%20sea', URI(last_response.location).request_uri
-        post '/search/precise', type: 'events', q: 'dance by the sea'
-        assert_equal '/events?search=1&q=dance%20by%20the%20sea', URI(last_response.location).request_uri
-        # What was split before the cap still is
-        post '/search/precise', type: 'events', q: 'yoga in devon'
-        assert_equal '/events?search=1&q=yoga&near=devon', URI(last_response.location).request_uri
-
-        travel 1.hour
-        post '/search/precise', type: 'events', q: 'dance by the sea'
-        assert_equal '/events?search=1&q=yoga&near=devon', URI(last_response.location).request_uri
-      end
-    end
-    assert_equal limit + 1, calls.length
-    # Once, as the cap is first reached (signing in emails the account that signs in)
-    alerts = emails.select { |email| email.recipients.include?(admin.email) }
-    assert_equal 1, alerts.length
-    assert_equal [admin.email], alerts[0].recipients
-    assert_includes alerts[0].subject_line, 'search_split reached its limit'
-    assert_includes alerts[0].text, "#{limit} searches were split by AI"
-  end
-
-  test "the split needs a listing with fields and some words, or the AI isn't asked" do
-    covers_route 'POST /search/precise'
-    calls = stub_chat(yoga_in_devon) do
-      [{ type: 'organisations', q: 'yoga' }, { type: 'accounts', q: 'yoga' }, { type: 'events', q: ' ' }, { type: 'events' },
-       { type: 'events', q: ['yoga'] }, { type: 'events', q: 'a' * 201 }].each do |params|
-        post '/search/precise', params
-        assert_equal 400, last_response.status, params.inspect
-      end
-
-      post '/search/precise', type: 'events', q: 'yoga in devon'
-      assert_equal '/events?search=1&q=yoga&near=devon', URI(last_response.location).request_uri
-    end
-    assert_equal 1, calls.length
-  end
-
-  test 'the link opened in a new tab searches the listing for all the words, without asking the AI' do
-    covers_route 'GET /search/precise'
-    calls = stub_chat(yoga_in_devon) do
-      get '/search/precise', type: 'events', q: 'yoga in devon'
-      assert_equal '/events?search=1&q=yoga%20in%20devon', URI(last_response.location).request_uri
-      get '/search/precise', type: 'private_sessions', q: 'massage'
-      assert_equal '/private_sessions?q=massage', URI(last_response.location).request_uri
-      get '/search/precise', type: 'organisations', q: 'yoga'
-      assert_equal 400, last_response.status
-    end
-    assert_empty calls
+  test "a search too long to split, or with no words, still links to its listing" do
+    long = "yoga #{'a' * 200} in devon"
+    visit "/search?#{Rack::Utils.build_query(q: long, type: 'events')}"
+    assert page.has_link?('See precise search options', href: "/events?search=1&q=#{ERB::Util.url_encode(long)}")
+    visit '/search?type=events'
+    assert page.has_link?('See precise search options', href: '/events?search=1')
   end
 
   # Devon's box, as geocoding would give it, and a point in it
@@ -173,46 +39,36 @@ class PreciseSearchTest < ActiveSupport::TestCase
     create_event(name: name, prices: [0], **attrs).tap { |event| event.set(coordinates: coordinates) if coordinates }
   end
 
-  test "a search of events with a place searches the rest of the words among the place's events, signed in or not" do
+  test "a search of events with a place searches the rest of the words among the place's events, without asking an AI" do
     covers_route 'GET /search'
     event_at('Yoga by the sea', coordinates: IN_DEVON)
     event_at('Yoga in the old town')
     event_at('Dance by the sea', coordinates: IN_DEVON)
-    calls = Location.stub(:bounds_for, ->(place) { place == 'devon' ? DEVON : nil }) do
-      stub_chat(yoga_in_devon) do
+    Location.stub(:bounds_for, ->(place) { place == 'Devon' ? DEVON : nil }) do
+      OpenRouter.stub(:chat, ->(*, **) { flunk 'asked an AI' }) do
         visit '/search?q=yoga+in+devon&type=events'
-        assert page.has_selector?('#search-split', text: 'Events matching yoga, near devon.')
+        assert page.has_selector?('#search-split', text: 'Events matching yoga, near Devon.')
         assert page.has_content?('Yoga by the sea')
         assert page.has_no_content?('Yoga in the old town')
         assert page.has_no_content?('Dance by the sea')
         # In the line under the search box, before the precise search options, which have what it applied
         assert page.has_selector?('#search-form p #search-split + a', text: 'See precise search options')
-        assert page.has_link?('See precise search options', href: '/events?search=1&q=yoga&near=devon')
-
-        # Signed in, the same, from the answer kept for the words
-        sign_in(FactoryBot.create(:account))
-        visit '/search?q=yoga+in+devon&type=events'
-        assert page.has_selector?('#search-split', text: 'Events matching yoga, near devon.')
-        assert page.has_no_content?('Yoga in the old town')
+        assert page.has_link?('See precise search options', href: '/events?search=1&q=yoga&near=Devon')
       end
     end
-    assert_equal 1, calls.length
   end
 
   test 'the dates and online or in person the words name narrow the events searched' do
     covers_route 'GET /search'
-    weekend = Time.zone.today + 30
-    event_at('Breathwork online', location: 'Online', start_time: weekend.in_time_zone + 10.hours, end_time: weekend.in_time_zone + 11.hours)
-    event_at('Breathwork online later', location: 'Online', start_time: (weekend + 10).in_time_zone + 10.hours, end_time: (weekend + 10).in_time_zone + 11.hours)
-    event_at('Breathwork in person', start_time: weekend.in_time_zone + 10.hours, end_time: weekend.in_time_zone + 11.hours)
-    answer = { 'q' => 'breathwork', 'near' => nil, 'from' => weekend.iso8601, 'to' => (weekend + 1).iso8601, 'online' => true, 'in_person' => false }
-    stub_chat(answer) do
-      visit '/search?q=online+breathwork+that+weekend&type=events'
-      assert page.has_selector?('#search-split', text: "Events matching breathwork, from #{weekend.to_s(:short_no_year)} to #{(weekend + 1).to_s(:short_no_year)}, online.")
-      assert page.has_content?('Breathwork online')
-      assert page.has_no_content?('Breathwork online later')
-      assert page.has_no_content?('Breathwork in person')
-    end
+    day = Time.zone.today + 30
+    event_at('Breathwork online', location: 'Online', start_time: day.in_time_zone + 10.hours, end_time: day.in_time_zone + 11.hours)
+    event_at('Breathwork online later', location: 'Online', start_time: (day + 10).in_time_zone + 10.hours, end_time: (day + 10).in_time_zone + 11.hours)
+    event_at('Breathwork in person', start_time: day.in_time_zone + 10.hours, end_time: day.in_time_zone + 11.hours)
+    visit "/search?q=online+breathwork+#{day.day}+#{Date::MONTHNAMES[day.month]}&type=events"
+    assert page.has_selector?('#search-split', text: "Events matching breathwork, on #{day.to_s(:short_no_year)}, online.")
+    assert page.has_content?('Breathwork online')
+    assert page.has_no_content?('Breathwork online later')
+    assert page.has_no_content?('Breathwork in person')
   end
 
   test 'words that name only a place list the events there, soonest first' do
@@ -221,37 +77,74 @@ class PreciseSearchTest < ActiveSupport::TestCase
     event_at('Sooner by the sea', coordinates: IN_DEVON, start_time: 35.days.from_now, end_time: 36.days.from_now)
     event_at('In the old town')
     Location.stub(:bounds_for, DEVON) do
-      stub_chat(yoga_in_devon.merge('q' => '')) do
-        visit '/search?q=events+in+devon&type=events'
-        assert page.has_selector?('#search-split', text: 'All events near devon.')
-        assert page.has_content?('Sooner by the sea')
-        assert page.has_no_content?('In the old town')
-        assert_operator page.text.index('Sooner by the sea'), :<, page.text.index('Later by the sea')
-      end
+      visit '/search?q=events+in+devon&type=events'
+      assert page.has_selector?('#search-split', text: 'All events near Devon.')
+      assert page.has_content?('Sooner by the sea')
+      assert page.has_no_content?('In the old town')
+      assert_operator page.text.index('Sooner by the sea'), :<, page.text.index('Later by the sea')
     end
   end
 
-  test "the words aren't split for one word, or when the AI gives nothing but the words" do
-    event_at('Yoga in devon')
-    calls = stub_chat(yoga_in_devon.merge('near' => nil)) do
-      visit '/search?q=yoga&type=events'
-      assert page.has_content?('Yoga in devon')
-
-      visit '/search?q=yoga+in+devon&type=events'
-      assert page.has_content?('Yoga in devon')
-      assert page.has_no_selector?('#search-split')
-      # Not split, so the link splits them when clicked
-      assert page.has_selector?('a[data-method="post"]', text: 'See precise search options')
-    end
-    assert_equal 1, calls.length
+  # A private session in person at coordinates
+  def session_at(title, coordinates, **attrs)
+    create_private_session(@offerer ||= FactoryBot.create(:account), title: title, tag_names: [], delivery: 'in_person', location: 'Somewhere', **attrs)
+      .tap { |private_session| private_session.set(coordinates: coordinates) }
   end
 
-  test 'a search whose words the AI fails to split searches for all of them' do
-    event_at('Yoga in devon')
-    stub_chat(Faraday::TimeoutError) do
-      visit '/search?q=yoga+in+devon&type=events'
-      assert page.has_content?('Yoga in devon')
-      assert page.has_no_selector?('#search-split')
+  test "a search of private sessions with a place searches the rest of the words among the place's sessions" do
+    covers_route 'GET /search'
+    session_at('Massage by the sea', IN_DEVON)
+    session_at('Massage in the old town', [18.07, 59.32])
+    session_at('Coaching by the sea', IN_DEVON)
+    session_at('Secret massage', IN_DEVON, secret: true)
+    Location.stub(:bounds_for, ->(place) { place == 'Devon' ? DEVON : nil }) do
+      visit '/search?q=massage+in+devon&type=private_sessions'
+      assert page.has_selector?('#search-split', text: 'Private sessions matching massage, near Devon.')
+      assert page.has_content?('Massage by the sea')
+      assert page.has_no_content?('Massage in the old town')
+      assert page.has_no_content?('Coaching by the sea')
+      assert page.has_no_content?('Secret massage')
+      assert page.has_link?('See precise search options', href: '/private_sessions?q=massage&near=Devon')
+    end
+  end
+
+  test 'words that name only a place list the private sessions there, most vouched for first' do
+    covers_route 'GET /search'
+    session_at('Coaching by the sea', IN_DEVON).set(vouches_count: 2)
+    session_at('Massage by the sea', IN_DEVON)
+    session_at('Massage in the old town', [18.07, 59.32])
+    Location.stub(:bounds_for, DEVON) do
+      visit '/search?q=private+sessions+in+devon&type=private_sessions'
+      assert page.has_selector?('#search-split', text: 'All private sessions near Devon.')
+      assert page.has_content?('Massage by the sea')
+      assert page.has_no_content?('Massage in the old town')
+      assert_operator page.text.index('Coaching by the sea'), :<, page.text.index('Massage by the sea')
+    end
+  end
+
+  test 'online or in person narrows the private sessions searched, one offered both ways being under each' do
+    covers_route 'GET /search'
+    session_at('Coaching face to face', IN_DEVON)
+    session_at('Coaching both ways', IN_DEVON, delivery: 'either')
+    create_private_session(@offerer, title: 'Coaching by video', delivery: 'online')
+    visit '/search?q=online+coaching&type=private_sessions'
+    assert page.has_selector?('#search-split', text: 'Private sessions matching coaching, online.')
+    assert page.has_content?('Coaching by video')
+    assert page.has_content?('Coaching both ways')
+    assert page.has_no_content?('Coaching face to face')
+    visit '/search?q=coaching+in+person&type=private_sessions'
+    assert page.has_selector?('#search-split', text: 'Private sessions matching coaching, in person.')
+    assert page.has_content?('Coaching face to face')
+    assert page.has_content?('Coaching both ways')
+    assert page.has_no_content?('Coaching by video')
+  end
+
+  test "one word isn't split, nor words that name no place, day or online" do
+    event_at('Devon by the sea')
+    ['devon', 'by the sea'].each do |q|
+      visit "/search?#{Rack::Utils.build_query(q: q, type: 'events')}"
+      assert page.has_content?('Devon by the sea'), q
+      assert page.has_no_selector?('#search-split'), q
     end
   end
 end

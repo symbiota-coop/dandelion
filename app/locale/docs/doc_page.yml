@@ -1,0 +1,16 @@
+docs:
+  doc_page:
+    on_this_page:
+      en: On this page
+      de: Auf dieser Seite
+      es: En esta página
+      fr: Sur cette page
+      pt-PT: Nesta página
+      sv: På den här sidan
+    still_need_support:
+      en: Still need support?
+      de: Brauchen Sie weiterhin Hilfe?
+      es: ¿Sigues necesitando ayuda?
+      fr: Besoin d'aide supplémentaire ?
+      pt-PT: Ainda precisa de ajuda?
+      sv: Behöver du fortfarande hjälp?

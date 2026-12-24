@@ -1,6 +1,0 @@
-sv:
-  emails:
-    activation_notification:
-      welcome: Välkommen till Dandelion! Det här är en bekräftelse på att du just har aktiverat ditt konto.
-      privacy_html: <strong>Din integritet är viktig för oss.</strong> Du kan <a href="%{url}">gå till sidan för att redigera din profil</a> och välja vad du delar, göra din profil privat och synlig bara för dig, eller ta bort ditt konto.
-      best_wishes_html: Med vänliga hälsningar,<br> Dandelion

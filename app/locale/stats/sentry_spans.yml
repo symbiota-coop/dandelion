@@ -1,0 +1,30 @@
+stats:
+  sentry_spans:
+    showing_html:
+      en: "Showing %{spans} Sentry spans across %{files} files."
+      de: "%{spans} Sentry-Spans in %{files} Dateien werden angezeigt."
+      es: "Mostrando %{spans} spans de Sentry en %{files} archivos."
+      fr: "Affichage de %{spans} spans Sentry dans %{files} fichiers."
+      pt-PT: "A mostrar %{spans} spans do Sentry em %{files} ficheiros."
+      sv: "Visar %{spans} Sentry-spans i %{files} filer."
+    op:
+      en: Op
+      de: Op
+      es: Op
+      fr: Op
+      pt-PT: Op
+      sv: Op
+    file:
+      en: File
+      de: Datei
+      es: Archivo
+      fr: Fichier
+      pt-PT: Ficheiro
+      sv: Fil
+    line:
+      en: Line
+      de: Zeile
+      es: Línea
+      fr: Ligne
+      pt-PT: Linha
+      sv: Rad

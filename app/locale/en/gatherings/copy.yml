@@ -1,7 +1,0 @@
-en:
-  gatherings:
-    copy:
-      lead: Copy the timetables, rotas and options from one gathering to another.
-      select: "Select the gathering you would like to copy to:"
-      gathering: Gathering
-      copy: Copy

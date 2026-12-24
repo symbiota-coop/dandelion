@@ -1,9 +1,0 @@
-sv:
-  rpayments:
-    rpayments:
-      add: Lägg till betalning
-      add_title: Lägg till betalning
-      role: Roll
-      notes: Anteckningar
-      logged: Registrerad
-      by_html: av %{link}

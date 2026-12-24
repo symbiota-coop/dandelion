@@ -499,8 +499,9 @@ class EventFeedbacksTest < ActiveSupport::TestCase
     covers 'events/public-extract-suggested@9c5eec'
     covers_route 'GET /event_feedbacks/:id/public_answers/:i'
     create_attended_event
-    answer = 'It was a wonderful day.'
-    ['', 'Best course ever, highly recommended!'].each do |extract|
+    # With 'none' in it, so a reply of NONE isn't refused only for not being in the answer
+    answer = 'It was a wonderful day, second to none.'
+    ['', 'NONE', 'None.', 'Best course ever, highly recommended!'].each do |extract|
       EventFeedback.unscoped.delete_all
       Delayed::Job.delete_all
       feedback = @event.event_feedbacks.create!(account: @attendee, rating: 5, publicly_visible: true, answers: [['How was it?', answer]])

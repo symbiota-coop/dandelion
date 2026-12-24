@@ -277,6 +277,33 @@ class GatheringRoutesTest < ActiveSupport::TestCase
     assert @rota.shifts.find_by(account: Account.find_by(name: 'Member Person'), role: @role, rslot: @rslot)
   end
 
+  test "adding a member to a shift someone has says it's taken, and changes nothing" do
+    create_gathering(privacy: 'open')
+    create_rota
+    member = create_gathering_member
+    @rota.shifts.create!(account: @account, role: @role, rslot: @rslot)
+    sign_in(@account)
+    visit gathering_path("/rotas/#{@rota.id}/create_shift")
+    select 'Member Person', from: 'Account'
+    select 'Morning', from: 'Slot'
+    select 'Cook', from: 'Role'
+    click_button 'Assign to shift'
+    assert page.has_content? 'Slot has already been taken'
+    assert page.has_button? 'Assign to shift'
+    assert_equal [@account.id], @rota.shifts.pluck(:account_id)
+    refute_includes @rota.shifts.pluck(:account_id), member.id
+  end
+
+  test 'a role with no name is refused, saying why by its field' do
+    create_gathering(privacy: 'open')
+    create_rota
+    sign_in(@account)
+    visit gathering_path("/rotas/#{@rota.id}")
+    find_field(placeholder: 'New role').send_keys(:enter)
+    assert page.has_css? '.pagelet-form-error', text: "can't be blank"
+    assert_equal 1, @rota.roles.count
+  end
+
   test "adding someone else to a shift is for the gathering's admins, and only adds its members" do
     create_gathering(privacy: 'open')
     create_rota

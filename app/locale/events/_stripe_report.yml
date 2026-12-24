@@ -1,0 +1,126 @@
+events:
+  _stripe_report:
+    currency:
+      en: Currency
+      de: Währung
+      es: Moneda
+      fr: Devise
+      pt-PT: Moeda
+      sv: Valuta
+    charges:
+      en: Charges
+      de: Zahlungen
+      es: Cargos
+      fr: Paiements
+      pt-PT: Pagamentos
+      sv: Debiteringar
+    gross:
+      en: Gross
+      de: Brutto
+      es: Bruto
+      fr: Brut
+      pt-PT: Bruto
+      sv: Brutto
+    refunded:
+      en: Refunded
+      de: Erstattet
+      es: Reembolsado
+      fr: Remboursé
+      pt-PT: Reembolsado
+      sv: Återbetalat
+    donations_to_dandelion:
+      en: Donations to Dandelion
+      de: Spenden an Dandelion
+      es: Donaciones a Dandelion
+      fr: Dons à Dandelion
+      pt-PT: Donativos para o Dandelion
+      sv: Donationer till Dandelion
+    donation_to_dandelion:
+      en: Donation to Dandelion
+      de: Spende an Dandelion
+      es: Donación a Dandelion
+      fr: Don à Dandelion
+      pt-PT: Donativo para o Dandelion
+      sv: Donation till Dandelion
+    revenue:
+      en: Revenue
+      de: Umsatz
+      es: Ingresos
+      fr: Revenus
+      pt-PT: Receitas
+      sv: Intäkter
+    stripe_fees:
+      en: Stripe fees
+      de: Stripe-Gebühren
+      es: Comisiones de Stripe
+      fr: Frais Stripe
+      pt-PT: Taxas do Stripe
+      sv: Stripe-avgifter
+    net:
+      en: Net
+      de: Netto
+      es: Neto
+      fr: Net
+      pt-PT: Líquido
+      sv: Netto
+    customer:
+      en: Customer
+      de: Kunde
+      es: Cliente
+      fr: Client
+      pt-PT: Cliente
+      sv: Kund
+    charges_heading:
+      en: Charges
+      de: Zahlungen
+      es: Cargos
+      fr: Paiements
+      pt-PT: Pagamentos
+      sv: Debiteringar
+    stripe_error:
+      en: "Stripe returned an error: %{error}"
+      de: "Stripe hat einen Fehler zurückgegeben: %{error}"
+      es: "Stripe ha devuelto un error: %{error}"
+      fr: "Stripe a renvoyé une erreur : %{error}"
+      pt-PT: "O Stripe devolveu um erro: %{error}"
+      sv: "Stripe returnerade ett fel: %{error}"
+    no_charges:
+      en: No Stripe charges for this event
+      de: Keine Stripe-Zahlungen für diese Veranstaltung
+      es: No hay cargos de Stripe para este evento
+      fr: Aucun paiement Stripe pour cet événement
+      pt-PT: Não há pagamentos no Stripe para este evento
+      sv: Inga Stripe-debiteringar för det här evenemanget
+    n_disputed:
+      en:
+        one: "%{count} disputed"
+        other: "%{count} disputed"
+      de:
+        one: "%{count} angefochten"
+        other: "%{count} angefochten"
+      es:
+        one: "%{count} en disputa"
+        other: "%{count} en disputa"
+      fr:
+        one: "%{count} contesté"
+        other: "%{count} contestés"
+      pt-PT:
+        one: "%{count} contestado"
+        other: "%{count} contestados"
+      sv:
+        one: "%{count} bestridd"
+        other: "%{count} bestridda"
+    disputed:
+      en: Disputed
+      de: Angefochten
+      es: En disputa
+      fr: Contesté
+      pt-PT: Contestado
+      sv: Bestridd
+    view_in_stripe:
+      en: View in Stripe
+      de: In Stripe ansehen
+      es: Ver en Stripe
+      fr: Voir dans Stripe
+      pt-PT: Ver no Stripe
+      sv: Visa i Stripe

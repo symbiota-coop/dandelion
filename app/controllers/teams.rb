@@ -12,7 +12,7 @@ Dandelion::App.controller do
     @team = @gathering.teams.build(mass_assigning(params[:team], Team))
     @team.account = current_account
     if @team.save
-      @team.teamships.create(account: current_account, gathering: @gathering)
+      @team.teamships.create!(account: current_account, gathering: @gathering)
       redirect "/g/#{@gathering.slug}/teams/#{@team.id}"
     else
       erb :'teams/build'
@@ -70,7 +70,7 @@ Dandelion::App.controller do
     @gathering = gathering_from_params
     @team = @gathering.teams.find(params[:team_id]) || not_found
     membership_required!
-    Teamship.create(account: current_account, team: @team, gathering: @gathering)
+    Teamship.create(account: current_account, team: @team, gathering: @gathering) # rubocop:disable Dandelion/UncheckedSave -- fails only if they're already in it
     redirect back
   end
 

@@ -1,0 +1,9 @@
+organisations:
+  _admins_box:
+    role:
+      en: "admin"
+      de: "Admin"
+      es: "administrador/a"
+      fr: "administrateur ou administratrice"
+      pt-PT: "administrador(a)"
+      sv: "administratör"

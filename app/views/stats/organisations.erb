@@ -15,7 +15,7 @@
   <%= t('.sold', organisations: t('.organisations_count', count: @rows.count), tickets: t('.tickets_count', count: @tickets_count), total: @total_value.format(no_cents: true)) %>
 </p>
 <% if @rows.count > @listed %>
-  <p class="text-muted"><%= t('.top_listed', count: @listed) %></p>
+  <p class="text-body-secondary"><%= t('.top_listed', count: @listed) %></p>
 <% end %>
 
 <div class="mt-3">
@@ -23,7 +23,7 @@
   <script>
     $(function () {
       var colIndex = $("#summary th").toArray().indexOf($("th[data-col-name='value']")[0])
-      $('#summary').DataTable({info: false, paging: false, searching: false, order: [[colIndex, "desc"]]});
+      $('#summary').DataTable({info: false, paging: false, searching: false, order: [[colIndex, "desc"]]})
     })
   </script>
   <table class="table" id="summary">

@@ -1,0 +1,9 @@
+event_feedbacks:
+  _event_feedback:
+    replied:
+      en: "%{name} replied"
+      de: "%{name} hat geantwortet"
+      es: "%{name} ha respondido"
+      fr: "%{name} a répondu"
+      pt-PT: "%{name} respondeu"
+      sv: "%{name} svarade"

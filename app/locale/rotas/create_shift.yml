@@ -1,0 +1,16 @@
+rotas:
+  create_shift:
+    return_to:
+      en: rota
+      de: Dienstplan
+      es: cuadrante
+      fr: planning
+      pt-PT: escala
+      sv: schema
+    title:
+      en: Add someone to a shift
+      de: Jemanden einer Schicht hinzufügen
+      es: Añadir a alguien a un turno
+      fr: Ajouter quelqu'un à un créneau
+      pt-PT: Adicionar alguém a um turno
+      sv: Lägg till någon i ett pass

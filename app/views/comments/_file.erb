@@ -5,14 +5,14 @@
     <% else %>
       <i class="bi bi-paperclip"></i> <a href="<%= comment.file.url %>"><%= comment.file.url.split('/').last %></a>
     <% end %>
-    <% if comment.account_id == current_account.try(:id) %>
+    <% if comment.account_id == current_account&.id %>
       <a data-method="post" data-bs-toggle="tooltip" title="<%= t('.remove_file') %>" class="subtle" href="/comments/<%= comment.id %>/file/destroy" data-confirm="<%= t('.remove_file_confirm') %>">
         <i class="bi bi-x-lg"></i>
       </a>
     <% end %>
   </div>
 <% end %>
-<% if !comment.file && comment.account_id == current_account.try(:id) %>
+<% if !comment.file && comment.account_id == current_account&.id %>
   <a data-bs-toggle="tooltip" title="<%= t('.attach_file') %>" class="btn btn-sm btn-outline-primary" href="javascript:;" onclick="$(this).hide().next().show().find('input').click()">
     <i class="bi bi-paperclip"></i>
   </a>

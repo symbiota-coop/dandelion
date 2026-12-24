@@ -1,0 +1,23 @@
+organisations:
+  delete:
+    instructions:
+      en: To delete the organisation, type the organisation's name (%{name}) into the box below and click 'Delete organisation'.
+      de: Um die Organisation zu löschen, geben Sie den Namen der Organisation (%{name}) in das Feld unten ein und klicken Sie auf „Organisation löschen“.
+      es: Para eliminar la organización, escribe su nombre (%{name}) en el cuadro de abajo y haz clic en «Eliminar organización».
+      fr: "Pour supprimer l'organisation, saisissez son nom (%{name}) dans le champ ci-dessous et cliquez sur « Supprimer l'organisation »."
+      pt-PT: Para eliminar a organização, escreva o nome da organização (%{name}) na caixa abaixo e clique em «Eliminar organização».
+      sv: För att ta bort organisationen, skriv organisationens namn (%{name}) i rutan nedan och klicka på ”Ta bort organisation”.
+    name_label:
+      en: Organisation name
+      de: Name der Organisation
+      es: Nombre de la organización
+      fr: Nom de l'organisation
+      pt-PT: Nome da organização
+      sv: Organisationens namn
+    submit:
+      en: Delete organisation
+      de: Organisation löschen
+      es: Eliminar organización
+      fr: Supprimer l'organisation
+      pt-PT: Eliminar organização
+      sv: Ta bort organisation

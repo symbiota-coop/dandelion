@@ -1,7 +1,0 @@
-en:
-  emails:
-    waitlist_tickets_available:
-      previously_ticket_type_html: 'You previously joined the waitlist for %{ticket_type} tickets to <a href="%{url}">%{event}</a>.'
-      previously_event_html: 'You previously joined the waitlist for <a href="%{url}">%{event}</a>.'
-      good_news_html: 'Well, good news! Tickets are now available. <a href="%{url}">Book now before it sells out again</a>.'
-      get_tickets_html: '<a href="%{url}">Get tickets</a>'

@@ -1,0 +1,9 @@
+events:
+  _ticket_types_progress:
+    secret_ticket_type:
+      en: Secret ticket type
+      de: Geheimer Tickettyp
+      es: Tipo de entrada secreto
+      fr: Type de billet secret
+      pt-PT: Tipo de bilhete secreto
+      sv: Hemlig biljettyp

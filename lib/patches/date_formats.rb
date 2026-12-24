@@ -1,6 +1,6 @@
 require 'active_support/core_ext/integer/inflections'
 
-# The formats come from the locale (dandelion_dates in app/locale/<locale>/dates.yml): their order, whether days are
+# The formats come from the locale (dandelion_dates in app/locale/dates.yml): their order, whether days are
 # ordinals (5th) and whether the clock is 12-hour, and I18n.l puts in month and day names, as strftime's are English
 module LocaleDates
   def self.day(date)

@@ -2,7 +2,7 @@
   <script>
     $(function () {
       $('form[action$=join] .btn-primary').prop('disabled', true)
-    });
+    })
   </script>
   <div class="card mb-3">
     <div class="card-body">
@@ -27,9 +27,9 @@
         <% if !current_account || @membership %>
           <script>
             $(function () {
-              $('#join').submit(function () {
+              $('#join').on('submit', function () {
                 if ($(this).find('.g-recaptcha').length && (!grecaptcha || grecaptcha.getResponse().length === 0)) {
-                  alert(<%== t('.confirm_not_robot').to_json %>);
+                  alert(<%== t('.confirm_not_robot').to_json %>)
                   return false
                 }
               })

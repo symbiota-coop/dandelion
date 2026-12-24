@@ -1,0 +1,93 @@
+emails:
+  tickets:
+    heading_link:
+      en: "Your link to"
+      de: "Ihr Link zu"
+      es: "Tu enlace para"
+      fr: "Votre lien pour"
+      pt-PT: "A sua ligação para"
+      sv: "Din länk till"
+    heading_one:
+      en: "Your ticket to"
+      de: "Ihr Ticket für"
+      es: "Tu entrada para"
+      fr: "Votre billet pour"
+      pt-PT: "O seu bilhete para"
+      sv: "Din biljett till"
+    heading_many:
+      en: "Your tickets to"
+      de: "Ihre Tickets für"
+      es: "Tus entradas para"
+      fr: "Vos billets pour"
+      pt-PT: "Os seus bilhetes para"
+      sv: "Dina biljetter till"
+    add_details_html:
+      en: '<a href="%{url}">Visit this page to add details of ticketholders.</a>'
+      de: '<a href="%{url}">Besuchen Sie diese Seite, um Angaben zu den Ticketinhabern hinzuzufügen.</a>'
+      es: '<a href="%{url}">Visita esta página para añadir los datos de las personas asistentes.</a>'
+      fr: '<a href="%{url}">Rendez-vous sur cette page pour ajouter les informations des détenteurs de billets.</a>'
+      pt-PT: '<a href="%{url}">Visite esta página para adicionar os dados dos titulares dos bilhetes.</a>'
+      sv: '<a href="%{url}">Besök den här sidan för att lägga till uppgifter om biljettinnehavarna.</a>'
+    affiliate_html:
+      en: "<a href=\"%{link}\">Here's your affiliate link for this event.</a> For each order made via this link, you receive credit towards future events equal to %{percentage}% of the order value."
+      de: "<a href=\"%{link}\">Hier ist Ihr Partnerlink für diese Veranstaltung.</a> Für jede über diesen Link aufgegebene Bestellung erhalten Sie Guthaben für künftige Veranstaltungen in Höhe von %{percentage}% des Bestellwerts."
+      es: "<a href=\"%{link}\">Este es tu enlace de afiliado para este evento.</a> Por cada pedido hecho con este enlace, recibes crédito para futuros eventos equivalente al %{percentage}% del valor del pedido."
+      fr: "<a href=\"%{link}\">Voici votre lien d'affiliation pour cet événement.</a> Pour chaque commande passée via ce lien, vous recevez un crédit pour de futurs événements égal à %{percentage} % de la valeur de la commande."
+      pt-PT: "<a href=\"%{link}\">Aqui está a sua ligação de afiliado para este evento.</a> Por cada encomenda feita através desta ligação, recebe crédito para eventos futuros equivalente a %{percentage}% do valor da encomenda."
+      sv: "<a href=\"%{link}\">Här är din affiliatelänk för det här evenemanget.</a> För varje beställning som görs via den här länken får du tillgodohavande till framtida evenemang motsvarande %{percentage}% av beställningens värde."
+    create_profile_attending_html:
+      en: '<a href="%{url}">Click here to create a profile on Dandelion and connect with others attending the event.</a>'
+      de: '<a href="%{url}">Klicken Sie hier, um ein Profil auf Dandelion zu erstellen und sich mit anderen Teilnehmenden der Veranstaltung zu vernetzen.</a>'
+      es: '<a href="%{url}">Haz clic aquí para crear un perfil en Dandelion y conectar con otras personas que asistirán al evento.</a>'
+      fr: '<a href="%{url}">Cliquez ici pour créer un profil sur Dandelion et échanger avec les autres participants de l''événement.</a>'
+      pt-PT: '<a href="%{url}">Clique aqui para criar um perfil no Dandelion e contactar outras pessoas que vão ao evento.</a>'
+      sv: '<a href="%{url}">Klicka här för att skapa en profil på Dandelion och komma i kontakt med andra som deltar i evenemanget.</a>'
+    create_profile_attended_html:
+      en: '<a href="%{url}">Click here to create a profile on Dandelion and connect with others who attended the event.</a>'
+      de: '<a href="%{url}">Klicken Sie hier, um ein Profil auf Dandelion zu erstellen und sich mit anderen Teilnehmenden der Veranstaltung zu vernetzen.</a>'
+      es: '<a href="%{url}">Haz clic aquí para crear un perfil en Dandelion y conectar con otras personas que asistieron al evento.</a>'
+      fr: '<a href="%{url}">Cliquez ici pour créer un profil sur Dandelion et échanger avec les autres personnes qui ont participé à l''événement.</a>'
+      pt-PT: '<a href="%{url}">Clique aqui para criar um perfil no Dandelion e contactar outras pessoas que estiveram no evento.</a>'
+      sv: '<a href="%{url}">Klicka här för att skapa en profil på Dandelion och komma i kontakt med andra som deltog i evenemanget.</a>'
+    sign_in_attending_html:
+      en: '<a href="%{url}">Sign in to Dandelion</a> to show or hide your attendance and connect with others attending the event.'
+      de: '<a href="%{url}">Melden Sie sich bei Dandelion an</a>, um Ihre Teilnahme anzuzeigen oder auszublenden und sich mit anderen Teilnehmenden der Veranstaltung zu vernetzen.'
+      es: '<a href="%{url}">Inicia sesión en Dandelion</a> para mostrar u ocultar tu asistencia y conectar con otras personas que asistirán al evento.'
+      fr: '<a href="%{url}">Connectez-vous à Dandelion</a> pour afficher ou masquer votre participation et échanger avec les autres participants de l''événement.'
+      pt-PT: '<a href="%{url}">Inicie sessão no Dandelion</a> para mostrar ou ocultar a sua presença e contactar outras pessoas que vão ao evento.'
+      sv: '<a href="%{url}">Logga in på Dandelion</a> för att visa eller dölja ditt deltagande och komma i kontakt med andra som deltar i evenemanget.'
+    sign_in_attended_html:
+      en: '<a href="%{url}">Sign in to Dandelion</a> to show or hide your attendance and connect with others who attended the event.'
+      de: '<a href="%{url}">Melden Sie sich bei Dandelion an</a>, um Ihre Teilnahme anzuzeigen oder auszublenden und sich mit anderen Teilnehmenden der Veranstaltung zu vernetzen.'
+      es: '<a href="%{url}">Inicia sesión en Dandelion</a> para mostrar u ocultar tu asistencia y conectar con otras personas que asistieron al evento.'
+      fr: '<a href="%{url}">Connectez-vous à Dandelion</a> pour afficher ou masquer votre participation et échanger avec les autres personnes qui ont participé à l''événement.'
+      pt-PT: '<a href="%{url}">Inicie sessão no Dandelion</a> para mostrar ou ocultar a sua presença e contactar outras pessoas que estiveram no evento.'
+      sv: '<a href="%{url}">Logga in på Dandelion</a> för att visa eller dölja ditt deltagande och komma i kontakt med andra som deltog i evenemanget.'
+    cancel_rsvp_html:
+      en: '<a href="%{url}">Cancel your RSVP</a> if your plans change (you may need to request a sign in link).'
+      de: '<a href="%{url}">Sagen Sie Ihre Anmeldung ab</a>, falls sich Ihre Pläne ändern (möglicherweise müssen Sie einen Anmeldelink anfordern).'
+      es: '<a href="%{url}">Cancela tu asistencia</a> si cambian tus planes (puede que tengas que solicitar un enlace para iniciar sesión).'
+      fr: '<a href="%{url}">Annulez votre réponse</a> si vos plans changent (vous devrez peut-être demander un lien de connexion).'
+      pt-PT: '<a href="%{url}">Cancele a sua confirmação de presença</a> se os seus planos mudarem (pode ser necessário pedir uma ligação de início de sessão).'
+      sv: '<a href="%{url}">Avanmäl dig</a> om dina planer ändras (du kan behöva begära en inloggningslänk).'
+    logo_alt:
+      en: "Dandelion"
+      de: "Dandelion"
+      es: "Dandelion"
+      fr: "Dandelion"
+      pt-PT: "Dandelion"
+      sv: "Dandelion"
+    download_pdf_one:
+      en: "Download ticket PDF"
+      de: "Ticket als PDF herunterladen"
+      es: "Descargar PDF de la entrada"
+      fr: "Télécharger le billet en PDF"
+      pt-PT: "Transferir PDF do bilhete"
+      sv: "Ladda ner biljett som PDF"
+    download_pdf_many:
+      en: "Download tickets PDF"
+      de: "Tickets als PDF herunterladen"
+      es: "Descargar PDF de las entradas"
+      fr: "Télécharger les billets en PDF"
+      pt-PT: "Transferir PDF dos bilhetes"
+      sv: "Ladda ner biljetter som PDF"

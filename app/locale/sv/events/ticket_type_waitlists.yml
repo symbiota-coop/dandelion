@@ -1,6 +1,0 @@
-sv:
-  events:
-    ticket_type_waitlists:
-      search_waitlists: Sök i biljettypernas väntelistor
-      ticket_type: Biljettyp
-      joined: Gick med

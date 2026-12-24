@@ -1,7 +1,0 @@
-fr:
-  root:
-    home_signed_in:
-      your_upcoming: Vos événements à venir
-      upcoming_birthdays: Anniversaires à venir
-      all_birthdays_html: <a href="/birthdays">Tous les anniversaires &rarr;</a>
-      ical_feed: Flux iCal

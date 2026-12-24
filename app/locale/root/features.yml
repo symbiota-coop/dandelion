@@ -1,0 +1,387 @@
+root:
+  features:
+    strapline_html:
+      en: The platform for <strong class="gradient-text">events that matter</strong>
+      de: Die Plattform für <strong class="gradient-text">Veranstaltungen, die zählen</strong>
+      es: La plataforma para <strong class="gradient-text">eventos que importan</strong>
+      fr: La plateforme des <strong class="gradient-text">événements qui comptent</strong>
+      pt-PT: A plataforma para <strong class="gradient-text">eventos que importam</strong>
+      sv: Plattformen för <strong class="gradient-text">evenemang som betyder något</strong>
+    hero_intro_html:
+      en: Run by a not-for-profit worker co-op.<br class="d-lg-none"> No platform fees.
+      de: Betrieben von einer gemeinnützigen Arbeitergenossenschaft.<br class="d-lg-none"> Keine Plattformgebühren.
+      es: Gestionada por una cooperativa de trabajo sin ánimo de lucro.<br class="d-lg-none"> Sin comisiones de plataforma.
+      fr: Gérée par une coopérative de travailleurs à but non lucratif.<br class="d-lg-none"> Aucuns frais de plateforme.
+      pt-PT: Gerida por uma cooperativa de trabalhadores sem fins lucrativos.<br class="d-lg-none"> Sem taxas de plataforma.
+      sv: Drivs av ett ideellt arbetarkooperativ.<br class="d-lg-none"> Inga plattformsavgifter.
+    list_an_event:
+      en: List an event
+      de: Veranstaltung eintragen
+      es: Publicar un evento
+      fr: Publier un événement
+      pt-PT: Publicar um evento
+      sv: Lägg upp ett evenemang
+    explore_events:
+      en: Explore events
+      de: Veranstaltungen entdecken
+      es: Explorar eventos
+      fr: Explorer les événements
+      pt-PT: Explorar eventos
+      sv: Utforska evenemang
+    compare:
+      en: Compare Dandelion vs Luma
+      de: Dandelion und Luma vergleichen
+      es: Comparar Dandelion con Luma
+      fr: Comparer Dandelion et Luma
+      pt-PT: Comparar o Dandelion com o Luma
+      sv: Jämför Dandelion med Luma
+    events_heading:
+      en: Events & Ticketing
+      de: Veranstaltungen & Ticketing
+      es: Eventos y venta de entradas
+      fr: Événements et billetterie
+      pt-PT: Eventos e bilhética
+      sv: Evenemang och biljetter
+    events_sub:
+      en: Everything you need to list, manage and sell tickets for your events.
+      de: Alles, was Sie brauchen, um Ihre Veranstaltungen einzutragen, zu verwalten und Tickets dafür zu verkaufen.
+      es: Todo lo que necesitas para publicar y gestionar tus eventos y vender entradas.
+      fr: Tout ce qu'il vous faut pour publier et gérer vos événements et en vendre les billets.
+      pt-PT: Tudo o que precisa para publicar, gerir e vender bilhetes para os seus eventos.
+      sv: Allt du behöver för att lägga upp och hantera evenemang och sälja biljetter till dem.
+    gatherings_heading:
+      en: Co-created Gatherings
+      de: Gemeinsam gestaltete Zusammenkünfte
+      es: Encuentros cocreados
+      fr: Rassemblements co-créés
+      pt-PT: Encontros cocriados
+      sv: Gemensamt skapade sammankomster
+    gatherings_sub:
+      en: Tools for participatory events where everyone contributes.
+      de: Werkzeuge für partizipative Veranstaltungen, zu denen alle beitragen.
+      es: Herramientas para eventos participativos en los que todo el mundo contribuye.
+      fr: Des outils pour des événements participatifs où chacun contribue.
+      pt-PT: Ferramentas para eventos participativos em que todos contribuem.
+      sv: Verktyg för deltagande evenemang där alla bidrar.
+    orgs_heading:
+      en: Organisations & Community
+      de: Organisationen & Community
+      es: Organizaciones y comunidad
+      fr: Organisations et communauté
+      pt-PT: Organizações e comunidade
+      sv: Organisationer och gemenskap
+    orgs_sub:
+      en: Grow your community and keep everyone in the loop.
+      de: Lassen Sie Ihre Community wachsen und halten Sie alle auf dem Laufenden.
+      es: Haz crecer tu comunidad y mantén a todo el mundo al día.
+      fr: Faites grandir votre communauté et tenez tout le monde informé.
+      pt-PT: Faça crescer a sua comunidade e mantenha todos a par das novidades.
+      sv: Utveckla din gemenskap och håll alla uppdaterade.
+    values_heading:
+      en: Built on values, not venture capital
+      de: Auf Werten aufgebaut, nicht auf Risikokapital
+      es: Construida sobre valores, no sobre capital riesgo
+      fr: Fondée sur des valeurs, pas sur le capital-risque
+      pt-PT: Construído sobre valores, não sobre capital de risco
+      sv: Byggt på värderingar, inte riskkapital
+    cta_heading:
+      en: What will you bring people together for?
+      de: Wofür möchten Sie Menschen zusammenbringen?
+      es: ¿Para qué vas a reunir a la gente?
+      fr: Pour quoi allez-vous réunir les gens ?
+      pt-PT: Para quê vai reunir as pessoas?
+      sv: Vad vill du samla människor kring?
+    cta_body:
+      en: Join a growing community of organisers creating soulful, participatory and regenerative events.
+      de: Werden Sie Teil einer wachsenden Community von Veranstaltern, die seelenvolle, partizipative und regenerative Veranstaltungen schaffen.
+      es: Únete a una comunidad en crecimiento de organizadores que crean eventos con alma, participativos y regenerativos.
+      fr: Rejoignez une communauté grandissante d'organisateurs qui créent des événements inspirants, participatifs et régénératifs.
+      pt-PT: Junte-se a uma comunidade crescente de organizadores que criam eventos com alma, participativos e regenerativos.
+      sv: Gå med i en växande gemenskap av arrangörer som skapar själfulla, deltagande och regenerativa evenemang.
+    video_title:
+      en: How to create an event on Dandelion
+      de: So erstellen Sie eine Veranstaltung auf Dandelion
+      es: Cómo crear un evento en Dandelion
+      fr: Comment créer un événement sur Dandelion
+      pt-PT: Como criar um evento no Dandelion
+      sv: Så skapar du ett evenemang på Dandelion
+    item_1_title:
+      en: Event listings
+      de: Veranstaltungseinträge
+      es: Páginas de evento
+      fr: Pages d'événement
+      pt-PT: Listagens de eventos
+      sv: Evenemangssidor
+    item_1_desc:
+      en: Create beautiful event pages with images, descriptions, locations and all the details attendees need.
+      de: Erstellen Sie ansprechende Veranstaltungsseiten mit Bildern, Beschreibungen, Orten und allen Details, die Teilnehmende brauchen.
+      es: Crea páginas de evento atractivas con imágenes, descripciones, ubicaciones y todos los detalles que necesitan los asistentes.
+      fr: Créez de belles pages d'événement avec images, descriptions, lieux et tous les détails dont les participants ont besoin.
+      pt-PT: Crie belas páginas de evento com imagens, descrições, locais e todos os detalhes de que os participantes precisam.
+      sv: Skapa snygga evenemangssidor med bilder, beskrivningar, platser och alla detaljer som deltagarna behöver.
+    item_2_title:
+      en: Flexible ticketing
+      de: Flexibles Ticketing
+      es: Entradas flexibles
+      fr: Billetterie flexible
+      pt-PT: Bilhética flexível
+      sv: Flexibla biljetter
+    item_2_desc:
+      en: Offer free, paid, donation-based or pay-what-you-feel tickets with capacity limits, waitlists and discount codes.
+      de: Bieten Sie kostenlose, kostenpflichtige, spendenbasierte oder Pay-what-you-feel-Tickets an, mit Kapazitätsgrenzen, Wartelisten und Rabattcodes.
+      es: Ofrece entradas gratuitas, de pago, basadas en donaciones o de pago libre, con límites de aforo, listas de espera y códigos de descuento.
+      fr: Proposez des billets gratuits, payants, à prix libre ou à don, avec limites de capacité, listes d'attente et codes de réduction.
+      pt-PT: Ofereça bilhetes gratuitos, pagos, baseados em donativos ou de preço livre, com limites de capacidade, listas de espera e códigos de desconto.
+      sv: Erbjud gratisbiljetter, betalbiljetter, donationsbaserade biljetter eller betala-vad-du-vill, med platsbegränsningar, väntelistor och rabattkoder.
+    item_3_title:
+      en: Multiple payment options
+      de: Mehrere Zahlungsoptionen
+      es: Varias formas de pago
+      fr: Multiples moyens de paiement
+      pt-PT: Várias opções de pagamento
+      sv: Flera betalningssätt
+    item_3_desc:
+      en: Accept payments via Stripe, Mollie, PayPal, GoCardless, Open Collective or crypto.
+      de: Nehmen Sie Zahlungen über Stripe, Mollie, PayPal, GoCardless, Open Collective oder Kryptowährung an.
+      es: Acepta pagos con Stripe, Mollie, PayPal, GoCardless, Open Collective o criptomonedas.
+      fr: Acceptez les paiements par Stripe, Mollie, PayPal, GoCardless, Open Collective ou en cryptomonnaie.
+      pt-PT: Aceite pagamentos através de Stripe, Mollie, PayPal, GoCardless, Open Collective ou criptomoedas.
+      sv: Ta emot betalningar via Stripe, Mollie, PayPal, GoCardless, Open Collective eller krypto.
+    item_4_title:
+      en: Check-in scanner
+      de: Check-in-Scanner
+      es: Escáner de check-in
+      fr: Scanner d'enregistrement
+      pt-PT: Leitor de check-in
+      sv: Incheckningsskanner
+    item_4_desc:
+      en: Check people in with a mobile scanner. Share a check-in link with assistants without giving them full admin access.
+      de: Checken Sie Personen mit einem mobilen Scanner ein. Teilen Sie einen Check-in-Link mit Helfenden, ohne ihnen vollen Administratorzugriff zu geben.
+      es: Registra la entrada de las personas con un escáner en el móvil. Comparte un enlace de check-in con ayudantes sin darles acceso completo de administrador.
+      fr: Enregistrez les participants avec un scanner sur mobile. Partagez un lien d'enregistrement avec des assistants sans leur donner un accès administrateur complet.
+      pt-PT: Faça o check-in das pessoas com um leitor no telemóvel. Partilhe uma ligação de check-in com assistentes sem lhes dar acesso total de administrador.
+      sv: Checka in personer med en mobilskanner. Dela en incheckningslänk med medhjälpare utan att ge dem full administratörsåtkomst.
+    item_5_title:
+      en: Feedback & ratings
+      de: Feedback & Bewertungen
+      es: Opiniones y valoraciones
+      fr: Avis et notes
+      pt-PT: Feedback e avaliações
+      sv: Feedback och betyg
+    item_5_desc:
+      en: Collect post-event feedback with AI-powered summaries to build your reputation and improve future events.
+      de: Sammeln Sie Feedback nach der Veranstaltung mit KI-gestützten Zusammenfassungen, um Ihre Reputation aufzubauen und künftige Veranstaltungen zu verbessern.
+      es: Recoge opiniones tras el evento con resúmenes generados con IA para construir tu reputación y mejorar futuros eventos.
+      fr: Recueillez des avis après l'événement, avec des résumés générés par IA, pour bâtir votre réputation et améliorer vos prochains événements.
+      pt-PT: Recolha feedback após o evento, com resumos gerados por IA, para construir a sua reputação e melhorar os próximos eventos.
+      sv: Samla in feedback efter evenemanget med AI-drivna sammanfattningar, så bygger du ditt rykte och förbättrar kommande evenemang.
+    item_6_title:
+      en: Smart recommendations
+      de: Intelligente Empfehlungen
+      es: Recomendaciones inteligentes
+      fr: Recommandations intelligentes
+      pt-PT: Recomendações inteligentes
+      sv: Smarta rekommendationer
+    item_6_desc:
+      en: Get personalised suggestions for events and people based on your attendance history and community connections.
+      de: Erhalten Sie personalisierte Vorschläge für Veranstaltungen und Menschen, basierend auf Ihrem Teilnahmeverlauf und Ihren Verbindungen in der Community.
+      es: Recibe sugerencias personalizadas de eventos y personas según tu historial de asistencia y tus conexiones en la comunidad.
+      fr: Recevez des suggestions personnalisées d'événements et de personnes selon votre historique de participation et vos liens dans la communauté.
+      pt-PT: Receba sugestões personalizadas de eventos e pessoas com base no seu histórico de participação e nas ligações da sua comunidade.
+      sv: Få personliga förslag på evenemang och människor utifrån din närvarohistorik och dina kontakter i gemenskapen.
+    item_7_title:
+      en: Gathering spaces
+      de: Räume für Zusammenkünfte
+      es: Espacios de encuentro
+      fr: Espaces de rassemblement
+      pt-PT: Espaços de encontro
+      sv: Sammankomstutrymmen
+    item_7_desc:
+      en: Create dedicated spaces with open, application-based or invitation-only access modes.
+      de: Erstellen Sie eigene Räume mit offenem Zugang, Zugang auf Bewerbung oder nur auf Einladung.
+      es: Crea espacios propios con acceso abierto, mediante solicitud o solo por invitación.
+      fr: Créez des espaces dédiés en accès libre, sur candidature ou sur invitation uniquement.
+      pt-PT: Crie espaços dedicados com modos de acesso aberto, por candidatura ou apenas por convite.
+      sv: Skapa egna utrymmen med öppen åtkomst, åtkomst via ansökan eller endast på inbjudan.
+    item_8_title:
+      en: Timetables
+      de: Programme
+      es: Programas
+      fr: Programmes
+      pt-PT: Horários
+      sv: Scheman
+    item_8_desc:
+      en: Co-create unconference-style timetables that participants can contribute sessions to.
+      de: Gestalten Sie gemeinsam Programme im Unconference-Stil, zu denen Teilnehmende Sitzungen beisteuern können.
+      es: Cocrea programas al estilo unconference a los que los participantes pueden aportar sesiones.
+      fr: Co-créez des programmes façon unconference auxquels les participants peuvent proposer des sessions.
+      pt-PT: Cocrie horários ao estilo unconference para os quais os participantes possam contribuir com sessões.
+      sv: Skapa scheman i unconference-stil tillsammans, där deltagarna kan bidra med egna sessioner.
+    item_9_title:
+      en: Shift rotas
+      de: Dienstpläne
+      es: Cuadrantes de turnos
+      fr: Plannings de créneaux
+      pt-PT: Escalas de turnos
+      sv: Passchema
+    item_9_desc:
+      en: Organise volunteer shifts so the work of running your gathering is shared fairly.
+      de: Organisieren Sie Schichten von Freiwilligen, damit die Arbeit zur Durchführung Ihrer Zusammenkunft fair verteilt wird.
+      es: Organiza turnos de voluntariado para que el trabajo de sacar adelante tu encuentro se reparta de forma justa.
+      fr: Organisez les créneaux de bénévolat pour que le travail d'organisation de votre rassemblement soit partagé équitablement.
+      pt-PT: Organize turnos de voluntariado para que o trabalho de realizar o seu encontro seja partilhado de forma justa.
+      sv: Organisera volontärpass så att arbetet med att driva sammankomsten delas rättvist.
+    item_10_title:
+      en: Teams
+      de: Teams
+      es: Equipos
+      fr: Équipes
+      pt-PT: Equipas
+      sv: Team
+    item_10_desc:
+      en: Create channels to organise different aspects of the gathering, from logistics to programming.
+      de: Erstellen Sie Kanäle, um verschiedene Aspekte der Zusammenkunft zu organisieren, von der Logistik bis zum Programm.
+      es: Crea canales para organizar los distintos aspectos del encuentro, desde la logística hasta la programación.
+      fr: Créez des canaux pour organiser les différents aspects du rassemblement, de la logistique à la programmation.
+      pt-PT: Crie canais para organizar os diferentes aspetos do encontro, da logística à programação.
+      sv: Skapa kanaler för att organisera olika delar av sammankomsten, från logistik till program.
+    item_11_title:
+      en: Choose & Pay
+      de: Wählen & Zahlen
+      es: Elegir y pagar
+      fr: Choisir et payer
+      pt-PT: Escolher e pagar
+      sv: Välj och betala
+    item_11_desc:
+      en: Set up contribution tiers so participants can choose their level and pay towards shared costs.
+      de: Richten Sie Beitragsstufen ein, damit Teilnehmende ihre Stufe wählen und zu den gemeinsamen Kosten beitragen können.
+      es: Define niveles de contribución para que los participantes elijan el suyo y paguen su parte de los gastos compartidos.
+      fr: Mettez en place des paliers de contribution pour que les participants choisissent leur niveau et participent aux coûts partagés.
+      pt-PT: Defina níveis de contribuição para que os participantes escolham o seu nível e contribuam para os custos partilhados.
+      sv: Skapa bidragsnivåer så att deltagarna kan välja sin nivå och betala sin del av de gemensamma kostnaderna.
+    item_12_title:
+      en: Inventory & budget
+      de: Inventar & Budget
+      es: Inventario y presupuesto
+      fr: Inventaire et budget
+      pt-PT: Inventário e orçamento
+      sv: Inventarier och budget
+    item_12_desc:
+      en: Track shared resources, equipment and budgets transparently with all organisers.
+      de: Verfolgen Sie gemeinsame Ressourcen, Ausrüstung und Budgets transparent mit allen Organisatoren.
+      es: Haz un seguimiento transparente de recursos compartidos, material y presupuestos con todos los organizadores.
+      fr: Suivez en toute transparence les ressources, le matériel et les budgets partagés avec tous les organisateurs.
+      pt-PT: Acompanhe recursos, equipamento e orçamentos partilhados com total transparência para todos os organizadores.
+      sv: Håll koll på gemensamma resurser, utrustning och budgetar, öppet för alla arrangörer.
+    item_13_title:
+      en: Organisation profiles
+      de: Organisationsprofile
+      es: Perfiles de organización
+      fr: Profils d'organisation
+      pt-PT: Perfis de organização
+      sv: Organisationsprofiler
+    item_13_desc:
+      en: Create a public profile for your organisation with events, members and a custom landing page.
+      de: Erstellen Sie ein öffentliches Profil für Ihre Organisation mit Veranstaltungen, Mitgliedern und einer individuellen Startseite.
+      es: Crea un perfil público para tu organización con eventos, miembros y una página de inicio personalizada.
+      fr: Créez un profil public pour votre organisation, avec événements, membres et page d'accueil personnalisée.
+      pt-PT: Crie um perfil público para a sua organização com eventos, membros e uma página de destino personalizada.
+      sv: Skapa en offentlig profil för din organisation med evenemang, medlemmar och en egen landningssida.
+    item_14_desc:
+      en: Bundle families of similar events together. Gate access with application forms to curate your audience.
+      de: Bündeln Sie Gruppen ähnlicher Veranstaltungen. Beschränken Sie den Zugang mit Bewerbungsformularen, um Ihr Publikum zusammenzustellen.
+      es: Agrupa familias de eventos similares. Controla el acceso con formularios de solicitud para seleccionar a tu público.
+      fr: Regroupez des familles d'événements similaires. Limitez l'accès avec des formulaires de candidature pour composer votre public.
+      pt-PT: Agrupe famílias de eventos semelhantes. Controle o acesso com formulários de candidatura para selecionar o seu público.
+      sv: Samla serier av liknande evenemang. Styr åtkomsten med ansökningsformulär för att kurera din publik.
+    item_15_desc:
+      en: Tap into local community groups to reach attendees near your events.
+      de: Erreichen Sie Teilnehmende in der Nähe Ihrer Veranstaltungen über lokale Community-Gruppen.
+      es: Aprovecha los grupos de la comunidad local para llegar a asistentes cerca de tus eventos.
+      fr: Appuyez-vous sur les groupes locaux pour toucher des participants près de vos événements.
+      pt-PT: Aproveite grupos comunitários locais para chegar a participantes perto dos seus eventos.
+      sv: Nå lokala gemenskapsgrupper för att få deltagare nära dina evenemang.
+    item_16_title:
+      en: Email campaigns
+      de: E-Mail-Kampagnen
+      es: Campañas de email
+      fr: Campagnes d'e-mails
+      pt-PT: Campanhas de email
+      sv: E-postkampanjer
+    item_16_desc:
+      en: Send targeted emails to your attendees and community members directly from the platform.
+      de: Senden Sie gezielte E-Mails an Ihre Teilnehmenden und Community-Mitglieder direkt von der Plattform aus.
+      es: Envía correos dirigidos a tus asistentes y a los miembros de tu comunidad directamente desde la plataforma.
+      fr: Envoyez des e-mails ciblés à vos participants et aux membres de votre communauté directement depuis la plateforme.
+      pt-PT: Envie emails segmentados aos seus participantes e membros da comunidade diretamente a partir da plataforma.
+      sv: Skicka riktade e-postmeddelanden till dina deltagare och medlemmar direkt från plattformen.
+    item_17_title:
+      en: Analytics & stats
+      de: Analysen & Statistiken
+      es: Analítica y estadísticas
+      fr: Analyses et statistiques
+      pt-PT: Análises e estatísticas
+      sv: Analys och statistik
+    item_17_desc:
+      en: Track ticket sales, revenue, attendance and other key metrics at a glance.
+      de: Behalten Sie Ticketverkäufe, Einnahmen, Teilnahme und andere wichtige Kennzahlen auf einen Blick im Auge.
+      es: Consulta de un vistazo las ventas de entradas, los ingresos, la asistencia y otras métricas clave.
+      fr: Suivez d'un coup d'œil les ventes de billets, les revenus, la fréquentation et d'autres indicateurs clés.
+      pt-PT: Acompanhe vendas de bilhetes, receitas, assiduidade e outras métricas importantes num relance.
+      sv: Följ biljettförsäljning, intäkter, närvaro och andra nyckeltal med en blick.
+    item_18_title:
+      en: Embeddable widgets
+      de: Einbettbare Widgets
+      es: Widgets incrustables
+      fr: Widgets intégrables
+      pt-PT: Widgets incorporáveis
+      sv: Inbäddningsbara widgetar
+    item_18_desc:
+      en: Embed event listings or ticket forms on your own website with auto-resizing iframes.
+      de: Betten Sie Veranstaltungslisten oder Ticketformulare mit automatisch skalierenden Iframes in Ihre eigene Website ein.
+      es: Incrusta listados de eventos o formularios de entradas en tu propia web con iframes que se ajustan solos al tamaño.
+      fr: Intégrez des listes d'événements ou des formulaires de billetterie sur votre propre site avec des iframes à redimensionnement automatique.
+      pt-PT: Incorpore listagens de eventos ou formulários de bilhetes no seu próprio site com iframes de redimensionamento automático.
+      sv: Bädda in evenemangslistor eller biljettformulär på din egen webbplats med iframes som ändrar storlek automatiskt.
+    item_19_title:
+      en: No platform fees
+      de: Keine Plattformgebühren
+      es: Sin comisiones de plataforma
+      fr: Aucuns frais de plateforme
+      pt-PT: Sem taxas de plataforma
+      sv: Inga plattformsavgifter
+    item_19_desc:
+      en: We don't take a cut from ticket sales. You only pay the payment processor.
+      de: Wir behalten keinen Anteil der Ticketverkäufe ein. Sie zahlen nur den Zahlungsdienstleister.
+      es: No nos quedamos con una parte de la venta de entradas. Solo pagas al procesador de pagos.
+      fr: Nous ne prélevons aucune commission sur les ventes de billets. Vous ne payez que le prestataire de paiement.
+      pt-PT: Não ficamos com uma parte das vendas de bilhetes. Só paga ao processador de pagamentos.
+      sv: Vi tar ingen andel av biljettförsäljningen. Du betalar bara betalningsleverantören.
+    item_20_title:
+      en: Run by a worker co-op
+      de: Betrieben von einer Arbeitergenossenschaft
+      es: Gestionada por una cooperativa de trabajo
+      fr: Gérée par une coopérative de travailleurs
+      pt-PT: Gerido por uma cooperativa de trabalhadores
+      sv: Drivs av ett arbetarkooperativ
+    item_20_desc:
+      en: We're owned and run by the people who build and maintain the platform.
+      de: Die Plattform gehört den Menschen, die sie entwickeln und pflegen, und wird von ihnen betrieben.
+      es: Somos propiedad de las personas que construyen y mantienen la plataforma, y somos quienes la gestionamos.
+      fr: Elle appartient aux personnes qui construisent et maintiennent la plateforme, et elle est gérée par elles.
+      pt-PT: Pertencemos às pessoas que constroem e mantêm a plataforma, e são elas que a gerem.
+      sv: Vi ägs och drivs av de som bygger och underhåller plattformen.
+    item_21_title:
+      en: Fair source & open data
+      de: Fair Source & offene Daten
+      es: Fuente justa y datos abiertos
+      fr: Fair source et données ouvertes
+      pt-PT: Fair source e dados abertos
+      sv: Fair source och öppna data
+    item_21_desc:
+      en: Our code is fair source, and events are cross-posted to ATProto.
+      de: Unser Code ist Fair Source, und Veranstaltungen werden auch auf ATProto veröffentlicht.
+      es: Nuestro código es de fuente justa y los eventos se publican también en ATProto.
+      fr: Notre code est fair source, et les événements sont publiés aussi sur ATProto.
+      pt-PT: O nosso código é fair source e os eventos são publicados também no ATProto.
+      sv: Vår kod är fair source, och evenemang korspostas till ATProto.

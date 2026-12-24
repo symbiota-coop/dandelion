@@ -1,4 +1,4 @@
-// UI text for scripts (AGENTS.md, Translation), from the js keys in app/locale/en, which the layout puts in
+// UI text for scripts (AGENTS.md, Translation), from the js keys in app/locale/js.yml, which the layout puts in
 // window.translations: t('forms.copied'), or t('docs.result_count_html', { count: 3, query }). %{name} in the text becomes vars.name, and
 // a text with one: and other: forms takes the one vars.count needs. A template's inline script, which runs before this
 // file, puts its text in with ERB instead: <%== t('...').to_json %>
@@ -114,13 +114,13 @@ $.fn.once = function (key) {
 $.currencySymbol = function (currency) {
   try {
     const parts = new Intl.NumberFormat('en', { style: 'currency', currency: currency })
-      .formatToParts();
-    const symbol = parts.find(part => part.type === 'currency');
-    const symbolValue = symbol ? symbol.value : currency;
+      .formatToParts()
+    const symbol = parts.find(part => part.type === 'currency')
+    const symbolValue = symbol ? symbol.value : currency
 
-    return (symbolValue.length > 1 && symbolValue.endsWith('$')) ? currency : symbolValue;
+    return (symbolValue.length > 1 && symbolValue.endsWith('$')) ? currency : symbolValue
   } catch {
-    return currency;
+    return currency
   }
 }
 
@@ -162,8 +162,8 @@ $.deparam = function (query) {
 }
 
 $.fn.serializeObject = function () {
-  const o = {};
-  const a = this.serializeArray();
+  const o = {}
+  const a = this.serializeArray()
 
   function setNestedValue (obj, path, value) {
     const keys = path.replace(/\]/g, '').split('[')
@@ -189,7 +189,7 @@ $.fn.serializeObject = function () {
 
   $.each(a, function () {
     setNestedValue(o, this.name, this.value || '')
-  });
+  })
 
   // Handle CKEditor 5 fields (overwrite any existing value from hidden textarea)
   this.find('textarea.wysiwyg').each(function () {
@@ -211,7 +211,7 @@ $.fn.serializeObject = function () {
     current[keys[keys.length - 1]] = data
   })
 
-  return o;
+  return o
 };
 
 

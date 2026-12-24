@@ -1,0 +1,9 @@
+emails:
+  ticket_email_update:
+    body_html:
+      en: 'FYI, %{name} (<a href="mailto:%{email}">%{email}</a>) updated the email address for a ticket to the event <a href="%{event_url}">%{event_name}</a>. The new email address is <a href="mailto:%{new_email}">%{new_email}</a>.'
+      de: 'Zur Information: %{name} (<a href="mailto:%{email}">%{email}</a>) hat die E-Mail-Adresse für ein Ticket zur Veranstaltung <a href="%{event_url}">%{event_name}</a> geändert. Die neue E-Mail-Adresse lautet <a href="mailto:%{new_email}">%{new_email}</a>.'
+      es: 'Solo para que lo sepas: %{name} (<a href="mailto:%{email}">%{email}</a>) ha actualizado el email de una entrada para el evento <a href="%{event_url}">%{event_name}</a>. El nuevo email es <a href="mailto:%{new_email}">%{new_email}</a>.'
+      fr: 'Pour information, %{name} (<a href="mailto:%{email}">%{email}</a>) a modifié l''adresse e-mail d''un billet pour l''événement <a href="%{event_url}">%{event_name}</a>. La nouvelle adresse e-mail est <a href="mailto:%{new_email}">%{new_email}</a>.'
+      pt-PT: 'Para sua informação, %{name} (<a href="mailto:%{email}">%{email}</a>) atualizou o endereço de email de um bilhete para o evento <a href="%{event_url}">%{event_name}</a>. O novo endereço de email é <a href="mailto:%{new_email}">%{new_email}</a>.'
+      sv: 'Bara så att du vet: %{name} (<a href="mailto:%{email}">%{email}</a>) har uppdaterat e-postadressen för en biljett till evenemanget <a href="%{event_url}">%{event_name}</a>. Den nya e-postadressen är <a href="mailto:%{new_email}">%{new_email}</a>.'

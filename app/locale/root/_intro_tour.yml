@@ -1,0 +1,37 @@
+root:
+  _intro_tour:
+    hi:
+      en: "Hi %{name}!"
+      de: "Hallo %{name}!"
+      es: "¡Hola, %{name}!"
+      fr: "Bonjour %{name} !"
+      pt-PT: "Olá, %{name}!"
+      sv: "Hej %{name}!"
+    welcome:
+      en: Welcome to Dandelion!
+      de: Willkommen bei Dandelion!
+      es: ¡Te damos la bienvenida a Dandelion!
+      fr: Bienvenue sur Dandelion !
+      pt-PT: Bem-vindo ao Dandelion!
+      sv: Välkommen till Dandelion!
+    newsfeed:
+      en: Here's the newsfeed, where you'll see activity relevant to you
+      de: Hier ist der Newsfeed, in dem Sie Aktivitäten sehen, die für Sie relevant sind
+      es: Aquí está el feed de novedades, donde verás la actividad que te interesa
+      fr: Voici le fil d'actualité, où vous verrez l'activité qui vous concerne
+      pt-PT: Este é o feed de notícias, onde verá a atividade relevante para si
+      sv: Här är nyhetsflödet, där du ser aktivitet som är relevant för dig
+    upcoming:
+      en: Here's where you'll see your upcoming events
+      de: Hier sehen Sie Ihre bevorstehenden Veranstaltungen
+      es: Aquí verás tus próximos eventos
+      fr: Voici où vous verrez vos événements à venir
+      pt-PT: Aqui verá os seus próximos eventos
+      sv: Här ser du dina kommande evenemang
+    first_event:
+      en: Time to find your first event!
+      de: Zeit, Ihre erste Veranstaltung zu finden!
+      es: ¡Es hora de encontrar tu primer evento!
+      fr: Il est temps de trouver votre premier événement !
+      pt-PT: Está na hora de encontrar o seu primeiro evento!
+      sv: Dags att hitta ditt första evenemang!

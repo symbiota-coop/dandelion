@@ -1,0 +1,28 @@
+events:
+  event_feedbacks:
+    from_ratings:
+      en:
+        one: "/5 from %{count} rating"
+        other: "/5 from %{count} ratings"
+      de:
+        one: "/5 aus %{count} Bewertung"
+        other: "/5 aus %{count} Bewertungen"
+      es:
+        one: "/5 de %{count} valoración"
+        other: "/5 de %{count} valoraciones"
+      fr:
+        one: "/5 sur %{count} note"
+        other: "/5 sur %{count} notes"
+      pt-PT:
+        one: "/5 de %{count} avaliação"
+        other: "/5 de %{count} avaliações"
+      sv:
+        one: "/5 från %{count} betyg"
+        other: "/5 från %{count} betyg"
+    ai_generated:
+      en: AI-generated ✨
+      de: KI-generiert ✨
+      es: Generado con IA ✨
+      fr: Généré par IA ✨
+      pt-PT: Gerado por IA ✨
+      sv: AI-genererat ✨

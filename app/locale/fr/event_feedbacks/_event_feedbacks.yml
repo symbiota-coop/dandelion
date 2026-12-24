@@ -1,7 +1,0 @@
-fr:
-  event_feedbacks:
-    _event_feedbacks:
-      removed: Supprimé
-      anonymous: Anonyme
-      on_event: "sur"
-      replied: "%{name} a répondu"

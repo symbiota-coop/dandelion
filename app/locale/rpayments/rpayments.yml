@@ -1,0 +1,44 @@
+rpayments:
+  rpayments:
+    add:
+      en: Add payment
+      de: Zahlung hinzufügen
+      es: Añadir pago
+      fr: Ajouter un paiement
+      pt-PT: Adicionar pagamento
+      sv: Lägg till betalning
+    add_title:
+      en: Add payment
+      de: Zahlung hinzufügen
+      es: Añadir pago
+      fr: Ajouter un paiement
+      pt-PT: Adicionar pagamento
+      sv: Lägg till betalning
+    role:
+      en: Role
+      de: Rolle
+      es: Rol
+      fr: Rôle
+      pt-PT: Função
+      sv: Roll
+    notes:
+      en: Notes
+      de: Notizen
+      es: Notas
+      fr: Notes
+      pt-PT: Notas
+      sv: Anteckningar
+    logged:
+      en: Logged
+      de: Erfasst
+      es: Registrado
+      fr: Enregistré
+      pt-PT: Registado
+      sv: Registrerad
+    by_html:
+      en: by %{link}
+      de: von %{link}
+      es: por %{link}
+      fr: par %{link}
+      pt-PT: por %{link}
+      sv: av %{link}

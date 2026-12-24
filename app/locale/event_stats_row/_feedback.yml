@@ -1,0 +1,28 @@
+event_stats_row:
+  _feedback:
+    responses:
+      en:
+        one: "%{count} response"
+        other: "%{count} responses"
+      de:
+        one: "%{count} Antwort"
+        other: "%{count} Antworten"
+      es:
+        one: "%{count} respuesta"
+        other: "%{count} respuestas"
+      fr:
+        one: "%{count} réponse"
+        other: "%{count} réponses"
+      pt-PT:
+        one: "%{count} resposta"
+        other: "%{count} respostas"
+      sv:
+        one: "%{count} svar"
+        other: "%{count} svar"
+    average_rating:
+      en: Average rating %{rating}
+      de: Durchschnittliche Bewertung %{rating}
+      es: Valoración media %{rating}
+      fr: Note moyenne %{rating}
+      pt-PT: Avaliação média %{rating}
+      sv: Genomsnittligt betyg %{rating}

@@ -1,0 +1,9 @@
+events:
+  ticket_email:
+    preview_title:
+      en: Ticket email preview
+      de: Vorschau der Ticket-E-Mail
+      es: Vista previa del email de la entrada
+      fr: Aperçu de l'e-mail de billet
+      pt-PT: Pré-visualização do email do bilhete
+      sv: Förhandsgranskning av biljettmejlet

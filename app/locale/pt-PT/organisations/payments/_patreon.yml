@@ -1,8 +1,0 @@
-pt-PT:
-  organisations:
-    payments:
-      _patreon:
-        title: Patreon
-        setup_html: Aceda a <a href="https://www.patreon.com/portal/registration/register-clients">Clients &amp; API Keys</a> no portal de programadores do Patreon, crie um cliente (em <code>Redirect URIs</code>, introduza %{base_uri}) e copie o respetivo <code>Client ID</code>, <code>Client Secret</code> e <code>Creator's Refresh Token</code>.
-        nightly: Todas as noites, o Dandelion regista como doadores mensais as pessoas com compromissos ativos no Patreon.
-        sync_failed: "A última sincronização do Patreon falhou: %{error}"

@@ -1,6 +1,0 @@
-fr:
-  mapplications:
-    _threshold_info:
-      accepted_upon: Les candidatures sont visibles par tous les membres actuels et sont acceptées dès qu'elles reçoivent %{threshold} %{vouchers}.
-      democratic: Ce nombre est décidé démocratiquement par tous les membres du rassemblement.
-      visible: Les candidatures sont visibles par tous les membres actuels.

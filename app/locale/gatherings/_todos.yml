@@ -1,0 +1,79 @@
+gatherings:
+  _todos:
+    your_options:
+      en: Your options
+      de: Ihre Optionen
+      es: Tus opciones
+      fr: Vos options
+      pt-PT: As suas opções
+      sv: Dina alternativ
+    choose_and_pay:
+      en: Choose & Pay
+      de: Auswählen & Bezahlen
+      es: Elegir y pagar
+      fr: Choisir et payer
+      pt-PT: Escolher e pagar
+      sv: Välj och betala
+    your_teams:
+      en: Your teams
+      de: Ihre Teams
+      es: Tus equipos
+      fr: Vos équipes
+      pt-PT: As suas equipas
+      sv: Dina team
+    join_teams:
+      en: Join teams
+      de: Teams beitreten
+      es: Unirte a equipos
+      fr: Rejoindre des équipes
+      pt-PT: Aderir a equipas
+      sv: Gå med i team
+    what_you_share:
+      en: What you share
+      de: Was Sie teilen
+      es: Lo que compartes
+      fr: Ce que vous partagez
+      pt-PT: O que partilha
+      sv: Vad du delar
+    nothing_shared:
+      en: Nothing beyond your profile
+      de: Nichts außer Ihrem Profil
+      es: Nada más allá de tu perfil
+      fr: Rien en dehors de votre profil
+      pt-PT: Nada além do seu perfil
+      sv: Inget utöver din profil
+    shared_with_admins:
+      en: "%{detail} (admins)"
+      de: "%{detail} (Administratoren)"
+      es: "%{detail} (administradores)"
+      fr: "%{detail} (administrateurs)"
+      pt-PT: "%{detail} (administradores)"
+      sv: "%{detail} (administratörer)"
+    shared_with_everyone:
+      en: "%{detail} (everyone)"
+      de: "%{detail} (alle)"
+      es: "%{detail} (todo el mundo)"
+      fr: "%{detail} (tout le monde)"
+      pt-PT: "%{detail} (todos)"
+      sv: "%{detail} (alla)"
+    choose_what_you_share:
+      en: Choose what you share
+      de: Wählen Sie, was Sie teilen
+      es: Elige lo que compartes
+      fr: Choisir ce que vous partagez
+      pt-PT: Escolher o que partilha
+      sv: Välj vad du delar
+    your_shifts:
+      en: Your shifts
+      de: Ihre Schichten
+      es: Tus turnos
+      fr: Vos créneaux
+      pt-PT: Os seus turnos
+      sv: Dina pass
+    sign_up_to_shifts:
+      en: Sign up to shifts
+      de: Für Schichten anmelden
+      es: Apuntarte a turnos
+      fr: S'inscrire à des créneaux
+      pt-PT: Inscrever-se em turnos
+      sv: Anmäl dig till pass

@@ -1,0 +1,37 @@
+private_sessions:
+  _vouch_form:
+    testimonial:
+      en: Testimonial (optional)
+      de: Empfehlungstext (optional)
+      es: Testimonio (opcional)
+      fr: Témoignage (facultatif)
+      pt-PT: Testemunho (opcional)
+      sv: Omdöme (valfritt)
+    name_and_picture:
+      en: Your name and picture show with your vouch
+      de: Ihr Name und Ihr Bild werden bei Ihrer Empfehlung angezeigt
+      es: Tu nombre y tu foto se mostrarán con tu recomendación
+      fr: Votre nom et votre photo s'affichent avec votre recommandation
+      pt-PT: O seu nome e fotografia aparecem com a sua recomendação
+      sv: Ditt namn och din bild visas med din rekommendation
+    vouch:
+      en: Vouch
+      de: Empfehlen
+      es: Recomendar
+      fr: Recommander
+      pt-PT: Recomendar
+      sv: Rekommendera
+    remove_confirm:
+      en: Remove your vouch for this service?
+      de: Ihre Empfehlung für dieses Angebot entfernen?
+      es: "¿Quieres retirar tu recomendación de este servicio?"
+      fr: Retirer votre recommandation pour ce service ?
+      pt-PT: Remover a sua recomendação deste serviço?
+      sv: Ta bort din rekommendation av den här tjänsten?
+    remove:
+      en: Remove my vouch
+      de: Meine Empfehlung entfernen
+      es: Retirar mi recomendación
+      fr: Retirer ma recommandation
+      pt-PT: Remover a minha recomendação
+      sv: Ta bort min rekommendation

@@ -1,4 +1,0 @@
-es:
-  private_sessions:
-    _search_result:
-      with_html: con <a class="text-reset" href="%{path}">%{name}</a>

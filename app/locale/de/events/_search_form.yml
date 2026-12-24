@@ -1,8 +1,0 @@
-de:
-  events:
-    _search_form:
-      events_between: Veranstaltungen zwischen
-      and: "und"
-      containing_the_word: mit dem Wort
-      near: in der Nähe von
-      online: Online

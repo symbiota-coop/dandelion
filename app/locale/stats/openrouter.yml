@@ -1,0 +1,37 @@
+stats:
+  openrouter:
+    title:
+      en: OpenRouter
+      de: OpenRouter
+      es: OpenRouter
+      fr: OpenRouter
+      pt-PT: OpenRouter
+      sv: OpenRouter
+    intro_html:
+      en: Generated texts from <code>OpenRouter.chat</code>, newest first.
+      de: Von <code>OpenRouter.chat</code> generierte Texte, die neuesten zuerst.
+      es: Textos generados con <code>OpenRouter.chat</code>, los más recientes primero.
+      fr: Textes générés par <code>OpenRouter.chat</code>, du plus récent au plus ancien.
+      pt-PT: Textos gerados por <code>OpenRouter.chat</code>, os mais recentes primeiro.
+      sv: Genererade texter från <code>OpenRouter.chat</code>, de senaste först.
+    none:
+      en: No generations logged yet
+      de: Noch keine Generierungen protokolliert
+      es: Aún no hay generaciones registradas
+      fr: Aucune génération enregistrée pour le moment
+      pt-PT: Ainda não há gerações registadas
+      sv: Inga genereringar har loggats ännu
+    unknown:
+      en: unknown
+      de: unbekannt
+      es: desconocido
+      fr: inconnu
+      pt-PT: desconhecido
+      sv: okänd
+    prompt:
+      en: Prompt
+      de: Prompt
+      es: Prompt
+      fr: Prompt
+      pt-PT: Prompt
+      sv: Prompt

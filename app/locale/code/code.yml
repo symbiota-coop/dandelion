@@ -1,0 +1,23 @@
+code:
+  code:
+    lead_html:
+      en: Dandelion is a <a href="https://fair.io/">fair source</a> project. <a target="_blank" href="https://github.com/symbiota-coop/dandelion">View the code on Github</a> · <a href="/design">See the design guide</a>
+      de: Dandelion ist ein <a href="https://fair.io/">Fair-Source</a>-Projekt. <a target="_blank" href="https://github.com/symbiota-coop/dandelion">Den Code auf Github ansehen</a> · <a href="/design">Den Design-Leitfaden ansehen</a>
+      es: Dandelion es un proyecto de <a href="https://fair.io/">fair source</a>. <a target="_blank" href="https://github.com/symbiota-coop/dandelion">Consulta el código en Github</a> · <a href="/design">Ver la guía de diseño</a>
+      fr: "Dandelion est un projet <a href=\"https://fair.io/\">fair source</a>. <a target=\"_blank\" href=\"https://github.com/symbiota-coop/dandelion\">Voir le code sur Github</a> · <a href=\"/design\">Voir le guide de design</a>"
+      pt-PT: O Dandelion é um projeto <a href="https://fair.io/">fair source</a>. <a target="_blank" href="https://github.com/symbiota-coop/dandelion">Ver o código no Github</a> · <a href="/design">Ver o guia de design</a>
+      sv: Dandelion är ett <a href="https://fair.io/">fair source</a>-projekt. <a target="_blank" href="https://github.com/symbiota-coop/dandelion">Se koden på Github</a> · <a href="/design">Se designguiden</a>
+    commits_on:
+      en: Commits on %{date}
+      de: Commits am %{date}
+      es: Commits del %{date}
+      fr: Commits du %{date}
+      pt-PT: Commits em %{date}
+      sv: Commits den %{date}
+    no_commits:
+      en: No commits found
+      de: Keine Commits gefunden
+      es: No se han encontrado commits
+      fr: Aucun commit trouvé
+      pt-PT: Nenhum commit encontrado
+      sv: Inga commits hittades

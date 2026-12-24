@@ -1,0 +1,23 @@
+emails:
+  message:
+    sent_html:
+      en: "<strong>%{name}</strong> sent you a message via Dandelion."
+      de: "<strong>%{name}</strong> hat Ihnen über Dandelion eine Nachricht gesendet."
+      es: "<strong>%{name}</strong> te ha enviado un mensaje a través de Dandelion."
+      fr: "<strong>%{name}</strong> vous a envoyé un message via Dandelion."
+      pt-PT: "<strong>%{name}</strong> enviou-lhe uma mensagem através do Dandelion."
+      sv: "<strong>%{name}</strong> skickade ett meddelande till dig via Dandelion."
+    view_history:
+      en: View message history
+      de: Nachrichtenverlauf ansehen
+      es: Ver historial de mensajes
+      fr: Voir l'historique des messages
+      pt-PT: Ver histórico de mensagens
+      sv: Visa meddelandehistorik
+    opt_out:
+      en: Opt out of email notifications of messages
+      de: E-Mail-Benachrichtigungen über Nachrichten abbestellen
+      es: Dejar de recibir notificaciones de mensajes por correo
+      fr: Ne plus recevoir de notifications par e-mail pour les messages
+      pt-PT: Deixar de receber notificações de mensagens por email
+      sv: Avsluta e-postnotiser om meddelanden

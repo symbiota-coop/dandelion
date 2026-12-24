@@ -1,7 +1,0 @@
-fr:
-  rotas:
-    _rota_rslot_role:
-      reopen: "Non nécessaire : cliquez pour rouvrir"
-      not_needed: Non nécessaire
-      sign_up: S'inscrire
-      mark_not_needed: Marquer comme non nécessaire

@@ -1,9 +1,0 @@
-sv:
-  events:
-    orders:
-      search_orders: Sök beställningar
-      complete: Slutförda
-      incomplete: Ej slutförda
-      discounted: Med rabatt
-      deleted: Borttagna
-      create_a_ticket: Skapa en biljett

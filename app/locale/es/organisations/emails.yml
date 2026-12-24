@@ -1,6 +1,0 @@
-es:
-  organisations:
-    emails:
-      link_mailgun_html: <a href="/o/%{slug}/edit#tab-mailgun">Vincula una cuenta de Mailgun</a> para activar los emails de bienvenida.
-      welcome_followers: Bienvenida para seguidores
-      welcome_monthly: Bienvenida para donantes mensuales

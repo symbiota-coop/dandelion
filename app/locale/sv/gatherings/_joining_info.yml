@@ -1,5 +1,0 @@
-sv:
-  gatherings:
-    _joining_info:
-      join_html: Icke-medlemmar kan gå med via <a href="%{url}">%{url}</a>
-      apply_html: Icke-medlemmar kan ansöka via <a href="%{url}">%{url}</a>

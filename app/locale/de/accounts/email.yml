@@ -1,9 +1,0 @@
-de:
-  accounts:
-    email:
-      email_confirmed_html: Ihre E-Mail-Adresse ist <strong>%{email}</strong> und bestätigt.
-      email_unconfirmed_html: Ihre E-Mail-Adresse ist <strong>%{email}</strong>.
-      not_confirmed_html: 'Sie ist noch nicht bestätigt: <a data-method="post" href="/confirm_email">Bestätigungs-E-Mail erneut senden</a>.'
-      new_email: Neue E-Mail-Adresse
-      confirm_note: Wir senden einen Bestätigungslink an die neue Adresse.
-      change_email: E-Mail-Adresse ändern

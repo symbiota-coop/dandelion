@@ -1,0 +1,23 @@
+mapplications:
+  _mapplication:
+    proposers:
+      en: Proposers
+      de: Vorschlagende
+      es: Proponentes
+      fr: Proposants
+      pt-PT: Proponentes
+      sv: Förslagsställare
+    supporters:
+      en: Supporters
+      de: Unterstützende
+      es: Apoyos
+      fr: Soutiens
+      pt-PT: Apoiantes
+      sv: Stödjare
+    discussion:
+      en: Discussion (visible only to members)
+      de: Diskussion (nur für Mitglieder sichtbar)
+      es: Debate (visible solo para miembros)
+      fr: Discussion (visible uniquement par les membres)
+      pt-PT: Discussão (visível apenas para membros)
+      sv: Diskussion (syns bara för medlemmar)

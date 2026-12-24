@@ -1,5 +1,0 @@
-fr:
-  purchase:
-    _started:
-      recording: Accéder à l'enregistrement de cet événement qui a commencé le %{date} 🍿
-      started_ago: Cet événement a commencé il y a %{time}

@@ -111,7 +111,11 @@ module EventValidation
 
       errors.add(:revenue_sharer, I18n.t('models.event_validation.errors.revenue_sharer_cannot_be_set_if_organiser_is')) if revenue_sharer && organiser
       errors.add(:revenue_sharer, I18n.t('models.event_validation.errors.revenue_sharer_or_organiser_must_be_set_for')) if organisation && organisation.require_organiser_or_revenue_sharer && !revenue_sharer && !organiser
-      errors.add(:revenue_sharer, I18n.t('models.event_validation.errors.revenue_sharer_is_not_connected_to_this_organisation')) if revenue_sharer && !revenue_sharer_organisationship
+      # Checked only when the revenue sharer is set: one who disconnects later mustn't stop the event being edited, as
+      # once it has orders they can't be changed either
+      if revenue_sharer && (new_record? || revenue_sharer_id_changed?) && !revenue_sharer_organisationship
+        errors.add(:revenue_sharer, I18n.t('models.event_validation.errors.revenue_sharer_is_not_connected_to_this_organisation'))
+      end
       self.location = 'Online' if location && location.downcase == 'online'
       errors.add(:revenue_share_to_revenue_sharer, I18n.t('models.event_validation.errors.revenue_share_to_revenue_sharer_must_be_between_0_and_100')) if revenue_share_to_revenue_sharer && (revenue_share_to_revenue_sharer.negative? || revenue_share_to_revenue_sharer > 100)
       # With direct charges the charge is on the revenue sharer's own account, so Stripe takes its fee from them

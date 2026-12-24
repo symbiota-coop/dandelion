@@ -1,0 +1,51 @@
+root:
+  _nav_profile:
+    view_profile:
+      en: View profile
+      de: Profil ansehen
+      es: Ver perfil
+      fr: Voir le profil
+      pt-PT: Ver perfil
+      sv: Visa profil
+    edit_profile:
+      en: Edit profile
+      de: Profil bearbeiten
+      es: Editar perfil
+      fr: Modifier le profil
+      pt-PT: Editar perfil
+      sv: Redigera profil
+    facilitator_feedback:
+      en: Facilitator feedback
+      de: Facilitator-Feedback
+      es: Opiniones de facilitador
+      fr: Avis sur les animateurs
+      pt-PT: Feedback de facilitadores
+      sv: Facilitatorfeedback
+    referrals:
+      en: Referrals
+      de: Empfehlungen
+      es: Recomendaciones
+      fr: Parrainages
+      pt-PT: Recomendações
+      sv: Värvningar
+    subscriptions:
+      en: Subscriptions
+      de: Abonnements
+      es: Suscripciones
+      fr: Abonnements
+      pt-PT: Subscrições
+      sv: Prenumerationer
+    monthly_contribution:
+      en: Monthly contribution
+      de: Monatlicher Beitrag
+      es: Contribución mensual
+      fr: Contribution mensuelle
+      pt-PT: Contribuição mensal
+      sv: Månatligt bidrag
+    sign_out:
+      en: Sign out
+      de: Abmelden
+      es: Cerrar sesión
+      fr: Se déconnecter
+      pt-PT: Terminar sessão
+      sv: Logga ut

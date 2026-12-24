@@ -1,0 +1,30 @@
+events:
+  _add_to_calendar:
+    add_to_google_calendar:
+      en: Add to Google Calendar
+      de: Zu Google Kalender hinzufügen
+      es: Añadir a Google Calendar
+      fr: Ajouter à Google Agenda
+      pt-PT: Adicionar ao Google Calendar
+      sv: Lägg till i Google Kalender
+    google:
+      en: Google
+      de: Google
+      es: Google
+      fr: Google
+      pt-PT: Google
+      sv: Google
+    add_as_ics:
+      en: Add as ICS
+      de: Als ICS hinzufügen
+      es: Añadir como ICS
+      fr: Ajouter au format ICS
+      pt-PT: Adicionar como ICS
+      sv: Lägg till som ICS
+    ics:
+      en: ICS
+      de: ICS
+      es: ICS
+      fr: ICS
+      pt-PT: ICS
+      sv: ICS

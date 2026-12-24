@@ -10,13 +10,15 @@ module MaxMinder
     request = Net::HTTP::Get.new(uri)
     request.basic_auth(ENV['MAX_MIND_USER_ID'], ENV['MAX_MIND_LICENSE_KEY'])
 
-    response = Net::HTTP.start(uri.hostname, uri.port, use_ssl: true) do |http|
+    response = Net::HTTP.start(uri.hostname, uri.port, use_ssl: true, open_timeout: 10, read_timeout: 60) do |http|
       http.request(request)
     end
 
     location = response['location']
     redirect_uri = URI.parse(location)
-    redirect_response = Net::HTTP.get_response(redirect_uri)
+    redirect_response = Net::HTTP.start(redirect_uri.hostname, redirect_uri.port, use_ssl: true, open_timeout: 10, read_timeout: 60) do |http|
+      http.request(Net::HTTP::Get.new(redirect_uri))
+    end
 
     File.write('geolite2-city.tar.gz', redirect_response.body)
     `tar -xzf geolite2-city.tar.gz`

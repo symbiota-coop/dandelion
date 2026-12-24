@@ -26,7 +26,7 @@ module RuboCop
       #   I18n.l(event.start_time, format: '%b')
       #   event.start_time.strftime('%Y-%m-%d')
       class UntranslatedString < Base
-        MSG = 'Move this text to app/locale/en and show it with `t(...)` (`I18n.t` outside views) (AGENTS.md, Translation).'
+        MSG = 'Move this text to app/locale, in every language, and show it with `t(...)` (`I18n.t` outside views) (AGENTS.md, Translation).'
         NAMES_MSG = "strftime's month and day names are English: use `I18n.l(time, format: '...')` (AGENTS.md, Translation)."
 
         # Options whose text people read or hear

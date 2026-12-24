@@ -1,5 +1,0 @@
-sv:
-  options:
-    build:
-      return_to: alternativ
-      create: Skapa ett alternativ

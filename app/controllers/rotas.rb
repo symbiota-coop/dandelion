@@ -107,8 +107,13 @@ Dandelion::App.controller do
     rslot_id = shift_params.delete(:rslot_id)
     role = (@rota.roles.find(role_id) if role_id) || not_found
     rslot = (@rota.rslots.find(rslot_id) if rslot_id) || not_found
-    @rota.shifts.create(mass_assigning(shift_params, Shift).merge(role: role, rslot: rslot))
-    redirect "/g/#{params[:slug]}/rotas/#{params[:id]}"
+    @shift = @rota.shifts.build(mass_assigning(shift_params, Shift).merge(role: role, rslot: rslot))
+    if @shift.save
+      redirect "/g/#{params[:slug]}/rotas/#{params[:id]}"
+    else
+      flash.now[:error] = @shift.errors.full_messages.to_sentence
+      erb :'rotas/create_shift'
+    end
   end
 
   post '/g/:slug/roles/order' do
@@ -128,7 +133,8 @@ Dandelion::App.controller do
     @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @rota = @gathering.rotas.find(params[:rota_id]) || not_found
-    Role.create(name: params[:name], rota: @rota)
+    role = Role.new(name: params[:name], rota: @rota)
+    halt 422, role.errors.full_messages.to_sentence unless role.save
     200
   end
 
@@ -179,7 +185,8 @@ Dandelion::App.controller do
     @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @rota = @gathering.rotas.find(params[:rota_id]) || not_found
-    Rslot.create(name: params[:name], rota: @rota)
+    rslot = Rslot.new(name: params[:name], rota: @rota)
+    halt 422, rslot.errors.full_messages.to_sentence unless rslot.save
     200
   end
 
@@ -220,7 +227,7 @@ Dandelion::App.controller do
     role = (@rota.roles.find(params[:role_id]) if params[:role_id]) || not_found
     rslot = (@rota.rslots.find(params[:rslot_id]) if params[:rslot_id]) || not_found
     # Only admins mark a slot as not needed (a shift with no one on it), as only they can clear it again
-    Shift.create(account: (params[:na] && gathering_admin? ? nil : current_account), rota: @rota, rslot: rslot, role: role)
+    Shift.create(account: (params[:na] && gathering_admin? ? nil : current_account), rota: @rota, rslot: rslot, role: role) # rubocop:disable Dandelion/UncheckedSave -- the rota reloads, showing who has the slot
     200
   end
 

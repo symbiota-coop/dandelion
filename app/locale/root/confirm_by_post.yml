@@ -1,0 +1,9 @@
+root:
+  confirm_by_post:
+    cancel:
+      en: Cancel
+      de: Abbrechen
+      es: Cancelar
+      fr: Annuler
+      pt-PT: Cancelar
+      sv: Avbryt

@@ -38,7 +38,7 @@ Dandelion::App.controller do
     when :csv
       @orders.generate_csv(account: current_account, event: @event)
     when :pdf
-      @orders = @orders.sort_by { |order| order.account.try(:name) || '' }
+      @orders = @orders.sort_by { |order| order.account&.name || '' }
       Prawn::Document.new do |pdf|
         pdf.font "#{Padrino.root}/app/assets/fonts/PlusJakartaSans/ttf/PlusJakartaSans-Regular.ttf"
         pdf.font_size 10
@@ -82,7 +82,7 @@ Dandelion::App.controller do
             ticket.account && ticket_email_viewer?(ticket) ? ticket.account.email : '',
             ticket.name,
             ticket_email_viewer?(ticket) ? ticket.email : '',
-            ticket.ticket_type.try(:name),
+            ticket.ticket_type&.name,
             ticket.discounted_price,
             ticket.currency,
             ticket.created_at.to_fs(:db_local),
@@ -102,7 +102,7 @@ Dandelion::App.controller do
                 ticket.account && ticket_email_viewer?(ticket) ? ticket.account.email : '',
                 (I18n.transliterate(ticket.name) if ticket.name),
                 ticket_email_viewer?(ticket) ? ticket.email : '',
-                ticket.ticket_type.try(:name),
+                ticket.ticket_type&.name,
                 ticket.discounted_price,
                 ticket.currency,
                 ticket.created_at.to_fs(:db_local),
@@ -196,6 +196,15 @@ Dandelion::App.controller do
     @event = event_from_params
     event_admins_only!
     (@event.tickets.deleted.find(params[:ticket_id]) || not_found).restore
+    redirect back
+  end
+
+  # The host can stop a ticketholder getting the feedback email sent to all attendees, e.g. if they're ill and won't come
+  post '/e/:slug/tickets/:ticket_id/skip_feedback_request' do
+    @event = event_from_params
+    event_admins_only!
+    ticket = @event.tickets.find(params[:ticket_id]) || not_found
+    ticket.set(skip_feedback_request: params[:skip] == '1')
     redirect back
   end
 

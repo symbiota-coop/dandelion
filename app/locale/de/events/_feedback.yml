@@ -1,5 +1,0 @@
-de:
-  events:
-    _feedback:
-      events_of: Feedback zu Veranstaltungen von %{name}
-      facilitator_events: Feedback zu den Veranstaltungen von %{name}

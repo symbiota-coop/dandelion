@@ -1,0 +1,9 @@
+timetables:
+  tactivity_build:
+    return_to:
+      en: timetable
+      de: Programm
+      es: programa
+      fr: programme
+      pt-PT: horário
+      sv: schema

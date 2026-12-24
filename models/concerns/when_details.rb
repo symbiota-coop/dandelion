@@ -4,14 +4,22 @@ module WhenDetails
   extend ActiveSupport::Concern
 
   def when_details(zone, with_zone: true)
+    when_details_parts(zone, with_zone: with_zone)&.join(', ')
+  end
+
+  # when_details as its start date and the rest (times, and an end date), for pages and emails that show the date on
+  # a line of its own. Split here rather than from the text, as a date can have a comma in it (German's "Di, 17. Feb.
+  # 2027")
+  def when_details_parts(zone, with_zone: true)
     return unless start_time && end_time
 
     start_time, end_time, zone_label = zoned_times(zone)
-    if start_time.to_date == end_time.to_date
-      "#{start_time.to_date}, #{start_time.to_fs(:no_double_zeros)} – #{end_time.to_fs(:no_double_zeros)} #{zone_label if with_zone}"
-    else
-      "#{start_time.to_date}, #{start_time.to_fs(:no_double_zeros)} – #{end_time.to_date}, #{end_time.to_fs(:no_double_zeros)} #{zone_label if with_zone}"
-    end
+    times = if start_time.to_date == end_time.to_date
+              "#{start_time.to_fs(:no_double_zeros)} – #{end_time.to_fs(:no_double_zeros)}"
+            else
+              "#{start_time.to_fs(:no_double_zeros)} – #{end_time.to_date}, #{end_time.to_fs(:no_double_zeros)}"
+            end
+    [start_time.to_date.to_s, with_zone ? "#{times} #{zone_label}" : times]
   end
 
   def concise_when_details(zone, with_zone: false)

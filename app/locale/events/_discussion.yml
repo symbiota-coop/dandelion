@@ -1,0 +1,16 @@
+events:
+  _discussion:
+    title:
+      en: Discussion
+      de: Diskussion
+      es: Debate
+      fr: Discussion
+      pt-PT: Debate
+      sv: Diskussion
+    subtitle:
+      en: Only attendees and facilitators can see this
+      de: Nur Teilnehmende und Facilitators können dies sehen
+      es: Solo lo pueden ver las personas asistentes y los facilitadores
+      fr: Visible uniquement par les participants et les animateurs
+      pt-PT: Apenas os participantes e os facilitadores podem ver isto
+      sv: Bara deltagare och facilitatorer kan se detta

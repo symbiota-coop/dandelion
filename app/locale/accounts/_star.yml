@@ -1,0 +1,16 @@
+accounts:
+  _star:
+    star:
+      en: Star
+      de: Markieren
+      es: Marcar con estrella
+      fr: Ajouter aux favoris
+      pt-PT: Favoritar
+      sv: Stjärnmärk
+    starred:
+      en: Starred
+      de: Markiert
+      es: Marcado con estrella
+      fr: Favori
+      pt-PT: Favorito
+      sv: Stjärnmärkt

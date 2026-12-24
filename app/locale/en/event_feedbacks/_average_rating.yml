@@ -1,9 +1,0 @@
-en:
-  event_feedbacks:
-    _average_rating:
-      from_ratings:
-        one: from %{count} rating
-        other: from %{count} ratings
-      across_events:
-        one: across %{count} event
-        other: across %{count} events

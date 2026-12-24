@@ -1,9 +1,0 @@
-sv:
-  mapplications:
-    _mapplication_row:
-      accepted: Godkänd!
-      paused_by: Pausad av %{name}
-      accept: Godkänn
-      unpause: Återuppta
-      pause: Pausa
-      confirm_delete: Är du säker på att du vill ta bort den här ansökan?

@@ -1,5 +1,0 @@
-en:
-  emails:
-    refund_failed_order:
-      tried_html: "We tried to refund the order of %{name} (<a href=\"mailto:%{email}\">%{email}</a>) for the event <a href=\"%{url}\">%{event}</a> via %{provider}, but we received an error:"
-      retry: You can attempt the refund again via your %{provider} dashboard.

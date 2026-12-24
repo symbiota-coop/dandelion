@@ -1,0 +1,37 @@
+purchase:
+  _terms_and_conditions:
+    title:
+      en: Terms and conditions
+      de: Allgemeine Geschäftsbedingungen
+      es: Términos y condiciones
+      fr: Conditions générales
+      pt-PT: Termos e condições
+      sv: Villkor
+    agree:
+      en: I agree to the terms and conditions
+      de: Ich stimme den Allgemeinen Geschäftsbedingungen zu
+      es: Acepto los términos y condiciones
+      fr: J'accepte les conditions générales
+      pt-PT: Aceito os termos e condições
+      sv: Jag godkänner villkoren
+    by_proceeding_html:
+      en: "By proceeding you also agree to Dandelion's <a target=\"_blank\" href=\"/terms\">terms and conditions</a> and understand this event is organised by %{responsible}, who takes financial and legal responsibility for the event."
+      de: "Indem Sie fortfahren, stimmen Sie auch den <a target=\"_blank\" href=\"/terms\">Allgemeinen Geschäftsbedingungen</a> von Dandelion zu und erkennen an, dass diese Veranstaltung von %{responsible} organisiert wird, das bzw. der die finanzielle und rechtliche Verantwortung für die Veranstaltung übernimmt."
+      es: "Al continuar, también aceptas los <a target=\"_blank\" href=\"/terms\">términos y condiciones</a> de Dandelion y entiendes que este evento lo organiza %{responsible}, que asume la responsabilidad financiera y legal del evento."
+      fr: "En poursuivant, vous acceptez également les <a target=\"_blank\" href=\"/terms\">conditions générales</a> de Dandelion et reconnaissez que cet événement est organisé par %{responsible}, qui en assume la responsabilité financière et juridique."
+      pt-PT: "Ao prosseguir, aceita também os <a target=\"_blank\" href=\"/terms\">termos e condições</a> da Dandelion e compreende que este evento é organizado por %{responsible}, que assume a responsabilidade financeira e legal pelo evento."
+      sv: "Genom att fortsätta godkänner du också Dandelions <a target=\"_blank\" href=\"/terms\">villkor</a> och förstår att det här evenemanget arrangeras av %{responsible}, som tar det ekonomiska och juridiska ansvaret för evenemanget."
+    by_proceeding_with_url_html:
+      en: "By proceeding you agree to the terms and conditions of <a target=\"_blank\" href=\"/terms\">Dandelion</a> and <a href=\"%{url}\" target=\"_blank\">%{organisation}</a> and understand this event is organised by %{responsible}, who takes financial and legal responsibility for the event."
+      de: "Indem Sie fortfahren, stimmen Sie den Allgemeinen Geschäftsbedingungen von <a target=\"_blank\" href=\"/terms\">Dandelion</a> und <a href=\"%{url}\" target=\"_blank\">%{organisation}</a> zu und erkennen an, dass diese Veranstaltung von %{responsible} organisiert wird, das bzw. der die finanzielle und rechtliche Verantwortung für die Veranstaltung übernimmt."
+      es: "Al continuar, aceptas los términos y condiciones de <a target=\"_blank\" href=\"/terms\">Dandelion</a> y de <a href=\"%{url}\" target=\"_blank\">%{organisation}</a> y entiendes que este evento lo organiza %{responsible}, que asume la responsabilidad financiera y legal del evento."
+      fr: "En poursuivant, vous acceptez les conditions générales de <a target=\"_blank\" href=\"/terms\">Dandelion</a> et de <a href=\"%{url}\" target=\"_blank\">%{organisation}</a> et reconnaissez que cet événement est organisé par %{responsible}, qui en assume la responsabilité financière et juridique."
+      pt-PT: "Ao prosseguir, aceita os termos e condições da <a target=\"_blank\" href=\"/terms\">Dandelion</a> e de <a href=\"%{url}\" target=\"_blank\">%{organisation}</a> e compreende que este evento é organizado por %{responsible}, que assume a responsabilidade financeira e legal pelo evento."
+      sv: "Genom att fortsätta godkänner du villkoren för <a target=\"_blank\" href=\"/terms\">Dandelion</a> och <a href=\"%{url}\" target=\"_blank\">%{organisation}</a> och förstår att det här evenemanget arrangeras av %{responsible}, som tar det ekonomiska och juridiska ansvaret för evenemanget."
+    by_proceeding_default_html:
+      en: "By proceeding you agree to Dandelion's <a target=\"_blank\" href=\"/terms\">terms and conditions</a> and understand this event is organised by %{responsible}, who takes financial and legal responsibility for the event."
+      de: "Indem Sie fortfahren, stimmen Sie den <a target=\"_blank\" href=\"/terms\">Allgemeinen Geschäftsbedingungen</a> von Dandelion zu und erkennen an, dass diese Veranstaltung von %{responsible} organisiert wird, das bzw. der die finanzielle und rechtliche Verantwortung für die Veranstaltung übernimmt."
+      es: "Al continuar, aceptas los <a target=\"_blank\" href=\"/terms\">términos y condiciones</a> de Dandelion y entiendes que este evento lo organiza %{responsible}, que asume la responsabilidad financiera y legal del evento."
+      fr: "En poursuivant, vous acceptez les <a target=\"_blank\" href=\"/terms\">conditions générales</a> de Dandelion et reconnaissez que cet événement est organisé par %{responsible}, qui en assume la responsabilité financière et juridique."
+      pt-PT: "Ao prosseguir, aceita os <a target=\"_blank\" href=\"/terms\">termos e condições</a> da Dandelion e compreende que este evento é organizado por %{responsible}, que assume a responsabilidade financeira e legal pelo evento."
+      sv: "Genom att fortsätta godkänner du Dandelions <a target=\"_blank\" href=\"/terms\">villkor</a> och förstår att det här evenemanget arrangeras av %{responsible}, som tar det ekonomiska och juridiska ansvaret för evenemanget."

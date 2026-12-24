@@ -1,0 +1,16 @@
+recommendations:
+  _nav:
+    events:
+      en: Recommended events
+      de: Empfohlene Veranstaltungen
+      es: Eventos recomendados
+      fr: Événements recommandés
+      pt-PT: Eventos recomendados
+      sv: Rekommenderade evenemang
+    people:
+      en: Recommended people
+      de: Empfohlene Personen
+      es: Personas recomendadas
+      fr: Personnes recommandées
+      pt-PT: Pessoas recomendadas
+      sv: Rekommenderade personer

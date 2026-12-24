@@ -1,6 +1,0 @@
-es:
-  emails:
-    sign_in_code:
-      requested: "Alguien (esperamos que tú) ha solicitado un código para iniciar sesión en Dandelion:"
-      best_wishes: Un saludo,
-      signature: El equipo de Dandelion

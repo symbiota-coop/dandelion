@@ -1,4 +1,0 @@
-de:
-  event_feedbacks:
-    _stars:
-      out_of_5: "%{rating} von 5"

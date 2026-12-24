@@ -1,7 +1,0 @@
-de:
-  event_stats_row:
-    _buttons:
-      edit_event: Veranstaltung bearbeiten
-      copy_linked_image: Verlinktes Bild kopieren
-      image_copied: "Verlinktes Bild kopiert"
-      image_not_copied: "Das verlinkte Bild konnte nicht kopiert werden"

@@ -1,0 +1,30 @@
+gatherings:
+  copy:
+    lead:
+      en: Copy the timetables, rotas and options from one gathering to another.
+      de: Kopieren Sie die Programme, Dienstpläne und Optionen von einer Zusammenkunft in eine andere.
+      es: Copia los programas, cuadrantes y opciones de un encuentro a otro.
+      fr: Copiez les programmes, plannings et options d'un rassemblement vers un autre.
+      pt-PT: Copie os horários, escalas e opções de um encontro para outro.
+      sv: Kopiera scheman och alternativ från en sammankomst till en annan.
+    select:
+      en: "Select the gathering you would like to copy to:"
+      de: "Wählen Sie die Zusammenkunft aus, in die Sie kopieren möchten:"
+      es: "Selecciona el encuentro al que quieres copiarlos:"
+      fr: "Sélectionnez le rassemblement vers lequel copier :"
+      pt-PT: "Selecione o encontro para o qual quer copiar:"
+      sv: "Välj sammankomsten du vill kopiera till:"
+    gathering:
+      en: Gathering
+      de: Zusammenkunft
+      es: Encuentro
+      fr: Rassemblement
+      pt-PT: Encontro
+      sv: Sammankomst
+    copy:
+      en: Copy
+      de: Kopieren
+      es: Copiar
+      fr: Copier
+      pt-PT: Copiar
+      sv: Kopiera

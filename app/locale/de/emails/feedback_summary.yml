@@ -1,7 +1,0 @@
-de:
-  emails:
-    feedback_summary:
-      intro: "Es gibt eine neue KI-generierte Zusammenfassung des Feedbacks zu den Veranstaltungen, die Sie als Facilitator geleitet haben:"
-      visible_html: 'Sie ist auf Ihrer <a href="%{profile_url}">Profilseite</a> und im <a href="%{directory_url}">Facilitator-Verzeichnis</a> sichtbar. Über die Links auf Ihrer Profilseite können Sie sie aktualisieren oder entfernen.'
-      questions: Wenn Sie Fragen haben, antworten Sie einfach auf diese E-Mail.
-      best_wishes_html: Beste Grüße,<br> Dandelion

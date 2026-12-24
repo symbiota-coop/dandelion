@@ -1,0 +1,93 @@
+pmails:
+  _to:
+    everyone:
+      en: Everyone in %{name}
+      de: Alle in %{name}
+      es: Todas las personas de %{name}
+      fr: Tous les membres de %{name}
+      pt-PT: Todos em %{name}
+      sv: Alla i %{name}
+    monthly_donors:
+      en: Monthly donors
+      de: Monatliche Spendende
+      es: Donantes mensuales
+      fr: Donateurs mensuels
+      pt-PT: Doadores mensais
+      sv: Månatliga givare
+    not_monthly_donors:
+      en: People who aren't monthly donors
+      de: Personen, die keine monatlichen Spendenden sind
+      es: Personas que no son donantes mensuales
+      fr: Personnes qui ne font pas de don mensuel
+      pt-PT: Pessoas que não são doadores mensais
+      sv: Personer som inte är månatliga givare
+    activity_html:
+      en: 'Activity: <a href="%{path}">%{name}</a>'
+      de: 'Aktivität: <a href="%{path}">%{name}</a>'
+      es: 'Actividad: <a href="%{path}">%{name}</a>'
+      fr: 'Activité : <a href="%{path}">%{name}</a>'
+      pt-PT: 'Atividade: <a href="%{path}">%{name}</a>'
+      sv: 'Aktivitet: <a href="%{path}">%{name}</a>'
+    activity_tag:
+      en: An activity tag (no longer available)
+      de: Ein Aktivitäts-Tag (nicht mehr verfügbar)
+      es: Una etiqueta de actividad (ya no disponible)
+      fr: Une étiquette d'activité (n'existe plus)
+      pt-PT: Uma etiqueta de atividade (já não disponível)
+      sv: En aktivitetstagg (finns inte längre)
+    local_group_html:
+      en: 'Local group: <a href="%{path}">%{name}</a>'
+      de: 'Lokalgruppe: <a href="%{path}">%{name}</a>'
+      es: 'Grupo local: <a href="%{path}">%{name}</a>'
+      fr: 'Groupe local : <a href="%{path}">%{name}</a>'
+      pt-PT: 'Grupo local: <a href="%{path}">%{name}</a>'
+      sv: 'Lokalgrupp: <a href="%{path}">%{name}</a>'
+    ticket_group_html:
+      en: 'Ticket group %{group} for <a href="%{path}">%{name}</a>'
+      de: 'Ticketgruppe %{group} für <a href="%{path}">%{name}</a>'
+      es: 'Grupo de entradas %{group} de <a href="%{path}">%{name}</a>'
+      fr: 'Groupe de billets %{group} pour <a href="%{path}">%{name}</a>'
+      pt-PT: 'Grupo de bilhetes %{group} para <a href="%{path}">%{name}</a>'
+      sv: 'Biljettgrupp %{group} för <a href="%{path}">%{name}</a>'
+    deleted_group:
+      en: "[deleted group]"
+      de: "[gelöschte Gruppe]"
+      es: "[grupo eliminado]"
+      fr: "[groupe supprimé]"
+      pt-PT: "[grupo eliminado]"
+      sv: "[borttagen grupp]"
+    ticket_type_waitlist_html:
+      en: 'Ticket type waitlist %{ticket_type} for <a href="%{path}">%{name}</a>'
+      de: 'Tickettyp-Warteliste %{ticket_type} für <a href="%{path}">%{name}</a>'
+      es: 'Lista de espera del tipo de entrada %{ticket_type} de <a href="%{path}">%{name}</a>'
+      fr: 'Liste d''attente du type de billet %{ticket_type} pour <a href="%{path}">%{name}</a>'
+      pt-PT: 'Lista de espera do tipo de bilhete %{ticket_type} para <a href="%{path}">%{name}</a>'
+      sv: 'Väntelista för biljettyp %{ticket_type} för <a href="%{path}">%{name}</a>'
+    deleted_ticket_type:
+      en: "[deleted ticket type]"
+      de: "[gelöschter Tickettyp]"
+      es: "[tipo de entrada eliminado]"
+      fr: "[type de billet supprimé]"
+      pt-PT: "[tipo de bilhete eliminado]"
+      sv: "[borttagen biljettyp]"
+    all_ticket_type_waitlists_html:
+      en: 'Ticket type waitlists: <a href="%{path}">%{name}</a>'
+      de: 'Tickettyp-Wartelisten: <a href="%{path}">%{name}</a>'
+      es: 'Listas de espera de tipos de entrada: <a href="%{path}">%{name}</a>'
+      fr: 'Listes d''attente des types de billets : <a href="%{path}">%{name}</a>'
+      pt-PT: 'Listas de espera de tipos de bilhete: <a href="%{path}">%{name}</a>'
+      sv: 'Väntelistor för biljettyper: <a href="%{path}">%{name}</a>'
+    waitlist_html:
+      en: 'Waitlist: <a href="%{path}">%{name}</a>'
+      de: 'Warteliste: <a href="%{path}">%{name}</a>'
+      es: 'Lista de espera: <a href="%{path}">%{name}</a>'
+      fr: 'Liste d''attente : <a href="%{path}">%{name}</a>'
+      pt-PT: 'Lista de espera: <a href="%{path}">%{name}</a>'
+      sv: 'Väntelista: <a href="%{path}">%{name}</a>'
+    event_html:
+      en: 'Event: <a href="%{path}">%{name}</a>'
+      de: 'Veranstaltung: <a href="%{path}">%{name}</a>'
+      es: 'Evento: <a href="%{path}">%{name}</a>'
+      fr: 'Événement : <a href="%{path}">%{name}</a>'
+      pt-PT: 'Evento: <a href="%{path}">%{name}</a>'
+      sv: 'Evenemang: <a href="%{path}">%{name}</a>'

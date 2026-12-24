@@ -1,6 +1,0 @@
-es:
-  locations:
-    _header:
-      check_out:
-        one: Descubre %{count} próximo evento cerca de %{query} en Dandelion
-        other: Descubre %{count} próximos eventos cerca de %{query} en Dandelion

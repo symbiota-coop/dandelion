@@ -1,0 +1,16 @@
+stats:
+  feedback:
+    search_feedback:
+      en: Search feedback
+      de: Feedback suchen
+      es: Buscar opiniones
+      fr: Rechercher des avis
+      pt-PT: Pesquisar feedback
+      sv: Sök feedback
+    hide_5_stars:
+      en: Hide 5 stars
+      de: 5 Sterne ausblenden
+      es: Ocultar 5 estrellas
+      fr: Masquer les 5 étoiles
+      pt-PT: Ocultar 5 estrelas
+      sv: Dölj 5 stjärnor

@@ -1,0 +1,9 @@
+events:
+  _ticketholder_email:
+    email:
+      en: Email
+      de: E-Mail
+      es: Email
+      fr: E-mail
+      pt-PT: Email
+      sv: E-postadress

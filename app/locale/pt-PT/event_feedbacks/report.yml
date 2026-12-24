@@ -1,7 +1,0 @@
-pt-PT:
-  event_feedbacks:
-    report:
-      download_html: <a target="_blank" href="/event_feedbacks/feedback.txt">Transfira o feedback do seu evento como ficheiro Markdown</a> (para colar na sua IA preferida)
-      areas_for_improvement: Possíveis áreas a melhorar
-      ai_generated: Gerado por IA ✨
-      no_feedback: Não recebeu qualquer feedback no último ano.

@@ -1,9 +1,0 @@
-pt-PT:
-  accounts:
-    requested_sign_in_code:
-      title: Iniciar sessão
-      sent_to_html: Foi enviado um código de início de sessão para %{email}. Verifique a sua aplicação de email e cole o código abaixo ✨
-      your_email_address: o seu endereço de email
-      no_code_html: (Se não receber um código no prazo de 2 minutos, envie um email para <a href="mailto:%{email}">%{email}</a>.)
-      code: Código
-      submit: Submeter

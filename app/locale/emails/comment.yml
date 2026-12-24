@@ -1,0 +1,51 @@
+emails:
+  comment:
+    reply_above:
+      en: Reply above this line
+      de: Oberhalb dieser Zeile antworten
+      es: Responde por encima de esta línea
+      fr: Répondez au-dessus de cette ligne
+      pt-PT: Responda acima desta linha
+      sv: Svara ovanför den här raden
+    attached_image:
+      en: Attached image
+      de: Angehängtes Bild
+      es: Imagen adjunta
+      fr: Image jointe
+      pt-PT: Imagem anexada
+      sv: Bifogad bild
+    wrote:
+      en: "On %{date}, %{name} wrote:"
+      de: "Am %{date} schrieb %{name}:"
+      es: "El %{date}, %{name} escribió:"
+      fr: "Le %{date}, %{name} a écrit :"
+      pt-PT: "Em %{date}, %{name} escreveu:"
+      sv: "Den %{date} skrev %{name}:"
+    continue_html:
+      en: To continue the conversation, <a href="%{url}">view the post</a> or reply to this email.
+      de: Um die Unterhaltung fortzusetzen, <a href="%{url}">sehen Sie sich den Beitrag an</a> oder antworten Sie auf diese E-Mail.
+      es: Para continuar la conversación, <a href="%{url}">consulta la publicación</a> o responde a este email.
+      fr: Pour poursuivre la conversation, <a href="%{url}">consultez la publication</a> ou répondez à cet e-mail.
+      pt-PT: Para continuar a conversa, <a href="%{url}">veja a publicação</a> ou responda a este email.
+      sv: För att fortsätta samtalet kan du <a href="%{url}">visa inlägget</a> eller svara på det här mejlet.
+    unsubscribe_post:
+      en: Unsubscribe from this post
+      de: Diesen Beitrag abbestellen
+      es: Darte de baja de esta publicación
+      fr: Se désabonner de cette publication
+      pt-PT: Cancelar a subscrição desta publicação
+      sv: Avsluta prenumerationen på det här inlägget
+    unsubscribe_team:
+      en: Unsubscribe from this team
+      de: Dieses Team abbestellen
+      es: Darte de baja de este equipo
+      fr: Se désabonner de cette équipe
+      pt-PT: Cancelar a subscrição desta equipa
+      sv: Avsluta prenumerationen på det här teamet
+    unsubscribe_gathering:
+      en: Unsubscribe from this gathering
+      de: Diese Zusammenkunft abbestellen
+      es: Darte de baja de este encuentro
+      fr: Se désabonner de ce rassemblement
+      pt-PT: Cancelar a subscrição deste encontro
+      sv: Avsluta prenumerationen på den här sammankomsten

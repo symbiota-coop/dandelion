@@ -1,0 +1,9 @@
+mapplications:
+  _mapplication_modal:
+    title_html:
+      en: "%{link}'s application to %{gathering}"
+      de: "Bewerbung von %{link} für %{gathering}"
+      es: "Solicitud de %{link} para %{gathering}"
+      fr: "Candidature de %{link} à %{gathering}"
+      pt-PT: "Candidatura de %{link} a %{gathering}"
+      sv: "%{link}s ansökan till %{gathering}"

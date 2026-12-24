@@ -6,10 +6,10 @@
   window.iFrameResizer = {
     onReady: function () {
       if (window.parentIFrame && window.parentIFrame.sendMessage) {
-        window.parentIFrame.sendMessage('subscribed');
+        window.parentIFrame.sendMessage('subscribed')
       }
     }
-  };
+  }
 </script>
 <%= cdn_tag 'iframe-resizer', 'js/iframeResizer.contentWindow.min.js' %>
 </head>

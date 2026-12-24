@@ -1,0 +1,16 @@
+organisations:
+  _table:
+    website:
+      en: Website
+      de: Website
+      es: Sitio web
+      fr: Site web
+      pt-PT: Website
+      sv: Webbplats
+    admins:
+      en: Admins
+      de: Administratoren
+      es: Administradores
+      fr: Administrateurs
+      pt-PT: Administradores
+      sv: Administratörer

@@ -1,4 +1,0 @@
-sv:
-  events:
-    _blocks:
-      boosted_by_html: Lyft av <a class="text-body-secondary" href="%{path}">%{name}</a>

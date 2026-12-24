@@ -1,0 +1,23 @@
+accounts:
+  confirm_provider:
+    confirm_html:
+      en: Connect the %{provider} account <strong>%{nickname}</strong> to your Dandelion account (%{email})? Anyone who can sign in to that %{provider} account will be able to sign in to your Dandelion account.
+      de: Das %{provider}-Konto <strong>%{nickname}</strong> mit Ihrem Dandelion-Konto (%{email}) verbinden? Jeder, der sich bei diesem %{provider}-Konto anmelden kann, kann sich dann auch bei Ihrem Dandelion-Konto anmelden.
+      es: "¿Quieres conectar la cuenta de %{provider} <strong>%{nickname}</strong> a tu cuenta de Dandelion (%{email})? Cualquiera que pueda iniciar sesión en esa cuenta de %{provider} podrá iniciar sesión en tu cuenta de Dandelion."
+      fr: Relier le compte %{provider} <strong>%{nickname}</strong> à votre compte Dandelion (%{email}) ? Toute personne pouvant se connecter à ce compte %{provider} pourra se connecter à votre compte Dandelion.
+      pt-PT: Ligar a conta %{provider} <strong>%{nickname}</strong> à sua conta Dandelion (%{email})? Qualquer pessoa que consiga iniciar sessão nessa conta %{provider} poderá iniciar sessão na sua conta Dandelion.
+      sv: Koppla %{provider}-kontot <strong>%{nickname}</strong> till ditt Dandelion-konto (%{email})? Den som kan logga in på det %{provider}-kontot kommer att kunna logga in på ditt Dandelion-konto.
+    connect:
+      en: Connect
+      de: Verbinden
+      es: Conectar
+      fr: Relier
+      pt-PT: Ligar
+      sv: Koppla
+    cancel:
+      en: Cancel
+      de: Abbrechen
+      es: Cancelar
+      fr: Annuler
+      pt-PT: Cancelar
+      sv: Avbryt

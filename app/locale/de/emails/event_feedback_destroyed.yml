@@ -1,6 +1,0 @@
-de:
-  emails:
-    event_feedback_destroyed:
-      deleted_html: '<strong>%{name}</strong> hat Feedback zur Veranstaltung <strong><a href="%{url}">%{event}</a></strong> gelöscht:'
-      feedback_from_anonymous: Feedback von Anonym
-      feedback_from_html: Feedback von <a href="%{url}">%{name}</a>

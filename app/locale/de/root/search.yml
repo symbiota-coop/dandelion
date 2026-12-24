@@ -1,9 +1,0 @@
-de:
-  root:
-    search:
-      ai_search_html: KI-Suche für vergangene und künftige Veranstaltungen. <br class="d-sm-none">
-      precise_html: Genaue Suchoptionen ansehen &rarr;
-      people: Personen
-      private_sessions: Einzelsitzungen
-      split_html: Veranstaltungen zu <strong>%{q}</strong>, %{filters}. <br class="d-sm-none">
-      split_all_html: Alle Veranstaltungen %{filters}. <br class="d-sm-none">

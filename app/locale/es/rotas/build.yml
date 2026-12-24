@@ -1,6 +1,0 @@
-es:
-  rotas:
-    build:
-      return_to_shifts: turnos
-      return_to_rota: cuadrante
-      create: Crear un cuadrante

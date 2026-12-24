@@ -1,0 +1,47 @@
+accounts:
+  _info_tags:
+    attended:
+      en:
+        one: Attended %{count} event
+        other: Attended %{count} events
+      de:
+        one: "%{count} Veranstaltung besucht"
+        other: "%{count} Veranstaltungen besucht"
+      es:
+        one: Ha asistido a %{count} evento
+        other: Ha asistido a %{count} eventos
+      fr:
+        one: A participé à %{count} événement
+        other: A participé à %{count} événements
+      pt-PT:
+        one: Participou em %{count} evento
+        other: Participou em %{count} eventos
+      sv:
+        one: Har deltagit i %{count} evenemang
+        other: Har deltagit i %{count} evenemang
+    facilitated:
+      en:
+        one: Facilitated %{count} event
+        other: Facilitated %{count} events
+      de:
+        one: "%{count} Veranstaltung geleitet"
+        other: "%{count} Veranstaltungen geleitet"
+      es:
+        one: Ha facilitado %{count} evento
+        other: Ha facilitado %{count} eventos
+      fr:
+        one: A animé %{count} événement
+        other: A animé %{count} événements
+      pt-PT:
+        one: Facilitou %{count} evento
+        other: Facilitou %{count} eventos
+      sv:
+        one: Har faciliterat %{count} evenemang
+        other: Har faciliterat %{count} evenemang
+    follows_you:
+      en: Follows you
+      de: Folgt Ihnen
+      es: Te sigue
+      fr: Vous suit
+      pt-PT: Segue-o
+      sv: Följer dig

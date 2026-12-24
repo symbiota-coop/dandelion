@@ -54,6 +54,32 @@ module ERBLint
       SHOW = /(?<![\w-])show(?![\w-])/
       BUTTON_SHOW = '`.show` on a `.btn` is Bootstrap\'s open-dropdown state, which fills it in like `.active`: hook scripts on a class of our own (`form-toggle`).'
 
+      # A card's header is a plain .card-header, but for booking and paying, which are green, in these templates
+      CARD_HEADER = /(?<![\w-])card-header(?![\w-])/
+      CARD_HEADER_PRIMARY = /(?<![\w-])(?:text-)?bg-primary(?![\w-])/
+      BOOKING_TEMPLATES = %r{app/views/(?:purchase/\w+|events/(?:event|_sidebar|_success|_waitlist)|gatherings/_owed|design)\.erb\z}
+      CARD_HEADER_GREEN = 'Card headers are a plain `card-header`; `text-bg-primary` is only for booking and paying. If this is, add the template to `BOOKING_TEMPLATES`.'
+
+      # Secondary text is .text-body-secondary: .text-muted is deprecated, and .text-secondary another grey
+      GREY_TEXT = /(?<![\w-])text-(?:muted|secondary)(?![\w-])/
+      GREY_TEXT_USE = 'Secondary text is `text-body-secondary`.'
+      # h5 is the smallest heading we use, a step above body text; h6 is left to user-written descriptions
+      H6 = /<h6\b/
+      H6_CLASS = /(?<![\w-])h6(?![\w-])/
+      H6_USE = 'The smallest heading is h5 (`.h5`); h6 is only for what users write.'
+      # A badge with no colour class has no background, so its white text can't be seen. One with Ruby in its classes, or a
+      # background of its own (a hashed colour), has one, and badge-* classes have a message of their own
+      BADGE = /(?<![\w-])badge(?![\w-])/
+      BADGE_COLOUR = /(?<![\w-])(?:text-bg-|text-primary(?![\w-])|badge-(?:payment-|#{BOOTSTRAP_COLOURS}))|<%/o
+      BADGE_USE = 'A badge needs a colour: `badge text-bg-*`, by what it means (the design guide\'s Badges).'
+      # Buttons side by side go in a flex row with a gap, so they line up and keep it when they wrap
+      BUTTON_MARGIN = /(?<![\w-])ms-[1-5](?![\w-])/
+      BUTTON_MARGIN_USE = 'Put buttons side by side in `d-flex flex-wrap gap-2`, rather than `ms-*` on the second.'
+      # Tabs scroll sideways in a .nav-wrapper rather than wrap (tabs.js)
+      TABS = /<ul\b[^>]*\bclass="[^"]*(?<![\w-])nav-tabs(?![\w-])/
+      TABS_WRAPPED = /<div\b[^>]*\bclass="[^"]*(?<![\w-])nav-wrapper(?![\w-])[^"]*"[^>]*>(?:\s|<%#(?:[^%]|%(?!>))*%>)*\z/
+      TABS_USE = 'Tabs go straight inside a `.nav-wrapper`, which scrolls them sideways on phones.'
+
       def run(processed_source)
         source = processed_source.file_content
 
@@ -66,6 +92,14 @@ module ERBLint
           classes = match[2].gsub(/<%.*?%>/m) { |erb| ' ' * erb.length } # Ruby inside the attribute isn't a class
           check_classes(processed_source, classes, match.begin(2), label: true)
           check_button_show(processed_source, classes, match.begin(2))
+          check_card_header(processed_source, classes, match.begin(2))
+          check_badge(processed_source, match, source)
+        end
+
+        source.scan(H6) { add(processed_source, Regexp.last_match.begin(0)...Regexp.last_match.end(0), H6_USE) }
+        source.scan(TABS) do
+          match = Regexp.last_match
+          add(processed_source, match.begin(0)...match.end(0), TABS_USE) unless match.pre_match.match?(TABS_WRAPPED)
         end
 
         source.scan(SELECTS) do
@@ -90,7 +124,9 @@ module ERBLint
       # Checks a list of class names that starts at offset in the source
       def check_classes(processed_source, classes, offset, label: false)
         checks = BOOTSTRAP_4_CLASSES.to_a
+        checks << [GREY_TEXT, GREY_TEXT_USE] << [H6_CLASS, H6_USE]
         checks << [/(?<![\w-])label(?![\w-])/, 'There is no `.label` class; use `badge text-bg-*`.'] if label
+        checks << [BUTTON_MARGIN, BUTTON_MARGIN_USE] if label && classes.match?(BUTTON)
         checks.each do |pattern, message|
           classes.to_enum(:scan, pattern).each do
             range = (offset + Regexp.last_match.begin(0))...(offset + Regexp.last_match.end(0))
@@ -103,6 +139,23 @@ module ERBLint
         return unless classes.match?(BUTTON) && (match = classes.match(SHOW))
 
         add(processed_source, (offset + match.begin(0))...(offset + match.end(0)), BUTTON_SHOW)
+      end
+
+      # Given the match of its class list, with its Ruby
+      def check_badge(processed_source, match, source)
+        return unless (badge = match[2].match(BADGE)) && !match[2].match?(BADGE_COLOUR)
+
+        tag = source[(source.rindex('<', match.begin(0)) || 0)...(source.index(/(?<!%)>/, match.end(0)) || source.length)]
+        return if tag.match?(/\bbackground(?:-color)?:/)
+
+        add(processed_source, (match.begin(2) + badge.begin(0))...(match.begin(2) + badge.end(0)), BADGE_USE)
+      end
+
+      def check_card_header(processed_source, classes, offset)
+        return unless classes.match?(CARD_HEADER) && (green = classes.match(CARD_HEADER_PRIMARY))
+        return if processed_source.filename.match?(BOOKING_TEMPLATES)
+
+        add(processed_source, (offset + green.begin(0))...(offset + green.end(0)), CARD_HEADER_GREEN)
       end
 
       def add(processed_source, range, message)

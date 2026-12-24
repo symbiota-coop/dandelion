@@ -36,7 +36,7 @@ Dandelion::App.controller do
                     # Signing in goes on without the profile
                     ErrorReporting.capture_exception(e)
                   end
-                  ProviderLink.find_for(@provider.display_name, provider_uid).try(:account)
+                  ProviderLink.find_for(@provider.display_name, provider_uid)&.account
                 end
       if current_account && env['omniauth.auth']['provider'] != 'account' # already signed in; ask before connecting
         if account # someone's already connected
@@ -50,7 +50,7 @@ Dandelion::App.controller do
         @nickname = @provider.nickname.call(env['omniauth.auth'])
         erb :'accounts/confirm_provider'
       elsif account # not signed in
-        account.sign_ins.create(request: request)
+        account.sign_ins.create!(request: request)
         start_session!(account)
         flash[:notice] = t('controllers.auth.signed_in')
         redirect session.delete(:return_to) || '/'

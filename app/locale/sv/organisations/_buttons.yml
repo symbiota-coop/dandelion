@@ -1,8 +1,0 @@
-sv:
-  organisations:
-    _buttons:
-      credit: "%{amount} i tillgodohavande"
-      connected_to_account: "Kopplad till %{name}s Stripe-konto (id: %{id})"
-      connected_to_stripe: "Kopplad till Stripe (id: %{id})"
-      disconnect: Koppla från
-      connect: Anslut Stripe

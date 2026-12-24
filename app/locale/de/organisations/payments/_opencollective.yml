@@ -1,7 +1,0 @@
-de:
-  organisations:
-    payments:
-      _opencollective:
-        title: Open Collective
-        slug_html: Geben Sie den Organisations-Slug aus der URL Ihres <a href="https://opencollective.com/">Open Collective</a> ein – lautet die URL z. B. <code>https://opencollective.com/mystica</code>, ist der Slug <code>mystica</code>.
-        event_slug: Fügen Sie dann bei jeder Dandelion-Veranstaltung den Open-Collective-Veranstaltungs-Slug hinzu, damit an der Kasse „Mit Open Collective bezahlen“ angezeigt wird.

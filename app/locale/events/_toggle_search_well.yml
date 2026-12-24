@@ -1,0 +1,9 @@
+events:
+  _toggle_search_well:
+    filter:
+      en: Filter
+      de: Filtern
+      es: Filtrar
+      fr: Filtrer
+      pt-PT: Filtrar
+      sv: Filtrera

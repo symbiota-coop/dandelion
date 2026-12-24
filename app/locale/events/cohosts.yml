@@ -1,0 +1,23 @@
+events:
+  cohosts:
+    cohost:
+      en: Co-host
+      de: Mitgastgeber
+      es: Coanfitrión
+      fr: Co-hôte
+      pt-PT: Coanfitrião
+      sv: Medvärd
+    image:
+      en: Image
+      de: Bild
+      es: Imagen
+      fr: Image
+      pt-PT: Imagem
+      sv: Bild
+    featured:
+      en: Featured
+      de: Hervorgehoben
+      es: Destacado
+      fr: Mis en avant
+      pt-PT: Em destaque
+      sv: Utvald

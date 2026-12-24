@@ -1,7 +1,0 @@
-sv:
-  event_stats_row:
-    _buttons:
-      edit_event: Redigera evenemang
-      copy_linked_image: Kopiera länkad bild
-      image_copied: "Länkad bild kopierad"
-      image_not_copied: "Den länkade bilden kunde inte kopieras"

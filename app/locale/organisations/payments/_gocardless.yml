@@ -1,0 +1,38 @@
+organisations:
+  payments:
+    _gocardless:
+      title:
+        en: GoCardless
+        de: GoCardless
+        es: GoCardless
+        fr: GoCardless
+        pt-PT: GoCardless
+        sv: GoCardless
+      access_token_html:
+        en: Go to <code>Developers</code> &gt; <code>Create</code> &gt; <code>Access token</code> and create an access token with <code>Read-write access</code>
+        de: Gehen Sie zu <code>Developers</code> &gt; <code>Create</code> &gt; <code>Access token</code> und erstellen Sie ein Zugriffstoken mit <code>Read-write access</code>
+        es: Ve a <code>Developers</code> &gt; <code>Create</code> &gt; <code>Access token</code> y crea un token de acceso con <code>Read-write access</code>
+        fr: Allez dans <code>Developers</code> &gt; <code>Create</code> &gt; <code>Access token</code> et créez un jeton d'accès avec <code>Read-write access</code>
+        pt-PT: Aceda a <code>Developers</code> &gt; <code>Create</code> &gt; <code>Access token</code> e crie um token de acesso com <code>Read-write access</code>
+        sv: Gå till <code>Developers</code> &gt; <code>Create</code> &gt; <code>Access token</code> och skapa en åtkomsttoken med <code>Read-write access</code>
+      webhook_html:
+        en: 'Go to <code>Developers</code> &gt; <code>Create</code> &gt; <code>Webhook endpoint</code> and add <span class="underline-dotted">%{url}</span>'
+        de: 'Gehen Sie zu <code>Developers</code> &gt; <code>Create</code> &gt; <code>Webhook endpoint</code> und fügen Sie <span class="underline-dotted">%{url}</span> hinzu'
+        es: 'Ve a <code>Developers</code> &gt; <code>Create</code> &gt; <code>Webhook endpoint</code> y añade <span class="underline-dotted">%{url}</span>'
+        fr: 'Allez dans <code>Developers</code> &gt; <code>Create</code> &gt; <code>Webhook endpoint</code> et ajoutez <span class="underline-dotted">%{url}</span>'
+        pt-PT: 'Aceda a <code>Developers</code> &gt; <code>Create</code> &gt; <code>Webhook endpoint</code> e adicione <span class="underline-dotted">%{url}</span>'
+        sv: 'Gå till <code>Developers</code> &gt; <code>Create</code> &gt; <code>Webhook endpoint</code> och lägg till <span class="underline-dotted">%{url}</span>'
+      secret_html:
+        en: (We recommending leaving <code>Secret (optional)</code> blank then copying the auto-generated secret on the next screen)
+        de: (Wir empfehlen, <code>Secret (optional)</code> leer zu lassen und das automatisch erzeugte Secret auf dem nächsten Bildschirm zu kopieren)
+        es: (Recomendamos dejar <code>Secret (optional)</code> en blanco y copiar después el secreto generado automáticamente en la pantalla siguiente)
+        fr: (Nous vous recommandons de laisser <code>Secret (optional)</code> vide, puis de copier le secret généré automatiquement sur l'écran suivant)
+        pt-PT: (Recomendamos deixar <code>Secret (optional)</code> em branco e depois copiar o segredo gerado automaticamente no ecrã seguinte)
+        sv: (Vi rekommenderar att du lämnar <code>Secret (optional)</code> tomt och sedan kopierar den automatiskt genererade hemligheten på nästa skärm)
+      sync_failed:
+        en: "The last GoCardless sync failed: %{error}"
+        de: "Die letzte GoCardless-Synchronisierung ist fehlgeschlagen: %{error}"
+        es: "Ha fallado la última sincronización de GoCardless: %{error}"
+        fr: "La dernière synchronisation GoCardless a échoué : %{error}"
+        pt-PT: "A última sincronização do GoCardless falhou: %{error}"
+        sv: "Den senaste GoCardless-synkningen misslyckades: %{error}"

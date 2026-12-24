@@ -1,4 +1,0 @@
-de:
-  root:
-    _back:
-      return_html: '<i class="bi bi-arrow-left"></i> Zurück zu %{to}'

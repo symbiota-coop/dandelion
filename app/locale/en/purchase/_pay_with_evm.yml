@@ -1,7 +1,0 @@
-en:
-  purchase:
-    _pay_with_evm:
-      pay_with: Pay with %{name}
-      qr_valora: "or use this QR code with Valora:"
-      manual_transaction: Making a manual transaction? You will find pasting these details easier if you 'Expand view' first.
-      looking: Looking for your transaction...

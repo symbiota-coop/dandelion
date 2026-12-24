@@ -1,4 +1,0 @@
-de:
-  emails:
-    event_destroyed:
-      deleted: "%{name} hat die Veranstaltung %{event} gelöscht, %{when}."

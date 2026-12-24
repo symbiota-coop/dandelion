@@ -1,0 +1,16 @@
+events:
+  _star:
+    star:
+      en: Star this event (shows in your upcoming events)
+      de: Diese Veranstaltung markieren (erscheint in Ihren bevorstehenden Veranstaltungen)
+      es: Marcar este evento con una estrella (aparece en tus próximos eventos)
+      fr: Mettre cet événement en favori (il apparaît dans vos événements à venir)
+      pt-PT: Marcar este evento com estrela (aparece nos seus próximos eventos)
+      sv: Stjärnmärk det här evenemanget (visas bland dina kommande evenemang)
+    unstar:
+      en: Unstar this event
+      de: Markierung dieser Veranstaltung entfernen
+      es: Quitar la estrella de este evento
+      fr: Retirer cet événement des favoris
+      pt-PT: Remover a estrela deste evento
+      sv: Ta bort stjärnmärkningen

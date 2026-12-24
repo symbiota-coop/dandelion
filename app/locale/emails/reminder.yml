@@ -1,0 +1,23 @@
+emails:
+  reminder:
+    reminder_about:
+      en: Reminder about
+      de: Erinnerung an
+      es: Recordatorio sobre
+      fr: Rappel concernant
+      pt-PT: Lembrete sobre
+      sv: Påminnelse om
+    cancel_rsvp_html:
+      en: <a href="%recipient.cancel_rsvp_url%">Cancel your RSVP</a> if you can no longer make it (you may need to request a sign in link).
+      de: <a href="%recipient.cancel_rsvp_url%">Sagen Sie Ihre Anmeldung ab</a>, falls Sie nicht mehr teilnehmen können (möglicherweise müssen Sie einen Anmeldelink anfordern).
+      es: <a href="%recipient.cancel_rsvp_url%">Cancela tu asistencia</a> si ya no puedes venir (puede que tengas que solicitar un enlace para iniciar sesión).
+      fr: <a href="%recipient.cancel_rsvp_url%">Annulez votre réponse</a> si vous ne pouvez plus venir (vous devrez peut-être demander un lien de connexion).
+      pt-PT: <a href="%recipient.cancel_rsvp_url%">Cancele a sua confirmação de presença</a> se já não puder comparecer (pode ser necessário pedir uma ligação de início de sessão).
+      sv: <a href="%recipient.cancel_rsvp_url%">Avanmäl dig</a> om du inte längre kan komma (du kan behöva begära en inloggningslänk).
+    opt_out:
+      en: Opt out of reminders
+      de: Erinnerungen abbestellen
+      es: Dejar de recibir recordatorios
+      fr: Ne plus recevoir de rappels
+      pt-PT: Deixar de receber lembretes
+      sv: Avsluta påminnelser

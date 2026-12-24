@@ -3,7 +3,7 @@
 <div class="row justify-content-center">
   <div class="col-12 col-lg-8">
     <div class="card my-4">
-      <h3 class="card-header chill"><%= t('.feedback_on', event: @event.summary) %></h3>
+      <h3 class="card-header"><%= t('.feedback_on', event: @event.summary) %></h3>
       <div class="card-body p-4">
         <% if @preview %>
           <div class="alert alert-warning"><%= t('.preview') %></div>
@@ -44,32 +44,32 @@
 
 <script>
   $(function() {
-    var $stars = $('.feedback-stars label');
-    var $radios = $('.feedback-stars input');
+    var $stars = $('.feedback-stars label')
+    var $radios = $('.feedback-stars input')
 
     function chosenRating() {
-      return parseInt($radios.filter(':checked').val(), 10) || 0;
+      return parseInt($radios.filter(':checked').val(), 10) || 0
     }
 
     // Stars up to count are orange
     function paintStars(count) {
       $stars.each(function(i) {
-        $(this).toggleClass('chosen', i < count);
-      });
+        $(this).toggleClass('chosen', i < count)
+      })
     }
 
     // Hovering previews a rating
-    $stars.on('mouseenter', function() { paintStars($(this).data('rating')); });
-    $stars.on('mouseleave', function() { paintStars(chosenRating()); });
+    $stars.on('mouseenter', function() { paintStars($(this).data('rating')) })
+    $stars.on('mouseleave', function() { paintStars(chosenRating()) })
 
-    $radios.on('change', function() { paintStars(chosenRating()); });
-    paintStars(chosenRating());
+    $radios.on('change', function() { paintStars(chosenRating()) })
+    paintStars(chosenRating())
 
-    $($radios[0].form).submit(function() {
+    $($radios[0].form).on('submit', function() {
       if (!chosenRating()) {
-        alert(<%== t('.provide_rating').to_json %>);
-        return false;
+        alert(<%== t('.provide_rating').to_json %>)
+        return false
       }
-    });
-  });
+    })
+  })
 </script>

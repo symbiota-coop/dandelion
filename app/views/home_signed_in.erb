@@ -12,7 +12,7 @@
     <% end %>
 
     <div class="card mb-3 d-lg-none">
-      <h3 class="card-header chill"><%= t('.your_upcoming') %></h3>
+      <h3 class="card-header"><%= t('.your_upcoming') %></h3>
       <div class="card-body">
         <%= my_upcoming %>
       </div>
@@ -32,7 +32,7 @@
       <%= partial :'events/awesome', locals: { my_upcoming: my_upcoming } %>
       <% if current_account.following.birthdays_shown_to(current_account).exists? %>
         <div class="card mt-3">
-          <h3 class="card-header chill"><%= t('.upcoming_birthdays') %></h3>
+          <h3 class="card-header"><%= t('.upcoming_birthdays') %></h3>
           <div class="card-body">
             <div class="mb-3">
               <% birthday_ids = current_account.following.ids_by_next_birthday(current_account).first(5); birthday_accounts = Account.and(:id.in => birthday_ids).index_by { |a| a.id.to_s } %>

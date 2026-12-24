@@ -1,6 +1,0 @@
-es:
-  comments:
-    _post:
-      notifications_on: Notificaciones por email activadas; haz clic para desactivarlas
-      notifications_off: Notificaciones por email desactivadas; haz clic para activarlas
-      send_comment: Enviar comentario

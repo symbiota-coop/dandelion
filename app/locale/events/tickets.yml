@@ -1,0 +1,58 @@
+events:
+  tickets:
+    search_tickets:
+      en: Search tickets
+      de: Tickets suchen
+      es: Buscar entradas
+      fr: Rechercher des billets
+      pt-PT: Pesquisar bilhetes
+      sv: Sök biljetter
+    complete:
+      en: Complete
+      de: Abgeschlossen
+      es: Completadas
+      fr: Terminés
+      pt-PT: Concluídos
+      sv: Slutförda
+    incomplete:
+      en: Incomplete
+      de: Unvollständig
+      es: Incompletas
+      fr: Incomplets
+      pt-PT: Incompletos
+      sv: Ej slutförda
+    discounted:
+      en: Discounted
+      de: Rabattiert
+      es: Con descuento
+      fr: Avec réduction
+      pt-PT: Com desconto
+      sv: Med rabatt
+    deleted:
+      en: Deleted
+      de: Gelöscht
+      es: Eliminadas
+      fr: Supprimés
+      pt-PT: Eliminados
+      sv: Borttagna
+    create_a_ticket:
+      en: Create a ticket
+      de: Ticket erstellen
+      es: Crear una entrada
+      fr: Créer un billet
+      pt-PT: Criar um bilhete
+      sv: Skapa en biljett
+    create_a_ticket_title:
+      en: Create a ticket
+      de: Ticket erstellen
+      es: Crear una entrada
+      fr: Créer un billet
+      pt-PT: Criar um bilhete
+      sv: Skapa en biljett
+    view_answers_html:
+      en: View answers to booking questions on the <a href="%{path}">Orders</a> page
+      de: Antworten auf Buchungsfragen sehen Sie auf der Seite <a href="%{path}">Bestellungen</a>
+      es: Consulta las respuestas a las preguntas de la reserva en la página de <a href="%{path}">Pedidos</a>
+      fr: Consultez les réponses aux questions de réservation sur la page <a href="%{path}">Commandes</a>
+      pt-PT: Veja as respostas às perguntas de reserva na página de <a href="%{path}">Encomendas</a>
+      sv: Se svar på bokningsfrågor på sidan <a href="%{path}">Beställningar</a>

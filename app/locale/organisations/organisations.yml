@@ -1,0 +1,79 @@
+organisations:
+  organisations:
+    create:
+      en: Create an organisation
+      de: Organisation erstellen
+      es: Crear una organización
+      fr: Créer une organisation
+      pt-PT: Criar uma organização
+      sv: Skapa en organisation
+    following:
+      en: Following
+      de: Folge ich
+      es: Siguiendo
+      fr: Abonnements
+      pt-PT: A seguir
+      sv: Följer
+    admin:
+      en: Admin
+      de: Administrator
+      es: Administrador
+      fr: Administrateur
+      pt-PT: Administrador
+      sv: Administratör
+    search_organisations:
+      en: Search organisations
+      de: Organisationen suchen
+      es: Buscar organizaciones
+      fr: Rechercher des organisations
+      pt-PT: Pesquisar organizações
+      sv: Sök organisationer
+    blocks:
+      en: Blocks
+      de: Blöcke
+      es: Bloques
+      fr: Blocs
+      pt-PT: Blocos
+      sv: Block
+    network:
+      en: Network
+      de: Netzwerk
+      es: Red
+      fr: Réseau
+      pt-PT: Rede
+      sv: Nätverk
+    most_followers:
+      en: Most followers
+      de: Meiste Follower
+      es: Más seguidores
+      fr: Plus d'abonnés
+      pt-PT: Mais seguidores
+      sv: Flest följare
+    most_recent:
+      en: Most recently created
+      de: Zuletzt erstellt
+      es: Creadas más recientemente
+      fr: Créées le plus récemment
+      pt-PT: Criadas mais recentemente
+      sv: Senast skapade
+    network_help:
+      en: Node size ~ number of followers, edge weight ~ number of mutual followers.
+      de: Knotengröße ~ Anzahl der Follower, Kantengewicht ~ Anzahl gemeinsamer Follower.
+      es: Tamaño del nodo ~ número de seguidores, grosor de la arista ~ número de seguidores en común.
+      fr: Taille du nœud ~ nombre d'abonnés, épaisseur du lien ~ nombre d'abonnés communs.
+      pt-PT: Tamanho do nó ~ número de seguidores, peso da ligação ~ número de seguidores em comum.
+      sv: Nodstorlek ~ antal följare, kanttjocklek ~ antal ömsesidiga följare.
+    not_following_html:
+      en: You're not following any organisations yet. <a href="/organisations">Browse all organisations</a>
+      de: Sie folgen noch keiner Organisation. <a href="/organisations">Alle Organisationen durchstöbern</a>
+      es: Aún no sigues ninguna organización. <a href="/organisations">Explora todas las organizaciones</a>
+      fr: Vous ne suivez aucune organisation pour le moment. <a href="/organisations">Parcourir toutes les organisations</a>
+      pt-PT: Ainda não segue nenhuma organização. <a href="/organisations">Explorar todas as organizações</a>
+      sv: Du följer inga organisationer än. <a href="/organisations">Bläddra bland alla organisationer</a>
+    not_admin_html:
+      en: You're not an admin of any organisations. <a href="/o/new">Create an organisation</a>
+      de: Sie sind bei keiner Organisation Administrator. <a href="/o/new">Organisation erstellen</a>
+      es: No eres administrador de ninguna organización. <a href="/o/new">Crea una organización</a>
+      fr: Vous n'êtes administrateur d'aucune organisation. <a href="/o/new">Créer une organisation</a>
+      pt-PT: Não é administrador de nenhuma organização. <a href="/o/new">Criar uma organização</a>
+      sv: Du är inte administratör för någon organisation. <a href="/o/new">Skapa en organisation</a>

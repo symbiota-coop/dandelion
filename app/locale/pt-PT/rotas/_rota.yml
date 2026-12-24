@@ -1,8 +1,0 @@
-pt-PT:
-  rotas:
-    _rota:
-      points:
-        one: "%{number} ponto"
-        other: "%{number} pontos"
-      new_role: Nova função
-      new_slot: Novo horário

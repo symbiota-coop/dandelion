@@ -1,0 +1,16 @@
+teams:
+  _teamship:
+    add:
+      en: Add this person
+      de: Diese Person hinzufügen
+      es: Añadir a esta persona
+      fr: Ajouter cette personne
+      pt-PT: Adicionar esta pessoa
+      sv: Lägg till den här personen
+    save:
+      en: Save teamship
+      de: Teammitgliedschaft speichern
+      es: Guardar pertenencia al equipo
+      fr: Enregistrer l'appartenance à l'équipe
+      pt-PT: Guardar pertença à equipa
+      sv: Spara teammedlemskap

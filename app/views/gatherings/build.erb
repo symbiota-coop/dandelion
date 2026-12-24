@@ -12,9 +12,9 @@
 <script>
   $(function () {
 
-    $('#gathering_slug, #gathering_name').keyup(function () {
-      $('#slug-replace-stripe-webhook').text(<%== "#{ENV['BASE_URI']}/g/".to_json %> + $('#gathering_slug').val() + '/stripe_webhook');
-    }).keyup();
+    $('#gathering_slug, #gathering_name').on('keyup', function () {
+      $('#slug-replace-stripe-webhook').text(<%== "#{ENV['BASE_URI']}/g/".to_json %> + $('#gathering_slug').val() + '/stripe_webhook')
+    }).keyup()
 
     $('#gathering-build-nav a[data-bs-toggle="tab"]').on('show.bs.tab', function (e) {
       var form = $('#gathering-build-nav').closest('form')[0]
@@ -25,7 +25,7 @@
           $(window).scrollTop($(form).find(":invalid").first().offset()['top'] - fixedHeaderHeight() - 36)
           $(form).find(":invalid").first().focus()
         }
-    });
+    })
 
     $('#gathering-build-nav a[data-bs-toggle="tab"]').on('shown.bs.tab', function () {
       window.scrollTo(0, 0)
@@ -35,7 +35,7 @@
       $('.tab-pane').each(function () {
         var tabPane = this
         $('<a href="javascript:;" class="next btn btn-primary"></a>').text(<%== t('.next').to_json %>).appendTo(tabPane)
-        $(this).find('a.next').click(function () {
+        $(this).find('a.next').on('click', function () {
           var nextTab = $(tabPane).next().attr('id')
           $('#gathering-build-nav a[href="#' + nextTab + '"]').tab('show')
         })
@@ -48,19 +48,19 @@
     $.each(pairs, function (i, pair) {
       var a = pair[0]
       var b = pair[1]
-      $(a).click(function () {
+      $(a).on('click', function () {
         if ($(a).is(':checked'))
           $(b).parent().parent().show()
         else
           $(b).parent().parent().hide()
-      });
+      })
       if ($(a).is(':checked'))
         $(b).parent().parent().show()
       else
         $(b).parent().parent().hide()
-    });
+    })
 
-    $('#gathering_privacy').change(function () {
+    $('#gathering_privacy').on('change', function () {
       if ($(this).val() === 'closed')
         $('#application-options').show()
       else
@@ -79,7 +79,7 @@
     else
       $('#joining-options').hide()
 
-    $('#gathering_enable_supporters').click(function () {
+    $('#gathering_enable_supporters').on('click', function () {
       if ($(this).is(':checked'))
         $('#supporters-options').show()
       else
@@ -90,7 +90,7 @@
     else
       $('#supporters-options').hide()
 
-    $('#gathering_democratic_threshold').click(function () {
+    $('#gathering_democratic_threshold').on('click', function () {
       if ($(this).is(':checked'))
         $('#gathering_fixed_threshold').prop('disabled', true)
       else
@@ -146,12 +146,12 @@
         <div class="mb-2">
           <script>
             $(function () {
-              $('#gathering_privacy').change(function () {
+              $('#gathering_privacy').on('change', function () {
                 if ($(this).val() === 'secret')
-                  $('#gathering_listed').prop('checked', false).attr('disabled', true);
+                  $('#gathering_listed').prop('checked', false).attr('disabled', true)
                 else
-                  $('#gathering_listed').removeAttr('disabled');
-              }).change();
+                  $('#gathering_listed').removeAttr('disabled')
+              }).change()
             })
           </script>
           <%= f.select_block :privacy %>
@@ -194,7 +194,7 @@
           </div>
         <% end %>
         <div class="card mb-3">
-          <h3 class="card-header text-bg-primary"><%= t('.stripe') %></h3>
+          <h3 class="card-header"><%= t('.stripe') %></h3>
           <div class="card-body">
             <p>
               <%= t('.stripe_help_html') %>
@@ -204,7 +204,7 @@
           </div>
         </div>
         <div class="card mb-3">
-          <h3 class="card-header text-bg-primary"><%= t('.experimental') %></h3>
+          <h3 class="card-header"><%= t('.experimental') %></h3>
           <div class="card-body">
             <%= f.text_block :evm_address %>
           </div>
@@ -214,12 +214,12 @@
         <script>
           $(function() {
 
-            $('#gathering_enable_rotas').click(function () {
+            $('#gathering_enable_rotas').on('click', function () {
               if ($(this).is(':checked')) {
                 $('#gathering_enable_shift_worth').removeAttr('disabled')
               }
               else {
-                $('#gathering_enable_shift_worth').prop('checked', false );
+                $('#gathering_enable_shift_worth').prop('checked', false )
                 $('#gathering_enable_shift_worth').attr('disabled',true)
               }
           })
@@ -227,7 +227,7 @@
             $('#gathering_enable_shift_worth').removeAttr('disabled')
           }
           else {
-            $('#gathering_enable_shift_worth').prop('checked', false );
+            $('#gathering_enable_shift_worth').prop('checked', false )
             $('#gathering_enable_shift_worth').attr('disabled',true)
           }
 

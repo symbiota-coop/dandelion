@@ -1,0 +1,30 @@
+emails:
+  waitlist_tickets_available:
+    previously_ticket_type_html:
+      en: 'You previously joined the waitlist for %{ticket_type} tickets to <a href="%{url}">%{event}</a>.'
+      de: 'Sie haben sich zuvor auf die Warteliste für %{ticket_type}-Tickets für <a href="%{url}">%{event}</a> gesetzt.'
+      es: 'Te apuntaste antes a la lista de espera de entradas %{ticket_type} para <a href="%{url}">%{event}</a>.'
+      fr: 'Vous vous étiez inscrit sur la liste d''attente pour les billets %{ticket_type} de <a href="%{url}">%{event}</a>.'
+      pt-PT: 'Entrou anteriormente na lista de espera de bilhetes %{ticket_type} para <a href="%{url}">%{event}</a>.'
+      sv: 'Du gick tidigare med i väntelistan för %{ticket_type}-biljetter till <a href="%{url}">%{event}</a>.'
+    previously_event_html:
+      en: 'You previously joined the waitlist for <a href="%{url}">%{event}</a>.'
+      de: 'Sie haben sich zuvor auf die Warteliste für <a href="%{url}">%{event}</a> gesetzt.'
+      es: 'Te apuntaste antes a la lista de espera de <a href="%{url}">%{event}</a>.'
+      fr: 'Vous vous étiez inscrit sur la liste d''attente de <a href="%{url}">%{event}</a>.'
+      pt-PT: 'Entrou anteriormente na lista de espera de <a href="%{url}">%{event}</a>.'
+      sv: 'Du gick tidigare med i väntelistan för <a href="%{url}">%{event}</a>.'
+    good_news_html:
+      en: 'Well, good news! Tickets are now available. <a href="%{url}">Book now before it sells out again</a>.'
+      de: 'Gute Neuigkeiten! Es sind jetzt Tickets verfügbar. <a href="%{url}">Buchen Sie jetzt, bevor sie wieder ausverkauft sind</a>.'
+      es: '¡Buenas noticias! Ya hay entradas disponibles. <a href="%{url}">Reserva ahora antes de que se agoten otra vez</a>.'
+      fr: 'Bonne nouvelle ! Des billets sont à nouveau disponibles. <a href="%{url}">Réservez maintenant avant qu''ils ne soient de nouveau épuisés</a>.'
+      pt-PT: 'Boas notícias! Já há bilhetes disponíveis. <a href="%{url}">Reserve agora antes que voltem a esgotar</a>.'
+      sv: 'Goda nyheter! Det finns nu biljetter. <a href="%{url}">Boka nu innan de säljer slut igen</a>.'
+    get_tickets_html:
+      en: '<a href="%{url}">Get tickets</a>'
+      de: '<a href="%{url}">Tickets holen</a>'
+      es: '<a href="%{url}">Conseguir entradas</a>'
+      fr: '<a href="%{url}">Obtenir des billets</a>'
+      pt-PT: '<a href="%{url}">Obter bilhetes</a>'
+      sv: '<a href="%{url}">Skaffa biljetter</a>'

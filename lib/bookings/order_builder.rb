@@ -288,7 +288,7 @@ class OrderBuilder
       end
     # Only waiting for the booking's own locks: by the time process_payment runs, a free order may be complete
     rescue RecordLock::Busy
-      @order.try(:destroy)
+      @order&.destroy
       raise Busy
     end
     @event.refresh_sold_out_cache_and_notify_waitlist
@@ -308,7 +308,7 @@ class OrderBuilder
     end
 
     ErrorReporting.capture_exception(e, context: ({ order_id: @order.id.to_s } if @order))
-    @order.try(:destroy)
+    @order&.destroy
     raise Error
   end
 

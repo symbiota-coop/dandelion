@@ -1,0 +1,30 @@
+event_stats_row:
+  _buttons:
+    edit_event:
+      en: Edit event
+      de: Veranstaltung bearbeiten
+      es: Editar evento
+      fr: Modifier l'événement
+      pt-PT: Editar evento
+      sv: Redigera evenemang
+    copy_linked_image:
+      en: Copy linked image
+      de: Verlinktes Bild kopieren
+      es: Copiar imagen con enlace
+      fr: Copier l'image avec lien
+      pt-PT: Copiar imagem com ligação
+      sv: Kopiera länkad bild
+    image_copied:
+      en: "Linked image copied"
+      de: "Verlinktes Bild kopiert"
+      es: Imagen con enlace copiada
+      fr: "Image avec lien copiée"
+      pt-PT: "Imagem com ligação copiada"
+      sv: "Länkad bild kopierad"
+    image_not_copied:
+      en: "The linked image could not be copied"
+      de: "Das verlinkte Bild konnte nicht kopiert werden"
+      es: No se ha podido copiar la imagen con enlace
+      fr: "L'image avec lien n'a pas pu être copiée"
+      pt-PT: "Não foi possível copiar a imagem com ligação"
+      sv: "Den länkade bilden kunde inte kopieras"

@@ -1,0 +1,226 @@
+events:
+  _orders_table:
+    csv:
+      en: CSV
+      de: CSV
+      es: CSV
+      fr: CSV
+      pt-PT: CSV
+      sv: CSV
+    pdf:
+      en: PDF
+      de: PDF
+      es: PDF
+      fr: PDF
+      pt-PT: PDF
+      sv: PDF
+    value:
+      en: Value
+      de: Wert
+      es: Valor
+      fr: Valeur
+      pt-PT: Valor
+      sv: Värde
+    donation_to_dandelion:
+      en: Donation to Dandelion
+      de: Spende an Dandelion
+      es: Donación a Dandelion
+      fr: Don à Dandelion
+      pt-PT: Donativo para o Dandelion
+      sv: Donation till Dandelion
+    via:
+      en: Via
+      de: Über
+      es: Vía
+      fr: Via
+      pt-PT: Via
+      sv: Via
+    answers:
+      en: Answers
+      de: Antworten
+      es: Respuestas
+      fr: Réponses
+      pt-PT: Respostas
+      sv: Svar
+    clear_answers_confirm:
+      en: Clear the answers for all orders for this event, for data privacy reasons? This cannot be undone.
+      de: Die Antworten für alle Bestellungen dieser Veranstaltung aus Datenschutzgründen löschen? Dies kann nicht rückgängig gemacht werden.
+      es: ¿Borrar las respuestas de todos los pedidos de este evento por motivos de privacidad de datos? Esta acción no se puede deshacer.
+      fr: Effacer les réponses de toutes les commandes de cet événement, pour des raisons de confidentialité des données ? Cette action est irréversible.
+      pt-PT: Apagar as respostas de todas as encomendas deste evento, por motivos de privacidade dos dados? Esta ação não pode ser anulada.
+      sv: Rensa svaren för alla beställningar för det här evenemanget, av dataskyddsskäl? Det går inte att ångra.
+    updates_organisation:
+      en: Updates from organisation?
+      de: Neuigkeiten von der Organisation?
+      es: ¿Novedades de la organización?
+      fr: Informations de l'organisation ?
+      pt-PT: Novidades da organização?
+      sv: Uppdateringar från organisationen?
+    updates_facilitator:
+      en: Updates from facilitator?
+      de: Neuigkeiten vom Facilitator?
+      es: ¿Novedades del facilitador?
+      fr: Informations de l'animateur ?
+      pt-PT: Novidades do facilitador?
+      sv: Uppdateringar från facilitatorn?
+    created_at:
+      en: Created at
+      de: Erstellt am
+      es: Creado el
+      fr: Créée le
+      pt-PT: Criada em
+      sv: Skapad
+    deleted_at:
+      en: Deleted at
+      de: Gelöscht am
+      es: Eliminado el
+      fr: Supprimée le
+      pt-PT: Eliminada em
+      sv: Borttagen
+    resend_feedback_confirm:
+      en: Resend the feedback email to all eligible attendees?
+      de: Feedback-E-Mail erneut an alle berechtigten Teilnehmenden senden?
+      es: ¿Reenviar el email de opiniones a todos los asistentes que cumplan los requisitos?
+      fr: Renvoyer l'e-mail de demande d'avis à tous les participants éligibles ?
+      pt-PT: Reenviar o email de feedback a todos os participantes elegíveis?
+      sv: Skicka feedbackmejlet igen till alla berättigade deltagare?
+    send_feedback_confirm:
+      en: Send the feedback email to all eligible attendees?
+      de: Feedback-E-Mail an alle berechtigten Teilnehmenden senden?
+      es: ¿Enviar el email de opiniones a todos los asistentes que cumplan los requisitos?
+      fr: Envoyer l'e-mail de demande d'avis à tous les participants éligibles ?
+      pt-PT: Enviar o email de feedback a todos os participantes elegíveis?
+      sv: Skicka feedbackmejlet till alla berättigade deltagare?
+    actions:
+      en: Actions
+      de: Aktionen
+      es: Acciones
+      fr: Actions
+      pt-PT: Ações
+      sv: Åtgärder
+    deleted_account:
+      en: (deleted account)
+      de: (gelöschtes Konto)
+      es: (cuenta eliminada)
+      fr: (compte supprimé)
+      pt-PT: (conta eliminada)
+      sv: (borttaget konto)
+    to_go:
+      en: "%{time} to go"
+      de: "noch %{time}"
+      es: "faltan %{time}"
+      fr: "%{time} restantes"
+      pt-PT: "faltam %{time}"
+      sv: "%{time} kvar"
+    paid_to_html:
+      en: "(%{amount} paid to %{link})"
+      de: "(%{amount} an %{link} gezahlt)"
+      es: "(%{amount} pagados a %{link})"
+      fr: "(%{amount} versés à %{link})"
+      pt-PT: "(%{amount} pagos a %{link})"
+      sv: "(%{amount} betalades till %{link})"
+    paid_to_sharer:
+      en: "(%{amount} paid to revenue sharer)"
+      de: "(%{amount} an den Einnahmenpartner gezahlt)"
+      es: "(%{amount} pagados a quien comparte los ingresos)"
+      fr: "(%{amount} versés au partenaire de partage des revenus)"
+      pt-PT: "(%{amount} pagos ao parceiro de partilha de receitas)"
+      sv: "(%{amount} betalades till intäktsdelare)"
+    transferred:
+      en: Transferred
+      de: Übertragen
+      es: Transferido
+      fr: Transférée
+      pt-PT: Transferida
+      sv: Överförd
+    credit_applied:
+      en: "%{amount} credit applied"
+      de: "%{amount} Guthaben angerechnet"
+      es: "%{amount} de crédito aplicado"
+      fr: "%{amount} de crédit appliqué"
+      pt-PT: "%{amount} de crédito aplicado"
+      sv: "%{amount} i tillgodohavande tillämpades"
+    discount_amount:
+      en: "%{name}: %{amount}"
+      de: "%{name}: %{amount}"
+      es: "%{name}: %{amount}"
+      fr: "%{name} : %{amount}"
+      pt-PT: "%{name}: %{amount}"
+      sv: "%{name}: %{amount}"
+    monthly_donor:
+      en: "Monthly donor: %{percentage}"
+      de: "Monatlicher Spender: %{percentage}"
+      es: "Donante mensual: %{percentage}"
+      fr: "Donateur mensuel : %{percentage}"
+      pt-PT: "Doador mensal: %{percentage}"
+      sv: "Månatlig givare: %{percentage}"
+    timed_out:
+      en: Timed out
+      de: Zeitüberschreitung
+      es: Caducado
+      fr: Expirée
+      pt-PT: Expirada
+      sv: Tiden gick ut
+    incomplete:
+      en: This person is in the process of completing the order. If they don't complete it soon, the order will be removed.
+      de: Diese Person schließt gerade die Bestellung ab. Falls sie sie nicht bald abschließt, wird die Bestellung entfernt.
+      es: Esta persona está completando el pedido. Si no lo completa pronto, el pedido se eliminará.
+      fr: Cette personne est en train de finaliser la commande. Si elle ne la termine pas rapidement, la commande sera supprimée.
+      pt-PT: Esta pessoa está a concluir a encomenda. Se não a concluir em breve, a encomenda será removida.
+      sv: Den här personen håller på att slutföra beställningen. Om den inte slutförs inom kort tas beställningen bort.
+    deleted:
+      en: Deleted
+      de: Gelöscht
+      es: Eliminado
+      fr: Supprimée
+      pt-PT: Eliminada
+      sv: Borttagen
+    via_modal:
+      en: via modal
+      de: über Modal
+      es: mediante ventana modal
+      fr: via la fenêtre modale
+      pt-PT: via janela modal
+      sv: via modal
+    restore_and_complete:
+      en: Restore and complete
+      de: Wiederherstellen und abschließen
+      es: Restaurar y completar
+      fr: Restaurer et finaliser
+      pt-PT: Restaurar e concluir
+      sv: Återställ och slutför
+    link_to_confirmation:
+      en: Link to order confirmation
+      de: Link zur Bestellbestätigung
+      es: Enlace a la confirmación del pedido
+      fr: Lien vers la confirmation de commande
+      pt-PT: Ligação para a confirmação da encomenda
+      sv: Länk till orderbekräftelsen
+    resend_confirmation:
+      en: Resend order confirmation
+      de: Bestellbestätigung erneut senden
+      es: Reenviar la confirmación del pedido
+      fr: Renvoyer la confirmation de commande
+      pt-PT: Reenviar confirmação da encomenda
+      sv: Skicka orderbekräftelsen igen
+    transfer:
+      en: Transfer to another event
+      de: Auf eine andere Veranstaltung übertragen
+      es: Transferir a otro evento
+      fr: Transférer vers un autre événement
+      pt-PT: Transferir para outro evento
+      sv: Överför till ett annat evenemang
+    remove_and_refund:
+      en: Remove and refund order
+      de: Bestellung entfernen und erstatten
+      es: Quitar y reembolsar el pedido
+      fr: Retirer et rembourser la commande
+      pt-PT: Remover e reembolsar encomenda
+      sv: Ta bort och återbetala beställning
+    remove:
+      en: Remove order
+      de: Bestellung entfernen
+      es: Quitar el pedido
+      fr: Retirer la commande
+      pt-PT: Remover encomenda
+      sv: Ta bort beställning

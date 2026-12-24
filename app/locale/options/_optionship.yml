@@ -1,0 +1,16 @@
+options:
+  _optionship:
+    create:
+      en: Create contribution
+      de: Beitrag erstellen
+      es: Crear contribución
+      fr: Créer la contribution
+      pt-PT: Criar contribuição
+      sv: Skapa bidrag
+    save:
+      en: Save contribution
+      de: Beitrag speichern
+      es: Guardar contribución
+      fr: Enregistrer la contribution
+      pt-PT: Guardar contribuição
+      sv: Spara bidrag

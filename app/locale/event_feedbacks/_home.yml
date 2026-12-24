@@ -1,0 +1,9 @@
+event_feedbacks:
+  _home:
+    account_on_event_html:
+      en: <a href="/u/%{username}">%{account}</a> on <a href="/e/%{slug}">%{event}</a>
+      de: <a href="/u/%{username}">%{account}</a> zu <a href="/e/%{slug}">%{event}</a>
+      es: <a href="/u/%{username}">%{account}</a> en <a href="/e/%{slug}">%{event}</a>
+      fr: <a href="/u/%{username}">%{account}</a> sur <a href="/e/%{slug}">%{event}</a>
+      pt-PT: <a href="/u/%{username}">%{account}</a> em <a href="/e/%{slug}">%{event}</a>
+      sv: <a href="/u/%{username}">%{account}</a> på <a href="/e/%{slug}">%{event}</a>

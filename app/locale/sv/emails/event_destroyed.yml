@@ -1,4 +1,0 @@
-sv:
-  emails:
-    event_destroyed:
-      deleted: "%{name} tog bort evenemanget %{event}, %{when}."

@@ -1,7 +1,0 @@
-es:
-  purchase:
-    _pay_with_evm:
-      pay_with: Pagar con %{name}
-      qr_valora: "o usa este código QR con Valora:"
-      manual_transaction: "¿Vas a hacer una transacción manual? Te resultará más fácil pegar estos datos si antes pulsas «Expand view»."
-      looking: Buscando tu transacción...

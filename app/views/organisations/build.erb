@@ -14,7 +14,7 @@
           }, {
             intro: <%== t('.add_payment_details').to_json %>,
           }]
-        }).start();
+        }).start()
 
       }
 
@@ -47,7 +47,7 @@
           $(window).scrollTop($(form).find(":invalid").first().offset()['top'] - fixedHeaderHeight() - 36)
           $(form).find(":invalid").first().focus()
         }
-    });
+    })
 
     $('#organisation-build-nav a[data-bs-toggle="tab"]').on('shown.bs.tab', function () {
       window.scrollTo(0, 0)
@@ -129,7 +129,7 @@
                 if (filled) return
                 card.hide()
                 $('#payment-setup-links').append(
-                  $('<a href="javascript:;" class="d-inline-block me-3 mb-1">').text(<%== t('.set_up', name: '%{name}').to_json %>.replace('%{name}', card.find('.card-header').text())).click(function () {
+                  $('<a href="javascript:;" class="d-inline-block me-3 mb-1">').text(<%== t('.set_up', name: '%{name}').to_json %>.replace('%{name}', card.find('.card-header').text())).on('click', function () {
                     card.show()
                     $(window).scrollTop(card.offset().top - fixedHeaderHeight() - 36)
                     $(this).remove()

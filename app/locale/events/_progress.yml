@@ -1,0 +1,49 @@
+events:
+  _progress:
+    tickets:
+      en:
+        one: "%{count} ticket"
+        other: "%{count} tickets"
+      de:
+        one: "%{count} Ticket"
+        other: "%{count} Tickets"
+      es:
+        one: "%{count} entrada"
+        other: "%{count} entradas"
+      fr:
+        one: "%{count} billet"
+        other: "%{count} billets"
+      pt-PT:
+        one: "%{count} bilhete"
+        other: "%{count} bilhetes"
+      sv:
+        one: "%{count} biljett"
+        other: "%{count} biljetter"
+    places_filled:
+      en: "%{taken}/%{capacity} places filled"
+      de: "%{taken}/%{capacity} Plätze belegt"
+      es: "%{taken}/%{capacity} plazas ocupadas"
+      fr: "%{taken}/%{capacity} places occupées"
+      pt-PT: "%{taken}/%{capacity} lugares preenchidos"
+      sv: "%{taken}/%{capacity} platser fyllda"
+    incomplete_order:
+      en: Someone is in the process of completing an order. If they don't complete it soon, the order will be removed.
+      de: Jemand schließt gerade eine Bestellung ab. Falls die Person sie nicht bald abschließt, wird die Bestellung entfernt.
+      es: Alguien está completando un pedido. Si no lo completa pronto, el pedido se eliminará.
+      fr: Quelqu'un est en train de finaliser une commande. S'il ne la termine pas rapidement, la commande sera supprimée.
+      pt-PT: Alguém está a concluir uma encomenda. Se não a concluir em breve, a encomenda será removida.
+      sv: Någon håller på att slutföra en beställning. Om den inte slutförs inom kort tas beställningen bort.
+    sales_ended:
+      en: Sales ended
+      de: Verkauf beendet
+      es: Venta terminada
+      fr: Ventes terminées
+      pt-PT: Vendas terminadas
+      sv: Försäljningen avslutad
+    sold_out:
+      en: Sold out
+      de: Ausverkauft
+      es: Agotado
+      fr: Complet
+      pt-PT: Esgotado
+      sv: Slutsålt

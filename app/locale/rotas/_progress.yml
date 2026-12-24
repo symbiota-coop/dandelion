@@ -1,0 +1,21 @@
+rotas:
+  _progress:
+    filled:
+      en:
+        one: "%{done}/%{count} shift filled"
+        other: "%{done}/%{count} shifts filled"
+      de:
+        one: "%{done}/%{count} Schicht besetzt"
+        other: "%{done}/%{count} Schichten besetzt"
+      es:
+        one: "%{done}/%{count} turno cubierto"
+        other: "%{done}/%{count} turnos cubiertos"
+      fr:
+        one: "%{done}/%{count} créneau pourvu"
+        other: "%{done}/%{count} créneaux pourvus"
+      pt-PT:
+        one: "%{done}/%{count} turno preenchido"
+        other: "%{done}/%{count} turnos preenchidos"
+      sv:
+        one: "%{done}/%{count} pass bemannat"
+        other: "%{done}/%{count} pass bemannade"

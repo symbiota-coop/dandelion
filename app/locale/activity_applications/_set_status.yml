@@ -1,0 +1,9 @@
+activity_applications:
+  _set_status:
+    statused:
+      en: by %{name} on %{date}
+      de: von %{name} am %{date}
+      es: por %{name} el %{date}
+      fr: par %{name} le %{date}
+      pt-PT: por %{name} em %{date}
+      sv: av %{name} den %{date}

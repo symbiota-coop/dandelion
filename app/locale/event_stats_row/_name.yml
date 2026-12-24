@@ -1,0 +1,30 @@
+event_stats_row:
+  _name:
+    locked:
+      en: Locked
+      de: Gesperrt
+      es: Bloqueado
+      fr: Verrouillé
+      pt-PT: Bloqueado
+      sv: Låst
+    secret:
+      en: Secret
+      de: Geheim
+      es: Secreto
+      fr: Secret
+      pt-PT: Secreto
+      sv: Hemlig
+    monthly_donors_only:
+      en: Monthly donors only
+      de: Nur monatliche Spender
+      es: Solo donantes mensuales
+      fr: Donateurs mensuels uniquement
+      pt-PT: Apenas para doadores mensais
+      sv: Endast månadsgivare
+    co_host:
+      en: Co-host
+      de: Mitgastgeber
+      es: Coanfitrión
+      fr: Co-hôte
+      pt-PT: Coanfitrião
+      sv: Medvärd

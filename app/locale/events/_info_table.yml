@@ -1,0 +1,58 @@
+events:
+  _info_table:
+    promoted_by:
+      en: Promoted by
+      de: Beworben von
+      es: Promocionado por
+      fr: Promu par
+      pt-PT: Promovido por
+      sv: Marknadsförs av
+    hosted_by:
+      en: Hosted by
+      de: Veranstaltet von
+      es: Organizado por
+      fr: Organisé par
+      pt-PT: Organizado por
+      sv: Värd
+    revenue_sharer_not_connected:
+      en: Revenue sharer not connect to this organisation
+      de: Umsatzbeteiligter ist nicht mit dieser Organisation verbunden
+      es: El socio de ingresos compartidos no está conectado a esta organización
+      fr: Le partenaire de partage des revenus n'est pas connecté à cette organisation
+      pt-PT: O parceiro de partilha de receitas não está ligado a esta organização
+      sv: Intäktsdelaren är inte kopplad till den här organisationen
+    activity:
+      en: Activity
+      de: Aktivität
+      es: Actividad
+      fr: Activité
+      pt-PT: Atividade
+      sv: Aktivitet
+    local_group:
+      en: Local group
+      de: Lokalgruppe
+      es: Grupo local
+      fr: Groupe local
+      pt-PT: Grupo local
+      sv: Lokalgrupp
+    facebook_event:
+      en: Facebook event
+      de: Facebook-Veranstaltung
+      es: Evento de Facebook
+      fr: Événement Facebook
+      pt-PT: Evento do Facebook
+      sv: Facebook-evenemang
+    enquiries_to:
+      en: Enquiries to
+      de: Anfragen an
+      es: Consultas a
+      fr: Renseignements auprès de
+      pt-PT: Contactos para informações
+      sv: Frågor till
+    add_to_calendar:
+      en: Add to calendar
+      de: Zum Kalender hinzufügen
+      es: Añadir al calendario
+      fr: Ajouter à l'agenda
+      pt-PT: Adicionar ao calendário
+      sv: Lägg till i kalendern

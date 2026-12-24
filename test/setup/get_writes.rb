@@ -51,12 +51,14 @@ module GetWrites
     { collection: 'events', fields: %w[page_views_count], route: 'GET /e/:slug', reason: "Counting a view of the event's page" },
     { collection: 'locations', fields: %w[events_count], route: 'GET /locations/:name', reason: "The location's count of events, cached when it is read" },
     { collection: 'event_boost_impressions', command: 'insert', route: 'GET /events', reason: 'Counting that a boosted event was shown' },
-    { collection: 'open_router_generations', command: 'insert', route: 'GET /search',
-      reason: "The log of the AI call that splits an events search's words (split_events_search), made when it's searched, within an hourly cap for everyone" },
     { collection: 'dragonfly_jobs', command: 'insert', reason: "An image URL's job, saved when the URL is first made, so the URL can name it" },
     { collection: 'read_receipts', command: 'insert', reason: 'Seeing a comment is what the "N people read this" it shows counts' },
     { collection: 'message_receipts', route: 'GET /messages/:username', reason: 'Opening a thread is reading its messages, which the sender sees as Read' },
     { collection: 'accounts', fields: %w[seen_intro_tour], route: 'GET /', reason: 'The intro tour shows once, so showing it is what marks it seen' },
+    { collection: 'accounts', fields: %w[last_checked_notifications], route: 'GET /',
+      reason: "The signed in homepage's newsfeed lists the notifications, so visiting it is viewing them (Account#checked_notifications!)" },
+    { collection: 'fragments', command: 'delete', route: 'GET /',
+      reason: "Viewing the notifications clears the cached dropdown, so its unread dot goes (Account#checked_notifications!)" },
     # Signing in by a link in an email (link_token, or sign_in_token in old emails) or by a sign in code is a GET by
     # design: the token or code is unguessable and is what authorises it, not the session (app/helpers/sign_in.rb)
     *signing_in('Signing in by a link token or sign in code', params: %w[link_token sign_in_token sign_in_code]),

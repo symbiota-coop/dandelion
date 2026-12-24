@@ -1,8 +1,0 @@
-en:
-  root:
-    _feedback:
-      title: Give us feedback on Dandelion
-      thanks: Thank you for your feedback!
-      placeholder: Send your thoughts, praise, suggestions or report an issue
-      record_voice_note: Record a voice note
-      send: Send feedback

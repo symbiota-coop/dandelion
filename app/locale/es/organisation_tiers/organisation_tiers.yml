@@ -1,8 +1,0 @@
-es:
-  organisation_tiers:
-    organisation_tiers:
-      intro: Los niveles te permiten ofrecer descuentos a quienes hacen donaciones periódicas a tu organización.
-      create: Crear un nivel
-      tier_name: Nombre del nivel
-      threshold: Umbral
-      gocardless_id: ID de GoCardless

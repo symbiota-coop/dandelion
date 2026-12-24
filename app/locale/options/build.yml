@@ -1,0 +1,16 @@
+options:
+  build:
+    return_to:
+      en: options
+      de: Optionen
+      es: opciones
+      fr: options
+      pt-PT: opções
+      sv: alternativ
+    create:
+      en: Create an option
+      de: Option erstellen
+      es: Crear una opción
+      fr: Créer une option
+      pt-PT: Criar uma opção
+      sv: Skapa ett alternativ

@@ -1,4 +1,0 @@
-fr:
-  emails:
-    activity_application:
-      applied_html: '%{name} a candidaté à %{activity}. <a href="%{url}">Voir la candidature</a>'

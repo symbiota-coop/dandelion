@@ -1,6 +1,0 @@
-en:
-  orders:
-    confirm_cancel:
-      confirm_html: Are you sure you want to cancel your RSVP to <a href="%{path}">%{name}</a>?
-      keep: No, keep my RSVP
-      cancel: Yes, cancel my RSVP

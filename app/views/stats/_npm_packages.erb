@@ -27,10 +27,10 @@
               <span class="badge text-bg-secondary ms-1" data-bs-toggle="tooltip" title="<%= t('.override_tooltip') %>"><%= t('.override') %></span>
             <% end %>
           </td>
-          <%= partial 'stats/version_bump_cells', locals: { cells: package[:version_bump_cells] } %>
-          <%= partial 'stats/release_date_cells', locals: { package: package } %>
-          <%= partial 'stats/downloads_cell', locals: { package: package } %>
-          <%= partial 'stats/package_info_cells', locals: { package: package } %>
+          <%= partial :'stats/version_bump_cells', locals: { cells: package[:version_bump_cells] } %>
+          <%= partial :'stats/release_date_cells', locals: { package: package } %>
+          <%= partial :'stats/downloads_cell', locals: { package: package } %>
+          <%= partial :'stats/package_info_cells', locals: { package: package } %>
           <td class="small"><code><%= package[:file] %></code></td>
         </tr>
       <% end %>
@@ -45,6 +45,6 @@
       searching: false,
       info: false,
       order: [[6, 'desc']],
-    });
-  });
+    })
+  })
 </script>

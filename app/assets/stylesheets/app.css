@@ -440,12 +440,20 @@
   top: 0;
 }
 
-/* The logo at the top of the sidebar, centred when it's minified */
+/* The logo at the top of the sidebar, centred in a box as wide as the minified sidebar, so it stays put when the
+   sidebar minifies or expands */
 .sidebar-brand {
   align-items: center;
   height: var(--header-height);
   margin-bottom: var(--space-xs);
-  padding: 0 var(--space-base);
+  padding-right: var(--space-base);
+}
+
+.sidebar-logo {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  width: var(--sidebar-width-minified);
 }
 
 .sidebar-brand img {
@@ -544,11 +552,16 @@
   --bs-nav-link-hover-color: var(--bs-white);
   --bs-nav-pills-border-radius: var(--bs-border-radius);
   --bs-nav-pills-link-active-color: var(--bs-white);
-  padding: 0 0.5em;
+  /* On the left, enough that the icons are centred where the minified sidebar centres them, so they and the links'
+     backgrounds stay put when it minifies or expands, like the logo */
+  --sidebar-nav-inset: calc(var(--sidebar-width-minified) / 2 - var(--bs-nav-link-padding-x) - 1.1875rem / 2);
+  padding: 0 0.5em 0 var(--sidebar-nav-inset);
   flex-wrap: nowrap;
 }
 
 .sidebar .nav-link {
+  /* As tall with its label hidden (minified) as with it, so the links don't move up and down */
+  min-height: calc(1.3rem + 2 * var(--bs-nav-link-padding-y));
   line-height: 1.3rem;
 }
 
@@ -607,14 +620,6 @@
   border-color: var(--bs-dropdown-divider-bg);
 }
 
-/* A label over a group of links; a divider when the sidebar is minified */
-.sidebar .nav-header {
-  padding: var(--space-base) var(--space-sm) var(--space-2xs);
-  font-size: var(--font-size-xs);
-  font-weight: 600;
-  color: var(--bs-gray-500);
-}
-
 /* text-bg-dark is the sidebar's own gray-900, so dark badges there step up to gray-800 */
 .sidebar .text-bg-dark {
   background-color: var(--bs-gray-800) !important;
@@ -657,6 +662,9 @@
     overflow: visible !important;
     z-index: 1020;
   }
+  .page-sidebar-minified .sidebar .nav {
+    padding-right: var(--sidebar-nav-inset);
+  }
   .page-sidebar-minified .sidebar .nav-link {
     justify-content: center;
     padding-left: var(--space-2xs);
@@ -669,16 +677,7 @@
   .page-sidebar-minified .sidebar .sub-menu {
     display: none;
   }
-  .page-sidebar-minified .sidebar .nav-header {
-    margin: var(--space-xs);
-    padding: 0;
-    border-top: 1px solid var(--bs-gray-800);
-  }
-  .page-sidebar-minified .sidebar .nav-header span {
-    display: none;
-  }
   .page-sidebar-minified .sidebar-brand {
-    justify-content: center;
     padding: 0;
   }
   .page-sidebar-minified .sidebar-moon {
@@ -729,8 +728,11 @@
   transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
+/* The arrow sits over the icons, centred in the minified sidebar's width, so it stays put when the sidebar minifies or
+   expands */
 .sidebar .sidebar-minify-btn i {
   display: block;
+  width: var(--sidebar-width-minified);
   line-height: 1.625rem;
 }
 
@@ -2563,6 +2565,11 @@ a.ui-menu-item-wrapper:hover {
   margin-bottom: var(--space-base);
 }
 
+/* Links under a search field and what follows it, as wide as the field so they start at its left edge */
+.search-input-links {
+  max-width: 32.5rem;
+}
+
 /* A bi-x icon, centred in its circle by flex rather than by the font's line height */
 .search-close {
   position: absolute;
@@ -3544,14 +3551,15 @@ table.event-details td {
   border-bottom: 1px solid var(--bs-border-color);
 }
 
-.card-header.chill {
-  background: var(--bs-white) !important;
-  color: var(--bs-body-color) !important;
-  border: none !important;
+/* A card's header is white with a hairline under it, unless it takes a background class (text-bg-primary, for booking and paying) */
+.card-header:not([class*="bg-"]) {
+  background: var(--bs-white);
+  color: var(--bs-body-color);
+  border: none;
   position: relative;
 }
 
-.card-header.chill::after {
+.card-header:not([class*="bg-"])::after {
   content: '';
   position: absolute;
   bottom: 0;

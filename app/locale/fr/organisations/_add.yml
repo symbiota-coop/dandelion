@@ -1,6 +1,0 @@
-fr:
-  organisations:
-    _add:
-      search: Rechercher des organisations
-      add: Ajouter %{role}
-      remove: Retirer %{role}

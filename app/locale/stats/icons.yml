@@ -1,0 +1,23 @@
+stats:
+  icons:
+    pattern:
+      en: Pattern
+      de: Muster
+      es: Patrón
+      fr: Motif
+      pt-PT: Padrão
+      sv: Mönster
+    icon:
+      en: Icon
+      de: Symbol
+      es: Icono
+      fr: Icône
+      pt-PT: Ícone
+      sv: Ikon
+    count:
+      en: Count
+      de: Anzahl
+      es: Cantidad
+      fr: Nombre
+      pt-PT: Contagem
+      sv: Antal

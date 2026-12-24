@@ -1,7 +1,0 @@
-sv:
-  stats:
-    _transactions_table:
-      first_of: "10 av %{total}"
-      count: Antal
-      total: Totalt
-      xhr: XHR

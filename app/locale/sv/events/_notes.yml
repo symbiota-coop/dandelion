@@ -1,7 +1,0 @@
-sv:
-  events:
-    _notes:
-      private_note: Privat anteckning
-      private_notes: Privata anteckningar
-      placeholder: Privata anteckningar (bara synliga för evenemangets administratörer)
-      save: Spara anteckningar

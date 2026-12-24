@@ -197,13 +197,13 @@ class EventPaymentMethod
   end
 
   def matches?(record)
-    identity_fields.any? { |field| record.try(field).present? }
+    identity_fields.any? { |field| record.respond_to?(field) && record.public_send(field).present? }
   end
 
   def payment_id(record)
-    return unless payment_id_field
+    return unless payment_id_field && record.respond_to?(payment_id_field)
 
-    record.try(payment_id_field)
+    record.public_send(payment_id_field)
   end
 
   # Colours come from the badge-payment-<name> class in app.css
@@ -336,7 +336,7 @@ EventPaymentMethod.new('opencollective',
 
 EventPaymentMethod.new('evm',
                        label: lambda { |event|
-                         event.currency.in?(%w[BREAD USD]) ? I18n.t('lib.event_payment_method.pay_with_bread') : I18n.t('lib.event_payment_method.pay_with_chain', chain: event.chain.try(:name))
+                         event.currency.in?(%w[BREAD USD]) ? I18n.t('lib.event_payment_method.pay_with_bread') : I18n.t('lib.event_payment_method.pay_with_chain', chain: event.chain&.name)
                        },
                        badge_text: ->(record) { "EVM: #{record.evm_secret}" },
                        identity_fields: %i[evm_secret],

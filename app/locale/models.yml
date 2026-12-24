@@ -1,0 +1,2578 @@
+models:
+  account:
+    pronoun_his:
+      en: his
+      de: sein
+      es: su
+      fr: son
+      pt-PT: o seu
+      sv: sin
+    pronoun_her:
+      en: her
+      de: ihr
+      es: su
+      fr: son
+      pt-PT: o seu
+      sv: sin
+    pronoun_their:
+      en: their
+      de: sein
+      es: su
+      fr: son
+      pt-PT: o seu
+      sv: sin
+  activity:
+    privacy_open:
+      en: Anyone can join
+      de: Alle können beitreten
+      es: Cualquiera puede unirse
+      fr: Tout le monde peut rejoindre
+      pt-PT: Qualquer pessoa pode aderir
+      sv: Vem som helst kan gå med
+    privacy_closed:
+      en: People must apply to join
+      de: Man muss sich zum Beitritt bewerben
+      es: Hay que solicitar unirse
+      fr: Il faut candidater pour rejoindre
+      pt-PT: É necessário candidatar-se para aderir
+      sv: Man måste ansöka för att gå med
+    privacy_secret:
+      en: Invitation-only
+      de: Nur auf Einladung
+      es: Solo por invitación
+      fr: Sur invitation uniquement
+      pt-PT: Apenas por convite
+      sv: Endast med inbjudan
+    csv_export_subject:
+      en: Dandelion CSV export
+      de: Dandelion-CSV-Export
+      es: Exportación CSV de Dandelion
+      fr: Export CSV Dandelion
+      pt-PT: Exportação CSV do Dandelion
+      sv: CSV-export från Dandelion
+  activity_application:
+    statuses:
+      pending:
+        en: "Pending"
+        de: "Ausstehend"
+        es: "Pendiente"
+        fr: "En cours"
+        pt-PT: "Pendente"
+        sv: "Väntar"
+      to_interview:
+        en: "To interview"
+        de: "Zum Gespräch einladen"
+        es: "Para entrevistar"
+        fr: "À interviewer"
+        pt-PT: "Para entrevista"
+        sv: "Ska intervjuas"
+      on_hold:
+        en: "On hold"
+        de: "Zurückgestellt"
+        es: "En espera"
+        fr: "En attente"
+        pt-PT: "Em espera"
+        sv: "Pausad"
+      accepted:
+        en: "Accepted"
+        de: "Angenommen"
+        es: "Aceptada"
+        fr: "Acceptée"
+        pt-PT: "Aceite"
+        sv: "Godkänd"
+      rejected_to_contact:
+        en: "Rejected, to contact"
+        de: "Abgelehnt, zu benachrichtigen"
+        es: "Rechazada, pendiente de contactar"
+        fr: "Refusée, à contacter"
+        pt-PT: "Rejeitada, a contactar"
+        sv: "Avslagen, ska kontaktas"
+      rejected_contacted:
+        en: "Rejected, contacted"
+        de: "Abgelehnt, benachrichtigt"
+        es: "Rechazada, contactada"
+        fr: "Refusée, contactée"
+        pt-PT: "Rejeitada, contactado"
+        sv: "Avslagen, kontaktad"
+    application_subject:
+      en: Application to %{activity_name}
+      de: Bewerbung für %{activity_name}
+      es: Solicitud para %{activity_name}
+      fr: Candidature à %{activity_name}
+      pt-PT: Candidatura a %{activity_name}
+      sv: Ansökan till %{activity_name}
+    accepted_subject:
+      en: You've been accepted to %{activity_name}
+      de: Sie wurden für %{activity_name} angenommen
+      es: Te han aceptado en %{activity_name}
+      fr: Vous avez été accepté à %{activity_name}
+      pt-PT: Foi aceite em %{activity_name}
+      sv: Du har blivit antagen till %{activity_name}
+  cohostship:
+    organisation_is_already_the_host:
+      en: is already the host
+      de: ist bereits Gastgeber
+      es: ya es la anfitriona
+      fr: est déjà l'hôte
+      pt-PT: já é anfitriã
+      sv: är redan värd
+  comment:
+    description:
+      commented_on_application_html:
+        en: "<strong>%{name}</strong> commented on <strong>%{owner}</strong>'s application"
+        de: "<strong>%{name}</strong> hat die Bewerbung von <strong>%{owner}</strong> kommentiert"
+        es: "<strong>%{name}</strong> comentó la solicitud de <strong>%{owner}</strong>"
+        fr: "<strong>%{name}</strong> a commenté la candidature de <strong>%{owner}</strong>"
+        pt-PT: "<strong>%{name}</strong> comentou a candidatura de <strong>%{owner}</strong>"
+        sv: "<strong>%{name}</strong> kommenterade <strong>%{owner}</strong>s ansökan"
+      started_thread_html:
+        en: "<strong>%{name}</strong> started a thread"
+        de: "<strong>%{name}</strong> hat einen Thread begonnen"
+        es: "<strong>%{name}</strong> inició un hilo"
+        fr: "<strong>%{name}</strong> a lancé une discussion"
+        pt-PT: "<strong>%{name}</strong> iniciou uma conversa"
+        sv: "<strong>%{name}</strong> startade en tråd"
+      commented_html:
+        en: "<strong>%{name}</strong> commented"
+        de: "<strong>%{name}</strong> hat kommentiert"
+        es: "<strong>%{name}</strong> comentó"
+        fr: "<strong>%{name}</strong> a commenté"
+        pt-PT: "<strong>%{name}</strong> comentou"
+        sv: "<strong>%{name}</strong> kommenterade"
+      replied_html:
+        en: "<strong>%{name}</strong> replied"
+        de: "<strong>%{name}</strong> hat geantwortet"
+        es: "<strong>%{name}</strong> respondió"
+        fr: "<strong>%{name}</strong> a répondu"
+        pt-PT: "<strong>%{name}</strong> respondeu"
+        sv: "<strong>%{name}</strong> svarade"
+    body_cannot_be_a_duplicate:
+      en: cannot be a duplicate
+      de: darf kein Duplikat sein
+      es: no puede estar duplicado
+      fr: ne peut pas être un doublon
+      pt-PT: não pode ser duplicado
+      sv: får inte vara en dubblett
+    mapplication_subject:
+      en: '%{name}''s application'
+      de: 'Bewerbung von %{name}'
+      es: 'Solicitud de %{name}'
+      fr: "Candidature de %{name}"
+      pt-PT: 'Candidatura de %{name}'
+      sv: "%{name}s ansökan"
+    reply_subject:
+      en: 'Re: %{subject}'
+      de: 'Re: %{subject}'
+      es: 'Re: %{subject}'
+      fr: "Re : %{subject}"
+      pt-PT: 'Re: %{subject}'
+      sv: 'Sv: %{subject}'
+  discount_code:
+    percentage_discount_or_fixed_discount_must_be_present:
+      en: or fixed discount must be present
+      de: oder fester Rabatt muss angegeben sein
+      es: o el descuento fijo debe estar presente
+      fr: ou la réduction fixe doit être renseignée
+      pt-PT: ou o desconto fixo tem de estar preenchido
+      sv: eller fast rabatt måste anges
+    percentage_discount_cannot_be_present_if_there_is_a:
+      en: cannot be present if there is a fixed discount
+      de: darf nicht angegeben sein, wenn es einen festen Rabatt gibt
+      es: no puede estar presente si hay un descuento fijo
+      fr: ne peut pas être renseigné s'il y a une réduction fixe
+      pt-PT: não pode estar preenchido se existir um desconto fixo
+      sv: får inte anges om det finns en fast rabatt
+    percentage_discount_must_be_less_or_equal_to_100:
+      en: must be less or equal to 100%
+      de: darf höchstens 100 % betragen
+      es: debe ser menor o igual que 100 %
+      fr: doit être inférieur ou égal à 100 %
+      pt-PT: tem de ser igual ou inferior a 100%
+      sv: får vara högst 100 %
+    fixed_discount_currency_must_be_present_if_there_is_a:
+      en: must be present if there is a fixed discount amount
+      de: muss angegeben sein, wenn es einen festen Rabattbetrag gibt
+      es: debe estar presente si hay un importe de descuento fijo
+      fr: doit être renseignée s'il y a un montant de réduction fixe
+      pt-PT: tem de estar preenchida se existir um valor de desconto fixo
+      sv: måste anges om det finns ett fast rabattbelopp
+    maximum_uses_must_be_at_least_1_or_blank:
+      en: must be at least 1, or blank for unlimited uses
+      de: muss mindestens 1 sein, oder leer für unbegrenzte Verwendungen
+      es: debe ser al menos 1, o estar en blanco para usos ilimitados
+      fr: doit être d'au moins 1, ou vide pour un nombre d'utilisations illimité
+      pt-PT: tem de ser pelo menos 1, ou ficar em branco para utilizações ilimitadas
+      sv: måste vara minst 1, eller tomt för obegränsad användning
+  donation:
+    amount_minimum_is_0_01:
+      en: minimum is 0.01
+      de: Minimum ist 0,01
+      es: el mínimo es 0,01
+      fr: le minimum est de 0,01
+      pt-PT: o mínimo é 0,01
+      sv: lägsta belopp är 0,01
+    amount_is_insufficient:
+      en: is insufficient
+      de: ist nicht ausreichend
+      es: es insuficiente
+      fr: est insuffisant
+      pt-PT: é insuficiente
+      sv: är för lågt
+  event_boost:
+    event_must_be_live:
+      en: must be live
+      de: muss live sein
+      es: debe estar publicado
+      fr: doit être en ligne
+      pt-PT: tem de estar ativo
+      sv: måste vara publicerat
+    event_must_be_publicly_visible:
+      en: must be publicly visible
+      de: muss öffentlich sichtbar sein
+      es: debe ser visible públicamente
+      fr: doit être visible publiquement
+      pt-PT: tem de ser visível publicamente
+      sv: måste vara offentligt synligt
+    start_time_must_be_on_the_hour:
+      en: must be on the hour
+      de: muss zur vollen Stunde sein
+      es: debe ser en punto
+      fr: doit être à l'heure pile
+      pt-PT: tem de ser numa hora certa
+      sv: måste vara på en hel timme
+    start_time_must_be_this_hour_or_later:
+      en: must be this hour or later
+      de: muss in dieser Stunde oder später liegen
+      es: debe ser esta hora o una posterior
+      fr: doit être à cette heure ou plus tard
+      pt-PT: tem de ser esta hora ou posterior
+      sv: måste vara denna timme eller senare
+    status_pending_payment:
+      en: Pending payment
+      de: Zahlung ausstehend
+      es: Pago pendiente
+      fr: En attente de paiement
+      pt-PT: Pagamento pendente
+      sv: Väntar på betalning
+    status_active_now:
+      en: Active now
+      de: Jetzt aktiv
+      es: Activo ahora
+      fr: Actif actuellement
+      pt-PT: Ativo agora
+      sv: Aktiv nu
+    status_upcoming:
+      en: Upcoming
+      de: Bevorstehend
+      es: Próximo
+      fr: À venir
+      pt-PT: Próximo
+      sv: Kommande
+    status_ended:
+      en: Ended
+      de: Beendet
+      es: Finalizado
+      fr: Terminé
+      pt-PT: Terminado
+      sv: Avslutad
+    hourly_amount_must_be_at_least:
+      en: must be at least %{amount}
+      de: muss mindestens %{amount} betragen
+      es: debe ser al menos %{amount}
+      fr: doit être d'au moins %{amount}
+      pt-PT: tem de ser pelo menos %{amount}
+      sv: måste vara minst %{amount}
+  event_feedback:
+    response_cannot_be_set_when_feedback_is_anonymous:
+      en: cannot be set when feedback is anonymous and not publicly visible
+      de: kann nicht festgelegt werden, wenn das Feedback anonym und nicht öffentlich sichtbar ist
+      es: no se puede establecer cuando la opinión es anónima y no es visible públicamente
+      fr: ne peut pas être renseignée quand l'avis est anonyme et non visible publiquement
+      pt-PT: não pode ser definida quando o feedback é anónimo e não é visível publicamente
+      sv: kan inte anges när feedbacken är anonym och inte offentligt synlig
+    already_has_your_feedback:
+      en: already has your feedback
+      de: hat bereits Ihr Feedback
+      es: ya tiene tu opinión
+      fr: a déjà reçu votre avis
+      pt-PT: já tem o seu feedback
+      sv: har redan din feedback
+    anonymous:
+      en: Anonymous
+      de: Anonym
+      es: Anónimo
+      fr: Anonyme
+      pt-PT: Anónimo
+      sv: Anonym
+    response_subject:
+      en: '%{organisation_name} responded to your feedback on %{event_name}'
+      de: '%{organisation_name} hat auf Ihr Feedback zu %{event_name} geantwortet'
+      es: '%{organisation_name} ha respondido a tu opinión sobre %{event_name}'
+      fr: "%{organisation_name} a répondu à votre avis sur %{event_name}"
+      pt-PT: '%{organisation_name} respondeu ao seu feedback sobre %{event_name}'
+      sv: '%{organisation_name} svarade på din feedback om %{event_name}'
+    destroyed_subject:
+      en: '%{name} deleted feedback for %{event_name}'
+      de: '%{name} hat Feedback zu %{event_name} gelöscht'
+      es: '%{name} ha eliminado una opinión sobre %{event_name}'
+      fr: "%{name} a supprimé un avis sur %{event_name}"
+      pt-PT: '%{name} eliminou o feedback sobre %{event_name}'
+      sv: '%{name} tog bort feedback om %{event_name}'
+  event_session:
+    start_time_must_be_after_event_start_time:
+      en: must be after event start time
+      de: muss nach dem Beginn der Veranstaltung liegen
+      es: debe ser posterior al inicio del evento
+      fr: doit être après l'heure de début de l'événement
+      pt-PT: tem de ser posterior ao início do evento
+      sv: måste vara efter evenemangets starttid
+    end_time_must_be_before_event_end_time:
+      en: must be before event end time
+      de: muss vor dem Ende der Veranstaltung liegen
+      es: debe ser anterior al final del evento
+      fr: doit être avant l'heure de fin de l'événement
+      pt-PT: tem de ser anterior ao fim do evento
+      sv: måste vara före evenemangets sluttid
+  follow:
+    followee_cannot_be_the_same_as_follower:
+      en: cannot be the same as follower
+      de: darf nicht dasselbe sein wie der Follower
+      es: no puede ser la misma que quien sigue
+      fr: ne peut pas être identique à l'abonné
+      pt-PT: não pode ser igual ao seguidor
+      sv: får inte vara samma som följaren
+  gathering:
+    stripe_sk_must_start_with_sk:
+      en: must start with sk_
+      de: muss mit sk_ beginnen
+      es: debe empezar por sk_
+      fr: doit commencer par sk_
+      pt-PT: tem de começar por sk_
+      sv: måste börja med sk_
+    stripe_pk_must_start_with_pk:
+      en: must start with pk_
+      de: muss mit pk_ beginnen
+      es: debe empezar por pk_
+      fr: doit commencer par pk_
+      pt-PT: tem de começar por pk_
+      sv: måste börja med pk_
+    welcome_email_default:
+      en: "<p>Hi %recipient.firstname%,</p>\n\n<p>You're now a member of [gathering_name] on Dandelion.</p>\n\n<p>\n  [sign_in_details]\n</p>"
+      de: "<p>Hallo %recipient.firstname%,</p>\n\n<p>Sie sind jetzt Mitglied von [gathering_name] auf Dandelion.</p>\n\n<p>\n  [sign_in_details]\n</p>"
+      es: "<p>Hola %recipient.firstname%:</p>\n\n<p>Ya eres miembro de [gathering_name] en Dandelion.</p>\n\n<p>\n  [sign_in_details]\n</p>"
+      fr: "<p>Bonjour %recipient.firstname%,</p>\n\n<p>Vous êtes désormais membre de [gathering_name] sur Dandelion.</p>\n\n<p>\n  [sign_in_details]\n</p>"
+      pt-PT: "<p>Olá %recipient.firstname%,</p>\n\n<p>Passou a ser membro de [gathering_name] no Dandelion.</p>\n\n<p>\n  [sign_in_details]\n</p>"
+      sv: "<p>Hej %recipient.firstname%,</p>\n\n<p>Du är nu medlem i [gathering_name] på Dandelion.</p>\n\n<p>\n  [sign_in_details]\n</p>"
+    filter_payment:
+      en: Payment
+      de: Zahlung
+      es: Pago
+      fr: Paiement
+      pt-PT: Pagamento
+      sv: Betalning
+    filter_paid_something:
+      en: Paid something
+      de: Etwas bezahlt
+      es: Ha pagado algo
+      fr: A payé quelque chose
+      pt-PT: Pagou alguma coisa
+      sv: Har betalat något
+    filter_paid_nothing:
+      en: Paid nothing
+      de: Nichts bezahlt
+      es: No ha pagado nada
+      fr: N'a rien payé
+      pt-PT: Não pagou nada
+      sv: Har inte betalat något
+    filter_balance:
+      en: Balance
+      de: Saldo
+      es: Saldo
+      fr: Solde
+      pt-PT: Saldo
+      sv: Saldo
+    filter_more_to_pay:
+      en: More to pay
+      de: Noch zu zahlen
+      es: Le queda por pagar
+      fr: Reste à payer
+      pt-PT: Falta pagar
+      sv: Har mer att betala
+    filter_no_more_to_pay:
+      en: No more to pay
+      de: Nichts mehr zu zahlen
+      es: No le queda nada por pagar
+      fr: Plus rien à payer
+      pt-PT: Nada mais a pagar
+      sv: Har inget mer att betala
+    filter_overpaid:
+      en: Overpaid
+      de: Zu viel bezahlt
+      es: Ha pagado de más
+      fr: Trop-perçu
+      pt-PT: Pagou a mais
+      sv: Har betalat för mycket
+    filter_shifts:
+      en: Shifts
+      de: Schichten
+      es: Turnos
+      fr: Créneaux
+      pt-PT: Turnos
+      sv: Pass
+    filter_with_shifts:
+      en: With shifts
+      de: Mit Schichten
+      es: Con turnos
+      fr: Avec créneaux
+      pt-PT: Com turnos
+      sv: Med pass
+    filter_without_shifts:
+      en: Without shifts
+      de: Ohne Schichten
+      es: Sin turnos
+      fr: Sans créneaux
+      pt-PT: Sem turnos
+      sv: Utan pass
+    filter_shift_points:
+      en: Shift points
+      de: Schichtpunkte
+      es: Puntos de turno
+      fr: Points de créneaux
+      pt-PT: Pontos de turno
+      sv: Passpoäng
+    filter_sufficient_points:
+      en: Sufficient shift points
+      de: Ausreichend Schichtpunkte
+      es: Puntos de turno suficientes
+      fr: Points de créneaux suffisants
+      pt-PT: Pontos de turno suficientes
+      sv: Tillräckligt med passpoäng
+    filter_insufficient_points:
+      en: Insufficient shift points
+      de: Zu wenige Schichtpunkte
+      es: Puntos de turno insuficientes
+      fr: Points de créneaux insuffisants
+      pt-PT: Pontos de turno insuficientes
+      sv: Otillräckligt med passpoäng
+    filter_teams:
+      en: Teams
+      de: Teams
+      es: Equipos
+      fr: Équipes
+      pt-PT: Equipas
+      sv: Team
+    filter_with_teams:
+      en: With teams
+      de: Mit Teams
+      es: Con equipos
+      fr: Avec équipes
+      pt-PT: Com equipas
+      sv: Med team
+    filter_without_teams:
+      en: Without teams
+      de: Ohne Teams
+      es: Sin equipos
+      fr: Sans équipes
+      pt-PT: Sem equipas
+      sv: Utan team
+    filter_with_option:
+      en: With %{option}
+      de: Mit %{option}
+      es: Con %{option}
+      fr: Avec %{option}
+      pt-PT: Com %{option}
+      sv: Med %{option}
+    filter_without_option:
+      en: Without %{option}
+      de: Ohne %{option}
+      es: Sin %{option}
+      fr: Sans %{option}
+      pt-PT: Sem %{option}
+      sv: Utan %{option}
+    filter_women:
+      en: Women
+      de: Frauen
+      es: Mujeres
+      fr: Femmes
+      pt-PT: Mulheres
+      sv: Kvinnor
+    filter_men:
+      en: Men
+      de: Männer
+      es: Hombres
+      fr: Hommes
+      pt-PT: Homens
+      sv: Män
+    filter_other_genders:
+      en: Other genders
+      de: Andere Geschlechter
+      es: Otros géneros
+      fr: Autres genres
+      pt-PT: Outros géneros
+      sv: Andra kön
+    filter_unknown_gender:
+      en: Gender not listed
+      de: Geschlecht nicht aufgeführt
+      es: Género no incluido en la lista
+      fr: Genre non listé
+      pt-PT: Género não listado
+      sv: Kön ej angivet
+    filter_admins:
+      en: Admins
+      de: Administratoren
+      es: Administradores
+      fr: Administrateurs
+      pt-PT: Administradores
+      sv: Administratörer
+    filter_threshold:
+      en: Suggesting magic number
+      de: Magische Zahl vorschlagen
+      es: Sugiriendo el número mágico
+      fr: Suggère le nombre magique
+      pt-PT: A sugerir o número mágico
+      sv: Föreslår magiskt tal
+  local_group:
+    geometry_must_be_a_geojson_polygon_or_multipolygon:
+      en: must be a GeoJSON Polygon or MultiPolygon
+      de: muss ein GeoJSON-Polygon oder -MultiPolygon sein
+      es: debe ser un Polygon o MultiPolygon de GeoJSON
+      fr: doit être un Polygon ou un MultiPolygon GeoJSON
+      pt-PT: tem de ser um Polygon ou MultiPolygon GeoJSON
+      sv: måste vara en GeoJSON-polygon eller multipolygon
+    geometry_is_invalid_unable_to_create_valid_polygons:
+      en: is invalid - unable to create valid polygons
+      de: ist ungültig – es konnten keine gültigen Polygone erstellt werden
+      es: 'no es válida: no se han podido crear polígonos válidos'
+      fr: "est invalide : impossible de créer des polygones valides"
+      pt-PT: é inválida - não foi possível criar polígonos válidos
+      sv: är ogiltig – det gick inte att skapa giltiga polygoner
+    geometry_is_not_a_valid_shape_check_for:
+      en: is not a valid shape (check for crossing edges and unclosed rings)
+      de: ist keine gültige Form (auf sich kreuzende Kanten und nicht geschlossene Ringe prüfen)
+      es: no es una forma válida (comprueba si hay bordes que se cruzan y anillos sin cerrar)
+      fr: n'est pas une forme valide (vérifiez les bords qui se croisent et les anneaux non fermés)
+      pt-PT: não é uma forma válida (verifique se há arestas que se cruzam e anéis por fechar)
+      sv: är inte en giltig form (kontrollera korsande kanter och oslutna ringar)
+  membership:
+    sign_in_html:
+      en: "<a href=\"%{url}\">Sign in to get involved with the co-creation!</a>"
+      de: "<a href=\"%{url}\">Melden Sie sich an, um bei der Ko-Kreation mitzumachen!</a>"
+      es: "<a href=\"%{url}\">¡Inicia sesión para participar en la cocreación!</a>"
+      fr: "<a href=\"%{url}\">Connectez-vous pour participer à la co-création !</a>"
+      pt-PT: "<a href=\"%{url}\">Inicie sessão para participar na cocriação!</a>"
+      sv: "<a href=\"%{url}\">Logga in för att vara med i samskapandet!</a>"
+    finish_setting_up_html:
+      en: "<a href=\"%{url}\">Click here to finish setting up your account and get involved with the co-creation!</a>"
+      de: "<a href=\"%{url}\">Klicken Sie hier, um Ihr Konto fertig einzurichten und bei der Ko-Kreation mitzumachen!</a>"
+      es: "<a href=\"%{url}\">¡Haz clic aquí para terminar de configurar tu cuenta y participar en la cocreación!</a>"
+      fr: "<a href=\"%{url}\">Cliquez ici pour finir de configurer votre compte et participer à la co-création !</a>"
+      pt-PT: "<a href=\"%{url}\">Clique aqui para terminar de configurar a sua conta e participar na cocriação!</a>"
+      sv: "<a href=\"%{url}\">Klicka här för att göra klart ditt konto och vara med i samskapandet!</a>"
+    shared_with_admins:
+      en: The gathering's admins
+      de: Die Administratoren der Zusammenkunft
+      es: Los administradores del encuentro
+      fr: Les administrateurs du rassemblement
+      pt-PT: Os administradores do encontro
+      sv: Sammankomstens administratörer
+    shared_with_members:
+      en: Everyone in the gathering
+      de: Alle in der Zusammenkunft
+      es: Todas las personas del encuentro
+      fr: Tous les membres du rassemblement
+      pt-PT: Todos os participantes no encontro
+      sv: Alla i sammankomsten
+    welcome_subject:
+      en: You're now a member of %{gathering_name}
+      de: Sie sind jetzt Mitglied von %{gathering_name}
+      es: Ya eres miembro de %{gathering_name}
+      fr: Vous êtes désormais membre de %{gathering_name}
+      pt-PT: Passou a ser membro de %{gathering_name}
+      sv: Du är nu medlem i %{gathering_name}
+  message:
+    messenger_is_not_able_to_message:
+      en: is not able to message
+      de: kann keine Nachrichten senden
+      es: no puede enviar mensajes
+      fr: ne peut pas envoyer de messages
+      pt-PT: não pode enviar mensagens
+      sv: kan inte skicka meddelanden
+    messengee_cant_be_yourself:
+      en: can't be yourself
+      de: darf nicht Sie selbst sein
+      es: no puede ser tú mismo
+      fr: ne peut pas être vous-même
+      pt-PT: não pode ser você próprio
+      sv: kan inte vara du själv
+    rate_limit:
+      en: You're sending messages too quickly. Please wait before sending more; if you need to reach many people, use your event or organisation's tools instead.
+      de: Sie senden Nachrichten zu schnell. Bitte warten Sie, bevor Sie weitere senden. Wenn Sie viele Personen erreichen möchten, nutzen Sie stattdessen die Werkzeuge Ihrer Veranstaltung oder Organisation.
+      es: Estás enviando mensajes demasiado rápido. Espera antes de enviar más; si necesitas llegar a mucha gente, usa las herramientas de tu evento u organización.
+      fr: Vous envoyez des messages trop rapidement. Veuillez patienter avant d'en envoyer d'autres ; si vous devez joindre beaucoup de monde, utilisez plutôt les outils de votre événement ou de votre organisation.
+      pt-PT: Está a enviar mensagens demasiado depressa. Aguarde antes de enviar mais; se precisar de chegar a muitas pessoas, utilize as ferramentas do seu evento ou da sua organização.
+      sv: Du skickar meddelanden för snabbt. Vänta lite innan du skickar fler. Om du behöver nå många personer, använd i stället verktygen för ditt evenemang eller din organisation.
+    email_subject:
+      en: '[Dandelion] Message from %{name}'
+      de: '[Dandelion] Nachricht von %{name}'
+      es: '[Dandelion] Mensaje de %{name}'
+      fr: "[Dandelion] Message de %{name}"
+      pt-PT: '[Dandelion] Mensagem de %{name}'
+      sv: '[Dandelion] Meddelande från %{name}'
+  notification:
+    type_not_found:
+      en: not found
+      de: nicht gefunden
+      es: no encontrado
+      fr: introuvable
+      pt-PT: não encontrado
+      sv: hittades inte
+    applied:
+      en: '%{account_name} applied'
+      de: '%{account_name} hat sich beworben'
+      es: '%{account_name} ha enviado una solicitud'
+      fr: "%{account_name} a candidaté"
+      pt-PT: '%{account_name} candidatou-se'
+      sv: '%{account_name} ansökte'
+    commented_on_application:
+      en: '%{account_name} commented on %{application_owner_name}''s application'
+      de: '%{account_name} hat die Bewerbung von %{application_owner_name} kommentiert'
+      es: '%{account_name} ha comentado en la solicitud de %{application_owner_name}'
+      fr: "%{account_name} a commenté la candidature de %{application_owner_name}"
+      pt-PT: '%{account_name} comentou a candidatura de %{application_owner_name}'
+      sv: '%{account_name} kommenterade %{application_owner_name}s ansökan'
+    commented_replied:
+      en: '%{account_name} replied to %{post_subject}'
+      de: '%{account_name} hat auf %{post_subject} geantwortet'
+      es: '%{account_name} ha respondido a %{post_subject}'
+      fr: "%{account_name} a répondu à %{post_subject}"
+      pt-PT: '%{account_name} respondeu a %{post_subject}'
+      sv: '%{account_name} svarade på %{post_subject}'
+    commented_started_thread:
+      en: '%{account_name} started a thread %{post_subject}'
+      de: '%{account_name} hat einen Thread %{post_subject} gestartet'
+      es: '%{account_name} ha iniciado un hilo: %{post_subject}'
+      fr: "%{account_name} a lancé un fil de discussion %{post_subject}"
+      pt-PT: '%{account_name} iniciou uma conversa %{post_subject}'
+      sv: '%{account_name} startade en tråd, %{post_subject}'
+    created_event:
+      en: '%{organisation_name} created the event %{event_name}'
+      de: '%{organisation_name} hat die Veranstaltung %{event_name} erstellt'
+      es: '%{organisation_name} ha creado el evento %{event_name}'
+      fr: "%{organisation_name} a créé l'événement %{event_name}"
+      pt-PT: '%{organisation_name} criou o evento %{event_name}'
+      sv: '%{organisation_name} skapade evenemanget %{event_name}'
+    created_event_with_when:
+      en: '%{organisation_name} created the event %{event_name}, %{when}'
+      de: '%{organisation_name} hat die Veranstaltung %{event_name} erstellt, %{when}'
+      es: '%{organisation_name} ha creado el evento %{event_name}, %{when}'
+      fr: "%{organisation_name} a créé l'événement %{event_name}, %{when}"
+      pt-PT: '%{organisation_name} criou o evento %{event_name}, %{when}'
+      sv: '%{organisation_name} skapade evenemanget %{event_name}, %{when}'
+    created_gathering:
+      en: '%{account_name} created the gathering'
+      de: '%{account_name} hat die Zusammenkunft erstellt'
+      es: '%{account_name} ha creado el encuentro'
+      fr: "%{account_name} a créé le rassemblement"
+      pt-PT: '%{account_name} criou o encontro'
+      sv: '%{account_name} skapade sammankomsten'
+    created_inventory_item:
+      en: '%{account_name} listed the item %{inventory_item_name}'
+      de: '%{account_name} hat den Gegenstand %{inventory_item_name} eingestellt'
+      es: '%{account_name} ha añadido el artículo %{inventory_item_name}'
+      fr: "%{account_name} a ajouté l'article %{inventory_item_name}"
+      pt-PT: '%{account_name} listou o item %{inventory_item_name}'
+      sv: '%{account_name} lade till föremålet %{inventory_item_name}'
+    created_inventory_item_anonymous:
+      en: Someone listed the item %{inventory_item_name}
+      de: Jemand hat den Gegenstand %{inventory_item_name} eingestellt
+      es: Alguien ha añadido el artículo %{inventory_item_name}
+      fr: Quelqu'un a ajouté l'article %{inventory_item_name}
+      pt-PT: Alguém listou o item %{inventory_item_name}
+      sv: Någon lade till föremålet %{inventory_item_name}
+    created_option:
+      en: '%{account_name} created the option %{option_name}'
+      de: '%{account_name} hat die Option %{option_name} erstellt'
+      es: '%{account_name} ha creado la opción %{option_name}'
+      fr: "%{account_name} a créé l'option %{option_name}"
+      pt-PT: '%{account_name} criou a opção %{option_name}'
+      sv: '%{account_name} skapade alternativet %{option_name}'
+    created_order:
+      en: '%{account_name} is going to %{event_name}'
+      de: '%{account_name} nimmt an %{event_name} teil'
+      es: '%{account_name} va a ir a %{event_name}'
+      fr: "%{account_name} participe à %{event_name}"
+      pt-PT: '%{account_name} vai a %{event_name}'
+      sv: '%{account_name} ska på %{event_name}'
+    created_organisation:
+      en: '%{account_name} created the organisation %{organisation_name}'
+      de: '%{account_name} hat die Organisation %{organisation_name} erstellt'
+      es: '%{account_name} ha creado la organización %{organisation_name}'
+      fr: "%{account_name} a créé l'organisation %{organisation_name}"
+      pt-PT: '%{account_name} criou a organização %{organisation_name}'
+      sv: '%{account_name} skapade organisationen %{organisation_name}'
+    created_organisation_anonymous:
+      en: A new organisation %{organisation_name} was created
+      de: Eine neue Organisation %{organisation_name} wurde erstellt
+      es: Se ha creado una nueva organización, %{organisation_name}
+      fr: Une nouvelle organisation, %{organisation_name}, a été créée
+      pt-PT: Foi criada uma nova organização, %{organisation_name}
+      sv: En ny organisation, %{organisation_name}, skapades
+    created_payment:
+      en: '%{account_name} made a payment of %{amount}'
+      de: '%{account_name} hat eine Zahlung über %{amount} geleistet'
+      es: '%{account_name} ha hecho un pago de %{amount}'
+      fr: "%{account_name} a effectué un paiement de %{amount}"
+      pt-PT: '%{account_name} fez um pagamento de %{amount}'
+      sv: '%{account_name} gjorde en betalning på %{amount}'
+    created_profile:
+      en: '%{account_name} joined Dandelion!'
+      de: '%{account_name} ist Dandelion beigetreten!'
+      es: '%{account_name} se ha unido a Dandelion.'
+      fr: "%{account_name} a rejoint Dandelion !"
+      pt-PT: '%{account_name} aderiu ao Dandelion!'
+      sv: '%{account_name} gick med i Dandelion!'
+    created_rota:
+      en: '%{account_name} created the rota %{rota_name}'
+      de: '%{account_name} hat den Dienstplan %{rota_name} erstellt'
+      es: '%{account_name} ha creado el cuadrante %{rota_name}'
+      fr: "%{account_name} a créé le planning %{rota_name}"
+      pt-PT: '%{account_name} criou a escala %{rota_name}'
+      sv: '%{account_name} skapade schemat %{rota_name}'
+    created_spend:
+      en: '%{account_name} spent %{amount} on %{spend_item}'
+      de: '%{account_name} hat %{amount} für %{spend_item} ausgegeben'
+      es: '%{account_name} ha gastado %{amount} en %{spend_item}'
+      fr: "%{account_name} a dépensé %{amount} pour %{spend_item}"
+      pt-PT: '%{account_name} gastou %{amount} em %{spend_item}'
+      sv: '%{account_name} spenderade %{amount} på %{spend_item}'
+    created_tactivity:
+      en: '%{account_name} proposed the activity %{tactivity_name} under %{timetable_name}'
+      de: '%{account_name} hat die Aktivität %{tactivity_name} für %{timetable_name} vorgeschlagen'
+      es: '%{account_name} ha propuesto la actividad %{tactivity_name} en %{timetable_name}'
+      fr: "%{account_name} a proposé l'activité %{tactivity_name} dans %{timetable_name}"
+      pt-PT: '%{account_name} propôs a atividade %{tactivity_name} em %{timetable_name}'
+      sv: '%{account_name} föreslog aktiviteten %{tactivity_name} i %{timetable_name}'
+    created_team:
+      en: '%{account_name} created the team %{team_name}'
+      de: '%{account_name} hat das Team %{team_name} erstellt'
+      es: '%{account_name} ha creado el equipo %{team_name}'
+      fr: "%{account_name} a créé l'équipe %{team_name}"
+      pt-PT: '%{account_name} criou a equipa %{team_name}'
+      sv: '%{account_name} skapade teamet %{team_name}'
+    created_timetable:
+      en: '%{account_name} created the timetable %{timetable_name}'
+      de: '%{account_name} hat das Programm %{timetable_name} erstellt'
+      es: '%{account_name} ha creado el programa %{timetable_name}'
+      fr: "%{account_name} a créé le programme %{timetable_name}"
+      pt-PT: '%{account_name} criou o horário %{timetable_name}'
+      sv: '%{account_name} skapade schemat %{timetable_name}'
+    interested_in_tactivity:
+      en: '%{account_name} is interested in %{tactivity_name}'
+      de: '%{account_name} interessiert sich für %{tactivity_name}'
+      es: '%{account_name} está interesado en %{tactivity_name}'
+      fr: "%{account_name} est intéressé par %{tactivity_name}"
+      pt-PT: '%{account_name} está interessado em %{tactivity_name}'
+      sv: '%{account_name} är intresserad av %{tactivity_name}'
+    joined_gathering_accepted:
+      en: '%{account_name} was accepted'
+      de: '%{account_name} wurde angenommen'
+      es: '%{account_name} ha sido aceptado'
+      fr: "%{account_name} a été accepté"
+      pt-PT: '%{account_name} foi aceite'
+      sv: '%{account_name} blev antagen'
+    joined_gathering_accepted_by:
+      en: '%{account_name} was accepted by %{processed_by_name}'
+      de: '%{account_name} wurde von %{processed_by_name} angenommen'
+      es: '%{account_name} ha sido aceptado por %{processed_by_name}'
+      fr: "%{account_name} a été accepté par %{processed_by_name}"
+      pt-PT: '%{account_name} foi aceite por %{processed_by_name}'
+      sv: '%{account_name} blev antagen av %{processed_by_name}'
+    joined_gathering_added_by:
+      en: '%{account_name} was added by %{added_by_name}'
+      de: '%{account_name} wurde von %{added_by_name} hinzugefügt'
+      es: '%{account_name} ha sido añadido por %{added_by_name}'
+      fr: "%{account_name} a été ajouté par %{added_by_name}"
+      pt-PT: '%{account_name} foi adicionado por %{added_by_name}'
+      sv: '%{account_name} lades till av %{added_by_name}'
+    joined_gathering_joined:
+      en: '%{account_name} joined the gathering'
+      de: '%{account_name} ist der Zusammenkunft beigetreten'
+      es: '%{account_name} se ha unido al encuentro'
+      fr: "%{account_name} a rejoint le rassemblement"
+      pt-PT: '%{account_name} aderiu ao encontro'
+      sv: '%{account_name} gick med i sammankomsten'
+    joined_team:
+      en: '%{account_name} joined the %{team_name} team'
+      de: '%{account_name} ist dem Team %{team_name} beigetreten'
+      es: '%{account_name} se ha unido al equipo %{team_name}'
+      fr: "%{account_name} a rejoint l'équipe %{team_name}"
+      pt-PT: '%{account_name} aderiu à equipa %{team_name}'
+      sv: '%{account_name} gick med i teamet %{team_name}'
+    left_feedback:
+      en: '%{account_name} left feedback on %{event_name}'
+      de: '%{account_name} hat Feedback zu %{event_name} hinterlassen'
+      es: '%{account_name} ha dejado su opinión sobre %{event_name}'
+      fr: "%{account_name} a laissé un avis sur %{event_name}"
+      pt-PT: '%{account_name} deixou feedback sobre %{event_name}'
+      sv: '%{account_name} lämnade feedback om %{event_name}'
+    left_feedback_no_event:
+      en: '%{account_name} left feedback on an event'
+      de: '%{account_name} hat Feedback zu einer Veranstaltung hinterlassen'
+      es: '%{account_name} ha dejado su opinión sobre un evento'
+      fr: "%{account_name} a laissé un avis sur un événement"
+      pt-PT: '%{account_name} deixou feedback sobre um evento'
+      sv: '%{account_name} lämnade feedback om ett evenemang'
+    left_gathering:
+      en: '%{account_name} is no longer a member'
+      de: '%{account_name} ist kein Mitglied mehr'
+      es: '%{account_name} ya no es miembro'
+      fr: "%{account_name} n'est plus membre"
+      pt-PT: '%{account_name} já não é membro'
+      sv: '%{account_name} är inte längre medlem'
+    link_view_activity:
+      en: View activity
+      de: Aktivität ansehen
+      es: Ver actividad
+      fr: Voir l'activité
+      pt-PT: Ver atividade
+      sv: Visa aktivitet
+    link_view_applications:
+      en: View applications
+      de: Bewerbungen ansehen
+      es: Ver solicitudes
+      fr: Voir les candidatures
+      pt-PT: Ver candidaturas
+      sv: Visa ansökningar
+    link_view_budget:
+      en: View budget
+      de: Budget ansehen
+      es: Ver presupuesto
+      fr: Voir le budget
+      pt-PT: Ver orçamento
+      sv: Visa budget
+    link_view_event:
+      en: View event
+      de: Veranstaltung ansehen
+      es: Ver evento
+      fr: Voir l'événement
+      pt-PT: Ver evento
+      sv: Visa evenemang
+    link_view_gathering:
+      en: View gathering
+      de: Zusammenkunft ansehen
+      es: Ver encuentro
+      fr: Voir le rassemblement
+      pt-PT: Ver encontro
+      sv: Visa sammankomst
+    link_view_inventory:
+      en: View inventory
+      de: Inventar ansehen
+      es: Ver inventario
+      fr: Voir l'inventaire
+      pt-PT: Ver inventário
+      sv: Visa inventarier
+    link_view_members:
+      en: View members
+      de: Mitglieder ansehen
+      es: Ver miembros
+      fr: Voir les membres
+      pt-PT: Ver membros
+      sv: Visa medlemmar
+    link_view_options:
+      en: View options
+      de: Optionen ansehen
+      es: Ver opciones
+      fr: Voir les options
+      pt-PT: Ver opções
+      sv: Visa alternativ
+    link_view_organisation:
+      en: View organisation
+      de: Organisation ansehen
+      es: Ver organización
+      fr: Voir l'organisation
+      pt-PT: Ver organização
+      sv: Visa organisation
+    link_view_post:
+      en: View post
+      de: Beitrag ansehen
+      es: Ver publicación
+      fr: Voir le message
+      pt-PT: Ver publicação
+      sv: Visa inlägg
+    link_view_profile:
+      en: View profile
+      de: Profil ansehen
+      es: Ver perfil
+      fr: Voir le profil
+      pt-PT: Ver perfil
+      sv: Visa profil
+    link_view_rotas:
+      en: View rotas
+      de: Dienstpläne ansehen
+      es: Ver cuadrantes
+      fr: Voir les plannings
+      pt-PT: Ver escalas
+      sv: Visa scheman
+    link_view_team:
+      en: View team
+      de: Team ansehen
+      es: Ver equipo
+      fr: Voir l'équipe
+      pt-PT: Ver equipa
+      sv: Visa team
+    link_view_timetable:
+      en: View timetable
+      de: Programm ansehen
+      es: Ver programa
+      fr: Voir le programme
+      pt-PT: Ver horário
+      sv: Visa schema
+    made_admin:
+      en: '%{account_name} was made an admin by %{admin_status_changed_by_name}'
+      de: '%{account_name} wurde von %{admin_status_changed_by_name} zum Administrator gemacht'
+      es: '%{admin_status_changed_by_name} ha nombrado administrador a %{account_name}'
+      fr: "%{account_name} a été nommé administrateur par %{admin_status_changed_by_name}"
+      pt-PT: '%{account_name} foi promovido a administrador por %{admin_status_changed_by_name}'
+      sv: '%{account_name} gjordes till administratör av %{admin_status_changed_by_name}'
+    mapplication_removed:
+      en: '%{account_name}''s application was deleted'
+      de: 'Die Bewerbung von %{account_name} wurde gelöscht'
+      es: 'Se ha eliminado la solicitud de %{account_name}'
+      fr: "La candidature de %{account_name} a été supprimée"
+      pt-PT: 'A candidatura de %{account_name} foi eliminada'
+      sv: '%{account_name}s ansökan togs bort'
+    reacted_to_a_comment:
+      en: '%{account_name} reacted with %{reaction} to %{commenter_name} comment in %{post_subject}'
+      de: '%{account_name} hat mit %{reaction} auf den Kommentar von %{commenter_name} in %{post_subject} reagiert'
+      es: '%{account_name} ha reaccionado con %{reaction} al comentario de %{commenter_name} en %{post_subject}'
+      fr: "%{account_name} a réagi avec %{reaction} au commentaire de %{commenter_name} dans %{post_subject}"
+      pt-PT: '%{account_name} reagiu com %{reaction} ao comentário de %{commenter_name} em %{post_subject}'
+      sv: '%{account_name} reagerade med %{reaction} på %{commenter_name}s kommentar i %{post_subject}'
+    scheduled_tactivity:
+      en: '%{scheduled_by_name} scheduled the activity %{tactivity_name}'
+      de: '%{scheduled_by_name} hat die Aktivität %{tactivity_name} eingeplant'
+      es: '%{scheduled_by_name} ha programado la actividad %{tactivity_name}'
+      fr: "%{scheduled_by_name} a programmé l'activité %{tactivity_name}"
+      pt-PT: '%{scheduled_by_name} agendou a atividade %{tactivity_name}'
+      sv: '%{scheduled_by_name} schemalade aktiviteten %{tactivity_name}'
+    scheduled_tactivity_anonymous:
+      en: The activity %{tactivity_name} was scheduled
+      de: Die Aktivität %{tactivity_name} wurde eingeplant
+      es: Se ha programado la actividad %{tactivity_name}
+      fr: L'activité %{tactivity_name} a été programmée
+      pt-PT: A atividade %{tactivity_name} foi agendada
+      sv: Aktiviteten %{tactivity_name} schemalades
+    signed_up_to_a_shift:
+      en: '%{account_name} signed up for a %{rota_name} shift'
+      de: '%{account_name} hat sich für eine Schicht im Dienstplan %{rota_name} eingetragen'
+      es: '%{account_name} se ha apuntado a un turno de %{rota_name}'
+      fr: "%{account_name} s'est inscrit à un créneau %{rota_name}"
+      pt-PT: '%{account_name} inscreveu-se num turno de %{rota_name}'
+      sv: '%{account_name} anmälde sig till ett pass i %{rota_name}'
+    starred_event:
+      en: '%{account_name} starred the event %{event_name}'
+      de: '%{account_name} hat die Veranstaltung %{event_name} mit einem Stern markiert'
+      es: '%{account_name} ha marcado con estrella el evento %{event_name}'
+      fr: "%{account_name} a mis en favori l'événement %{event_name}"
+      pt-PT: '%{account_name} marcou o evento %{event_name} com estrela'
+      sv: '%{account_name} stjärnmärkte evenemanget %{event_name}'
+    unadmined:
+      en: '%{account_name} was unadmined by %{admin_status_changed_by_name}'
+      de: '%{account_name} wurde von %{admin_status_changed_by_name} als Administrator entfernt'
+      es: '%{admin_status_changed_by_name} ha quitado el rol de administrador a %{account_name}'
+      fr: "%{account_name} a perdu son rôle d'administrateur, retiré par %{admin_status_changed_by_name}"
+      pt-PT: '%{account_name} deixou de ser administrador, por decisão de %{admin_status_changed_by_name}'
+      sv: '%{account_name} fråntogs administratörsrollen av %{admin_status_changed_by_name}'
+    unscheduled_tactivity:
+      en: '%{scheduled_by_name} unscheduled the activity %{tactivity_name}'
+      de: '%{scheduled_by_name} hat die Aktivität %{tactivity_name} aus dem Programm genommen'
+      es: '%{scheduled_by_name} ha quitado de la programación la actividad %{tactivity_name}'
+      fr: "%{scheduled_by_name} a déprogrammé l'activité %{tactivity_name}"
+      pt-PT: '%{scheduled_by_name} cancelou o agendamento da atividade %{tactivity_name}'
+      sv: '%{scheduled_by_name} avschemalade aktiviteten %{tactivity_name}'
+    unscheduled_tactivity_anonymous:
+      en: The activity %{tactivity_name} was unscheduled
+      de: Die Aktivität %{tactivity_name} wurde aus dem Programm genommen
+      es: Se ha quitado de la programación la actividad %{tactivity_name}
+      fr: L'activité %{tactivity_name} a été déprogrammée
+      pt-PT: O agendamento da atividade %{tactivity_name} foi cancelado
+      sv: Aktiviteten %{tactivity_name} avschemalades
+    updated_event:
+      en: '%{organisation_name} updated the event %{event_name}'
+      de: '%{organisation_name} hat die Veranstaltung %{event_name} aktualisiert'
+      es: '%{organisation_name} ha actualizado el evento %{event_name}'
+      fr: "%{organisation_name} a mis à jour l'événement %{event_name}"
+      pt-PT: '%{organisation_name} atualizou o evento %{event_name}'
+      sv: '%{organisation_name} uppdaterade evenemanget %{event_name}'
+    updated_event_with_when:
+      en: '%{organisation_name} updated the event %{event_name}, %{when}'
+      de: '%{organisation_name} hat die Veranstaltung %{event_name} aktualisiert, %{when}'
+      es: '%{organisation_name} ha actualizado el evento %{event_name}, %{when}'
+      fr: "%{organisation_name} a mis à jour l'événement %{event_name}, %{when}"
+      pt-PT: '%{organisation_name} atualizou o evento %{event_name}, %{when}'
+      sv: '%{organisation_name} uppdaterade evenemanget %{event_name}, %{when}'
+    updated_profile:
+      en: '%{account_name} updated %{account_pronoun} profile'
+      de: '%{account_name} hat %{account_pronoun} Profil aktualisiert'
+      es: '%{account_name} ha actualizado %{account_pronoun} perfil'
+      fr: "%{account_name} a mis à jour %{account_pronoun} profil"
+      pt-PT: '%{account_name} atualizou %{account_pronoun} perfil'
+      sv: '%{account_name} uppdaterade %{account_pronoun} profil'
+  mapplication:
+    statuses:
+      pending:
+        en: "Pending"
+        de: "Ausstehend"
+        es: "Pendiente"
+        fr: "En attente"
+        pt-PT: "Pendente"
+        sv: "Väntar"
+      accepted:
+        en: "Accepted"
+        de: "Angenommen"
+        es: "Aceptada"
+        fr: "Acceptée"
+        pt-PT: "Aceite"
+        sv: "Godkänd"
+      paused:
+        en: "Paused"
+        de: "Pausiert"
+        es: "En pausa"
+        fr: "En pause"
+        pt-PT: "Em pausa"
+        sv: "Pausad"
+  option:
+    # Each type within a sentence ("With %{option}")
+    types_in_sentence:
+      tier:
+        en: "tier"
+        de: "Stufe"
+        es: "nivel"
+        fr: "palier"
+        pt-PT: "nível"
+        sv: "nivå"
+      accommodation:
+        en: "accommodation"
+        de: "Unterkunft"
+        es: "alojamiento"
+        fr: "hébergement"
+        pt-PT: "alojamento"
+        sv: "boende"
+      transport:
+        en: "transport"
+        de: "Transport"
+        es: "transporte"
+        fr: "transport"
+        pt-PT: "transporte"
+        sv: "transport"
+      food:
+        en: "food"
+        de: "Verpflegung"
+        es: "comida"
+        fr: "repas"
+        pt-PT: "alimentação"
+        sv: "mat"
+      extra:
+        en: "extra"
+        de: "Extra"
+        es: "extra"
+        fr: "extra"
+        pt-PT: "extra"
+        sv: "extra"
+    types:
+      tier:
+        en: "Tier"
+        de: "Stufe"
+        es: "Nivel"
+        fr: "Palier"
+        pt-PT: "Nível"
+        sv: "Nivå"
+      accommodation:
+        en: "Accommodation"
+        de: "Unterkunft"
+        es: "Alojamiento"
+        fr: "Hébergement"
+        pt-PT: "Alojamento"
+        sv: "Boende"
+      transport:
+        en: "Transport"
+        de: "Transport"
+        es: "Transporte"
+        fr: "Transport"
+        pt-PT: "Transporte"
+        sv: "Transport"
+      food:
+        en: "Food"
+        de: "Verpflegung"
+        es: "Comida"
+        fr: "Repas"
+        pt-PT: "Alimentação"
+        sv: "Mat"
+      extra:
+        en: "Extra"
+        de: "Extra"
+        es: "Extra"
+        fr: "Extra"
+        pt-PT: "Extra"
+        sv: "Extra"
+    type_headings:
+      tier:
+        en: "Tiers"
+        de: "Stufen"
+        es: "Niveles"
+        fr: "Paliers"
+        pt-PT: "Níveis"
+        sv: "Nivåer"
+      accommodation:
+        en: "Accommodation"
+        de: "Unterkunft"
+        es: "Alojamiento"
+        fr: "Hébergement"
+        pt-PT: "Alojamento"
+        sv: "Boende"
+      transport:
+        en: "Transport"
+        de: "Transport"
+        es: "Transporte"
+        fr: "Transport"
+        pt-PT: "Transporte"
+        sv: "Transport"
+      food:
+        en: "Food"
+        de: "Verpflegung"
+        es: "Comida"
+        fr: "Repas"
+        pt-PT: "Alimentação"
+        sv: "Mat"
+      extra:
+        en: "Extras"
+        de: "Extras"
+        es: "Extras"
+        fr: "Extras"
+        pt-PT: "Extras"
+        sv: "Extra"
+  order:
+    receipt_title:
+      en: DONATION RECEIPT
+      de: SPENDENQUITTUNG
+      es: RECIBO DE DONACIÓN
+      fr: REÇU DE DON
+      pt-PT: RECIBO DE DONATIVO
+      sv: KVITTO PÅ DONATION
+    receipt_no:
+      en: Receipt no.
+      de: Quittungsnr.
+      es: N.º de recibo
+      fr: Reçu n°
+      pt-PT: Recibo n.º
+      sv: Kvittonr
+    receipt_date_of_payment:
+      en: Date of payment
+      de: Zahlungsdatum
+      es: Fecha de pago
+      fr: Date du paiement
+      pt-PT: Data do pagamento
+      sv: Betalningsdatum
+    receipt_received_from:
+      en: Received from
+      de: Erhalten von
+      es: Recibido de
+      fr: Reçu de
+      pt-PT: Recebido de
+      sv: Mottaget från
+    receipt_payment_reference:
+      en: Payment reference
+      de: Zahlungsreferenz
+      es: Referencia de pago
+      fr: Référence du paiement
+      pt-PT: Referência de pagamento
+      sv: Betalningsreferens
+    receipt_amount:
+      en: Amount
+      de: Betrag
+      es: Importe
+      fr: Montant
+      pt-PT: Montante
+      sv: Belopp
+    receipt_donation_line:
+      en: 'Donation to Dandelion
+
+        Made with an order for %{event_name} (%{url})'
+      de: 'Spende an Dandelion
+
+        Geleistet mit einer Bestellung für %{event_name} (%{url})'
+      es: 'Donación a Dandelion
+
+        Hecha con un pedido para %{event_name} (%{url})'
+      fr: "Don à Dandelion\nEffectué avec une commande pour %{event_name} (%{url})"
+      pt-PT: 'Donativo ao Dandelion
+
+        Feito com uma encomenda para %{event_name} (%{url})'
+      sv: "Donation till Dandelion\nGjord med en beställning för %{event_name} (%{url})"
+    receipt_total_received:
+      en: Total received
+      de: Erhaltener Gesamtbetrag
+      es: Total recibido
+      fr: Total reçu
+      pt-PT: Total recebido
+      sv: Totalt mottaget
+    receipt_thank_you:
+      en: Thank you for supporting Dandelion.
+      de: Vielen Dank für Ihre Unterstützung von Dandelion.
+      es: Gracias por apoyar a Dandelion.
+      fr: Merci de soutenir Dandelion.
+      pt-PT: Obrigado por apoiar o Dandelion.
+      sv: Tack för att du stöder Dandelion.
+  organisation:
+    ticket_email_title_default:
+      en: '[ticket_or_tickets] to [event_name]'
+      de: '[ticket_or_tickets] für [event_name]'
+      es: '[ticket_or_tickets] para [event_name]'
+      fr: "[ticket_or_tickets] pour [event_name]"
+      pt-PT: '[ticket_or_tickets] para [event_name]'
+      sv: '[ticket_or_tickets] till [event_name]'
+    recording_email_title_default:
+      en: Recording of [event_name]
+      de: Aufzeichnung von [event_name]
+      es: Grabación de [event_name]
+      fr: Enregistrement de [event_name]
+      pt-PT: Gravação de [event_name]
+      sv: Inspelning av [event_name]
+    reminder_email_title_default:
+      en: Reminder about [event_name]
+      de: Erinnerung an [event_name]
+      es: Recordatorio sobre [event_name]
+      fr: Rappel concernant [event_name]
+      pt-PT: Lembrete sobre [event_name]
+      sv: Påminnelse om [event_name]
+    feedback_email_title_default:
+      en: Feedback on [event_name]
+      de: Feedback zu [event_name]
+      es: Opiniones sobre [event_name]
+      fr: Avis sur [event_name]
+      pt-PT: Feedback sobre [event_name]
+      sv: Feedback på [event_name]
+    csv_export_subject:
+      en: Dandelion CSV export
+      de: Dandelion-CSV-Export
+      es: Exportación CSV de Dandelion
+      fr: Export CSV Dandelion
+      pt-PT: Exportação CSV do Dandelion
+      sv: CSV-export från Dandelion
+    ticket_email_greeting_default:
+      en: '<p>Hi [firstname],</p>
+
+        <p>Thanks for booking onto [event_name], [event_when] [at_event_location_if_not_online]. Your [tickets_are] attached.</p>'
+      de: '<p>Hallo [firstname],</p>
+
+        <p>Vielen Dank für Ihre Buchung für [event_name], [event_when] [at_event_location_if_not_online]. [tickets_are] im Anhang.</p>'
+      es: '<p>Hola [firstname]:</p>
+
+        <p>Gracias por reservar en [event_name], [event_when] [at_event_location_if_not_online]. Adjuntamos [tickets_are].</p>'
+      fr: "<p>Bonjour [firstname],</p>\n<p>Merci de vous être inscrit à [event_name], [event_when] [at_event_location_if_not_online]. [tickets_are] en pièce jointe.</p>"
+      pt-PT: '<p>Olá [firstname],</p>
+
+        <p>Obrigado por reservar para [event_name], [event_when] [at_event_location_if_not_online]. [tickets_are] em anexo.</p>'
+      sv: "<p>Hej [firstname],</p>\n<p>Tack för din bokning till [event_name], [event_when] [at_event_location_if_not_online]. [tickets_are] bifogas.</p>"
+    recording_email_greeting_default:
+      en: '<p>Hi [firstname],</p>
+
+        <p>Thanks for purchasing the recording of [event_name], [event_when] [at_event_location_if_not_online].</p>'
+      de: '<p>Hallo [firstname],</p>
+
+        <p>Vielen Dank für den Kauf der Aufzeichnung von [event_name], [event_when] [at_event_location_if_not_online].</p>'
+      es: '<p>Hola [firstname]:</p>
+
+        <p>Gracias por comprar la grabación de [event_name], [event_when] [at_event_location_if_not_online].</p>'
+      fr: "<p>Bonjour [firstname],</p>\n<p>Merci d'avoir acheté l'enregistrement de [event_name], [event_when] [at_event_location_if_not_online].</p>"
+      pt-PT: '<p>Olá [firstname],</p>
+
+        <p>Obrigado por adquirir a gravação de [event_name], [event_when] [at_event_location_if_not_online].</p>'
+      sv: "<p>Hej [firstname],</p>\n<p>Tack för att du köpte inspelningen av [event_name], [event_when] [at_event_location_if_not_online].</p>"
+    feedback_email_body_default:
+      en: '<p>Hi [firstname],</p>
+
+        <p>Thanks for attending [event_name].</p>
+
+        <p>Would you take a minute to <a href="[feedback_url]">visit this page and give us feedback on the event</a>, so that we can keep improving?</p>
+
+        <p>With thanks,<br>[organisation_name]</p>'
+      de: '<p>Hallo [firstname],</p>
+
+        <p>Vielen Dank für Ihre Teilnahme an [event_name].</p>
+
+        <p>Hätten Sie eine Minute Zeit, <a href="[feedback_url]">diese Seite zu besuchen und uns Feedback zur Veranstaltung zu geben</a>, damit wir uns weiter verbessern können?</p>
+
+        <p>Mit Dank,<br>[organisation_name]</p>'
+      es: '<p>Hola [firstname]:</p>
+
+        <p>Gracias por asistir a [event_name].</p>
+
+        <p>¿Podrías dedicar un minuto a <a href="[feedback_url]">visitar esta página y darnos tu opinión sobre el evento</a>, para que podamos seguir mejorando?</p>
+
+        <p>Gracias,<br>[organisation_name]</p>'
+      fr: "<p>Bonjour [firstname],</p>\n<p>Merci d'avoir participé à [event_name].</p>\n<p>Pourriez-vous prendre une minute pour <a href=\"[feedback_url]\">visiter cette page et nous donner votre avis sur l'événement</a>, afin que nous puissions continuer à nous améliorer ?</p>\n<p>Avec nos remerciements,<br>[organisation_name]</p>"
+      pt-PT: '<p>Olá [firstname],</p>
+
+        <p>Obrigado por ter participado em [event_name].</p>
+
+        <p>Poderia dedicar um minuto a <a href="[feedback_url]">visitar esta página e dar-nos feedback sobre o evento</a>, para que possamos continuar a melhorar?</p>
+
+        <p>Com os melhores cumprimentos,<br>[organisation_name]</p>'
+      sv: "<p>Hej [firstname],</p>\n<p>Tack för att du deltog i [event_name].</p>\n<p>Har du en minut att <a href=\"[feedback_url]\">besöka den här sidan och ge oss feedback på evenemanget</a>, så att vi kan fortsätta förbättras?</p>\n<p>Med tack,<br>[organisation_name]</p>"
+    reminder_email_body_default:
+      en: "<p>Hi [firstname],</p>\n  <p>Just a reminder that [event_name] is coming up soon.</p>\n  <p>\n    You should have received a confirmation email with your ticket(s) shortly after purchase. (If you don't see anything in your inbox, please look in your spam folder.)\n  </p>\n  [key_information_again]"
+      de: "<p>Hallo [firstname],</p>\n  <p>Zur Erinnerung: [event_name] steht bald an.</p>\n  <p>\n    Sie sollten kurz nach dem Kauf eine Bestätigungs-E-Mail mit Ihrem Ticket bzw. Ihren Tickets erhalten haben. (Falls Sie nichts in Ihrem Posteingang sehen, schauen Sie bitte in Ihrem Spam-Ordner nach.)\n  </p>\n  [key_information_again]"
+      es: "<p>Hola [firstname]:</p>\n  <p>Te recordamos que [event_name] es muy pronto.</p>\n  <p>\n    Deberías haber recibido un correo de confirmación con tus entradas poco después de la compra. (Si no ves nada en tu bandeja de entrada, mira en la carpeta de spam.)\n  </p>\n  [key_information_again]"
+      fr: "<p>Bonjour [firstname],</p>\n  <p>Petit rappel : [event_name] approche.</p>\n  <p>\n    Vous devriez avoir reçu un e-mail de confirmation avec votre ou vos billets peu après votre achat. (Si vous ne voyez rien dans votre boîte de réception, veuillez vérifier vos courriers indésirables.)\n  </p>\n  [key_information_again]"
+      pt-PT: "<p>Olá [firstname],</p>\n  <p>Lembramos que [event_name] se realiza em breve.</p>\n  <p>\n    Deverá ter recebido um email de confirmação com o(s) seu(s) bilhete(s) pouco depois da compra. (Se não vir nada na caixa de entrada, verifique a pasta de spam.)\n  </p>\n  [key_information_again]"
+      sv: "<p>Hej [firstname],</p>\n  <p>Bara en påminnelse om att [event_name] snart är här.</p>\n  <p>\n    Du bör ha fått ett bekräftelsemejl med din biljett eller dina biljetter strax efter köpet. (Om du inte hittar något i inkorgen, titta i skräpposten.)\n  </p>\n  [key_information_again]"
+  pmail:
+    new_hint_from_html:
+      en: "In the form <em>Maria Sabina &lt;maria.sabina@%{domain}&gt;</em>"
+      de: "In der Form <em>Maria Sabina &lt;maria.sabina@%{domain}&gt;</em>"
+      es: "Con el formato <em>Maria Sabina &lt;maria.sabina@%{domain}&gt;</em>"
+      fr: "Sous la forme <em>Maria Sabina &lt;maria.sabina@%{domain}&gt;</em>"
+      pt-PT: "No formato <em>Maria Sabina &lt;maria.sabina@%{domain}&gt;</em>"
+      sv: "I formatet <em>Maria Sabina &lt;maria.sabina@%{domain}&gt;</em>"
+    to_option_is_not_permitted:
+      en: is not permitted
+      de: ist nicht zulässig
+      es: no está permitido
+      fr: n'est pas autorisé
+      pt-PT: não é permitida
+      sv: är inte tillåtet
+    event_must_belong_to_the_same_organisation:
+      en: must belong to the same organisation
+      de: muss zur selben Organisation gehören
+      es: debe pertenecer a la misma organización
+      fr: doit appartenir à la même organisation
+      pt-PT: tem de pertencer à mesma organização
+      sv: måste tillhöra samma organisation
+    link_params_cannot_contain_spaces:
+      en: cannot contain spaces
+      de: darf keine Leerzeichen enthalten
+      es: no puede contener espacios
+      fr: ne peuvent pas contenir d'espaces
+      pt-PT: não pode conter espaços
+      sv: får inte innehålla mellanslag
+    cannot_contain_a_link_token_link_token:
+      en: cannot contain a link token (link_token= or sign_in_token=)
+      de: darf kein Link-Token enthalten (link_token= oder sign_in_token=)
+      es: no puede contener un token de enlace (link_token= o sign_in_token=)
+      fr: ne peut pas contenir de jeton de lien (link_token= ou sign_in_token=)
+      pt-PT: não pode conter um token de ligação (link_token= ou sign_in_token=)
+      sv: får inte innehålla en länktoken (link_token= eller sign_in_token=)
+    base_this_mail_cannot_be_duplicated_because_its:
+      en: This mail cannot be duplicated because its ticket group no longer exists.
+      de: Dieser Newsletter kann nicht dupliziert werden, weil seine Ticketgruppe nicht mehr existiert.
+      es: Esta newsletter no se puede duplicar porque su grupo de entradas ya no existe.
+      fr: Cette newsletter ne peut pas être dupliquée car son groupe de billets n'existe plus.
+      pt-PT: Esta newsletter não pode ser duplicada porque o seu grupo de bilhetes já não existe.
+      sv: Det här nyhetsbrevet kan inte dupliceras eftersom dess biljettgrupp inte längre finns.
+    base_this_mail_cannot_be_duplicated_because_its_x:
+      en: This mail cannot be duplicated because its ticket type no longer exists.
+      de: Dieser Newsletter kann nicht dupliziert werden, weil sein Tickettyp nicht mehr existiert.
+      es: Esta newsletter no se puede duplicar porque su tipo de entrada ya no existe.
+      fr: Cette newsletter ne peut pas être dupliquée car son type de billet n'existe plus.
+      pt-PT: Esta newsletter não pode ser duplicada porque o seu tipo de bilhete já não existe.
+      sv: Det här nyhetsbrevet kan inte dupliceras eftersom dess biljettyp inte längre finns.
+    firstname_fallback:
+      en: there
+      de: zusammen
+      es: a ti
+      fr: à vous
+      pt-PT: participante
+      sv: du
+    view_your_profile:
+      en: View your profile
+      de: Ihr Profil ansehen
+      es: Ver tu perfil
+      fr: Voir votre profil
+      pt-PT: Ver o seu perfil
+      sv: Visa din profil
+    activate_your_account:
+      en: Activate your account
+      de: Ihr Konto aktivieren
+      es: Activar tu cuenta
+      fr: Activer votre compte
+      pt-PT: Ativar a sua conta
+      sv: Aktivera ditt konto
+    signal_message:
+      en: 'New message about %{name}
+
+
+        View the message ''%{subject}'' at %{url}'
+      de: 'Neue Nachricht zu %{name}
+
+
+        Sehen Sie sich die Nachricht ''%{subject}'' unter %{url} an'
+      es: 'Nuevo mensaje sobre %{name}
+
+
+        Consulta el mensaje ''%{subject}'' en %{url}'
+      fr: "Nouveau message concernant %{name}\n\nConsultez le message « %{subject} » sur %{url}"
+      pt-PT: 'Nova mensagem sobre %{name}
+
+
+        Veja a mensagem ''%{subject}'' em %{url}'
+      sv: "Nytt meddelande om %{name}\n\nLäs meddelandet '%{subject}' på %{url}"
+  pmail_link:
+    url_cannot_contain_a_link_token:
+      en: cannot contain a link token
+      de: darf kein Link-Token enthalten
+      es: no puede contener un token de enlace
+      fr: ne peut pas contenir de jeton de lien
+      pt-PT: não pode conter um token de ligação
+      sv: får inte innehålla en länktoken
+  private_session_vouch:
+    own_session:
+      en: "can't vouch for their own session"
+      de: "kann die eigene Einzelsitzung nicht empfehlen"
+      es: "no puede recomendar su propia sesión privada"
+      fr: "ne peut pas recommander sa propre séance privée"
+      pt-PT: "não pode recomendar a sua própria sessão privada"
+      sv: "kan inte rekommendera sin egen privata session"
+  private_session:
+    duration_or_range_must_be_more_than_0_minutes:
+      en: must be more than 0 minutes
+      de: muss mehr als 0 Minuten betragen
+      es: debe ser de más de 0 minutos
+      fr: doit être supérieure à 0 minute
+      pt-PT: tem de ser superior a 0 minutos
+      sv: måste vara mer än 0 minuter
+    duration_or_range_must_give_the_lower_number_of_a:
+      en: must give the lower number of a range
+      de: muss die niedrigere Zahl eines Bereichs angeben
+      es: debe indicar el número menor de un rango
+      fr: doit indiquer le plus petit nombre d'une fourchette
+      pt-PT: tem de indicar o número mais baixo de um intervalo
+      sv: måste ange det lägre talet i ett intervall
+    price_or_range_must_give_both_ends_of_a_range:
+      en: must give both ends of a range
+      de: muss beide Enden eines Bereichs angeben
+      es: debe indicar ambos extremos de un rango
+      fr: doit indiquer les deux extrémités d'une fourchette
+      pt-PT: tem de indicar os dois extremos de um intervalo
+      sv: måste ange båda ändarna av ett intervall
+    price_or_range_must_be_a_price_or_a_range:
+      en: must be a price or a range, not both
+      de: muss ein Preis oder ein Bereich sein, nicht beides
+      es: debe ser un precio o un rango, no ambos
+      fr: doit être un prix ou une fourchette, pas les deux
+      pt-PT: tem de ser um preço ou um intervalo, não ambos
+      sv: måste vara ett pris eller ett intervall, inte båda
+    duration_or_range_must_be_a_number_of_minutes_like:
+      en: must be a number of minutes, like 60, or a range, like 60-90
+      de: muss eine Anzahl von Minuten sein, wie 60, oder ein Bereich, wie 60-90
+      es: debe ser un número de minutos, como 60, o un rango, como 60-90
+      fr: doit être un nombre de minutes, comme 60, ou une fourchette, comme 60-90
+      pt-PT: tem de ser um número de minutos, como 60, ou um intervalo, como 60-90
+      sv: måste vara ett antal minuter, som 60, eller ett intervall, som 60-90
+    price_or_range_must_be_a_number_like_60_or:
+      en: must be a number, like 60, or a range, like 40-80
+      de: muss eine Zahl sein, wie 60, oder ein Bereich, wie 40-80
+      es: debe ser un número, como 60, o un rango, como 40-80
+      fr: doit être un nombre, comme 60, ou une fourchette, comme 40-80
+      pt-PT: tem de ser um número, como 60, ou um intervalo, como 40-80
+      sv: måste vara ett tal, som 60, eller ett intervall, som 40-80
+    delivery_either:
+      en: In person or online
+      de: Vor Ort oder online
+      es: Presencial u online
+      fr: En personne ou en ligne
+      pt-PT: Presencial ou online
+      sv: På plats eller online
+    duration_label:
+      en: '%{duration} min'
+      de: '%{duration} Min.'
+      es: '%{duration} min'
+      fr: "%{duration} min"
+      pt-PT: '%{duration} min'
+      sv: '%{duration} min'
+    group_size_label:
+      en: Up to %{max} people
+      de: Bis zu %{max} Personen
+      es: Hasta %{max} personas
+      fr: Jusqu'à %{max} personnes
+      pt-PT: Até %{max} pessoas
+      sv: Upp till %{max} personer
+  shift:
+    title:
+      en: "%{name}'s %{rota} shift"
+      de: "Schicht von %{name} (%{rota})"
+      es: "Turno de %{name} (%{rota})"
+      fr: "Créneau de %{name} (%{rota})"
+      pt-PT: "Turno de %{name} (%{rota})"
+      sv: "%{name}s pass (%{rota})"
+    title_not_needed:
+      en: "%{rota} shift (not needed)"
+      de: "Schicht (%{rota}, nicht benötigt)"
+      es: "Turno de %{rota} (no necesario)"
+      fr: "Créneau %{rota} (pas nécessaire)"
+      pt-PT: "Turno de %{rota} (não necessário)"
+      sv: "Pass i %{rota} (behövs inte)"
+    account_must_be_a_member_of_the_same:
+      en: must be a member of the same gathering
+      de: muss Mitglied derselben Zusammenkunft sein
+      es: debe ser miembro del mismo encuentro
+      fr: doit être membre du même rassemblement
+      pt-PT: tem de ser membro do mesmo encontro
+      sv: måste vara medlem i samma sammankomst
+  ticket:
+    price_must_be_a_number:
+      en: must be a number
+      de: muss eine Zahl sein
+      es: debe ser un número
+      fr: doit être un nombre
+      pt-PT: tem de ser um número
+      sv: måste vara ett tal
+    price_is_too_low:
+      en: is too low
+      de: ist zu niedrig
+      es: es demasiado bajo
+      fr: est trop bas
+      pt-PT: é demasiado baixo
+      sv: är för lågt
+    ticket_type_is_not_available_as_sales_have_ended:
+      en: is not available as sales have ended
+      de: ist nicht verfügbar, da der Verkauf beendet ist
+      es: no está disponible porque las ventas han terminado
+      fr: n'est pas disponible car les ventes sont terminées
+      pt-PT: não está disponível porque as vendas terminaram
+      sv: är inte tillgänglig eftersom försäljningen har avslutats
+    ticket_type_is_not_available_to_someone_donating_this:
+      en: is not available to someone donating this amount
+      de: ist für jemanden, der diesen Betrag spendet, nicht verfügbar
+      es: no está disponible para quien dona este importe
+      fr: n'est pas disponible pour quelqu'un qui fait un don de ce montant
+      pt-PT: não está disponível para quem doa este montante
+      sv: är inte tillgänglig för någon som donerar detta belopp
+    email_error:
+      en: '- %{error}'
+      de: '- %{error}'
+      es: '- %{error}'
+      fr: "- %{error}"
+      pt-PT: '- %{error}'
+      sv: '- %{error}'
+  ticket_type:
+    slots_add_on:
+      en: 0 places (add-on, not counted towards capacity)
+      de: 0 Plätze (Zusatzangebot, zählt nicht zur Kapazität)
+      es: 0 plazas (complemento, no cuenta para el aforo)
+      fr: 0 place (supplément, non comptée dans la capacité)
+      pt-PT: 0 lugares (extra, não conta para a lotação)
+      sv: 0 platser (tillägg, räknas inte mot kapaciteten)
+    slots_standard:
+      en: 1 place (standard)
+      de: 1 Platz (Standard)
+      es: 1 plaza (estándar)
+      fr: 1 place (standard)
+      pt-PT: 1 lugar (normal)
+      sv: 1 plats (standard)
+    slots_couple:
+      en: 2 places (couple)
+      de: 2 Plätze (Paar)
+      es: 2 plazas (pareja)
+      fr: 2 places (couple)
+      pt-PT: 2 lugares (casal)
+      sv: 2 platser (par)
+    range_max_must_be_range_min:
+      en: must be > range min
+      de: muss > Bereichsminimum sein
+      es: debe ser > mínimo del rango
+      fr: doit être > au minimum de la fourchette
+      pt-PT: tem de ser > mínimo do intervalo
+      sv: måste vara > intervallets lägsta värde
+  ticket_type_waitship:
+    base_ticket_type_waitlists_are_not_enabled_for:
+      en: Ticket type waitlists are not enabled for this event.
+      de: Tickettyp-Wartelisten sind für diese Veranstaltung nicht aktiviert.
+      es: Las listas de espera por tipo de entrada no están activadas para este evento.
+      fr: Les listes d'attente par type de billet ne sont pas activées pour cet événement.
+      pt-PT: As listas de espera por tipo de bilhete não estão ativadas para este evento.
+      sv: Väntelistor för biljettyper är inte aktiverade för det här evenemanget.
+    base_sales_are_closed_for_this_ticket:
+      en: Sales are closed for this ticket.
+      de: Der Verkauf für dieses Ticket ist geschlossen.
+      es: Las ventas de esta entrada están cerradas.
+      fr: Les ventes sont closes pour ce billet.
+      pt-PT: As vendas deste bilhete estão encerradas.
+      sv: Försäljningen av den här biljetten har stängts.
+    base_this_ticket_type_is_not_sold_out:
+      en: This ticket type is not sold out.
+      de: Dieser Tickettyp ist nicht ausverkauft.
+      es: Este tipo de entrada no está agotado.
+      fr: Ce type de billet n'est pas complet.
+      pt-PT: Este tipo de bilhete não está esgotado.
+      sv: Den här biljettypen är inte slutsåld.
+    waitlist_subject:
+      en: New waitlist registration for %{event_name}
+      de: Neue Wartelisten-Anmeldung für %{event_name}
+      es: Nuevo registro en la lista de espera de %{event_name}
+      fr: Nouvelle inscription sur la liste d'attente pour %{event_name}
+      pt-PT: Nova inscrição na lista de espera para %{event_name}
+      sv: Ny registrering på väntelistan för %{event_name}
+  verdict:
+    type_is_restricted_by_gathering_proposing_delay:
+      en: is restricted by gathering.proposing_delay
+      de: wird durch gathering.proposing_delay eingeschränkt
+      es: está restringido por gathering.proposing_delay
+      fr: est restreint par gathering.proposing_delay
+      pt-PT: está restrito por gathering.proposing_delay
+      sv: begränsas av gathering.proposing_delay
+    type_requires_a_reason:
+      en: requires a reason
+      de: erfordert eine Begründung
+      es: requiere un motivo
+      fr: nécessite une raison
+      pt-PT: requer um motivo
+      sv: kräver en anledning
+  waitship:
+    waitlist_subject:
+      en: New waitlist registration for %{event_name}
+      de: Neue Wartelisten-Anmeldung für %{event_name}
+      es: Nuevo registro en la lista de espera de %{event_name}
+      fr: Nouvelle inscription sur la liste d'attente pour %{event_name}
+      pt-PT: Nova inscrição na lista de espera para %{event_name}
+      sv: Ny registrering på väntelistan för %{event_name}
+  account_fields:
+    genders:
+      woman:
+        en: "Woman"
+        de: "Frau"
+        es: "Mujer"
+        fr: "Femme"
+        pt-PT: "Mulher"
+        sv: "Kvinna"
+      man:
+        en: "Man"
+        de: "Mann"
+        es: "Hombre"
+        fr: "Homme"
+        pt-PT: "Homem"
+        sv: "Man"
+      agender:
+        en: "Agender"
+        de: "Agender"
+        es: "Agénero"
+        fr: "Agenre"
+        pt-PT: "Agénero"
+        sv: "Agender"
+      androgynous:
+        en: "Androgynous"
+        de: "Androgyn"
+        es: "Andrógino"
+        fr: "Androgyne"
+        pt-PT: "Andrógino"
+        sv: "Androgyn"
+      bigender:
+        en: "Bigender"
+        de: "Bigender"
+        es: "Bigénero"
+        fr: "Bigenre"
+        pt-PT: "Bigénero"
+        sv: "Bigender"
+      cis_man:
+        en: "Cis Man"
+        de: "Cis-Mann"
+        es: "Hombre cis"
+        fr: "Homme cis"
+        pt-PT: "Homem cis"
+        sv: "Cisman"
+      cis_woman:
+        en: "Cis Woman"
+        de: "Cis-Frau"
+        es: "Mujer cis"
+        fr: "Femme cis"
+        pt-PT: "Mulher cis"
+        sv: "Ciskvinna"
+      genderfluid:
+        en: "Genderfluid"
+        de: "Genderfluid"
+        es: "Género fluido"
+        fr: "Genre fluide"
+        pt-PT: "Género fluido"
+        sv: "Genderfluid"
+      genderqueer:
+        en: "Genderqueer"
+        de: "Genderqueer"
+        es: "Genderqueer"
+        fr: "Genderqueer"
+        pt-PT: "Genderqueer"
+        sv: "Genderqueer"
+      gender_nonconforming:
+        en: "Gender Nonconforming"
+        de: "Gender-nonkonform"
+        es: "Género no conforme"
+        fr: "Non conforme au genre"
+        pt-PT: "Género não conforme"
+        sv: "Icke-normativ könsidentitet"
+      hijra:
+        en: "Hijra"
+        de: "Hijra"
+        es: "Hijra"
+        fr: "Hijra"
+        pt-PT: "Hijra"
+        sv: "Hijra"
+      intersex:
+        en: "Intersex"
+        de: "Intergeschlechtlich"
+        es: "Intersexual"
+        fr: "Intersexe"
+        pt-PT: "Intersexo"
+        sv: "Intersex"
+      non_binary:
+        en: "Non-binary"
+        de: "Nicht-binär"
+        es: "No binario"
+        fr: "Non binaire"
+        pt-PT: "Não binário"
+        sv: "Icke-binär"
+      other:
+        en: "Other"
+        de: "Andere"
+        es: "Otro"
+        fr: "Autre"
+        pt-PT: "Outro"
+        sv: "Annat"
+      pangender:
+        en: "Pangender"
+        de: "Pangender"
+        es: "Pangénero"
+        fr: "Pangenre"
+        pt-PT: "Pangénero"
+        sv: "Pangender"
+      transfeminine:
+        en: "Transfeminine"
+        de: "Transfeminin"
+        es: "Transfemenino"
+        fr: "Transféminin"
+        pt-PT: "Transfeminino"
+        sv: "Transfeminin"
+      transgender:
+        en: "Transgender"
+        de: "Transgender"
+        es: "Transgénero"
+        fr: "Transgenre"
+        pt-PT: "Transgénero"
+        sv: "Transperson"
+      transmasculine:
+        en: "Transmasculine"
+        de: "Transmaskulin"
+        es: "Transmasculino"
+        fr: "Transmasculin"
+        pt-PT: "Transmasculino"
+        sv: "Transmaskulin"
+      transsexual:
+        en: "Transsexual"
+        de: "Transsexuell"
+        es: "Transexual"
+        fr: "Transsexuel"
+        pt-PT: "Transexual"
+        sv: "Transsexuell"
+      trans_man:
+        en: "Trans Man"
+        de: "Trans Mann"
+        es: "Hombre trans"
+        fr: "Homme trans"
+        pt-PT: "Homem trans"
+        sv: "Transman"
+      trans_woman:
+        en: "Trans Woman"
+        de: "Trans Frau"
+        es: "Mujer trans"
+        fr: "Femme trans"
+        pt-PT: "Mulher trans"
+        sv: "Transkvinna"
+      two_spirit:
+        en: "Two Spirit"
+        de: "Two-Spirit"
+        es: "Dos espíritus"
+        fr: "Bispirituel"
+        pt-PT: "Dois espíritos"
+        sv: "Two-spirit"
+  account_validation:
+    errors:
+      name_must_not_contain:
+        en: "must not contain %{word}"
+        de: "darf %{word} nicht enthalten"
+        es: "no debe contener %{word}"
+        fr: "ne doit pas contenir %{word}"
+        pt-PT: não pode conter %{word}
+        sv: "får inte innehålla %{word}"
+      username_can_t_look_like_an_account:
+        en: "can't look like an account id"
+        de: "darf nicht wie eine Konto-ID aussehen"
+        es: "no puede parecerse a un identificador de cuenta"
+        fr: "ne peut pas ressembler à un identifiant de compte"
+        pt-PT: não pode parecer um identificador de conta
+        sv: "får inte se ut som ett konto-id"
+      phone_must_start_with_the_country_code:
+        en: "must start with the + country code (+44 for UK)"
+        de: "muss mit der +Landesvorwahl beginnen (+49 für Deutschland)"
+        es: "debe empezar por el prefijo + del país (+34 para España)"
+        fr: "doit commencer par l'indicatif du pays, avec le + (+33 pour la France)"
+        pt-PT: tem de começar com o indicativo do país, com + (+351 para Portugal)
+        sv: "måste börja med +landskod (+46 för Sverige)"
+      bio_cannot_contain_links_yet_as_an:
+        en: "cannot contain links yet as an anti-spam measure, use Dandelion for a while first!"
+        de: "darf noch keine Links enthalten (Maßnahme gegen Spam). Nutzen Sie Dandelion zunächst eine Weile!"
+        es: "aún no puede contener enlaces como medida antispam: ¡usa Dandelion durante un tiempo primero!"
+        fr: "ne peut pas encore contenir de liens, par mesure anti-spam : utilisez d'abord Dandelion pendant un certain temps  !"
+        pt-PT: ainda não pode conter ligações, como medida antispam. Utilize primeiro o Dandelion durante algum tempo!
+        sv: "får inte innehålla länkar än, som skydd mot skräppost. Använd Dandelion ett tag först!"
+      name_must_not_contain_digits:
+        en: "must not contain digits"
+        de: "darf keine Ziffern enthalten"
+        es: "no debe contener dígitos"
+        fr: "ne doit pas contenir de chiffres"
+        pt-PT: não pode conter algarismos
+        sv: "får inte innehålla siffror"
+  email_fields:
+    ticket_or_tickets:
+      en:
+        one: "Ticket"
+        other: "Tickets"
+      de:
+        one: "Ticket"
+        other: "Tickets"
+      es:
+        one: "Entrada"
+        other: "Entradas"
+      fr:
+        one: "Billet"
+        other: "Billets"
+      pt-PT:
+        one: "Bilhete"
+        other: "Bilhetes"
+      sv:
+        one: "Biljett"
+        other: "Biljetter"
+    tickets_are:
+      en:
+        one: "ticket is"
+        other: "tickets are"
+      de:
+        one: "Ihr Ticket finden Sie"
+        other: "Ihre Tickets finden Sie"
+      es:
+        one: "tu entrada"
+        other: "tus entradas"
+      fr:
+        one: "Votre billet est"
+        other: "Vos billets sont"
+      pt-PT:
+        one: "Segue o seu bilhete"
+        other: "Seguem os seus bilhetes"
+      sv:
+        one: "Din biljett"
+        other: "Dina biljetter"
+    at_location:
+      en: "at %{location}"
+      de: "in %{location}"
+      es: "en %{location}"
+      fr: "à %{location}"
+      pt-PT: "em %{location}"
+      sv: "på %{location}"
+    key_information_again:
+      en: "Here's the key information again for your convenience:"
+      de: "Hier noch einmal die wichtigsten Informationen für Sie:"
+      es: "Aquí tienes de nuevo la información clave, para tu comodidad:"
+      fr: "Voici à nouveau les informations essentielles, pour votre commodité :"
+      pt-PT: "Aqui fica novamente a informação essencial, para sua comodidade:"
+      sv: "Här är den viktigaste informationen igen:"
+  event_fields:
+    and_connector:
+      en: " and "
+      de: " und "
+      es: " y "
+      fr: " et "
+      pt-PT: " e "
+      sv: " och "
+    hints:
+      feedback_hours_after:
+        en: "Number of hours after the event ends to send the feedback request email (maximum: %{max}, or 30 days). Leave blank to send when the event ends."
+        de: "Anzahl der Stunden nach Ende der Veranstaltung, zu denen die Feedback-Anfrage gesendet wird (maximal: %{max}, oder 30 Tage). Leer lassen, um sie bei Ende der Veranstaltung zu senden."
+        es: "Número de horas después de que termine el evento para enviar el correo de solicitud de opiniones (máximo: %{max}, o 30 días). Déjalo en blanco para enviarlo cuando termine el evento."
+        fr: "Nombre d'heures après la fin de l'événement pour envoyer l'e-mail de demande d'avis (maximum : %{max}, soit 30 jours). Laissez vide pour l'envoyer à la fin de l'événement."
+        pt-PT: "Número de horas após o fim do evento para enviar o email de pedido de feedback (máximo: %{max}, ou 30 dias). Deixe em branco para enviar quando o evento terminar."
+        sv: "Antal timmar efter att evenemanget slutat som feedbackförfrågan skickas (högst: %{max}, eller 30 dagar). Lämna tomt för att skicka när evenemanget slutar."
+      update_activity_events:
+        en: "Applies to %{fields}"
+        de: "Gilt für %{fields}"
+        es: "Se aplica a %{fields}"
+        fr: "S'applique à %{fields}"
+        pt-PT: "Aplica-se a %{fields}"
+        sv: "Gäller %{fields}"
+  event_validation:
+    errors:
+      name_duplicate_event:
+        en: "is invalid: an event with this title and start time already exists for this organisation"
+        de: "ist ungültig: Für diese Organisation gibt es bereits eine Veranstaltung mit diesem Titel und dieser Startzeit"
+        es: "no es válido: ya existe un evento con este título y hora de inicio en esta organización"
+        fr: "n'est pas valide : un événement avec ce titre et cette heure de début existe déjà pour cette organisation"
+        pt-PT: "é inválido: já existe um evento com este título e hora de início nesta organização"
+        sv: "är ogiltig: det finns redan ett evenemang med den här titeln och starttiden för den här organisationen"
+      name_duplicate_course:
+        en: "is invalid: an on-demand course with this title already exists for this organisation"
+        de: "ist ungültig: Für diese Organisation gibt es bereits einen On-Demand-Kurs mit diesem Titel"
+        es: "no es válido: ya existe un curso bajo demanda con este título en esta organización"
+        fr: "n'est pas valide : un cours à la demande avec ce titre existe déjà pour cette organisation"
+        pt-PT: "é inválido: já existe um curso a pedido com este título nesta organização"
+        sv: "är ogiltig: det finns redan en on demand-kurs med den här titeln för den här organisationen"
+      feedback_hours_after_too_large:
+        en: "cannot be more than %{max}"
+        de: "darf nicht mehr als %{max} betragen"
+        es: "no puede ser más de %{max}"
+        fr: "ne peut pas dépasser %{max}"
+        pt-PT: "não pode ser superior a %{max}"
+        sv: "får inte vara mer än %{max}"
+      profit_share_too_large:
+        en: "along with other profit shares must not be greater than %{percentage}%"
+        de: "darf zusammen mit anderen Gewinnbeteiligungen %{percentage}% nicht überschreiten"
+        es: "junto con los demás repartos de beneficios no debe superar el %{percentage}%"
+        fr: "avec les autres parts de bénéfices, ne doit pas dépasser %{percentage}%"
+        pt-PT: "juntamente com outras partilhas de lucros, não pode ser superior a %{percentage}%"
+        sv: "tillsammans med andra vinstandelar får inte vara större än %{percentage}%"
+      image_required_width:
+        en: "must be %{width}px wide"
+        de: "muss %{width} px breit sein"
+        es: "debe tener %{width} px de ancho"
+        fr: "doit faire %{width} px de large"
+        pt-PT: "deve ter %{width}px de largura"
+        sv: "måste vara %{width} px bred"
+      image_required_height:
+        en: "must be %{height}px high"
+        de: "muss %{height} px hoch sein"
+        es: "debe tener %{height} px de alto"
+        fr: "doit faire %{height} px de haut"
+        pt-PT: "deve ter %{height}px de altura"
+        sv: "måste vara %{height} px hög"
+      organisation_you_don_t_have_permission_to:
+        en: "- you don't have permission to create events for this organisation"
+        de: "– Sie haben keine Berechtigung, Veranstaltungen für diese Organisation zu erstellen"
+        es: "- no tienes permiso para crear eventos en esta organización"
+        fr: "- vous n'avez pas la permission de créer des événements pour cette organisation"
+        pt-PT: "- não tem permissão para criar eventos para esta organização"
+        sv: "– du har inte behörighet att skapa evenemang för den här organisationen"
+      activity_you_don_t_have_permission_to:
+        en: "- you don't have permission to create events for this activity"
+        de: "– Sie haben keine Berechtigung, Veranstaltungen für diese Aktivität zu erstellen"
+        es: "- no tienes permiso para crear eventos en esta actividad"
+        fr: "- vous n'avez pas la permission de créer des événements pour cette activité"
+        pt-PT: "- não tem permissão para criar eventos para esta atividade"
+        sv: "– du har inte behörighet att skapa evenemang för den här aktiviteten"
+      local_group_you_don_t_have_permission_to:
+        en: "- you don't have permission to create events for this local group"
+        de: "– Sie haben keine Berechtigung, Veranstaltungen für diese Lokalgruppe zu erstellen"
+        es: "- no tienes permiso para crear eventos en este grupo local"
+        fr: "- vous n'avez pas la permission de créer des événements pour ce groupe local"
+        pt-PT: "- não tem permissão para criar eventos para este grupo local"
+        sv: "– du har inte behörighet att skapa evenemang för den här lokalgruppen"
+      update_activity_events_you_don_t_have_permission_to:
+        en: "- you don't have permission to update all events in this activity"
+        de: "– Sie haben keine Berechtigung, alle Veranstaltungen dieser Aktivität zu aktualisieren"
+        es: "- no tienes permiso para actualizar todos los eventos de esta actividad"
+        fr: "- vous n'avez pas la permission de mettre à jour tous les événements de cette activité"
+        pt-PT: "- não tem permissão para atualizar todos os eventos desta atividade"
+        sv: "– du har inte behörighet att uppdatera alla evenemang i den här aktiviteten"
+      revenue_share_to_revenue_sharer_must_be_present_if_a_revenue:
+        en: "must be present if a revenue sharer is set"
+        de: "muss angegeben sein, wenn ein Umsatzbeteiligter festgelegt ist"
+        es: "debe indicarse si hay una persona con reparto de ingresos"
+        fr: "doit être renseigné si un partenaire de partage des revenus est défini"
+        pt-PT: "tem de estar preenchido se existir um parceiro de partilha de receitas"
+        sv: "måste anges om en intäktsdelare är vald"
+      organiser_or_revenue_sharer_must_be_set:
+        en: "or revenue sharer must be set"
+        de: "oder Umsatzbeteiligter muss festgelegt sein"
+        es: "o la persona con reparto de ingresos debe indicarse"
+        fr: "ou le partenaire de partage des revenus doit être défini"
+        pt-PT: "ou o parceiro de partilha de receitas tem de estar definido"
+        sv: "eller intäktsdelare måste anges"
+      revenue_sharer_cannot_be_set_if_organiser_is:
+        en: "cannot be set if organiser is set"
+        de: "kann nicht festgelegt werden, wenn ein Organisator festgelegt ist"
+        es: "no se puede indicar si hay organizador"
+        fr: "ne peut pas être défini si un organisateur est défini"
+        pt-PT: "não pode ser definido se o organizador estiver definido"
+        sv: "kan inte anges om organisatör är angiven"
+      revenue_sharer_or_organiser_must_be_set_for:
+        en: "or organiser must be set for this organisation"
+        de: "oder Organisator muss für diese Organisation festgelegt sein"
+        es: "o el organizador debe indicarse para esta organización"
+        fr: "ou l'organisateur doit être défini pour cette organisation"
+        pt-PT: "ou o organizador tem de estar definido para esta organização"
+        sv: "eller organisatör måste anges för den här organisationen"
+      revenue_sharer_is_not_connected_to_this_organisation:
+        en: "is not connected to this organisation"
+        de: "ist nicht mit dieser Organisation verbunden"
+        es: "no está conectada a esta organización"
+        fr: "n'est pas lié à cette organisation"
+        pt-PT: "não está associado a esta organização"
+        sv: "är inte kopplad till den här organisationen"
+      revenue_share_to_revenue_sharer_must_be_between_0_and_100:
+        en: "must be between 0 and 100"
+        de: "muss zwischen 0 und 100 liegen"
+        es: "debe estar entre 0 y 100"
+        fr: "doit être compris entre 0 et 100"
+        pt-PT: "tem de estar entre 0 e 100"
+        sv: "måste vara mellan 0 och 100"
+      revenue_share_to_revenue_sharer_can_t_be_0_with_direct:
+        en: "can't be 0 with direct charges, as the revenue sharer would pay Stripe's fees on money they don't keep"
+        de: "darf bei direkten Zahlungen nicht 0 sein, da der Umsatzbeteiligte sonst Stripe-Gebühren für Geld zahlen würde, das er nicht behält"
+        es: "no puede ser 0 con cargos directos, ya que la persona con reparto de ingresos pagaría las comisiones de Stripe por dinero que no se queda"
+        fr: "ne peut pas être 0 avec les paiements directs, car le partenaire de partage des revenus paierait les frais de Stripe sur de l'argent qu'il ne conserve pas"
+        pt-PT: "não pode ser 0 com cobranças diretas, pois o parceiro de partilha de receitas pagaria as taxas do Stripe sobre dinheiro que não fica com ele"
+        sv: "kan inte vara 0 vid direkta debiteringar, eftersom intäktsdelaren då skulle betala Stripes avgifter på pengar de inte behåller"
+      suggested_donation_cannot_be_less_than_the_minimum:
+        en: "cannot be less than the minimum donation"
+        de: "darf nicht kleiner als die Mindestspende sein"
+        es: "no puede ser menor que la donación mínima"
+        fr: "ne peut pas être inférieur au don minimum"
+        pt-PT: "não pode ser inferior ao donativo mínimo"
+        sv: "får inte vara lägre än minimidonationen"
+      oc_slug_cannot_be_set_until_the_organisation:
+        en: "cannot be set until the organisation's Open Collective slug is set"
+        de: "kann erst festgelegt werden, wenn der Open-Collective-Slug der Organisation festgelegt ist"
+        es: "no se puede indicar hasta que se indique el slug de Open Collective de la organización"
+        fr: "ne peut pas être défini tant que l'identifiant Open Collective de l'organisation n'est pas défini"
+        pt-PT: "não pode ser definido até que o slug do OpenCollective da organização esteja definido"
+        sv: "kan inte anges förrän organisationens Open Collective-slug är angiven"
+      gocardless_instalment_count_must_be_between_2_and_24:
+        en: "must be between 2 and 24"
+        de: "muss zwischen 2 und 24 liegen"
+        es: "debe estar entre 2 y 24"
+        fr: "doit être compris entre 2 et 24"
+        pt-PT: "tem de estar entre 2 e 24"
+        sv: "måste vara mellan 2 och 24"
+      profit_share_to_role_must_be_between_0_and_100:
+        en: "must be between 0% and 100%"
+        de: "muss zwischen 0 % und 100 % liegen"
+        es: "debe estar entre el 0% y el 100%"
+        fr: "doit être compris entre 0 % et 100 %"
+        pt-PT: "tem de estar entre 0% e 100%"
+        sv: "måste vara mellan 0 % och 100 %"
+      gathering_you_don_t_have_permission_to:
+        en: "- you don't have permission to add attendees to this gathering"
+        de: "– Sie haben keine Berechtigung, Teilnehmende zu dieser Zusammenkunft hinzuzufügen"
+        es: "- no tienes permiso para añadir asistentes a este encuentro"
+        fr: "- vous n'avez pas la permission d'ajouter des participants à ce rassemblement"
+        pt-PT: "- não tem permissão para adicionar participantes a este encontro"
+        sv: "– du har inte behörighet att lägga till deltagare i den här sammankomsten"
+  evm_transactions:
+    errors:
+      evm_address_doesn_t_match_its_checksum_so:
+        en: "doesn't match its checksum, so a character may be mistyped: copy it from your wallet again"
+        de: "stimmt nicht mit der Prüfsumme überein, daher ist möglicherweise ein Zeichen falsch getippt: Kopieren Sie sie erneut aus Ihrer Wallet"
+        es: "no coincide con su suma de comprobación, así que puede que algún carácter esté mal escrito: vuelve a copiarla desde tu monedero"
+        fr: "ne correspond pas à sa somme de contrôle, un caractère a peut-être été mal saisi : copiez-la à nouveau depuis votre portefeuille"
+        pt-PT: "não corresponde à sua soma de verificação, pelo que algum carácter pode estar mal escrito: copie-o novamente da sua carteira"
+        sv: "stämmer inte med sin kontrollsumma, så ett tecken kan vara felskrivet: kopiera den från din plånbok igen"
+  gathering_fields:
+    privacy_secret:
+      en: "Invitation-only"
+      de: "Nur mit Einladung"
+      es: "Solo con invitación"
+      fr: "Sur invitation uniquement"
+      pt-PT: Apenas por convite
+      sv: "Endast med inbjudan"
+    privacy_closed:
+      en: "People must apply to join"
+      de: "Personen müssen sich bewerben"
+      es: "Hay que solicitar unirse"
+      fr: "Les personnes doivent candidater pour rejoindre"
+      pt-PT: As pessoas têm de se candidatar para participar
+      sv: "Man måste ansöka för att gå med"
+    privacy_open:
+      en: "Anyone with the link can join"
+      de: "Jeder mit dem Link kann beitreten"
+      es: "Cualquiera con el enlace puede unirse"
+      fr: "Toute personne disposant du lien peut rejoindre"
+      pt-PT: Qualquer pessoa com a ligação pode participar
+      sv: "Alla med länken kan gå med"
+  organisation_payment_methods:
+    errors:
+      stripe_sk_must_start_with_sk_live:
+        en: "must start with sk_live_"
+        de: "muss mit sk_live_ beginnen"
+        es: "debe empezar por sk_live_"
+        fr: "doit commencer par sk_live_"
+        pt-PT: tem de começar por sk_live_
+        sv: "måste börja med sk_live_"
+      stripe_pk_must_start_with_pk_live:
+        en: "must start with pk_live_"
+        de: "muss mit pk_live_ beginnen"
+        es: "debe empezar por pk_live_"
+        fr: "doit commencer par pk_live_"
+        pt-PT: tem de começar por pk_live_
+        sv: "måste börja med pk_live_"
+      mollie_api_key_must_start_with_live_or_test:
+        en: "must start with live_ or test_"
+        de: "muss mit live_ oder test_ beginnen"
+        es: "debe empezar por live_ o test_"
+        fr: "doit commencer par live_ ou test_"
+        pt-PT: tem de começar por live_ ou test_
+        sv: "måste börja med live_ eller test_"
+      mollie_api_key_must_start_with_live:
+        en: "must start with live_"
+        de: "muss mit live_ beginnen"
+        es: "debe empezar por live_"
+        fr: "doit commencer par live_"
+        pt-PT: tem de começar por live_
+        sv: "måste börja med live_"
+      paypal_secret_must_be_present_if_paypal_client:
+        en: "must be present if PayPal client ID is present"
+        de: "muss angegeben sein, wenn die PayPal-Client-ID angegeben ist"
+        es: "debe indicarse si se indica el ID de cliente de PayPal"
+        fr: "doit être renseigné si l'ID client PayPal est renseigné"
+        pt-PT: tem de estar preenchido se o ID de cliente do PayPal estiver preenchido
+        sv: "måste anges om PayPal-klient-ID är angivet"
+      paypal_client_id_must_be_present_if_paypal_secret:
+        en: "must be present if PayPal secret is present"
+        de: "muss angegeben sein, wenn das PayPal-Secret angegeben ist"
+        es: "debe indicarse si se indica el secreto de PayPal"
+        fr: "doit être renseigné si le secret PayPal est renseigné"
+        pt-PT: tem de estar preenchido se o segredo do PayPal estiver preenchido
+        sv: "måste anges om PayPal-hemlighet är angiven"
+      paypal_sandbox_cannot_be_used_in_production:
+        en: "cannot be used in production"
+        de: "kann in der Produktion nicht verwendet werden"
+        es: "no se puede usar en producción"
+        fr: "ne peut pas être utilisé en production"
+        pt-PT: não pode ser usada em produção
+        sv: "kan inte användas i produktion"
+      f_must_be_provided_if_other_patreon:
+        en: "must be provided if other Patreon details have been provided"
+        de: "muss angegeben sein, wenn andere Patreon-Angaben gemacht wurden"
+        es: "debe indicarse si se han indicado otros datos de Patreon"
+        fr: "doit être renseigné si d'autres informations Patreon ont été renseignées"
+        pt-PT: tem de ser indicado se os outros dados do Patreon tiverem sido indicados
+        sv: "måste anges om andra Patreon-uppgifter har angetts"
+  organisation_validation:
+    errors:
+      affiliate_credit_percentage_must_be_between_1_and_100:
+        en: "must be between 1 and 100"
+        de: "muss zwischen 1 und 100 liegen"
+        es: "debe estar entre 1 y 100"
+        fr: "doit être compris entre 1 et 100"
+        pt-PT: tem de estar entre 1 e 100
+        sv: "måste vara mellan 1 och 100"
+      mailgun_domain_must_be_a_domain_like_mg:
+        en: "must be a domain like mg.example.com"
+        de: "muss eine Domain wie mg.example.com sein"
+        es: "debe ser un dominio como mg.example.com"
+        fr: "doit être un domaine comme mg.example.com"
+        pt-PT: tem de ser um domínio como mg.example.com
+        sv: "måste vara en domän som mg.example.com"
+      mailgun_domain_must_be_your_sending_domain_from:
+        en: "must be your sending domain from Mailgun's Domains page, not Mailgun's API address"
+        de: "muss Ihre Sendedomain von der Mailgun-Seite „Domains“ sein, nicht die API-Adresse von Mailgun"
+        es: "debe ser tu dominio de envío de la página Domains de Mailgun, no la dirección de la API de Mailgun"
+        fr: "doit être votre domaine d'envoi indiqué sur la page Domains de Mailgun, et non l'adresse de l'API Mailgun"
+        pt-PT: tem de ser o seu domínio de envio, da página Domains do Mailgun, e não o endereço da API do Mailgun
+        sv: "måste vara din sändardomän från Mailguns sida Domains, inte Mailguns API-adress"
+      mailgun_domain_must_not_be_a_sandbox_domain:
+        en: "must not be a sandbox domain"
+        de: "darf keine Sandbox-Domain sein"
+        es: "no debe ser un dominio sandbox"
+        fr: "ne doit pas être un domaine bac à sable"
+        pt-PT: não pode ser um domínio sandbox
+        sv: "får inte vara en sandbox-domän"
+  rejects_active_content:
+    errors:
+      file_type_is_not_allowed:
+        en: "type is not allowed"
+        de: "-Typ ist nicht erlaubt"
+        es: "el tipo no está permitido"
+        fr: "le type n'est pas autorisé"
+        pt-PT: "o tipo não é permitido"
+        sv: "typen är inte tillåten"
+  account_notifications:
+    activation_subject:
+      en: "You've activated your Dandelion account"
+      de: "Sie haben Ihr Dandelion-Konto aktiviert"
+      es: "Has activado tu cuenta de Dandelion"
+      fr: "Vous avez activé votre compte Dandelion"
+      pt-PT: Ativou a sua conta do Dandelion
+      sv: "Du har aktiverat ditt Dandelion-konto"
+    confirm_email_subject:
+      en: "Confirm your email address"
+      de: "Bestätigen Sie Ihre E-Mail-Adresse"
+      es: "Confirma tu dirección de correo electrónico"
+      fr: "Confirmez votre adresse e-mail"
+      pt-PT: Confirme o seu endereço de email
+      sv: "Bekräfta din e-postadress"
+    activate_account_prompt:
+      en: "If you'd like to activate your account, click the link below:"
+      de: "Wenn Sie Ihr Konto aktivieren möchten, klicken Sie auf den folgenden Link:"
+      es: "Si quieres activar tu cuenta, haz clic en el enlace de abajo:"
+      fr: "Si vous souhaitez activer votre compte, cliquez sur le lien ci-dessous :"
+      pt-PT: "Se quiser ativar a sua conta, clique na ligação abaixo:"
+      sv: "Om du vill aktivera ditt konto, klicka på länken nedan:"
+    confirm_email_prompt:
+      en: "Click here to confirm your email address:"
+      de: "Klicken Sie hier, um Ihre E-Mail-Adresse zu bestätigen:"
+      es: "Haz clic aquí para confirmar tu dirección de correo electrónico:"
+      fr: "Cliquez ici pour confirmer votre adresse e-mail :"
+      pt-PT: "Clique aqui para confirmar o seu endereço de email:"
+      sv: "Klicka här för att bekräfta din e-postadress:"
+    sign_in_code_subject:
+      en: "Sign in code for Dandelion"
+      de: "Anmeldecode für Dandelion"
+      es: "Código de inicio de sesión de Dandelion"
+      fr: "Code de connexion pour Dandelion"
+      pt-PT: Código de início de sessão do Dandelion
+      sv: "Inloggningskod för Dandelion"
+    first_event_subject:
+      en: "Congratulations on listing your first event on Dandelion!"
+      de: "Glückwunsch zur ersten Veranstaltung auf Dandelion!"
+      es: "¡Enhorabuena por publicar tu primer evento en Dandelion!"
+      fr: "Félicitations pour la publication de votre premier événement sur Dandelion  !"
+      pt-PT: Parabéns por listar o seu primeiro evento no Dandelion!
+      sv: "Grattis till ditt första listade evenemang på Dandelion!"
+  event_notifications:
+    ticket_type_waitlist_tickets_available_subject:
+      en: "Tickets now available for %{ticket_type} at %{name}"
+      de: "Tickets jetzt verfügbar für %{ticket_type} bei %{name}"
+      es: "Ya hay entradas disponibles de %{ticket_type} para %{name}"
+      fr: "Des billets %{ticket_type} sont maintenant disponibles pour %{name}"
+      pt-PT: "Já há bilhetes disponíveis para %{ticket_type} em %{name}"
+      sv: "Biljetter finns nu för %{ticket_type} på %{name}"
+    waitlist_tickets_available_subject:
+      en: "Tickets now available for %{name}"
+      de: "Tickets jetzt verfügbar für %{name}"
+      es: "Ya hay entradas disponibles para %{name}"
+      fr: "Des billets sont maintenant disponibles pour %{name}"
+      pt-PT: "Já há bilhetes disponíveis para %{name}"
+      sv: "Biljetter finns nu för %{name}"
+    star_reminder_subject:
+      en: "%{name} is next week"
+      de: "%{name} ist nächste Woche"
+      es: "%{name} es la semana que viene"
+      fr: "%{name} a lieu la semaine prochaine"
+      pt-PT: "%{name} é na próxima semana"
+      sv: "%{name} är nästa vecka"
+    event_destroyed_subject:
+      en: "%{destroyed_by} deleted the event %{name}"
+      de: "%{destroyed_by} hat die Veranstaltung %{name} gelöscht"
+      es: "%{destroyed_by} ha eliminado el evento %{name}"
+      fr: "%{destroyed_by} a supprimé l'événement %{name}"
+      pt-PT: "%{destroyed_by} eliminou o evento %{name}"
+      sv: "%{destroyed_by} tog bort evenemanget %{name}"
+    event_submission_subject:
+      en: "New event submission: %{name}"
+      de: "Neue Veranstaltungseinreichung: %{name}"
+      es: "Nuevo evento enviado: %{name}"
+      fr: "Nouvelle soumission d'événement : %{name}"
+      pt-PT: "Nova submissão de evento: %{name}"
+      sv: "Nytt inskickat evenemang: %{name}"
+  order_notifications:
+    failed_refund_subject:
+      en: "Refund failed: %{account} in %{name}"
+      de: "Rückerstattung fehlgeschlagen: %{account} bei %{name}"
+      es: "Reembolso fallido: %{account} en %{name}"
+      fr: "Échec du remboursement : %{account} pour %{name}"
+      pt-PT: "Reembolso falhado: %{account} em %{name}"
+      sv: "Återbetalningen misslyckades: %{account} på %{name}"
+    default_provider:
+      en: "Payment"
+      de: "Zahlung"
+      es: "Pago"
+      fr: "Paiement"
+      pt-PT: Pagamento
+      sv: "Betalning"
+    failed_purchase_subject:
+      en: "%{provider} error on %{name}"
+      de: "%{provider}-Fehler bei %{name}"
+      es: "Error de %{provider} en %{name}"
+      fr: "Erreur %{provider} pour %{name}"
+      pt-PT: "Erro de %{provider} em %{name}"
+      sv: "%{provider}-fel på %{name}"
+    signal_order_link:
+      en: "Thanks for booking onto %{name}%{when_text}!\n\nView your order confirmation at %{order_url}"
+      de: "Danke für Ihre Buchung für %{name}%{when_text}!\n\nIhre Bestellbestätigung finden Sie unter %{order_url}"
+      es: "¡Gracias por reservar en %{name}%{when_text}!\n\nConsulta la confirmación de tu pedido en %{order_url}"
+      fr: "Merci d'avoir réservé pour %{name}%{when_text}  !\n\nConsultez la confirmation de votre commande ici : %{order_url}"
+      pt-PT: |-
+        Obrigado por reservar para %{name}%{when_text}!
+
+        Veja a confirmação da sua encomenda em %{order_url}
+      sv: "Tack för att du bokade %{name}%{when_text}!\n\nSe din beställningsbekräftelse på %{order_url}"
+    new_order_subject:
+      en: "New order for %{name}"
+      de: "Neue Bestellung für %{name}"
+      es: "Nuevo pedido para %{name}"
+      fr: "Nouvelle commande pour %{name}"
+      pt-PT: "Nova encomenda para %{name}"
+      sv: "Ny beställning för %{name}"
+    default_firstname:
+      en: "there"
+      de: "zusammen"
+      es: "a ti"
+      fr: "à vous"
+      pt-PT: "participante"
+      sv: "du"
+    rsvp_cancelled_subject:
+      en: "Your RSVP to %{name} has been cancelled"
+      de: "Ihre Zusage für %{name} wurde storniert"
+      es: "Se ha cancelado tu confirmación de asistencia a %{name}"
+      fr: "Votre confirmation de présence à %{name} a été annulée"
+      pt-PT: "A sua confirmação de presença em %{name} foi cancelada"
+      sv: "Din anmälan till %{name} har avbokats"
+  ticket_notifications:
+    default_subject:
+      en: "Ticket to %{name}"
+      de: "Ticket für %{name}"
+      es: "Entrada para %{name}"
+      fr: "Billet pour %{name}"
+      pt-PT: "Bilhete para %{name}"
+      sv: "Biljett till %{name}"
+    email_update_subject:
+      en: "Ticket email update: %{account} in %{name}"
+      de: "Aktualisierung der Ticket-E-Mail: %{account} bei %{name}"
+      es: "Actualización del email de la entrada: %{account} en %{name}"
+      fr: "Mise à jour de l'e-mail du billet : %{account} pour %{name}"
+      pt-PT: "Atualização do email do bilhete: %{account} em %{name}"
+      sv: "Uppdaterad biljett-e-post: %{account} på %{name}"
+    resale_subject:
+      en: "Ticket resale: %{account} in %{name}"
+      de: "Ticket-Weiterverkauf: %{account} bei %{name}"
+      es: "Reventa de entrada: %{account} en %{name}"
+      fr: "Revente de billet : %{account} pour %{name}"
+      pt-PT: "Revenda de bilhete: %{account} em %{name}"
+      sv: "Biljettåterförsäljning: %{account} på %{name}"
+    resale_refund_required_subject:
+      en: "Ticket resale (refund required): %{account} in %{name}"
+      de: "Ticket-Weiterverkauf (Rückerstattung erforderlich): %{account} bei %{name}"
+      es: "Reventa de entrada (reembolso necesario): %{account} en %{name}"
+      fr: "Revente de billet (remboursement nécessaire) : %{account} pour %{name}"
+      pt-PT: "Revenda de bilhete (reembolso necessário): %{account} em %{name}"
+      sv: "Biljettåterförsäljning (återbetalning krävs): %{account} på %{name}"
+    resold_subject:
+      en: "Your ticket to %{name} was resold"
+      de: "Ihr Ticket für %{name} wurde weiterverkauft"
+      es: "Tu entrada para %{name} se ha revendido"
+      fr: "Votre billet pour %{name} a été revendu"
+      pt-PT: "O seu bilhete para %{name} foi revendido"
+      sv: "Din biljett till %{name} har sålts vidare"
+    failed_refund_subject:
+      en: "Refund failed: %{account} in %{name}"
+      de: "Rückerstattung fehlgeschlagen: %{account} bei %{name}"
+      es: "Reembolso fallido: %{account} en %{name}"
+      fr: "Échec du remboursement : %{account} pour %{name}"
+      pt-PT: "Reembolso falhado: %{account} em %{name}"
+      sv: "Återbetalningen misslyckades: %{account} på %{name}"
+  organisation_accounting:
+    insufficient_funds_subject:
+      en: "%{name}: top-up failed due to insufficient funds"
+      de: "%{name}: Aufladung wegen unzureichenden Guthabens fehlgeschlagen"
+      es: "%{name}: la recarga ha fallado por falta de fondos"
+      fr: "%{name} : échec du rechargement pour fonds insuffisants"
+      pt-PT: "%{name}: carregamento falhado por saldo insuficiente"
+      sv: "%{name}: uppfyllningen misslyckades på grund av otillräckliga medel"
+  organisation_monthly_donations:
+    patreon_rejected:
+      en: "Patreon rejected the client or refresh token: paste a new Creator's Refresh Token"
+      de: "Patreon hat den Client oder das Refresh-Token abgelehnt: Fügen Sie ein neues Creator's Refresh Token ein"
+      es: "Patreon ha rechazado el cliente o el token de actualización: pega un nuevo Creator's Refresh Token"
+      fr: "Patreon a rejeté l'ID client ou le jeton d'actualisation : collez un nouveau jeton d'actualisation du créateur"
+      pt-PT: "O Patreon rejeitou o cliente ou o token de atualização: cole um novo token de atualização do criador"
+      sv: "Patreon avvisade klienten eller uppdateringstoken: klistra in en ny Creator's Refresh Token"
+    gocardless_rejected:
+      en: "GoCardless rejected the access token: paste a new one"
+      de: "GoCardless hat das Zugriffstoken abgelehnt: Fügen Sie ein neues ein"
+      es: "GoCardless ha rechazado el token de acceso: pega uno nuevo"
+      fr: "GoCardless a rejeté le jeton d'accès : collez-en un nouveau"
+      pt-PT: "O GoCardless rejeitou o token de acesso: cole um novo"
+      sv: "GoCardless avvisade åtkomsttoken: klistra in en ny"
+    finished_monthly_donor_subject:
+      en: "Monthly donation ended for %{name}: %{donor}"
+      de: "Monatliche Spende beendet für %{name}: %{donor}"
+      es: "Ha terminado una donación mensual para %{name}: %{donor}"
+      fr: "Don mensuel terminé pour %{name} : %{donor}"
+      pt-PT: "Donativo mensal terminado para %{name}: %{donor}"
+      sv: "Månadsdonationen avslutades för %{name}: %{donor}"
+    new_monthly_donor_subject:
+      en: "New monthly donor for %{name}: %{donor}"
+      de: "Neue monatliche Spende für %{name}: %{donor}"
+      es: "Nuevo donante mensual para %{name}: %{donor}"
+      fr: "Nouveau donateur mensuel pour %{name} : %{donor}"
+      pt-PT: "Novo doador mensal para %{name}: %{donor}"
+      sv: "Ny månadsgivare för %{name}: %{donor}"
+  refundable:
+    refund_subject:
+      en: "Your refund for %{name}"
+      de: "Ihre Rückerstattung für %{name}"
+      es: "Tu reembolso de %{name}"
+      fr: "Votre remboursement pour %{name}"
+      pt-PT: "O seu reembolso para %{name}"
+      sv: "Din återbetalning för %{name}"
+  send_followers_csv:
+    csv_subject:
+      en: "Dandelion CSV export"
+      de: "CSV-Export von Dandelion"
+      es: "Exportación CSV de Dandelion"
+      fr: "Export CSV Dandelion"
+      pt-PT: Exportação CSV do Dandelion
+      sv: "CSV-export från Dandelion"
+  event_serialization:
+    and_connector:
+      en: " and "
+      de: " und "
+      es: " y "
+      fr: " et "
+      pt-PT: " e "
+      sv: " och "
+    opt_in_facilitator_label:
+      en: "Get email updates from %{names}"
+      de: "E-Mail-Updates von %{names} erhalten"
+      es: "Recibir novedades por correo de %{names}"
+      fr: "Recevoir les actualités par e-mail de %{names}"
+      pt-PT: "Receber atualizações por email de %{names}"
+      sv: "Få e-postuppdateringar från %{names}"
+    opt_in_organisation_label:
+      en: "Get email updates from %{names}"
+      de: "E-Mail-Updates von %{names} erhalten"
+      es: "Recibir novedades por correo de %{names}"
+      fr: "Recevoir les actualités par e-mail de %{names}"
+      pt-PT: "Receber atualizações por email de %{names}"
+      sv: "Få e-postuppdateringar från %{names}"
+  organisation_calendar_imports:
+    event_error:
+      en: "%{name} wasn't imported: %{errors}"
+      de: "%{name} wurde nicht importiert: %{errors}"
+      es: "%{name} no se ha importado: %{errors}"
+      fr: "%{name} n'a pas été importé : %{errors}"
+      pt-PT: "%{name} não foi importado: %{errors}"
+      sv: "%{name} importerades inte: %{errors}"
+    event_error_with_start:
+      en: "%{name} on %{start} wasn't imported: %{errors}"
+      de: "%{name} am %{start} wurde nicht importiert: %{errors}"
+      es: "%{name} del %{start} no se ha importado: %{errors}"
+      fr: "%{name} du %{start} n'a pas été importé : %{errors}"
+      pt-PT: "%{name} em %{start} não foi importado: %{errors}"
+      sv: "%{name} den %{start} importerades inte: %{errors}"
+    unexpected_redirect_host:
+      en: "Unexpected redirect host"
+      de: "Unerwarteter Weiterleitungs-Host"
+      es: "Host de redirección inesperado"
+      fr: "Hôte de redirection inattendu"
+      pt-PT: Anfitrião de redirecionamento inesperado
+      sv: "Oväntad omdirigeringsvärd"
+    feed_unreadable:
+      en: "iCal feed could not be read"
+      de: "Der iCal-Feed konnte nicht gelesen werden"
+      es: "No se ha podido leer el feed de iCal"
+      fr: "Le flux iCal n'a pas pu être lu"
+      pt-PT: Não foi possível ler o feed iCal
+      sv: "iCal-flödet kunde inte läsas"
+    feed_not_vcalendar:
+      en: "iCal feed did not return a VCALENDAR payload"
+      de: "Der iCal-Feed lieferte keine VCALENDAR-Daten"
+      es: "El feed de iCal no ha devuelto un contenido VCALENDAR"
+      fr: "Le flux iCal n'a pas renvoyé de données VCALENDAR"
+      pt-PT: O feed iCal não devolveu um conteúdo VCALENDAR
+      sv: "iCal-flödet returnerade ingen VCALENDAR-data"
+    feed_status:
+      en: "iCal feed returned %{status}"
+      de: "Der iCal-Feed lieferte %{status}"
+      es: "El feed de iCal ha devuelto %{status}"
+      fr: "Le flux iCal a renvoyé %{status}"
+      pt-PT: "O feed iCal devolveu %{status}"
+      sv: "iCal-flödet returnerade %{status}"
+    url_invalid:
+      en: "iCal URL must be a valid URL"
+      de: "Die iCal-URL muss eine gültige URL sein"
+      es: "La URL de iCal debe ser una URL válida"
+      fr: "L'URL iCal doit être une URL valide"
+      pt-PT: O URL de iCal tem de ser um URL válido
+      sv: "iCal-webbadressen måste vara en giltig webbadress"
+    host_not_allowed:
+      en: "iCal host is not allowed (supported: %{hosts})"
+      de: "Der iCal-Host ist nicht erlaubt (unterstützt: %{hosts})"
+      es: "El host de iCal no está permitido (compatibles: %{hosts})"
+      fr: "L'hôte iCal n'est pas autorisé (pris en charge : %{hosts})"
+      pt-PT: "O anfitrião do iCal não é permitido (suportados: %{hosts})"
+      sv: "iCal-värden är inte tillåten (stöds: %{hosts})"
+    url_bad_scheme:
+      en: "iCal URL must start with http, https or webcal"
+      de: "Die iCal-URL muss mit http, https oder webcal beginnen"
+      es: "La URL de iCal debe empezar por http, https o webcal"
+      fr: "L'URL iCal doit commencer par http, https ou webcal"
+      pt-PT: O URL de iCal tem de começar por http, https ou webcal
+      sv: "iCal-webbadressen måste börja med http, https eller webcal"
+    url_needs_host:
+      en: "iCal URL must include a host"
+      de: "Die iCal-URL muss einen Host enthalten"
+      es: "La URL de iCal debe incluir un host"
+      fr: "L'URL iCal doit inclure un hôte"
+      pt-PT: O URL de iCal tem de incluir um anfitrião
+      sv: "iCal-webbadressen måste innehålla en värd"
+    add_url_first:
+      en: "Add an iCal URL first"
+      de: "Fügen Sie zuerst eine iCal-URL hinzu"
+      es: "Añade primero una URL de iCal"
+      fr: "Ajoutez d'abord une URL iCal"
+      pt-PT: Adicione primeiro um URL de iCal
+      sv: "Lägg först till en iCal-webbadress"
+  core_extensions:
+    same_parent:
+      en: must belong to the same %{parent}
+      de: muss zum selben %{parent} gehören
+      es: debe pertenecer al mismo %{parent}
+      fr: "doit appartenir au même %{parent}"
+      pt-PT: tem de pertencer ao mesmo %{parent}
+      sv: måste tillhöra samma %{parent}
+    http_url:
+      en: must be a valid http or https URL
+      de: muss eine gültige http- oder https-URL sein
+      es: debe ser una URL http o https válida
+      fr: "doit être une URL http ou https valide"
+      pt-PT: tem de ser um URL http ou https válido
+      sv: måste vara en giltig http- eller https-adress
+    not_a_class:
+      en: is not a valid class
+      de: ist keine gültige Klasse
+      es: no es una clase válida
+      fr: "n'est pas une classe valide"
+      pt-PT: não é uma classe válida
+      sv: är inte en giltig klass
+    does_not_exist:
+      en: does not exist
+      de: existiert nicht
+      es: no existe
+      fr: "n'existe pas"
+      pt-PT: não existe
+      sv: finns inte
+  rpayment:
+    roles:
+      organiser:
+        en: organiser
+        de: Organisator
+        es: organizador
+        fr: "organisateur"
+        pt-PT: organizador
+        sv: organisatör
+      coordinator:
+        en: coordinator
+        de: Koordinator
+        es: coordinador
+        fr: "coordinateur"
+        pt-PT: coordenador
+        sv: koordinator
+      category_steward:
+        en: category steward
+        de: Kategorieverantwortlicher
+        es: responsable de categoría
+        fr: "responsable de catégorie"
+        pt-PT: responsável de categoria
+        sv: kategoriansvarig
+      social_media:
+        en: social media
+        de: Social Media
+        es: redes sociales
+        fr: "réseaux sociaux"
+        pt-PT: redes sociais
+        sv: sociala medier

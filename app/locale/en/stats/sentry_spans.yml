@@ -1,7 +1,0 @@
-en:
-  stats:
-    sentry_spans:
-      showing_html: "Showing %{spans} Sentry spans across %{files} files."
-      op: Op
-      file: File
-      line: Line

@@ -1,0 +1,72 @@
+event_feedbacks:
+  build:
+    feedback_on:
+      en: Feedback on %{event}
+      de: Feedback zu %{event}
+      es: Opiniones sobre %{event}
+      fr: Avis sur %{event}
+      pt-PT: Feedback sobre %{event}
+      sv: Feedback på %{event}
+    preview:
+      en: This is a preview of the feedback form. Submission is disabled.
+      de: Dies ist eine Vorschau des Feedback-Formulars. Das Absenden ist deaktiviert.
+      es: Esta es una vista previa del formulario de opiniones. El envío está desactivado.
+      fr: Ceci est un aperçu du formulaire d'avis. L'envoi est désactivé.
+      pt-PT: Esta é uma pré-visualização do formulário de feedback. O envio está desativado.
+      sv: Det här är en förhandsgranskning av feedbackformuläret. Det går inte att skicka in.
+    your_star_rating:
+      en: Your star rating
+      de: Ihre Sternebewertung
+      es: Tu valoración en estrellas
+      fr: Votre note en étoiles
+      pt-PT: A sua avaliação por estrelas
+      sv: Ditt stjärnbetyg
+    rating_public:
+      en: Your star rating is always public and contributes towards the host's average.
+      de: Ihre Sternebewertung ist immer öffentlich und fließt in den Durchschnitt der Gastgeber ein.
+      es: Tu valoración en estrellas es siempre pública y cuenta para la media del anfitrión.
+      fr: Votre note en étoiles est toujours publique et contribue à la moyenne de l'hôte.
+      pt-PT: A sua avaliação por estrelas é sempre pública e contribui para a média do anfitrião.
+      sv: Ditt stjärnbetyg är alltid offentligt och bidrar till värdens genomsnitt.
+    stars_out_of_5:
+      en: "%{rating} out of 5 stars"
+      de: "%{rating} von 5 Sternen"
+      es: "%{rating} de 5 estrellas"
+      fr: "%{rating} étoiles sur 5"
+      pt-PT: "%{rating} em 5 estrelas"
+      sv: "%{rating} av 5 stjärnor"
+    privacy:
+      en: Privacy
+      de: Datenschutz
+      es: Privacidad
+      fr: Confidentialité
+      pt-PT: Privacidade
+      sv: Integritet
+    allow_quotes:
+      en: Allow written answers to be quoted publicly
+      de: Schriftliche Antworten dürfen öffentlich zitiert werden
+      es: Permitir que las respuestas escritas se citen públicamente
+      fr: Autoriser la citation publique des réponses écrites
+      pt-PT: Permitir que as respostas escritas sejam citadas publicamente
+      sv: Tillåt att skriftliga svar citeras offentligt
+    anonymise:
+      en: Anonymise this feedback
+      de: Dieses Feedback anonymisieren
+      es: Anonimizar esta opinión
+      fr: Anonymiser cet avis
+      pt-PT: Tornar este feedback anónimo
+      sv: Anonymisera den här feedbacken
+    submit:
+      en: Submit feedback
+      de: Feedback absenden
+      es: Enviar opinión
+      fr: Envoyer l'avis
+      pt-PT: Enviar feedback
+      sv: Skicka feedback
+    provide_rating:
+      en: "Please provide a star rating"
+      de: "Bitte geben Sie eine Sternebewertung ab"
+      es: "Indica una valoración en estrellas"
+      fr: "Veuillez attribuer une note en étoiles"
+      pt-PT: "Indique uma avaliação por estrelas"
+      sv: "Ange ett stjärnbetyg"

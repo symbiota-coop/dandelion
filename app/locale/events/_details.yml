@@ -1,0 +1,30 @@
+events:
+  _details:
+    in_distance:
+      en: in %{distance}
+      de: in %{distance}
+      es: en %{distance}
+      fr: dans %{distance}
+      pt-PT: dentro de %{distance}
+      sv: om %{distance}
+    distance_ago:
+      en: '%{distance} ago'
+      de: vor %{distance}
+      es: hace %{distance}
+      fr: il y a %{distance}
+      pt-PT: 'há %{distance}'
+      sv: '%{distance} sedan'
+    event_url:
+      en: Event URL (click to copy)
+      de: Veranstaltungs-URL (zum Kopieren klicken)
+      es: URL del evento (haz clic para copiar)
+      fr: URL de l'événement (cliquez pour copier)
+      pt-PT: URL do evento (clique para copiar)
+      sv: Evenemangets URL (klicka för att kopiera)
+    click_to_copy:
+      en: Click to copy
+      de: Zum Kopieren klicken
+      es: Haz clic para copiar
+      fr: Cliquez pour copier
+      pt-PT: Clique para copiar
+      sv: Klicka för att kopiera

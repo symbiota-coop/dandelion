@@ -1,6 +1,0 @@
-fr:
-  events_build:
-    _ticket_groups:
-      ticket_groups: Groupes de billets
-      add: Ajouter un groupe de billets
-      save_first: Enregistrez l'événement pour ajouter des billets à ces groupes de billets.

@@ -1,5 +1,0 @@
-fr:
-  mapplications:
-    paused:
-      return_to: "candidatures"
-      title: Candidatures en pause

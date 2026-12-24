@@ -1,6 +1,0 @@
-fr:
-  root:
-    donate:
-      thanks_html: <mark>Merci infiniment pour votre don !</mark> 🎉
-      thanks_body: Chaque contribution, quelle que soit sa taille, nous aide à faire grandir cette plateforme gérée en coopérative. Merci de croire en Dandelion !
-      monthly_html: Merci de faire une <a href="https://billing.stripe.com/p/login/14kg1O9HD49fg2kcMM">contribution mensuelle</a> à Dandelion !

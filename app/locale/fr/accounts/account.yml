@@ -1,9 +1,0 @@
-fr:
-  accounts:
-    account:
-      upcoming_events: Événements à venir
-      upcoming_events_featuring: Événements à venir avec %{name} et les personnes que %{name} a mises en favori
-      private_sessions: Séances privées
-      feedback: Avis sur les événements de %{name}
-      following: Abonnements
-      followers: Abonnés

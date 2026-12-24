@@ -45,8 +45,8 @@
             label: '--theme-*',
             label_note: "Primary and success · follows each organisation's theme",
             notes: {
-              '50' => 'crumb hover, newsfeed icons, date tile months, docs transcripts',
-              '100' => 'alert, toast and badge background, an open crumb, unread messages, themed AI well start',
+              '50' => 'crumb and .segmented hover, newsfeed icons, the stats band, date tile months, docs transcripts',
+              '100' => 'alert, toast and badge background, an open crumb, the chosen .segmented button, unread messages, themed AI well start',
               '200' => 'progress tracks, alert, toast, blockquote and transcript borders',
               '300' => 'themed AI well end',
               '400' => 'Stripe Connect fees in the contributions chart',
@@ -109,7 +109,7 @@
             label_note: '--color-orange-*',
             notes: ramp_notes.call(
               '50' => 'features page section washes',
-              '500' => 'ASN stats: bot % of 30 and over',
+              '500' => 'ASN stats: bot % of 30 and over; map clusters of 10 and over',
               '400' => 'star icons, feedback stars, map areas, features page',
               '200' => 'features page divider end'
             )
@@ -122,13 +122,13 @@
             label: 'Danger',
             label_note: '--color-red-*',
             notes: ramp_notes.call(
-              '500' => 'ASN stats: bot % of 60 and over; check-in QR scan line',
+              '500' => 'ASN stats: bot % of 60 and over; check-in QR scan line; map clusters of 100 and over',
               '400' => 'map: event and organisation markers'
             )
           } %>
     <% end %>
 
-    <% design_subsection 'Greys, black and white', "Bootstrap's own variables, set in bootstrap5.scss to near-neutral greys: Bootstrap's lightness steps with a trace of warmth (designed at oklch hue 75, chroma .00225–.003, then rounded to hex). Usage: 100 (<code>--bs-tertiary-bg</code>) body.canvas pages, wells and hovered dropdown, autocomplete and list items, and table stripes · 200 (<code>--bs-secondary-bg</code>) hovered nav links, table rows and secondary buttons, secondary badges and input add-ons · 300 (<code>--bs-border-color</code>) table and secondary button borders · 400 input borders and hr · 500 sidebar sub-menu links and grey borders (comment boxes, the editor) · 600 secondary text · 700 input add-on text · 800 search bar, sidebar dividers and dark badges in the sidebar · 900 header and sidebar. Body text (<code>--bs-body-color</code>) and emphasis text (<code>--bs-emphasis-color</code>, set to 900 in bootstrap5.scss in place of Bootstrap's black) are the same as 900. Black and white with transparency use <code>rgba(var(--bs-black-rgb), a)</code> and <code>rgba(var(--bs-white-rgb), a)</code>, e.g. shadows and image overlays. Hairlines (card, dropdown, autocomplete and cookie banner borders, event blocks, image-less tiles, date tiles, the onboarding callout, feedback entries, the .chill card header's divider, marketing cards) use <code>--hairline</code>, black at 10%: Bootstrap's <code>--bs-border-color-translucent</code>, set in bootstrap5.scss, so its cards and dropdowns share it." do %>
+    <% design_subsection 'Greys, black and white', "Bootstrap's own variables, set in bootstrap5.scss to near-neutral greys: Bootstrap's lightness steps with a trace of warmth (designed at oklch hue 75, chroma .00225–.003, then rounded to hex). Usage: 100 (<code>--bs-tertiary-bg</code>) body.canvas pages, wells and hovered dropdown, autocomplete and list items, and table stripes · 200 (<code>--bs-secondary-bg</code>) hovered nav links, table rows and secondary buttons, secondary badges and input add-ons · 300 (<code>--bs-border-color</code>) table and secondary button borders · 400 input borders and hr · 500 sidebar sub-menu links and grey borders (comment boxes, the editor) · 600 secondary text · 700 input add-on text · 800 sidebar dividers, dark badges in the sidebar and its hovered minify button · 900 header and sidebar. Body text (<code>--bs-body-color</code>) and emphasis text (<code>--bs-emphasis-color</code>, set to 900 in bootstrap5.scss in place of Bootstrap's black) are the same as 900. Black and white with transparency use <code>rgba(var(--bs-black-rgb), a)</code> and <code>rgba(var(--bs-white-rgb), a)</code>, e.g. shadows and image overlays. Hairlines (card, dropdown, autocomplete, @ mention menu and cookie banner borders, nav crumbs, event blocks, image-less tiles, date tiles, the onboarding callout, feedback entries, the card header's divider, marketing cards) use <code>--hairline</code>, black at 10%: Bootstrap's <code>--bs-border-color-translucent</code>, set in bootstrap5.scss, so its cards and dropdowns share it." do %>
       <div class="row g-3">
         <% %w[--bs-white --bs-gray-100 --bs-gray-200 --bs-gray-300 --bs-gray-400 --bs-gray-500 --bs-gray-600 --bs-gray-700 --bs-gray-800 --bs-gray-900 --bs-black].each do |name| %>
           <%= partial :'design/swatch', locals: { vars: [name], col: 'col-6 col-md-3 col-xl' } %>
@@ -241,7 +241,7 @@
           </div>
         <% end %>
       </div>
-      <div class="small text-body-secondary"><code>.h1</code>–<code>.h5</code> give any element a heading's style, e.g. <code>&lt;h4 class="h2"&gt;</code> for block titles. h5 is the smallest heading we use, a step above body text; h6, at --font-size-base, is left to user-written descriptions. bootstrap5.scss sets the heading sizes (<code>$h1-font-size</code>…) to these tokens, so <code>.fs-1</code>–<code>.fs-5</code> make text a heading's size without its weight or font. <code>.small</code> is Bootstrap's class for smaller text without the meaning of <code>&lt;small&gt;</code>, which is for small print. Secondary text is <code>--bs-secondary-color</code> (--bs-gray-600), set with <code>.text-body-secondary</code>; form-text and .field-note take it too, at --font-size-xs. <code>.subtle</code> is for links in it, which turn the theme colour on hover. <code>.heading-rule</code> underlines a section heading with a hairline in <code>--bs-border-color</code>, as the docs underline theirs (a private session's How to book and Vouches). <code>.underline-dotted</code> is for quiet links that read as part of a sentence and text to copy (a webhook address). An account's email under its name (accounts/_account.erb) is <code>.account-email</code>: one line, cut short with an ellipsis past 16em, the whole address in its tooltip, and a copy cursor, as clicking copies it (the tooltip then says Copied!). A page's own actions, under its heading, are a row of small buttons with an icon each, in a d-flex flex-wrap gap-2 (a rota's Edit rota, Reorder and Export as CSV), not links. Show names (gatherings/_names_toggle.erb) switches a grid of people to names in place; Reorder opens _reorder.erb, list groups with a grip and a move cursor, side by side in a card under the buttons, each drop saved and the grid redrawn. In the row: btn-sm, at most one btn-primary for the main action (Propose an activity, Create a team) and the rest btn-outline-primary. Every page of a gathering's features does this, and on its home page the notification and sidebar buttons are toggles, solid while on (Email notifications on, Showing in sidebar) and outlined while off, beside outlined Copy and Leave gathering. A button that opens a short form (Add someone to a team, List expense, Propose an activity, Create a tier) opens it in a modal, _form_modal.erb, which focuses its first field rather than showing it in place, as every create form a button opens does across the site, and so do short edit forms reached from a grid (a rota's roles, slots and shifts): their links take data-open-in-modal and their routes answer a background request with _modal_content.erb; longer ones (Create a team) are pages of their own.</div>
+      <div class="small text-body-secondary"><code>.h1</code>–<code>.h5</code> give any element a heading's style, e.g. <code>&lt;h4 class="h2"&gt;</code> for block titles. h5 is the smallest heading we use, a step above body text; h6, at --font-size-base, is left to user-written descriptions. bootstrap5.scss sets the heading sizes (<code>$h1-font-size</code>…) to these tokens, so <code>.fs-1</code>–<code>.fs-5</code> make text a heading's size without its weight or font (<code>.fs-6</code> is body size, for text beside a bigger figure). <code>.small</code> is Bootstrap's class for smaller text without the meaning of <code>&lt;small&gt;</code>, which is for small print. Secondary text is <code>--bs-secondary-color</code> (--bs-gray-600), set with <code>.text-body-secondary</code>; form-text and .field-note take it too, at --font-size-xs. <code>.subtle</code> is for links in it, which turn the theme colour on hover. <code>.heading-rule</code> underlines a section heading with a hairline in <code>--bs-border-color</code>, as the docs underline theirs (a private session's How to book and Vouches). <code>.underline-dotted</code> is for quiet links that read as part of a sentence and text to copy (a webhook address). An account's email under its name (accounts/_account.erb) is <code>.account-email</code>: one line, cut short with an ellipsis past 16em, the whole address in its tooltip, and a copy cursor, as clicking copies it (the tooltip then says Copied!). A page's own actions, under its heading, are a row of small buttons with an icon each, in a d-flex flex-wrap gap-2 (a rota's Edit rota, Reorder and Export as CSV), not links. Show names (gatherings/_names_toggle.erb) switches a grid of people to names in place; Reorder opens _reorder.erb, list groups with a grip and a move cursor, side by side in a card under the buttons, each drop saved and the grid redrawn. In the row: btn-sm, at most one btn-primary for the main action (Propose an activity, Create a team) and the rest btn-outline-primary. Every page of a gathering's features does this, and on its home page the notification and sidebar buttons are toggles, solid while on (Email notifications on, Showing in sidebar) and outlined while off, beside outlined Copy and Leave gathering. A button that opens a short form (Add someone to a team, List expense, Propose an activity, Create a tier) opens it in a modal, _form_modal.erb, which focuses its first field rather than showing it in place, as every create form a button opens does across the site, and so do short edit forms reached from a grid (a rota's roles, slots and shifts): their links take data-open-in-modal and their routes answer a background request with _modal_content.erb; longer ones (Create a team) are pages of their own.</div>
     <% end %>
   <% end %>
 
@@ -253,8 +253,8 @@
              ['--bs-border-radius-sm', 'form-control-sm and btn-sm, Select2 tags'],
              ['--bs-border-radius', 'Inputs, buttons, button groups, alerts, toasts, pagination, tooltips, sidebar pills; the bottom corners of menus that hang from their input (autocomplete, Select2)'],
              ['--bs-border-radius-lg', 'Cards, modals, menus and panels: dropdowns, cookie banner, AI well, ask box. Also form-control-lg and btn-lg'],
-             ['--bs-border-radius-xl', 'Mobile bottom sheet (top corners), marketing cards, chat bubbles'],
-             ['--bs-border-radius-pill', 'Badges, nav crumbs, the header avatar, round buttons and dots']
+             ['--bs-border-radius-xl', 'Mobile bottom sheet (top corners), search modal, marketing cards, chat bubbles'],
+             ['--bs-border-radius-pill', 'Badges, nav crumbs, the sidebar avatar, round buttons and dots']
            ].each do |name, note| %>
           <div class="col-6 col-md">
             <div class="bg-body-secondary border mb-2" style="height: 4.5rem; border-radius: var(<%= name %>)"></div>
@@ -266,13 +266,13 @@
       </div>
     <% end %>
 
-    <% design_subsection 'Elevation', "Bootstrap's three shadows, set in <code>bootstrap5.scss</code> and used through its variables or the <code>shadow-sm</code>, <code>shadow</code> and <code>shadow-lg</code> classes. Soft, in px like hairlines: sm is a tight contact shadow (1px) alone, and the base and lg add a wide, faint one under it. Floating menus and panels (dropdowns, autocomplete, the cookie banner) also have a --hairline border, so the shadow can stay light; toasts have a border in their variant's 200, and the chat panel (_chat_card.erb: an event's discussion, an organisation's files) has the shadow alone, under a text-bg-primary bar that opens and closes it; below 992px it's a card with a .chill header instead." do %>
+    <% design_subsection 'Elevation', "Bootstrap's three shadows, set in <code>bootstrap5.scss</code> and used through its variables or the <code>shadow-sm</code>, <code>shadow</code> and <code>shadow-lg</code> classes. Soft, in px like hairlines: sm is a tight contact shadow (1px) alone, and the base and lg add a wide, faint one under it. Floating menus and panels (dropdowns, autocomplete, the cookie banner) also have a --hairline border, so the shadow can stay light; toasts have a border in their variant's 200, and the chat panel (_chat_card.erb: an event's discussion, an organisation's files) has the shadow alone, under a text-bg-primary bar that opens and closes it; below 992px it's a card with a plain header instead." do %>
       <div class="bg-body-tertiary rounded p-4">
         <div class="row g-4">
           <% [
-               ['--bs-box-shadow-sm', 'Resting surfaces: header, search, cards (all of them, from app.css), the editor toolbar while stuck'],
-               ['--bs-box-shadow', 'Floating: dropdowns, autocomplete, toasts, cookie banner, chat, hover lift, the sticky name column of wide tables (.table-sticky)'],
-               ['--bs-box-shadow-lg', 'Not used yet']
+               ['--bs-box-shadow-sm', 'Resting surfaces: header, search, cards (all of them, from app.css), event blocks, nav crumbs, date and icon tiles, the editor toolbar while stuck'],
+               ['--bs-box-shadow', 'Floating: dropdowns, autocomplete, the @ mention menu, confirm popover, toasts, cookie banner, chat, hover lift, the sticky name column of wide tables (.table-sticky)'],
+               ['--bs-box-shadow-lg', 'The Dandelion Daily\'s sheet']
              ].each do |name, note| %>
             <div class="col-md-4">
               <div class="bg-white rounded p-3 small h-100" style="box-shadow: var(<%= name %>)"><b><%= name %></b><br><%= note %></div>
@@ -323,7 +323,7 @@
       </div>
     <% end %>
 
-    <% design_subsection 'Motion', "Motion shows where things come from and go, and is otherwise kept out of the way. State changes fade rather than snap: hover, focus, active and open states change over <code>--transition-fast</code> (.15s ease-in-out, Bootstrap's own timing for nav links and buttons). Things that float fade in over <code>--transition-enter</code> (.2s, an ease-out), settling --space-2xs into place: dropdown menus (which shut at once), the confirm popover and flash toasts. Modals keep Bootstrap's entrance: the backdrop and dialog fade over .15s as the dialog slides 50px down over .3s. Sidebar submenus, the teams, activities and local groups in the cards on /accounts/subscriptions, and the search options above event lists open and shut with jQuery's slide over 175ms, and their chevrons turn to point up while open. Beyond that only colours, shadows, masks and opacity change, and things move only by translate and rotate: on mobile the sidebar slides in, the menu button's bars turn into a cross, and the marketing pages' cards lift --space-2xs on hover. Nothing scales, bar two older exceptions, the quick theme colours and the feedback stars, which grow 10% on hover; don't add more. Nothing bounces or reveals on scroll, and nothing else moves more than --space-2xs. Only loading indicators loop, on their own timing: the .bi-spin spinner, the .placeholder-glow pulse, CKEditor's upload bar and the docs page's cycling status words. The one other loop is the signed-out home's typewriter, which types its adjectives into the strapline, pausing .7s on each, with a cursor that holds still while it types and blinks (.7s) while it pauses; it's the hero's one flourish, so don't add more. Under <code>prefers-reduced-motion</code> it shows one word, with no cursor. Tab panes appear at once. From 768px, page loads cross-fade over .15s (a view transition), with the header, sidebar and flash toasts held still. Under <code>prefers-reduced-motion</code> both tokens are 0s and view transitions are off, so state changes snap and the tab scroller's chevrons jump rather than scroll smoothly; the loading indicators keep going, so a wait still shows." do %>
+    <% design_subsection 'Motion', "Motion shows where things come from and go, and is otherwise kept out of the way. State changes fade rather than snap: hover, focus, active and open states change over <code>--transition-fast</code> (.15s ease-in-out, Bootstrap's own timing for nav links and buttons). Things that float fade in over <code>--transition-enter</code> (.2s, an ease-out), settling --space-2xs into place: dropdown menus (which shut at once), the @ mention menu, the confirm popover and flash toasts. Modals keep Bootstrap's entrance: the backdrop and dialog fade over .15s as the dialog slides 50px down over .3s. Sidebar submenus, the teams, activities and local groups in the cards on /accounts/subscriptions, and the search options above event lists open and shut with jQuery's slide over 175ms, and their chevrons turn to point up while open. Beyond that only colours, shadows, masks and opacity change, and things move only by translate and rotate: on mobile the sidebar slides in, the menu button's bars turn into a cross, and the marketing pages' cards lift --space-2xs on hover. Nothing scales, bar two older exceptions, the quick theme colours and the feedback stars, which grow 10% on hover; don't add more. Nothing bounces or reveals on scroll, and nothing else moves more than --space-2xs. Only loading indicators loop, on their own timing: the .bi-spin spinner, the .placeholder-glow pulse, CKEditor's upload bar and the docs page's cycling status words. The one other loop is the signed-out home's typewriter, which types its adjectives into the strapline, pausing .7s on each, with a cursor that holds still while it types and blinks (.7s) while it pauses; it's the hero's one flourish, so don't add more. Under <code>prefers-reduced-motion</code> it shows one word, with no cursor. Tab panes appear at once. From 768px, page loads cross-fade over .15s (a view transition), with the sidebar and flash toasts held still. Under <code>prefers-reduced-motion</code> both tokens are 0s and view transitions are off, so state changes snap and the tab scroller's chevrons jump rather than scroll smoothly; the loading indicators keep going, so a wait still shows." do %>
       <div class="row gx-4 row-cols-1 row-cols-md-2 row-cols-xl-3">
         <% [
              ['Links, nav links, tabs', 'colour, underline'],
@@ -345,22 +345,23 @@
     <% end %>
   <% end %>
 
-  <% design_section 'layout', 'No top bar: a fixed sidebar (--sidebar-width, 14.375rem, minified to --sidebar-width-minified, 3.75rem) holds everything: the logo at its top, then the main links (home, search, notifications and messages, which open to its right, then events, organisations, gatherings and private sessions; for admins, Admin, which opens the admin pages in a modal, and the build and running commit), and pinned to its bottom the account menu (or Sign up and Sign in) and More, both opening upwards. More holds the other pages, the moon and the languages, and the current language, which opens onto the others to its right. Groups of sidebar links can sit under a .nav-header label (--font-size-xs, semibold, --bs-gray-500); minified, it becomes a --bs-gray-800 divider. Sticky panels (.sticky-under-header) sit at --sticky-top. Below 768px the sidebar becomes a full-width offcanvas, opened from a fixed dark bar (--header-height, 2.8125rem) with just the logo and menu button, which carries the unread dot.' do %>
+  <% design_section 'layout', 'No top bar: a fixed sidebar (--sidebar-width, 14.375rem, minified to --sidebar-width-minified, 3.75rem) holds everything: the logo at its top, then the main links (home, search, notifications and messages, which open to its right, then events, organisations, gatherings and private sessions; for admins, Admin, which opens the admin pages in a modal, and the build and running commit), and pinned to its bottom the account menu (or Sign up and Sign in) and More, both opening upwards. More holds the other pages, the moon and the languages, and the current language, which opens onto the others to its right. Sticky panels (.sticky-under-header) sit at --sticky-top. Below 768px the sidebar becomes a full-width offcanvas, opened from a fixed dark bar (--header-height, 2.8125rem) with the logo and menu button, which carries the unread dot, and, signed out, Sign in and Sign up on the home, sign-in and sign-up pages.' do %>
     <div class="border rounded-3 overflow-hidden shadow">
       <div class="d-flex" style="min-height: 26.25rem">
-        <div class="d-none d-md-block flex-shrink-0 p-2" style="width: var(--sidebar-width); background: var(--bs-gray-900)">
+        <div class="d-none d-md-flex flex-column flex-shrink-0 p-2" style="width: var(--sidebar-width); background: var(--bs-gray-900)">
           <div class="d-flex align-items-center px-2" style="height: var(--header-height)"><img class="position-relative" style="max-height: 1.75rem; top: -0.25rem" src="/images/logos/white-on-transparent.png" alt=""></div>
+          <div class="d-flex align-items-center gap-2 py-2 px-3 text-white rounded" style="background: var(--gradient-active)"><i class="bi bi-house fs-4"></i><span>Home</span></div>
           <div class="d-flex align-items-center gap-2 py-2 px-3 text-white rounded"><i class="bi bi-search fs-4" style="opacity: .35"></i><span>Search</span></div>
           <div class="d-flex align-items-center gap-2 py-2 px-3 text-white rounded position-relative"><i class="bi bi-bell fs-4" style="opacity: .35"></i><span class="position-absolute rounded-circle" style="top: .25rem; left: 1.875rem; width: .5rem; height: .5rem; background: var(--gradient-active)"></span><span>Notifications</span></div>
           <div class="d-flex align-items-center gap-2 py-2 px-3 text-white rounded"><i class="bi bi-chat-left fs-4" style="opacity: .35"></i><span>Messages</span></div>
-          <div class="d-flex align-items-center gap-2 py-2 px-3 text-white rounded" style="background: var(--gradient-active)"><i class="bi bi-house fs-4"></i><span>Home</span></div>
-          <div class="d-flex align-items-center gap-2 py-2 px-3 text-white rounded"><i class="bi bi-newspaper fs-4" style="opacity: .35"></i><span>Dandelion Daily</span></div>
           <div class="d-flex align-items-center gap-2 py-2 px-3 text-white rounded bg-black"><i class="bi bi-calendar-event fs-4" style="opacity: .35"></i><span>Events</span><span class="ms-auto small opacity-50">hover</span></div>
           <div class="d-flex align-items-center gap-2 py-2 px-3 text-white rounded"><i class="bi bi-flag-fill fs-4" style="opacity: .35"></i><span class="flex-grow-1">Organisations</span><i class="bi bi-chevron-down small"></i></div>
           <div class="d-flex flex-column py-1 text-white" style="margin-left: 2.5625rem">
             <span class="py-1">Symbiota</span>
             <span class="py-1 opacity-50">All organisations</span>
           </div>
+          <div class="d-flex align-items-center gap-2 py-2 px-3 text-white rounded mt-auto"><i class="bi bi-person-fill fs-4" style="opacity: .35"></i><span>Maya</span></div>
+          <div class="d-flex align-items-center gap-2 py-2 px-3 text-white rounded"><i class="bi bi-list fs-4" style="opacity: .35"></i><span>More</span></div>
         </div>
         <div class="flex-grow-1 p-4 d-flex flex-column gap-3">
           <div class="spec">#content · padding --content-padding</div>
@@ -378,7 +379,7 @@
 
   <% design_section 'components' do %>
 
-    <% design_subsection 'Buttons', 'Primary and danger are flat: their variant\'s 500 over a transparent border, and the 600 on hover. Other fills (progress bars, text-bg-* elements other than badges, like card headers, and p.action) are the same flat 500. btn-warning is styled the same but not used yet. Secondary is quiet: white with a --bs-border-color border and body text, --bs-secondary-bg on hover. It\'s for dismissive actions like Cancel, Not now and Disconnect. btn-outline-secondary is only for buttons joined to an input (Apply, Remove, Copy) and the donation toggle group. Brand buttons like btn-signal stay flat. Put buttons side by side in <code>d-flex flex-wrap gap-2</code>, not <code>ms-*</code> on the second, so they line up and keep their gap when they wrap on phones.' do %>
+    <% design_subsection 'Buttons', 'Primary and danger are flat: their variant\'s 500 over a transparent border, and the 600 on hover. Other fills (progress bars, text-bg-* elements other than badges, like card headers, and p.action) are the same flat 500. btn-warning is styled the same but not used yet. Secondary is quiet: white with a --bs-border-color border and body text, --bs-secondary-bg on hover. It\'s for dismissive actions like Cancel, Not now and Disconnect. btn-outline-secondary is only for buttons joined to an input (Apply, Remove, Copy), the donation toggle group, and an icon button second to a btn-primary beside it (Mark as not needed on a rota, a voice note). btn-outline-danger is for smaller destructive actions (removing a vouch), and btn-light and btn-outline-light for buttons on a dark or coloured fill (the mobile header, the marketing pages\' call to action, paying what\'s owed to a gathering). Brand buttons like btn-signal stay flat. Put buttons side by side in <code>d-flex flex-wrap gap-2</code>, not <code>ms-*</code> on the second, so they line up and keep their gap when they wrap on phones.' do %>
       <div class="border rounded p-4 d-flex flex-wrap gap-3 align-items-center">
         <a class="btn btn-primary" href="#components">Book tickets</a>
         <a class="btn btn-outline-primary" href="#components">Outline primary</a>
@@ -418,11 +419,11 @@
           <tbody>
             <% [
                  ['text-bg-primary', 'Good, or the main count', ['128', '6/6', 'breathwork', 'Kitchen shift']],
-                 ['text-bg-secondary', 'Neutral detail', ['Locked', 'Secret', 'SPRING: £5']],
-                 ['text-bg-warning', 'Needs attention, not yet a problem', ['On hold']],
+                 ['text-bg-secondary', 'Neutral detail', ['Secret', 'Transferred', 'SPRING: £5']],
+                 ['text-bg-warning', 'Needs attention, not yet a problem', ['Locked', 'On hold']],
                  ['text-bg-danger', 'A problem or a hard limit', ['Sold out', 'Sales ended', 'Full', 'Rejected, to contact']],
                  ['text-bg-yellow', 'Highlighted or rewarded', ['Featured', 'Co-host']],
-                 ['text-bg-dark', 'Counts in a gathering\'s nav', ['3', '12/20']],
+                 ['text-bg-dark', 'Counts in a gathering\'s nav and on admin pages, the running commit', ['3', '12/20']],
                  ['text-primary border border-primary', 'Outline: a group label, or an unselected choice', ['Available', 'Weekend pass', 'London']],
                  ['text-bg-stripe', 'Reported by Stripe', ['£1,240']]
                ].each do |klass, meaning, texts| %>
@@ -798,9 +799,9 @@
     </div>
 
     <div class="row g-5">
-      <% design_subsection 'Card with .chill header', col: 'col-lg-6' do %>
+      <% design_subsection 'Card headers', col: 'col-lg-6' do %>
         <div class="card">
-          <h3 class="card-header chill">Your upcoming events</h3>
+          <h3 class="card-header">Your upcoming events</h3>
           <div class="card-body">
             <div class="d-flex gap-3 align-items-start mb-3">
               <span class="newsfeed-icon"><i class="bi bi-ticket-detailed-fill"></i></span>
@@ -813,6 +814,11 @@
             <a href="#components">All events →</a>
           </div>
         </div>
+        <div class="card">
+          <h3 class="card-header text-bg-primary">Select tickets</h3>
+          <div class="card-body">Tickets, your details and payment</div>
+        </div>
+        <div class="spec">.card-header alone by default: white, with a hairline under it · text-bg-primary only for booking and paying: choosing tickets, your details, payment, the waitlist, and the confirmation or orders that result · text-bg-danger for a failure in that flow</div>
       <% end %>
 
       <% design_subsection 'Table and pagination', col: 'col-lg-6' do %>
@@ -1143,7 +1149,7 @@
       <% organisation_was, @organisation = @organisation, design_sample_event.organisation %>
       <%= partial :'events/block', locals: { event: design_sample_event, skip_pagelets: true } %>
       <% @organisation = organisation_was %>
-      <div class="spec">Name h2 · labels: Featured text-bg-yellow, Sold out or Sales ended text-bg-danger, Locked text-bg-secondary · tags text-bg-primary, up to 5, with bi-stars when AI-tagged · .icon-list at fs-5, each line's icon hung 2em to the left, with a tooltip naming it</div>
+      <div class="spec">Name h2 · labels: Featured text-bg-yellow, Sold out or Sales ended text-bg-danger, Locked text-bg-warning · tags text-bg-primary, up to 5, with bi-stars when AI-tagged · .icon-list at fs-5, each line's icon hung 2em to the left, with a tooltip naming it</div>
     <% end %>
 
     <% design_subsection 'Tiles', 'How organisations, gatherings and activities are listed (_block.erb, from organisations/, gatherings/ and activities/_blocks.erb): two to a row, then four from 992px, each 10rem high.' do %>
@@ -1283,8 +1289,8 @@
     <div class="row g-5">
       <% design_subsection 'Comments', col: 'col-lg-7' do %>
         <div class="card">
-          <h3 class="card-header text-bg-primary">Lift shares from London</h3>
-          <div class="card-body p-0 pb-3">
+          <h3 class="card-header">Lift shares from London</h3>
+          <div class="card-body px-2 pt-0 pb-3">
             <% [['maya', 'Maya', '2 hours ago', "I'm driving down from Hackney on Friday morning, room for three. Message me!", [['💚', 4, true], ['🙏', 2, false]]],
                 ['jonas', 'Jonas', '1 hour ago', 'Count me in, thank you @Maya', []]].each do |img, name, time, body, reactions| %>
               <div class="d-flex align-items-start m-0 px-2 pt-2">
@@ -1304,7 +1310,7 @@
             <% end %>
           </div>
         </div>
-        <div class="spec">A post (comments/_post.erb) is a card with a text-bg-primary header, its subject · each comment: an avatar-xs, the name bold, the time in --bs-secondary-color, the body linkified · reactions bordered tiles, your own bordered --theme-500, with the reactors' names in a tooltip</div>
+        <div class="spec">A post (comments/_post.erb) is a card with a plain .card-header, its subject · each comment: an avatar-xs, the name bold, the time in --bs-secondary-color, the body linkified · reactions bordered tiles, your own bordered --theme-500, with the reactors' names in a tooltip</div>
       <% end %>
 
       <% design_subsection 'Avatars', col: 'col-lg-5' do %>
@@ -1317,14 +1323,14 @@
             </div>
           <% end %>
         </div>
-        <div class="spec mt-3">Square (accounts/_square.erb), except the 1.75rem header avatar (shown only for an uploaded image) and the 1.5rem chat avatars, which are round: the account's thumbnail or Gravatar, or failing both their initials (Account.avatar_png), a stencil in the theme colour: the PNG is white at 80% with the letters cut out, and .avatar-initials (Account#avatar_class) puts --theme-500 behind it once it has loaded (.avatar-loaded, app.js; white until then), so the letters are the 500 and the rest a tint close to the 100; a plain tint for names not in Latin letters, which the font lacks, with their name in a tooltip · a size class, from <code>size:</code> (:sm by default): xs 2rem in comments, sm 3.125rem in lists of people (the most common), md 4rem in message threads and map info windows, lg 4.6875rem for team and gathering members, xl 6.25rem in account rows, 2xl 9.375rem beside feedback quotes, fill to take its column's width · img.private at 50%, full on hover · .profile-photo, the large photo at the top of a profile or application: 12.5rem, framed in white</div>
+        <div class="spec mt-3">Square (accounts/_square.erb), except the 1.1875rem sidebar avatar (shown only for an uploaded image) and the 1.5rem chat avatars, which are round: the account's thumbnail or Gravatar, or failing both their initials (Account.avatar_png), a stencil in the theme colour: the PNG is white at 80% with the letters cut out, and .avatar-initials (Account#avatar_class) puts --theme-500 behind it once it has loaded (.avatar-loaded, app.js; white until then), so the letters are the 500 and the rest a tint close to the 100; a plain tint for names not in Latin letters, which the font lacks, with their name in a tooltip · a size class, from <code>size:</code> (:sm by default): xs 2rem in comments, sm 3.125rem in lists of people (the most common), md 4rem in message threads and map info windows, lg 4.6875rem for team and gathering members, xl 6.25rem in account rows, 2xl 9.375rem beside feedback quotes, fill to take its column's width · img.private at 50%, full on hover · .profile-photo, the large photo at the top of a profile or application: 12.5rem, framed in white</div>
       <% end %>
     </div>
 
     <div class="row g-5">
       <% design_subsection 'Upcoming birthdays', col: 'col-lg-6' do %>
         <div class="card">
-          <h3 class="card-header chill">Upcoming birthdays</h3>
+          <h3 class="card-header">Upcoming birthdays</h3>
           <div class="card-body">
             <div class="mb-3">
               <% [['Maya Okoro', 'maya', 0], ['Jonas Berg', 'jonas', 1], ['Amara Nwosu', 'amara', 6]].each do |name, photo, days| %>
@@ -1628,30 +1634,30 @@
 
 <script>
   $(function () {
-    scrollspy('#design-nav a', '#design-nav');
+    scrollspy('#design-nav a', '#design-nav')
 
     // Custom properties come back as written (e.g. oklch(from ...)), so paint each one to resolve it to hex
-    var ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-    var probe = $('<span>').hide().appendTo('body')[0];
+    var ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
+    var probe = $('<span>').hide().appendTo('body')[0]
     $('[data-css-var]').each(function () {
-      probe.style.color = 'var(' + $(this).attr('data-css-var') + ')';
-      ctx.clearRect(0, 0, 1, 1);
-      ctx.fillStyle = getComputedStyle(probe).color;
-      ctx.fillRect(0, 0, 1, 1);
-      var d = ctx.getImageData(0, 0, 1, 1).data;
-      var hex = '#' + [0, 1, 2].map(function (i) { return d[i].toString(16).padStart(2, '0'); }).join('');
-      $(this).text(d[3] < 255 ? hex + ' / ' + Math.round(d[3] / 2.55) + '%' : hex);
-    });
+      probe.style.color = 'var(' + $(this).attr('data-css-var') + ')'
+      ctx.clearRect(0, 0, 1, 1)
+      ctx.fillStyle = getComputedStyle(probe).color
+      ctx.fillRect(0, 0, 1, 1)
+      var d = ctx.getImageData(0, 0, 1, 1).data
+      var hex = '#' + [0, 1, 2].map(function (i) { return d[i].toString(16).padStart(2, '0') }).join('')
+      $(this).text(d[3] < 255 ? hex + ' / ' + Math.round(d[3] / 2.55) + '%' : hex)
+    })
     $('[data-css-value]').each(function () {
-      $(this).text(getComputedStyle(document.documentElement).getPropertyValue($(this).attr('data-css-value')).trim());
-    });
+      $(this).text(getComputedStyle(document.documentElement).getPropertyValue($(this).attr('data-css-value')).trim())
+    })
     $('[data-spec-row]').has('[data-sample]').each(function () {
-      var px = parseFloat(getComputedStyle($(this).find('[data-sample]')[0]).fontSize);
-      $(this).find('[data-px]').text(Math.round(px * 10) / 10 + 'px');
-    });
+      var px = parseFloat(getComputedStyle($(this).find('[data-sample]')[0]).fontSize)
+      $(this).find('[data-px]').text(Math.round(px * 10) / 10 + 'px')
+    })
     $('[data-space-sample]').each(function () {
-      var px = parseFloat(getComputedStyle(this).height);
-      $(this).closest('[data-spec-row]').find('[data-space-px]').text(Math.round(px * 10) / 10 + 'px');
-    });
-  });
+      var px = parseFloat(getComputedStyle(this).height)
+      $(this).closest('[data-spec-row]').find('[data-space-px]').text(Math.round(px * 10) / 10 + 'px')
+    })
+  })
 </script>

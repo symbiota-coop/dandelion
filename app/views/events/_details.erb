@@ -15,9 +15,10 @@
           <%= select_tag :event_id, options: events.map { |event| [@event.event_sessions.exists? ? concise_when_details(event, with_zone: true) : when_details(event), event.slug] }, selected: @event.slug, class: 'form-select mb-1', style: 'font-size: var(--font-size-md); height: auto', onchange: "window.location = '/e/'+$(this).val()" %>
         <% else %>
 
-          <%= when_parts = when_details(@event, with_zone: true).split(', '); when_parts[0] %>
+          <% when_date, when_times = when_details_parts(@event, with_zone: true) %>
+          <%= when_date %>
           <div class="text-body-secondary small">
-            <%= when_parts[1..-1].join(', ') %>
+            <%= when_times %>
           </div>
 
         <% end %>
@@ -81,22 +82,22 @@
       <script>
         $(function() {
           $('.copy-link, .copy-link-icon').on('click', function(e) {
-            e.preventDefault();
-            var textToCopy = $('.copy-link').data('url');
-            var $clicked = $(this);
+            e.preventDefault()
+            var textToCopy = $('.copy-link').data('url')
+            var $clicked = $(this)
 
             navigator.clipboard.writeText(textToCopy).then(function() {
-              var tooltip = bootstrap.Tooltip.getOrCreateInstance($clicked[0]);
-              var title = $clicked.attr('data-bs-original-title');
-              tooltip.setContent({ '.tooltip-inner': 'Copied!' });
-              tooltip.show();
+              var tooltip = bootstrap.Tooltip.getOrCreateInstance($clicked[0])
+              var title = $clicked.attr('data-bs-original-title')
+              tooltip.setContent({ '.tooltip-inner': 'Copied!' })
+              tooltip.show()
               setTimeout(function() {
-                tooltip.hide();
-                tooltip.setContent({ '.tooltip-inner': title });
-              }, 2000);
-            });
-          });
-        });
+                tooltip.hide()
+                tooltip.setContent({ '.tooltip-inner': title })
+              }, 2000)
+            })
+          })
+        })
       </script>
 
     </td>

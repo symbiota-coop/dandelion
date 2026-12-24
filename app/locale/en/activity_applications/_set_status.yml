@@ -1,4 +1,0 @@
-en:
-  activity_applications:
-    _set_status:
-      statused: by %{name} on %{date}

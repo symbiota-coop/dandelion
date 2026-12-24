@@ -1,0 +1,16 @@
+events:
+  _feedback:
+    events_of:
+      en: Feedback on %{name} events
+      de: Feedback zu Veranstaltungen von %{name}
+      es: Opiniones sobre los eventos de %{name}
+      fr: Avis sur les événements de %{name}
+      pt-PT: Feedback sobre os eventos de %{name}
+      sv: Feedback på evenemang med %{name}
+    facilitator_events:
+      en: Feedback on %{name}'s events
+      de: Feedback zu den Veranstaltungen von %{name}
+      es: Opiniones sobre los eventos de %{name}
+      fr: Avis sur les événements de %{name}
+      pt-PT: Feedback sobre os eventos de %{name}
+      sv: Feedback på evenemang med %{name}

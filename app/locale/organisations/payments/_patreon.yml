@@ -1,0 +1,31 @@
+organisations:
+  payments:
+    _patreon:
+      title:
+        en: Patreon
+        de: Patreon
+        es: Patreon
+        fr: Patreon
+        pt-PT: Patreon
+        sv: Patreon
+      setup_html:
+        en: Go to <a href="https://www.patreon.com/portal/registration/register-clients">Clients &amp; API Keys</a> in the Patreon developer portal, create a client (for <code>Redirect URIs</code>, enter %{base_uri}), and copy its <code>Client ID</code>, <code>Client Secret</code> and <code>Creator's Refresh Token</code>.
+        de: Gehen Sie im Patreon-Entwicklerportal zu <a href="https://www.patreon.com/portal/registration/register-clients">Clients &amp; API Keys</a>, erstellen Sie einen Client (geben Sie bei <code>Redirect URIs</code> %{base_uri} ein) und kopieren Sie dessen <code>Client ID</code>, <code>Client Secret</code> und <code>Creator's Refresh Token</code>.
+        es: Ve a <a href="https://www.patreon.com/portal/registration/register-clients">Clients &amp; API Keys</a> en el portal para desarrolladores de Patreon, crea un cliente (en <code>Redirect URIs</code>, introduce %{base_uri}) y copia su <code>Client ID</code>, <code>Client Secret</code> y <code>Creator's Refresh Token</code>.
+        fr: Allez dans <a href="https://www.patreon.com/portal/registration/register-clients">Clients &amp; API Keys</a> dans le portail développeur de Patreon, créez un client (pour <code>Redirect URIs</code>, saisissez %{base_uri}) et copiez son <code>Client ID</code>, son <code>Client Secret</code> et son <code>Creator's Refresh Token</code>.
+        pt-PT: Aceda a <a href="https://www.patreon.com/portal/registration/register-clients">Clients &amp; API Keys</a> no portal de programadores do Patreon, crie um cliente (em <code>Redirect URIs</code>, introduza %{base_uri}) e copie o respetivo <code>Client ID</code>, <code>Client Secret</code> e <code>Creator's Refresh Token</code>.
+        sv: Gå till <a href="https://www.patreon.com/portal/registration/register-clients">Clients &amp; API Keys</a> i Patreons utvecklarportal, skapa en klient (ange %{base_uri} som <code>Redirect URIs</code>) och kopiera dess <code>Client ID</code>, <code>Client Secret</code> och <code>Creator's Refresh Token</code>.
+      nightly:
+        en: Each night, Dandelion registers people with active Patreon pledges as monthly donors.
+        de: Jede Nacht registriert Dandelion Personen mit aktiven Patreon-Zusagen als monatliche Spender.
+        es: Cada noche, Dandelion registra como donantes mensuales a las personas con compromisos activos en Patreon.
+        fr: Chaque nuit, Dandelion enregistre comme donateurs mensuels les personnes ayant un engagement Patreon actif.
+        pt-PT: Todas as noites, o Dandelion regista como doadores mensais as pessoas com compromissos ativos no Patreon.
+        sv: Varje natt registrerar Dandelion personer med aktiva Patreon-löften som månatliga givare.
+      sync_failed:
+        en: "The last Patreon sync failed: %{error}"
+        de: "Die letzte Patreon-Synchronisierung ist fehlgeschlagen: %{error}"
+        es: "Ha fallado la última sincronización de Patreon: %{error}"
+        fr: "La dernière synchronisation Patreon a échoué : %{error}"
+        pt-PT: "A última sincronização do Patreon falhou: %{error}"
+        sv: "Den senaste Patreon-synkningen misslyckades: %{error}"

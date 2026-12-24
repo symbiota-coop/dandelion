@@ -1,0 +1,9 @@
+options:
+  _option_modal:
+    people_selected:
+      en: People who selected %{name}
+      de: Personen, die %{name} ausgewählt haben
+      es: Personas que han elegido %{name}
+      fr: Personnes ayant choisi %{name}
+      pt-PT: Pessoas que selecionaram %{name}
+      sv: Personer som valde %{name}

@@ -1,0 +1,16 @@
+root:
+  _tags_select:
+    tags:
+      en: Tags
+      de: Tags
+      es: Etiquetas
+      fr: Étiquettes
+      pt-PT: Etiquetas
+      sv: Taggar
+    hint:
+      en: "Press comma to add a tag or enter to accept a suggestion. No need for #"
+      de: "Drücken Sie das Komma, um einen Tag hinzuzufügen, oder die Eingabetaste, um einen Vorschlag zu übernehmen. Das # ist nicht nötig"
+      es: "Pulsa la coma para añadir una etiqueta o intro para aceptar una sugerencia. No hace falta #"
+      fr: "Appuyez sur la virgule pour ajouter une étiquette ou sur Entrée pour accepter une suggestion. Inutile de saisir #"
+      pt-PT: "Prima vírgula para adicionar uma etiqueta ou enter para aceitar uma sugestão. Não precisa de #"
+      sv: "Tryck på komma för att lägga till en tagg eller enter för att godta ett förslag. Du behöver inte skriva #"

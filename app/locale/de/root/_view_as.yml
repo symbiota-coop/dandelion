@@ -1,5 +1,0 @@
-de:
-  root:
-    _view_as:
-      view_as: Ansicht als
-      view: "Ansicht: %{label}"

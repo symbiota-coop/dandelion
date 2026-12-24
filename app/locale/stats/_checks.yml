@@ -1,0 +1,58 @@
+stats:
+  _checks:
+    passed:
+      en: "%{passed} of %{total} passed"
+      de: "%{passed} von %{total} bestanden"
+      es: "%{passed} de %{total} superadas"
+      fr: "%{passed} sur %{total} réussis"
+      pt-PT: "%{passed} de %{total} aprovadas"
+      sv: "%{passed} av %{total} godkända"
+    check:
+      en: Check
+      de: Prüfung
+      es: Comprobación
+      fr: Vérification
+      pt-PT: Verificação
+      sv: Kontroll
+    result:
+      en: Result
+      de: Ergebnis
+      es: Resultado
+      fr: Résultat
+      pt-PT: Resultado
+      sv: Resultat
+    detail:
+      en: Detail
+      de: Detail
+      es: Detalle
+      fr: Détail
+      pt-PT: Detalhe
+      sv: Detalj
+    time:
+      en: Time
+      de: Zeit
+      es: Tiempo
+      fr: Durée
+      pt-PT: Tempo
+      sv: Tid
+    ms:
+      en: "%{ms} ms"
+      de: "%{ms} ms"
+      es: "%{ms} ms"
+      fr: "%{ms} ms"
+      pt-PT: "%{ms} ms"
+      sv: "%{ms} ms"
+    status_passed:
+      en: Passed
+      de: Bestanden
+      es: Superada
+      fr: Réussi
+      pt-PT: Aprovada
+      sv: Godkänd
+    status_failed:
+      en: Failed
+      de: Fehlgeschlagen
+      es: Fallida
+      fr: Échec
+      pt-PT: Falhou
+      sv: Misslyckad

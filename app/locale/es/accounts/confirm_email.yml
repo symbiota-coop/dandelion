@@ -1,7 +1,0 @@
-es:
-  accounts:
-    confirm_email:
-      signed_out: "Hemos cerrado la sesión en otros navegadores, porque la dirección de email de esta cuenta aún no está confirmada. Si alguien más puede haber creado esta cuenta, confirma tu dirección de email: así también se sustituye su contraseña y se desconectan las cuentas, como Google, que estuvieran conectadas antes, para que no puedan volver a iniciar sesión."
-      confirm_html: "¿Confirmas que <strong>%{email}</strong> es tu dirección de email?"
-      confirm_button: Confirmar mi dirección de email
-      not_now: Ahora no

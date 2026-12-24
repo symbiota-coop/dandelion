@@ -1,0 +1,16 @@
+pmails:
+  _attachments:
+    copy_url:
+      en: Copy URL
+      de: URL kopieren
+      es: Copiar URL
+      fr: Copier l'URL
+      pt-PT: Copiar URL
+      sv: Kopiera URL
+    confirm_delete:
+      en: Delete this attachment?
+      de: Diesen Anhang löschen?
+      es: ¿Eliminar este archivo adjunto?
+      fr: Supprimer cette pièce jointe ?
+      pt-PT: Eliminar este anexo?
+      sv: Ta bort den här bilagan?

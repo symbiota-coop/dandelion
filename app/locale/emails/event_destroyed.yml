@@ -1,0 +1,9 @@
+emails:
+  event_destroyed:
+    deleted:
+      en: "%{name} deleted the event %{event}, %{when}."
+      de: "%{name} hat die Veranstaltung %{event} gelöscht, %{when}."
+      es: "%{name} ha eliminado el evento %{event}, %{when}."
+      fr: "%{name} a supprimé l'événement %{event}, %{when}."
+      pt-PT: "%{name} eliminou o evento %{event}, %{when}."
+      sv: "%{name} tog bort evenemanget %{event}, %{when}."

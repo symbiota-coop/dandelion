@@ -41,7 +41,7 @@
 
     $(document).ajaxStop(function() {
       if (!$('#tickets').hasClass('dataTable')) {
-        $('#tickets').DataTable({info: false, paging: false, searching: false, order: [[colIndex, "desc"]]});
+        $('#tickets').DataTable({info: false, paging: false, searching: false, order: [[colIndex, "desc"]]})
       }
     })
   })
@@ -100,6 +100,9 @@
       </div>
     </td>
     <td>
+      <% if ticket.skip_feedback_request %>
+        <div class="text-body-secondary"><%= t('.feedback_request_skipped') %></div>
+      <% end %>
       <%= partial :'events/feedback_cell', locals: { account: ticket.account, event: ticket.event, event_feedbacks_by_account: event_feedbacks_by_account } %>
     </td>
     <td>
@@ -113,6 +116,11 @@
         ([t('.resend_order_confirmation'), "/orders/#{ticket.order_id}/send_tickets", { 'data-method' => 'post' }] if ticket.order),
         [t('.resend_single_ticket'), "/tickets/#{ticket.id}/send_ticket", { 'data-method' => 'post' }],
         [t('.change_name_or_email'), "/tickets/#{ticket.id}/edit", { 'data-open-in-modal' => true }],
+        (if ticket.skip_feedback_request
+           [t('.send_feedback_request'), "/e/#{@event.slug}/tickets/#{ticket.id}/skip_feedback_request?skip=0", { 'data-method' => 'post' }]
+         else
+           [t('.skip_feedback_request'), "/e/#{@event.slug}/tickets/#{ticket.id}/skip_feedback_request?skip=1", { 'data-method' => 'post' }]
+         end),
         ([t('.remove_and_refund_ticket'), "/e/#{@event.slug}/tickets/#{ticket.id}/refund_and_destroy", { 'data-method' => 'post' }] if ticket.refundable?),
         [t('.remove_ticket'), "/e/#{@event.slug}/tickets/#{ticket.id}/destroy", { 'data-method' => 'post' }],
         ([t('.remove_and_refund_order'), "/e/#{@event.slug}/orders/#{ticket.order_id}/refund_and_destroy", { 'data-method' => 'post' }] if ticket.order && ticket.order.refundable?),

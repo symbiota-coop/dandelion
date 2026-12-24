@@ -1,0 +1,16 @@
+events:
+  _facilitators:
+    and:
+      en: ' and '
+      de: ' und '
+      es: ' y '
+      fr: ' et '
+      pt-PT: ' e '
+      sv: ' och '
+    in_collaboration_with:
+      en: in collaboration with
+      de: in Zusammenarbeit mit
+      es: en colaboración con
+      fr: en collaboration avec
+      pt-PT: em colaboração com
+      sv: i samarbete med

@@ -1,0 +1,201 @@
+stats:
+  asns:
+    title:
+      en: Suspicious ASNs
+      de: Verdächtige ASNs
+      es: ASN sospechosos
+      fr: ASN suspects
+      pt-PT: ASN suspeitos
+      sv: Misstänkta ASN:er
+    last_hours:
+      en:
+        one: "Last %{count} hour"
+        other: "Last %{count} hours"
+      de:
+        one: "Letzte %{count} Stunde"
+        other: "Letzte %{count} Stunden"
+      es:
+        one: "Última %{count} hora"
+        other: "Últimas %{count} horas"
+      fr:
+        one: "Dernière %{count} heure"
+        other: "Dernières %{count} heures"
+      pt-PT:
+        one: "Última %{count} hora"
+        other: "Últimas %{count} horas"
+      sv:
+        one: "Senaste %{count} timmen"
+        other: "Senaste %{count} timmarna"
+    detection_html:
+      en: "%{window_length}h window, listed from %{listed_from}&times;, threshold %{threshold}&times; baseline (AS%{baseline_asn})"
+      de: "%{window_length}-h-Fenster, gelistet ab %{listed_from}&times;, Schwellenwert %{threshold}&times; Basiswert (AS%{baseline_asn})"
+      es: "Ventana de %{window_length} h, listados desde %{listed_from}&times;, umbral de %{threshold}&times; la referencia (AS%{baseline_asn})"
+      fr: "Fenêtre de %{window_length} h, listés à partir de %{listed_from}&times;, seuil de %{threshold}&times; la référence (AS%{baseline_asn})"
+      pt-PT: "Janela de %{window_length}h, listados a partir de %{listed_from}&times;, limite de %{threshold}&times; a referência (AS%{baseline_asn})"
+      sv: "%{window_length} h fönster, listade från %{listed_from}&times;, tröskel %{threshold}&times; baslinje (AS%{baseline_asn})"
+    blocked_when_html:
+      en: "Blocked when bot % beats the country's bot % divided by &times; threshold (at least %{floor}%)"
+      de: "Gesperrt, wenn der Bot-Anteil den Bot-Anteil des Landes geteilt durch &times; Schwellenwert übersteigt (mindestens %{floor}%)"
+      es: "Se bloquea cuando el % de bots supera el % de bots del país dividido por el umbral de &times; (al menos %{floor}%)"
+      fr: "Bloqué quand le % de bots dépasse le % de bots du pays divisé par &times; seuil (au moins %{floor} %)"
+      pt-PT: "Bloqueado quando a % de bots supera a % de bots do país dividida por &times; limite (pelo menos %{floor}%)"
+      sv: "Blockeras när bot-% överstiger landets bot-% dividerat med &times; tröskeln (minst %{floor}%)"
+    window_cet:
+      en: Window (CET)
+      de: Fenster (MEZ)
+      es: Ventana (CET)
+      fr: Fenêtre (CET)
+      pt-PT: Janela (CET)
+      sv: Fönster (CET)
+    rule:
+      en: Rule
+      de: Regel
+      es: Regla
+      fr: Règle
+      pt-PT: Regra
+      sv: Regel
+    baseline:
+      en: Baseline
+      de: Basiswert
+      es: Referencia
+      fr: Référence
+      pt-PT: Referência
+      sv: Baslinje
+    asn:
+      en: ASN
+      de: ASN
+      es: ASN
+      fr: ASN
+      pt-PT: ASN
+      sv: ASN
+    country:
+      en: Country
+      de: Land
+      es: País
+      fr: Pays
+      pt-PT: País
+      sv: Land
+    bot_pct:
+      en: "Bot %"
+      de: "Bot-Anteil %"
+      es: "% de bots"
+      fr: "% de bots"
+      pt-PT: "% de bots"
+      sv: "Bot-%"
+    count:
+      en: Count
+      de: Anzahl
+      es: Recuento
+      fr: Nombre
+      pt-PT: Contagem
+      sv: Antal
+    times_baseline_html:
+      en: "&times; baseline"
+      de: "&times; Basiswert"
+      es: "&times; referencia"
+      fr: "&times; la référence"
+      pt-PT: "&times; referência"
+      sv: "&times; baslinje"
+    times_threshold_html:
+      en: "&times; threshold"
+      de: "&times; Schwellenwert"
+      es: "&times; umbral"
+      fr: "&times; le seuil"
+      pt-PT: "&times; limite"
+      sv: "&times; tröskel"
+    blocked_over:
+      en: Blocked over
+      de: Gesperrt über
+      es: Bloqueado por encima de
+      fr: Bloqué au-delà de
+      pt-PT: Bloqueado acima de
+      sv: Blockerad över
+    window_title_html:
+      en: "%{window_length}-hour window, listed from %{listed_from}&times;, threshold %{threshold}&times; baseline"
+      de: "%{window_length}-Stunden-Fenster, gelistet ab %{listed_from}&times;, Schwellenwert %{threshold}&times; Basiswert"
+      es: "Ventana de %{window_length} horas, listados desde %{listed_from}&times;, umbral de %{threshold}&times; la referencia"
+      fr: "Fenêtre de %{window_length} heures, listés à partir de %{listed_from}&times;, seuil de %{threshold}&times; la référence"
+      pt-PT: "Janela de %{window_length} horas, listados a partir de %{listed_from}&times;, limite de %{threshold}&times; a referência"
+      sv: "%{window_length}-timmarsfönster, listade från %{listed_from}&times;, tröskel %{threshold}&times; baslinje"
+    never:
+      en: never
+      de: nie
+      es: nunca
+      fr: jamais
+      pt-PT: nunca
+      sv: aldrig
+    unblock:
+      en: Unblock
+      de: Entsperren
+      es: Desbloquear
+      fr: Débloquer
+      pt-PT: Desbloquear
+      sv: Avblockera
+    block:
+      en: Block
+      de: Sperren
+      es: Bloquear
+      fr: Bloquer
+      pt-PT: Bloquear
+      sv: Blockera
+    mark_legit:
+      en: Mark as legit
+      de: Als legitim markieren
+      es: Marcar como legítimo
+      fr: Marquer comme légitime
+      pt-PT: Marcar como legítimo
+      sv: Markera som legitim
+    none_above_threshold:
+      en:
+        one: "No ASNs above threshold in the last %{count} hour"
+        other: "No ASNs above threshold in the last %{count} hours"
+      de:
+        one: "Keine ASNs über dem Schwellenwert in der letzten %{count} Stunde"
+        other: "Keine ASNs über dem Schwellenwert in den letzten %{count} Stunden"
+      es:
+        one: "Ningún ASN supera el umbral en la última %{count} hora"
+        other: "Ningún ASN supera el umbral en las últimas %{count} horas"
+      fr:
+        one: "Aucun ASN au-dessus du seuil durant la dernière %{count} heure"
+        other: "Aucun ASN au-dessus du seuil durant les %{count} dernières heures"
+      pt-PT:
+        one: "Nenhum ASN acima do limite na última %{count} hora"
+        other: "Nenhum ASN acima do limite nas últimas %{count} horas"
+      sv:
+        one: "Inga ASN:er över tröskeln den senaste %{count} timmen"
+        other: "Inga ASN:er över tröskeln de senaste %{count} timmarna"
+    blocked_asns:
+      en: Blocked ASNs
+      de: Gesperrte ASNs
+      es: ASN bloqueados
+      fr: ASN bloqués
+      pt-PT: ASN bloqueados
+      sv: Blockerade ASN:er
+    no_blocked:
+      en: No blocked ASNs
+      de: Keine gesperrten ASNs
+      es: No hay ASN bloqueados
+      fr: Aucun ASN bloqué
+      pt-PT: Nenhum ASN bloqueado
+      sv: Inga blockerade ASN:er
+    rule_fetch_failed:
+      en: Could not fetch rule from Cloudflare API.
+      de: Die Regel konnte nicht von der Cloudflare-API abgerufen werden.
+      es: No se ha podido obtener la regla de la API de Cloudflare.
+      fr: Impossible de récupérer la règle depuis l'API Cloudflare.
+      pt-PT: Não foi possível obter a regra através da API da Cloudflare.
+      sv: Det gick inte att hämta regeln från Cloudflares API.
+    legit_asns:
+      en: Legit ASNs
+      de: Legitime ASNs
+      es: ASN legítimos
+      fr: ASN légitimes
+      pt-PT: ASN legítimos
+      sv: Legitima ASN:er
+    remove_from_legit:
+      en: Remove from legit
+      de: Aus legitimen entfernen
+      es: Quitar de legítimos
+      fr: Retirer des légitimes
+      pt-PT: Remover dos legítimos
+      sv: Ta bort från legitima

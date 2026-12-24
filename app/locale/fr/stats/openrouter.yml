@@ -1,8 +1,0 @@
-fr:
-  stats:
-    openrouter:
-      title: OpenRouter
-      intro_html: Textes générés par <code>OpenRouter.chat</code>, du plus récent au plus ancien.
-      none: Aucune génération enregistrée pour le moment
-      unknown: inconnu
-      prompt: Prompt

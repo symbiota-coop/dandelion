@@ -1,0 +1,131 @@
+stats:
+  caches:
+    title:
+      en: Caches
+      de: Caches
+      es: Cachés
+      fr: Caches
+      pt-PT: Caches
+      sv: Cacher
+    description:
+      en: "Fields that copy what other collections say, so pages and mailings can query them by index, checked against those collections. Code keeps them in step as the collections change; anything listed here has drifted from them. Repair rebuilds what's listed from the collections, and dedupes duplicate organisationships."
+      de: "Felder, die kopieren, was andere Collections enthalten, damit Seiten und Mailings sie per Index abfragen können, abgeglichen mit diesen Collections. Der Code hält sie synchron, wenn sich die Collections ändern; alles hier Aufgeführte weicht davon ab. „Reparieren“ baut die aufgeführten Felder aus den Collections neu auf und bereinigt doppelte Organisationszugehörigkeiten."
+      es: "Campos que copian lo que dicen otras colecciones, para que las páginas y los envíos puedan consultarlos por índice, comprobados frente a esas colecciones. El código los mantiene al día cuando las colecciones cambian; todo lo que aparece aquí se ha desincronizado. Reparar reconstruye lo listado a partir de las colecciones y elimina las organizaciones duplicadas de las membresías."
+      fr: "Des champs qui copient ce que disent d'autres collections, pour que les pages et les envois puissent les interroger par index, vérifiés par rapport à ces collections. Le code les maintient à jour quand les collections changent ; tout ce qui est listé ici s'en est écarté. Réparer reconstruit ce qui est listé à partir des collections et supprime les doublons d'adhésions à des organisations."
+      pt-PT: "Campos que copiam o que dizem outras coleções, para que páginas e envios possam consultá-los por índice, verificados face a essas coleções. O código mantém-nos sincronizados à medida que as coleções mudam; tudo o que aqui está listado divergiu delas. Reparar reconstrói o que está listado a partir das coleções e elimina duplicados de adesões a organizações."
+      sv: "Fält som kopierar vad andra collections innehåller, så att sidor och utskick kan söka på dem via index, kontrollerade mot de collectionerna. Koden håller dem synkroniserade när collectionerna ändras; allt som listas här har glidit isär. Reparera bygger om det som listas utifrån collectionerna och tar bort dubbletter av organisationskopplingar."
+    all_in_sync:
+      en: All in sync
+      de: Alles synchron
+      es: Todo sincronizado
+      fr: Tout est synchronisé
+      pt-PT: Tudo sincronizado
+      sv: Allt är synkroniserat
+    records_out_of_sync:
+      en:
+        one: "%{count} record out of sync"
+        other: "%{count} records out of sync"
+      de:
+        one: "%{count} Datensatz nicht synchron"
+        other: "%{count} Datensätze nicht synchron"
+      es:
+        one: "%{count} registro desincronizado"
+        other: "%{count} registros desincronizados"
+      fr:
+        one: "%{count} enregistrement désynchronisé"
+        other: "%{count} enregistrements désynchronisés"
+      pt-PT:
+        one: "%{count} registo dessincronizado"
+        other: "%{count} registos dessincronizados"
+      sv:
+        one: "%{count} post är osynkroniserad"
+        other: "%{count} poster är osynkroniserade"
+    confirm_repair:
+      en:
+        one: "Rebuild the caches of the %{count} record listed, and dedupe any duplicate organisationships?"
+        other: "Rebuild the caches of the %{count} records listed, and dedupe any duplicate organisationships?"
+      de:
+        one: "Die Caches des aufgeführten Datensatzes (%{count}) neu aufbauen und doppelte Organisationszugehörigkeiten bereinigen?"
+        other: "Die Caches der aufgeführten %{count} Datensätze neu aufbauen und doppelte Organisationszugehörigkeiten bereinigen?"
+      es:
+        one: "¿Reconstruir las cachés del %{count} registro listado y eliminar las membresías de organización duplicadas?"
+        other: "¿Reconstruir las cachés de los %{count} registros listados y eliminar las membresías de organización duplicadas?"
+      fr:
+        one: "Reconstruire les caches de l'enregistrement listé (%{count}) et supprimer les doublons d'adhésions à des organisations ?"
+        other: "Reconstruire les caches des %{count} enregistrements listés et supprimer les doublons d'adhésions à des organisations ?"
+      pt-PT:
+        one: "Reconstruir as caches do %{count} registo listado e eliminar duplicados de adesões a organizações?"
+        other: "Reconstruir as caches dos %{count} registos listados e eliminar duplicados de adesões a organizações?"
+      sv:
+        one: "Bygga om cacherna för den %{count} listade posten och ta bort dubbletter av organisationskopplingar?"
+        other: "Bygga om cacherna för de %{count} listade posterna och ta bort dubbletter av organisationskopplingar?"
+    repair:
+      en: Repair
+      de: Reparieren
+      es: Reparar
+      fr: Réparer
+      pt-PT: Reparar
+      sv: Reparera
+    in_sync:
+      en: In sync
+      de: Synchron
+      es: Sincronizado
+      fr: Synchronisé
+      pt-PT: Sincronizado
+      sv: Synkroniserad
+    out_of_sync:
+      en: "%{count} out of sync"
+      de: "%{count} nicht synchron"
+      es: "%{count} desincronizados"
+      fr: "%{count} désynchronisé(s)"
+      pt-PT: "%{count} dessincronizados"
+      sv: "%{count} osynkroniserade"
+    account:
+      en: Account
+      de: Konto
+      es: Cuenta
+      fr: Compte
+      pt-PT: Conta
+      sv: Konto
+    field:
+      en: Field
+      de: Feld
+      es: Campo
+      fr: Champ
+      pt-PT: Campo
+      sv: Fält
+    current:
+      en: Current
+      de: Aktuell
+      es: Actual
+      fr: Actuel
+      pt-PT: Atual
+      sv: Nuvarande
+    expected:
+      en: Expected
+      de: Erwartet
+      es: Esperado
+      fr: Attendu
+      pt-PT: Esperado
+      sv: Förväntat
+    deleted:
+      en: Deleted
+      de: Gelöscht
+      es: Eliminado
+      fr: Supprimé
+      pt-PT: Eliminado
+      sv: Borttagen
+    ms:
+      en: "%{ms} ms"
+      de: "%{ms} ms"
+      es: "%{ms} ms"
+      fr: "%{ms} ms"
+      pt-PT: "%{ms} ms"
+      sv: "%{ms} ms"
+    and_more:
+      en: "and %{count} more"
+      de: "und %{count} weitere"
+      es: "y %{count} más"
+      fr: "et %{count} de plus"
+      pt-PT: "e mais %{count}"
+      sv: "och %{count} till"

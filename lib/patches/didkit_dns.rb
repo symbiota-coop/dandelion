@@ -9,6 +9,8 @@ module DIDKit
       url = "https://cloudflare-dns.com/dns-query?name=_atproto.#{domain}&type=TXT"
       response = Faraday.get(url) do |req|
         req.headers['Accept'] = 'application/dns-json'
+        req.options.open_timeout = 5
+        req.options.timeout = 5
       end
 
       return nil unless response.success?

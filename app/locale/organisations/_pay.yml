@@ -1,0 +1,117 @@
+organisations:
+  _pay:
+    reminder:
+      en: "You're using %{label}, which means we can't collect donations for Dandelion at checkout. Please will you donate on behalf of your organisation instead, to help us remain donation-based and ad-free?"
+      de: "Sie verwenden %{label}, wodurch wir beim Bezahlen keine Spenden für Dandelion einsammeln können. Würden Sie bitte stattdessen im Namen Ihrer Organisation spenden, damit wir spendenbasiert und werbefrei bleiben können?"
+      es: "Estás usando %{label}, lo que significa que no podemos recoger donaciones para Dandelion al finalizar la compra. ¿Podrías donar en nombre de tu organización, para ayudarnos a seguir basándonos en donaciones y sin anuncios?"
+      fr: "Vous utilisez %{label}, ce qui signifie que nous ne pouvons pas collecter de dons pour Dandelion au moment du paiement. Pourriez-vous faire un don au nom de votre organisation, pour nous aider à rester financés par les dons et sans publicité ?"
+      pt-PT: "Está a utilizar %{label}, o que significa que não podemos recolher donativos para o Dandelion no pagamento. Pode, por favor, doar em nome da sua organização, para nos ajudar a manter-nos baseados em donativos e sem publicidade?"
+      sv: "Du använder %{label}, vilket innebär att vi inte kan samla in donationer till Dandelion vid betalningen. Vill du donera för din organisations räkning i stället, så att vi kan fortsätta vara donationsbaserade och reklamfria?"
+    special_feature:
+      en: a special payment feature
+      de: eine besondere Zahlungsfunktion
+      es: una función de pago especial
+      fr: une fonctionnalité de paiement spéciale
+      pt-PT: uma funcionalidade especial de pagamento
+      sv: en särskild betalningsfunktion
+    help:
+      en: Help us remain donation-based and ad-free.
+      de: Helfen Sie uns, spendenbasiert und werbefrei zu bleiben.
+      es: Ayúdanos a seguir basándonos en donaciones y sin anuncios.
+      fr: Aidez-nous à rester financés par les dons et sans publicité.
+      pt-PT: Ajude-nos a manter-nos baseados em donativos e sem publicidade.
+      sv: Hjälp oss att fortsätta vara donationsbaserade och reklamfria.
+    suggested:
+      en: The suggested contribution is %{percent}% of ticket sales per event.
+      de: Der empfohlene Beitrag beträgt %{percent} % der Ticketverkäufe pro Veranstaltung.
+      es: La contribución sugerida es el %{percent} % de las ventas de entradas de cada evento.
+      fr: La contribution suggérée est de %{percent} % des ventes de billets par événement.
+      pt-PT: A contribuição sugerida é de %{percent}% das vendas de bilhetes por evento.
+      sv: Det föreslagna bidraget är %{percent} % av biljettförsäljningen per evenemang.
+    suggested_amount:
+      en: suggested %{amount}
+      de: empfohlen %{amount}
+      es: una cantidad sugerida de %{amount}
+      fr: "%{amount} suggérés"
+      pt-PT: sugerido %{amount}
+      sv: föreslaget %{amount}
+    listed_html:
+      en:
+        one: "%{name} has listed %{count} event and contributed %{paid} of a %{suggested}."
+        other: "%{name} has listed %{count} events and contributed %{paid} of a %{suggested}."
+      de:
+        one: "%{name} hat %{count} Veranstaltung eingetragen und %{paid} von %{suggested} beigetragen."
+        other: "%{name} hat %{count} Veranstaltungen eingetragen und %{paid} von %{suggested} beigetragen."
+      es:
+        one: "%{name} ha publicado %{count} evento y ha contribuido con %{paid} de %{suggested}."
+        other: "%{name} ha publicado %{count} eventos y ha contribuido con %{paid} de %{suggested}."
+      fr:
+        one: "%{name} a publié %{count} événement et contribué à hauteur de %{paid} sur %{suggested}."
+        other: "%{name} a publié %{count} événements et contribué à hauteur de %{paid} sur %{suggested}."
+      pt-PT:
+        one: "%{name} listou %{count} evento e contribuiu com %{paid} de %{suggested}."
+        other: "%{name} listou %{count} eventos e contribuiu com %{paid} de %{suggested}."
+      sv:
+        one: "%{name} har lagt upp %{count} evenemang och bidragit med %{paid} av %{suggested}."
+        other: "%{name} har lagt upp %{count} evenemang och bidragit med %{paid} av %{suggested}."
+    listed_balance_html:
+      en:
+        one: "%{name} has listed %{count} event and contributed %{paid} of a %{suggested}, leaving a balance of %{balance}."
+        other: "%{name} has listed %{count} events and contributed %{paid} of a %{suggested}, leaving a balance of %{balance}."
+      de:
+        one: "%{name} hat %{count} Veranstaltung eingetragen und %{paid} von %{suggested} beigetragen, es bleibt ein Restbetrag von %{balance}."
+        other: "%{name} hat %{count} Veranstaltungen eingetragen und %{paid} von %{suggested} beigetragen, es bleibt ein Restbetrag von %{balance}."
+      es:
+        one: "%{name} ha publicado %{count} evento y ha contribuido con %{paid} de %{suggested}, con un saldo pendiente de %{balance}."
+        other: "%{name} ha publicado %{count} eventos y ha contribuido con %{paid} de %{suggested}, con un saldo pendiente de %{balance}."
+      fr:
+        one: "%{name} a publié %{count} événement et contribué à hauteur de %{paid} sur %{suggested}, ce qui laisse un solde de %{balance}."
+        other: "%{name} a publié %{count} événements et contribué à hauteur de %{paid} sur %{suggested}, ce qui laisse un solde de %{balance}."
+      pt-PT:
+        one: "%{name} listou %{count} evento e contribuiu com %{paid} de %{suggested}, ficando um saldo de %{balance}."
+        other: "%{name} listou %{count} eventos e contribuiu com %{paid} de %{suggested}, ficando um saldo de %{balance}."
+      sv:
+        one: "%{name} har lagt upp %{count} evenemang och bidragit med %{paid} av %{suggested}, vilket lämnar ett saldo på %{balance}."
+        other: "%{name} har lagt upp %{count} evenemang och bidragit med %{paid} av %{suggested}, vilket lämnar ett saldo på %{balance}."
+    card:
+      en: Contribute via card
+      de: Per Karte beitragen
+      es: Contribuir con tarjeta
+      fr: Contribuer par carte
+      pt-PT: Contribuir por cartão
+      sv: Bidra med kort
+    not_now:
+      en: Not now
+      de: Jetzt nicht
+      es: Ahora no
+      fr: Pas maintenant
+      pt-PT: Agora não
+      sv: Inte nu
+    auto_topup_card_html:
+      en: Auto top-up enabled using card ending in %{last4}. <a data-method="post" href="%{url}">Click to disable</a>
+      de: Automatisches Aufladen aktiviert mit einer Karte, die auf %{last4} endet. <a data-method="post" href="%{url}">Klicken zum Deaktivieren</a>
+      es: Recarga automática activada con la tarjeta terminada en %{last4}. <a data-method="post" href="%{url}">Haz clic para desactivarla</a>
+      fr: Rechargement automatique activé avec la carte se terminant par %{last4}. <a data-method="post" href="%{url}">Cliquez pour le désactiver</a>
+      pt-PT: Carregamento automático ativado com o cartão terminado em %{last4}. <a data-method="post" href="%{url}">Clique para desativar</a>
+      sv: Automatisk påfyllning är aktiverad med kort som slutar på %{last4}. <a data-method="post" href="%{url}">Klicka för att inaktivera</a>
+    auto_topup_html:
+      en: Auto top-up enabled. <a data-method="post" href="%{url}">Click to disable</a>
+      de: Automatisches Aufladen aktiviert. <a data-method="post" href="%{url}">Klicken zum Deaktivieren</a>
+      es: Recarga automática activada. <a data-method="post" href="%{url}">Haz clic para desactivarla</a>
+      fr: Rechargement automatique activé. <a data-method="post" href="%{url}">Cliquez pour le désactiver</a>
+      pt-PT: Carregamento automático ativado. <a data-method="post" href="%{url}">Clique para desativar</a>
+      sv: Automatisk påfyllning är aktiverad. <a data-method="post" href="%{url}">Klicka för att inaktivera</a>
+    enable_topup:
+      en: Save time by enabling auto top-ups
+      de: Sparen Sie Zeit mit automatischem Aufladen
+      es: Ahorra tiempo activando las recargas automáticas
+      fr: Gagnez du temps en activant les rechargements automatiques
+      pt-PT: Poupe tempo ativando os carregamentos automáticos
+      sv: Spara tid genom att aktivera automatisk påfyllning
+    topup_explanation:
+      en: When the suggested contribution exceeds %{amount} or you fall below %{percent}% of the suggested amount, we'll top you up to 100%, and donations will always go to your organisation.
+      de: Wenn der empfohlene Beitrag %{amount} übersteigt oder Sie unter %{percent} % des empfohlenen Betrags fallen, laden wir auf 100 % auf, und Spenden gehen immer an Ihre Organisation.
+      es: Cuando la contribución sugerida supere %{amount} o caigas por debajo del %{percent} % del importe sugerido, te recargaremos hasta el 100 %, y las donaciones siempre irán a tu organización.
+      fr: Lorsque la contribution suggérée dépasse %{amount} ou que vous passez sous %{percent} % du montant suggéré, nous complétons jusqu'à 100 %, et les dons iront toujours à votre organisation.
+      pt-PT: Quando a contribuição sugerida exceder %{amount} ou ficar abaixo de %{percent}% do valor sugerido, completaremos até 100%, e os donativos irão sempre para a sua organização.
+      sv: När det föreslagna bidraget överstiger %{amount} eller du hamnar under %{percent} % av det föreslagna beloppet fyller vi på upp till 100 %, och donationerna går alltid till din organisation.

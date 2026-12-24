@@ -1,7 +1,0 @@
-sv:
-  event_stats_row:
-    _feedback:
-      responses:
-        one: "%{count} svar"
-        other: "%{count} svar"
-      average_rating: Genomsnittligt betyg %{rating}

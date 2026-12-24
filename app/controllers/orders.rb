@@ -118,9 +118,9 @@ Dandelion::App.controller do
     headers['Referrer-Policy'] = 'no-referrer'
     previous_email = @ticket.email
     @ticket.email = params[:email]
-    @ticket.save
+    halt 422, @ticket.errors.full_messages.to_sentence unless @ticket.save
     @ticket.send_email_update_notification unless params[:success].to_i == 1
-    @ticket.send_ticket if @event.send_ticketholder_confirmation && @ticket.errors.empty? && @ticket.email.present? && @ticket.email != previous_email && @ticket.email != @order.account&.email
+    @ticket.send_ticket if @event.send_ticketholder_confirmation && @ticket.email.present? && @ticket.email != previous_email && @ticket.email != @order.account&.email
     200
   end
 
@@ -143,7 +143,7 @@ Dandelion::App.controller do
     else
       @ticket.made_available_at = Time.now
     end
-    @ticket.save
+    flash[:error] = @ticket.errors.full_messages.to_sentence unless @ticket.save
     redirect back
   end
 

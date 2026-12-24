@@ -1,7 +1,0 @@
-de:
-  events:
-    _notes:
-      private_note: Private Notiz
-      private_notes: Private Notizen
-      placeholder: Private Notizen (nur für Veranstaltungsadministratoren sichtbar)
-      save: Notizen speichern

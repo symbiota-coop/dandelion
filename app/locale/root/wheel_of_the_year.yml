@@ -1,0 +1,632 @@
+root:
+  wheel_of_the_year:
+    title:
+      en: Wheel of the Year
+      de: Jahreskreis
+      es: Rueda del Año
+      fr: Roue de l'année
+      pt-PT: Roda do Ano
+      sv: Årets hjul
+    subtitle:
+      en: Eight seasonal festivals marking the turning of the year
+      de: Acht Jahreszeitenfeste, die den Lauf des Jahres begleiten
+      es: Ocho fiestas estacionales que marcan el giro del año
+      fr: Huit fêtes saisonnières qui rythment le tour de l'année
+      pt-PT: Oito festivais sazonais que assinalam o girar do ano
+      sv: Åtta säsongsfester som markerar årets gång
+    hemisphere:
+      en: Hemisphere
+      de: Halbkugel
+      es: Hemisferio
+      fr: Hémisphère
+      pt-PT: Hemisfério
+      sv: Halvklot
+    northern:
+      en: Northern
+      de: Nord
+      es: Norte
+      fr: Nord
+      pt-PT: Norte
+      sv: Norra
+    southern:
+      en: Southern
+      de: Süd
+      es: Sur
+      fr: Sud
+      pt-PT: Sul
+      sv: Södra
+    wheel_label:
+      en: The eight festivals, clockwise from Yule
+      de: Die acht Feste, im Uhrzeigersinn ab Yule
+      es: Las ocho fiestas, en sentido horario desde Yule
+      fr: Les huit fêtes, dans le sens des aiguilles d'une montre à partir de Yule
+      pt-PT: Os oito festivais, no sentido dos ponteiros do relógio a partir de Yule
+      sv: De åtta festerna, medurs från Yule
+    prompt:
+      en: Click any segment of the Wheel to explore the eight festivals of the year. The gold hand shows where we are today
+      de: Klicken Sie auf einen Abschnitt des Rades, um die acht Feste des Jahres zu entdecken. Der goldene Zeiger zeigt, wo wir heute stehen
+      es: Haz clic en cualquier sección de la Rueda para explorar las ocho fiestas del año. La aguja dorada muestra dónde estamos hoy
+      fr: Cliquez sur un segment de la Roue pour découvrir les huit fêtes de l'année. L'aiguille dorée indique où nous en sommes aujourd'hui
+      pt-PT: Clique em qualquer segmento da Roda para explorar os oito festivais do ano. O ponteiro dourado mostra onde estamos hoje
+      sv: Klicka på ett segment i hjulet för att utforska årets åtta fester. Den gyllene visaren visar var vi befinner oss idag
+    today_title:
+      en: Today
+      de: Heute
+      es: Hoy
+      fr: Aujourd'hui
+      pt-PT: Hoje
+      sv: Idag
+    today:
+      en: today
+      de: heute
+      es: hoy
+      fr: aujourd'hui
+      pt-PT: hoje
+      sv: idag
+    tomorrow:
+      en: tomorrow
+      de: morgen
+      es: mañana
+      fr: demain
+      pt-PT: amanhã
+      sv: imorgon
+    yesterday:
+      en: yesterday
+      de: gestern
+      es: ayer
+      fr: hier
+      pt-PT: ontem
+      sv: igår
+    in_days:
+      en:
+        one: in %{count} day
+        other: in %{count} days
+      de:
+        one: in %{count} Tag
+        other: in %{count} Tagen
+      es:
+        one: en %{count} día
+        other: en %{count} días
+      fr:
+        one: dans %{count} jour
+        other: dans %{count} jours
+      pt-PT:
+        one: daqui a %{count} dia
+        other: daqui a %{count} dias
+      sv:
+        one: om %{count} dag
+        other: om %{count} dagar
+    days_ago:
+      en:
+        one: "%{count} day ago"
+        other: "%{count} days ago"
+      de:
+        one: "vor %{count} Tag"
+        other: "vor %{count} Tagen"
+      es:
+        one: hace %{count} día
+        other: hace %{count} días
+      fr:
+        one: il y a %{count} jour
+        other: il y a %{count} jours
+      pt-PT:
+        one: há %{count} dia
+        other: há %{count} dias
+      sv:
+        one: för %{count} dag sedan
+        other: för %{count} dagar sedan
+    happy:
+      en: Happy %{name}!
+      de: Frohes %{name}!
+      es: ¡Feliz %{name}!
+      fr: Joyeux %{name} !
+      pt-PT: Feliz %{name}!
+      sv: Glad %{name}!
+    days_to:
+      en:
+        one: "%{count} day to %{name}"
+        other: "%{count} days to %{name}"
+      de:
+        one: "%{count} Tag bis %{name}"
+        other: "%{count} Tage bis %{name}"
+      es:
+        one: "%{count} día para %{name}"
+        other: "%{count} días para %{name}"
+      fr:
+        one: "%{count} jour avant %{name}"
+        other: "%{count} jours avant %{name}"
+      pt-PT:
+        one: "%{count} dia até %{name}"
+        other: "%{count} dias até %{name}"
+      sv:
+        one: "%{count} dag till %{name}"
+        other: "%{count} dagar till %{name}"
+    traditionally:
+      en: Traditionally %{dates} · astronomical midpoint %{midpoint}
+      de: Traditionell %{dates} · astronomische Mitte %{midpoint}
+      es: Tradicionalmente %{dates} · punto medio astronómico %{midpoint}
+      fr: Traditionnellement %{dates} · milieu astronomique %{midpoint}
+      pt-PT: Tradicionalmente %{dates} · ponto médio astronómico %{midpoint}
+      sv: Traditionellt %{dates} · astronomisk mittpunkt %{midpoint}
+    solar_festival:
+      en: Solar Festival
+      de: Sonnenfest
+      es: Fiesta solar
+      fr: Fête solaire
+      pt-PT: Festival solar
+      sv: Solfest
+    cross_quarter_day:
+      en: Cross-Quarter Day
+      de: Quartalstag
+      es: Fiesta de cuarto intermedio
+      fr: Fête de mi-saison
+      pt-PT: Festival de meio de estação
+      sv: Kvartsdag
+    themes:
+      en: Themes
+      de: Themen
+      es: Temas
+      fr: Thèmes
+      pt-PT: Temas
+      sv: Teman
+    traditions:
+      en: Traditions
+      de: Bräuche
+      es: Tradiciones
+      fr: Traditions
+      pt-PT: Tradições
+      sv: Traditioner
+    seasons:
+      winter:
+        en: Winter
+        de: Winter
+        es: Invierno
+        fr: Hiver
+        pt-PT: Inverno
+        sv: Vinter
+      spring:
+        en: Spring
+        de: Frühling
+        es: Primavera
+        fr: Printemps
+        pt-PT: Primavera
+        sv: Vår
+      summer:
+        en: Summer
+        de: Sommer
+        es: Verano
+        fr: Été
+        pt-PT: Verão
+        sv: Sommar
+      autumn:
+        en: Autumn
+        de: Herbst
+        es: Otoño
+        fr: Automne
+        pt-PT: Outono
+        sv: Höst
+    festivals:
+      yule:
+        alt:
+          en: Winter Solstice
+          de: Wintersonnenwende
+          es: Solsticio de invierno
+          fr: Solstice d'hiver
+          pt-PT: Solstício de inverno
+          sv: Vintersolstånd
+        desc:
+          en: Yule marks the longest night and the rebirth of the Sun. As the wheel turns and light begins its slow return, ancients lit great bonfires to welcome the returning king of light. The world holds its breath, then exhales into the growing dawn.
+          de: Yule markiert die längste Nacht und die Wiedergeburt der Sonne. Wenn sich das Rad dreht und das Licht langsam zurückkehrt, entzündeten die Alten große Feuer, um den heimkehrenden König des Lichts zu begrüßen. Die Welt hält den Atem an und atmet dann aus in die wachsende Morgendämmerung.
+          es: Yule marca la noche más larga y el renacer del Sol. Cuando la rueda gira y la luz empieza su lento regreso, los antiguos encendían grandes hogueras para dar la bienvenida al rey de la luz que vuelve. El mundo contiene el aliento y luego exhala hacia el amanecer que crece.
+          fr: Yule marque la nuit la plus longue et la renaissance du Soleil. Quand la roue tourne et que la lumière entame son lent retour, les anciens allumaient de grands feux pour accueillir le roi de lumière revenu. Le monde retient son souffle, puis expire vers l'aube grandissante.
+          pt-PT: Yule assinala a noite mais longa e o renascimento do Sol. Quando a roda gira e a luz começa o seu lento regresso, os antigos acendiam grandes fogueiras para receber o rei da luz de volta. O mundo suspende a respiração e depois expira para a alvorada que cresce.
+          sv: Yule markerar den längsta natten och solens återfödelse. När hjulet vänder och ljuset börjar sin långsamma återkomst tände de gamla stora bål för att hälsa ljusets återvändande kung välkommen. Världen håller andan och andas sedan ut mot den växande gryningen.
+        traditions:
+          en:
+          - Holly & Oak Kings
+          - Yule Log
+          - Evergreens
+          - Candle Vigils
+          de:
+          - Stechpalmen- und Eichenkönig
+          - Julklotz
+          - Immergrüne Zweige
+          - Kerzenwachen
+          es:
+          - Reyes del Acebo y del Roble
+          - Tronco de Yule
+          - Plantas perennes
+          - Vigilias de velas
+          fr:
+          - Rois du Houx et du Chêne
+          - Bûche de Yule
+          - Feuillages persistants
+          - Veillées aux chandelles
+          pt-PT:
+          - Reis do Azevinho e do Carvalho
+          - Tronco de Yule
+          - Plantas de folha perene
+          - Vigílias de velas
+          sv:
+          - Järnek- och ekkungar
+          - Julbrasa
+          - Städsegröna kvistar
+          - Ljusvakor
+        themes:
+          en: Rebirth, Light returning, Hope
+          de: Wiedergeburt, Rückkehr des Lichts, Hoffnung
+          es: Renacimiento, Regreso de la luz, Esperanza
+          fr: Renaissance, Retour de la lumière, Espoir
+          pt-PT: Renascimento, Regresso da luz, Esperança
+          sv: Återfödelse, Ljusets återkomst, Hopp
+      imbolc:
+        alt:
+          en: Brigid's Day · Candlemas
+          de: Brigids Tag · Lichtmess
+          es: Día de Brigid · Candelaria
+          fr: Fête de Brigid · Chandeleur
+          pt-PT: Dia de Brigid · Candelária
+          sv: Brigids dag · Kyndelsmäss
+        desc:
+          en: Imbolc means "in the belly," honoring the first stirrings of spring within the frozen earth. Sacred to Brigid, goddess of fire, healing, and poetry, this festival celebrates the return of fertility and the quickening of the land under snow.
+          de: Imbolc bedeutet „im Bauch“ und ehrt das erste Sichregen des Frühlings in der gefrorenen Erde. Das Fest ist Brigid geweiht, der Göttin des Feuers, der Heilkunst und der Dichtung, und feiert die Rückkehr der Fruchtbarkeit und das Erwachen des Landes unter dem Schnee.
+          es: Imbolc significa «en el vientre» y honra los primeros movimientos de la primavera dentro de la tierra helada. Consagrada a Brigid, diosa del fuego, la sanación y la poesía, esta fiesta celebra el regreso de la fertilidad y el despertar de la tierra bajo la nieve.
+          fr: Imbolc signifie « dans le ventre » et honore les premiers frémissements du printemps au cœur de la terre gelée. Consacrée à Brigid, déesse du feu, de la guérison et de la poésie, cette fête célèbre le retour de la fertilité et l'éveil de la terre sous la neige.
+          pt-PT: Imbolc significa «no ventre» e honra os primeiros sinais da primavera dentro da terra gelada. Consagrado a Brigid, deusa do fogo, da cura e da poesia, este festival celebra o regresso da fertilidade e o despertar da terra sob a neve.
+          sv: Imbolc betyder ”i magen” och hedrar vårens första rörelser i den frusna jorden. Högtiden är helgad åt Brigid, eldens, helandets och poesins gudinna, och firar fruktbarhetens återkomst och landets uppvaknande under snön.
+        traditions:
+          en:
+          - Brigid Crosses
+          - Candle Blessing
+          - Fire Divination
+          - Spring Cleaning
+          de:
+          - Brigid-Kreuze
+          - Kerzenweihe
+          - Feuerdeutung
+          - Frühjahrsputz
+          es:
+          - Cruces de Brigid
+          - Bendición de velas
+          - Adivinación con fuego
+          - Limpieza de primavera
+          fr:
+          - Croix de Brigid
+          - Bénédiction des bougies
+          - Divination par le feu
+          - Grand ménage de printemps
+          pt-PT:
+          - Cruzes de Brigid
+          - Bênção das velas
+          - Adivinhação pelo fogo
+          - Limpeza de primavera
+          sv:
+          - Brigidkors
+          - Ljusvälsignelse
+          - Spådom i eld
+          - Vårstädning
+        themes:
+          en: Awakening, Purification, New beginnings
+          de: Erwachen, Reinigung, Neubeginn
+          es: Despertar, Purificación, Nuevos comienzos
+          fr: Éveil, Purification, Nouveaux départs
+          pt-PT: Despertar, Purificação, Novos começos
+          sv: Uppvaknande, Rening, Nya början
+      ostara:
+        alt:
+          en: Spring Equinox
+          de: Frühlings-Tagundnachtgleiche
+          es: Equinoccio de primavera
+          fr: Équinoxe de printemps
+          pt-PT: Equinócio de primavera
+          sv: Vårdagjämning
+        desc:
+          en: At Ostara, day and night stand in perfect balance before light triumphs. Named for the Germanic dawn goddess Ēostre, this is a festival of fertility, seeds, and new life. Hares run wild, eggs are hidden, and the world blooms into color.
+          de: An Ostara stehen Tag und Nacht in vollkommenem Gleichgewicht, bevor das Licht triumphiert. Das Fest ist nach der germanischen Morgenröte-Göttin Ēostre benannt und gehört der Fruchtbarkeit, den Samen und dem neuen Leben. Hasen springen umher, Eier werden versteckt, und die Welt erblüht in Farben.
+          es: En Ostara el día y la noche se mantienen en perfecto equilibrio antes de que la luz triunfe. Su nombre viene de Ēostre, la diosa germánica del alba, y es una fiesta de fertilidad, semillas y vida nueva. Las liebres corren libres, se esconden huevos y el mundo florece en color.
+          fr: À Ostara, le jour et la nuit se tiennent en parfait équilibre avant que la lumière ne l'emporte. Nommée d'après Ēostre, la déesse germanique de l'aube, c'est une fête de fertilité, de semences et de vie nouvelle. Les lièvres courent librement, les œufs sont cachés et le monde s'épanouit en couleurs.
+          pt-PT: Em Ostara, o dia e a noite estão em perfeito equilíbrio antes de a luz triunfar. O nome vem de Ēostre, a deusa germânica da aurora, e este é um festival de fertilidade, sementes e vida nova. As lebres correm soltas, os ovos são escondidos e o mundo floresce em cor.
+          sv: Vid Ostara står dag och natt i perfekt balans innan ljuset segrar. Högtiden är uppkallad efter den germanska morgonrodnadens gudinna Ēostre och handlar om fruktbarhet, frön och nytt liv. Harar springer vilt, ägg göms undan och världen blommar upp i färg.
+        traditions:
+          en:
+          - Egg Decoration
+          - Seed Planting
+          - Balance Rituals
+          - Dawn Vigil
+          de:
+          - Eier bemalen
+          - Samen aussäen
+          - Rituale des Gleichgewichts
+          - Morgenwache
+          es:
+          - Decoración de huevos
+          - Siembra de semillas
+          - Rituales de equilibrio
+          - Vigilia del alba
+          fr:
+          - Décoration des œufs
+          - Semis
+          - Rituels d'équilibre
+          - Veillée de l'aube
+          pt-PT:
+          - Decoração de ovos
+          - Sementeira
+          - Rituais de equilíbrio
+          - Vigília da aurora
+          sv:
+          - Äggdekorering
+          - Sådd av frön
+          - Balansritualer
+          - Gryningsvaka
+        themes:
+          en: Balance, Fertility, New growth
+          de: Gleichgewicht, Fruchtbarkeit, Neues Wachstum
+          es: Equilibrio, Fertilidad, Nuevo crecimiento
+          fr: Équilibre, Fertilité, Nouvelle croissance
+          pt-PT: Equilíbrio, Fertilidade, Novo crescimento
+          sv: Balans, Fruktbarhet, Ny tillväxt
+      beltane:
+        alt:
+          en: May Day
+          de: Maifeiertag
+          es: Día de Mayo
+          fr: Premier mai
+          pt-PT: Dia de Maio
+          sv: Första maj
+        desc:
+          en: Beltane blazes with the full fire of spring becoming summer. Fires were lit on every hill; cattle driven between them for protection. Maypoles rose as symbols of sacred union, and the veil between worlds thinned, inviting the fae to walk among us.
+          de: Beltane lodert im vollen Feuer des Frühlings, der zum Sommer wird. Auf jedem Hügel brannten Feuer, und das Vieh wurde zum Schutz zwischen ihnen hindurchgetrieben. Maibäume erhoben sich als Zeichen der heiligen Vereinigung, und der Schleier zwischen den Welten wurde dünn, sodass die Feen unter uns wandeln konnten.
+          es: Beltane arde con todo el fuego de la primavera que se vuelve verano. Se encendían hogueras en cada colina y se conducía al ganado entre ellas para protegerlo. Los mástiles de mayo se alzaban como símbolo de unión sagrada, y el velo entre los mundos se volvía fino, invitando a las hadas a caminar entre nosotros.
+          fr: Beltane flamboie de tout le feu du printemps devenant été. Des feux étaient allumés sur chaque colline, et le bétail les traversait pour être protégé. Des mâts de mai se dressaient en symbole d'union sacrée, et le voile entre les mondes s'amincissait, invitant les fées à marcher parmi nous.
+          pt-PT: Beltane arde com todo o fogo da primavera a tornar-se verão. Acendiam-se fogueiras em todas as colinas, e o gado era conduzido entre elas para ser protegido. Erguiam-se mastros de maio como símbolo de união sagrada, e o véu entre os mundos tornava-se ténue, convidando as fadas a caminhar entre nós.
+          sv: Beltane flammar med hela vårens eld när den blir sommar. Bål tändes på varje kulle, och boskapen drevs mellan dem för skydd. Majstänger restes som symboler för helig förening, och slöjan mellan världarna blev tunn och bjöd älvorna att vandra bland oss.
+        traditions:
+          en:
+          - Beltane Fires
+          - Maypole Dance
+          - Green Man
+          - Handfasting
+          de:
+          - Beltane-Feuer
+          - Maibaumtanz
+          - Grüner Mann
+          - Handfasting
+          es:
+          - Hogueras de Beltane
+          - Danza del mayo
+          - Hombre Verde
+          - Handfasting
+          fr:
+          - Feux de Beltane
+          - Danse du mât de mai
+          - Homme vert
+          - Handfasting
+          pt-PT:
+          - Fogueiras de Beltane
+          - Dança do mastro de maio
+          - Homem Verde
+          - Handfasting
+          sv:
+          - Beltanebål
+          - Dans kring majstången
+          - Den gröne mannen
+          - Handfasting
+        themes:
+          en: Passion, Union, Fertility at peak
+          de: Leidenschaft, Vereinigung, Fruchtbarkeit auf dem Höhepunkt
+          es: Pasión, Unión, Fertilidad en su apogeo
+          fr: Passion, Union, Fertilité à son comble
+          pt-PT: Paixão, União, Fertilidade no auge
+          sv: Passion, Förening, Fruktbarhet på topp
+      litha:
+        alt:
+          en: Midsummer · Summer Solstice
+          de: Mittsommer · Sommersonnenwende
+          es: Pleno verano · Solsticio de verano
+          fr: Mi-été · Solstice d'été
+          pt-PT: Pleno verão · Solstício de verão
+          sv: Midsommar · Sommarsolstånd
+        desc:
+          en: Litha is the zenith — the longest day, when the Sun pauses at the height of its power before beginning its slow descent. Midsummer bonfires burned through the night; faeries were said to roam freely. It is a moment of radiant fullness before the waning begins.
+          de: Litha ist der Zenit, der längste Tag, an dem die Sonne auf dem Gipfel ihrer Kraft innehält, bevor sie langsam hinabsteigt. Mittsommerfeuer brannten die ganze Nacht, und die Feen sollen frei umhergezogen sein. Es ist ein Augenblick strahlender Fülle, bevor die Tage wieder kürzer werden.
+          es: Litha es el cénit, el día más largo, cuando el Sol se detiene en lo más alto de su poder antes de iniciar su lento descenso. Las hogueras de pleno verano ardían toda la noche y se decía que las hadas vagaban libres. Es un instante de plenitud radiante antes de que empiece la menguante.
+          fr: Litha est le zénith, le jour le plus long, quand le Soleil marque une pause au sommet de sa puissance avant d'entamer sa lente descente. Les feux de la mi-été brûlaient toute la nuit, et l'on disait que les fées erraient librement. C'est un instant de plénitude rayonnante avant que la décroissance ne commence.
+          pt-PT: Litha é o zénite, o dia mais longo, quando o Sol faz uma pausa no auge do seu poder antes de iniciar a lenta descida. As fogueiras de pleno verão ardiam toda a noite, e dizia-se que as fadas andavam livres. É um momento de plenitude radiante antes de o declínio começar.
+          sv: Litha är zenit, den längsta dagen, då solen stannar upp på höjden av sin kraft innan den börjar sin långsamma nedgång. Midsommarbål brann hela natten, och älvorna sades röra sig fritt. Det är ett ögonblick av strålande fullhet innan avtagandet börjar.
+        traditions:
+          en:
+          - Midsummer Bonfires
+          - Flower Crowns
+          - Well Dressing
+          - Sun Wheels
+          de:
+          - Mittsommerfeuer
+          - Blumenkränze
+          - Brunnenschmuck
+          - Sonnenräder
+          es:
+          - Hogueras de pleno verano
+          - Coronas de flores
+          - Adorno de pozos
+          - Ruedas solares
+          fr:
+          - Feux de la mi-été
+          - Couronnes de fleurs
+          - Ornement des puits
+          - Roues solaires
+          pt-PT:
+          - Fogueiras de pleno verão
+          - Coroas de flores
+          - Enfeite de poços
+          - Rodas solares
+          sv:
+          - Midsommarbål
+          - Blomsterkransar
+          - Brunnsprydnad
+          - Solhjul
+        themes:
+          en: Fullness, Power, Celebration before waning
+          de: Fülle, Kraft, Feiern vor dem Schwinden
+          es: Plenitud, Poder, Celebración antes del declive
+          fr: Plénitude, Puissance, Célébration avant le déclin
+          pt-PT: Plenitude, Poder, Celebração antes do declínio
+          sv: Fullhet, Kraft, Firande före avtagandet
+      lughnasadh:
+        alt:
+          en: Lammas · First Harvest
+          de: Lammas · Erste Ernte
+          es: Lammas · Primera cosecha
+          fr: Lammas · Première récolte
+          pt-PT: Lammas · Primeira colheita
+          sv: Lammas · Första skörden
+        desc:
+          en: "Lughnasadh, named for the god Lugh, marks the first harvest — grain cut, bread baked from new wheat. It is a time of both abundance and bittersweet awareness: the Sun King weakens as the harvest grows. Games, feasting, and sacrifice honored the turning year."
+          de: "Lughnasadh, benannt nach dem Gott Lugh, markiert die erste Ernte - das Korn ist geschnitten, das Brot aus neuem Weizen gebacken. Es ist eine Zeit des Überflusses und zugleich eines wehmütigen Bewusstseins, denn der Sonnenkönig wird schwächer, während die Ernte wächst. Spiele, Festmähler und Opfergaben ehrten das sich wendende Jahr."
+          es: "Lughnasadh, que toma su nombre del dios Lugh, marca la primera cosecha: el grano segado, el pan horneado con trigo nuevo. Es un tiempo de abundancia y también de conciencia agridulce, pues el Rey Sol se debilita a medida que crece la cosecha. Juegos, banquetes y sacrificios honraban el giro del año."
+          fr: "Lughnasadh, nommée d'après le dieu Lugh, marque la première récolte, le grain coupé, le pain cuit avec le blé nouveau. C'est un temps d'abondance, mais aussi de conscience douce-amère, car le Roi Soleil s'affaiblit à mesure que la moisson grandit. Jeux, festins et sacrifices honoraient le tour de l'année."
+          pt-PT: "Lughnasadh, que deve o nome ao deus Lugh, assinala a primeira colheita: o cereal ceifado, o pão cozido com trigo novo. É um tempo de abundância e, ao mesmo tempo, de uma consciência agridoce, pois o Rei Sol enfraquece à medida que a colheita cresce. Jogos, banquetes e sacrifícios honravam o girar do ano."
+          sv: "Lughnasadh, uppkallad efter guden Lugh, markerar den första skörden: säden skuren, brödet bakat på nytt vete. Det är en tid av både överflöd och bittersöt medvetenhet, för solkungen försvagas medan skörden växer. Lekar, fester och offer hedrade årets vändning."
+        traditions:
+          en:
+          - Bread Baking
+          - Grain Dollies
+          - Harvest Games
+          - Offerings to Lugh
+          de:
+          - Brotbacken
+          - Kornpuppen
+          - Erntespiele
+          - Gaben für Lugh
+          es:
+          - Hornear pan
+          - Muñecas de grano
+          - Juegos de la cosecha
+          - Ofrendas a Lugh
+          fr:
+          - Cuisson du pain
+          - Poupées de blé
+          - Jeux de la moisson
+          - Offrandes à Lugh
+          pt-PT:
+          - Cozer pão
+          - Bonecas de cereal
+          - Jogos da colheita
+          - Oferendas a Lugh
+          sv:
+          - Brödbak
+          - Sädesdockor
+          - Skördelekar
+          - Offergåvor till Lugh
+        themes:
+          en: First harvest, Sacrifice, Abundance
+          de: Erste Ernte, Opfer, Überfluss
+          es: Primera cosecha, Sacrificio, Abundancia
+          fr: Première récolte, Sacrifice, Abondance
+          pt-PT: Primeira colheita, Sacrifício, Abundância
+          sv: Första skörden, Offer, Överflöd
+      mabon:
+        alt:
+          en: Autumn Equinox
+          de: Herbst-Tagundnachtgleiche
+          es: Equinoccio de otoño
+          fr: Équinoxe d'automne
+          pt-PT: Equinócio de outono
+          sv: Höstdagjämning
+        desc:
+          en: Mabon brings the second balance point of the year as darkness begins to gain. The second harvest is gathered; leaves catch flame in amber and crimson. Named for the Welsh divine child, this equinox invites gratitude for what has been reaped and release of what must fall.
+          de: Mabon bringt den zweiten Ausgleichspunkt des Jahres, während die Dunkelheit zunimmt. Die zweite Ernte wird eingebracht, und das Laub fängt Feuer in Bernstein und Karmesin. Diese Tagundnachtgleiche ist nach dem walisischen göttlichen Kind benannt und lädt zur Dankbarkeit für das Geerntete ein und dazu, loszulassen, was fallen muss.
+          es: Mabon trae el segundo punto de equilibrio del año, cuando la oscuridad empieza a ganar terreno. Se recoge la segunda cosecha y las hojas prenden en ámbar y carmesí. Este equinoccio, que toma su nombre del niño divino galés, invita a agradecer lo cosechado y a soltar lo que debe caer.
+          fr: Mabon apporte le second point d'équilibre de l'année, tandis que l'obscurité commence à gagner du terrain. La seconde récolte est rentrée, et les feuilles s'embrasent d'ambre et de pourpre. Nommé d'après l'enfant divin gallois, cet équinoxe invite à la gratitude pour ce qui a été moissonné et au lâcher-prise sur ce qui doit tomber.
+          pt-PT: Mabon traz o segundo ponto de equilíbrio do ano, enquanto a escuridão começa a ganhar terreno. Colhe-se a segunda colheita, e as folhas incendeiam-se em âmbar e carmesim. Com o nome da criança divina galesa, este equinócio convida à gratidão pelo que foi colhido e a deixar partir o que tem de cair.
+          sv: Mabon för med sig årets andra balanspunkt när mörkret börjar vinna mark. Den andra skörden bärgas, och löven fattar eld i bärnsten och karmosin. Dagjämningen är uppkallad efter det walesiska gudabarnet och bjuder in till tacksamhet för det som skördats och till att släppa taget om det som måste falla.
+        traditions:
+          en:
+          - Apple Harvest
+          - Gratitude Altars
+          - Ancestor Honoring
+          - Wine Making
+          de:
+          - Apfelernte
+          - Dankbarkeitsaltäre
+          - Ehrung der Ahnen
+          - Weinbereitung
+          es:
+          - Cosecha de manzanas
+          - Altares de gratitud
+          - Homenaje a los ancestros
+          - Elaboración de vino
+          fr:
+          - Récolte des pommes
+          - Autels de gratitude
+          - Hommage aux ancêtres
+          - Fabrication du vin
+          pt-PT:
+          - Colheita da maçã
+          - Altares de gratidão
+          - Homenagem aos antepassados
+          - Produção de vinho
+          sv:
+          - Äppelskörd
+          - Tacksamhetsaltare
+          - Hedrande av förfäderna
+          - Vintillverkning
+        themes:
+          en: Balance, Gratitude, Preparation for darkness
+          de: Gleichgewicht, Dankbarkeit, Einkehr vor der Dunkelheit
+          es: Equilibrio, Gratitud, Preparación para la oscuridad
+          fr: Équilibre, Gratitude, Préparation à l'obscurité
+          pt-PT: Equilíbrio, Gratidão, Preparação para a escuridão
+          sv: Balans, Tacksamhet, Förberedelse inför mörkret
+      samhain:
+        alt:
+          en: All Hallows · Ancestor Night
+          de: Allerheiligen · Nacht der Ahnen
+          es: Víspera de Todos los Santos · Noche de los ancestros
+          fr: Toussaint · Nuit des ancêtres
+          pt-PT: Dia de Todos os Santos · Noite dos antepassados
+          sv: Allhelgona · Förfädernas natt
+        desc:
+          en: Samhain is the great hinge of the year — the end and the beginning, when the veil between the living and the dead grows thin as gossamer. The final harvest is brought in, the last fires extinguished and relit from the sacred flame. Ancestors are welcomed home.
+          de: Samhain ist die große Angel des Jahres, Ende und Anfang zugleich, wenn der Schleier zwischen den Lebenden und den Toten hauchdünn wird. Die letzte Ernte wird eingeholt, die letzten Feuer werden gelöscht und an der heiligen Flamme neu entzündet. Die Ahnen werden daheim willkommen geheißen.
+          es: Samhain es el gran quicio del año, final y comienzo a la vez, cuando el velo entre los vivos y los muertos se vuelve fino como una gasa. Se recoge la última cosecha, se apagan los últimos fuegos y se vuelven a encender desde la llama sagrada. Los ancestros son recibidos de nuevo en casa.
+          fr: Samhain est le grand pivot de l'année, la fin et le commencement, quand le voile entre les vivants et les morts devient ténu comme une gaze. La dernière récolte est rentrée, les derniers feux sont éteints puis rallumés à la flamme sacrée. Les ancêtres sont accueillis de nouveau chez eux.
+          pt-PT: Samhain é a grande dobradiça do ano, o fim e o princípio, quando o véu entre os vivos e os mortos se torna fino como gaze. Recolhe-se a última colheita, apagam-se os últimos fogos e voltam a acender-se a partir da chama sagrada. Os antepassados são recebidos de volta a casa.
+          sv: Samhain är årets stora gångjärn, slutet och början, när slöjan mellan de levande och de döda blir tunn som spindelväv. Den sista skörden bärgas, de sista eldarna släcks och tänds på nytt från den heliga lågan. Förfäderna välkomnas hem.
+        traditions:
+          en:
+          - Dumb Supper
+          - Jack-o-Lanterns
+          - Ancestor Altars
+          - Divination
+          de:
+          - Stilles Mahl
+          - Kürbislaternen
+          - Ahnenaltäre
+          - Orakel
+          es:
+          - Cena en silencio
+          - Calabazas talladas
+          - Altares de ancestros
+          - Adivinación
+          fr:
+          - Dîner muet
+          - Lanternes citrouilles
+          - Autels des ancêtres
+          - Divination
+          pt-PT:
+          - Ceia silenciosa
+          - Abóboras iluminadas
+          - Altares dos antepassados
+          - Adivinhação
+          sv:
+          - Tyst middag
+          - Pumpalyktor
+          - Förfädersaltare
+          - Spådom
+        themes:
+          en: Death, Transition, Ancestral communion
+          de: Tod, Übergang, Gemeinschaft mit den Ahnen
+          es: Muerte, Transición, Comunión con los ancestros
+          fr: Mort, Transition, Communion avec les ancêtres
+          pt-PT: Morte, Transição, Comunhão com os antepassados
+          sv: Död, Övergång, Gemenskap med förfäderna

@@ -306,7 +306,7 @@ Dandelion::App.controller do
     sign_in_required!
     verification_required!(return_to: '/accounts/delete', notice: t('controllers.accounts.delete_account_code'))
     @account = current_account
-    @gatherings_as_only_admin = @account.gatherings_as_only_admin.order_by(name: 1).to_a
+    @gatherings_as_only_admin = @account.gatherings_as_only_admin.order('name asc').to_a
     erb :'accounts/delete'
   end
 
@@ -492,7 +492,7 @@ Dandelion::App.controller do
     verification_required!(return_to: '/accounts/providers', notice: t('controllers.accounts.disconnect_code'))
     @provider = Provider.object(params[:provider]) || not_found
     @account = current_account
-    if @account.provider_links.find_by(provider: @provider.display_name).try(:destroy)
+    if @account.provider_links.find_by(provider: @provider.display_name)&.destroy
       flash[:notice] = "<i class=\"#{@provider.icon}\"></i> #{t('controllers.accounts.disconnected')}"
       redirect '/accounts/providers'
     else

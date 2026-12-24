@@ -1,0 +1,44 @@
+discount_codes:
+  discount_codes:
+    create:
+      en: Create a discount code
+      de: Rabattcode erstellen
+      es: Crear un código de descuento
+      fr: Créer un code de réduction
+      pt-PT: Criar um código de desconto
+      sv: Skapa en rabattkod
+    code:
+      en: Code
+      de: Code
+      es: Código
+      fr: Code
+      pt-PT: Código
+      sv: Kod
+    uses:
+      en: Uses
+      de: Verwendungen
+      es: Usos
+      fr: Utilisations
+      pt-PT: Utilizações
+      sv: Användningar
+    term:
+      en: Only applies to tickets containing the term
+      de: Gilt nur für Tickets, die den Begriff enthalten
+      es: Solo se aplica a las entradas que contengan el término
+      fr: S'applique uniquement aux billets contenant le terme
+      pt-PT: Aplica-se apenas a bilhetes que contenham o termo
+      sv: Gäller bara biljetter som innehåller termen
+    created_by:
+      en: Created by
+      de: Erstellt von
+      es: Creado por
+      fr: Créé par
+      pt-PT: Criado por
+      sv: Skapad av
+    used_up:
+      en: Used up
+      de: Aufgebraucht
+      es: Agotado
+      fr: Épuisé
+      pt-PT: Esgotado
+      sv: Förbrukad

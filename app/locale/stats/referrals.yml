@@ -1,0 +1,51 @@
+stats:
+  referrals:
+    title:
+      en: Referrals
+      de: Empfehlungen
+      es: Recomendaciones
+      fr: Parrainages
+      pt-PT: Referências
+      sv: Värvningar
+    referrer:
+      en: Referrer
+      de: Empfehlender
+      es: Quien recomienda
+      fr: Parrain
+      pt-PT: Referenciador
+      sv: Värvare
+    referred:
+      en: Referred
+      de: Empfohlen
+      es: Recomendada
+      fr: Parrainé
+      pt-PT: Referenciado
+      sv: Värvad
+    revenue:
+      en: Revenue
+      de: Umsatz
+      es: Ingresos
+      fr: Revenus
+      pt-PT: Receita
+      sv: Intäkter
+    reward:
+      en: Reward
+      de: Belohnung
+      es: Recompensa
+      fr: Récompense
+      pt-PT: Recompensa
+      sv: Belöning
+    claimed_by_html:
+      en: "Claimed by %{link}"
+      de: "Beansprucht von %{link}"
+      es: "Reclamada por %{link}"
+      fr: "Réclamé par %{link}"
+      pt-PT: "Reclamado por %{link}"
+      sv: "Hämtad av %{link}"
+    claimable:
+      en: Claimable
+      de: Beanspruchbar
+      es: Reclamable
+      fr: Réclamable
+      pt-PT: Reclamável
+      sv: Kan hämtas

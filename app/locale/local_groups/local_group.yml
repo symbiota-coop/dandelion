@@ -1,0 +1,30 @@
+local_groups:
+  local_group:
+    group_of_html:
+      en: '%{name} group of <a href="%{path}">%{organisation}</a>'
+      de: 'Gruppe %{name} von <a href="%{path}">%{organisation}</a>'
+      es: '%{name}, grupo de <a href="%{path}">%{organisation}</a>'
+      fr: 'Groupe %{name} de <a href="%{path}">%{organisation}</a>'
+      pt-PT: 'Grupo de %{name} de <a href="%{path}">%{organisation}</a>'
+      sv: '%{name}-grupp i <a href="%{path}">%{organisation}</a>'
+    admins:
+      en: Admins
+      de: Administratoren
+      es: Administradores
+      fr: Administrateurs
+      pt-PT: Administradores
+      sv: Administratörer
+    no_upcoming_events:
+      en: No upcoming events
+      de: Keine bevorstehenden Veranstaltungen
+      es: No hay próximos eventos
+      fr: Aucun événement à venir
+      pt-PT: Sem próximos eventos
+      sv: Inga kommande evenemang
+    past_events:
+      en: Past events
+      de: Vergangene Veranstaltungen
+      es: Eventos pasados
+      fr: Événements passés
+      pt-PT: Eventos passados
+      sv: Tidigare evenemang

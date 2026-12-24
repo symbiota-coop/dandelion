@@ -1,0 +1,37 @@
+stats:
+  comments:
+    title:
+      en: Comments
+      de: Kommentare
+      es: Comentarios
+      fr: Commentaires
+      pt-PT: Comentários
+      sv: Kommentarer
+    subject:
+      en: Subject
+      de: Betreff
+      es: Asunto
+      fr: Sujet
+      pt-PT: Assunto
+      sv: Ämne
+    account:
+      en: Account
+      de: Konto
+      es: Cuenta
+      fr: Compte
+      pt-PT: Conta
+      sv: Konto
+    comment:
+      en: Comment
+      de: Kommentar
+      es: Comentario
+      fr: Commentaire
+      pt-PT: Comentário
+      sv: Kommentar
+    created_at:
+      en: Created at
+      de: Erstellt am
+      es: Creado el
+      fr: Créé le
+      pt-PT: Criado em
+      sv: Skapad

@@ -213,7 +213,7 @@ Dandelion::App.controller do
     # Sorted in Mongo, as the list is paginated: by duration (slowest first by default), time or spans
     @sort = %w[time spans].include?(params[:sort]) ? params[:sort] : 'duration'
     @sort_dir = params[:dir] == 'asc' ? 'asc' : 'desc'
-    @traces = Trace.order({ 'time' => :created_at, 'duration' => :duration_ms, 'spans' => :span_count }[@sort] => @sort_dir)
+    @traces = Trace.order("#{{ 'time' => 'created_at', 'duration' => 'duration_ms', 'spans' => 'span_count' }[@sort]} #{@sort_dir}")
     @traces = @traces.and(name: params[:name]) if params[:name]
     @traces = @traces.and(xhr: params[:xhr] == '1') if params[:xhr]
     @traces = @traces.slower_than(params[:min_ms].to_f) if params[:min_ms]
@@ -237,7 +237,7 @@ Dandelion::App.controller do
   get '/stats/traces/slowest' do
     traces = Trace.and(name: params[:name])
     traces = traces.and(xhr: params[:xhr] == '1') if params[:xhr]
-    trace = traces.order(duration_ms: :desc).only(:_id).first || not_found
+    trace = traces.order('duration_ms desc').only(:_id).first || not_found
     redirect "/stats/traces/#{trace.id}"
   end
 

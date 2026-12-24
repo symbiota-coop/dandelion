@@ -1,0 +1,23 @@
+purchase:
+  _ticket_type_waitlist_modal:
+    title:
+      en: Join waitlist
+      de: Auf die Warteliste
+      es: Unirse a la lista de espera
+      fr: Rejoindre la liste d'attente
+      pt-PT: Entrar na lista de espera
+      sv: Gå med i väntelistan
+    cancel:
+      en: Cancel
+      de: Abbrechen
+      es: Cancelar
+      fr: Annuler
+      pt-PT: Cancelar
+      sv: Avbryt
+    join_waitlist:
+      en: Join waitlist
+      de: Auf die Warteliste
+      es: Unirse a la lista de espera
+      fr: Rejoindre la liste d'attente
+      pt-PT: Entrar na lista de espera
+      sv: Gå med i väntelistan

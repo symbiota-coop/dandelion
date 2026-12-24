@@ -1,0 +1,9 @@
+events:
+  _tag_labels:
+    ai_generated:
+      en: AI generated
+      de: KI-generiert
+      es: Generado por IA
+      fr: Généré par IA
+      pt-PT: Gerado por IA
+      sv: AI-genererad

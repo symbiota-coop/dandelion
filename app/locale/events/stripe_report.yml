@@ -1,0 +1,16 @@
+events:
+  stripe_report:
+    about:
+      en: "Fetched from Stripe as you load the page, so refunds made in Stripe's dashboard are included. Charges from the last minute or so may not show yet. Amounts are in the currency your Stripe account pays out in. Dispute fees aren't included."
+      de: "Wird beim Laden der Seite von Stripe abgerufen, daher sind auch Rückerstattungen aus dem Stripe-Dashboard enthalten. Zahlungen der letzten Minute werden möglicherweise noch nicht angezeigt. Die Beträge sind in der Währung angegeben, in der Ihr Stripe-Konto auszahlt. Streitfallgebühren sind nicht enthalten."
+      es: "Se obtiene de Stripe al cargar la página, por lo que incluye los reembolsos hechos en el panel de Stripe. Es posible que los cargos del último minuto aproximadamente aún no aparezcan. Los importes están en la moneda en la que tu cuenta de Stripe realiza los pagos. No se incluyen las comisiones por disputas."
+      fr: "Récupéré auprès de Stripe au chargement de la page, donc les remboursements effectués dans le tableau de bord de Stripe sont inclus. Les paiements de la dernière minute environ peuvent ne pas encore apparaître. Les montants sont dans la devise de versement de votre compte Stripe. Les frais de litige ne sont pas inclus."
+      pt-PT: "Obtido do Stripe ao carregar a página, pelo que os reembolsos feitos no painel do Stripe estão incluídos. As cobranças do último minuto ou assim podem ainda não aparecer. Os montantes estão na moeda em que a sua conta Stripe efetua os pagamentos. As taxas de disputa não estão incluídas."
+      sv: "Hämtas från Stripe när du laddar sidan, så återbetalningar som gjorts i Stripes översikt ingår. Debiteringar från den senaste minuten kanske inte syns ännu. Beloppen anges i den valuta som ditt Stripe-konto betalar ut i. Avgifter för tvister ingår inte."
+    charges:
+      en: Charges
+      de: Zahlungen
+      es: Cargos
+      fr: Paiements
+      pt-PT: Cobranças
+      sv: Debiteringar

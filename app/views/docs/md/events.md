@@ -34,7 +34,7 @@ Events in Dandelion must be created under an Organisation. (See [Organisations](
 
 - Go to your organisation's page
 - Click the organisation dropdown at the top of the main window and select Create an event
-- Provide the required details and click Create event. You will then notice a new dropdown containing further admin options for your event at the top of the main window.
+- Provide the required details and click Create event, which appears from the Tickets tab onwards (the tabs after it are optional, and you can change them later). If your organisation uses revenue sharing, it's on the last tab, Revenue. You will then notice a new dropdown containing further admin options for your event at the top of the main window.
 
 While you are creating an event, Dandelion autosaves a draft. If you leave and come back via **Drafts** on the create-event page, the form is restored including ticket types and ticket groups. <!-- claim: draft-autosave-restores-tickets --> (You still need to save the event before you can assign ticket types to new ticket groups.)
 
@@ -229,6 +229,8 @@ So no one can flood someone's inbox with tickets, each email address can be book
 Attendees receive an email with a request for feedback after the event ends. <!-- claim: feedback-request-after-event --> Set **Hours after the event to send the feedback request email** in the event's Emails tab (maximum: 720 hours, or 30 days). <!-- claim: feedback-request-max-30-days --> Leave blank to send when the event ends. <!-- claim: feedback-request-blank-at-end -->
 
 You can resend these emails by going to the Orders page for your event and clicking 'Resend feedback email' next to an order. <!-- claim: resend-feedback-email -->
+
+If someone won't be at the event (because they're ill, say), click **Don't send feedback email** in the Actions menu next to their ticket on the event's Tickets page, and they won't be sent the feedback request with everyone else. If they have another ticket for the event that isn't marked, they'll still get it. <!-- claim: skip-feedback-request -->
 
 Alternatively, attendees can provide feedback by logging in to Dandelion, going to the event page and clicking 'Give feedback'. <!-- claim: attendees-give-feedback -->
 

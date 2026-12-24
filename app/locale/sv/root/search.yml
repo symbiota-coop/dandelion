@@ -1,9 +1,0 @@
-sv:
-  root:
-    search:
-      ai_search_html: AI-sökning efter senaste och kommande evenemang. <br class="d-sm-none">
-      precise_html: Se avancerade sökalternativ &rarr;
-      people: Personer
-      private_sessions: Privata sessioner
-      split_html: Evenemang som matchar <strong>%{q}</strong>, %{filters}. <br class="d-sm-none">
-      split_all_html: Alla evenemang %{filters}. <br class="d-sm-none">

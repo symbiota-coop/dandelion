@@ -1,6 +1,0 @@
-de:
-  rotas:
-    build:
-      return_to_shifts: Schichten
-      return_to_rota: Dienstplan
-      create: Einen Dienstplan erstellen

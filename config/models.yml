@@ -1,0 +1,54 @@
+# Every AI model we use: the app's, the how-to videos' and the workflows'.
+#
+# The app reads it once, as it boots (AI_MODELS in config/boot.rb), so a running one needs a restart to see a change.
+# The workflows read it with yq. So does the one that drafts replies to users' emails, which checks this repo out from
+# a private one (.github/workflows/README.md): change that too if you move this file or rename what's in workflows.claude
+
+# Through OpenRouter (lib/ai/open_router.rb), as https://openrouter.ai/models names them
+app:
+  # Haiku 5.5 at low effort: against gemini-3.8-flash on recent prod prompts (Nov 2026) it was about a quarter of the
+  # cost and twice as fast, and made less up in feedback summaries and reports
+  chat:
+    model: anthropic/claude-haiku-5.5
+    context_window_size: 1000000
+    reasoning_effort: low
+  # voyage-4-large at 1024 dimensions: better retrieval than gemini-embedding-001 at a third of its dimensions, and
+  # about twice as fast to embed a search query. The Voyage 4 models share an embedding space, so switching between
+  # them keeps existing vectors comparable; another model or dimension count means re-embedding every event and
+  # rebuilding Searchable::VECTOR_INDEX
+  embedding:
+    model: voyageai/voyage-4-large
+    dimensions: 1024
+  transcription:
+    model: nvidia/parakeet-tdt-0.6b-v3
+
+# OpenAI's text to speech, for the how-to videos (test/helpers/video_narration_helpers.rb)
+videos:
+  narration:
+    model: tts-1
+    voice: fable
+
+# The coding agents in .github/workflows
+workflows:
+  # Auth: CLAUDE_CODE_OAUTH_TOKEN secret (a Claude subscription token, from `claude setup-token`)
+  claude:
+    model: claude-opus-5-6
+    effort: high
+  # Auth: CODEX_AUTH_JSON secret, a copy of ~/.codex/auth.json from a ChatGPT login.
+  # Only models offered to ChatGPT accounts work (see ~/.codex/models_cache.json).
+  # Its refresh token is single-use, so the workflow saves the refreshed login back to the secret after each run,
+  # using CODEX_AUTH_SECRET_WRITER (a fine-grained PAT for this repo with Secrets: read and write).
+  # Give CI its own login, not the one you use locally, or each side's refresh kills the other's:
+  # `CODEX_HOME=$(mktemp -d) sh -c 'codex login && gh secret set CODEX_AUTH_JSON < "$CODEX_HOME/auth.json"'`
+  codex:
+    model: gpt-6.3-astra
+    effort: high
+  # Auth: OPENCODE_API_KEY secret, an OpenCode Go API key (https://opencode.ai/go). Models are opencode-go/<model>,
+  # from Go's list (https://opencode.ai/docs/go). Contributor models train on request data, so the workspace's Privacy
+  # settings must allow paid endpoints that do.
+  # A list: each model does its own review, in its own job, and titles its issues [opencode <model>]. Each names its
+  # effort (its --variant), from the variants `opencode models opencode-go --verbose` lists for it. A model that lists
+  # none (e.g. MiMo, which always reasons at one level) has no effort here
+  opencode:
+    - model: opencode-go/deepseek-v4.1-flash
+      effort: max

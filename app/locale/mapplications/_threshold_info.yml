@@ -1,0 +1,23 @@
+mapplications:
+  _threshold_info:
+    accepted_upon:
+      en: Applications are visible to all existing members, and are accepted upon receiving %{threshold} %{vouchers}.
+      de: Bewerbungen sind für alle bestehenden Mitglieder sichtbar und werden angenommen, sobald sie %{threshold} %{vouchers} erhalten.
+      es: Las solicitudes son visibles para todos los miembros actuales y se aceptan al recibir %{threshold} %{vouchers}.
+      fr: Les candidatures sont visibles par tous les membres actuels et sont acceptées dès qu'elles reçoivent %{threshold} %{vouchers}.
+      pt-PT: As candidaturas são visíveis para todos os membros atuais e são aceites ao receber %{threshold} %{vouchers}.
+      sv: Ansökningar syns för alla nuvarande medlemmar och godkänns när de får %{threshold} %{vouchers}.
+    democratic:
+      en: This number is decided democratically by all gathering members.
+      de: Diese Zahl wird demokratisch von allen Mitgliedern der Zusammenkunft festgelegt.
+      es: Este número lo decide democráticamente el conjunto de miembros del encuentro.
+      fr: Ce nombre est décidé démocratiquement par tous les membres du rassemblement.
+      pt-PT: Este número é decidido democraticamente por todos os membros do encontro.
+      sv: Det här antalet bestäms demokratiskt av alla medlemmar i sammankomsten.
+    visible:
+      en: Applications are visible to all existing members.
+      de: Bewerbungen sind für alle bestehenden Mitglieder sichtbar.
+      es: Las solicitudes son visibles para todos los miembros actuales.
+      fr: Les candidatures sont visibles par tous les membres actuels.
+      pt-PT: As candidaturas são visíveis para todos os membros atuais.
+      sv: Ansökningar syns för alla nuvarande medlemmar.

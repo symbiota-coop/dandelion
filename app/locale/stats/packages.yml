@@ -1,0 +1,30 @@
+stats:
+  packages:
+    gems:
+      en: Gems
+      de: Gems
+      es: Gems
+      fr: Gems
+      pt-PT: Gems
+      sv: Gems
+    frontend:
+      en: Frontend
+      de: Frontend
+      es: Frontend
+      fr: Frontend
+      pt-PT: Frontend
+      sv: Frontend
+    npm:
+      en: Linters and MCP servers
+      de: Linter und MCP-Server
+      es: Linters y servidores MCP
+      fr: Linters et serveurs MCP
+      pt-PT: Linters e servidores MCP
+      sv: Linters och MCP-servrar
+    actions:
+      en: GitHub Actions
+      de: GitHub Actions
+      es: GitHub Actions
+      fr: GitHub Actions
+      pt-PT: GitHub Actions
+      sv: GitHub Actions

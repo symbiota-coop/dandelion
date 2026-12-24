@@ -1,8 +1,0 @@
-de:
-  rotas:
-    _rota:
-      points:
-        one: "%{number} Punkt"
-        other: "%{number} Punkte"
-      new_role: Neue Rolle
-      new_slot: Neues Zeitfenster

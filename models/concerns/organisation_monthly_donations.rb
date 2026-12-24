@@ -5,6 +5,16 @@ module OrganisationMonthlyDonations
   # Pledge events that set what a patron pays. Charges (subscription) and cancellations (pledge_delete) don't
   PATREON_PLEDGE_EVENT_TYPES = %w[pledge_start pledge_upgrade pledge_downgrade].freeze
 
+  # Another request held a donor's organisationship lock for longer than RecordLock waits, while recording them
+  class DonorBusy < RecordLock::Busy
+    attr_reader :organisationship_id
+
+    def initialize(message = nil, organisationship_id: nil)
+      super(message)
+      @organisationship_id = organisationship_id
+    end
+  end
+
   # Monthly donors come from GoCardless or Patreon, or admins record them by hand, which organisations that already
   # have donors can go on doing
   def monthly_donations_enabled?
@@ -19,7 +29,8 @@ module OrganisationMonthlyDonations
   # organisationship's lock, as record_monthly_donor records each holding it, so a webhook saving a donor when the sync
   # reaches them finishes first, and the sync sees its new revision. A donor whose lock it can't get is left as they
   # were until the next sync, rather than stopping this sync and the nightly errand's syncs of the organisations after
-  # this one
+  # this one. Likewise an active donor whose lock it can't get while recording them (a webhook saving them, say) is
+  # left as they were, and isn't cleared even if their lock is free by then, while the sync records the others
   def sync_monthly_donors(method, errors:, rejected:, rejected_message:)
     donors_before = organisationships.and(monthly_donation_method: method).pluck(:id, :monthly_donation_revision)
 
@@ -31,7 +42,12 @@ module OrganisationMonthlyDonations
       return
     end
 
-    recorded_ids = donations.filter_map { |donation| record_monthly_donor(method: method, **donation)&.id }
+    recorded_ids = donations.filter_map do |donation|
+      record_monthly_donor(method: method, **donation)&.id
+    rescue DonorBusy => e
+      ErrorReporting.capture_exception(e, context: { organisation_id: id.to_s, organisationship_id: e.organisationship_id.to_s, source: method.downcase })
+      e.organisationship_id
+    end
 
     donors_before.each do |organisationship_id, revision|
       next if recorded_ids.include?(organisationship_id)
@@ -58,7 +74,8 @@ module OrganisationMonthlyDonations
   # or nil if it wasn't saved. donation has the monthly_donation_ fields without their prefix. It reads, assigns and
   # saves the donation holding the organisationship's lock, as a sync clears lapsed donors holding it: Mongoid saves
   # only the fields that changed from what it read, so a clear between the read and the save (while geocoding a new
-  # postcode, say) would leave the fields it thought unchanged cleared
+  # postcode, say) would leave the fields it thought unchanged cleared. If another request holds the lock too long, it
+  # raises DonorBusy, naming the organisationship, so GoCardless retries its webhook and a sync can skip the donor
   def record_monthly_donor(email:, name:, **donation)
     begin
       account = Account.find_by(email: email.downcase.strip) || Account.create!(name: name, email: email)
@@ -69,12 +86,16 @@ module OrganisationMonthlyDonations
 
     organisationship = organisationships.find_by(account: account) || organisationships.create(account: account)
     send_notification = nil
-    saved = RecordLock.hold(organisationship) do
-      organisationship.reload if organisationship.persisted?
-      send_notification = organisationship.monthly_donation_method.nil?
-      organisationship.assign_attributes(donation.transform_keys { |key| :"monthly_donation_#{key}" })
-      organisationship.monthly_donation_revision = organisationship.monthly_donation_revision.to_i + 1
-      organisationship.save
+    saved = begin
+      RecordLock.hold(organisationship) do
+        organisationship.reload if organisationship.persisted?
+        send_notification = organisationship.monthly_donation_method.nil?
+        organisationship.assign_attributes(donation.transform_keys { |key| :"monthly_donation_#{key}" })
+        organisationship.monthly_donation_revision = organisationship.monthly_donation_revision.to_i + 1
+        organisationship.save
+      end
+    rescue RecordLock::Busy => e
+      raise DonorBusy.new(e.message, organisationship_id: organisationship.id)
     end
     return unless saved
 
@@ -137,6 +158,8 @@ module OrganisationMonthlyDonations
 
   def patreon_connection
     Faraday.new(url: PATREON_API) do |f|
+      f.options.open_timeout = 5
+      f.options.timeout = 30
       f.request :url_encoded
       f.response :raise_error
       f.response :json

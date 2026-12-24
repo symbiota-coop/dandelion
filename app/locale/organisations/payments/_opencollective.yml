@@ -1,0 +1,24 @@
+organisations:
+  payments:
+    _opencollective:
+      title:
+        en: Open Collective
+        de: Open Collective
+        es: Open Collective
+        fr: Open Collective
+        pt-PT: Open Collective
+        sv: Open Collective
+      slug_html:
+        en: Enter the organisation slug from your <a href="https://opencollective.com/">Open Collective</a> URL — e.g. if the URL is <code>https://opencollective.com/mystica</code>, the slug is <code>mystica</code>.
+        de: Geben Sie den Organisations-Slug aus der URL Ihres <a href="https://opencollective.com/">Open Collective</a> ein – lautet die URL z. B. <code>https://opencollective.com/mystica</code>, ist der Slug <code>mystica</code>.
+        es: Introduce el slug de la organización de tu URL de <a href="https://opencollective.com/">Open Collective</a>; por ejemplo, si la URL es <code>https://opencollective.com/mystica</code>, el slug es <code>mystica</code>.
+        fr: Saisissez l'identifiant (slug) de l'organisation figurant dans l'URL de votre page <a href="https://opencollective.com/">Open Collective</a>. Par exemple, si l'URL est <code>https://opencollective.com/mystica</code>, le slug est <code>mystica</code>.
+        pt-PT: Introduza o slug da organização do seu URL do <a href="https://opencollective.com/">Open Collective</a> — por exemplo, se o URL for <code>https://opencollective.com/mystica</code>, o slug é <code>mystica</code>.
+        sv: Ange organisationens slug från din <a href="https://opencollective.com/">Open Collective</a>-URL – om URL:en till exempel är <code>https://opencollective.com/mystica</code> är sluggen <code>mystica</code>.
+      event_slug:
+        en: Then add the Open Collective event slug on each Dandelion event to show Pay with Open Collective at checkout.
+        de: Fügen Sie dann bei jeder Dandelion-Veranstaltung den Open-Collective-Veranstaltungs-Slug hinzu, damit an der Kasse „Mit Open Collective bezahlen“ angezeigt wird.
+        es: Después añade el slug del evento de Open Collective en cada evento de Dandelion para mostrar Pagar con Open Collective al finalizar la compra.
+        fr: Ajoutez ensuite le slug de l'événement Open Collective sur chaque événement Dandelion pour afficher Payer avec Open Collective lors du paiement.
+        pt-PT: Depois, adicione o slug do evento do Open Collective a cada evento do Dandelion para mostrar Pagar com Open Collective no checkout.
+        sv: Lägg sedan till Open Collective-evenemangets slug på varje Dandelion-evenemang för att visa Betala med Open Collective i kassan.

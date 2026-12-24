@@ -1,6 +1,6 @@
 <%
   availability = ticket_type.number_of_tickets_available_in_single_purchase
-  ticket_group_name = ticket_type.ticket_group.try(:name)
+  ticket_group_name = ticket_type.ticket_group&.name
   ticket_type_monthly_donor_required = ticket_type.minimum_monthly_donation && (
     !current_account ||
     !(organisationship = @event.organisation.organisationships.find_by(account: current_account)) ||
@@ -53,10 +53,10 @@
       <% if params[:prices] && params[:prices][ticket_type.id.to_s] %>
         <script>
           $(function() {
-            var $input = $(<%== %([name="prices[#{ticket_type.id}]"]).to_json %>);
-            $input.attr('data-interacted', 'true');
-            $input[0].oninput();
-          });
+            var $input = $(<%== %([name="prices[#{ticket_type.id}]"]).to_json %>)
+            $input.attr('data-interacted', 'true')
+            $input[0].oninput()
+          })
         </script>
       <% end %>
 
@@ -79,8 +79,8 @@
           <% if params[:prices] && params[:prices][ticket_type.id.to_s] %>
             <script>
               $(function() {
-                $(<%== %([name="prices[#{ticket_type.id}]"]).to_json %>)[0].oninput();
-              });
+                $(<%== %([name="prices[#{ticket_type.id}]"]).to_json %>)[0].oninput()
+              })
             </script>
           <% end %>
 

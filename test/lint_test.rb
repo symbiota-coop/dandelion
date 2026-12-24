@@ -13,6 +13,7 @@ require 'yaml'
 require 'rubocop'
 require 'erb_lint/all'
 require_relative '../lib/doc_claims'
+require_relative '../lib/locale_files'
 require_relative '../lib/relative_translation_keys'
 require_relative '../lib/route_marks'
 require_relative '../lib/translation'
@@ -74,16 +75,30 @@ class LintTest < Minitest::Test
   def test_cop_edge_cases
     {
       'Dandelion/ParamsBlank' => { 'params[:a][:b].present?' => 1, 'params.fetch(:a).present?' => 0, 'foo.dig(:a).present?' => 0, 'x.blank?' => 0 },
+      'Dandelion/MongoidOrder' => { "x&.order_by('a asc')" => 1, 'x.order({ a: 1 })' => 1, 'x.order(:a.desc, :b.asc)' => 1, "x.order('a asc')" => 0, 'x.order(y)' => 0, 'x.order' => 0, 'order(a: 1)' => 0 },
+      'Dandelion/PartialSymbol' => { "partial 'x'" => 1, 'erb "a/\#{b}"' => 1, "cp('x', key: 'y')" => 1, "partial :'a/b', locals: { c: 'd' }" => 0, 'erb x' => 0, "x.partial('y')" => 0 },
       'Dandelion/CapybaraRefuteHas' => {
         'refute has_css?(".x")' => 1, 'assert_equal false, page.has_sibling?("x")' => 1, 'assert_equal true, page.has_css?(".x")' => 0,
         'assert page.has_css?(".x")' => 0, 'refute page.has_no_css?(".x")' => 0, 'refute foo.valid?' => 0
       },
+      'Dandelion/Try' => { 'x.try { |y| y.z }' => 1, 'x&.try(:y, 1)' => 1, 'x.try!(:y)' => 1, 'try(:y)' => 1, 'x&.y' => 0, 'x.try' => 0 },
       'Dandelion/RefuteNot' => {
         'assert_not x, "y"' => 1, 'assert !x.y?' => 1, 'assert !!x' => 1, 'assert_not !x' => 1, 'assert((not x))' => 1,
         'assert !(a && b), "y"' => 1, 'assert x' => 0, 'refute x' => 0, 'assert !x == y' => 0
       },
+      'Dandelion/UncheckedSave' => {
+        "x.save\ny" => 1, "x&.create(a: 1)\ny" => 1, "x.save if z\ny" => 1, "if z\n  x.update_attributes(a)\nend\ny" => 1, "begin\n  x.save\nrescue Foo\nend\ny" => 1,
+        "case z\nwhen 1 then x.save\nend\ny" => 1, "x.save!\ny" => 0, "a = x.save\ny" => 0, "a = begin\n  x.save\nrescue Foo\nend\ny" => 0, "if x.save\n  z\nend\ny" => 0,
+        "halt 422 unless x.save\ny" => 0, "x.create(a: 1).b\ny" => 0, "def z\n  y\n  x.save\nend" => 0, "save\ny" => 0
+      },
       'Dandelion/MongoidWhere' => { "where('this.a < this.b')" => 1, 'where(a: 1)' => 1, 'x&.where(a: 1)' => 1 },
-      'Dandelion/MongoidOr' => { 'x.or(a: 1)' => 1, 'a or b' => 0 },
+      'Dandelion/HttpTimeout' => {
+        '::Faraday.post(url, timeout)' => 1, 'Faraday.get(url, { open_timeout: 5 })' => 1, 'Faraday.new { |f| f.options.open_timeout = 5 }' => 1,
+        'Faraday.get(url) { |r| r.options.timeout = 5 }' => 0, 'Faraday.new(request: { timeout: 5 })' => 0, 'Faraday.default_adapter' => 0,
+        'Net::HTTP.start(host, 443, open_timeout: 5) { |http| http.request(r) }' => 1, 'Net::HTTP.post_form(uri, read_timeout: 5)' => 1, 'Net::HTTP::Get.new(uri)' => 0
+      },
+      'Dandelion/MongoidIn' => { 'x&.in(id: y)' => 1, 'x.any_in(id: y)' => 1, 'not_in(id: y)' => 1, 'x.nin(id: y)' => 1, 'x.and(:id.in => y)' => 0, 'x.in(y)' => 0 },
+      'Dandelion/MongoidOr' => { 'x.or(a: 1)' => 1, 'a or b' => 0, 'x.any_of({ a: 1 }, { b: 1 })' => 1, 'any_of({ a: 1 }, { b: 1 })' => 1, 'x&.any_of(a: 1)' => 1, "x.and('$or' => [{ a: 1 }])" => 0 },
       'Dandelion/UntranslatedString' => {
         'flash.now[:error] = "Oops"' => 1, %(flash[:notice] = "Deleted \#{n} things") => 1, %(flash[:notice] = "<i></i> \#{t('x.y')}") => 0,
         "link_to 'Edit', path, data: { confirm: 'Sure?' }" => 2, "button_to 'Go', path" => 1, "f.text_block :name, placeholder: 'Your name'" => 1,
@@ -221,7 +236,15 @@ class LintTest < Minitest::Test
       %(<%= link_to 'x', '#', data: { toggle: 'dropdown' } %>) => /data-bs-\*/,
       '<select name="x" class="me-1">' => /form-select/,
       "<%= select_tag :x,\n  class: 'me-1', options: [] %>" => /form-select/,
-      '<a class="btn btn-sm btn-outline-primary show mb-1">' => /open-dropdown/
+      '<a class="btn btn-sm btn-outline-primary show mb-1">' => /open-dropdown/,
+      '<h3 class="card-header mb-1 text-bg-primary">' => /only for booking/,
+      '<p class="text-muted">' => /text-body-secondary/,
+      %(<%= link_to 'x', '#', class: 'text-secondary' %>) => /text-body-secondary/,
+      '<h6>x</h6>' => /smallest heading/,
+      '<h4 class="h6 mb-1">x</h4>' => /smallest heading/,
+      '<span class="badge mb-1">3</span>' => /needs a colour/,
+      '<a class="btn btn-primary">x</a><a class="btn btn-secondary ms-2">y</a>' => /gap-2/,
+      '<div class="card"><ul class="nav nav-tabs"></ul></div>' => /nav-wrapper/
     }.each do |template, message|
       offenses = erb_offenses(template).select { |linter, _| linter == 'DesignClasses' }
       assert_equal 1, offenses.size, "DesignClasses on #{template}: #{offenses.inspect}"
@@ -236,9 +259,79 @@ class LintTest < Minitest::Test
       %(<select class="form-select form-select-sm" data-x="a>b">), %(<%= select_tag :x, options: [1, 2],\n  class: 'form-select d-inline-block' %>),
       '<p>A select_tag needs one too</p>',
       '<div class="collapse show"><a class="btn form-toggle">', # .show is fine off a button, as on an open collapse
+      '<p class="text-body-secondary"><span class="fs-6 btn-secondary">x</span></p>',
+      '<span class="badge <%= colour %>">3</span><span class="badge text-primary border">3</span><span class="badge badge-payment-evm">3</span>',
+      '<span class="badge" style="background-color: #<%= colour %>">3</span>',
+      '<a class="btn btn-primary ms-auto">x</a><button class="btn btn-primary ms-0 me-1">y</button>',
+      %(<div class="nav-wrapper mb-3">\n  <%# tabs %>\n  <ul id="x" class="nav nav-tabs"></ul></div>),
       # ESLint checks the template's own scripts and event attributes
       %(<script>$('#x').addClass('d-none')</script><a onclick="$(this).removeClass('text-left')">)
     ].each { |template| assert_empty erb_offenses(template).reject { |linter, _| linter == 'UntranslatedText' }, template }
+
+    ['<h3 class="card-header">', '<h3 class="card-header bg-body-tertiary">', '<h3 class="card-header text-bg-danger">'].each do |template|
+      assert_empty erb_offenses(template), template
+    end
+    # Booking and paying are green
+    assert_empty erb_offenses('<h3 class="card-header text-bg-primary">', 'app/views/purchase/_x.erb')
+    assert_empty erb_offenses('<h3 class="card-header text-bg-primary">', 'app/views/events/_waitlist.erb')
+  end
+
+  # Every colour, size and shadow token the design guide says isn't used yet, as [token, source line]
+  def unused_tokens(guide)
+    ramp = /prefix: '(--[\w-]+)',(.*?)(notes: \{|ramp_notes\.call\()(.*?)^\s*[})]/m
+    steps = ->(notes) { notes.scan(/'(\d+)' => '(not used yet)?/).to_h }
+    roles = steps.(guide[/roles = \{(.*?)\}/m, 1])
+    tokens = guide.scan(ramp).flat_map do |prefix, _, kind, notes|
+      (kind.start_with?('ramp') ? roles.merge(steps.(notes)) : steps.(notes)).filter_map { |step, unused| "#{prefix}-#{step}" if unused }
+    end
+    tokens + guide.scan(/\['(--[\w-]+)', 'Not used yet'\]/).flatten
+  end
+
+  # The design guide (/design) shows the site's own CSS and partials, but its notes are written by hand, and went on
+  # naming classes and unused colours after the site had moved on
+  def test_design_guide_matches_the_site
+    read = ->(*globs) { Dir[*globs.map { |glob| File.join(ROOT, glob) }].reject { |f| f.match?(%r{/ext/|views/design}) }.map { |f| File.read(f, encoding: 'UTF-8') }.join("\n") }
+    guide = File.read(File.join(ROOT, 'app/views/design.erb'), encoding: 'UTF-8')
+    css = read.('app/assets/stylesheets/*.css')
+    site = read.('app/{views,helpers,controllers}/**/*.{erb,rb}', 'app/assets/javascripts/**/*.js', 'lib/**/*.rb', 'models/**/*.rb')
+    notes = guide.gsub(%r{<script>.*?</script>}m, '')
+
+    # Tokens, but for families written with a * or a placeholder (--theme-*, --bs-*-rgb), and ramps' prefixes
+    tokens = notes.scan(/--[a-z][\w-]*(?![\w*-])/).uniq.reject { |token| token.end_with?('-') || notes.include?("prefix: '#{token}'") }
+    assert_operator tokens.size, :>, 50
+    assert_empty tokens.reject { |token| css.include?("#{token}:") || site.include?(token) }, 'The design guide names tokens no stylesheet defines'
+
+    # Classes written .like-this in its notes. Files (_block.erb) and methods (f.text_block) have a word before the dot
+    classes = notes.scan(/(?<![\w)\/\]}'"*.])\.([a-z][a-z0-9_]*(?:-+[a-z0-9_]+)*)(?![\w(=.])/).flatten.uniq
+    assert_operator classes.size, :>, 50
+    gone = classes.reject { |name| css.match?(/\.#{name}(?![\w-])/) || site.match?(/(?<![\w-])#{name}(?![\w-])/) }
+    assert_empty gone, 'The design guide names classes the site no longer has'
+
+    views = Dir[File.join(ROOT, 'app/views/**/*.erb')]
+    gone = notes.scan(%r{(?<![\w/.])((?:[a-z_]+/)*_?[a-z_]+\.erb)}).flatten.uniq.reject { |path| views.any? { |view| view.end_with?("/#{path}") } }
+    assert_empty gone, 'The design guide names templates that are gone'
+
+    unused = unused_tokens(guide)
+    assert_includes unused, '--color-orange-300'
+    uses = "#{css}\n#{site}".lines.grep_v(/\A\s*--(?:color|theme)-[\w-]+:/).join
+    assert_empty unused.select { |token| uses.match?(/#{token}(?![\w-])/) }, 'The design guide says these are not used yet, but they are: say where'
+
+    # Every token of ours is in the guide, by name or its ramp's prefix
+    families = notes.scan(/prefix: '(--[\w-]+)'/).flatten
+    ours = read.('app/assets/stylesheets/app.css').scan(/^\s*(--(?:color|theme|font-size|space|transition|gradient)-[\w-]+):/).flatten.uniq
+    missing = ours.reject { |token| notes.match?(/#{token}(?![\w-])/) || families.any? { |prefix| token.match?(/\A#{prefix}-\d+\z/) } }
+    assert_empty missing, 'Add these to the design guide (app/views/design.erb)'
+
+    version = File.read(File.join(ROOT, 'tasks/build.rake'))[/bootstrap@([\d.]+)/, 1]
+    assert_includes guide, "Bootstrap #{version}"
+  end
+
+  # What confirm.js asks when a destroy link has no question of its own. One written for a link says what will happen
+  def test_confirmations_ask_a_real_question
+    english = LocaleFiles.texts('en')
+    generic = english.fetch('js.confirm.are_you_sure')
+    vague = english.select { |key, text| text == generic && !key.start_with?('js.') }.keys
+    assert_empty vague, 'Ask a question with the consequence in it (Delete this option?), or leave data-confirm off a destroy link'
   end
 
   def test_jquery_requests
@@ -258,6 +351,7 @@ class LintTest < Minitest::Test
       [
         %q[<%= when_details(event).split(' (UTC')[0] %>],
         %(<%= concise_when_details(event) %>),
+        %(<% date, times = when_details_parts(event) %>),
         %(<% if event.start_time.to_date != end_date %>Starts<% end %>),
         %(<%= event.start_time.to_fs(:no_year) %>),
         %(<%= Time.zone.today %>),
@@ -271,6 +365,7 @@ class LintTest < Minitest::Test
     [
       %(<%= local_time_tag(event, :when) %>),
       %(<%= event.when_details(zone) %><%= event.start_time.in_time_zone(zone).to_date %>),
+      %(<% date, times = event.when_details_parts(zone) %>),
       %(<%# when_details(event) %><p>Time.zone</p>)
     ].each { |template| assert_empty erb_offenses(template, 'app/views/events/_block_main.erb').select { |linter, _| linter == 'CachedViewerZone' }, template }
     # Not cached
@@ -472,22 +567,17 @@ class LintTest < Minitest::Test
     offenders = Dir[File.join(ROOT, 'models/**/*.rb')].flat_map do |file|
       File.read(file, encoding: 'UTF-8').scan(/^\s*def (?:self\.)?(human_attribute_name|\w*_?hints|\w+_human_attribute_names)\b/).flatten.map { |name| "#{file.delete_prefix("#{ROOT}/")}: #{name}" }
     end
-    assert_empty offenders, 'Put field labels in app/locale/*/mongoid.yml (mongoid.attributes.<model>.<field>) and hints in hints.yml ' \
+    assert_empty offenders, 'Put field labels in app/locale/mongoid.yml (mongoid.attributes.<model>.<field>) and hints in hints.yml ' \
                             '(hints.<model>.<field>); a hint built from values in code goes in the model\'s computed_hint(field)'
   end
 
-  # A validation message that's said once in app/locale/*/errors.yml (errors.messages, or a model's under
+  # A validation message that's said once in app/locale/errors.yml (errors.messages, or a model's under
   # mongoid.errors.models) is added by its name, errors.add(:capacity, :negative), not copied into a key of its own
   def test_validation_messages_shared
-    errors = YAML.safe_load_file(File.join(ROOT, 'app/locale/en/errors.yml')).fetch('en')
+    errors = LocaleFiles.read(File.join(LocaleFiles::ROOT, 'errors.yml')).fetch('en')
     shared = errors.dig('errors', 'messages').to_h { |name, text| [text, ":#{name}"] }
     errors.dig('mongoid', 'errors', 'models').each { |model, messages| messages.each { |name, text| shared[text] ||= ":#{name} (#{model})" if text.is_a?(String) } }
-    english = Dir[File.join(ROOT, 'app/locale/en/**/*.yml')].each_with_object({}) do |file, all|
-      flatten = lambda do |hash, prefix|
-        hash.each { |key, value| value.is_a?(Hash) ? flatten.(value, "#{prefix}#{key}.") : all["#{prefix}#{key}"] = value }
-      end
-      flatten.(YAML.safe_load_file(file).fetch('en'), '')
-    end
+    english = LocaleFiles.texts('en')
     offenders = Dir[File.join(ROOT, '{app,models,lib}/**/*.rb')].flat_map do |file|
       File.read(file, encoding: 'UTF-8').scan(/errors\.add\([^,]+, I18n\.t\('([\w.]+)'/).flatten.filter_map do |key|
         "#{file.delete_prefix("#{ROOT}/")}: #{key} is #{shared[english[key]]}" if shared.key?(english[key])
@@ -521,17 +611,11 @@ class LintTest < Minitest::Test
   # Keys a page builds from a name (t("...columns.#{column}")), so they can't be common.<label>
   COMMON_LABEL_EXCEPTIONS = /\A(helpers\.(events|gatherings)_helper\.columns\.|js\.|lib\.form_builder\.things\.)/
 
-  # app/locale/*/common.yml holds short labels that need no context (Search, Close, Events): a key whose text is one
+  # app/locale/common.yml holds short labels that need no context (Search, Close, Events): a key whose text is one
   # of them in every language uses common.<label> instead. Where a language words it differently, its context
   # differs, so it keeps a key of its own (AGENTS.md, Translation)
   def test_common_labels
-    flatten = lambda do |hash, prefix, out|
-      hash.each { |key, value| value.is_a?(Hash) && !value.key?('other') ? flatten.(value, "#{prefix}#{key}.", out) : out["#{prefix}#{key}"] = value }
-      out
-    end
-    languages = Translation::LOCALES.keys.to_h do |locale|
-      [locale, Dir[File.join(ROOT, "app/locale/#{locale}/**/*.yml")].each_with_object({}) { |file, all| flatten.(YAML.safe_load_file(file).fetch(locale), '', all) }]
-    end
+    languages = Translation::LOCALES.keys.to_h { |locale| [locale, LocaleFiles.texts(locale)] }
     common = languages['en'].select { |key, _| key.start_with?('common.') }.keys
     long = common.reject { |key| languages['en'][key].is_a?(String) && languages['en'][key].split.size <= 3 && !languages['en'][key].match?(/[%<]/) }
     assert_empty long, 'common.yml is for short labels (three words at most, no values or HTML): give a sentence a key of its own'
@@ -544,54 +628,63 @@ class LintTest < Minitest::Test
     assert_empty duplicates, 'These keys say what a common label says, in every language: use t(\'common.<label>\') instead'
   end
 
-  # app/locale/<locale> mirrors app/views: a template's keys are in the file at its path (events/show.erb's in
-  # events/show.yml, contact.erb's in root/contact.yml), and nothing else is, so it's plain where a key lives, and a
-  # template moved or deleted leaves no file behind. Keys that aren't a template's (models, js, common...) are in one
-  # file each, named for them (AGENTS.md, Translation)
+  # app/locale mirrors app/views: a template's keys are in the file at its path (events/_nav.erb's in events/_nav.yml,
+  # contact.erb's in root/contact.yml), and nothing else is, so it's plain where a key lives, and a template moved or
+  # deleted leaves no file behind. Keys that aren't a template's (models, js, common...) are in one file each, named for
+  # them (AGENTS.md, Translation)
   def test_locale_files_mirror_views
     views = File.join(ROOT, 'app/views')
-    view_namespace = ->(name) { name == 'root' || File.directory?(File.join(views, name)) }
-    problems = Translation::LOCALES.keys.flat_map do |locale|
-      folder = File.join(ROOT, 'app/locale', locale)
-      Dir[File.join(folder, '**/*.yml')].filter_map do |file|
-        relative = file.delete_prefix("#{folder}/").delete_suffix('.yml')
-        data = YAML.safe_load_file(file).fetch(locale)
-        if relative.include?('/')
-          parts = relative.split('/')
-          template = File.join(views, *(parts.first == 'root' ? parts.drop(1) : parts)) + '.erb'
-          chain = parts.reduce([data]) { |nodes, part| nodes.last.is_a?(Hash) && nodes.last.keys == [part] ? nodes + [nodes.last[part]] : (break nil) }
-          if !File.exist?(template)
-            "#{locale}/#{relative}.yml: app/views has no #{template.delete_prefix("#{views}/")}"
-          elsif !chain&.last.is_a?(Hash)
-            "#{locale}/#{relative}.yml: must hold only #{parts.join('.')}"
-          end
-        elsif relative.match?(/_\d+[a-z]?\z/)
-          "#{locale}/#{relative}.yml: one file per namespace, not numbered parts"
-        elsif (namespaces = data.keys.select(&view_namespace)).any?
-          "#{locale}/#{relative}.yml: #{namespaces.join(', ')} go in a file per template (#{namespaces.first}/<template>.yml)"
+    problems = LocaleFiles.paths.filter_map do |file|
+      relative = file.delete_prefix("#{LocaleFiles::ROOT}/").delete_suffix('.yml')
+      data = YAML.safe_load_file(file)
+      if relative.include?('/')
+        parts = relative.split('/')
+        template = File.join(views, *(parts.first == 'root' ? parts.drop(1) : parts)) + '.erb'
+        chain = parts.reduce([data]) { |nodes, part| nodes.last.is_a?(Hash) && nodes.last.keys == [part] ? nodes + [nodes.last[part]] : (break nil) }
+        if !File.exist?(template)
+          "#{relative}.yml: app/views has no #{template.delete_prefix("#{views}/")}"
+        elsif !chain&.last.is_a?(Hash)
+          "#{relative}.yml: must hold only #{parts.join('.')}"
         end
+      elsif relative.match?(/_\d+[a-z]?\z/)
+        "#{relative}.yml: one file per namespace, not numbered parts"
+      elsif (namespaces = data.keys.select { |name| name == 'root' || File.directory?(File.join(views, name)) }).any?
+        "#{relative}.yml: #{namespaces.join(', ')} go in a file per template (#{namespaces.first}/<template>.yml)"
       end
     end
-    assert_empty problems, 'app/locale/<locale> mirrors app/views, a file per template'
+    assert_empty problems, 'app/locale mirrors app/views, a file per template'
+  end
+
+  # A file's keys each hold their text by language, which I18n is given with the language at the top
+  def test_locale_files_by_language
+    data = { 'events' => { 'show' => { 'title' => { 'en' => 'Hi', 'pt-PT' => 'Olá' }, 'left' => { 'en' => { 'one' => '1', 'other' => '2' } } } } }
+    assert_equal({ 'en' => { 'events' => { 'show' => { 'title' => 'Hi', 'left' => { 'one' => '1', 'other' => '2' } } } },
+                   'pt-PT' => { 'events' => { 'show' => { 'title' => 'Olá' } } } }, LocaleFiles.by_language(data, 'x.yml'))
+    {
+      { 'events' => { 'title' => 'Hi' } } => /events\.title must have its text under each language/,
+      { 'events' => { 'title' => nil } } => /events\.title must have/,
+      { 'events' => { 'title' => { 'en' => 'Hi', 'dd' => 'Hallo' } } } => /events\.title has dd beside its languages/
+    }.each { |bad, message| assert_match message, assert_raises(LocaleFiles::Error) { LocaleFiles.by_language(bad, 'x.yml') }.message }
+
+    # In the order of Translation::LOCALES, so they're easy to compare
+    unordered = lambda do |value, key|
+      next [] unless value.is_a?(Hash)
+
+      languages = value.keys & Translation::LOCALES.keys
+      languages.any? ? (languages == Translation::LOCALES.keys & languages ? [] : [key]) : value.flat_map { |name, inner| unordered.(inner, "#{key}.#{name}") }
+    end
+    offenders = LocaleFiles.paths.flat_map { |file| unordered.(YAML.safe_load_file(file), file.delete_prefix("#{LocaleFiles::ROOT}/")) }
+    assert_empty offenders, "List a key's languages in the order #{Translation::LOCALES.keys.join(', ')}"
   end
 
   # A key missing from app/locale raises only when its page renders (and in production shows the key), so a mistyped
   # key in a branch no test takes would go unnoticed: every literal key the code passes to t or I18n.t must exist, and
   # every one JavaScript passes to its t, under js (AGENTS.md, Translation)
   def test_translation_keys_exist
-    plural = ->(hash) { hash.key?('other') && (hash.keys - %w[zero one two few many other]).empty? }
-    flatten = lambda do |hash, prefix, out|
-      hash.each do |key, value|
-        full = prefix ? "#{prefix}.#{key}" : key.to_s
-        out[full] = value
-        flatten.(value, full, out) if value.is_a?(Hash) && !plural.(value)
-      end
-      out
-    end
-    keys = Dir[File.join(ROOT, 'app/locale/en/**/*.yml')].each_with_object({}) do |file, all|
-      flatten.(YAML.safe_load_file(file).fetch('en'), nil, all)
-    end
-    known = ->(key) { keys.key?(key) }
+    keys = LocaleFiles.texts('en').keys
+    # A key above others counts too, as t gives its hash
+    keys = keys.flat_map { |key| key.split('.').each_index.map { |i| key.split('.')[0..i].join('.') } }.to_set
+    known = ->(key) { keys.include?(key) }
     missing = []
     # A template's relative keys (t('.title')) as it compiles them (RelativeTranslationKeys)
     Dir[File.join(ROOT, '{app,models,lib}/**/*.{rb,erb}')].each do |file|
@@ -604,28 +697,14 @@ class LintTest < Minitest::Test
         missing << "#{file.delete_prefix("#{ROOT}/")}: js.#{Regexp.last_match(2)}" unless known.("js.#{Regexp.last_match(2)}")
       end
     end
-    assert_empty missing, 'Add these keys to app/locale/en, or fix the key'
+    assert_empty missing, 'Add these keys to app/locale, or fix the key'
   end
 
-  # Every language in app/locale has every English key (Translation::LOCALES), with no %{values} English lacks, the same %recipient.x%
+  # Every key in app/locale has its text in every language (Translation::LOCALES), with no %{values} English lacks, the same %recipient.x%
   # variables, HTML tags and plural forms, and no keys English lacks but the frameworks' own (dates, numbers, errors,
   # Mongoid's field labels, will_paginate's), which English takes from the gems
   def test_translations_complete
-    plural = ->(value) { value.is_a?(Hash) && value.key?('other') && (value.keys - %w[zero one two few many other]).empty? }
-    flatten = lambda do |hash, prefix, out|
-      hash.each do |key, value|
-        full = prefix ? "#{prefix}.#{key}" : key.to_s
-        value.is_a?(Hash) && !plural.(value) ? flatten.(value, full, out) : out[full] = value
-      end
-      out
-    end
-    load_locale = lambda do |locale|
-      Dir[File.join(ROOT, "app/locale/#{locale}/**/*.yml")].each_with_object({}) do |file, all|
-        data = YAML.safe_load_file(file)
-        assert_equal [locale], data.keys, "#{file.delete_prefix("#{ROOT}/")} must have #{locale} as its one top key"
-        flatten.(data.fetch(locale), nil, all)
-      end
-    end
+    plural = LocaleFiles.method(:plural?)
     tokens = lambda do |text|
       text = text.to_s
       [text.scan(/%\{\w+\}/).uniq.sort, text.scan(/%recipient\.\w+%/).sort, text.scan(%r{</?([a-z][a-z0-9]*)}i).flatten.map(&:downcase).sort]
@@ -637,7 +716,7 @@ class LintTest < Minitest::Test
       (theirs[0] - ours[0]).empty? && ours[1..] == theirs[1..]
     end
     framework = /\A(date|time|datetime|number|errors|support|mongoid|will_paginate|models\.errors\.template)(\.|\z)/
-    english = load_locale.('en')
+    english = LocaleFiles.texts('en')
     # t escapes a key's text unless it ends _html, and in an email, escaped text goes through EmailHelper.untrusted,
     # which disables every Mailgun variable but the public ones: a sign in code would arrive as %recipient.token%
     # (f991ae3a). Every language has English's variables (below), so English is the one to check
@@ -646,10 +725,8 @@ class LintTest < Minitest::Test
       (value.is_a?(Hash) ? value.values : [value]).flat_map { |text| text.to_s.scan(/%recipient\.(\w+)%/).flatten - public }.uniq.map { |name| "#{key}: %recipient.#{name}%" }
     end
     assert_empty disabled, 'A key with a %recipient.x% variable that isn\'t public (EmailHelper::PUBLIC_RECIPIENT_VARIABLES) must end _html, or t escapes it and the email shows it as text'
-    locales = Dir[File.join(ROOT, 'app/locale/*/')].map { |dir| File.basename(dir) } - ['en']
-    assert_equal Translation::LOCALES.keys.sort, (locales + ['en']).sort, 'app/locale has a folder for each of Translation::LOCALES'
-    locales.each do |locale|
-      theirs = load_locale.(locale)
+    (Translation::LOCALES.keys - ['en']).each do |locale|
+      theirs = LocaleFiles.texts(locale)
       problems = []
       english.each do |key, value|
         translation = theirs[key]
@@ -664,7 +741,7 @@ class LintTest < Minitest::Test
         end
       end
       (theirs.keys - english.keys).grep_v(framework).each { |key| problems << "#{key}: not in English" }
-      assert_empty problems, "app/locale/#{locale} must have every key of app/locale/en, with the same values, tags and plural forms"
+      assert_empty problems, "Every key in app/locale must have #{locale}, with English's values, tags and plural forms"
     end
   end
 
@@ -1079,6 +1156,32 @@ class LintTest < Minitest::Test
     assert_empty problems, problems.join("\n")
   end
 
+  # AGENTS.md is what every agent reads on every task, and points to the detail in docs/agents: each file there is
+  # pointed to, and each pointer reaches a file
+  def test_agents_md_points_to_each_agents_doc
+    agents_md = File.read(File.join(ROOT, 'AGENTS.md'), encoding: 'UTF-8')
+    pointed = agents_md.scan(%r{docs/agents/[\w-]+\.md}).uniq
+    docs = Dir.glob('docs/agents/*.md', base: ROOT)
+    assert_empty pointed - docs, 'AGENTS.md points to these, which docs/agents does not have'
+    assert_empty docs - pointed, 'AGENTS.md does not point to these: add a pointer in the section they detail, saying when to read them'
+  end
+
+  # Code cites AGENTS.md by section ("AGENTS.md, Translation"), so renaming or removing a section strands its citations
+  def test_agents_md_sections_cited_exist
+    sections = File.read(File.join(ROOT, 'AGENTS.md'), encoding: 'UTF-8').scan(/^##+ (.+?)(?: \(.*\))?$/).flatten
+    # Untracked files too (not ignored ones), so a new file's citations are checked before it's staged
+    files, = Open3.capture2('git', 'ls-files', '-z', '--cached', '--others', '--exclude-standard', chdir: ROOT)
+    missing = files.split("\0").uniq.flat_map do |path|
+      full = File.join(ROOT, path)
+      next [] if path == 'AGENTS.md' || !File.file?(full)
+
+      File.read(full, encoding: 'UTF-8').scrub.scan(/AGENTS\.md(?:'s|,) ([A-Z].{0,40})/).flatten
+          .reject { |cited| sections.any? { |section| cited.start_with?(section) } }
+          .map { |cited| "#{path}: AGENTS.md has no section at the start of '#{cited}'" }
+    end
+    assert_empty missing
+  end
+
   # AGENTS.md, Build/vendored code: CKEditor 38 and later show a Powered by CKEditor badge under the GPL
   def test_ckeditor_stays_on_37
     JSON.parse(File.read(File.join(ROOT, 'ckeditor/package.json'))).values_at('dependencies', 'devDependencies').compact.reduce({}, :merge).each do |name, version|
@@ -1126,8 +1229,14 @@ class LintTest < Minitest::Test
       %($('#x').html('<span class="badge badge-info">')) => /badge-\*/,
       %($('#x').html('<span class="label">')) => /\.label/,
       %($('#x').addClass('mr-3')) => /ms-\*/,
+      %($('#x').addClass('text-muted')) => /text-body-secondary/,
+      %($('#x').html('<p class="small text-secondary">')) => /text-body-secondary/,
       %($('#x').attr('data-toggle', 'tooltip')) => /data-bs-\*/,
       %($('#x').html('<select name="y">')) => /form-select/,
+      %($('#x').click(function () {})) => /\.on\('click'/,
+      %(/* global save */\n$('#x').change(save)) => /\.on\('click'/,
+      %($(window).scroll(() => {})) => /\.on\('click'/,
+      %($('#x').show();) => /semicolon/,
       %(fetch('/x').then(function (response) { return response.text() })) => /jQuery/,
       # Text people read, from app/locale
       %($('#x').text('Loading...')) => /app\/locale/,
@@ -1139,7 +1248,9 @@ class LintTest < Minitest::Test
       %(alert('Done')) => /app\/locale/
     }
     good = <<~JS
-      /* global data, el, url */
+      /* global data, el, url, rules */
+      $('#x').on('click', function () { $(this).blur() }).click()
+      rules.select(url)
       $('#x').html('<label class="form-label ms-2 media" data-bs-toggle="x"><select class="form-select">').addClass('text-end').removeClass('with-label')
       $('#x').text(t('loading')).attr('title', t('edit')).attr('data-x', 'Data').html('<i class="bi bi-x"></i> ').append(document.createTextNode(t('copied')))
       $('#x').html('<a href="' + url + '" class="btn">' + t('go') + '</a>').text(t('set_up').replace('%{name}', $('.card-header').text()))
@@ -1180,6 +1291,11 @@ class LintTest < Minitest::Test
     # Spaced, mixed-case event attributes, with HTML entities, which move no columns
     assert_match(/\A12:15 .*'x' is not defined/, messages[3])
     assert_match(/\A12:72 .*jQuery/, messages[4])
+
+    # Semicolons in the template, but not those put round an event attribute to lint it
+    messages, = node_lint('eslint', [[%(<a onclick="$(this).hide();">x</a>\n<a onclick="$(this).hide()">y</a>), 'app/views/x.erb']])
+    assert_equal 1, messages.size, messages.inspect
+    assert_match(/\A1:27 .*semicolon/, messages[0])
   end
 
   def test_stylelint_rules
@@ -1190,6 +1306,8 @@ class LintTest < Minitest::Test
       '.a { color: white; }' => 'color-named',
       '.a { border-radius: 7px; }' => 'declaration-property-value-disallowed-list',
       '.a { box-shadow: 0 2px 9px var(--x); }' => 'declaration-property-value-disallowed-list',
+      '.a { padding: 0 1rem; }' => 'declaration-property-value-disallowed-list',
+      '.a { --bs-btn-padding-y: .25rem; }' => 'declaration-property-value-disallowed-list',
       '.a { margin-left: 4px; }' => 'declaration-property-unit-disallowed-list',
       '.a { top: 12px; }' => 'declaration-property-unit-disallowed-list',
       '.a { transition: all var(--transition-fast); }' => 'declaration-property-value-disallowed-list',
@@ -1202,6 +1320,7 @@ class LintTest < Minitest::Test
       .c { transition: opacity var(--transition-enter), translate var(--transition-enter), rotate var(--transition-fast), --fade-start var(--transition-fast); }
       .d { transition: none; animation: spin 2s linear; transform: translateY(50%); }
       .b { border-radius: 0 0 var(--bs-border-radius) 50%; box-shadow: inset 0 0 0 1px var(--x), var(--bs-box-shadow); margin: var(--space-xs) 0.375rem; }
+      .e { padding: 0.625rem 5rem 3.5rem; margin: calc(1.5em + 1rem) auto; width: 1rem; }
     CSS
     cases = [*bad.keys, good].map { |source| [source, 'app/assets/stylesheets/x.css'] } << ['.a { color: var(--x); }', 'app/assets/stylesheets/email.css']
     *results, good_result, email_result = node_lint('stylelint', cases)

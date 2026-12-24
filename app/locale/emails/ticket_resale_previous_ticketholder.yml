@@ -1,0 +1,30 @@
+emails:
+  ticket_resale_previous_ticketholder:
+    resold_html:
+      en: 'Your ticket to <a href="%{event_url}">%{event_name}</a> was resold.'
+      de: 'Ihr Ticket für <a href="%{event_url}">%{event_name}</a> wurde weiterverkauft.'
+      es: 'Tu entrada para <a href="%{event_url}">%{event_name}</a> se ha revendido.'
+      fr: 'Votre billet pour <a href="%{event_url}">%{event_name}</a> a été revendu.'
+      pt-PT: 'O seu bilhete para <a href="%{event_url}">%{event_name}</a> foi revendido.'
+      sv: 'Din biljett till <a href="%{event_url}">%{event_name}</a> har sålts vidare.'
+    organiser_notified:
+      en: "The organiser has been notified and will process your refund."
+      de: "Der Veranstalter wurde benachrichtigt und wird Ihre Rückerstattung veranlassen."
+      es: "Hemos avisado a la organización, que tramitará tu reembolso."
+      fr: "L'organisateur a été informé et traitera votre remboursement."
+      pt-PT: "O organizador foi notificado e irá processar o seu reembolso."
+      sv: "Arrangören har meddelats och hanterar din återbetalning."
+    gocardless:
+      en: "Because you paid by GoCardless instalments, they will also need to refund any payments already collected and cancel remaining instalments."
+      de: "Da Sie in GoCardless-Raten bezahlt haben, müssen auch bereits eingezogene Zahlungen erstattet und die verbleibenden Raten storniert werden."
+      es: "Como pagaste mediante cuotas de GoCardless, también tendrán que reembolsarte los pagos ya cobrados y cancelar las cuotas restantes."
+      fr: "Comme vous avez payé en plusieurs fois via GoCardless, il devra aussi rembourser les paiements déjà prélevés et annuler les échéances restantes."
+      pt-PT: "Como pagou em prestações através do GoCardless, também será necessário reembolsar os pagamentos já cobrados e cancelar as prestações restantes."
+      sv: "Eftersom du betalade med GoCardless-delbetalningar behöver de också återbetala betalningar som redan har inkasserats och avbryta återstående delbetalningar."
+    refund_shortly:
+      en: "You should receive a refund shortly."
+      de: "Sie sollten in Kürze eine Rückerstattung erhalten."
+      es: "Deberías recibir el reembolso en breve."
+      fr: "Vous devriez recevoir un remboursement prochainement."
+      pt-PT: "Deverá receber o reembolso em breve."
+      sv: "Du bör få en återbetalning inom kort."

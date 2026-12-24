@@ -1,0 +1,30 @@
+rotas:
+  _rota_rslot_role:
+    reopen:
+      en: "Not needed: click to reopen"
+      de: "Nicht benötigt: zum Wiedereröffnen klicken"
+      es: "No necesario: haz clic para reabrir"
+      fr: "Non nécessaire : cliquez pour rouvrir"
+      pt-PT: "Não necessário: clique para reabrir"
+      sv: "Behövs inte: klicka för att öppna igen"
+    not_needed:
+      en: Not needed
+      de: Nicht benötigt
+      es: No necesario
+      fr: Non nécessaire
+      pt-PT: Não necessário
+      sv: Behövs inte
+    sign_up:
+      en: Sign up
+      de: Eintragen
+      es: Apuntarme
+      fr: S'inscrire
+      pt-PT: Inscrever-se
+      sv: Anmäl dig
+    mark_not_needed:
+      en: Mark as not needed
+      de: Als nicht benötigt markieren
+      es: Marcar como no necesario
+      fr: Marquer comme non nécessaire
+      pt-PT: Marcar como não necessário
+      sv: Markera som onödig

@@ -1,0 +1,35 @@
+accounts:
+  _birthday_when:
+    today:
+      en: Today
+      de: Heute
+      es: Hoy
+      fr: Aujourd'hui
+      pt-PT: Hoje
+      sv: Idag
+    tomorrow:
+      en: Tomorrow
+      de: Morgen
+      es: Mañana
+      fr: Demain
+      pt-PT: Amanhã
+      sv: Imorgon
+    in_days:
+      en:
+        one: in %{count} day
+        other: in %{count} days
+      de:
+        one: in %{count} Tag
+        other: in %{count} Tagen
+      es:
+        one: en %{count} día
+        other: en %{count} días
+      fr:
+        one: dans %{count} jour
+        other: dans %{count} jours
+      pt-PT:
+        one: dentro de %{count} dia
+        other: dentro de %{count} dias
+      sv:
+        one: om %{count} dag
+        other: om %{count} dagar

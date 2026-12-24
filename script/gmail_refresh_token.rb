@@ -47,10 +47,10 @@ server.close
 abort "Google said: #{params['error']}" if params['error']
 abort 'The state that came back is not the one sent, so the code was not used' unless params['state'] == state
 
-res = Net::HTTP.post_form(URI('https://oauth2.googleapis.com/token'), code: params['code'], client_id: client_id,
-                                                                      client_secret: client_secret,
-                                                                      redirect_uri: redirect_uri,
-                                                                      grant_type: 'authorization_code')
+uri = URI('https://oauth2.googleapis.com/token')
+req = Net::HTTP::Post.new(uri)
+req.set_form_data(code: params['code'], client_id: client_id, client_secret: client_secret, redirect_uri: redirect_uri, grant_type: 'authorization_code')
+res = Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 10, read_timeout: 60) { |http| http.request(req) }
 abort "Couldn't exchange the code: #{res.code} #{res.body}" unless res.is_a?(Net::HTTPSuccess)
 
 token = JSON.parse(res.body)

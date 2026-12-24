@@ -1,8 +1,0 @@
-de:
-  events:
-    check_in_list:
-      search_tickets: Tickets suchen
-      complete: Abgeschlossen
-      incomplete: Unvollständig
-      discounted: Rabattiert
-      deleted: Gelöscht

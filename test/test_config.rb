@@ -108,6 +108,7 @@ module ActiveSupport
       Capybara.reset_sessions!
       Rack::Attack.cache.store.clear
       Organisation.listing_filters_cache.clear
+      Searchable.query_embedding_cache.clear
       AppModels.all.each do |model|
         next unless model.respond_to?(:delete_all)
 

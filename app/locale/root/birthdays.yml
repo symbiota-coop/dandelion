@@ -1,0 +1,16 @@
+root:
+  birthdays:
+    title_html:
+      en: Birthdays <i class="bi bi-cake2-fill"></i>
+      de: Geburtstage <i class="bi bi-cake2-fill"></i>
+      es: Cumpleaños <i class="bi bi-cake2-fill"></i>
+      fr: Anniversaires <i class="bi bi-cake2-fill"></i>
+      pt-PT: Aniversários <i class="bi bi-cake2-fill"></i>
+      sv: Födelsedagar <i class="bi bi-cake2-fill"></i>
+    ical_feed:
+      en: iCal feed
+      de: iCal-Feed
+      es: Feed iCal
+      fr: Flux iCal
+      pt-PT: Feed iCal
+      sv: iCal-flöde

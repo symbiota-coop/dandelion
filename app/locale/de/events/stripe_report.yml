@@ -1,5 +1,0 @@
-de:
-  events:
-    stripe_report:
-      about: "Wird beim Laden der Seite von Stripe abgerufen, daher sind auch Rückerstattungen aus dem Stripe-Dashboard enthalten. Zahlungen der letzten Minute werden möglicherweise noch nicht angezeigt. Die Beträge sind in der Währung angegeben, in der Ihr Stripe-Konto auszahlt. Streitfallgebühren sind nicht enthalten."
-      charges: Zahlungen

@@ -1,0 +1,51 @@
+inventory:
+  _inventory:
+    list_item:
+      en: List item
+      de: Gegenstand erfassen
+      es: Añadir artículo
+      fr: Ajouter un article
+      pt-PT: Registar item
+      sv: Registrera artikel
+    list_an_item:
+      en: List an item
+      de: Einen Gegenstand erfassen
+      es: Añadir un artículo
+      fr: Ajouter un article
+      pt-PT: Registar um item
+      sv: Registrera en artikel
+    item:
+      en: Item
+      de: Gegenstand
+      es: Artículo
+      fr: Article
+      pt-PT: Item
+      sv: Artikel
+    team:
+      en: Team
+      de: Team
+      es: Equipo
+      fr: Équipe
+      pt-PT: Equipa
+      sv: Team
+    listed_by:
+      en: Listed by
+      de: Erfasst von
+      es: Añadido por
+      fr: Ajouté par
+      pt-PT: Registado por
+      sv: Registrerad av
+    responsible_person:
+      en: Responsible person
+      de: Verantwortliche Person
+      es: Persona responsable
+      fr: Personne responsable
+      pt-PT: Pessoa responsável
+      sv: Ansvarig person
+    responsible:
+      en: Responsible
+      de: Verantwortlich
+      es: Responsable
+      fr: Responsable
+      pt-PT: Responsável
+      sv: Ansvarig

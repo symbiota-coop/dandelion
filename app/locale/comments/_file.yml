@@ -1,0 +1,30 @@
+comments:
+  _file:
+    attached_image:
+      en: Attached image
+      de: Angehängtes Bild
+      es: Imagen adjunta
+      fr: Image jointe
+      pt-PT: Imagem anexada
+      sv: Bifogad bild
+    remove_file:
+      en: Remove file
+      de: Datei entfernen
+      es: Quitar archivo
+      fr: Retirer le fichier
+      pt-PT: Remover ficheiro
+      sv: Ta bort fil
+    remove_file_confirm:
+      en: Are you sure you want to remove this file?
+      de: Möchten Sie diese Datei wirklich entfernen?
+      es: ¿Seguro que quieres quitar este archivo?
+      fr: Voulez-vous vraiment retirer ce fichier ?
+      pt-PT: Tem a certeza de que quer remover este ficheiro?
+      sv: Är du säker på att du vill ta bort den här filen?
+    attach_file:
+      en: Attach a file
+      de: Datei anhängen
+      es: Adjuntar un archivo
+      fr: Joindre un fichier
+      pt-PT: Anexar um ficheiro
+      sv: Bifoga en fil

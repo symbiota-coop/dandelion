@@ -110,6 +110,27 @@ class SearchTest < ActiveSupport::TestCase
     assert page.has_content?('Full Page Event Search')
   end
 
+  test "the events found have their images' urls looked up together, and not at all once their blocks are cached" do
+    image_uid = Dragonfly.app.store(File.binread('app/assets/images/test-event.jpg'))
+    %i[event1 event2 event3].each do |name|
+      create_event(as: name, name: "Sound #{name}")
+      instance_variable_get(:"@#{name}").set(has_image: true, image_uid: image_uid, image_width_unmagic: 1920, image_height_unmagic: 1080)
+    end
+    image_lookups = lambda do
+      commands = mongo_commands_during do
+        visit '/search?q=Sound&type=events'
+        assert page.has_selector?('#events .block-image img', count: 3)
+      end
+      commands.count { |command| command['find'] == 'dragonfly_jobs' }
+    end
+    # Makes the images and their jobs
+    image_lookups.call
+    assert_equal 2, DragonflyJob.count
+    assert_equal 0, image_lookups.call
+    Fragment.delete_all
+    assert_equal 1, image_lookups.call
+  end
+
   test 'full page search for accounts' do
     FactoryBot.create(:account, name: 'Full Page Account Search', has_signed_in: true)
 
@@ -136,11 +157,10 @@ class SearchTest < ActiveSupport::TestCase
 
   test "each tab of the search links to its own listing's search for the same words" do
     {
-      # Events and private sessions have fields to split the words among (precise_search_test.rb), which the link does
-      'events' => '/search/precise?type=events&q=yoga+%26+tea',
+      'events' => '/events?search=1&q=yoga%20%26%20tea',
       'organisations' => '/organisations?q=yoga%20%26%20tea',
       'gatherings' => '/gatherings?q=yoga%20%26%20tea',
-      'private_sessions' => '/search/precise?type=private_sessions&q=yoga+%26+tea'
+      'private_sessions' => '/private_sessions?q=yoga%20%26%20tea'
     }.each do |type, href|
       visit "/search?q=yoga+%26+tea&type=#{type}"
       assert page.has_selector?('.nav-tabs .nav-link.active')
@@ -203,6 +223,29 @@ class SearchTest < ActiveSupport::TestCase
 
     visit '/search?q=private_session:"Exact Match Session"'
     assert page.has_current_path?("/ps/#{private_session.slug}", ignore_query: true)
+  end
+
+  test 'search with private session prefix redirects by the whole title, not by what is left once online is taken out of it' do
+    online_coaching = create_private_session(practitioner, title: 'Online Coaching', delivery: 'online')
+    coaching = create_private_session(practitioner(email: 'other@example.com'), title: 'Coaching', delivery: 'either')
+
+    visit '/search?q=private_session%3A%22Online%20Coaching%22'
+    assert page.has_current_path?("/ps/#{online_coaching.slug}", ignore_query: true)
+
+    # With none of that title, the results show rather than the one titled with the words left
+    online_coaching.destroy
+    visit '/search?q=private_session%3A%22Online%20Coaching%22'
+    assert page.has_selector?('.nav-tabs .nav-link.active', text: 'Private sessions')
+    assert page.has_current_path?('/search', ignore_query: true)
+    assert page.has_link?('Coaching', href: /#{coaching.slug}/)
+  end
+
+  test 'search with event prefix redirects by the whole name, not by what is left once online is taken out of it' do
+    create_event(as: :online_breathwork, name: 'Online Breathwork', location: 'Online', prices: [0])
+    create_event(as: :breathwork, name: 'Breathwork', location: 'Online', prices: [0])
+
+    visit '/search?q=event%3A%22Online%20Breathwork%22'
+    assert page.has_current_path?("/e/#{@online_breathwork.slug}", ignore_query: true)
   end
 
   test 'search with event prefix redirects to event page when exact match' do
@@ -549,6 +592,36 @@ class SearchTest < ActiveSupport::TestCase
 
     vector_search = collection.pipelines.first.first.dig(:$rankFusion, :input, :pipelines, :vectorPipeline, 0, :$vectorSearch)
     assert_equal vector, vector_search[:queryVector]
+  end
+
+  test 'the vector search compares every event the filter leaves, with no candidates to pick, which Atlas refuses beside exact' do
+    collection = CapturingCollection.new
+    search_with_vector_stub(collection)
+
+    vector_search = collection.pipelines.first.first.dig(:$rankFusion, :input, :pipelines, :vectorPipeline, 0, :$vectorSearch)
+    assert_equal true, vector_search[:exact]
+    refute vector_search.key?(:numCandidates)
+    assert_equal [0.1, 0.2, 0.3], vector_search[:queryVector]
+  end
+
+  test "words searched for again use the embedding they had, whatever their capitals and spaces, and other words don't" do
+    asked = []
+    embedding = lambda do |query, **|
+      asked << query
+      [asked.length.to_f]
+    end
+    OpenRouter.stub(:embedding, embedding) do
+      assert_equal [1.0], Searchable.query_embedding('Sound bath')
+      assert_equal [1.0], Searchable.query_embedding(' sound  BATH ')
+      assert_equal [2.0], Searchable.query_embedding('sound healing')
+    end
+    assert_equal ['Sound bath', 'sound healing'], asked
+  end
+
+  test "an embedding that fails isn't kept, so the next search asks again" do
+    OpenRouter.stub(:embedding, ->(*, **) { raise Faraday::TimeoutError }) { assert_nil Searchable.query_embedding('Sound bath') }
+    OpenRouter.stub(:embedding, nil) { assert_nil Searchable.query_embedding('Sound bath') }
+    OpenRouter.stub(:embedding, [0.5]) { assert_equal [0.5], Searchable.query_embedding('Sound bath') }
   end
 
   test "the whole-word check searches for a whole token as Atlas sees it, not part of one like O'Sullivan's Sullivan" do

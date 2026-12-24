@@ -1,6 +1,0 @@
-en:
-  accounts:
-    _minimal_subscribe:
-      location: Location (postcode works best)
-      subscribe: Subscribe
-      confirm_not_robot: "Please confirm you are not a robot"

@@ -1,7 +1,0 @@
-de:
-  accounts:
-    _add:
-      search_accounts: Konten suchen
-      add: "%{role} hinzufügen"
-      remove: "%{role} entfernen"
-      confirm_remove: Sind Sie sicher, dass Sie diese Rolle (%{role}) entfernen möchten?

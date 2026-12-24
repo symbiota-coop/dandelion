@@ -130,10 +130,7 @@ Dandelion::App.controller do
   post '/o/:slug/organisationships/admin' do
     @organisation = organisation_from_params
     organisation_admins_only!
-    @organisationship = @organisation.organisationships.find_by(account_id: params[:organisationship][:account_id]) || @organisation.organisationships.create(account_id: params[:organisationship][:account_id])
-    if @organisationship.persisted?
-      @organisationship.set(admin: true, event_manager: false)
-    end
+    followership_to_make_admin!(@organisation.organisationships, params[:organisationship][:account_id]).set(admin: true, event_manager: false)
     redirect back
   end
 
@@ -250,7 +247,7 @@ Dandelion::App.controller do
     @organisationship = Organisationship.find(params[:id]) || not_found
     @organisation = @organisationship.organisation
     organisation_admins_only!
-    @organisationship.creditings.create(account: current_account, amount: (params[:plus_or_minus] == 'plus' ? 1 : -1) * params[:amount].to_i, currency: @organisation.currency)
+    @organisationship.creditings.create!(account: current_account, amount: (params[:plus_or_minus] == 'plus' ? 1 : -1) * params[:amount].to_i, currency: @organisation.currency)
     redirect back
   end
 
@@ -375,11 +372,12 @@ Dandelion::App.controller do
     halt 403 unless organisationship.monthly_donation_method.in?([nil, 'Other'])
     # A blank amount means they no longer donate
     currency = params[:currency] if FIAT_CURRENCIES.include?(params[:currency]) || params[:currency] == organisationship.monthly_donation_currency
-    organisationship.update_attributes(
+    saved = organisationship.update_attributes(
       monthly_donation_amount: params[:amount],
       monthly_donation_method: ('Other' if params[:amount]),
       monthly_donation_currency: ((currency || @organisation.currency) if params[:amount])
     )
+    halt 422, organisationship.errors.full_messages.to_sentence unless saved
     200
   end
 

@@ -1,0 +1,16 @@
+discount_codes:
+  build:
+    unlimited:
+      en: Unlimited
+      de: Unbegrenzt
+      es: Ilimitado
+      fr: Illimité
+      pt-PT: Ilimitado
+      sv: Obegränsat
+    or_html:
+      en: "&mdash; or &mdash;"
+      de: "&mdash; oder &mdash;"
+      es: "&mdash; o &mdash;"
+      fr: "&mdash; ou &mdash;"
+      pt-PT: "&mdash; ou &mdash;"
+      sv: "&mdash; eller &mdash;"

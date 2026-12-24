@@ -1,5 +1,0 @@
-sv:
-  mapplications:
-    paused:
-      return_to: "ansökningar"
-      title: Pausade ansökningar

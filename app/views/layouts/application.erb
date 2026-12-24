@@ -48,7 +48,7 @@
         <div class="sidebar-scroll">
           <%# The logo, and beside it, quietly, the moon's phase: hovered, it says how long until the next sabbat, and it opens the wheel of the year. On mobile the logo is in #header %>
           <div class="sidebar-brand d-none d-md-flex">
-            <a href="/"><img alt="<%= t('.dandelion') %>" src="/images/logos/white-on-transparent.png"></a>
+            <a class="sidebar-logo" href="/"><img alt="<%= t('.dandelion') %>" src="/images/logos/white-on-transparent.png"></a>
             <%
               sabbat_date, sabbat = next_sabbat
               sabbat_text = sabbat_date == Time.zone.today ? t('.happy_sabbat', name: sabbat[:name]) : t('.until_sabbat', distance: distance_of_time_in_words(Time.zone.today, sabbat_date), name: sabbat[:name])
@@ -65,7 +65,7 @@
           } catch {}
         </script>
         <%= partial :nav_bottom %>
-        <button type="button" aria-label="<%= t('.collapse_sidebar') %>" onclick="$.post('/sidebar', {minified: $('#page-container').hasClass('page-sidebar-minified') ? false : true});
+        <button type="button" aria-label="<%= t('.collapse_sidebar') %>" onclick="$.post('/sidebar', {minified: $('#page-container').hasClass('page-sidebar-minified') ? false : true})
             $('#sidebar ul.nav li a[data-bs-toggle=tooltip]').tooltip($('#page-container').hasClass('page-sidebar-minified') ? 'disable' : 'enable')
            " class="sidebar-minify-btn" data-click="sidebar-minify"><i class="bi bi-arrow-left"></i></button>
       </div>

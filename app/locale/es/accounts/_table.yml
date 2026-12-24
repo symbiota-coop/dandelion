@@ -1,9 +1,0 @@
-es:
-  accounts:
-    _table:
-      phone: Teléfono
-      website: Sitio web
-      age: Edad
-      birthday: Cumpleaños
-      last_active: Última actividad
-      last_active_ago: hace %{time}

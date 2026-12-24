@@ -1,5 +1,0 @@
-sv:
-  organisation_tiers:
-    build:
-      return_to: nivåer
-      create: Skapa en nivå

@@ -400,6 +400,13 @@ class Account
     (n = notifications.order('created_at desc').first) && (!last_checked_notifications || (n.created_at > last_checked_notifications))
   end
 
+  # Opening the notifications dropdown or visiting the signed in homepage, whose newsfeed lists them: clears the cached
+  # dropdown, whose unread dot would otherwise stay until it expires
+  def checked_notifications!
+    Fragment.in_every_locale("/notifications?account_id=#{id}").destroy_all
+    set(last_checked_notifications: Time.now)
+  end
+
   def unchecked_messages?
     (m = messages_as_messengee.order('created_at desc').first) && (!last_checked_messages || m.created_at > last_checked_messages)
   end
@@ -487,7 +494,7 @@ class Account
   # it would go, leaving its membership behind. The gatherings it admins stay locked until its memberships are gone,
   # so another admin can't leave meanwhile; taken in id order, like every hold on several gatherings
   around_destroy do |_account, destroy|
-    gatherings = Gathering.and(:id.in => memberships.and(admin: true).pluck(:gathering_id)).order_by(id: 1).to_a
+    gatherings = Gathering.and(:id.in => memberships.and(admin: true).pluck(:gathering_id)).order('id asc').to_a
     RecordLock.hold(*gatherings) { destroy.call if gatherings_as_only_admin.none? }
   end
 
@@ -615,7 +622,7 @@ class Account
     ]).map { |doc| { id: doc['_id'], current: doc, expected: {}, duplicates: [] } }
 
     rows = with_organisationships + without_organisationships
-    accounts = Account.in(id: rows.pluck(:id)).index_by(&:id)
+    accounts = Account.and(:id.in => rows.pluck(:id)).index_by(&:id)
     ids = ->(list) { Array(list).map(&:to_s).sort }
 
     out_of_sync = rows.filter_map do |row|

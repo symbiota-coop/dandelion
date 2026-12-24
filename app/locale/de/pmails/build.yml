@@ -1,8 +1,0 @@
-de:
-  pmails:
-    build:
-      people:
-        one: "%{count} Person"
-        other: "%{count} Personen"
-      save_and_continue: Speichern und fortfahren
-      set_to_field: "Bitte füllen Sie das Feld „An“ aus"

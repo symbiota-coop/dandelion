@@ -10,7 +10,7 @@ Dandelion::App.controller do
     @account = account_from_params
     case params[:f]
     when 'unfollow'
-      current_account.follows_as_follower.find_by(followee: @account).try(:destroy)
+      current_account.follows_as_follower.find_by(followee: @account)&.destroy
     when 'follow'
       current_account.follows_as_follower.find_or_create_by(followee: @account)
     end

@@ -1,0 +1,23 @@
+root:
+  _onboarding_callout:
+    create_organisation:
+      en: Create your organisation
+      de: Erstellen Sie Ihre Organisation
+      es: Crea tu organización
+      fr: Créez votre organisation
+      pt-PT: Crie a sua organização
+      sv: Skapa din organisation
+    set_up_payments:
+      en: Set up payments
+      de: Zahlungen einrichten
+      es: Configura los pagos
+      fr: Configurez les paiements
+      pt-PT: Configure os pagamentos
+      sv: Ställ in betalningar
+    create_first_event:
+      en: Create your first event
+      de: Erstellen Sie Ihre erste Veranstaltung
+      es: Crea tu primer evento
+      fr: Créez votre premier événement
+      pt-PT: Crie o seu primeiro evento
+      sv: Skapa ditt första evenemang

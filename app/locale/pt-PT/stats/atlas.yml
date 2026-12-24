@@ -1,5 +1,0 @@
-pt-PT:
-  stats:
-    atlas:
-      title: Atlas
-      description_html: "O CI corre em MongoDB simples, e o desenvolvimento e os testes pesquisam com expressões regulares, pelo que estes testes verificam as funcionalidades exclusivas do Atlas, nesta base de dados: o índice de Atlas Search de cada modelo pesquisável, e pesquisas através de <code>Searchable</code> de um registo recente por uma palavra inteira, pelo início de uma palavra (autocompletar) e com o respetivo embedding (<code>$vectorSearch</code> com <code>$rankFusion</code>), e que o email de uma conta, ou a parte a partir do @, a encontra apenas para quem pode ver emails."

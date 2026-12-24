@@ -5,7 +5,7 @@ class GatheringPaymentMethod
         line_items: [{
           name: 'Dandelion',
           description: I18n.t('lib.gathering_payment_method_stripe.payment_for', name: gathering.name),
-          images: [gathering.image.try(:url)].compact,
+          images: [gathering.image&.url].compact,
           amount: params[:amount].to_i * 100,
           currency: gathering.currency,
           quantity: 1

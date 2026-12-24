@@ -1,0 +1,23 @@
+accounts:
+  _follow:
+    following:
+      en: Following
+      de: Folge ich
+      es: Siguiendo
+      fr: Abonné
+      pt-PT: A seguir
+      sv: Följer
+    unfollow:
+      en: Unfollow
+      de: Nicht mehr folgen
+      es: Dejar de seguir
+      fr: Ne plus suivre
+      pt-PT: Deixar de seguir
+      sv: Sluta följa
+    follow:
+      en: Follow
+      de: Folgen
+      es: Seguir
+      fr: Suivre
+      pt-PT: Seguir
+      sv: Följ

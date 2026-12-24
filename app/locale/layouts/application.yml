@@ -1,0 +1,51 @@
+layouts:
+  application:
+    happy_sabbat:
+      en: Happy %{name}!
+      de: Frohes %{name}!
+      es: ¡Feliz %{name}!
+      fr: Joyeux %{name} !
+      pt-PT: Feliz %{name}!
+      sv: Glad %{name}!
+    until_sabbat:
+      en: "%{distance} until %{name}"
+      de: "%{distance} bis %{name}"
+      es: "%{distance} para %{name}"
+      fr: "%{distance} avant %{name}"
+      pt-PT: "Faltam %{distance} para %{name}"
+      sv: "%{distance} till %{name}"
+    dandelion:
+      en: Dandelion
+      de: Dandelion
+      es: Dandelion
+      fr: Dandelion
+      pt-PT: Dandelion
+      sv: Dandelion
+    menu:
+      en: Menu
+      de: Menü
+      es: Menú
+      fr: Menu
+      pt-PT: Menu
+      sv: Meny
+    collapse_sidebar:
+      en: Collapse or expand the sidebar
+      de: Seitenleiste ein- oder ausklappen
+      es: Contraer o expandir la barra lateral
+      fr: Réduire ou développer la barre latérale
+      pt-PT: Recolher ou expandir a barra lateral
+      sv: Fäll ihop eller visa sidofältet
+    search_people:
+      en: People
+      de: Personen
+      es: Personas
+      fr: Personnes
+      pt-PT: Pessoas
+      sv: Personer
+    search_private_sessions:
+      en: Private sessions
+      de: Einzelsitzungen
+      es: Sesiones privadas
+      fr: Séances privées
+      pt-PT: Sessões privadas
+      sv: Privata sessioner

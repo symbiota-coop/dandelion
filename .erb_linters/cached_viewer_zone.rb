@@ -18,7 +18,7 @@ module ERBLint
       # The when_details helpers (not the model's, given a zone), Time.zone, the viewer's zone itself, and time fields,
       # which Mongoid gives in Time.zone, turned into dates or text
       VIEWER_ZONE = /
-        (?<![.\w])(?:concise_)?when_details\(
+        (?<![.\w])(?:concise_)?when_details(?:_parts)?\(
         | \bTime\.zone\b
         | \bcurrent_account\.time_zone\b
         | \bsession\[:time_zone\]

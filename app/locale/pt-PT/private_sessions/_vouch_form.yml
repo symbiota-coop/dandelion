@@ -1,8 +1,0 @@
-pt-PT:
-  private_sessions:
-    _vouch_form:
-      testimonial: Testemunho (opcional)
-      name_and_picture: O seu nome e fotografia aparecem com a sua recomendação
-      vouch: Recomendar
-      remove_confirm: Remover a sua recomendação deste serviço?
-      remove: Remover a minha recomendação

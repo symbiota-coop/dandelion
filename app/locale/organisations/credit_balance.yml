@@ -1,0 +1,9 @@
+organisations:
+  credit_balance:
+    heading_html:
+      en: <a href="/u/%{username}">%{name}</a>'s credit balance at %{organisation}
+      de: Guthaben von <a href="/u/%{username}">%{name}</a> bei %{organisation}
+      es: Saldo de crédito de <a href="/u/%{username}">%{name}</a> en %{organisation}
+      fr: Solde de crédit de <a href="/u/%{username}">%{name}</a> chez %{organisation}
+      pt-PT: Saldo de crédito de <a href="/u/%{username}">%{name}</a> em %{organisation}
+      sv: <a href="/u/%{username}">%{name}s</a> tillgodohavande hos %{organisation}

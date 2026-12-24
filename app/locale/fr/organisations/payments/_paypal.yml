@@ -1,6 +1,0 @@
-fr:
-  organisations:
-    payments:
-      _paypal:
-        title: PayPal
-        setup_html: Créez une application sous <code>Apps &amp; Credentials</code> dans le <a href="https://developer.paypal.com/dashboard/applications/live">tableau de bord développeur PayPal</a> et copiez l'identifiant client et le secret live.

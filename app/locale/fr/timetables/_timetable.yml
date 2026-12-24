@@ -1,9 +1,0 @@
-fr:
-  timetables:
-    _timetable:
-      unscheduled: Non programmées
-      scheduled: Programmées
-      delete_space: Supprimer cet espace ?
-      delete_slot: Supprimer ce créneau ?
-      new_space: Nouvel espace
-      new_slot: Nouveau créneau

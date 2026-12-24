@@ -1,7 +1,0 @@
-sv:
-  events:
-    _block_carousel:
-      on_demand: On demand
-      recording_from_html: Inspelning från %{month} 🍿
-      sales_ended: Försäljningen har avslutats
-      sold_out: Slutsåld

@@ -1,0 +1,16 @@
+comments:
+  _comment_reactions:
+    react:
+      en: React
+      de: Reagieren
+      es: Reaccionar
+      fr: Réagir
+      pt-PT: Reagir
+      sv: Reagera
+    word_or_emoji:
+      en: or word/emoji
+      de: oder Wort/Emoji
+      es: o palabra/emoji
+      fr: ou mot/emoji
+      pt-PT: ou palavra/emoji
+      sv: eller ord/emoji

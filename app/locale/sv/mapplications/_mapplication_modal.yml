@@ -1,4 +1,0 @@
-sv:
-  mapplications:
-    _mapplication_modal:
-      title_html: "%{link}s ansökan till %{gathering}"

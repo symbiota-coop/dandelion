@@ -1,0 +1,9 @@
+rotas:
+  _rslot_form:
+    update:
+      en: Update slot
+      de: Zeitfenster aktualisieren
+      es: Actualizar hueco
+      fr: Mettre à jour la place
+      pt-PT: Atualizar horário
+      sv: Uppdatera tidslucka

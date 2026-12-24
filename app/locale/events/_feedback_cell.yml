@@ -1,0 +1,23 @@
+events:
+  _feedback_cell:
+    unsubscribed:
+      en: Unsubscribed from feedback emails
+      de: Feedback-E-Mails abbestellt
+      es: Se ha dado de baja de los correos de opiniones
+      fr: Désabonné des e-mails d'avis
+      pt-PT: Cancelou a subscrição dos emails de feedback
+      sv: Har avregistrerat sig från feedbackmejl
+    resend:
+      en: Resend feedback email
+      de: Feedback-E-Mail erneut senden
+      es: Reenviar correo de opiniones
+      fr: Renvoyer l'e-mail d'avis
+      pt-PT: Reenviar email de feedback
+      sv: Skicka feedbackmejlet igen
+    send:
+      en: Send feedback email
+      de: Feedback-E-Mail senden
+      es: Enviar correo de opiniones
+      fr: Envoyer l'e-mail d'avis
+      pt-PT: Enviar email de feedback
+      sv: Skicka feedbackmejl

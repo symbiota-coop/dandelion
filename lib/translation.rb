@@ -5,8 +5,8 @@
 # - as in Rails, a key ending _html returns HTML: values put into it are escaped unless they're html_safe (a link_to,
 #   say), and the result is html_safe. Any other key's text is escaped by <%= %> like any string, so keep HTML out of it
 module Translation
-  # The languages people can read the UI in, by their own names. app/locale has a folder for each, kept in step with
-  # en (test_translations_complete). A page is in the signed in account's language, or the one they picked with the
+  # The languages people can read the UI in, by their own names. Each key in app/locale has its text in every one
+  # (test_translations_complete). A page is in the signed in account's language, or the one they picked with the
   # switcher (session), or else the first their browser asks for (Accept-Language), or else English (set_locale)
   LOCALES = { 'en' => 'English', 'de' => 'Deutsch', 'es' => 'Español', 'fr' => 'Français', 'pt-PT' => 'Português', 'sv' => 'Svenska' }.freeze
 

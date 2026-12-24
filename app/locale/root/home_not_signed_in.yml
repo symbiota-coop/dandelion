@@ -1,0 +1,51 @@
+root:
+  home_not_signed_in:
+    strapline_html:
+      en: "Find and host %{word}<br>events and co-created gatherings"
+      de: "Finden und veranstalten Sie %{word}<br>Veranstaltungen und gemeinsam gestaltete Zusammenkünfte"
+      es: "Encuentra y organiza eventos %{word}<br>y encuentros cocreados"
+      fr: "Trouvez et organisez des événements %{word}<br>et des rassemblements co-créés"
+      pt-PT: "Encontre e organize eventos %{word}<br>e encontros cocriados"
+      sv: "Hitta och arrangera %{word}<br>evenemang och gemensamt skapade sammankomster"
+    learn_html:
+      en: <a href="/docs/events#creating-an-event">Watch the 1-minute how-to video</a> or <a href="/docs/gatherings">learn more about Gatherings</a>
+      de: <a href="/docs/events#creating-an-event">Sehen Sie sich das einminütige Anleitungsvideo an</a> oder <a href="/docs/gatherings">erfahren Sie mehr über Zusammenkünfte</a>
+      es: <a href="/docs/events#creating-an-event">Mira el vídeo tutorial de 1 minuto</a> o <a href="/docs/gatherings">descubre más sobre los encuentros</a>
+      fr: <a href="/docs/events#creating-an-event">Regardez la vidéo explicative d'une minute</a> ou <a href="/docs/gatherings">en savoir plus sur les rassemblements</a>
+      pt-PT: <a href="/docs/events#creating-an-event">Veja o vídeo de 1 minuto</a> ou <a href="/docs/gatherings">saiba mais sobre os Encontros</a>
+      sv: <a href="/docs/events#creating-an-event">Se instruktionsvideon på 1 minut</a> eller <a href="/docs/gatherings">läs mer om sammankomster</a>
+    list_an_event:
+      en: List an event
+      de: Veranstaltung eintragen
+      es: Publicar un evento
+      fr: Publier un événement
+      pt-PT: Publicar um evento
+      sv: Lägg upp ett evenemang
+    features:
+      en: Features
+      de: Funktionen
+      es: Funciones
+      fr: Fonctionnalités
+      pt-PT: Funcionalidades
+      sv: Funktioner
+    precise:
+      en: See precise search options
+      de: Genaue Suchoptionen ansehen
+      es: Ver opciones de búsqueda avanzada
+      fr: Voir les options de recherche précise
+      pt-PT: Ver opções de pesquisa avançada
+      sv: Se avancerade sökalternativ
+    search_placeholder:
+      en: Search events
+      de: Veranstaltungen suchen
+      es: Buscar eventos
+      fr: Rechercher des événements
+      pt-PT: Pesquisar eventos
+      sv: Sök evenemang
+    map_view:
+      en: Map view
+      de: Kartenansicht
+      es: Vista de mapa
+      fr: Vue carte
+      pt-PT: Vista de mapa
+      sv: Kartvy

@@ -157,6 +157,29 @@ class StatsPagesTest < ActiveSupport::TestCase
     assert page.has_content?('find events')
   end
 
+  test "site admins see this month's contributions so far and projected in the sidebar on every page, and nobody else does" do
+    month = MonthlyContributionsCalculator.today.beginning_of_month
+    Fragment.create!(key: 'monthly_contributions', expires: 1.day.from_now,
+                     value: [[MonthlyContributionsCalculator.month_label(month), 120, { 'direct_stripe_charges' => 120 }]].to_json)
+    data = MonthlyContributionsCalculator.contribution_data
+    assert data
+    figure = "#{data[:current].format(no_cents: true)} (#{Money.new(data[:projected] * 100, data[:currency]).format(no_cents_if_whole: true)})"
+
+    sign_in(FactoryBot.create(:account, admin: true))
+    visit '/events'
+    assert page.has_css?('#contributions-this-month[href="/stats/contributions"]', text: figure)
+    visit '/accounts/subscriptions'
+    assert page.has_css?('#contributions-this-month', text: figure)
+    # Not in the admin modal as well
+    assert page.has_css?('#admin-modal', visible: :all)
+    assert page.has_no_css?('#admin-modal .bi-graph-up', visible: :all)
+
+    sign_in(FactoryBot.create(:account))
+    visit '/events'
+    assert page.has_link?(href: '/private_sessions')
+    assert page.has_no_css?('#contributions-this-month', visible: :all)
+  end
+
   test 'Referrals shows when each organisation was referred, and a dash for those referred before that was recorded' do
     referrer = FactoryBot.create(:account)
     referred = FactoryBot.create(:organisation, name: 'Referred lately', referrer: referrer)

@@ -1,0 +1,161 @@
+events:
+  event_stats:
+    events_between:
+      en: Events between
+      de: Veranstaltungen zwischen
+      es: Eventos entre
+      fr: Événements entre le
+      pt-PT: Eventos entre
+      sv: Evenemang mellan
+    and:
+      en: and
+      de: und
+      es: y
+      fr: et le
+      pt-PT: e
+      sv: och
+    start_end_date:
+      en: start/end date
+      de: Start-/Enddatum
+      es: fecha de inicio/fin
+      fr: date de début/fin
+      pt-PT: data de início/fim
+      sv: start-/slutdatum
+    start_date:
+      en: start date
+      de: Startdatum
+      es: fecha de inicio
+      fr: date de début
+      pt-PT: data de início
+      sv: startdatum
+    end_date:
+      en: end date
+      de: Enddatum
+      es: fecha de fin
+      fr: date de fin
+      pt-PT: data de fim
+      sv: slutdatum
+    containing_the_word:
+      en: containing the word
+      de: mit dem Wort
+      es: que contengan la palabra
+      fr: contenant le mot
+      pt-PT: que contenham a palavra
+      sv: som innehåller ordet
+    tagged:
+      en: tagged
+      de: getaggt mit
+      es: etiquetado como
+      fr: étiqueté
+      pt-PT: com a etiqueta
+      sv: taggade
+    coordinator:
+      en: Coordinator
+      de: Koordinator
+      es: Coordinador
+      fr: Coordinateur
+      pt-PT: Coordenador
+      sv: Koordinator
+    local_group:
+      en: Local group
+      de: Lokalgruppe
+      es: Grupo local
+      fr: Groupe local
+      pt-PT: Grupo local
+      sv: Lokalgrupp
+    activity:
+      en: Activity
+      de: Aktivität
+      es: Actividad
+      fr: Activité
+      pt-PT: Atividade
+      sv: Aktivitet
+    carousel:
+      en: Carousel
+      de: Karussell
+      es: Carrusel
+      fr: Carrousel
+      pt-PT: Carrossel
+      sv: Karusell
+    featured:
+      en: Featured
+      de: Hervorgehoben
+      es: Destacado
+      fr: Mis en avant
+      pt-PT: Em destaque
+      sv: Utvalda
+    co_host:
+      en: Co-host
+      de: Mitgastgeber
+      es: Coanfitrión
+      fr: Co-hôte
+      pt-PT: Coanfitrião
+      sv: Medvärd
+    no_coordinator:
+      en: No coordinator
+      de: Kein Koordinator
+      es: Sin coordinador
+      fr: Sans coordinateur
+      pt-PT: Sem coordenador
+      sv: Ingen koordinator
+    no_facilitators:
+      en: No facilitators
+      de: Keine Facilitators
+      es: Sin facilitadores
+      fr: Sans animateurs
+      pt-PT: Sem facilitadores
+      sv: Inga facilitatorer
+    evergreen:
+      en: Evergreen
+      de: Dauerveranstaltung
+      es: Permanente
+      fr: Permanent
+      pt-PT: Permanente
+      sv: Återkommande
+    exclude_co_hosted:
+      en: Exclude co-hosted
+      de: Mitgastgeber-Veranstaltungen ausschließen
+      es: Excluir coorganizados
+      fr: Exclure les co-organisés
+      pt-PT: Excluir coanfitriados
+      sv: Uteslut medvärdskap
+    discrepancy:
+      en: Discrepancy
+      de: Abweichung
+      es: Discrepancia
+      fr: Écart
+      pt-PT: Discrepância
+      sv: Avvikelse
+    deleted:
+      en: Deleted
+      de: Gelöscht
+      es: Eliminado
+      fr: Supprimés
+      pt-PT: Eliminados
+      sv: Borttagna
+    events:
+      en:
+        one: "%{count} event"
+        other: "%{count} events"
+      de:
+        one: "%{count} Veranstaltung"
+        other: "%{count} Veranstaltungen"
+      es:
+        one: "%{count} evento"
+        other: "%{count} eventos"
+      fr:
+        one: "%{count} événement"
+        other: "%{count} événements"
+      pt-PT:
+        one: "%{count} evento"
+        other: "%{count} eventos"
+      sv:
+        one: "%{count} evenemang"
+        other: "%{count} evenemang"
+    csv:
+      en: CSV
+      de: CSV
+      es: CSV
+      fr: CSV
+      pt-PT: CSV
+      sv: CSV

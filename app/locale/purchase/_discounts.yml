@@ -1,0 +1,51 @@
+purchase:
+  _discounts:
+    apply_a_code:
+      en: Apply a code
+      de: Code anwenden
+      es: Aplicar un código
+      fr: Appliquer un code
+      pt-PT: Aplicar um código
+      sv: Använd en kod
+    discount_applied:
+      en: Discount applied
+      de: Rabatt angewendet
+      es: Descuento aplicado
+      fr: Réduction appliquée
+      pt-PT: Desconto aplicado
+      sv: Rabatt tillämpad
+    code_used_up:
+      en: The code you entered has been used up
+      de: Der eingegebene Code ist aufgebraucht
+      es: El código que has introducido ya se ha agotado
+      fr: Le code saisi a été entièrement utilisé
+      pt-PT: O código que introduziu já foi totalmente utilizado
+      sv: Koden du angav är förbrukad
+    code_not_valid:
+      en: The code you entered is not valid
+      de: Der eingegebene Code ist ungültig
+      es: El código que has introducido no es válido
+      fr: Le code saisi n'est pas valide
+      pt-PT: O código que introduziu não é válido
+      sv: Koden du angav är inte giltig
+    apply:
+      en: Apply
+      de: Anwenden
+      es: Aplicar
+      fr: Appliquer
+      pt-PT: Aplicar
+      sv: Använd
+    no_membership_discounts:
+      en: Membership discounts do not apply to this event.
+      de: Mitgliedschaftsrabatte gelten für diese Veranstaltung nicht.
+      es: Los descuentos de membresía no se aplican a este evento.
+      fr: Les réductions pour les membres ne s'appliquent pas à cet événement.
+      pt-PT: Os descontos de adesão não se aplicam a este evento.
+      sv: Medlemsrabatter gäller inte för det här evenemanget.
+    tier_discount:
+      en: "%{name} discount"
+      de: "%{name}-Rabatt"
+      es: Descuento %{name}
+      fr: "Réduction %{name}"
+      pt-PT: "Desconto %{name}"
+      sv: "%{name}-rabatt"

@@ -127,7 +127,7 @@ $(function () {
     $('.navbar-toggler').toggleClass('active', e.type === 'show')
   })
 
-  $('[data-click="sidebar-minify"]').click(function (e) {
+  $('[data-click="sidebar-minify"]').on('click', function (e) {
     e.preventDefault()
     $('#page-container').toggleClass('page-sidebar-minified')
     syncGroupToggles()

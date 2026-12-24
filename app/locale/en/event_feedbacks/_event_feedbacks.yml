@@ -1,7 +1,0 @@
-en:
-  event_feedbacks:
-    _event_feedbacks:
-      removed: Removed
-      anonymous: Anonymous
-      on_event: "on"
-      replied: "%{name} replied"

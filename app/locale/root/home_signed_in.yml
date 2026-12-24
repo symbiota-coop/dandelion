@@ -1,0 +1,30 @@
+root:
+  home_signed_in:
+    your_upcoming:
+      en: Your upcoming events
+      de: Ihre bevorstehenden Veranstaltungen
+      es: Tus próximos eventos
+      fr: Vos événements à venir
+      pt-PT: Os seus próximos eventos
+      sv: Dina kommande evenemang
+    upcoming_birthdays:
+      en: Upcoming birthdays
+      de: Bevorstehende Geburtstage
+      es: Próximos cumpleaños
+      fr: Anniversaires à venir
+      pt-PT: Próximos aniversários
+      sv: Kommande födelsedagar
+    all_birthdays_html:
+      en: <a href="/birthdays">All birthdays &rarr;</a>
+      de: <a href="/birthdays">Alle Geburtstage &rarr;</a>
+      es: <a href="/birthdays">Todos los cumpleaños &rarr;</a>
+      fr: <a href="/birthdays">Tous les anniversaires &rarr;</a>
+      pt-PT: <a href="/birthdays">Todos os aniversários &rarr;</a>
+      sv: <a href="/birthdays">Alla födelsedagar &rarr;</a>
+    ical_feed:
+      en: iCal feed
+      de: iCal-Feed
+      es: Feed de iCal
+      fr: Flux iCal
+      pt-PT: Feed iCal
+      sv: iCal-flöde

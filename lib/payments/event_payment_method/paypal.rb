@@ -86,7 +86,7 @@ class EventPaymentMethod
     def self.refund(record, on_error:, amount: nil, **)
       return if record.paypal_capture_id.blank?
 
-      amount ||= record.try(:value)
+      amount ||= record.value
       client_for(record.event.organisation).refund_capture(
         record.paypal_capture_id,
         amount: amount,

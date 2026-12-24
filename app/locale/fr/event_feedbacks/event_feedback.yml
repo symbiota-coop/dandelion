@@ -1,8 +1,0 @@
-fr:
-  event_feedbacks:
-    event_feedback:
-      attendee: Participant
-      anonymous: Anonyme
-      rating: Note
-      your_response: Votre réponse
-      delete_confirm: Êtes-vous sûr de vouloir supprimer définitivement cet avis ? Cette action est irréversible.

@@ -1,0 +1,16 @@
+options:
+  options:
+    add_option:
+      en: Add an option
+      de: Option hinzufügen
+      es: Añadir una opción
+      fr: Ajouter une option
+      pt-PT: Adicionar uma opção
+      sv: Lägg till ett alternativ
+    add_someone:
+      en: Add someone to an option
+      de: Jemanden zu einer Option hinzufügen
+      es: Añadir a alguien a una opción
+      fr: Ajouter quelqu'un à une option
+      pt-PT: Adicionar alguém a uma opção
+      sv: Lägg till någon i ett alternativ

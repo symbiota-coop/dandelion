@@ -44,13 +44,11 @@ module EventNotifications
       cancellable_order = attendee_orders.find { |order| order.value.nil? || order.value.zero? }
       cancellable_ticket = (event.tickets.complete.without_order.and(account: account).detect(&:cancellable?) unless cancellable_order)
 
-      when_parts = event.when_details(account.try(:time_zone), with_zone: true).split(', ')
       recipient_vars = EmailFields.recipient_variables(
         event: event,
         account: account
       )
-                                        .merge('when_parts_0' => when_parts[0],
-                                               'when_parts_1' => when_parts[1..].join(', '))
+                                        .merge(reminder_when_parts(account))
 
       if cancellable_order || cancellable_ticket
         cancel_rsvp_path = cancellable_order ? "/orders/#{cancellable_order.id}" : "/tickets/#{cancellable_ticket.id}"
@@ -68,7 +66,7 @@ module EventNotifications
         subject: reminder_subject,
         locals: { event: event, tickets_table: tickets_table, include_cancel_rsvp: include_cancel_rsvp },
         from: ENV['REMINDERS_EMAIL_FULL'],
-        reply_to: event.email || event.organisation.try(:reply_to)
+        reply_to: event.email || event.organisation&.reply_to
       )
     end
     set(sent_reminders_at: Time.now) if account_id == :all
@@ -105,15 +103,21 @@ module EventNotifications
     Mailer.deliver(
       :reminder_starred,
       to: (account_id == :all ? starrers.and(unsubscribed: false).and(unsubscribed_reminders: false) : starrers.and(unsubscribed: false).and(unsubscribed_reminders: false).and(id: account_id)).map do |account|
-        when_parts = event.when_details(account.try(:time_zone), with_zone: true).split(', ')
-        account.mail_recipient('when_parts_0' => when_parts[0], 'when_parts_1' => when_parts[1..].join(', '))
+        account.mail_recipient(reminder_when_parts(account))
       end,
       subject: -> { I18n.t('models.event_notifications.star_reminder_subject', name: event.name) },
       locals: { event: event, tickets_table: EmailHelper.render(:_tickets_table, event: event) },
       from: ENV['REMINDERS_EMAIL_FULL'],
-      reply_to: event.email || event.organisation.try(:reply_to)
+      reply_to: event.email || event.organisation&.reply_to
     )
     set(sent_star_reminders_at: Time.now) if account_id == :all
+  end
+
+  # Attendees all of whose tickets the hosts have marked not to get the feedback email (POST
+  # /e/:slug/tickets/:ticket_id/skip_feedback_request). Someone with another ticket still gets it
+  def account_ids_skipping_feedback_request
+    complete_tickets = tickets.and(payment_completed: true)
+    complete_tickets.and(skip_feedback_request: true).distinct(:account_id) - complete_tickets.and(:skip_feedback_request.ne => true).distinct(:account_id)
   end
 
   def send_feedback_requests(account_id, force_all = false)
@@ -136,7 +140,8 @@ module EventNotifications
     end
 
     event = self
-    recipients = account_id == :all ? attendees.and(unsubscribed: false).and(unsubscribed_feedback: false) : attendees.and(unsubscribed: false).and(unsubscribed_feedback: false).and(id: account_id)
+    recipients = attendees.and(unsubscribed: false).and(unsubscribed_feedback: false)
+    recipients = account_id == :all ? recipients.and(:id.nin => account_ids_skipping_feedback_request) : recipients.and(id: account_id)
     recipients = recipients.map do |account|
       [account.email, EmailFields.recipient_variables(event: event, account: account).merge('feedback_token' => account.feedback_token_for(event))]
     end
@@ -153,7 +158,7 @@ module EventNotifications
       ),
       locals: { event: event },
       from: ENV['FEEDBACK_EMAIL_FULL'],
-      reply_to: event.email || event.organisation.try(:reply_to)
+      reply_to: event.email || event.organisation&.reply_to
     )
     set(sent_feedback_requests_at: Time.now) if account_id == :all
     puts "#{log_prefix}: done sent_feedback_requests_at=#{sent_feedback_requests_at}"
@@ -169,7 +174,7 @@ module EventNotifications
       to: waiters.and(unsubscribed: false),
       subject: -> { I18n.t('models.event_notifications.waitlist_tickets_available_subject', name: name) },
       locals: { event: self },
-      reply_to: email || organisation.try(:reply_to)
+      reply_to: email || organisation&.reply_to
     )
   end
 
@@ -187,7 +192,17 @@ module EventNotifications
       to: Account.and(:id.in => ticket_type.ticket_type_waitships.pluck(:account_id).compact, unsubscribed: false),
       subject: -> { I18n.t('models.event_notifications.ticket_type_waitlist_tickets_available_subject', ticket_type: ticket_type.name, name: name) },
       locals: { event: self, ticket_type: ticket_type },
-      reply_to: email || organisation.try(:reply_to)
+      reply_to: email || organisation&.reply_to
     )
+  end
+
+  private
+
+  # The date and times _tickets_table shows a reminder's recipient, as %recipient.when_parts_0% and _1: in their zone,
+  # and in their language, which Mailer sends them the email in
+  def reminder_when_parts(account)
+    locale = Translation.locale?(account.locale) ? account.locale : I18n.locale
+    date, times = I18n.with_locale(locale) { when_details_parts(account.time_zone, with_zone: true) }
+    { 'when_parts_0' => date, 'when_parts_1' => times }
   end
 end

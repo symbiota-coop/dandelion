@@ -1,0 +1,9 @@
+events:
+  reminder_email:
+    preview_title:
+      en: Reminder email preview
+      de: Vorschau der Erinnerungs-E-Mail
+      es: Vista previa del email de recordatorio
+      fr: Aperçu de l'e-mail de rappel
+      pt-PT: Pré-visualização do email de lembrete
+      sv: Förhandsgranskning av påminnelsemejlet

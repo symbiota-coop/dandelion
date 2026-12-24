@@ -20,7 +20,7 @@
     </span>
   <% end %>
   <ul class="icon-list mt-1 mb-0">
-    <% order.tickets.each { |ticket| ticket_description = [ticket.ticket_type.try(:name), m(ticket.discounted_price || 0, ticket.currency)].compact.join(', ') %>
+    <% order.tickets.each { |ticket| ticket_description = [ticket.ticket_type&.name, m(ticket.discounted_price || 0, ticket.currency)].compact.join(', ') %>
     <li>
       <i class="bi bi-ticket-detailed-fill"></i>
       <%= ticket_description %>
@@ -47,7 +47,7 @@
     <% tickets.each { |ticket| %>
     <li>
       <i class="bi bi-ticket-detailed-fill"></i>
-      <%= ticket.ticket_type.try(:name) || t('.ticket') %>
+      <%= ticket.ticket_type&.name || t('.ticket') %>
       <% if ticket.cancellable? %>
         &middot;
         <a data-method="post" href="/tickets/<%= ticket.id %>/destroy" data-confirm="<%= t('.cancel_confirm') %>"><%= t('.cancel_rsvp') %></a>

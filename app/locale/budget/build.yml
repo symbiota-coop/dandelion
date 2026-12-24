@@ -1,0 +1,16 @@
+budget:
+  build:
+    back:
+      en: budget
+      de: Budget
+      es: presupuesto
+      fr: budget
+      pt-PT: orçamento
+      sv: budget
+    list_an_expense:
+      en: List an expense
+      de: Eine Ausgabe erfassen
+      es: Añadir un gasto
+      fr: Ajouter une dépense
+      pt-PT: Registar uma despesa
+      sv: Registrera en utgift

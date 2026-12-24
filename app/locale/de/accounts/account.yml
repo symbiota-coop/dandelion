@@ -1,9 +1,0 @@
-de:
-  accounts:
-    account:
-      upcoming_events: Bevorstehende Veranstaltungen
-      upcoming_events_featuring: Bevorstehende Veranstaltungen mit %{name} und den von %{name} markierten Personen
-      private_sessions: Einzelsitzungen
-      feedback: Feedback zu den Veranstaltungen von %{name}
-      following: Folgt
-      followers: Follower

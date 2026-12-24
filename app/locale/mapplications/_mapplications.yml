@@ -1,0 +1,16 @@
+mapplications:
+  _mapplications:
+    applied_on:
+      en: Applied on
+      de: Beworben am
+      es: Solicitada el
+      fr: Candidature du
+      pt-PT: Candidatou-se em
+      sv: Ansökte den
+    proposers_and_supporters:
+      en: Proposers and supporters
+      de: Vorschlagende und Unterstützende
+      es: Proponentes y apoyos
+      fr: Proposants et soutiens
+      pt-PT: Proponentes e apoiantes
+      sv: Förslagsställare och stödjare

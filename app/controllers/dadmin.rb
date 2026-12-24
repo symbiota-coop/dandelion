@@ -40,7 +40,7 @@ Dandelion::App.controller :dadmin do
       end
     end
 
-    @resources = @resources.order_by(@o => @d) if @o && @d
+    @resources = @resources.order("#{@o} #{@d}") if @o && @d
     @index_fields = dadmin_fields(@model).select { |_fieldname, options| options[:index] }
     case content_type
     when :html
@@ -61,7 +61,7 @@ Dandelion::App.controller :dadmin do
               record = dadmin_lookup_record(@model, fieldname, resource)
               "#{record ? record.send(dadmin_lookup_method(record.class)) : id} (id:#{id})"
             elsif %i[date datetime].include?(options[:type])
-              resource.send(fieldname).try(:iso8601)
+              resource.send(fieldname)&.iso8601
             else
               resource.send(fieldname)
             end

@@ -1,7 +1,0 @@
-sv:
-  emails:
-    ticket_resale_previous_ticketholder:
-      resold_html: 'Din biljett till <a href="%{event_url}">%{event_name}</a> har sålts vidare.'
-      organiser_notified: "Arrangören har meddelats och hanterar din återbetalning."
-      gocardless: "Eftersom du betalade med GoCardless-delbetalningar behöver de också återbetala betalningar som redan har inkasserats och avbryta återstående delbetalningar."
-      refund_shortly: "Du bör få en återbetalning inom kort."

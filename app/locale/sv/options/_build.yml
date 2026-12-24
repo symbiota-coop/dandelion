@@ -1,4 +1,0 @@
-sv:
-  options:
-    _build:
-      admin_only_paid: Bara administratörer kan lägga till betalda alternativ

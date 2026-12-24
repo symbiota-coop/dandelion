@@ -1,0 +1,61 @@
+event_stats_row:
+  _revenue_reported_by_stripe:
+    from_charges_html:
+      en: '%{amount} from <a href="%{path}">%{charges}</a>'
+      de: '%{amount} aus <a href="%{path}">%{charges}</a>'
+      es: '%{amount} de <a href="%{path}">%{charges}</a>'
+      fr: '%{amount} sur <a href="%{path}">%{charges}</a>'
+      pt-PT: '%{amount} de <a href="%{path}">%{charges}</a>'
+      sv: '%{amount} från <a href="%{path}">%{charges}</a>'
+    from_charges_highlighted_html:
+      en: '%{amount} from <a class="text-white fw-bold" href="%{path}">%{charges}</a>'
+      de: '%{amount} aus <a class="text-white fw-bold" href="%{path}">%{charges}</a>'
+      es: '%{amount} de <a class="text-white fw-bold" href="%{path}">%{charges}</a>'
+      fr: '%{amount} sur <a class="text-white fw-bold" href="%{path}">%{charges}</a>'
+      pt-PT: '%{amount} de <a class="text-white fw-bold" href="%{path}">%{charges}</a>'
+      sv: '%{amount} från <a class="text-white fw-bold" href="%{path}">%{charges}</a>'
+    charges:
+      en:
+        one: "%{count} charge"
+        other: "%{count} charges"
+      de:
+        one: "%{count} Zahlung"
+        other: "%{count} Zahlungen"
+      es:
+        one: "%{count} cargo"
+        other: "%{count} cargos"
+      fr:
+        one: "%{count} paiement"
+        other: "%{count} paiements"
+      pt-PT:
+        one: "%{count} cobrança"
+        other: "%{count} cobranças"
+      sv:
+        one: "%{count} debitering"
+        other: "%{count} debiteringar"
+    transferred_charges:
+      en:
+        one: "%{count} transferred charge"
+        other: "%{count} transferred charges"
+      de:
+        one: "%{count} übertragene Zahlung"
+        other: "%{count} übertragene Zahlungen"
+      es:
+        one: "%{count} cargo transferido"
+        other: "%{count} cargos transferidos"
+      fr:
+        one: "%{count} paiement transféré"
+        other: "%{count} paiements transférés"
+      pt-PT:
+        one: "%{count} cobrança transferida"
+        other: "%{count} cobranças transferidas"
+      sv:
+        one: "%{count} överförd debitering"
+        other: "%{count} överförda debiteringar"
+    adjustment:
+      en: "%{amount} adjustment"
+      de: "%{amount} Anpassung"
+      es: "%{amount} de ajuste"
+      fr: "%{amount} d'ajustement"
+      pt-PT: "%{amount} de ajuste"
+      sv: "%{amount} justering"

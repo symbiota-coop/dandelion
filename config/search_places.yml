@@ -1,0 +1,54 @@
+# The places SearchQuerySplitter knows, as people search for them. Most are those that three or more organisations have
+# held events in (December 2026), with counties, countries and big cities. A place it doesn't know is searched for as
+# words, so add one here if people look for it. Hyphens, accents and capitals don't matter
+
+# Taken as places at the start or end of a search too: dance devon, stockholm events
+places:
+  # Towns, cities and areas of the UK and Ireland
+  - [Abergavenny, Aberdeen, Alton, Avebury, Basingstoke, Belfast, Belper, Billingham, Birkenhead, Birmingham, Blackpool, Blandford Forum]
+  - [Bodmin, Bournemouth, Bradford, Bradford-on-Avon, Bridgwater, Bridport, Brighton, Brighton and Hove, Bristol, Brixton, Brockenhurst]
+  - [Buckfastleigh, Caernarfon, Cambridge, Camden, Canterbury, Cardiff, Carmarthen, Cheltenham, Chepstow, Chesham, Chichester, Chippenham]
+  - [Church Stretton, Cirencester, Cork, Coventry, Cowbridge, Cullompton, Dartington, Dartmouth, Dorchester, Dublin, Dundee, Eastbourne]
+  - [Eastleigh, Edinburgh, Exeter, Falmouth, Farnham, Folkestone, Forest Row, Frome, Galway, Gillingham, Glasgow, Glastonbury, Gloucester]
+  - [Guildford, Hackney, Halifax, Hay-on-Wye, Hebden Bridge, Hemel Hempstead, Hereford, Hove, Hull, Ilkeston, Inverness, Ipswich]
+  - [Isle of Wight, Kingsbridge, Leeds, Leicester, Lewes, Liverpool, Llangollen, London, Lydney, Lyndhurst, Macclesfield, Malmesbury]
+  - [Malvern, Manchester, Margate, Marlborough, Milton Keynes, Mitcheldean, Muir of Ord, Nailsworth, Newcastle, Newcastle upon Tyne]
+  - [Newton Abbot, Northampton, Norwich, Nottingham, Oxford, Peckham, Penryn, Penzance, Peterborough, Plymouth, Pontypridd, Portsmouth]
+  - [Romford, Romsey, Salford, Salisbury, Seaford, Sevenoaks, Sheffield, Shepton Mallet, Shoreham-by-Sea, Shrewsbury, Somerton, South Brent]
+  - [South Molton, Southampton, Southend, Southsea, Sowerby Bridge, St Albans, St Ives, St Leonards-on-Sea, St Werburghs]
+  - [Stockton-on-Tees, Stoke Newington, Stoke-on-Trent, Stroud, Sunderland, Swansea, Swindon, Taunton, Tavistock, Teesside, Teignmouth]
+  - [Telford, Tetbury, Tiverton, Todmorden, Torquay, Totnes, Truro, Tunbridge Wells, Uckfield, Walthamstow, Warminster, Weymouth]
+  - [Winchester, Wirral, Woking, Wolverhampton, Worcester, Worthing, Wotton-under-Edge, Yelverton]
+  # Counties, regions and nations
+  - [Bedfordshire, Berkshire, Buckinghamshire, Cambridgeshire, Cheshire, Cornwall, Cotswolds, Cumbria, Dartmoor, Derbyshire, Devon, Dorset]
+  - [East Anglia, East Sussex, England, Essex, Exmoor, Gloucestershire, Hampshire, Herefordshire, Hertfordshire, Ireland, Lake District]
+  - [Lancashire, Leicestershire, Lincolnshire, Norfolk, North Wales, Northamptonshire, Northern Ireland, Northumberland, Nottinghamshire]
+  - [Oxfordshire, Peak District, Pembrokeshire, Scotland, Scottish Highlands, Shropshire, Snowdonia, Somerset, South Wales, Staffordshire]
+  - [Suffolk, Surrey, Sussex, UK, United Kingdom, Wales, Warwickshire, West Sussex, Wiltshire, Worcestershire, Yorkshire]
+  # Abroad
+  - [Alentejo, Algarve, Amsterdam, Andalusia, Antwerp, Athens, Auckland, Australia, Austria, Bali, Barcelona, Belgium, Berlin, Berne]
+  - [Bordeaux, Brazil, Brussels, Budapest, California, Canada, Cape Town, Cologne, Copenhagen, Costa Rica, Crete, Croatia, Denmark, Ecuador]
+  - [Europe, Finland, France, Frankfurt, Geneva, Germany, Ghent, Gothenburg, Greece, Guatemala, Hamburg, Hawaii, Helsinki, Ibiza, Iceland]
+  - [Italy, Kerala, Leipzig, Lisbon, Los Angeles, Lyon, Madrid, Malaga, Mallorca, Malmo, Marseille, Melbourne, Mexico, Montreal, Morocco]
+  - [Munich, Netherlands, New York, New Zealand, Norway, Oslo, Ottawa, Paris, Peru, Poland, Porto, Portugal, Prague, Rishikesh, Rome]
+  - [Rotterdam, San Francisco, Seville, South Africa, Spain, Stockholm, Sweden, Switzerland, Tenerife, Thailand, Toronto, Toulouse, Tulum]
+  - [Uppsala, USA, Utrecht, Valencia, Vancouver, Vienna, Warsaw, Zurich]
+  # As their own languages, or ours, name them
+  - [Alemania, Allemagne, Andalucía, Belgien, Bélgica, Belgique, België, Brasil, Danmark, Deutschland, Dinamarca, España, Espagne, Espanha]
+  - [Europa, Firenze, Francia, Frankreich, França, Genève, Gent, Göteborg, Grecia, Griechenland, Inglaterra, Irland, Irlanda, Italia]
+  - [Italien, København, Köln, Kroatien, Lisboa, Lisbonne, Londra, Londres, Milano, München, Niederlande, Norge, Norwegen, Österreich]
+  - [Pays-Bas, Polen, Praha, Roma, Schottland, Schweden, Schweiz, Schweizerland, Sevilla, Skåne, Spanien, Storbritannien, Suecia, Suède]
+  - [Suisse, Sverige, Wien]
+
+# Also a word (sound bath), a surname (Sophie Bolton) or part of a name, so taken as places only after in or near, or when
+# they're all that's searched for
+ambiguous:
+  - [Barnet, Bath, Battle, Bedford, Bolton, Burton, Chester, China, Christchurch, Crewe, Dawlish, Deal, Derby, Florence, Goa, Granada]
+  - [Hastings, Hatfield, Hayes, High Peak, Hope Valley, India, Israel, Japan, Jordan, Kent, Kingston, Lancaster, Lincoln, Luton, Milan]
+  - [Naples, Nepal, Nice, Preston, Reading, Richmond, Rye, Stafford, Stirling, Street, Sutton, Sydney, Tibet, Turkey, Venice, Verona]
+  - [Victoria, Warwick, Washington, Wells, York]
+
+# Short for a place
+aliases:
+  nyc: New York
+  sf: San Francisco

@@ -1,0 +1,58 @@
+emails:
+  _purchase_error:
+    account_error_from_html:
+      en: 'We received an error from %{provider} when %{name} (<a href="mailto:%{email}">%{email}</a>) attempted to purchase ticket(s) for the event <a href="%{event_url}">%{event_name}</a>:'
+      de: 'Wir haben einen Fehler von %{provider} erhalten, als %{name} (<a href="mailto:%{email}">%{email}</a>) versucht hat, Ticket(s) für die Veranstaltung <a href="%{event_url}">%{event_name}</a> zu kaufen:'
+      es: 'Hemos recibido un error de %{provider} cuando %{name} (<a href="mailto:%{email}">%{email}</a>) ha intentado comprar entradas para el evento <a href="%{event_url}">%{event_name}</a>:'
+      fr: 'Nous avons reçu une erreur de %{provider} lorsque %{name} (<a href="mailto:%{email}">%{email}</a>) a tenté d''acheter des billets pour l''événement <a href="%{event_url}">%{event_name}</a> :'
+      pt-PT: 'Recebemos um erro de %{provider} quando %{name} (<a href="mailto:%{email}">%{email}</a>) tentou comprar bilhete(s) para o evento <a href="%{event_url}">%{event_name}</a>:'
+      sv: 'Vi fick ett fel från %{provider} när %{name} (<a href="mailto:%{email}">%{email}</a>) försökte köpa biljett(er) till evenemanget <a href="%{event_url}">%{event_name}</a>:'
+    account_error_html:
+      en: 'We received an error when %{name} (<a href="mailto:%{email}">%{email}</a>) attempted to purchase ticket(s) for the event <a href="%{event_url}">%{event_name}</a>:'
+      de: 'Wir haben einen Fehler erhalten, als %{name} (<a href="mailto:%{email}">%{email}</a>) versucht hat, Ticket(s) für die Veranstaltung <a href="%{event_url}">%{event_name}</a> zu kaufen:'
+      es: 'Hemos recibido un error cuando %{name} (<a href="mailto:%{email}">%{email}</a>) ha intentado comprar entradas para el evento <a href="%{event_url}">%{event_name}</a>:'
+      fr: 'Nous avons reçu une erreur lorsque %{name} (<a href="mailto:%{email}">%{email}</a>) a tenté d''acheter des billets pour l''événement <a href="%{event_url}">%{event_name}</a> :'
+      pt-PT: 'Recebemos um erro quando %{name} (<a href="mailto:%{email}">%{email}</a>) tentou comprar bilhete(s) para o evento <a href="%{event_url}">%{event_name}</a>:'
+      sv: 'Vi fick ett fel när %{name} (<a href="mailto:%{email}">%{email}</a>) försökte köpa biljett(er) till evenemanget <a href="%{event_url}">%{event_name}</a>:'
+    someone_error_from:
+      en: "We received an error from %{provider} when someone tried to buy tickets:"
+      de: "Wir haben einen Fehler von %{provider} erhalten, als jemand versucht hat, Tickets zu kaufen:"
+      es: "Hemos recibido un error de %{provider} cuando alguien ha intentado comprar entradas:"
+      fr: "Nous avons reçu une erreur de %{provider} lorsque quelqu'un a tenté d'acheter des billets :"
+      pt-PT: "Recebemos um erro de %{provider} quando alguém tentou comprar bilhetes:"
+      sv: "Vi fick ett fel från %{provider} när någon försökte köpa biljetter:"
+    someone_error:
+      en: "We received an error when someone tried to buy tickets:"
+      de: "Wir haben einen Fehler erhalten, als jemand versucht hat, Tickets zu kaufen:"
+      es: "Hemos recibido un error cuando alguien ha intentado comprar entradas:"
+      fr: "Nous avons reçu une erreur lorsque quelqu'un a tenté d'acheter des billets :"
+      pt-PT: "Recebemos um erro quando alguém tentou comprar bilhetes:"
+      sv: "Vi fick ett fel när någon försökte köpa biljetter:"
+    locked_on_dandelion:
+      en: We've locked the event on Dandelion to prevent further errors, so it's visible to event admins only.
+      de: Wir haben die Veranstaltung auf Dandelion gesperrt, um weitere Fehler zu vermeiden, sodass sie nur für Administratoren der Veranstaltung sichtbar ist.
+      es: Hemos bloqueado el evento en Dandelion para evitar más errores, así que solo lo ven los administradores del evento.
+      fr: Nous avons verrouillé l'événement sur Dandelion pour éviter d'autres erreurs. Il n'est donc visible que par les administrateurs de l'événement.
+      pt-PT: Bloqueámos o evento no Dandelion para evitar mais erros, pelo que só é visível para os administradores do evento.
+      sv: Vi har låst evenemanget på Dandelion för att förhindra fler fel, så det syns bara för evenemangets administratörer.
+    locked:
+      en: We've locked the event to prevent further errors, so it's visible to event admins only.
+      de: Wir haben die Veranstaltung gesperrt, um weitere Fehler zu vermeiden, sodass sie nur für Administratoren der Veranstaltung sichtbar ist.
+      es: Hemos bloqueado el evento para evitar más errores, así que solo lo ven los administradores del evento.
+      fr: Nous avons verrouillé l'événement pour éviter d'autres erreurs. Il n'est donc visible que par les administrateurs de l'événement.
+      pt-PT: Bloqueámos o evento para evitar mais erros, pelo que só é visível para os administradores do evento.
+      sv: Vi har låst evenemanget för att förhindra fler fel, så det syns bara för evenemangets administratörer.
+    log_in:
+      en: Please log into your %{provider} account and resolve any warnings or notifications you see there.
+      de: Bitte melden Sie sich bei Ihrem %{provider}-Konto an und beheben Sie alle dort angezeigten Warnungen oder Hinweise.
+      es: Inicia sesión en tu cuenta de %{provider} y resuelve las advertencias o notificaciones que veas allí.
+      fr: Veuillez vous connecter à votre compte %{provider} et résoudre les avertissements ou notifications que vous y voyez.
+      pt-PT: Inicie sessão na sua conta %{provider} e resolva quaisquer avisos ou notificações que aí encontre.
+      sv: Logga in på ditt %{provider}-konto och åtgärda eventuella varningar eller notiser du ser där.
+    unlock_html:
+      en: Once you've done that, you can <a href="%{url}">edit the event</a> to uncheck the Locked checkbox and save to allow purchases again.
+      de: Danach können Sie die <a href="%{url}">Veranstaltung bearbeiten</a>, das Kontrollkästchen „Gesperrt“ deaktivieren und speichern, um Käufe wieder zuzulassen.
+      es: Cuando lo hayas hecho, puedes <a href="%{url}">editar el evento</a>, desmarcar la casilla Bloqueado y guardar para volver a permitir las compras.
+      fr: Une fois cela fait, vous pouvez <a href="%{url}">modifier l'événement</a>, décocher la case Verrouillé et enregistrer pour autoriser de nouveau les achats.
+      pt-PT: Depois disso, pode <a href="%{url}">editar o evento</a>, desmarcar a caixa Bloqueado e guardar para voltar a permitir compras.
+      sv: När du har gjort det kan du <a href="%{url}">redigera evenemanget</a>, avmarkera rutan Låst och spara för att tillåta köp igen.

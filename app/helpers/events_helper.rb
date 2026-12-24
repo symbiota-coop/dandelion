@@ -95,11 +95,11 @@ Dandelion::App.helpers do
   end
 
   def event_block_cache_key(event)
-    "/e/#{event.slug}?organisation_id=#{@organisation.try(:id)}&current_account=#{current_account ? 1 : 0}"
+    "/e/#{event.slug}?organisation_id=#{@organisation&.id}&current_account=#{current_account ? 1 : 0}"
   end
 
   def event_block_carousel_cache_key(event)
-    "/e/#{event.slug}/block_carousel?organisation_id=#{@organisation.try(:id)}"
+    "/e/#{event.slug}/block_carousel?organisation_id=#{@organisation&.id}"
   end
 
   def apply_random_or_trending_order(events, from)
@@ -184,6 +184,14 @@ Dandelion::App.helpers do
     images = accounts.filter_map { |account| account.image&.thumb('400x400#') } +
              events.filter_map(&:activity).uniq.filter_map { |activity| activity.image&.thumb('500x500#') }
     DragonflyJob.with_prefetched(images) { yield events }
+  end
+
+  # Yields with the urls of the images that these events' blocks (events/_block) show, small and full size, found in one
+  # query rather than two for each block. Blocks already in the fragment cache, after prefetch_fragments, need none
+  def with_event_block_images(events)
+    events = events.reject { |event| fragment_prefetched?(event_block_cache_key(event)) }
+    images = events.filter_map { |event| event.image_source(@organisation)&.image }.flat_map { |image| [image.thumb('32x32'), image.thumb('992x992')] }
+    images.any? ? DragonflyJob.with_prefetched(images) { yield } : yield
   end
 
   # The stats page, or with table=1 just its table, which the page loads in a request of its own so it shows before the

@@ -12,7 +12,7 @@
 <ul class="search-result-list mb-3">
   <% @account_ids.each { |account_id| account = accounts_by_id[account_id.to_s]; next unless account %>
   <li>
-    <%= partial 'accounts/search_result', locals: { account: account, birthday: true } %>
+    <%= partial :'accounts/search_result', locals: { account: account, birthday: true } %>
   </li>
   <% } %>
 </ul>

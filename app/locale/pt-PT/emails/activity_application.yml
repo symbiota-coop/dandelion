@@ -1,4 +1,0 @@
-pt-PT:
-  emails:
-    activity_application:
-      applied_html: '%{name} candidatou-se a %{activity}. <a href="%{url}">Ver a candidatura</a>'

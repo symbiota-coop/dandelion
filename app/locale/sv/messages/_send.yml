@@ -1,8 +1,0 @@
-sv:
-  messages:
-    _send:
-      blocked_html: Du kan inte skicka meddelanden. Om du tror att det är ett misstag, <a href="mailto:%{email}">kontakta oss</a>.
-      unable_html: Du måste <a href="/accounts/edit">bekräfta din e-postadress</a> och <a href="/donate">donera till Dandelion</a>, gå med i en sammankomst eller delta i ett evenemang innan du kan skicka meddelanden.
-      type_a_message: Skriv ett meddelande
-      placeholder: Skriv ett meddelande...
-      send: Skicka

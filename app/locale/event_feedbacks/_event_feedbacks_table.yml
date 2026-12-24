@@ -1,0 +1,58 @@
+event_feedbacks:
+  _event_feedbacks_table:
+    csv:
+      en: CSV
+      de: CSV
+      es: CSV
+      fr: CSV
+      pt-PT: CSV
+      sv: CSV
+    activity:
+      en: Activity
+      de: Aktivität
+      es: Actividad
+      fr: Activité
+      pt-PT: Atividade
+      sv: Aktivitet
+    rating:
+      en: Rating
+      de: Bewertung
+      es: Valoración
+      fr: Note
+      pt-PT: Avaliação
+      sv: Betyg
+    answers:
+      en: Answers
+      de: Antworten
+      es: Respuestas
+      fr: Réponses
+      pt-PT: Respostas
+      sv: Svar
+    response:
+      en: Response
+      de: Antwort
+      es: Respuesta
+      fr: Réponse
+      pt-PT: Resposta
+      sv: Svar
+    show_details:
+      en: Show details
+      de: Details anzeigen
+      es: Mostrar detalles
+      fr: Afficher les détails
+      pt-PT: Mostrar detalhes
+      sv: Visa detaljer
+    anonymous:
+      en: Anonymous
+      de: Anonym
+      es: Anónimo
+      fr: Anonyme
+      pt-PT: Anónimo
+      sv: Anonym
+    delete_confirm:
+      en: Are you sure you want to delete this feedback? It will disappear from admin pages, but remain visible as Removed on public pages.
+      de: Sind Sie sicher, dass Sie dieses Feedback löschen möchten? Es verschwindet von den Administrationsseiten, bleibt aber auf öffentlichen Seiten als „Entfernt“ sichtbar.
+      es: ¿Seguro que quieres eliminar esta opinión? Desaparecerá de las páginas de administración, pero seguirá visible como Eliminada en las páginas públicas.
+      fr: Êtes-vous sûr de vouloir supprimer cet avis ? Il disparaîtra des pages d'administration, mais restera visible comme supprimé sur les pages publiques.
+      pt-PT: Tem a certeza de que quer eliminar este feedback? Deixará de aparecer nas páginas de administração, mas continuará visível como Removido nas páginas públicas.
+      sv: Är du säker på att du vill ta bort den här feedbacken? Den försvinner från administratörssidorna men visas kvar som Borttagen på offentliga sidor.

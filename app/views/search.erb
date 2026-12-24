@@ -1,15 +1,18 @@
 <form action="/search" id="search-form">
   <%# Each tab's own listing, with its filters, for the same words. People have no listing, so their tab keeps the line, hidden, and the tabs don't move as you switch %>
-  <%# The words are split among the listing's fields (POST /search/precise), or, where this search split them already (@split), the listing has them %>
-  <% precise_url = precise_search_url(@type, @split ? split_listing_params(@split) : { 'q' => @q.to_s }) %>
-  <% split_precise = !@split && SearchQuerySplitter::FIELDS.key?(@type) && @q.present? %>
+  <%# The words are split among the listing's fields, as this search split them if it did (@split) %>
+  <% precise_url = precise_search_url(@type, @split ? split_listing_params(@split) : split_search(@q, @type)) %>
   <%= partial :search_input, locals: { q: @q, input_class: 'mb-1' } %>
   <p class="mb-3">
     <% if precise_url %>
       <% if @split %>
-        <%# What the words were split into (split_events_search) %>
+        <%# What the words were split into (split_full_search) %>
         <span id="search-split">
-          <% if @split['q'].length >= 3 %>
+          <% if @type == 'private_sessions' && @split['q'].length >= 3 %>
+            <%= t('.split_private_sessions_html', q: @split['q'], filters: split_filters_text(@split)) %>
+          <% elsif @type == 'private_sessions' %>
+            <%= t('.split_all_private_sessions_html', filters: split_filters_text(@split)) %>
+          <% elsif @split['q'].length >= 3 %>
             <%= t('.split_html', q: @split['q'], filters: split_filters_text(@split)) %>
           <% else %>
             <%= t('.split_all_html', filters: split_filters_text(@split)) %>
@@ -18,11 +21,7 @@
       <% elsif @type == 'events' && @search_pipeline == 'vector' %>
         <%= t('.ai_search_html') %>
       <% end %>
-      <% if split_precise %>
-        <a href="/search/precise?<%= Rack::Utils.build_query(type: @type, q: @q) %>" data-method="post"><%= t('.precise_html') %></a>
-      <% else %>
-        <a href="<%= precise_url %>"><%= t('.precise_html') %></a>
-      <% end %>
+      <a href="<%= precise_url %>"><%= t('.precise_html') %></a>
     <% else %>
       <span class="invisible" aria-hidden="true"><%= t('.precise_html') %></span>
     <% end %>
@@ -33,7 +32,7 @@
 <div class="nav-wrapper">
   <ul class="nav nav-tabs">
     <% { t('common.events') => 'events', t('.people') => 'accounts', t('common.organisations') => 'organisations', t('common.gatherings') => 'gatherings', t('.private_sessions') => 'private_sessions' }.each { |k,v| %>
-    <li class="nav-item"><a class="nav-link <%= 'active' if @type == v %>" href="javascript:;" onclick="$('#type').val(<%= v.to_json %>);
+    <li class="nav-item"><a class="nav-link <%= 'active' if @type == v %>" href="javascript:;" onclick="$('#type').val(<%= v.to_json %>)
             $('#search-form').submit()"><%= k %></a></li>
     <% } %>
   </ul>
@@ -45,14 +44,14 @@
     <ul class="search-result-list mb-3">
       <% @accounts.each { |account| %>
       <li>
-        <%= partial 'accounts/search_result', locals: { account: account } %>
+        <%= partial :'accounts/search_result', locals: { account: account } %>
       </li>
       <% } %>
     </ul>
     <%= will_paginate @accounts, page_links: false, renderer: WillPaginate::ViewHelpers::BootstrapRenderer %>
   <% when 'events' %>
     <div class="mt-4">
-      <%= partial 'events/blocks', locals: { events: @events } %>
+      <%= partial :'events/blocks', locals: { events: @events } %>
     </div>
     <%= will_paginate @events, page_links: false, renderer: WillPaginate::ViewHelpers::BootstrapRenderer %>
   <% when 'organisations' %>

@@ -1,0 +1,23 @@
+events_build:
+  _ticket_groups:
+    ticket_groups:
+      en: Ticket groups
+      de: Ticketgruppen
+      es: Grupos de entradas
+      fr: Groupes de billets
+      pt-PT: Grupos de bilhetes
+      sv: Biljettgrupper
+    add:
+      en: Add ticket group
+      de: Ticketgruppe hinzufügen
+      es: Añadir grupo de entradas
+      fr: Ajouter un groupe de billets
+      pt-PT: Adicionar grupo de bilhetes
+      sv: Lägg till biljettgrupp
+    save_first:
+      en: Save the event to add tickets to these ticket groups.
+      de: Speichern Sie die Veranstaltung, um diesen Ticketgruppen Tickets hinzuzufügen.
+      es: Guarda el evento para añadir entradas a estos grupos de entradas.
+      fr: Enregistrez l'événement pour ajouter des billets à ces groupes de billets.
+      pt-PT: Guarde o evento para adicionar bilhetes a estes grupos de bilhetes.
+      sv: Spara evenemanget för att lägga till biljetter i de här biljettgrupperna.

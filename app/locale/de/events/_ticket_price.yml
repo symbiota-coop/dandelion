@@ -1,7 +1,0 @@
-de:
-  events:
-    _ticket_price:
-      transferred: Übertragen
-      discount: "%{code}: %{percentage}%"
-      monthly_donor: "Monatliche Spende: %{percentage}%"
-      incomplete: Diese Person schließt gerade die Bestellung ab. Wenn sie sie nicht bald abschließt, wird die Bestellung entfernt.

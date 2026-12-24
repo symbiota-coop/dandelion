@@ -1,0 +1,107 @@
+events_build:
+  _ticket_type_fields:
+    price_tooltip:
+      en: Enter a price, a price range (two numbers separated by a dash) or leave blank to let the attendee pay as they feel
+      de: Geben Sie einen Preis oder eine Preisspanne (zwei durch einen Bindestrich getrennte Zahlen) ein oder lassen Sie das Feld leer, damit Teilnehmende nach eigenem Ermessen zahlen
+      es: Introduce un precio, un rango de precios (dos números separados por un guion) o déjalo en blanco para que cada asistente pague lo que quiera
+      fr: Saisissez un prix, une fourchette de prix (deux nombres séparés par un tiret) ou laissez vide pour que chacun paie selon ses moyens
+      pt-PT: Introduza um preço, um intervalo de preços (dois números separados por um traço) ou deixe em branco para que o participante pague o que entender
+      sv: Ange ett pris, ett prisintervall (två tal åtskilda av ett bindestreck) eller lämna tomt så att deltagaren betalar vad hen vill
+    quantity:
+      en: Quantity
+      de: Anzahl
+      es: Cantidad
+      fr: Quantité
+      pt-PT: Quantidade
+      sv: Antal
+    quantity_tooltip:
+      en: Total number of tickets of this type you want to issue
+      de: Gesamtzahl der Tickets dieses Typs, die Sie ausgeben möchten
+      es: Número total de entradas de este tipo que quieres emitir
+      fr: Nombre total de billets de ce type que vous souhaitez émettre
+      pt-PT: Número total de bilhetes deste tipo que pretende emitir
+      sv: Totalt antal biljetter av den här typen som du vill ge ut
+    takes_up:
+      en: Takes up
+      de: Belegt
+      es: Ocupa
+      fr: Occupe
+      pt-PT: Ocupa
+      sv: Tar upp
+    slots_tooltip:
+      en: How many places each of these tickets takes up in the event and ticket group capacity
+      de: Wie viele Plätze jedes dieser Tickets in der Veranstaltungs- und Ticketgruppenkapazität belegt
+      es: Cuántas plazas ocupa cada una de estas entradas en el aforo del evento y del grupo de entradas
+      fr: Nombre de places que chacun de ces billets occupe dans la capacité de l'événement et du groupe de billets
+      pt-PT: Quantos lugares cada um destes bilhetes ocupa na capacidade do evento e do grupo de bilhetes
+      sv: Hur många platser var och en av de här biljetterna tar upp i evenemangets och biljettgruppens kapacitet
+    other:
+      en: Other…
+      de: Andere…
+      es: Otro…
+      fr: Autre…
+      pt-PT: Outro…
+      sv: Annat…
+    number_of_places:
+      en: Number of places
+      de: Anzahl der Plätze
+      es: Número de plazas
+      fr: Nombre de places
+      pt-PT: Número de lugares
+      sv: Antal platser
+    min_monthly_donation:
+      en: Min. monthly donation
+      de: Min. monatliche Spende
+      es: Donación mensual mín.
+      fr: Don mensuel min.
+      pt-PT: Donativo mensal mín.
+      sv: Lägsta månatliga donation
+    group:
+      en: Group
+      de: Gruppe
+      es: Grupo
+      fr: Groupe
+      pt-PT: Grupo
+      sv: Grupp
+    sales_end:
+      en: Sales end
+      de: Verkaufsende
+      es: Fin de la venta
+      fr: Fin des ventes
+      pt-PT: Fim das vendas
+      sv: Försäljningen slutar
+    limit_per_order:
+      en: Limit per order
+      de: Limit pro Bestellung
+      es: Límite por pedido
+      fr: Limite par commande
+      pt-PT: Limite por encomenda
+      sv: Gräns per beställning
+    max_quantity_tooltip:
+      en: Maximum number of tickets of this type someone can purchase in a single order. (Entering 0 makes the ticket type appear sold out)
+      de: Maximale Anzahl an Tickets dieses Typs, die jemand in einer einzelnen Bestellung kaufen kann. (Bei Eingabe von 0 erscheint der Tickettyp als ausverkauft)
+      es: Número máximo de entradas de este tipo que se pueden comprar en un solo pedido. (Si introduces 0, el tipo de entrada aparecerá agotado)
+      fr: Nombre maximal de billets de ce type que l'on peut acheter en une seule commande. (Saisir 0 fait apparaître le type de billet comme épuisé)
+      pt-PT: Número máximo de bilhetes deste tipo que uma pessoa pode comprar numa única encomenda. (Se introduzir 0, o tipo de bilhete aparece como esgotado)
+      sv: Högsta antal biljetter av den här typen som någon kan köpa i en enda beställning. (Om du anger 0 visas biljettypen som slutsåld)
+    secret:
+      en: Secret?
+      de: Geheim?
+      es: ¿Secreta?
+      fr: Secret ?
+      pt-PT: Secreto?
+      sv: Hemlig?
+    secret_tooltip:
+      en: Allow only people with the link to this ticket type to purchase
+      de: Nur Personen mit dem Link zu diesem Tickettyp dürfen ihn kaufen
+      es: Permitir que solo compren esta entrada las personas que tengan el enlace
+      fr: Autoriser uniquement les personnes disposant du lien de ce type de billet à l'acheter
+      pt-PT: Permitir a compra apenas a quem tiver a ligação para este tipo de bilhete
+      sv: Låt bara personer med länken till den här biljettypen köpa den
+    secret_link:
+      en: Link to secret ticket type
+      de: Link zum geheimen Tickettyp
+      es: Enlace al tipo de entrada secreta
+      fr: Lien vers le type de billet secret
+      pt-PT: Ligação para o tipo de bilhete secreto
+      sv: Länk till hemlig biljettyp

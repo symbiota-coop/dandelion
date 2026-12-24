@@ -1,0 +1,9 @@
+events:
+  _trending:
+    more_trending_html:
+      en: More trending &rarr;
+      de: Mehr Trends &rarr;
+      es: Más tendencias &rarr;
+      fr: Plus de tendances &rarr;
+      pt-PT: Mais em destaque &rarr;
+      sv: Mer som är populärt just nu &rarr;

@@ -1,0 +1,44 @@
+activity_applications:
+  _status:
+    accepted:
+      en: Accepted
+      de: Angenommen
+      es: Aceptada
+      fr: Acceptée
+      pt-PT: Aceite
+      sv: Godkänd
+    rejected_contacted:
+      en: Rejected, contacted
+      de: Abgelehnt, benachrichtigt
+      es: Rechazada, contactada
+      fr: Refusée, contactée
+      pt-PT: Rejeitada, contactado
+      sv: Avslagen, kontaktad
+    rejected_to_contact:
+      en: Rejected, to contact
+      de: Abgelehnt, zu benachrichtigen
+      es: Rechazada, pendiente de contactar
+      fr: Refusée, à contacter
+      pt-PT: Rejeitada, a contactar
+      sv: Avslagen, ska kontaktas
+    to_interview:
+      en: To interview
+      de: Zum Gespräch einladen
+      es: Para entrevistar
+      fr: À interviewer
+      pt-PT: Para entrevista
+      sv: Ska intervjuas
+    on_hold:
+      en: On hold
+      de: Zurückgestellt
+      es: En espera
+      fr: En attente
+      pt-PT: Em espera
+      sv: Pausad
+    pending:
+      en: Pending
+      de: Ausstehend
+      es: Pendiente
+      fr: En cours
+      pt-PT: Pendente
+      sv: Väntar

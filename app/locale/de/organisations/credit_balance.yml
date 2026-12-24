@@ -1,4 +1,0 @@
-de:
-  organisations:
-    credit_balance:
-      heading_html: Guthaben von <a href="/u/%{username}">%{name}</a> bei %{organisation}

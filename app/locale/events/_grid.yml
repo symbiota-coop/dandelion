@@ -1,0 +1,23 @@
+events:
+  _grid:
+    no_events:
+      en: No events
+      de: Keine Veranstaltungen
+      es: No hay eventos
+      fr: Aucun événement
+      pt-PT: Sem eventos
+      sv: Inga evenemang
+    show_more:
+      en: Show more
+      de: Mehr anzeigen
+      es: Mostrar más
+      fr: Afficher plus
+      pt-PT: Mostrar mais
+      sv: Visa fler
+    see_all_html:
+      en: See all events <i class="bi bi-arrow-right"></i>
+      de: Alle Veranstaltungen ansehen <i class="bi bi-arrow-right"></i>
+      es: Ver todos los eventos <i class="bi bi-arrow-right"></i>
+      fr: Voir tous les événements <i class="bi bi-arrow-right"></i>
+      pt-PT: Ver todos os eventos <i class="bi bi-arrow-right"></i>
+      sv: Se alla evenemang <i class="bi bi-arrow-right"></i>

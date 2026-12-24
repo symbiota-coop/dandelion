@@ -13,6 +13,7 @@
 <% if events.any? %>
   <div class="mb-3">
     <div class="row" id="events">
+      <% with_event_block_images(events) do %>
       <% events.each { |event|
       next if event.locked? && !event_admin?(event)
       # Skip past events for co-hosts; only the primary host can show events that have started
@@ -28,6 +29,7 @@
         </div>
       </div>
       <% } %>
+      <% end %>
     </div>
   </div>
 <% end %>

@@ -1,5 +1,0 @@
-de:
-  emails:
-    event_submission:
-      submitted: '%{name} hat eine neue Veranstaltung „%{event}“ bei %{organisation} eingereicht.'
-      review_html: Die Veranstaltung ist derzeit gesperrt und muss von Ihnen geprüft werden. <a href="%{url}">Veranstaltung prüfen</a>

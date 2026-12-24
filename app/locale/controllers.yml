@@ -1,0 +1,1578 @@
+controllers:
+  accounts:
+    confirm_email_sent:
+      en: Please click the link in the email to confirm your email address.
+      de: Bitte klicken Sie auf den Link in der E-Mail, um Ihre E-Mail-Adresse zu bestätigen.
+      es: "Haz clic en el enlace del correo electrónico para confirmar tu dirección."
+      fr: "Cliquez sur le lien dans l'e-mail pour confirmer votre adresse e-mail."
+      pt-PT: Clique na ligação do email para confirmar o seu endereço de email.
+      sv: Klicka på länken i mejlet för att bekräfta din e-postadress.
+    confirmation_link_invalid:
+      en: That confirmation link isn't valid. Please request a new one.
+      de: Dieser Bestätigungslink ist ungültig. Bitte fordern Sie einen neuen an.
+      es: "Ese enlace de confirmación no es válido. Solicita uno nuevo."
+      fr: "Ce lien de confirmation n'est pas valide. Veuillez en demander un nouveau."
+      pt-PT: Essa ligação de confirmação não é válida. Peça uma nova.
+      sv: Den bekräftelselänken är inte giltig. Be om en ny.
+    already_confirmed:
+      en: Your email address is already confirmed.
+      de: Ihre E-Mail-Adresse ist bereits bestätigt.
+      es: "Tu dirección de correo electrónico ya está confirmada."
+      fr: "Votre adresse e-mail est déjà confirmée."
+      pt-PT: O seu endereço de email já está confirmado.
+      sv: Din e-postadress är redan bekräftad.
+    email_confirmed:
+      en: Your email address was confirmed.
+      de: Ihre E-Mail-Adresse wurde bestätigt.
+      es: "Tu dirección de correo electrónico se ha confirmado."
+      fr: "Votre adresse e-mail a été confirmée."
+      pt-PT: O seu endereço de email foi confirmado.
+      sv: Din e-postadress har bekräftats.
+    sign_in_with_ethereum:
+      en: Sign in with Ethereum
+      de: Mit Ethereum anmelden
+      es: "Iniciar sesión con Ethereum"
+      fr: "Se connecter avec Ethereum"
+      pt-PT: Iniciar sessão com Ethereum
+      sv: Logga in med Ethereum
+    no_account_for_email:
+      en: There's no account registered under that email address.
+      de: Unter dieser E-Mail-Adresse ist kein Konto registriert.
+      es: "No hay ninguna cuenta registrada con esa dirección de correo electrónico."
+      fr: "Aucun compte n'est enregistré avec cette adresse e-mail."
+      pt-PT: Não existe nenhuma conta registada com esse endereço de email.
+      sv: Det finns inget konto registrerat med den e-postadressen.
+    sign_out_question:
+      en: Sign out of Dandelion in this browser?
+      de: In diesem Browser von Dandelion abmelden?
+      es: "¿Cerrar sesión en Dandelion en este navegador?"
+      fr: "Se déconnecter de Dandelion dans ce navigateur  ?"
+      pt-PT: Terminar sessão no Dandelion neste navegador?
+      sv: Logga ut från Dandelion i den här webbläsaren?
+    sign_out_button:
+      en: Sign out
+      de: Abmelden
+      es: "Cerrar sesión"
+      fr: "Se déconnecter"
+      pt-PT: Terminar sessão
+      sv: Logga ut
+    oops:
+      en: Oops.
+      de: Hoppla.
+      es: "Vaya."
+      fr: "Oups."
+      pt-PT: Ops.
+      sv: Hoppsan.
+    errors_prevented_save:
+      en: Some errors prevented the account from being saved.
+      de: Aufgrund von Fehlern konnte das Konto nicht gespeichert werden.
+      es: "Algunos errores han impedido guardar la cuenta."
+      fr: "Des erreurs ont empêché l'enregistrement du compte."
+      pt-PT: Alguns erros impediram que a conta fosse guardada.
+      sv: Några fel gjorde att kontot inte kunde sparas.
+    change_password_code:
+      en: To change your password, enter the code below.
+      de: Um Ihr Passwort zu ändern, geben Sie unten den Code ein.
+      es: "Para cambiar tu contraseña, introduce el código de abajo."
+      fr: "Pour changer votre mot de passe, saisissez le code ci-dessous."
+      pt-PT: "Para alterar a sua palavra-passe, introduza o código abaixo."
+      sv: Ange koden nedan för att ändra ditt lösenord.
+    password_not_changed_code:
+      en: 'Your password wasn''t changed: enter the code below, then change it again.'
+      de: 'Ihr Passwort wurde nicht geändert: Geben Sie unten den Code ein und ändern Sie es dann erneut.'
+      es: "No se ha cambiado tu contraseña: introduce el código de abajo y vuelve a cambiarla."
+      fr: "Votre mot de passe n'a pas été modifié : saisissez le code ci-dessous, puis modifiez-le à nouveau."
+      pt-PT: "A sua palavra-passe não foi alterada: introduza o código abaixo e altere-a novamente."
+      sv: 'Ditt lösenord ändrades inte: ange koden nedan och ändra det sedan igen.'
+    enter_new_password:
+      en: Please enter a new password.
+      de: Bitte geben Sie ein neues Passwort ein.
+      es: "Introduce una contraseña nueva."
+      fr: "Veuillez saisir un nouveau mot de passe."
+      pt-PT: Introduza uma nova palavra-passe.
+      sv: Ange ett nytt lösenord.
+    passwords_mismatch:
+      en: The passwords didn't match.
+      de: Die Passwörter stimmten nicht überein.
+      es: "Las contraseñas no coinciden."
+      fr: "Les mots de passe ne correspondent pas."
+      pt-PT: As palavras-passe não coincidem.
+      sv: Lösenorden matchade inte.
+    password_changed:
+      en: Your password was changed, and other browsers were signed out.
+      de: Ihr Passwort wurde geändert und andere Browser wurden abgemeldet.
+      es: "Se ha cambiado tu contraseña y se ha cerrado la sesión en los demás navegadores."
+      fr: "Votre mot de passe a été modifié et vos autres navigateurs ont été déconnectés."
+      pt-PT: A sua palavra-passe foi alterada e a sessão nos outros navegadores foi terminada.
+      sv: Ditt lösenord har ändrats och andra webbläsare har loggats ut.
+    password_not_changed:
+      en: 'Your password wasn''t changed: %{errors}.'
+      de: 'Ihr Passwort wurde nicht geändert: %{errors}.'
+      es: "No se ha cambiado tu contraseña: %{errors}."
+      fr: "Votre mot de passe n'a pas été modifié : %{errors}."
+      pt-PT: "A sua palavra-passe não foi alterada: %{errors}."
+      sv: 'Ditt lösenord ändrades inte: %{errors}.'
+    other_browsers_not_signed_out_code:
+      en: 'Your other browsers weren''t signed out: enter the code below, then sign them out again.'
+      de: 'Ihre anderen Browser wurden nicht abgemeldet: Geben Sie unten den Code ein und melden Sie sie dann erneut ab.'
+      es: "No se ha cerrado la sesión en tus otros navegadores: introduce el código de abajo y vuelve a cerrarla."
+      fr: "Vos autres navigateurs n'ont pas été déconnectés : saisissez le code ci-dessous, puis déconnectez-les à nouveau."
+      pt-PT: "A sessão nos seus outros navegadores não foi terminada: introduza o código abaixo e termine-a novamente."
+      sv: 'Dina andra webbläsare loggades inte ut: ange koden nedan och logga sedan ut dem igen.'
+    other_browsers_signed_out:
+      en: Your other browsers were signed out.
+      de: Ihre anderen Browser wurden abgemeldet.
+      es: "Se ha cerrado la sesión en tus otros navegadores."
+      fr: "Vos autres navigateurs ont été déconnectés."
+      pt-PT: A sessão nos seus outros navegadores foi terminada.
+      sv: Dina andra webbläsare har loggats ut.
+    see_keys_code:
+      en: To see your API and calendar keys, enter the code below.
+      de: Um Ihre API- und Kalenderschlüssel zu sehen, geben Sie unten den Code ein.
+      es: "Para ver tus claves de API y de calendario, introduce el código de abajo."
+      fr: "Pour voir vos clés d'API et de calendrier, saisissez le code ci-dessous."
+      pt-PT: Para ver as suas chaves de API e de calendário, introduza o código abaixo.
+      sv: Ange koden nedan för att se dina API- och kalendernycklar.
+    api_key_not_replaced_code:
+      en: 'Your API key wasn''t replaced: enter the code below, then replace it again.'
+      de: 'Ihr API-Schlüssel wurde nicht ersetzt: Geben Sie unten den Code ein und ersetzen Sie ihn dann erneut.'
+      es: "No se ha reemplazado tu clave de API: introduce el código de abajo y vuelve a reemplazarla."
+      fr: "Votre clé d'API n'a pas été remplacée : saisissez le code ci-dessous, puis remplacez-la à nouveau."
+      pt-PT: "A sua chave de API não foi substituída: introduza o código abaixo e substitua-a novamente."
+      sv: 'Din API-nyckel byttes inte ut: ange koden nedan och byt ut den sedan igen.'
+    api_key_replaced:
+      en: Your API key was replaced. Anything using the old one, like Zapier or an AI assistant, needs the new one.
+      de: Ihr API-Schlüssel wurde ersetzt. Alles, was den alten verwendet, etwa Zapier oder ein KI-Assistent, benötigt den neuen.
+      es: "Se ha reemplazado tu clave de API. Todo lo que usara la anterior, como Zapier o un asistente de IA, necesita la nueva."
+      fr: "Votre clé d'API a été remplacée. Tout ce qui utilisait l'ancienne, comme Zapier ou un assistant IA, a besoin de la nouvelle."
+      pt-PT: A sua chave de API foi substituída. Tudo o que utilizava a antiga, como o Zapier ou um assistente de IA, precisa da nova.
+      sv: Din API-nyckel har bytts ut. Allt som använder den gamla, som Zapier eller en AI-assistent, behöver den nya.
+    calendar_key_not_replaced_code:
+      en: 'Your calendar key wasn''t replaced: enter the code below, then replace it again.'
+      de: 'Ihr Kalenderschlüssel wurde nicht ersetzt: Geben Sie unten den Code ein und ersetzen Sie ihn dann erneut.'
+      es: "No se ha reemplazado tu clave de calendario: introduce el código de abajo y vuelve a reemplazarla."
+      fr: "Votre clé de calendrier n'a pas été remplacée : saisissez le code ci-dessous, puis remplacez-la à nouveau."
+      pt-PT: "A sua chave de calendário não foi substituída: introduza o código abaixo e substitua-a novamente."
+      sv: 'Din kalendernyckel byttes inte ut: ange koden nedan och byt ut den sedan igen.'
+    calendar_key_replaced:
+      en: Your calendar key was replaced. Calendars subscribed to your feeds need subscribing to again.
+      de: Ihr Kalenderschlüssel wurde ersetzt. Kalender, die Ihre Feeds abonniert haben, müssen neu abonniert werden.
+      es: "Se ha reemplazado tu clave de calendario. Los calendarios suscritos a tus feeds deben volver a suscribirse."
+      fr: "Votre clé de calendrier a été remplacée. Les calendriers abonnés à vos flux doivent s'y abonner à nouveau."
+      pt-PT: A sua chave de calendário foi substituída. Os calendários subscritos nos seus feeds têm de ser subscritos novamente.
+      sv: Din kalendernyckel har bytts ut. Kalendrar som prenumererar på dina flöden behöver prenumerera igen.
+    change_email_code:
+      en: To change your email, enter the code below.
+      de: Um Ihre E-Mail-Adresse zu ändern, geben Sie unten den Code ein.
+      es: "Para cambiar tu email, introduce el código de abajo."
+      fr: "Pour changer votre e-mail, saisissez le code ci-dessous."
+      pt-PT: Para alterar o seu email, introduza o código abaixo.
+      sv: Ange koden nedan för att ändra din e-postadress.
+    email_not_changed_code:
+      en: 'Your email wasn''t changed: enter the code below, then change it again.'
+      de: 'Ihre E-Mail-Adresse wurde nicht geändert: Geben Sie unten den Code ein und ändern Sie sie dann erneut.'
+      es: "No se ha cambiado tu email: introduce el código de abajo y vuelve a cambiarlo."
+      fr: "Votre e-mail n'a pas été modifié : saisissez le code ci-dessous, puis modifiez-le à nouveau."
+      pt-PT: "O seu email não foi alterado: introduza o código abaixo e altere-o novamente."
+      sv: 'Din e-postadress ändrades inte: ange koden nedan och ändra den sedan igen.'
+    already_your_email:
+      en: That's already your email.
+      de: Das ist bereits Ihre E-Mail-Adresse.
+      es: "Ese ya es tu email."
+      fr: "C'est déjà votre e-mail."
+      pt-PT: Esse já é o seu email.
+      sv: Det är redan din e-postadress.
+    email_changed:
+      en: Your email was changed. Please click the link in the email we sent to confirm your new email address.
+      de: Ihre E-Mail-Adresse wurde geändert. Bitte klicken Sie auf den Link in der E-Mail, die wir gesendet haben, um Ihre neue E-Mail-Adresse zu bestätigen.
+      es: "Se ha cambiado tu email. Haz clic en el enlace del correo que te hemos enviado para confirmar tu nueva dirección."
+      fr: "Votre e-mail a été modifié. Cliquez sur le lien dans l'e-mail que nous vous avons envoyé pour confirmer votre nouvelle adresse e-mail."
+      pt-PT: O seu email foi alterado. Clique na ligação do email que enviámos para confirmar o seu novo endereço de email.
+      sv: Din e-postadress har ändrats. Klicka på länken i mejlet vi skickade för att bekräfta din nya e-postadress.
+    email_not_changed:
+      en: 'Your email wasn''t changed: %{errors}.'
+      de: 'Ihre E-Mail-Adresse wurde nicht geändert: %{errors}.'
+      es: "No se ha cambiado tu email: %{errors}."
+      fr: "Votre e-mail n'a pas été modifié : %{errors}."
+      pt-PT: "O seu email não foi alterado: %{errors}."
+      sv: 'Din e-postadress ändrades inte: %{errors}.'
+    delete_account_code:
+      en: To delete your account, enter the code below.
+      de: Um Ihr Konto zu löschen, geben Sie unten den Code ein.
+      es: "Para eliminar tu cuenta, introduce el código de abajo."
+      fr: "Pour supprimer votre compte, saisissez le code ci-dessous."
+      pt-PT: Para eliminar a sua conta, introduza o código abaixo.
+      sv: Ange koden nedan för att ta bort ditt konto.
+    preferences_saved:
+      en: Your preferences were saved.
+      de: Ihre Einstellungen wurden gespeichert.
+      es: "Se han guardado tus preferencias."
+      fr: "Vos préférences ont été enregistrées."
+      pt-PT: As suas preferências foram guardadas.
+      sv: Dina inställningar har sparats.
+    awesome:
+      en: Awesome!
+      de: Super!
+      es: "¡Genial!"
+      fr: "Super  !"
+      pt-PT: Excelente!
+      sv: Toppen!
+    account_updated:
+      en: Your account was updated successfully.
+      de: Ihr Konto wurde erfolgreich aktualisiert.
+      es: "Tu cuenta se ha actualizado correctamente."
+      fr: "Votre compte a bien été mis à jour."
+      pt-PT: A sua conta foi atualizada com sucesso.
+      sv: Ditt konto har uppdaterats.
+    feedback_summary_once_per_day:
+      en: Feedback summary can only be refreshed once per day
+      de: Die Feedback-Zusammenfassung kann nur einmal pro Tag aktualisiert werden
+      es: "El resumen de valoraciones solo se puede actualizar una vez al día"
+      fr: "Le résumé des avis ne peut être actualisé qu'une fois par jour"
+      pt-PT: O resumo do feedback só pode ser atualizado uma vez por dia
+      sv: Sammanfattningen av feedback kan bara uppdateras en gång per dag
+    feedback_summary_removed:
+      en: Feedback summary removed.
+      de: Feedback-Zusammenfassung entfernt.
+      es: "Se ha eliminado el resumen de valoraciones."
+      fr: "Résumé des avis supprimé."
+      pt-PT: Resumo do feedback removido.
+      sv: Sammanfattningen av feedback har tagits bort.
+    profile_private:
+      en: That profile is private
+      de: Dieses Profil ist privat
+      es: "Ese perfil es privado"
+      fr: "Ce profil est privé"
+      pt-PT: Esse perfil é privado
+      sv: Den profilen är privat
+    disconnect_code:
+      en: 'Nothing was disconnected: enter the code below, then disconnect it again.'
+      de: 'Nichts wurde getrennt: Geben Sie unten den Code ein und trennen Sie es dann erneut.'
+      es: "No se ha desconectado nada: introduce el código de abajo y vuelve a desconectarlo."
+      fr: "Rien n'a été déconnecté : saisissez le code ci-dessous, puis déconnectez-le à nouveau."
+      pt-PT: "Nada foi desligado: introduza o código abaixo e desligue novamente."
+      sv: 'Inget kopplades bort: ange koden nedan och koppla sedan bort det igen.'
+    disconnected:
+      en: Disconnected!
+      de: Getrennt!
+      es: "¡Desconectado!"
+      fr: "Déconnecté  !"
+      pt-PT: Desligado!
+      sv: Bortkopplad!
+    disconnect_failed:
+      en: The disconnect wasn't successful.
+      de: Das Trennen war nicht erfolgreich.
+      es: "No se ha podido desconectar."
+      fr: "La déconnexion a échoué."
+      pt-PT: Não foi possível desligar.
+      sv: Bortkopplingen lyckades inte.
+    account_not_deleted_code:
+      en: 'Your account wasn''t deleted: enter the code below, then delete it again.'
+      de: 'Ihr Konto wurde nicht gelöscht: Geben Sie unten den Code ein und löschen Sie es dann erneut.'
+      es: "No se ha eliminado tu cuenta: introduce el código de abajo y vuelve a eliminarla."
+      fr: "Votre compte n'a pas été supprimé : saisissez le code ci-dessous, puis supprimez-le à nouveau."
+      pt-PT: "A sua conta não foi eliminada: introduza o código abaixo e elimine-a novamente."
+      sv: 'Ditt konto togs inte bort: ange koden nedan och ta sedan bort det igen.'
+    account_not_deleted:
+      en: Your account wasn't deleted
+      de: Ihr Konto wurde nicht gelöscht
+      es: "No se ha eliminado tu cuenta"
+      fr: "Votre compte n'a pas été supprimé"
+      pt-PT: A sua conta não foi eliminada
+      sv: Ditt konto togs inte bort
+    account_deleted:
+      en: Your account was deleted
+      de: Ihr Konto wurde gelöscht
+      es: "Se ha eliminado tu cuenta"
+      fr: "Votre compte a été supprimé"
+      pt-PT: A sua conta foi eliminada
+      sv: Ditt konto har tagits bort
+    email_mismatch:
+      en: The email you typed didn't match the email on this account
+      de: Die eingegebene E-Mail-Adresse stimmte nicht mit der E-Mail-Adresse dieses Kontos überein
+      es: "El email que has escrito no coincide con el de esta cuenta"
+      fr: "L'e-mail que vous avez saisi ne correspond pas à l'e-mail de ce compte"
+      pt-PT: O email que introduziu não corresponde ao email desta conta
+      sv: E-postadressen du skrev matchade inte e-postadressen på det här kontot
+  accounts_pay:
+    description:
+      en: Contribution to Dandelion
+      de: Beitrag zu Dandelion
+      es: "Contribución a Dandelion"
+      fr: "Contribution à Dandelion"
+      pt-PT: Contribuição para o Dandelion
+      sv: Bidrag till Dandelion
+  activities:
+    feedback_summary_once_per_day:
+      en: Feedback summary can only be refreshed once per day
+      de: Die Feedback-Zusammenfassung kann nur einmal pro Tag aktualisiert werden
+      es: "El resumen de valoraciones solo se puede actualizar una vez al día"
+      fr: "Le résumé des avis ne peut être actualisé qu'une fois par jour"
+      pt-PT: O resumo do feedback só pode ser atualizado uma vez por dia
+      sv: Sammanfattningen av feedback kan bara uppdateras en gång per dag
+    feedback_summary_removed:
+      en: Feedback summary removed.
+      de: Feedback-Zusammenfassung entfernt.
+      es: "Se ha eliminado el resumen de valoraciones."
+      fr: "Résumé des avis supprimé."
+      pt-PT: Resumo do feedback removido.
+      sv: Sammanfattningen av feedback har tagits bort.
+    unsubscribe_question:
+      en: Are you sure you want to unsubscribe %{email} from %{organisation}'s activity %{activity}?
+      de: Sind Sie sicher, dass Sie %{email} von der Aktivität %{activity} von %{organisation} abmelden möchten?
+      es: "¿Seguro que quieres dar de baja a %{email} de la actividad %{activity} de %{organisation}?"
+      fr: "Voulez-vous vraiment désabonner %{email} de l'activité %{activity} de %{organisation} ?"
+      pt-PT: Tem a certeza de que quer cancelar a subscrição de %{email} na atividade %{activity} de %{organisation}?
+      sv: Är du säker på att du vill avprenumerera %{email} från %{organisation}s aktivitet %{activity}?
+    unsubscribe_button:
+      en: Yes, unsubscribe
+      de: Ja, abmelden
+      es: "Sí, darme de baja"
+      fr: "Oui, me désabonner"
+      pt-PT: Sim, cancelar subscrição
+      sv: Ja, avprenumerera
+  activity_applications:
+    problem_saving:
+      en: There was a problem saving the application
+      de: Beim Speichern der Bewerbung ist ein Problem aufgetreten
+      es: "Ha habido un problema al guardar la solicitud"
+      fr: "Un problème est survenu lors de l'enregistrement de la candidature"
+      pt-PT: Ocorreu um problema ao guardar a candidatura
+      sv: Det gick inte att spara ansökan
+    already_part:
+      en: You're already part of that activity
+      de: Sie nehmen bereits an dieser Aktivität teil
+      es: "Ya formas parte de esa actividad"
+      fr: "Vous participez déjà à cette activité"
+      pt-PT: Já faz parte dessa atividade
+      sv: Du är redan med i den aktiviteten
+    csv_emailed:
+      en: You will receive the CSV via email shortly.
+      de: Sie erhalten die CSV-Datei in Kürze per E-Mail.
+      es: "Recibirás el CSV por correo electrónico en breve."
+      fr: "Vous recevrez bientôt le CSV par e-mail."
+      pt-PT: Receberá o CSV por email dentro de instantes.
+      sv: Du får CSV-filen via e-post inom kort.
+  auth:
+    too_many_wrong_passwords:
+      en: Too many wrong passwords.
+      de: Zu viele falsche Passwörter.
+      es: "Demasiadas contraseñas incorrectas."
+      fr: "Trop de mots de passe incorrects."
+      pt-PT: Demasiadas palavras-passe incorretas.
+      sv: För många felaktiga lösenord.
+    try_again_in:
+      en: You can try your password again in %{wait}, or get a sign in code to your email now.
+      de: Sie können Ihr Passwort in %{wait} erneut versuchen oder sich jetzt einen Anmeldecode an Ihre E-Mail-Adresse senden lassen.
+      es: "Podrás volver a probar tu contraseña dentro de %{wait}, o pedir ahora un código de inicio de sesión por correo electrónico."
+      fr: "Vous pourrez réessayer votre mot de passe dans %{wait}, ou recevoir dès maintenant un code de connexion par e-mail."
+      pt-PT: Pode tentar novamente a sua palavra-passe dentro de %{wait} ou obter já um código de início de sessão por email.
+      sv: Du kan försöka med ditt lösenord igen om %{wait}, eller få en inloggningskod till din e-post nu.
+    hmm:
+      en: Hmm.
+      de: Hmm.
+      es: "Mmm."
+      fr: "Hmm."
+      pt-PT: Hmm.
+      sv: Hmm.
+    problem_signing_in:
+      en: There was a problem signing you in.
+      de: Bei der Anmeldung ist ein Problem aufgetreten.
+      es: "Ha habido un problema al iniciar tu sesión."
+      fr: "Un problème est survenu lors de votre connexion."
+      pt-PT: Ocorreu um problema ao iniciar a sua sessão.
+      sv: Det blev ett problem när du skulle loggas in.
+    already_connected:
+      en: Someone's already connected to that account!
+      de: Jemand ist bereits mit diesem Konto verbunden!
+      es: "¡Ya hay alguien conectado a esa cuenta!"
+      fr: "Quelqu'un est déjà connecté à ce compte  !"
+      pt-PT: Alguém já está ligado a essa conta!
+      sv: Någon är redan kopplad till det kontot!
+    connect_code:
+      en: To connect %{provider}, enter the code below, then connect it again.
+      de: 'Um %{provider} zu verbinden, geben Sie unten den Code ein und verbinden Sie es dann erneut.'
+      es: "Para conectar %{provider}, introduce el código de abajo y vuelve a conectarlo."
+      fr: "Pour connecter %{provider}, saisissez le code ci-dessous, puis connectez-le à nouveau."
+      pt-PT: "Para ligar %{provider}, introduza o código abaixo e ligue novamente."
+      sv: Ange koden nedan för att koppla %{provider} och koppla det sedan igen.
+    signed_in:
+      en: Signed in!
+      de: Angemeldet!
+      es: "¡Has iniciado sesión!"
+      fr: "Connecté  !"
+      pt-PT: Sessão iniciada!
+      sv: Inloggad!
+    not_connected_address_html:
+      en: That %{provider} address, <strong>%{identity}</strong>, isn't yet connected to a Dandelion account. Let's create a new Dandelion account for you!
+      de: Diese %{provider}-Adresse, <strong>%{identity}</strong>, ist noch nicht mit einem Dandelion-Konto verbunden. Wir erstellen jetzt ein neues Dandelion-Konto für Sie!
+      es: "Esa dirección de %{provider}, <strong>%{identity}</strong>, aún no está conectada a una cuenta de Dandelion. ¡Vamos a crearte una cuenta nueva de Dandelion!"
+      fr: "Cette adresse %{provider}, <strong>%{identity}</strong>, n'est pas encore associée à un compte Dandelion. Créons un nouveau compte Dandelion pour vous  !"
+      pt-PT: O endereço %{provider} <strong>%{identity}</strong> ainda não está ligado a uma conta Dandelion. Vamos criar uma nova conta Dandelion para si!
+      sv: Den %{provider}-adressen, <strong>%{identity}</strong>, är inte kopplad till något Dandelion-konto än. Vi skapar ett nytt Dandelion-konto åt dig!
+    not_connected_account_html:
+      en: That %{provider} account, <strong>%{identity}</strong>, isn't yet connected to a Dandelion account. Let's create a new Dandelion account for you!
+      de: Dieses %{provider}-Konto, <strong>%{identity}</strong>, ist noch nicht mit einem Dandelion-Konto verbunden. Wir erstellen jetzt ein neues Dandelion-Konto für Sie!
+      es: "Esa cuenta de %{provider}, <strong>%{identity}</strong>, aún no está conectada a una cuenta de Dandelion. ¡Vamos a crearte una cuenta nueva de Dandelion!"
+      fr: "Ce compte %{provider}, <strong>%{identity}</strong>, n'est pas encore associé à un compte Dandelion. Créons un nouveau compte Dandelion pour vous  !"
+      pt-PT: A conta %{provider} <strong>%{identity}</strong> ainda não está ligada a uma conta Dandelion. Vamos criar uma nova conta Dandelion para si!
+      sv: Det %{provider}-kontot, <strong>%{identity}</strong>, är inte kopplat till något Dandelion-konto än. Vi skapar ett nytt Dandelion-konto åt dig!
+    connect_account_code:
+      en: To connect an account, enter the code below, then connect it again.
+      de: Um ein Konto zu verbinden, geben Sie unten den Code ein und verbinden Sie es dann erneut.
+      es: "Para conectar una cuenta, introduce el código de abajo y vuelve a conectarla."
+      fr: "Pour connecter un compte, saisissez le code ci-dessous, puis connectez-le à nouveau."
+      pt-PT: Para ligar uma conta, introduza o código abaixo e ligue-a novamente.
+      sv: Ange koden nedan för att koppla ett konto och koppla det sedan igen.
+    connected:
+      en: Connected!
+      de: Verbunden!
+      es: "¡Conectado!"
+      fr: "Connecté  !"
+      pt-PT: Ligado!
+      sv: Kopplat!
+    error_connecting:
+      en: There was an error connecting the account
+      de: Beim Verbinden des Kontos ist ein Fehler aufgetreten
+      es: "Ha habido un error al conectar la cuenta"
+      fr: "Une erreur est survenue lors de la connexion du compte"
+      pt-PT: Ocorreu um erro ao ligar a conta
+      sv: Det blev ett fel när kontot skulle kopplas
+  carousels:
+    saved:
+      en: The carousel was saved.
+      de: Das Karussell wurde gespeichert.
+      es: "Se ha guardado el carrusel."
+      fr: "Le carrousel a été enregistré."
+      pt-PT: O carrossel foi guardado.
+      sv: Karusellen har sparats.
+  comments:
+    unsubscribe_question:
+      en: Stop emails to %{email} about replies to this post?
+      de: E-Mails an %{email} über Antworten auf diesen Beitrag beenden?
+      es: "¿Dejar de enviar correos a %{email} sobre las respuestas a esta publicación?"
+      fr: "Ne plus envoyer d'e-mails à %{email} concernant les réponses à ce message ?"
+      pt-PT: Deixar de enviar emails para %{email} sobre respostas a esta publicação?
+      sv: Sluta skicka mejl till %{email} om svar på det här inlägget?
+    unsubscribe_button:
+      en: Unsubscribe
+      de: Abmelden
+      es: "Darme de baja"
+      fr: "Se désabonner"
+      pt-PT: Cancelar subscrição
+      sv: Avprenumerera
+    unsubscribed:
+      en: You unsubscribed from the post
+      de: Sie haben sich von dem Beitrag abgemeldet
+      es: "Te has dado de baja de la publicación"
+      fr: "Vous vous êtes désabonné du message"
+      pt-PT: Cancelou a subscrição da publicação
+      sv: Du har avprenumererat från inlägget
+  daily:
+    title:
+      en: '%{name} Daily'
+      de: '%{name} Daily'
+      es: "%{name} Daily"
+      fr: "%{name} au quotidien"
+      pt-PT: "%{name} Daily"
+      sv: '%{name} Daily'
+  discount_codes:
+    saved:
+      en: The discount code was saved.
+      de: Der Rabattcode wurde gespeichert.
+      es: "Se ha guardado el código de descuento."
+      fr: "Le code de réduction a été enregistré."
+      pt-PT: O código de desconto foi guardado.
+      sv: Rabattkoden har sparats.
+  docs:
+    ask_title:
+      en: Ask DeepWiki
+      de: DeepWiki fragen
+      es: "Pregunta a DeepWiki"
+      fr: "Interroger DeepWiki"
+      pt-PT: Pergunte ao DeepWiki
+      sv: Fråga DeepWiki
+    integrations_name:
+      en: Zapier & MCP
+      de: Zapier & MCP
+      es: "Zapier y MCP"
+      fr: "Zapier & MCP"
+      pt-PT: Zapier & MCP
+      sv: Zapier & MCP
+    page_title:
+      en: '%{name} · Docs'
+      de: '%{name} · Dokumentation'
+      es: "%{name} · Documentación"
+      fr: "%{name} · Documentation"
+      pt-PT: "%{name} · Documentação"
+      sv: '%{name} · Dokumentation'
+  event_boosts:
+    line_item_name:
+      en: Event boost for %{name}
+      de: Hervorhebung der Veranstaltung %{name}
+      es: "Evento destacado de %{name}"
+      fr: "Mise en avant de l'événement %{name}"
+      pt-PT: Destaque do evento %{name}
+      sv: Lyft av evenemang för %{name}
+    line_item_description:
+      en: '%{hours}h at %{amount}/h, starting %{start_time}'
+      de: '%{hours} Std. zu %{amount}/Std., beginnend %{start_time}'
+      es: "%{hours} h a %{amount}/h, a partir del %{start_time}"
+      fr: "%{hours} h à %{amount}/h, à partir du %{start_time}"
+      pt-PT: "%{hours}h a %{amount}/h, a partir de %{start_time}"
+      sv: '%{hours} h à %{amount}/h, med start %{start_time}'
+    error_creating:
+      en: There was an error creating the boost.
+      de: Beim Erstellen der Hervorhebung ist ein Fehler aufgetreten.
+      es: "Ha habido un error al crear el destacado."
+      fr: "Une erreur est survenue lors de la création de la mise en avant."
+      pt-PT: Ocorreu um erro ao criar o destaque.
+      sv: Det blev ett fel när lyftet skulle skapas.
+  event_feedbacks:
+    intro_event:
+      en: Based on the feedback for this event, here are up to 5 possible areas for improvement
+      de: Auf Grundlage des Feedbacks zu dieser Veranstaltung sehen Sie hier bis zu 5 mögliche Verbesserungsbereiche
+      es: "Según las opiniones sobre este evento, estos son hasta 5 posibles aspectos que mejorar"
+      fr: "D'après les avis sur cet événement, voici jusqu'à 5 pistes d'amélioration possibles"
+      pt-PT: Com base no feedback sobre este evento, eis até 5 possíveis áreas a melhorar
+      sv: Utifrån feedbacken för det här evenemanget finns här upp till 5 möjliga förbättringsområden
+    intro_facilitator:
+      en: Based on feedback from the past year, here are up to 5 possible areas for improvement
+      de: Auf Grundlage des Feedbacks der letzten zwölf Monate sehen Sie hier bis zu 5 mögliche Verbesserungsbereiche
+      es: "Según las opiniones del último año, estos son hasta 5 posibles aspectos que mejorar"
+      fr: "D'après les avis de l'année écoulée, voici jusqu'à 5 pistes d'amélioration possibles"
+      pt-PT: Com base no feedback do último ano, eis até 5 possíveis áreas a melhorar
+      sv: Utifrån feedback från det senaste året finns här upp till 5 möjliga förbättringsområden
+    title_for_account:
+      en: Feedback on %{event} for %{account}
+      de: Feedback zu %{event} für %{account}
+      es: "Opiniones sobre %{event} para %{account}"
+      fr: "Avis sur %{event} pour %{account}"
+      pt-PT: Feedback sobre %{event} para %{account}
+      sv: Feedback på %{event} för %{account}
+    title:
+      en: Feedback on %{event}
+      de: Feedback zu %{event}
+      es: "Opiniones sobre %{event}"
+      fr: "Avis sur %{event}"
+      pt-PT: Feedback sobre %{event}
+      sv: Feedback på %{event}
+    thanks:
+      en: Thanks for your feedback!
+      de: Danke für Ihr Feedback!
+      es: "¡Gracias por tus opiniones!"
+      fr: "Merci pour votre avis  !"
+      pt-PT: Obrigado pelo seu feedback!
+      sv: Tack för din feedback!
+  events:
+    my_calendar_name:
+      en: My Dandelion events
+      de: Meine Dandelion-Veranstaltungen
+      es: "Mis eventos de Dandelion"
+      fr: "Mes événements Dandelion"
+      pt-PT: Os meus eventos Dandelion
+      sv: Mina Dandelion-evenemang
+    no_permission_create:
+      en: You don't have permission to create events for this organisation
+      de: Sie haben keine Berechtigung, Veranstaltungen für diese Organisation zu erstellen
+      es: "No tienes permiso para crear eventos en esta organización"
+      fr: "Vous n'avez pas la permission de créer des événements pour cette organisation"
+      pt-PT: Não tem permissão para criar eventos nesta organização
+      sv: Du har inte behörighet att skapa evenemang för den här organisationen
+    error_saving:
+      en: There was an error saving the event
+      de: Beim Speichern der Veranstaltung ist ein Fehler aufgetreten
+      es: "Ha habido un error al guardar el evento"
+      fr: "Une erreur est survenue lors de l'enregistrement de l'événement"
+      pt-PT: Ocorreu um erro ao guardar o evento
+      sv: Det blev ett fel när evenemanget skulle sparas
+    on_demand:
+      en: On-demand
+      de: On-Demand
+      es: "Bajo demanda"
+      fr: "À la demande"
+      pt-PT: A pedido
+      sv: On demand
+    unsubscribe_discussion_question:
+      en: Stop emails about the discussion of %{name}?
+      de: E-Mails über die Diskussion zu %{name} beenden?
+      es: "¿Dejar de recibir correos sobre el debate de %{name}?"
+      fr: "Ne plus envoyer d'e-mails sur la discussion de %{name} ?"
+      pt-PT: Deixar de enviar emails sobre a discussão de %{name}?
+      sv: Sluta skicka mejl om diskussionen om %{name}?
+    unsubscribe_button:
+      en: Unsubscribe
+      de: Abmelden
+      es: "Darme de baja"
+      fr: "Se désabonner"
+      pt-PT: Cancelar subscrição
+      sv: Avprenumerera
+    unsubscribe_this_discussion_question:
+      en: Stop emails about this discussion?
+      de: E-Mails über diese Diskussion beenden?
+      es: "¿Dejar de recibir correos sobre este debate?"
+      fr: "Ne plus envoyer d'e-mails sur cette discussion ?"
+      pt-PT: Deixar de enviar emails sobre esta discussão?
+      sv: Sluta skicka mejl om den här diskussionen?
+    unsubscribed_from_discussion_of:
+      en: You unsubscribed from the discussion of %{name}
+      de: Sie haben sich von der Diskussion zu %{name} abgemeldet
+      es: "Te has dado de baja del debate de %{name}"
+      fr: "Vous vous êtes désabonné de la discussion de %{name}"
+      pt-PT: Cancelou a subscrição da discussão de %{name}
+      sv: Du har avprenumererat från diskussionen om %{name}
+    unsubscribed_from_discussion:
+      en: You unsubscribed from the discussion
+      de: Sie haben sich von der Diskussion abgemeldet
+      es: "Te has dado de baja del debate"
+      fr: "Vous vous êtes désabonné de la discussion"
+      pt-PT: Cancelou a subscrição da discussão
+      sv: Du har avprenumererat från diskussionen
+  events_admin:
+    saved:
+      en: The event was saved.
+      de: Die Veranstaltung wurde gespeichert.
+      es: "Se ha guardado el evento."
+      fr: "L'événement a été enregistré."
+      pt-PT: O evento foi guardado.
+      sv: Evenemanget har sparats.
+    error_saving:
+      en: There was an error saving the event.
+      de: Beim Speichern der Veranstaltung ist ein Fehler aufgetreten.
+      es: "Ha habido un error al guardar el evento."
+      fr: "Une erreur est survenue lors de l'enregistrement de l'événement."
+      pt-PT: Ocorreu um erro ao guardar o evento.
+      sv: Det blev ett fel när evenemanget skulle sparas.
+    cancelled:
+      en: The event was cancelled.
+      de: Die Veranstaltung wurde abgesagt.
+      es: "Se ha cancelado el evento."
+      fr: "L'événement a été annulé."
+      pt-PT: O evento foi cancelado.
+      sv: Evenemanget har ställts in.
+    deleted:
+      en: The event was deleted.
+      de: Die Veranstaltung wurde gelöscht.
+      es: "Se ha eliminado el evento."
+      fr: "L'événement a été supprimé."
+      pt-PT: O evento foi eliminado.
+      sv: Evenemanget har tagits bort.
+    error_saving_cohost:
+      en: There was an error saving the cohost.
+      de: Beim Speichern des Mitgastgebers ist ein Fehler aufgetreten.
+      es: "Ha habido un error al guardar el coanfitrión."
+      fr: "Une erreur est survenue lors de l'enregistrement du co-hôte."
+      pt-PT: Ocorreu um erro ao guardar o coanfitrião.
+      sv: Det blev ett fel när medvärden skulle sparas.
+    feedback_email_resent:
+      en: The feedback email was resent.
+      de: Die Feedback-E-Mail wurde erneut gesendet.
+      es: "Se ha reenviado el correo de opiniones."
+      fr: "L'e-mail de demande d'avis a été renvoyé."
+      pt-PT: O email de feedback foi reenviado.
+      sv: Feedbackmejlet har skickats igen.
+    feedback_emails_sending:
+      en: Feedback emails are being sent to all eligible attendees.
+      de: Feedback-E-Mails werden an alle berechtigten Teilnehmenden gesendet.
+      es: "Se están enviando los correos de opiniones a todas las personas asistentes que cumplen los requisitos."
+      fr: "Les e-mails de demande d'avis sont en cours d'envoi à tous les participants concernés."
+      pt-PT: Os emails de feedback estão a ser enviados a todos os participantes elegíveis.
+      sv: Feedbackmejl skickas till alla berättigade deltagare.
+  app:
+    adjectives:
+      en:
+      - "soulful"
+      - "regenerative"
+      - "metamodern"
+      - "participatory"
+      - "conscious"
+      - "transformative"
+      - "holistic"
+      - "ethical"
+      de:
+      - "beseelte"
+      - "regenerative"
+      - "metamoderne"
+      - "partizipative"
+      - "bewusste"
+      - "transformative"
+      - "ganzheitliche"
+      - "ethische"
+      es:
+      - "con alma"
+      - "regenerativos"
+      - "metamodernos"
+      - "participativos"
+      - "conscientes"
+      - "transformadores"
+      - "holísticos"
+      - "éticos"
+      fr:
+      - "inspirants"
+      - "régénératifs"
+      - "métamodernes"
+      - "participatifs"
+      - "conscients"
+      - "transformateurs"
+      - "holistiques"
+      - "éthiques"
+      pt-PT:
+      - "com alma"
+      - "regenerativos"
+      - "metamodernos"
+      - "participativos"
+      - "conscientes"
+      - "transformadores"
+      - "holísticos"
+      - "éticos"
+      sv:
+      - "själfulla"
+      - "regenerativa"
+      - "metamoderna"
+      - "deltagande"
+      - "medvetna"
+      - "transformativa"
+      - "holistiska"
+      - "etiska"
+    og_desc:
+      en: Find and host %{adjectives} events and co-created gatherings
+      de: Finden und veranstalten Sie %{adjectives} Veranstaltungen und gemeinsam gestaltete Zusammenkünfte
+      es: Encuentra y organiza eventos %{adjectives} y encuentros cocreados
+      fr: Trouvez et organisez des événements %{adjectives} et des rassemblements co-créés
+      pt-PT: Encontre e organize eventos %{adjectives} e encontros cocriados
+      sv: Hitta och arrangera %{adjectives} evenemang och samskapade sammankomster
+    upload_images_only:
+      en: Only images can be uploaded
+      de: Es können nur Bilder hochgeladen werden
+      es: Solo se pueden subir imágenes
+      fr: Seules les images peuvent être importées
+      pt-PT: Só é possível carregar imagens
+      sv: Bara bilder kan laddas upp
+    upload_failed:
+      en: Upload failed
+      de: Hochladen fehlgeschlagen
+      es: Error al subir el archivo
+      fr: Échec de l'importation
+      pt-PT: Falha no carregamento
+      sv: Uppladdningen misslyckades
+    referral_claimed:
+      en: Your referral reward claim has been submitted, and we'll be in touch soon.
+      de: Ihre Anforderung der Empfehlungsprämie wurde eingereicht, wir melden uns in Kürze.
+      es: Hemos recibido tu solicitud de recompensa por recomendación y nos pondremos en contacto contigo pronto.
+      fr: Votre demande de récompense de parrainage a été envoyée, nous reviendrons vers vous très bientôt.
+      pt-PT: O seu pedido de recompensa por recomendação foi submetido e entraremos em contacto em breve.
+      sv: Din begäran om att få belöning för rekommendationen har skickats in, och vi hör av oss snart.
+    csv_too_big:
+      en: 'That CSV is over 5 MB: split it into smaller files'
+      de: 'Diese CSV-Datei ist größer als 5 MB: Teilen Sie sie in kleinere Dateien auf'
+      es: 'Ese CSV supera los 5 MB: divídelo en archivos más pequeños'
+      fr: "Ce CSV dépasse 5 Mo : découpez-le en fichiers plus petits"
+      pt-PT: "Esse CSV excede 5 MB: divida-o em ficheiros mais pequenos"
+      sv: 'Den CSV-filen är större än 5 MB: dela upp den i mindre filer'
+    features_title:
+      en: Features
+      de: Funktionen
+      es: Funciones
+      fr: Fonctionnalités
+      pt-PT: Funcionalidades
+      sv: Funktioner
+    luma_title:
+      en: Dandelion vs Luma
+      de: Dandelion im Vergleich zu Luma
+      es: Dandelion frente a Luma
+      fr: Dandelion vs Luma
+      pt-PT: Dandelion vs Luma
+      sv: Dandelion jämfört med Luma
+    luma_og_desc:
+      en: Here's why organisers are choosing a fee-free, co-op-run alternative with a transparent reputation system
+      de: Darum entscheiden sich Veranstaltende für eine gebührenfreie, genossenschaftlich betriebene Alternative mit einem transparenten Reputationssystem
+      es: Por qué las personas organizadoras eligen una alternativa sin comisiones, gestionada como cooperativa y con un sistema de reputación transparente
+      fr: Voici pourquoi les organisateurs choisissent une alternative sans frais, gérée en coopérative, avec un système de réputation transparent
+      pt-PT: Eis por que razão os organizadores estão a escolher uma alternativa sem taxas, gerida em cooperativa e com um sistema de reputação transparente
+      sv: Här är varför arrangörer väljer ett avgiftsfritt, kooperativt drivet alternativ med ett transparent system för rykte
+  gatherings:
+    create_error:
+      en: Some errors prevented the gathering from being created
+      de: Aufgrund von Fehlern konnte die Zusammenkunft nicht erstellt werden
+      es: Unos errores han impedido crear el encuentro
+      fr: Des erreurs ont empêché la création du rassemblement
+      pt-PT: Alguns erros impediram a criação do encontro
+      sv: Några fel gjorde att sammankomsten inte kunde skapas
+    saved:
+      en: The gathering was saved.
+      de: Die Zusammenkunft wurde gespeichert.
+      es: El encuentro se ha guardado.
+      fr: Le rassemblement a été enregistré.
+      pt-PT: O encontro foi guardado.
+      sv: Sammankomsten sparades.
+    save_error:
+      en: Some errors prevented the gathering from being saved
+      de: Aufgrund von Fehlern konnte die Zusammenkunft nicht gespeichert werden
+      es: Unos errores han impedido guardar el encuentro
+      fr: Des erreurs ont empêché l'enregistrement du rassemblement
+      pt-PT: Alguns erros impediram que o encontro fosse guardado
+      sv: Några fel gjorde att sammankomsten inte kunde sparas
+    deleted:
+      en: The gathering was deleted
+      de: Die Zusammenkunft wurde gelöscht
+      es: El encuentro se ha eliminado
+      fr: Le rassemblement a été supprimé
+      pt-PT: O encontro foi eliminado
+      sv: Sammankomsten togs bort
+    unsubscribe_confirm:
+      en: Stop emails from %{gathering} to %{email}?
+      de: E-Mails von %{gathering} an %{email} beenden?
+      es: ¿Dejar de enviar a %{email} los correos de %{gathering}?
+      fr: "Ne plus recevoir les e-mails de %{gathering} à l'adresse %{email} ?"
+      pt-PT: Deixar de enviar emails de %{gathering} para %{email}?
+      sv: Sluta skicka e-post från %{gathering} till %{email}?
+    unsubscribe_button:
+      en: Unsubscribe
+      de: Abbestellen
+      es: Darse de baja
+      fr: Se désabonner
+      pt-PT: Cancelar subscrição
+      sv: Avregistrera
+    unsubscribed:
+      en: '%{email} won''t receive emails from %{gathering}'
+      de: '%{email} erhält keine E-Mails mehr von %{gathering}'
+      es: '%{email} no recibirá correos de %{gathering}'
+      fr: "%{email} ne recevra plus d'e-mails de %{gathering}"
+      pt-PT: "%{email} deixará de receber emails de %{gathering}"
+      sv: '%{email} får inte längre e-post från %{gathering}'
+    choices_saved:
+      en: Your choices were saved
+      de: Ihre Auswahl wurde gespeichert
+      es: Tus elecciones se han guardado
+      fr: Vos choix ont été enregistrés
+      pt-PT: As suas escolhas foram guardadas
+      sv: Dina val sparades
+    copy_needs_other_gathering:
+      en: You need to be an admin of another gathering to copy into it.
+      de: Sie müssen Administrator einer anderen Zusammenkunft sein, um in sie zu kopieren.
+      es: Tienes que ser administrador de otro encuentro para copiar en él.
+      fr: Vous devez être administrateur d'un autre rassemblement pour y copier celui-ci.
+      pt-PT: Tem de ser administrador de outro encontro para copiar para esse encontro.
+      sv: Du måste vara administratör för en annan sammankomst för att kopiera till den.
+    copy_choose_gathering:
+      en: Please choose a gathering you're an admin of.
+      de: Bitte wählen Sie eine Zusammenkunft, deren Administrator Sie sind.
+      es: Elige un encuentro del que seas administrador.
+      fr: Veuillez choisir un rassemblement dont vous êtes administrateur.
+      pt-PT: Escolha um encontro de que seja administrador.
+      sv: Välj en sammankomst som du är administratör för.
+  icons:
+    invalid_date:
+      en: Invalid month or day format
+      de: Ungültiges Monats- oder Tagesformat
+      es: Formato de mes o día no válido
+      fr: Format de mois ou de jour invalide
+      pt-PT: Formato de mês ou dia inválido
+      sv: Ogiltigt format för månad eller dag
+  inventory:
+    item_save_error_html:
+      en: <strong>Oops.</strong> Some errors prevented the item from being saved.
+      de: <strong>Hoppla.</strong> Aufgrund von Fehlern konnte der Gegenstand nicht gespeichert werden.
+      es: <strong>Vaya.</strong> Unos errores han impedido guardar el artículo.
+      fr: "<strong>Oups.</strong> Des erreurs ont empêché l'enregistrement de l'article."
+      pt-PT: <strong>Ops.</strong> Alguns erros impediram que o item fosse guardado.
+      sv: <strong>Hoppsan.</strong> Några fel gjorde att föremålet inte kunde sparas.
+    inventory_item_save_error_html:
+      en: <strong>Oops.</strong> Some errors prevented the inventory item from being saved.
+      de: <strong>Hoppla.</strong> Aufgrund von Fehlern konnte der Inventargegenstand nicht gespeichert werden.
+      es: <strong>Vaya.</strong> Unos errores han impedido guardar el artículo del inventario.
+      fr: "<strong>Oups.</strong> Des erreurs ont empêché l'enregistrement de l'article d'inventaire."
+      pt-PT: <strong>Ops.</strong> Alguns erros impediram que o item de inventário fosse guardado.
+      sv: <strong>Hoppsan.</strong> Några fel gjorde att inventarieföremålet inte kunde sparas.
+  library:
+    books_title:
+      en: Books
+      de: Bücher
+      es: Libros
+      fr: Livres
+      pt-PT: Livros
+      sv: Böcker
+    films_title:
+      en: Films
+      de: Filme
+      es: Películas
+      fr: Films
+      pt-PT: Filmes
+      sv: Filmer
+  local_groups:
+    unsubscribe_confirm:
+      en: Are you sure you want to unsubscribe %{email} from %{organisation}'s local group %{local_group}?
+      de: Sind Sie sicher, dass Sie %{email} von der Lokalgruppe %{local_group} von %{organisation} abmelden möchten?
+      es: ¿Seguro que quieres dar de baja a %{email} del grupo local %{local_group} de %{organisation}?
+      fr: "Voulez-vous vraiment désabonner %{email} du groupe local %{local_group} de %{organisation} ?"
+      pt-PT: Tem a certeza de que quer cancelar a subscrição de %{email} no grupo local %{local_group} de %{organisation}?
+      sv: Är du säker på att du vill avregistrera %{email} från %{organisation}s lokalgrupp %{local_group}?
+    unsubscribe_button:
+      en: Yes, unsubscribe
+      de: Ja, abmelden
+      es: Sí, darme de baja
+      fr: Oui, me désabonner
+      pt-PT: Sim, cancelar subscrição
+      sv: Ja, avregistrera
+  mapplications:
+    og_desc:
+      en: '%{gathering} is being co-created on Dandelion'
+      de: '%{gathering} wird gemeinsam auf Dandelion gestaltet'
+      es: '%{gathering} se está cocreando en Dandelion'
+      fr: "%{gathering} est en cours de co-création sur Dandelion"
+      pt-PT: "%{gathering} está a ser cocriado no Dandelion"
+      sv: '%{gathering} samskapas på Dandelion'
+    account_save_error_html:
+      en: <strong>Oops.</strong> Some errors prevented the account from being saved.
+      de: <strong>Hoppla.</strong> Aufgrund von Fehlern konnte das Konto nicht gespeichert werden.
+      es: <strong>Vaya.</strong> Unos errores han impedido guardar la cuenta.
+      fr: "<strong>Oups.</strong> Des erreurs ont empêché l'enregistrement du compte."
+      pt-PT: <strong>Ops.</strong> Alguns erros impediram que a conta fosse guardada.
+      sv: <strong>Hoppsan.</strong> Några fel gjorde att kontot inte kunde sparas.
+    already_member:
+      en: You're already part of that gathering
+      de: Sie sind bereits Teil dieser Zusammenkunft
+      es: Ya formas parte de ese encuentro
+      fr: Vous faites déjà partie de ce rassemblement
+      pt-PT: Já faz parte desse encontro
+      sv: Du är redan med i den sammankomsten
+    already_applied:
+      en: You've already applied to that gathering
+      de: Sie haben sich bereits für diese Zusammenkunft beworben
+      es: Ya has enviado una solicitud a ese encuentro
+      fr: Vous avez déjà postulé à ce rassemblement
+      pt-PT: Já se candidatou a esse encontro
+      sv: Du har redan ansökt till den sammankomsten
+    save_error:
+      en: There was a problem saving the application
+      de: Beim Speichern der Bewerbung ist ein Problem aufgetreten
+      es: Ha habido un problema al guardar la solicitud
+      fr: Un problème est survenu lors de l'enregistrement de la candidature
+      pt-PT: Ocorreu um problema ao guardar a candidatura
+      sv: Det gick inte att spara ansökan
+  members:
+    og_desc:
+      en: '%{gathering} is being co-created on Dandelion'
+      de: '%{gathering} wird gemeinsam auf Dandelion gestaltet'
+      es: '%{gathering} se está cocreando en Dandelion'
+      fr: "%{gathering} est en cours de co-création sur Dandelion"
+      pt-PT: "%{gathering} está a ser cocriado no Dandelion"
+      sv: '%{gathering} samskapas på Dandelion'
+    sign_in:
+      en: Sign in to continue
+      de: Melden Sie sich an, um fortzufahren
+      es: Inicia sesión para continuar
+      fr: Connectez-vous pour continuer
+      pt-PT: Inicie sessão para continuar
+      sv: Logga in för att fortsätta
+    account_save_error_html:
+      en: <strong>Oops.</strong> Some errors prevented the account from being saved.
+      de: <strong>Hoppla.</strong> Aufgrund von Fehlern konnte das Konto nicht gespeichert werden.
+      es: <strong>Vaya.</strong> Unos errores han impedido guardar la cuenta.
+      fr: "<strong>Oups.</strong> Des erreurs ont empêché l'enregistrement du compte."
+      pt-PT: <strong>Ops.</strong> Alguns erros impediram que a conta fosse guardada.
+      sv: <strong>Hoppsan.</strong> Några fel gjorde att kontot inte kunde sparas.
+    already_member:
+      en: You're already part of that gathering
+      de: Sie sind bereits Teil dieser Zusammenkunft
+      es: Ya formas parte de ese encuentro
+      fr: Vous faites déjà partie de ce rassemblement
+      pt-PT: Já faz parte desse encontro
+      sv: Du är redan med i den sammankomsten
+    only_admin:
+      en: 'You''re the only admin of %{gathering}: make someone else an admin before you leave'
+      de: 'Sie sind der einzige Administrator von %{gathering}: Machen Sie jemand anderen zum Administrator, bevor Sie gehen'
+      es: 'Eres el único administrador de %{gathering}: nombra administrador a otra persona antes de irte'
+      fr: "Vous êtes le seul administrateur de %{gathering} : nommez un autre administrateur avant de partir"
+      pt-PT: "É o único administrador de %{gathering}: nomeie outro administrador antes de sair"
+      sv: "Du är den enda administratören för %{gathering}: gör någon annan till administratör innan du lämnar"
+    left:
+      en: You left %{gathering}
+      de: Sie haben %{gathering} verlassen
+      es: Has salido de %{gathering}
+      fr: Vous avez quitté %{gathering}
+      pt-PT: Saiu de %{gathering}
+      sv: Du lämnade %{gathering}
+    out_of_invitations:
+      en: You have run out of invitations
+      de: Sie haben keine Einladungen mehr
+      es: Te has quedado sin invitaciones
+      fr: Vous n'avez plus d'invitations
+      pt-PT: Esgotou os seus convites
+      sv: Du har inga inbjudningar kvar
+    already_a_member:
+      en: That person is already a member of the gathering
+      de: Diese Person ist bereits Mitglied der Zusammenkunft
+      es: Esa persona ya es miembro del encuentro
+      fr: Cette personne est déjà membre du rassemblement
+      pt-PT: Essa pessoa já é membro do encontro
+      sv: Den personen är redan medlem i sammankomsten
+    needs_another_admin_unadmin:
+      en: The gathering needs another admin before its only admin can be unadmined
+      de: Die Zusammenkunft braucht einen weiteren Administrator, bevor ihrem einzigen Administrator die Rechte entzogen werden können
+      es: El encuentro necesita otro administrador antes de poder quitar el rol al único administrador
+      fr: Le rassemblement a besoin d'un autre administrateur avant que son seul administrateur puisse être retiré de ce rôle
+      pt-PT: O encontro precisa de outro administrador antes de o seu único administrador deixar de o ser
+      sv: Sammankomsten behöver en annan administratör innan dess enda administratör kan fråntas rollen
+    needs_another_admin_remove:
+      en: The gathering needs another admin before its only admin can be removed
+      de: Die Zusammenkunft braucht einen weiteren Administrator, bevor ihr einziger Administrator entfernt werden kann
+      es: El encuentro necesita otro administrador antes de poder eliminar al único administrador
+      fr: Le rassemblement a besoin d'un autre administrateur avant que son seul administrateur puisse être retiré
+      pt-PT: O encontro precisa de outro administrador antes de o seu único administrador poder ser removido
+      sv: Sammankomsten behöver en annan administratör innan dess enda administratör kan tas bort
+  messages:
+    cant_message_yourself:
+      en: You can't message yourself
+      de: Sie können sich nicht selbst eine Nachricht senden
+      es: No puedes enviarte mensajes a ti mismo
+      fr: Vous ne pouvez pas vous envoyer de message
+      pt-PT: Não pode enviar mensagens a si próprio
+      sv: Du kan inte skicka meddelanden till dig själv
+  options:
+    option_save_error_html:
+      en: <strong>Oops.</strong> Some errors prevented the option from being saved.
+      de: <strong>Hoppla.</strong> Aufgrund von Fehlern konnte die Option nicht gespeichert werden.
+      es: <strong>Vaya.</strong> Unos errores han impedido guardar la opción.
+      fr: "<strong>Oups.</strong> Des erreurs ont empêché l'enregistrement de l'option."
+      pt-PT: <strong>Ops.</strong> Alguns erros impediram que a opção fosse guardada.
+      sv: <strong>Hoppsan.</strong> Några fel gjorde att alternativet inte kunde sparas.
+    optionship_save_error_html:
+      en: <strong>Oops.</strong> Some errors prevented the optionship from being saved.
+      de: <strong>Hoppla.</strong> Aufgrund von Fehlern konnte die Optionszuordnung nicht gespeichert werden.
+      es: <strong>Vaya.</strong> Unos errores han impedido guardar la optionship.
+      fr: "<strong>Oups.</strong> Des erreurs ont empêché l'enregistrement du choix de l'option."
+      pt-PT: <strong>Ops.</strong> Alguns erros impediram que a associação à opção fosse guardada.
+      sv: <strong>Hoppsan.</strong> Några fel gjorde att alternativkopplingen inte kunde sparas.
+  orders:
+    confirmation_title:
+      en: Order confirmation for %{event}
+      de: Bestellbestätigung für %{event}
+      es: Confirmación del pedido para %{event}
+      fr: Confirmation de commande pour %{event}
+      pt-PT: Confirmação da encomenda para %{event}
+      sv: Beställningsbekräftelse för %{event}
+    resale_pending:
+      en: Someone is buying this ticket's place, so it can't come off resale
+      de: Jemand kauft den Platz dieses Tickets, daher kann es nicht vom Wiederverkauf genommen werden
+      es: Alguien está comprando el lugar de esta entrada, así que no se puede retirar de la reventa
+      fr: Quelqu'un est en train d'acheter la place de ce billet, il ne peut donc pas être retiré de la revente
+      pt-PT: Alguém está a comprar o lugar deste bilhete, pelo que não pode ser retirado da revenda
+      sv: Någon håller på att köpa den här biljettens plats, så den kan inte tas bort från vidareförsäljning
+  orders_admin:
+    tickets_resent:
+      en: The tickets for the order were resent.
+      de: Die Tickets der Bestellung wurden erneut gesendet.
+      es: Se han reenviado las entradas del pedido.
+      fr: Les billets de la commande ont été renvoyés.
+      pt-PT: Os bilhetes da encomenda foram reenviados.
+      sv: Beställningens biljetter skickades igen.
+    order_buyer_deleted:
+      en: The order's buyer has deleted their account, so there's no one to send the tickets to.
+      de: Die Person, die die Bestellung aufgegeben hat, hat ihr Konto gelöscht, daher gibt es niemanden, an den die Tickets gesendet werden könnten.
+      es: Quien hizo el pedido ha eliminado su cuenta, así que no hay a quién enviar las entradas.
+      fr: L'acheteur de la commande a supprimé son compte, il n'y a donc personne à qui envoyer les billets.
+      pt-PT: O comprador da encomenda eliminou a sua conta, pelo que não há ninguém a quem enviar os bilhetes.
+      sv: Beställningens köpare har tagit bort sitt konto, så det finns ingen att skicka biljetterna till.
+    transferred:
+      en: The order was transferred.
+      de: Die Bestellung wurde übertragen.
+      es: El pedido se ha transferido.
+      fr: La commande a été transférée.
+      pt-PT: A encomenda foi transferida.
+      sv: Beställningen överfördes.
+    ticket_resent:
+      en: The ticket was resent.
+      de: Das Ticket wurde erneut gesendet.
+      es: Se ha reenviado la entrada.
+      fr: Le billet a été renvoyé.
+      pt-PT: O bilhete foi reenviado.
+      sv: Biljetten skickades igen.
+    ticket_buyer_deleted:
+      en: The ticket's buyer has deleted their account, so there's no one to send the ticket to.
+      de: Die Person, die das Ticket gekauft hat, hat ihr Konto gelöscht, daher gibt es niemanden, an den das Ticket gesendet werden könnte.
+      es: Quien compró la entrada ha eliminado su cuenta, así que no hay a quién enviarla.
+      fr: L'acheteur du billet a supprimé son compte, il n'y a donc personne à qui envoyer le billet.
+      pt-PT: O comprador do bilhete eliminou a sua conta, pelo que não há ninguém a quem enviar o bilhete.
+      sv: Biljettens köpare har tagit bort sitt konto, så det finns ingen att skicka biljetten till.
+    ticket_updated:
+      en: The ticket was updated.
+      de: Das Ticket wurde aktualisiert.
+      es: La entrada se ha actualizado.
+      fr: Le billet a été mis à jour.
+      pt-PT: O bilhete foi atualizado.
+      sv: Biljetten uppdaterades.
+    ticket_update_error:
+      en: There was an error updating the ticket.
+      de: Beim Aktualisieren des Tickets ist ein Fehler aufgetreten.
+      es: Se ha producido un error al actualizar la entrada.
+      fr: Une erreur s'est produite lors de la mise à jour du billet.
+      pt-PT: Ocorreu um erro ao atualizar o bilhete.
+      sv: Det gick inte att uppdatera biljetten.
+    change_ticket_title:
+      en: Change name or email
+      de: Name oder E-Mail ändern
+      es: Cambiar nombre o correo electrónico
+      fr: Modifier le nom ou l'e-mail
+      pt-PT: Alterar nome ou email
+      sv: Ändra namn eller e-post
+  organisations:
+    save_error:
+      en: There was an error saving the organisation.
+      de: Beim Speichern der Organisation ist ein Fehler aufgetreten.
+      es: Se ha producido un error al guardar la organización.
+      fr: Une erreur s'est produite lors de l'enregistrement de l'organisation.
+      pt-PT: Ocorreu um erro ao guardar a organização.
+      sv: Det gick inte att spara organisationen.
+    featured:
+      en: Featured
+      de: Hervorgehoben
+      es: Destacada
+      fr: À la une
+      pt-PT: Em destaque
+      sv: Utvald
+    unsubscribe_confirm:
+      en: Are you sure you want to unsubscribe %{email} from %{organisation}?
+      de: Sind Sie sicher, dass Sie %{email} von %{organisation} abmelden möchten?
+      es: ¿Seguro que quieres dar de baja a %{email} de %{organisation}?
+      fr: Voulez-vous vraiment désabonner %{email} de %{organisation} ?
+      pt-PT: Tem a certeza de que quer cancelar a subscrição de %{email} em %{organisation}?
+      sv: Är du säker på att du vill avregistrera %{email} från %{organisation}?
+    unsubscribe_button:
+      en: Yes, unsubscribe
+      de: Ja, abmelden
+      es: Sí, darme de baja
+      fr: Oui, me désabonner
+      pt-PT: Sim, cancelar subscrição
+      sv: Ja, avregistrera
+    unsubscribed:
+      en: '%{email} was unsubscribed from %{organisation}.'
+      de: '%{email} wurde von %{organisation} abgemeldet.'
+      es: '%{email} se ha dado de baja de %{organisation}.'
+      fr: "%{email} a été désabonné de %{organisation}."
+      pt-PT: "A subscrição de %{email} em %{organisation} foi cancelada."
+      sv: '%{email} avregistrerades från %{organisation}.'
+  organisations_admin:
+    saved:
+      en: The organisation was saved.
+      de: Die Organisation wurde gespeichert.
+      es: La organización se ha guardado.
+      fr: L'organisation a été enregistrée.
+      pt-PT: A organização foi guardada.
+      sv: Organisationen sparades.
+    save_error:
+      en: There was an error saving the organisation.
+      de: Beim Speichern der Organisation ist ein Fehler aufgetreten.
+      es: Se ha producido un error al guardar la organización.
+      fr: Une erreur s'est produite lors de l'enregistrement de l'organisation.
+      pt-PT: Ocorreu um erro ao guardar a organização.
+      sv: Det gick inte att spara organisationen.
+    deleted:
+      en: The organisation was deleted
+      de: Die Organisation wurde gelöscht
+      es: La organización se ha eliminado
+      fr: L'organisation a été supprimée
+      pt-PT: A organização foi eliminada
+      sv: Organisationen togs bort
+    name_mismatch:
+      en: The name you typed didn't match the organisation name
+      de: Der eingegebene Name stimmte nicht mit dem Namen der Organisation überein
+      es: El nombre que has escrito no coincide con el de la organización
+      fr: Le nom saisi ne correspond pas au nom de l'organisation
+      pt-PT: O nome que introduziu não corresponde ao nome da organização
+      sv: Namnet du skrev stämde inte med organisationens namn
+    settings_saved:
+      en: Your settings were saved.
+      de: Ihre Einstellungen wurden gespeichert.
+      es: Tus ajustes se han guardado.
+      fr: Vos paramètres ont été enregistrés.
+      pt-PT: As suas definições foram guardadas.
+      sv: Dina inställningar sparades.
+    settings_error:
+      en: There was an error saving your settings.
+      de: Beim Speichern Ihrer Einstellungen ist ein Fehler aufgetreten.
+      es: Se ha producido un error al guardar tus ajustes.
+      fr: Une erreur s'est produite lors de l'enregistrement de vos paramètres.
+      pt-PT: Ocorreu um erro ao guardar as suas definições.
+      sv: Det gick inte att spara dina inställningar.
+    ical_feeds_saved:
+      en: Your iCal feeds were saved and will sync in the background.
+      de: Ihre iCal-Feeds wurden gespeichert und werden im Hintergrund synchronisiert.
+      es: Tus feeds de iCal se han guardado y se sincronizarán en segundo plano.
+      fr: Vos flux iCal ont été enregistrés et seront synchronisés en arrière-plan.
+      pt-PT: Os seus feeds iCal foram guardados e serão sincronizados em segundo plano.
+      sv: Dina iCal-flöden sparades och synkroniseras i bakgrunden.
+    ical_settings_saved:
+      en: Your iCal feed settings were saved.
+      de: Die Einstellungen Ihres iCal-Feeds wurden gespeichert.
+      es: Los ajustes de tu feed de iCal se han guardado.
+      fr: Les paramètres de vos flux iCal ont été enregistrés.
+      pt-PT: As definições do seu feed iCal foram guardadas.
+      sv: Inställningarna för ditt iCal-flöde sparades.
+    already_following:
+      en: That person is already following the organisation
+      de: Diese Person folgt der Organisation bereits
+      es: Esa persona ya sigue a la organización
+      fr: Cette personne suit déjà l'organisation
+      pt-PT: Essa pessoa já segue a organização
+      sv: Den personen följer redan organisationen
+    tier_error:
+      en: There was an error saving the tier.
+      de: Beim Speichern der Stufe ist ein Fehler aufgetreten.
+      es: Se ha producido un error al guardar el nivel.
+      fr: Une erreur s'est produite lors de l'enregistrement du palier.
+      pt-PT: Ocorreu um erro ao guardar o nível.
+      sv: Det gick inte att spara nivån.
+    csv_coming:
+      en: You will receive the CSV via email shortly.
+      de: Sie erhalten die CSV-Datei in Kürze per E-Mail.
+      es: Recibirás el CSV por correo electrónico en breve.
+      fr: Vous recevrez bientôt le CSV par e-mail.
+      pt-PT: Receberá o CSV por email dentro de instantes.
+      sv: Du får CSV-filen via e-post inom kort.
+    followers_importing:
+      en: The followers will be added shortly. Refresh the page to check progress.
+      de: Die Follower werden in Kürze hinzugefügt. Laden Sie die Seite neu, um den Fortschritt zu prüfen.
+      es: Los seguidores se añadirán en breve. Actualiza la página para ver el progreso.
+      fr: Les abonnés seront ajoutés sous peu. Actualisez la page pour suivre la progression.
+      pt-PT: Os seguidores serão adicionados em breve. Atualize a página para ver o progresso.
+      sv: Följarna läggs till inom kort. Ladda om sidan för att se hur det går.
+    feedback_summary_once_per_day:
+      en: Feedback summary can only be refreshed once per day
+      de: Die Feedback-Zusammenfassung kann nur einmal pro Tag aktualisiert werden
+      es: El resumen de opiniones solo se puede actualizar una vez al día
+      fr: Le résumé des avis ne peut être actualisé qu'une fois par jour
+      pt-PT: O resumo do feedback só pode ser atualizado uma vez por dia
+      sv: Feedbacksammanfattningen kan bara uppdateras en gång per dag
+    feedback_summary_removed:
+      en: Feedback summary removed.
+      de: Feedback-Zusammenfassung entfernt.
+      es: Resumen de opiniones eliminado.
+      fr: Résumé des avis supprimé.
+      pt-PT: Resumo do feedback removido.
+      sv: Feedbacksammanfattningen togs bort.
+  organisations_atproto:
+    connected:
+      en: Connected to Bluesky/ATProto!
+      de: Mit Bluesky/ATProto verbunden!
+      es: ¡Conectado a Bluesky/ATProto!
+      fr: Connecté à Bluesky/ATProto !
+      pt-PT: Ligado ao Bluesky/ATProto!
+      sv: Ansluten till Bluesky/ATProto!
+    invalid_credentials:
+      en: Invalid Bluesky/ATProto credentials. Please check your handle and app password.
+      de: Ungültige Bluesky/ATProto-Zugangsdaten. Bitte überprüfen Sie Ihr Handle und Ihr App-Passwort.
+      es: Credenciales de Bluesky/ATProto no válidas. Comprueba tu identificador y la contraseña de aplicación.
+      fr: Identifiants Bluesky/ATProto invalides. Veuillez vérifier votre identifiant et votre mot de passe d'application.
+      pt-PT: Credenciais do Bluesky/ATProto inválidas. Verifique o seu identificador e a palavra-passe da aplicação.
+      sv: Ogiltiga inloggningsuppgifter för Bluesky/ATProto. Kontrollera ditt användarnamn och ditt applösenord.
+    disconnected:
+      en: Disconnected from Bluesky/ATProto
+      de: Von Bluesky/ATProto getrennt
+      es: Desconectado de Bluesky/ATProto
+      fr: Déconnecté de Bluesky/ATProto
+      pt-PT: Desligado do Bluesky/ATProto
+      sv: Frånkopplad från Bluesky/ATProto
+  organisations_pay:
+    contribution_description:
+      en: Contribution to Dandelion
+      de: Beitrag zu Dandelion
+      es: Contribución a Dandelion
+      fr: Contribution à Dandelion
+      pt-PT: Contribuição para o Dandelion
+      sv: Bidrag till Dandelion
+  organisations_stripe_connect:
+    security_check_failed:
+      en: Stripe connection failed security check. Please try again.
+      de: Die Stripe-Verbindung hat die Sicherheitsprüfung nicht bestanden. Bitte versuchen Sie es erneut.
+      es: La conexión con Stripe no ha superado la comprobación de seguridad. Inténtalo de nuevo.
+      fr: La connexion à Stripe a échoué lors du contrôle de sécurité. Veuillez réessayer.
+      pt-PT: A ligação ao Stripe falhou a verificação de segurança. Tente novamente.
+      sv: Stripe-anslutningen klarade inte säkerhetskontrollen. Försök igen.
+    cancelled:
+      en: Stripe connection was cancelled
+      de: Die Stripe-Verbindung wurde abgebrochen
+      es: Se ha cancelado la conexión con Stripe
+      fr: La connexion à Stripe a été annulée
+      pt-PT: A ligação ao Stripe foi cancelada
+      sv: Stripe-anslutningen avbröts
+    connected:
+      en: Connected!
+      de: Verbunden!
+      es: ¡Conectado!
+      fr: Connecté !
+      pt-PT: Ligado!
+      sv: Ansluten!
+    organisation_error:
+      en: There was an error connecting your organisation
+      de: Beim Verbinden Ihrer Organisation ist ein Fehler aufgetreten
+      es: Se ha producido un error al conectar tu organización
+      fr: Une erreur s'est produite lors de la connexion de votre organisation
+      pt-PT: Ocorreu um erro ao ligar a sua organização
+      sv: Det gick inte att ansluta din organisation
+    connected_to:
+      en: Connected to %{organisation}!
+      de: Mit %{organisation} verbunden!
+      es: ¡Conectado a %{organisation}!
+      fr: "Connecté à %{organisation} !"
+      pt-PT: Ligado a %{organisation}!
+      sv: Ansluten till %{organisation}!
+    account_error:
+      en: There was an error connecting your account
+      de: Beim Verbinden Ihres Kontos ist ein Fehler aufgetreten
+      es: Se ha producido un error al conectar tu cuenta
+      fr: Une erreur s'est produite lors de la connexion de votre compte
+      pt-PT: Ocorreu um erro ao ligar a sua conta
+      sv: Det gick inte att ansluta ditt konto
+  pmails:
+    saved:
+      en: The mail was saved. Preview and send using the buttons below.
+      de: Der Newsletter wurde gespeichert. Sehen Sie sich die Vorschau an und senden Sie ihn mit den Buttons unten.
+      es: La newsletter se ha guardado. Previsualízala y envíala con los botones de abajo.
+      fr: La newsletter a été enregistrée. Prévisualisez-la et envoyez-la avec les boutons ci-dessous.
+      pt-PT: A newsletter foi guardada. Pré-visualize e envie com os botões abaixo.
+      sv: Nyhetsbrevet sparades. Förhandsgranska och skicka med knapparna nedan.
+    duplicated:
+      en: The mail was duplicated.
+      de: Der Newsletter wurde dupliziert.
+      es: La newsletter se ha duplicado.
+      fr: La newsletter a été dupliquée.
+      pt-PT: A newsletter foi duplicada.
+      sv: Nyhetsbrevet duplicerades.
+    test_sent:
+      en: Test sent.
+      de: Test gesendet.
+      es: Prueba enviada.
+      fr: Test envoyé.
+      pt-PT: Teste enviado.
+      sv: Testet skickades.
+    already_sent:
+      en: This mail has already been sent.
+      de: Dieser Newsletter wurde bereits gesendet.
+      es: Esta newsletter ya se ha enviado.
+      fr: Cette newsletter a déjà été envoyée.
+      pt-PT: Esta newsletter já foi enviada.
+      sv: Det här nyhetsbrevet har redan skickats.
+    sent:
+      en: Sent!
+      de: Gesendet!
+      es: ¡Enviada!
+      fr: Envoyée !
+      pt-PT: Enviada!
+      sv: Skickat!
+    scheduled:
+      en: Scheduled!
+      de: Geplant!
+      es: ¡Programada!
+      fr: Programmée !
+      pt-PT: Agendada!
+      sv: Schemalagt!
+    choose_send_time:
+      en: Please choose a date and time to send later.
+      de: Bitte wählen Sie ein Datum und eine Uhrzeit für den späteren Versand.
+      es: Elige una fecha y una hora para enviarla más tarde.
+      fr: Veuillez choisir une date et une heure d'envoi différé.
+      pt-PT: Escolha uma data e hora para enviar mais tarde.
+      sv: Välj ett datum och en tid för att skicka senare.
+  pmails_public:
+    there:
+      en: there
+      de: zusammen
+      es: a ti
+      fr: à vous
+      pt-PT: participante
+      sv: du
+    view_your_profile:
+      en: View your profile
+      de: Ihr Profil ansehen
+      es: Ver tu perfil
+      fr: Voir votre profil
+      pt-PT: Ver o seu perfil
+      sv: Visa din profil
+  private_sessions:
+    index_title:
+      en: Private sessions
+      de: Einzelsitzungen
+      es: Sesiones privadas
+      fr: Séances privées
+      pt-PT: Sessões privadas
+      sv: Privata sessioner
+    offer_title:
+      en: Offer a private session
+      de: Eine Einzelsitzung anbieten
+      es: Ofrecer una sesión privada
+      fr: Proposer une séance privée
+      pt-PT: Oferecer uma sessão privada
+      sv: Erbjud en privat session
+    created:
+      en: The private session was created.
+      de: Die Einzelsitzung wurde erstellt.
+      es: La sesión privada se ha creado.
+      fr: La séance privée a été créée.
+      pt-PT: A sessão privada foi criada.
+      sv: Den privata sessionen skapades.
+    save_error:
+      en: There was an error saving the private session
+      de: Beim Speichern der Einzelsitzung ist ein Fehler aufgetreten
+      es: Se ha producido un error al guardar la sesión privada
+      fr: Une erreur s'est produite lors de l'enregistrement de la séance privée
+      pt-PT: Ocorreu um erro ao guardar a sessão privada
+      sv: Det gick inte att spara den privata sessionen
+    edit_title:
+      en: Edit %{title}
+      de: '%{title} bearbeiten'
+      es: Editar %{title}
+      fr: Modifier %{title}
+      pt-PT: Editar %{title}
+      sv: Redigera %{title}
+    edit_modal_title:
+      en: Edit private session
+      de: Einzelsitzung bearbeiten
+      es: Editar sesión privada
+      fr: Modifier la séance privée
+      pt-PT: Editar sessão privada
+      sv: Redigera privat session
+    saved:
+      en: The private session was saved.
+      de: Die Einzelsitzung wurde gespeichert.
+      es: La sesión privada se ha guardado.
+      fr: La séance privée a été enregistrée.
+      pt-PT: A sessão privada foi guardada.
+      sv: Den privata sessionen sparades.
+    sign_in_to_vouch:
+      en: Sign up or sign in to vouch for this session
+      de: Registrieren Sie sich oder melden Sie sich an, um für diese Sitzung zu bürgen
+      es: Regístrate o inicia sesión para recomendar esta sesión
+      fr: Inscrivez-vous ou connectez-vous pour recommander cette séance
+      pt-PT: Registe-se ou inicie sessão para recomendar esta sessão
+      sv: Registrera dig eller logga in för att gå i god för den här sessionen
+    vouched:
+      en: Thanks for vouching.
+      de: Danke für Ihre Bürgschaft.
+      es: Gracias por recomendarla.
+      fr: Merci pour votre recommandation.
+      pt-PT: Obrigado pela sua recomendação.
+      sv: Tack för att du gick i god.
+    testimonial_saved:
+      en: Your testimonial was saved.
+      de: Ihre Empfehlung wurde gespeichert.
+      es: Tu testimonio se ha guardado.
+      fr: Votre témoignage a été enregistré.
+      pt-PT: O seu testemunho foi guardado.
+      sv: Ditt omdöme sparades.
+    vouch_error:
+      en: 'Your vouch couldn''t be saved: %{errors}'
+      de: 'Ihre Bürgschaft konnte nicht gespeichert werden: %{errors}'
+      es: 'No se ha podido guardar tu recomendación: %{errors}'
+      fr: "Votre recommandation n'a pas pu être enregistrée : %{errors}"
+      pt-PT: "Não foi possível guardar a sua recomendação: %{errors}"
+      sv: 'Det gick inte att spara att du gick i god: %{errors}'
+    vouch_removed:
+      en: Your vouch was removed.
+      de: Ihre Bürgschaft wurde entfernt.
+      es: Se ha retirado tu recomendación.
+      fr: Votre recommandation a été retirée.
+      pt-PT: A sua recomendação foi removida.
+      sv: Att du gick i god togs bort.
+    deleted:
+      en: The private session was deleted.
+      de: Die Einzelsitzung wurde gelöscht.
+      es: La sesión privada se ha eliminado.
+      fr: La séance privée a été supprimée.
+      pt-PT: A sessão privada foi eliminada.
+      sv: Den privata sessionen togs bort.
+  rotas:
+    rota_save_error_html:
+      en: <strong>Oops.</strong> Some errors prevented the rota from being saved.
+      de: <strong>Hoppla.</strong> Aufgrund von Fehlern konnte der Dienstplan nicht gespeichert werden.
+      es: <strong>Vaya.</strong> Unos errores han impedido guardar el cuadrante.
+      fr: "<strong>Oups.</strong> Des erreurs ont empêché l'enregistrement du planning."
+      pt-PT: <strong>Ops.</strong> Alguns erros impediram que a escala fosse guardada.
+      sv: <strong>Hoppsan.</strong> Några fel gjorde att schemat inte kunde sparas.
+    slot_save_error_html:
+      en: <strong>Oops.</strong> Some errors prevented the slot from being saved.
+      de: <strong>Hoppla.</strong> Aufgrund von Fehlern konnte der Slot nicht gespeichert werden.
+      es: <strong>Vaya.</strong> Unos errores han impedido guardar la franja.
+      fr: "<strong>Oups.</strong> Des erreurs ont empêché l'enregistrement du créneau."
+      pt-PT: <strong>Ops.</strong> Alguns erros impediram que o horário fosse guardado.
+      sv: <strong>Hoppsan.</strong> Några fel gjorde att tidsluckan inte kunde sparas.
+    shift_save_error:
+      en: There was an error saving the shift
+      de: Beim Speichern der Schicht ist ein Fehler aufgetreten
+      es: Se ha producido un error al guardar el turno
+      fr: Une erreur s'est produite lors de l'enregistrement du créneau
+      pt-PT: Ocorreu um erro ao guardar o turno
+      sv: Det gick inte att spara passet
+  rpayments:
+    save_error:
+      en: There was an error saving the payment
+      de: Beim Speichern der Zahlung ist ein Fehler aufgetreten
+      es: Se ha producido un error al guardar el pago
+      fr: Une erreur s'est produite lors de l'enregistrement du paiement
+      pt-PT: Ocorreu um erro ao guardar o pagamento
+      sv: Det gick inte att spara betalningen
+    edit_title:
+      en: Edit payment
+      de: Zahlung bearbeiten
+      es: Editar pago
+      fr: Modifier le paiement
+      pt-PT: Editar pagamento
+      sv: Redigera betalning
+  teams:
+    teamship_save_error_html:
+      en: <strong>Oops.</strong> Some errors prevented the teamship from being saved.
+      de: <strong>Hoppla.</strong> Aufgrund von Fehlern konnte die Teammitgliedschaft nicht gespeichert werden.
+      es: <strong>Vaya.</strong> Unos errores han impedido guardar la teamship.
+      fr: "<strong>Oups.</strong> Des erreurs ont empêché l'enregistrement de l'appartenance à l'équipe."
+      pt-PT: <strong>Ops.</strong> Alguns erros impediram que a participação na equipa fosse guardada.
+      sv: <strong>Hoppsan.</strong> Några fel gjorde att teammedlemskapet inte kunde sparas.
+    subscribed:
+      en: You'll now receive email notifications of new posts in %{team}
+      de: Sie erhalten jetzt E-Mail-Benachrichtigungen über neue Beiträge in %{team}
+      es: A partir de ahora recibirás notificaciones por correo de las nuevas publicaciones de %{team}
+      fr: Vous recevrez désormais des notifications par e-mail pour les nouveaux messages de %{team}
+      pt-PT: Passará a receber notificações por email de novas publicações em %{team}
+      sv: Du får nu e-postnotiser om nya inlägg i %{team}
+    unsubscribe_confirm:
+      en: Stop emails about %{team} to %{email}?
+      de: E-Mails zu %{team} an %{email} beenden?
+      es: ¿Dejar de enviar a %{email} los correos sobre %{team}?
+      fr: Ne plus recevoir les e-mails de %{team} à l'adresse %{email} ?
+      pt-PT: Deixar de enviar emails sobre %{team} para %{email}?
+      sv: Sluta skicka e-post om %{team} till %{email}?
+    unsubscribe_button:
+      en: Unsubscribe
+      de: Abbestellen
+      es: Darse de baja
+      fr: Se désabonner
+      pt-PT: Cancelar subscrição
+      sv: Avregistrera
+    unsubscribed:
+      en: OK! You won't receive emails about %{team}
+      de: OK! Sie erhalten keine E-Mails mehr zu %{team}
+      es: ¡Listo! No recibirás correos sobre %{team}
+      fr: C'est noté ! Vous ne recevrez plus d'e-mails de %{team}
+      pt-PT: OK! Deixará de receber emails sobre %{team}
+      sv: Klart! Du får inte längre e-post om %{team}
+  timetables:
+    timetable_save_error_html:
+      en: <strong>Oops.</strong> Some errors prevented the timetable from being saved.
+      de: <strong>Hoppla.</strong> Aufgrund von Fehlern konnte das Programm nicht gespeichert werden.
+      es: <strong>Vaya.</strong> Unos errores han impedido guardar el programa.
+      fr: "<strong>Oups.</strong> Des erreurs ont empêché l'enregistrement du programme."
+      pt-PT: <strong>Ops.</strong> Alguns erros impediram que o horário fosse guardado.
+      sv: <strong>Hoppsan.</strong> Några fel gjorde att schemat inte kunde sparas.
+    tactivity_create_error:
+      en: There was an error creating the tactivity
+      de: Beim Erstellen der Aktivität ist ein Fehler aufgetreten
+      es: Se ha producido un error al crear la actividad
+      fr: Une erreur s'est produite lors de la création de l'activité
+      pt-PT: Ocorreu um erro ao criar a atividade do horário
+      sv: Det gick inte att skapa aktiviteten
+    tactivity_save_error:
+      en: There was an error saving the tactivity
+      de: Beim Speichern der Aktivität ist ein Fehler aufgetreten
+      es: Se ha producido un error al guardar la actividad
+      fr: Une erreur s'est produite lors de l'enregistrement de l'activité
+      pt-PT: Ocorreu um erro ao guardar a atividade do horário
+      sv: Det gick inte att spara aktiviteten

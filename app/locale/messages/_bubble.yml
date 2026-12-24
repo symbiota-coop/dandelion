@@ -1,0 +1,9 @@
+messages:
+  _bubble:
+    read_html:
+      en: <b>Read</b> %{time}
+      de: <b>Gelesen</b> %{time}
+      es: <b>Leído</b> %{time}
+      fr: <b>Lu</b> %{time}
+      pt-PT: <b>Lida</b> %{time}
+      sv: <b>Läst</b> %{time}

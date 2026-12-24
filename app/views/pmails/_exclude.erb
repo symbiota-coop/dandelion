@@ -7,7 +7,7 @@
     })
   </script>
   <div>
-    <a id="exclude-event-btn" class="mb-3" href="javascript:;" style="display: inline-block" onclick="$(this).hide().next().show();
+    <a id="exclude-event-btn" class="mb-3" href="javascript:;" style="display: inline-block" onclick="$(this).hide().next().show()
                     $(this).next().next().hide()">
       <small><%= t('.exclude_event') %></small>
     </a>
@@ -15,7 +15,7 @@
       <%= f.lookup_block :event_id, lookup_url: "/o/#{@organisation.id}/events/lookup.json", placeholder: t('.search_events') %>
     </div>
     <span class="exclude-separator">&middot;</span>
-    <a id="exclude-activity-btn" class="mb-3" href="javascript:;" style="display: inline-block" onclick="$(this).hide().next().show();
+    <a id="exclude-activity-btn" class="mb-3" href="javascript:;" style="display: inline-block" onclick="$(this).hide().next().show()
             $(this).next().next().hide();$(this).prev().hide()">
       <small><%= t('.exclude_activity') %></small>
     </a>
@@ -23,7 +23,7 @@
       <%= f.lookup_block :activity_id, lookup_url: "/o/#{@organisation.id}/activities.json", placeholder: t('.search_activities') %>
     </div>
     <span class="exclude-separator">&middot;</span>
-    <a id="exclude-local-group-btn" class="mb-3" href="javascript:;" style="display: inline-block" onclick="$(this).hide().next().show();
+    <a id="exclude-local-group-btn" class="mb-3" href="javascript:;" style="display: inline-block" onclick="$(this).hide().next().show()
         $(this).prev().hide()">
       <small><%= t('.exclude_local_group') %></small>
     </a>

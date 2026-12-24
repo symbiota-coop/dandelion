@@ -564,78 +564,78 @@
         color: '#7040b0',
         colorDark: '#3a1870',
       },
-    };
+    }
 
     // The page's text, in its language
-    const TEXT = <%== t('root.wheel_of_the_year').to_json %>;
+    const TEXT = <%== t('root.wheel_of_the_year').to_json %>
     // The page's language, for plurals and capitals
-    const LOCALE = document.documentElement.lang;
-    // Month and day names and the app's date formats in the page's language (app/locale/*/dates.yml), rather than Intl's,
+    const LOCALE = document.documentElement.lang
+    // Month and day names and the app's date formats in the page's language (app/locale/dates.yml), rather than Intl's,
     // which knows only the languages the browser does
-    const DATE_NAMES = <%== I18n.t('date').slice(:day_names, :abbr_day_names, :month_names, :abbr_month_names).to_json %>;
-    const DATE_FORMATS = <%== I18n.t('dandelion_dates').to_json %>;
-    const pluralRules = new Intl.PluralRules(LOCALE);
+    const DATE_NAMES = <%== I18n.t('date').slice(:day_names, :abbr_day_names, :month_names, :abbr_month_names).to_json %>
+    const DATE_FORMATS = <%== I18n.t('dandelion_dates').to_json %>
+    const pluralRules = new Intl.PluralRules(LOCALE)
 
     // TEXT's %{name}s filled in
     function fill (text, values) {
-      return text.replace(/%\{(\w+)\}/g, (match, name) => values[name]);
+      return text.replace(/%\{(\w+)\}/g, (match, name) => values[name])
     }
 
     // A text with one and other forms, for count
     function plural (forms, count, values = {}) {
-      return fill(forms[pluralRules.select(count)] || forms.other, { count, ...values });
+      return fill(forms[pluralRules.select(count)] || forms.other, { count, ...values })
     }
 
-    const SVG_NS = 'http://www.w3.org/2000/svg';
-    const DAY = 1000 * 60 * 60 * 24;
+    const SVG_NS = 'http://www.w3.org/2000/svg'
+    const DAY = 1000 * 60 * 60 * 24
 
     // Timezones south of the equator, for guessing the hemisphere on a first visit
-    const SOUTHERN_TIMEZONES = /^(Australia|Antarctica)\/|^Pacific\/(Auckland|Chatham|Fiji|Tongatapu|Apia|Noumea|Efate|Port_Moresby)|^America\/(Argentina|Santiago|Sao_Paulo|Montevideo|Asuncion|La_Paz|Lima|Punta_Arenas)|^Africa\/(Johannesburg|Maputo|Harare|Windhoek|Gaborone|Lusaka|Maseru|Mbabane|Blantyre|Lubumbashi|Luanda|Dar_es_Salaam)|^Indian\/(Mauritius|Reunion|Antananarivo)|^Atlantic\/Stanley/;
+    const SOUTHERN_TIMEZONES = /^(Australia|Antarctica)\/|^Pacific\/(Auckland|Chatham|Fiji|Tongatapu|Apia|Noumea|Efate|Port_Moresby)|^America\/(Argentina|Santiago|Sao_Paulo|Montevideo|Asuncion|La_Paz|Lima|Punta_Arenas)|^Africa\/(Johannesburg|Maputo|Harare|Windhoek|Gaborone|Lusaka|Maseru|Mbabane|Blantyre|Lubumbashi|Luanda|Dar_es_Salaam)|^Indian\/(Mauritius|Reunion|Antananarivo)|^Atlantic\/Stanley/
 
     function storedHemisphere () {
       try {
-        const stored = localStorage.getItem('wheel-of-the-year-hemisphere');
-        if (stored === 'north' || stored === 'south') return stored;
+        const stored = localStorage.getItem('wheel-of-the-year-hemisphere')
+        if (stored === 'north' || stored === 'south') return stored
       } catch { /* storage unavailable */ }
       try {
-        if (SOUTHERN_TIMEZONES.test(Intl.DateTimeFormat().resolvedOptions().timeZone)) return 'south';
+        if (SOUTHERN_TIMEZONES.test(Intl.DateTimeFormat().resolvedOptions().timeZone)) return 'south'
       } catch { /* no Intl */ }
-      return 'north';
+      return 'north'
     }
 
-    let hemisphere = storedHemisphere();
+    let hemisphere = storedHemisphere()
 
-    const svg = document.getElementById('wheel-svg');
-    const $infoPanel = $('#info-panel');
-    const $panelPrompt = $('#panel-prompt');
-    const $panelContent = $('#panel-content');
+    const svg = document.getElementById('wheel-svg')
+    const $infoPanel = $('#info-panel')
+    const $panelPrompt = $('#panel-prompt')
+    const $panelContent = $('#panel-content')
 
-    const R_OUTER = 240;
-    const R_RING = 140;
-    const R_INNER = 70;
+    const R_OUTER = 240
+    const R_RING = 140
+    const R_INNER = 70
 
     function svgEl (tag, attrs, text) {
-      const el = document.createElementNS(SVG_NS, tag);
-      Object.entries(attrs || {}).forEach(([k, v]) => el.setAttribute(k, v));
-      if (text !== undefined) el.textContent = text;
-      return el;
+      const el = document.createElementNS(SVG_NS, tag)
+      Object.entries(attrs || {}).forEach(([k, v]) => el.setAttribute(k, v))
+      if (text !== undefined) el.textContent = text
+      return el
     }
 
     function draw (parent, tag, attrs, text) {
-      return parent.appendChild(svgEl(tag, attrs, text));
+      return parent.appendChild(svgEl(tag, attrs, text))
     }
 
     function polarToXY (angleDeg, r) {
       // 0 deg = top, clockwise
-      const rad = (angleDeg - 90) * Math.PI / 180;
-      return [r * Math.cos(rad), r * Math.sin(rad)];
+      const rad = (angleDeg - 90) * Math.PI / 180
+      return [r * Math.cos(rad), r * Math.sin(rad)]
     }
 
     function describeArc (cx, cy, r, startAngle, endAngle) {
-      const [x1, y1] = polarToXY(startAngle, r);
-      const [x2, y2] = polarToXY(endAngle, r);
-      const largeArc = (endAngle - startAngle) > 180 ? 1 : 0;
-      return `M ${cx + x1} ${cy + y1} A ${r} ${r} 0 ${largeArc} 1 ${cx + x2} ${cy + y2}`;
+      const [x1, y1] = polarToXY(startAngle, r)
+      const [x2, y2] = polarToXY(endAngle, r)
+      const largeArc = (endAngle - startAngle) > 180 ? 1 : 0
+      return `M ${cx + x1} ${cy + y1} A ${r} ${r} 0 ${largeArc} 1 ${cx + x2} ${cy + y2}`
     }
 
     // === DATES ===
@@ -647,86 +647,86 @@
         index: sabbats.findIndex(s => s.id === o.id),
         date: o.date ? new Date(`${o.date}T00:00`) : new Date(o.at),
         midpoint: o.date && new Date(o.at),
-      }));
+      }))
     }
 
     function startOfDay (date) {
-      return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+      return new Date(date.getFullYear(), date.getMonth(), date.getDate())
     }
 
     // Whole calendar days from today to date, in the viewer's timezone
     function daysFromToday (date) {
-      return Math.round((startOfDay(date) - startOfDay(new Date())) / DAY);
+      return Math.round((startOfDay(date) - startOfDay(new Date())) / DAY)
     }
 
     function relativeDays (days) {
-      if (days === 0) return TEXT.today;
-      if (days === 1) return TEXT.tomorrow;
-      if (days === -1) return TEXT.yesterday;
-      return days > 0 ? plural(TEXT.in_days, days) : plural(TEXT.days_ago, -days);
+      if (days === 0) return TEXT.today
+      if (days === 1) return TEXT.tomorrow
+      if (days === -1) return TEXT.yesterday
+      return days > 0 ? plural(TEXT.in_days, days) : plural(TEXT.days_ago, -days)
     }
 
-    const ordinalRules = new Intl.PluralRules('en-GB', { type: 'ordinal' });
-    const ORDINAL_SUFFIXES = { one: 'st', two: 'nd', few: 'rd', other: 'th' };
+    const ordinalRules = new Intl.PluralRules('en-GB', { type: 'ordinal' })
+    const ORDINAL_SUFFIXES = { one: 'st', two: 'nd', few: 'rd', other: 'th' }
 
     // 21 → 'st'
     function ordinalSuffix (day) {
-      return ORDINAL_SUFFIXES[ordinalRules.select(day)];
+      return ORDINAL_SUFFIXES[ordinalRules.select(day)]
     }
 
     // A date in one of DATE_FORMATS, as lib/patches/date_formats.rb writes it: %{day} is an ordinal (31st) in English
     function formatDate (format, date) {
-      const day = DATE_FORMATS.ordinal_days ? `${date.getDate()}${ordinalSuffix(date.getDate())}` : date.getDate();
+      const day = DATE_FORMATS.ordinal_days ? `${date.getDate()}${ordinalSuffix(date.getDate())}` : date.getDate()
       const codes = {
         a: DATE_NAMES.abbr_day_names[date.getDay()],
         A: DATE_NAMES.day_names[date.getDay()],
         b: DATE_NAMES.abbr_month_names[date.getMonth() + 1],
         B: DATE_NAMES.month_names[date.getMonth() + 1],
         Y: date.getFullYear(),
-      };
-      return fill(format, { day, plain_day: date.getDate() }).replace(/%([aAbBY])/g, (match, code) => codes[code]);
+      }
+      return fill(format, { day, plain_day: date.getDate() }).replace(/%([aAbBY])/g, (match, code) => codes[code])
     }
 
     // Sat 31st October 2026
     function longDate (date) {
-      return `${formatDate(DATE_FORMATS.no_year, date)} ${date.getFullYear()}`;
+      return `${formatDate(DATE_FORMATS.no_year, date)} ${date.getFullYear()}`
     }
 
     // 31 Oct
     function shortDate (date) {
-      return formatDate(DATE_FORMATS.post, date);
+      return formatDate(DATE_FORMATS.post, date)
     }
 
     // The festival's next date, counting today
     function nextOccurrence (index) {
-      return timeline.find(o => o.index === index && daysFromToday(o.date) >= 0);
+      return timeline.find(o => o.index === index && daysFromToday(o.date) >= 0)
     }
 
     // Where today falls on the wheel, between the last festival and the next
     function todayAngle () {
-      const now = new Date();
-      const i = timeline.findIndex(o => o.date > now);
-      const prev = timeline[i - 1];
-      const next = timeline[i];
-      const fraction = (now - prev.date) / (next.date - prev.date);
-      return 45 * (prev.index + fraction);
+      const now = new Date()
+      const i = timeline.findIndex(o => o.date > now)
+      const prev = timeline[i - 1]
+      const next = timeline[i]
+      const fraction = (now - prev.date) / (next.date - prev.date)
+      return 45 * (prev.index + fraction)
     }
 
-    let timeline;
+    let timeline
 
     // === WHEEL ===
 
     function createSegment (sabbat, index) {
-      const angle = index * 45;
-      const startAngle = angle - 22.5;
-      const endAngle = angle + 22.5;
+      const angle = index * 45
+      const startAngle = angle - 22.5
+      const endAngle = angle + 22.5
 
-      const [ox1, oy1] = polarToXY(startAngle, R_OUTER);
-      const [ox2, oy2] = polarToXY(endAngle, R_OUTER);
-      const [ix1, iy1] = polarToXY(startAngle, R_RING);
-      const [ix2, iy2] = polarToXY(endAngle, R_RING);
+      const [ox1, oy1] = polarToXY(startAngle, R_OUTER)
+      const [ox2, oy2] = polarToXY(endAngle, R_OUTER)
+      const [ix1, iy1] = polarToXY(startAngle, R_RING)
+      const [ix2, iy2] = polarToXY(endAngle, R_RING)
 
-      const path = `M ${ox1} ${oy1} A ${R_OUTER} ${R_OUTER} 0 0 1 ${ox2} ${oy2} L ${ix2} ${iy2} A ${R_RING} ${R_RING} 0 0 0 ${ix1} ${iy1} Z`;
+      const path = `M ${ox1} ${oy1} A ${R_OUTER} ${R_OUTER} 0 0 1 ${ox2} ${oy2} L ${ix2} ${iy2} A ${R_RING} ${R_RING} 0 0 0 ${ix1} ${iy1} Z`
 
       const g = svgEl('g', {
         class: 'segment',
@@ -735,162 +735,162 @@
         'aria-pressed': 'false',
         'aria-label': `${sabbat.name}, ${sabbat.alt}`,
         'data-id': sabbat.id,
-      });
+      })
 
-      draw(g, 'path', { d: path, class: 'segment-fill', fill: sabbat.colorDark });
+      draw(g, 'path', { d: path, class: 'segment-fill', fill: sabbat.colorDark })
 
       // Gradient overlay
-      const gradId = `grad-${sabbat.id}`;
-      const grad = draw(svg.querySelector('defs'), 'radialGradient', { id: gradId });
-      draw(grad, 'stop', { offset: '0%', 'stop-color': sabbat.color, 'stop-opacity': '0.3' });
-      draw(grad, 'stop', { offset: '100%', 'stop-color': sabbat.color, 'stop-opacity': '0' });
-      draw(g, 'path', { d: path, fill: `url(#${gradId})` });
+      const gradId = `grad-${sabbat.id}`
+      const grad = draw(svg.querySelector('defs'), 'radialGradient', { id: gradId })
+      draw(grad, 'stop', { offset: '0%', 'stop-color': sabbat.color, 'stop-opacity': '0.3' })
+      draw(grad, 'stop', { offset: '100%', 'stop-color': sabbat.color, 'stop-opacity': '0' })
+      draw(g, 'path', { d: path, fill: `url(#${gradId})` })
 
       // Rim arc highlight
-      draw(g, 'path', { d: describeArc(0, 0, R_OUTER - 1, startAngle + 0.5, endAngle - 0.5), class: 'segment-rim', stroke: sabbat.color });
+      draw(g, 'path', { d: describeArc(0, 0, R_OUTER - 1, startAngle + 0.5, endAngle - 0.5), class: 'segment-rim', stroke: sabbat.color })
 
       // Type indicator (solar = diamond, cross-quarter = circle) at mid-outer edge
-      const [mx, my] = polarToXY(angle, R_OUTER - 12);
+      const [mx, my] = polarToXY(angle, R_OUTER - 12)
       if (sabbat.type === 'solar') {
-        draw(g, 'rect', { x: mx - 5, y: my - 5, width: 10, height: 10, transform: `rotate(45, ${mx}, ${my})`, class: 'segment-mark', fill: sabbat.color });
+        draw(g, 'rect', { x: mx - 5, y: my - 5, width: 10, height: 10, transform: `rotate(45, ${mx}, ${my})`, class: 'segment-mark', fill: sabbat.color })
       } else {
-        draw(g, 'circle', { cx: mx, cy: my, r: 5, class: 'segment-mark', fill: sabbat.color });
+        draw(g, 'circle', { cx: mx, cy: my, r: 5, class: 'segment-mark', fill: sabbat.color })
       }
 
       // Name and next date, along the spoke, turned the right way up in the lower half of the wheel
-      const [lx, ly] = polarToXY(angle, (R_RING + R_OUTER) / 2 - 12);
-      const upright = angle > 90 && angle < 270 ? angle + 180 : angle;
-      const textG = draw(g, 'g', { transform: `translate(${lx}, ${ly}) rotate(${upright})` });
-      draw(textG, 'text', { class: 'sabbat-label', y: -8 }, sabbat.name.toLocaleUpperCase(LOCALE));
-      draw(textG, 'text', { class: 'sabbat-label sabbat-date', y: 11 });
+      const [lx, ly] = polarToXY(angle, (R_RING + R_OUTER) / 2 - 12)
+      const upright = angle > 90 && angle < 270 ? angle + 180 : angle
+      const textG = draw(g, 'g', { transform: `translate(${lx}, ${ly}) rotate(${upright})` })
+      draw(textG, 'text', { class: 'sabbat-label', y: -8 }, sabbat.name.toLocaleUpperCase(LOCALE))
+      draw(textG, 'text', { class: 'sabbat-label sabbat-date', y: 11 })
 
       $(g).on('click', () => {
-        selectSabbat(index);
+        selectSabbat(index)
         // With the panel under the wheel (below Bootstrap's lg), take the reader to it
         if (activeIndex === index && window.matchMedia('(max-width: 991.98px)').matches) {
-          const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          $infoPanel[0].scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+          const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          $infoPanel[0].scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' })
         }
       }).on('keydown', e => {
         if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          selectSabbat(index);
+          e.preventDefault()
+          selectSabbat(index)
         } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-          e.preventDefault();
-          const step = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : -1;
-          const next = (index + step + sabbats.length) % sabbats.length;
-          segments().eq(next).trigger('focus');
-          selectSabbat(next, { keep: true });
+          e.preventDefault()
+          const step = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : -1
+          const next = (index + step + sabbats.length) % sabbats.length
+          segments().eq(next).trigger('focus')
+          selectSabbat(next, { keep: true })
         } else if (e.key === 'Escape' && activeIndex !== null) {
-          selectSabbat(activeIndex);
+          selectSabbat(activeIndex)
         }
-      });
-      return g;
+      })
+      return g
     }
 
     function segments () {
-      return $(svg).find('.segment');
+      return $(svg).find('.segment')
     }
 
     function buildWheel () {
-      draw(svg, 'defs');
-      draw(svg, 'circle', { r: R_OUTER, class: 'wheel-face' });
-      draw(svg, 'circle', { r: R_RING, class: 'ring' });
-      draw(svg, 'circle', { r: R_INNER, class: 'ring inner' });
+      draw(svg, 'defs')
+      draw(svg, 'circle', { r: R_OUTER, class: 'wheel-face' })
+      draw(svg, 'circle', { r: R_RING, class: 'ring' })
+      draw(svg, 'circle', { r: R_INNER, class: 'ring inner' })
 
       // Spokes between the festivals
       for (let i = 0; i < 8; i++) {
-        const [x1, y1] = polarToXY(i * 45 - 22.5, R_INNER);
-        const [x2, y2] = polarToXY(i * 45 - 22.5, R_OUTER);
-        draw(svg, 'line', { x1, y1, x2, y2, class: 'spoke' });
+        const [x1, y1] = polarToXY(i * 45 - 22.5, R_INNER)
+        const [x2, y2] = polarToXY(i * 45 - 22.5, R_OUTER)
+        draw(svg, 'line', { x1, y1, x2, y2, class: 'spoke' })
       }
 
       sabbats.forEach((s, i) => svg.appendChild(createSegment(s, i)));
 
       // Season names halfway across the inner ring, along it like the festivals' names
       [[0, 'winter'], [90, 'spring'], [180, 'summer'], [270, 'autumn']].forEach(([angle, season]) => {
-        const [sx, sy] = polarToXY(angle, (R_INNER + R_RING) / 2);
-        draw(svg, 'text', { class: 'season-label', transform: `translate(${sx}, ${sy}) rotate(${angle === 180 ? 0 : angle})` }, TEXT.seasons[season].toLocaleUpperCase(LOCALE));
+        const [sx, sy] = polarToXY(angle, (R_INNER + R_RING) / 2)
+        draw(svg, 'text', { class: 'season-label', transform: `translate(${sx}, ${sy}) rotate(${angle === 180 ? 0 : angle})` }, TEXT.seasons[season].toLocaleUpperCase(LOCALE))
       });
 
       // Solstice ticks, just inside the festivals
       [0, 180].forEach(angle => {
-        const [x1, y1] = polarToXY(angle, R_RING - 8);
-        const [x2, y2] = polarToXY(angle, R_RING);
-        draw(svg, 'line', { x1, y1, x2, y2, class: 'tick' });
-      });
+        const [x1, y1] = polarToXY(angle, R_RING - 8)
+        const [x2, y2] = polarToXY(angle, R_RING)
+        draw(svg, 'line', { x1, y1, x2, y2, class: 'tick' })
+      })
 
       // Today's hand, from the centre out to the rim
-      const marker = draw(svg, 'g', { class: 'today-marker', id: 'today-marker' });
-      draw(marker, 'line', { y1: -R_INNER, y2: -(R_OUTER + 6) });
-      draw(marker, 'circle', { cy: -(R_OUTER + 6), r: 4.5 });
-      draw(marker, 'title', {}, TEXT.today_title);
+      const marker = draw(svg, 'g', { class: 'today-marker', id: 'today-marker' })
+      draw(marker, 'line', { y1: -R_INNER, y2: -(R_OUTER + 6) })
+      draw(marker, 'circle', { cy: -(R_OUTER + 6), r: 4.5 })
+      draw(marker, 'title', {}, TEXT.today_title)
 
       // Centre, with today: what the hand points at
-      const now = new Date();
-      draw(svg, 'circle', { r: R_INNER, class: 'centre' });
-      draw(svg, 'text', { y: -24, class: 'today-weekday' }, DATE_NAMES.day_names[now.getDay()]);
+      const now = new Date()
+      draw(svg, 'circle', { r: R_INNER, class: 'centre' })
+      draw(svg, 'text', { y: -24, class: 'today-weekday' }, DATE_NAMES.day_names[now.getDay()])
       if (DATE_FORMATS.ordinal_days) {
-        const date = draw(svg, 'text', { class: 'today-date' }, now.getDate());
+        const date = draw(svg, 'text', { class: 'today-date' }, now.getDate())
         // English's alone, as only it has ordinal days
-        draw(date, 'tspan', { class: 'ordinal', translate: 'no' }, ordinalSuffix(now.getDate()));
-        date.append(` ${DATE_NAMES.month_names[now.getMonth() + 1]}`);
+        draw(date, 'tspan', { class: 'ordinal', translate: 'no' }, ordinalSuffix(now.getDate()))
+        date.append(` ${DATE_NAMES.month_names[now.getMonth() + 1]}`)
       } else {
-        draw(svg, 'text', { class: 'today-date' }, formatDate(DATE_FORMATS.day_month, now));
+        draw(svg, 'text', { class: 'today-date' }, formatDate(DATE_FORMATS.day_month, now))
       }
-      draw(svg, 'text', { y: 25, class: 'today-next', id: 'today-next' });
+      draw(svg, 'text', { y: 25, class: 'today-next', id: 'today-next' })
     }
 
     // Everything that depends on the hemisphere: the dates under the names, today's hand and the next festival in the
     // centre
     function updateDates () {
-      timeline = festivalTimeline(hemisphere);
+      timeline = festivalTimeline(hemisphere)
 
       segments().each((i, g) => {
-        $(g).find('.sabbat-date').text(shortDate(nextOccurrence(i).date));
-      });
+        $(g).find('.sabbat-date').text(shortDate(nextOccurrence(i).date))
+      })
 
-      $('#today-marker').attr('transform', `rotate(${todayAngle()})`);
+      $('#today-marker').attr('transform', `rotate(${todayAngle()})`)
 
-      const next = timeline.find(o => daysFromToday(o.date) >= 0);
-      const days = daysFromToday(next.date);
-      const name = sabbats[next.index].name;
-      $('#today-next').text(days === 0 ? fill(TEXT.happy, { name }) : plural(TEXT.days_to, days, { name }));
+      const next = timeline.find(o => daysFromToday(o.date) >= 0)
+      const days = daysFromToday(next.date)
+      const name = sabbats[next.index].name
+      $('#today-next').text(days === 0 ? fill(TEXT.happy, { name }) : plural(TEXT.days_to, days, { name }))
     }
 
-    let activeIndex = null;
+    let activeIndex = null
 
     function clearSelection () {
-      activeIndex = null;
-      segments().removeClass('active dimmed').attr('aria-pressed', 'false');
-      $infoPanel.removeClass('has-selection');
-      $panelPrompt.show();
-      $panelContent.hide();
-      history.replaceState(null, '', location.pathname + location.search);
+      activeIndex = null
+      segments().removeClass('active dimmed').attr('aria-pressed', 'false')
+      $infoPanel.removeClass('has-selection')
+      $panelPrompt.show()
+      $panelContent.hide()
+      history.replaceState(null, '', location.pathname + location.search)
     }
 
     function selectSabbat (index, { keep } = {}) {
       if (activeIndex === index && !keep) {
-        clearSelection();
-        return;
+        clearSelection()
+        return
       }
-      activeIndex = index;
+      activeIndex = index
 
       segments().each((i, g) => {
-        $(g).toggleClass('active', i === index).toggleClass('dimmed', i !== index).attr('aria-pressed', i === index ? 'true' : 'false');
-      });
+        $(g).toggleClass('active', i === index).toggleClass('dimmed', i !== index).attr('aria-pressed', i === index ? 'true' : 'false')
+      })
 
-      const s = sabbats[index];
-      const next = nextOccurrence(index);
-      const days = daysFromToday(next.date);
-      const when = `<strong>${longDate(next.date)}</strong> · ${relativeDays(days)}`;
+      const s = sabbats[index]
+      const next = nextOccurrence(index)
+      const days = daysFromToday(next.date)
+      const when = `<strong>${longDate(next.date)}</strong> · ${relativeDays(days)}`
       const whenLines = s.type === 'solar'
         ? `<div class="panel-when">${when}</div>`
         : `<div class="panel-when">${when}</div>
-           <div class="panel-when">${fill(TEXT.traditionally, { dates: s.traditional[hemisphere], midpoint: shortDate(next.midpoint) })}</div>`;
+           <div class="panel-when">${fill(TEXT.traditionally, { dates: s.traditional[hemisphere], midpoint: shortDate(next.midpoint) })}</div>`
 
-      $infoPanel.addClass('has-selection');
-      $panelPrompt.hide();
+      $infoPanel.addClass('has-selection')
+      $panelPrompt.hide()
 
       // The festivals' text is the page's own, from the locale
       $panelContent.html(`
@@ -900,7 +900,7 @@
             <div>
               <div class="panel-name">${s.name}</div>
               <div class="panel-alt">${s.alt}</div>
-              <span class="badge festival-type ${s.type} mt-2">${s.type === 'solar' ? `◈ ${TEXT.solar_festival}` : `● ${TEXT.cross_quarter_day}`}</span>
+              <span class="badge festival-type ${s.type} mt-2">${s.type === 'solar' ? `◈ ${TEXT.solar_festival}` : `● ${TEXT.cross_quarter_day}`}</span><%# erb_lint:disable DesignClasses: .festival-type colours it, in this page's own look %>
             </div>
           </div>
           <div>${whenLines}</div>
@@ -914,40 +914,40 @@
             <div class="d-flex flex-wrap gap-2 mt-2">${s.traditions.map(t => `<span class="tradition-tag">${t}</span>`).join('')}</div>
           </div>
         </div>
-      `).show();
-      $panelContent.find('.panel-icon').css('color', s.color);
-      history.replaceState(null, '', `#${s.id}`);
+      `).show()
+      $panelContent.find('.panel-icon').css('color', s.color)
+      history.replaceState(null, '', `#${s.id}`)
     }
 
     function setHemisphere (hemi) {
-      if (hemisphere === hemi) return;
-      hemisphere = hemi;
-      try { localStorage.setItem('wheel-of-the-year-hemisphere', hemi); } catch { /* storage unavailable */ }
-      showHemisphere();
+      if (hemisphere === hemi) return
+      hemisphere = hemi
+      try { localStorage.setItem('wheel-of-the-year-hemisphere', hemi) } catch { /* storage unavailable */ }
+      showHemisphere()
     }
 
     function showHemisphere () {
       $('.btn-hemi').each((i, btn) => {
-        const on = $(btn).data('hemisphere') === hemisphere;
-        $(btn).toggleClass('active', on).attr('aria-pressed', on ? 'true' : 'false');
-      });
-      updateDates();
-      if (activeIndex !== null) selectSabbat(activeIndex, { keep: true });
+        const on = $(btn).data('hemisphere') === hemisphere
+        $(btn).toggleClass('active', on).attr('aria-pressed', on ? 'true' : 'false')
+      })
+      updateDates()
+      if (activeIndex !== null) selectSabbat(activeIndex, { keep: true })
     }
 
     $('.btn-hemi').on('click', function () {
-      setHemisphere($(this).data('hemisphere'));
-    });
+      setHemisphere($(this).data('hemisphere'))
+    })
 
     // The festivals and their dates, from almanac_helper.rb
-    const almanac = <%== wheel_of_the_year.to_json %>;
-    const sabbats = almanac.festivals.map(f => ({ ...f, type: f.traditional ? 'cross' : 'solar', ...FESTIVAL_STYLE[f.id], ...TEXT.festivals[f.id] }));
-    buildWheel();
-    showHemisphere();
+    const almanac = <%== wheel_of_the_year.to_json %>
+    const sabbats = almanac.festivals.map(f => ({ ...f, type: f.traditional ? 'cross' : 'solar', ...FESTIVAL_STYLE[f.id], ...TEXT.festivals[f.id] }))
+    buildWheel()
+    showHemisphere()
 
     // Open the festival in the URL (#samhain), or else the next one
-    const linked = sabbats.findIndex(s => `#${s.id}` === location.hash);
-    selectSabbat(linked >= 0 ? linked : timeline.find(o => daysFromToday(o.date) >= 0).index);
+    const linked = sabbats.findIndex(s => `#${s.id}` === location.hash)
+    selectSabbat(linked >= 0 ? linked : timeline.find(o => daysFromToday(o.date) >= 0).index)
   </script>
 </body>
 

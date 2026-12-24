@@ -1,8 +1,0 @@
-de:
-  root:
-    _feedback:
-      title: Geben Sie uns Feedback zu Dandelion
-      thanks: Vielen Dank für Ihr Feedback!
-      placeholder: Senden Sie uns Ihre Gedanken, Ihr Lob, Vorschläge oder melden Sie ein Problem
-      record_voice_note: Sprachnachricht aufnehmen
-      send: Feedback senden

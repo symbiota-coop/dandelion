@@ -1,9 +1,0 @@
-en:
-  accounts:
-    requested_sign_in_code:
-      title: Sign in
-      sent_to_html: A sign in code was sent to %{email}. Please check your email app and paste the code below ✨
-      your_email_address: your email address
-      no_code_html: (If you don't receive a code within 2 minutes, please email <a href="mailto:%{email}">%{email}</a>.)
-      code: Code
-      submit: Submit

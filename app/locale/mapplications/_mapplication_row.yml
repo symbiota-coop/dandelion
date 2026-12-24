@@ -1,0 +1,44 @@
+mapplications:
+  _mapplication_row:
+    accepted:
+      en: Accepted!
+      de: Angenommen!
+      es: ¡Aceptada!
+      fr: Acceptée !
+      pt-PT: Aceite!
+      sv: Godkänd!
+    paused_by:
+      en: Paused by %{name}
+      de: Pausiert von %{name}
+      es: Pausada por %{name}
+      fr: Mise en pause par %{name}
+      pt-PT: Em pausa por %{name}
+      sv: Pausad av %{name}
+    accept:
+      en: Accept
+      de: Annehmen
+      es: Aceptar
+      fr: Accepter
+      pt-PT: Aceitar
+      sv: Godkänn
+    unpause:
+      en: Unpause
+      de: Fortsetzen
+      es: Reanudar
+      fr: Reprendre
+      pt-PT: Retomar
+      sv: Återuppta
+    pause:
+      en: Pause
+      de: Pausieren
+      es: Pausar
+      fr: Mettre en pause
+      pt-PT: Pausar
+      sv: Pausa
+    confirm_delete:
+      en: Are you sure you want to delete this application?
+      de: Sind Sie sicher, dass Sie diese Bewerbung löschen möchten?
+      es: ¿Seguro que quieres eliminar esta solicitud?
+      fr: Voulez-vous vraiment supprimer cette candidature ?
+      pt-PT: Tem a certeza de que quer eliminar esta candidatura?
+      sv: Är du säker på att du vill ta bort den här ansökan?

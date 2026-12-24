@@ -105,10 +105,10 @@ $(function () {
       const start_length = slug.val().length
       const pos = $.inArray(this, $('input', this.form)) - 1
       const title = $($('input', this.form).get(pos))
-      slug.focus(function () {
+      slug.on('focus', function () {
         slug.data('focus', true)
       })
-      title.keyup(function () {
+      title.on('keyup', function () {
         if (start_length === 0 && slug.data('focus') !== true) { slug.val(title.val().toLowerCase().replace(/ /g, '-').replace(/[^a-z0-9-]/g, '')) }
       })
     })

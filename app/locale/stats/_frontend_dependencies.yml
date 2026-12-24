@@ -1,0 +1,79 @@
+stats:
+  _frontend_dependencies:
+    major:
+      en: Major
+      de: Major
+      es: Mayor
+      fr: Majeure
+      pt-PT: Major
+      sv: Major
+    minor:
+      en: Minor
+      de: Minor
+      es: Menor
+      fr: Mineure
+      pt-PT: Minor
+      sv: Minor
+    patch:
+      en: Patch
+      de: Patch
+      es: Parche
+      fr: Correctif
+      pt-PT: Patch
+      sv: Patch
+    release_date:
+      en: Release date
+      de: Veröffentlichungsdatum
+      es: Fecha de lanzamiento
+      fr: Date de publication
+      pt-PT: Data de lançamento
+      sv: Releasedatum
+    latest_release_date:
+      en: Latest release date
+      de: Neuestes Veröffentlichungsdatum
+      es: Fecha del último lanzamiento
+      fr: Date de la dernière publication
+      pt-PT: Data do último lançamento
+      sv: Senaste releasedatum
+    package:
+      en: Package
+      de: Paket
+      es: Paquete
+      fr: Paquet
+      pt-PT: Pacote
+      sv: Paket
+    size:
+      en: Size
+      de: Größe
+      es: Tamaño
+      fr: Taille
+      pt-PT: Tamanho
+      sv: Storlek
+    loaded_on:
+      en: Loaded on
+      de: Geladen auf
+      es: Cargado en
+      fr: Chargé sur
+      pt-PT: Carregado em
+      sv: Laddas på
+    weekly_downloads:
+      en: Weekly downloads
+      de: Wöchentliche Downloads
+      es: Descargas semanales
+      fr: Téléchargements hebdomadaires
+      pt-PT: Transferências semanais
+      sv: Nedladdningar per vecka
+    weekly_downloads_tooltip:
+      en: npm downloads in the last week
+      de: npm-Downloads in der letzten Woche
+      es: Descargas de npm en la última semana
+      fr: Téléchargements npm au cours de la dernière semaine
+      pt-PT: transferências npm na última semana
+      sv: npm-nedladdningar den senaste veckan
+    every_page:
+      en: Every page
+      de: Jeder Seite
+      es: Todas las páginas
+      fr: Toutes les pages
+      pt-PT: Todas as páginas
+      sv: Varje sida

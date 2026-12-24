@@ -1,7 +1,0 @@
-fr:
-  gatherings:
-    copy:
-      lead: Copiez les programmes, plannings et options d'un rassemblement vers un autre.
-      select: "Sélectionnez le rassemblement vers lequel copier :"
-      gathering: Rassemblement
-      copy: Copier

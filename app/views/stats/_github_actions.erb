@@ -27,10 +27,10 @@
               <span class="badge text-bg-danger ms-1" data-bs-toggle="tooltip" title="<%= t('.versions_tooltip', versions: action[:versions].join(', ')) %>"><%= t('.versions_badge', count: action[:versions].size) %></span>
             <% end %>
           </td>
-          <%= partial 'stats/version_bump_cells', locals: { cells: action[:version_bump_cells] } %>
-          <%= partial 'stats/release_date_cells', locals: { package: action } %>
-          <%= partial 'stats/downloads_cell', locals: { package: action } %>
-          <%= partial 'stats/package_info_cells', locals: { package: action } %>
+          <%= partial :'stats/version_bump_cells', locals: { cells: action[:version_bump_cells] } %>
+          <%= partial :'stats/release_date_cells', locals: { package: action } %>
+          <%= partial :'stats/downloads_cell', locals: { package: action } %>
+          <%= partial :'stats/package_info_cells', locals: { package: action } %>
           <td class="small" data-order="<%= action[:used_in].first %>">
             <% action[:used_in].each do |file| %>
               <code class="d-block"><%= file %></code>
@@ -49,6 +49,6 @@
       searching: false,
       info: false,
       order: [[6, 'desc']],
-    });
-  });
+    })
+  })
 </script>

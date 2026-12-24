@@ -1,0 +1,9 @@
+root:
+  _newsfeed:
+    empty:
+      en: Your newsfeed is empty.
+      de: Ihr Newsfeed ist leer.
+      es: Tu feed de novedades está vacío.
+      fr: Votre fil d'actualité est vide.
+      pt-PT: O seu feed de notícias está vazio.
+      sv: Ditt nyhetsflöde är tomt.

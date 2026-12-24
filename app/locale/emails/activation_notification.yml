@@ -1,0 +1,23 @@
+emails:
+  activation_notification:
+    welcome:
+      en: Welcome to Dandelion! This is a confirmation that you've just activated your account.
+      de: Willkommen bei Dandelion! Dies ist die Bestätigung, dass Sie Ihr Konto gerade aktiviert haben.
+      es: ¡Te damos la bienvenida a Dandelion! Este mensaje confirma que acabas de activar tu cuenta.
+      fr: Bienvenue sur Dandelion ! Ceci confirme que vous venez d'activer votre compte.
+      pt-PT: Bem-vindo ao Dandelion! Esta mensagem confirma que acabou de ativar a sua conta.
+      sv: Välkommen till Dandelion! Det här är en bekräftelse på att du just har aktiverat ditt konto.
+    privacy_html:
+      en: <strong>Your privacy is important to us.</strong> You can <a href="%{url}">visit the edit profile page</a> to choose what you share, make your profile private and visible only to you, or delete your account.
+      de: <strong>Ihre Privatsphäre ist uns wichtig.</strong> Auf der <a href="%{url}">Seite zum Bearbeiten Ihres Profils</a> können Sie wählen, was Sie teilen, Ihr Profil privat und nur für Sie sichtbar machen oder Ihr Konto löschen.
+      es: <strong>Tu privacidad es importante para nosotros.</strong> Puedes <a href="%{url}">visitar la página de edición del perfil</a> para elegir lo que compartes, hacer tu perfil privado y visible solo para ti, o eliminar tu cuenta.
+      fr: <strong>Votre vie privée est importante pour nous.</strong> Vous pouvez <a href="%{url}">consulter la page de modification du profil</a> pour choisir ce que vous partagez, rendre votre profil privé et visible uniquement par vous, ou supprimer votre compte.
+      pt-PT: <strong>A sua privacidade é importante para nós.</strong> Pode <a href="%{url}">visitar a página de edição do perfil</a> para escolher o que partilha, tornar o seu perfil privado e visível apenas para si, ou eliminar a sua conta.
+      sv: <strong>Din integritet är viktig för oss.</strong> Du kan <a href="%{url}">gå till sidan för att redigera din profil</a> och välja vad du delar, göra din profil privat och synlig bara för dig, eller ta bort ditt konto.
+    best_wishes_html:
+      en: Best wishes,<br> Dandelion
+      de: Beste Grüße,<br> Dandelion
+      es: Un saludo,<br> Dandelion
+      fr: Cordialement,<br> Dandelion
+      pt-PT: Cumprimentos,<br> Dandelion
+      sv: Med vänliga hälsningar,<br> Dandelion

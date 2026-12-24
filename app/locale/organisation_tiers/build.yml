@@ -1,0 +1,16 @@
+organisation_tiers:
+  build:
+    return_to:
+      en: tiers
+      de: Stufen
+      es: niveles
+      fr: paliers
+      pt-PT: níveis
+      sv: nivåer
+    create:
+      en: Create a tier
+      de: Stufe erstellen
+      es: Crear un nivel
+      fr: Créer un palier
+      pt-PT: Criar um nível
+      sv: Skapa en nivå

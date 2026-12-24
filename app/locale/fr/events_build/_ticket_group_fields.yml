@@ -1,5 +1,0 @@
-fr:
-  events_build:
-    _ticket_group_fields:
-      capacity: Capacité
-      capacity_tooltip: Nombre de places de ce groupe. Chaque type de billet peut occuper un nombre de places différent

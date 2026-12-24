@@ -1,6 +1,0 @@
-es:
-  events:
-    _sessions_box:
-      sessions:
-        one: "%{count} sesión"
-        other: "%{count} sesiones"

@@ -1,0 +1,9 @@
+emails:
+  _greeting:
+    greeting:
+      en: "Hi %recipient.firstname%,"
+      de: "Hallo %recipient.firstname%,"
+      es: "Hola %recipient.firstname%:"
+      fr: "Bonjour %recipient.firstname%,"
+      pt-PT: "Olá %recipient.firstname%,"
+      sv: "Hej %recipient.firstname%,"

@@ -1,0 +1,30 @@
+timetables:
+  tactivity:
+    host:
+      en: Host
+      de: Gastgeber
+      es: Anfitrión
+      fr: Hôte
+      pt-PT: Anfitrião
+      sv: Värd
+    interested:
+      en: Interested
+      de: Interessiert
+      es: Interesados
+      fr: Intéressé
+      pt-PT: Tenho interesse
+      sv: Intresserade
+    no_longer:
+      en: No longer interested
+      de: Nicht mehr interessiert
+      es: Ya no me interesa
+      fr: Plus intéressé
+      pt-PT: Deixou de ter interesse
+      sv: Inte längre intresserad
+    interested_button:
+      en: Interested
+      de: Interessiert
+      es: Me interesa
+      fr: Intéressé
+      pt-PT: Tenho interesse
+      sv: Intresserad

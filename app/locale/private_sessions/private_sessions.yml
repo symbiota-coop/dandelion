@@ -1,0 +1,86 @@
+private_sessions:
+  private_sessions:
+    title:
+      en: Private sessions
+      de: Einzelsitzungen
+      es: Sesiones privadas
+      fr: Séances privées
+      pt-PT: Sessões privadas
+      sv: Privata sessioner
+    intro:
+      en: "One-to-one and small group sessions people offer by arrangement: bodywork, meditation, coaching and more."
+      de: "Einzel- und Kleingruppensitzungen, die Menschen nach Vereinbarung anbieten: Körperarbeit, Meditation, Coaching und mehr."
+      es: "Sesiones individuales y en grupos pequeños que ofrecen personas bajo cita previa: terapias corporales, meditación, coaching y más."
+      fr: "Des séances individuelles et en petit groupe proposées sur rendez-vous : soins du corps, méditation, coaching et bien plus."
+      pt-PT: "Sessões individuais e em pequeno grupo que as pessoas oferecem por marcação: trabalho corporal, meditação, coaching e mais."
+      sv: "Enskilda sessioner och sessioner för små grupper som människor erbjuder efter överenskommelse: kroppsterapi, meditation, coachning och mycket mer."
+    offer:
+      en: Offer a private session
+      de: Eine Einzelsitzung anbieten
+      es: Ofrecer una sesión privada
+      fr: Proposer une séance privée
+      pt-PT: Oferecer uma sessão privada
+      sv: Erbjud en privat session
+    my_private_sessions:
+      en: My private sessions
+      de: Meine Einzelsitzungen
+      es: Mis sesiones privadas
+      fr: Mes séances privées
+      pt-PT: As minhas sessões privadas
+      sv: Mina privata sessioner
+    search:
+      en: Search private sessions
+      de: Einzelsitzungen suchen
+      es: Buscar sesiones privadas
+      fr: Rechercher des séances privées
+      pt-PT: Pesquisar sessões privadas
+      sv: Sök privata sessioner
+    near:
+      en: near
+      de: in der Nähe von
+      es: cerca de
+      fr: près de
+      pt-PT: perto de
+      sv: nära
+    tagged:
+      en: tagged
+      de: mit Tag
+      es: con la etiqueta
+      fr: étiquetées
+      pt-PT: com a etiqueta
+      sv: taggade
+    online:
+      en: Online
+      de: Online
+      es: En línea
+      fr: En ligne
+      pt-PT: Online
+      sv: Online
+    list:
+      en: List
+      de: Liste
+      es: Lista
+      fr: Liste
+      pt-PT: Lista
+      sv: Lista
+    most_vouches:
+      en: Most vouches
+      de: Meiste Empfehlungen
+      es: Más recomendadas
+      fr: Plus recommandées
+      pt-PT: Mais recomendações
+      sv: Flest rekommendationer
+    most_recent:
+      en: Most recently created
+      de: Zuletzt erstellt
+      es: Creadas más recientemente
+      fr: Créées le plus récemment
+      pt-PT: Criadas mais recentemente
+      sv: Senast skapade
+    none_found:
+      en: No private sessions found
+      de: Keine Einzelsitzungen gefunden
+      es: No se han encontrado sesiones privadas
+      fr: Aucune séance privée trouvée
+      pt-PT: Nenhuma sessão privada encontrada
+      sv: Inga privata sessioner hittades

@@ -1,0 +1,143 @@
+activity_applications:
+  activity_applications:
+    applications_between:
+      en: Applications between
+      de: Bewerbungen zwischen
+      es: Solicitudes entre
+      fr: Candidatures entre le
+      pt-PT: Candidaturas entre
+      sv: Ansökningar mellan
+    and:
+      en: and
+      de: und
+      es: y
+      fr: et le
+      pt-PT: e
+      sv: och
+    name_email:
+      en: Name/email
+      de: Name/E-Mail
+      es: Nombre/email
+      fr: Nom/e-mail
+      pt-PT: Nome/email
+      sv: Namn/e-post
+    genders:
+      all:
+        en: All
+        de: Alle
+        es: Todos
+        fr: Tous
+        pt-PT: Todos
+        sv: Alla
+      woman:
+        en: Woman
+        de: Frau
+        es: Mujer
+        fr: Femme
+        pt-PT: Mulher
+        sv: Kvinna
+      man:
+        en: Man
+        de: Mann
+        es: Hombre
+        fr: Homme
+        pt-PT: Homem
+        sv: Man
+      other:
+        en: Other
+        de: Andere
+        es: Otro
+        fr: Autre
+        pt-PT: Outro
+        sv: Annat
+    status:
+      en: Status
+      de: Status
+      es: Estado
+      fr: Statut
+      pt-PT: Estado
+      sv: Status
+    all:
+      en: All
+      de: Alle
+      es: Todas
+      fr: Toutes
+      pt-PT: Todos
+      sv: Alla
+    name_with_count:
+      en: "%{name} (%{number})"
+      de: "%{name} (%{number})"
+      es: "%{name} (%{number})"
+      fr: "%{name} (%{number})"
+      pt-PT: "%{name} (%{number})"
+      sv: "%{name} (%{number})"
+    processed_by:
+      en: Processed by
+      de: Bearbeitet von
+      es: Procesadas por
+      fr: Traitée par
+      pt-PT: Processada por
+      sv: Hanterad av
+    min_word_count:
+      en: Min word count
+      de: Mindestwortzahl
+      es: Mínimo de palabras
+      fr: Nombre de mots min.
+      pt-PT: Mín. de palavras
+      sv: Minsta antal ord
+    max_word_count:
+      en: Max word count
+      de: Höchstwortzahl
+      es: Máximo de palabras
+      fr: Nombre de mots max.
+      pt-PT: Máx. de palavras
+      sv: Största antal ord
+    photo:
+      en: Photo
+      de: Foto
+      es: Foto
+      fr: Photo
+      pt-PT: Fotografia
+      sv: Foto
+    application_date:
+      en: Application date
+      de: Bewerbungsdatum
+      es: Fecha de solicitud
+      fr: Date de candidature
+      pt-PT: Data da candidatura
+      sv: Ansökningsdatum
+    word_count:
+      en: Word count
+      de: Wortzahl
+      es: Número de palabras
+      fr: Nombre de mots
+      pt-PT: Número de palavras
+      sv: Antal ord
+    download_csv:
+      en: Download CSV
+      de: CSV herunterladen
+      es: Descargar CSV
+      fr: Télécharger le CSV
+      pt-PT: Transferir CSV
+      sv: Ladda ner CSV
+    show_map:
+      en: Show map
+      de: Karte anzeigen
+      es: Mostrar mapa
+      fr: Afficher la carte
+      pt-PT: Mostrar mapa
+      sv: Visa karta
+    via:
+      en: via %{via}
+      de: über %{via}
+      es: mediante %{via}
+      fr: via %{via}
+      pt-PT: via %{via}
+      sv: via %{via}
+    statused:
+      en: by %{name} on %{date}
+      de: von %{name} am %{date}
+      es: por %{name} el %{date}
+      fr: par %{name} le %{date}
+      pt-PT: por %{name} em %{date}
+      sv: av %{name} den %{date}

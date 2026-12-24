@@ -1,9 +1,0 @@
-sv:
-  activity_applications:
-    _status:
-      accepted: Godkänd
-      rejected_contacted: Avslagen, kontaktad
-      rejected_to_contact: Avslagen, ska kontaktas
-      to_interview: Ska intervjuas
-      on_hold: Pausad
-      pending: Väntar

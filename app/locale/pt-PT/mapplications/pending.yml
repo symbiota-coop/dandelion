@@ -1,9 +1,0 @@
-pt-PT:
-  mapplications:
-    pending:
-      search_applicants: Pesquisar candidatos
-      details: Detalhes
-      pictures: Fotografias
-      view_paused:
-        one: Ver %{count} candidatura em pausa
-        other: Ver %{count} candidaturas em pausa

@@ -1,0 +1,51 @@
+events:
+  donations:
+    search_donations:
+      en: Search donations
+      de: Spenden suchen
+      es: Buscar donaciones
+      fr: Rechercher des dons
+      pt-PT: Pesquisar donativos
+      sv: Sök donationer
+    received_html:
+      en: Received <strong>%{amount}</strong> in donations from this event.
+      de: Von dieser Veranstaltung wurden Spenden in Höhe von <strong>%{amount}</strong> eingenommen.
+      es: Se han recibido <strong>%{amount}</strong> en donaciones de este evento.
+      fr: <strong>%{amount}</strong> de dons reçus pour cet événement.
+      pt-PT: Foram recebidos <strong>%{amount}</strong> em donativos deste evento.
+      sv: Tog emot <strong>%{amount}</strong> i donationer från det här evenemanget.
+    donation:
+      en: Donation
+      de: Spende
+      es: Donación
+      fr: Don
+      pt-PT: Donativo
+      sv: Donation
+    created_at:
+      en: Created at
+      de: Erstellt am
+      es: Creada el
+      fr: Créé le
+      pt-PT: Criado em
+      sv: Skapad
+    deleted_account:
+      en: (deleted account)
+      de: (gelöschtes Konto)
+      es: (cuenta eliminada)
+      fr: (compte supprimé)
+      pt-PT: (conta eliminada)
+      sv: (borttaget konto)
+    to_dandelion:
+      en: to Dandelion
+      de: an Dandelion
+      es: para Dandelion
+      fr: pour Dandelion
+      pt-PT: para o Dandelion
+      sv: till Dandelion
+    incomplete:
+      en: This person is in the process of completing the order. If they don't complete it soon, the order will be removed.
+      de: Diese Person schließt gerade die Bestellung ab. Falls sie sie nicht bald abschließt, wird die Bestellung entfernt.
+      es: Esta persona está completando el pedido. Si no lo completa pronto, el pedido se eliminará.
+      fr: Cette personne est en train de finaliser la commande. Si elle ne la termine pas rapidement, la commande sera supprimée.
+      pt-PT: Esta pessoa está a concluir a encomenda. Se não a concluir em breve, a encomenda será removida.
+      sv: Den här personen håller på att slutföra beställningen. Om den inte slutförs inom kort tas beställningen bort.

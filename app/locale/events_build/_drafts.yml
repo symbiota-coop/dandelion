@@ -1,0 +1,23 @@
+events_build:
+  _drafts:
+    title:
+      en: Drafts
+      de: Entwürfe
+      es: Borradores
+      fr: Brouillons
+      pt-PT: Rascunhos
+      sv: Utkast
+    saved_ago:
+      en: saved %{time} ago
+      de: vor %{time} gespeichert
+      es: guardado hace %{time}
+      fr: enregistré il y a %{time}
+      pt-PT: guardado há %{time}
+      sv: sparades för %{time} sedan
+    delete_draft:
+      en: Delete draft
+      de: Entwurf löschen
+      es: Eliminar borrador
+      fr: Supprimer le brouillon
+      pt-PT: Eliminar rascunho
+      sv: Ta bort utkast

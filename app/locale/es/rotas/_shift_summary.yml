@@ -1,9 +1,0 @@
-es:
-  rotas:
-    _shift_summary:
-      your_shifts: Tus turnos
-      points:
-        one: "%{number} punto"
-        other: "%{number} puntos"
-      resign_confirm: "¿Quieres dejar este turno?"
-      remove_confirm: "¿Quieres quitar a esta persona de este turno?"

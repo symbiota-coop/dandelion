@@ -653,12 +653,18 @@ class SiteRoutesTest < ActiveSupport::TestCase
     assert Fragment.find_by(key: "/notifications?account_id=#{other.id}")
   end
 
-  test 'mentioning someone searches only the people one follows' do
+  test 'mentioning someone searches only the people one follows and the other members of their gatherings' do
     covers_route 'GET /network'
     account = FactoryBot.create(:account)
     followed = FactoryBot.create(:account, name: 'Bea Followed')
     FactoryBot.create(:account, name: 'Bea Stranger')
     Follow.create!(follower: account, followee: followed)
+    create_gathering(privacy: 'open')
+    @gathering.memberships.create!(account: account)
+    member = create_gathering_member(name: 'Bea Member')
+    refute Follow.find_by(follower: account, followee: member)
+    # Someone in a gathering the account isn't in
+    FactoryBot.create(:gathering, account: FactoryBot.create(:account, name: 'Bea Elsewhere'))
 
     get '/network', { q: 'Bea' }, XHR
     assert_equal 403, last_response.status
@@ -666,6 +672,6 @@ class SiteRoutesTest < ActiveSupport::TestCase
     sign_in_with_rack(account)
     get '/network', { q: 'Bea' }, XHR
     assert_equal 200, last_response.status
-    assert_equal([{ 'key' => 'Bea Followed', 'value' => followed.username }], JSON.parse(last_response.body).map { |person| person.slice('key', 'value') })
+    assert_equal({ 'Bea Followed' => followed.username, 'Bea Member' => member.username }, JSON.parse(last_response.body).to_h { |person| person.values_at('key', 'value') })
   end
 end

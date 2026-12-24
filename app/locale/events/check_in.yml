@@ -1,0 +1,58 @@
+events:
+  check_in:
+    loading_video:
+      en: "Loading video..."
+      de: "Video wird geladen…"
+      es: "Cargando vídeo…"
+      fr: "Chargement de la vidéo…"
+      pt-PT: "A carregar vídeo…"
+      sv: "Laddar video…"
+    no_video:
+      en: ! "\U0001F3A5 Unable to access video stream (please make sure you have a webcam enabled)"
+      de: ! "\U0001F3A5 Kein Zugriff auf den Videostream (bitte stellen Sie sicher, dass eine Webcam aktiviert ist)"
+      es: ! "\U0001F3A5 No se puede acceder a la transmisión de vídeo (asegúrate de tener una cámara web activada)"
+      fr: ! "\U0001F3A5 Impossible d'accéder au flux vidéo (assurez-vous qu'une webcam est activée)"
+      pt-PT: ! "\U0001F3A5 Não foi possível aceder à transmissão de vídeo (verifique se tem uma webcam ativada)"
+      sv: ! "\U0001F3A5 Det går inte att komma åt videoströmmen (kontrollera att du har en webbkamera aktiverad)"
+    no_qr:
+      en: No QR code detected.
+      de: Kein QR-Code erkannt.
+      es: No se ha detectado ningún código QR.
+      fr: Aucun code QR détecté.
+      pt-PT: Nenhum código QR detetado.
+      sv: Ingen QR-kod hittades.
+    ticket_id:
+      en: 'Ticket ID:'
+      de: 'Ticket-ID:'
+      es: 'ID de entrada:'
+      fr: 'ID du billet :'
+      pt-PT: 'ID do bilhete:'
+      sv: 'Biljett-ID:'
+    assistants_html:
+      en: Assistants can check-in attendees at <a href="%{url}">%{url}</a>
+      de: Helfende können Teilnehmende unter <a href="%{url}">%{url}</a> einchecken
+      es: Los ayudantes pueden registrar la entrada de los asistentes en <a href="%{url}">%{url}</a>
+      fr: Les assistants peuvent enregistrer les participants sur <a href="%{url}">%{url}</a>
+      pt-PT: Os assistentes podem fazer o check-in dos participantes em <a href="%{url}">%{url}</a>
+      sv: Medhjälpare kan checka in deltagare på <a href="%{url}">%{url}</a>
+    checked_in:
+      en: "Checked in %{name} %{code} ✅"
+      de: "%{name} %{code} eingecheckt ✅"
+      es: "Entrada registrada: %{name} %{code} ✅"
+      fr: "%{name} %{code} enregistré ✅"
+      pt-PT: "Check-in feito: %{name} %{code} ✅"
+      sv: "%{name} %{code} har checkats in ✅"
+    ticket_not_found:
+      en: "Ticket ID not found ⚠️"
+      de: "Ticket-ID nicht gefunden ⚠️"
+      es: "ID de entrada no encontrado ⚠️"
+      fr: "ID du billet introuvable ⚠️"
+      pt-PT: "ID do bilhete não encontrado ⚠️"
+      sv: "Biljett-ID hittades inte ⚠️"
+    already_checked_in:
+      en: "Already checked in ⛔️"
+      de: "Bereits eingecheckt ⛔️"
+      es: "Entrada ya registrada ⛔️"
+      fr: "Déjà enregistré ⛔️"
+      pt-PT: "Check-in já feito ⛔️"
+      sv: "Redan incheckad ⛔️"

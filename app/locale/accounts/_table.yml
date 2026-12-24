@@ -1,0 +1,44 @@
+accounts:
+  _table:
+    phone:
+      en: Phone
+      de: Telefon
+      es: Teléfono
+      fr: Téléphone
+      pt-PT: Telefone
+      sv: Telefon
+    website:
+      en: Website
+      de: Website
+      es: Sitio web
+      fr: Site web
+      pt-PT: Website
+      sv: Webbplats
+    age:
+      en: Age
+      de: Alter
+      es: Edad
+      fr: Âge
+      pt-PT: Idade
+      sv: Ålder
+    birthday:
+      en: Birthday
+      de: Geburtstag
+      es: Cumpleaños
+      fr: Anniversaire
+      pt-PT: Aniversário
+      sv: Födelsedag
+    last_active:
+      en: Last active
+      de: Zuletzt aktiv
+      es: Última actividad
+      fr: Dernière activité
+      pt-PT: Última atividade
+      sv: Senast aktiv
+    last_active_ago:
+      en: "%{time} ago"
+      de: "vor %{time}"
+      es: hace %{time}
+      fr: "il y a %{time}"
+      pt-PT: "há %{time}"
+      sv: "för %{time} sedan"

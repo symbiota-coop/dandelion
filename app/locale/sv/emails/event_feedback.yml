@@ -1,7 +1,0 @@
-sv:
-  emails:
-    event_feedback:
-      star_feedback: "Feedback med %{rating} stjärnor"
-      feedback_from_anonymous: Feedback från anonym
-      feedback_from_html: Feedback från <a href="%{url}">%{name}</a>
-      see_all: Se all feedback för det här evenemanget

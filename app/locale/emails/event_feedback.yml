@@ -1,0 +1,30 @@
+emails:
+  event_feedback:
+    star_feedback:
+      en: "%{rating} star feedback"
+      de: "Feedback mit %{rating} Sternen"
+      es: "Opinión de %{rating} estrellas"
+      fr: "Avis %{rating} étoiles"
+      pt-PT: "Feedback de %{rating} estrelas"
+      sv: "Feedback med %{rating} stjärnor"
+    feedback_from_anonymous:
+      en: Feedback from Anonymous
+      de: Feedback von Anonym
+      es: Opinión de Anónimo
+      fr: Avis d'un anonyme
+      pt-PT: Feedback de Anónimo
+      sv: Feedback från anonym
+    feedback_from_html:
+      en: Feedback from <a href="%{url}">%{name}</a>
+      de: Feedback von <a href="%{url}">%{name}</a>
+      es: Opinión de <a href="%{url}">%{name}</a>
+      fr: Avis de <a href="%{url}">%{name}</a>
+      pt-PT: Feedback de <a href="%{url}">%{name}</a>
+      sv: Feedback från <a href="%{url}">%{name}</a>
+    see_all:
+      en: See all feedback for this event
+      de: Das gesamte Feedback zu dieser Veranstaltung ansehen
+      es: Ver todas las opiniones de este evento
+      fr: Voir tous les avis sur cet événement
+      pt-PT: Ver todo o feedback deste evento
+      sv: Se all feedback för det här evenemanget

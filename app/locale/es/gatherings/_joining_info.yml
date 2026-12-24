@@ -1,5 +1,0 @@
-es:
-  gatherings:
-    _joining_info:
-      join_html: Quienes no son miembros pueden unirse en <a href="%{url}">%{url}</a>
-      apply_html: Quienes no son miembros pueden solicitarlo en <a href="%{url}">%{url}</a>

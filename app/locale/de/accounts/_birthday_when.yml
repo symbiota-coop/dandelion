@@ -1,8 +1,0 @@
-de:
-  accounts:
-    _birthday_when:
-      today: Heute
-      tomorrow: Morgen
-      in_days:
-        one: in %{count} Tag
-        other: in %{count} Tagen

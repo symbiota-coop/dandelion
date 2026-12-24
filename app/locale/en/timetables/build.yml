@@ -1,6 +1,0 @@
-en:
-  timetables:
-    build:
-      return_to_timetables: timetables
-      return_to_timetable: timetable
-      create: Create a timetable

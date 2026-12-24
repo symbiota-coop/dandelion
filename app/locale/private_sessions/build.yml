@@ -1,0 +1,16 @@
+private_sessions:
+  build:
+    private_sessions:
+      en: private sessions
+      de: Einzelsitzungen
+      es: sesiones privadas
+      fr: séances privées
+      pt-PT: sessões privadas
+      sv: privata sessioner
+    offer:
+      en: Offer a private session
+      de: Eine Einzelsitzung anbieten
+      es: Ofrecer una sesión privada
+      fr: Proposer une séance privée
+      pt-PT: Oferecer uma sessão privada
+      sv: Erbjud en privat session

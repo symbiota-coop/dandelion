@@ -1,0 +1,37 @@
+organisations:
+  orders:
+    search_between:
+      en: Search orders between
+      de: Bestellungen suchen zwischen
+      es: Buscar pedidos entre
+      fr: Rechercher des commandes entre le
+      pt-PT: Pesquisar encomendas entre
+      sv: Sök beställningar mellan
+    and:
+      en: and
+      de: und
+      es: y
+      fr: et le
+      pt-PT: e
+      sv: och
+    containing:
+      en: containing the word
+      de: mit dem Wort
+      es: que contengan la palabra
+      fr: contenant le mot
+      pt-PT: contendo a palavra
+      sv: som innehåller ordet
+    via_affiliate:
+      en: via affiliate
+      de: über Partner
+      es: mediante afiliado
+      fr: via un affilié
+      pt-PT: via afiliado
+      sv: via affiliate
+    deleted:
+      en: Deleted
+      de: Gelöscht
+      es: Eliminado
+      fr: Supprimées
+      pt-PT: Eliminadas
+      sv: Borttagen

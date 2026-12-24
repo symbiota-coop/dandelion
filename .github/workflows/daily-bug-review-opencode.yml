@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  # Resolves the review window once, and lists the models in OPENCODE_MODELS for the review job to run one each
+  # Resolves the review window once, and lists opencode's models in config/models.yml for the review job to run one each
   setup:
     runs-on: ubuntu-26.04
     permissions:
@@ -32,18 +32,17 @@ jobs:
         id: setup
         uses: $/.github/actions/bug-review-setup
 
-      # A model in OPENCODE_MODELS can name its effort (its --variant) after a colon: opencode-go/<model>:<effort>.
-      # Models with no variants (`opencode models opencode-go --verbose`) name none, and run at their only level
+      # A model's effort is its --variant. Models with no variants (`opencode models opencode-go --verbose`) name none, and
+      # run at their only level
       - name: List models
         id: models
         run: |
-          models=$(grep -E '^OPENCODE_MODELS=' .github/models.env | cut -d= -f2- | jq -R -c '
-            split(" ") | map(select(length > 0) | (capture("^(?<model>[^:]+):(?<effort>.+)$") // {model: ., effort: ""})
-              | {model, effort, name: (.model | sub("^[^/]*/"; ""))}
+          models=$(yq -o=json .workflows.opencode config/models.yml | jq -ec '
+            map({model, effort: (.effort // ""), name: (.model | sub("^[^/]*/"; ""))}
               | .label = ([.name, .effort] | map(select(length > 0)) | join(", ")))
           ')
           if [ "$(jq length <<< "$models")" -eq 0 ]; then
-            echo "::error::OPENCODE_MODELS in .github/models.env lists no models."
+            echo "::error::workflows.opencode in config/models.yml lists no models."
             exit 1
           fi
           echo "models=$models" >> "$GITHUB_OUTPUT"

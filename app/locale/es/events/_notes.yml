@@ -1,7 +1,0 @@
-es:
-  events:
-    _notes:
-      private_note: Nota privada
-      private_notes: Notas privadas
-      placeholder: Notas privadas (solo las ven los administradores del evento)
-      save: Guardar notas

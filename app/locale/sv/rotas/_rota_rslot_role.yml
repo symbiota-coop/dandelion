@@ -1,7 +1,0 @@
-sv:
-  rotas:
-    _rota_rslot_role:
-      reopen: "Behövs inte: klicka för att öppna igen"
-      not_needed: Behövs inte
-      sign_up: Anmäl dig
-      mark_not_needed: Markera som onödig

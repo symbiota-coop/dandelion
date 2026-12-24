@@ -1,0 +1,9 @@
+root:
+  _notification_summary:
+    in_circle_html:
+      en: in <strong>%{name}</strong>
+      de: in <strong>%{name}</strong>
+      es: en <strong>%{name}</strong>
+      fr: dans <strong>%{name}</strong>
+      pt-PT: em <strong>%{name}</strong>
+      sv: i <strong>%{name}</strong>

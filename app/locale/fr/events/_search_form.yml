@@ -1,8 +1,0 @@
-fr:
-  events:
-    _search_form:
-      events_between: Événements entre le
-      and: "et le"
-      containing_the_word: contenant le mot
-      near: près de
-      online: En ligne

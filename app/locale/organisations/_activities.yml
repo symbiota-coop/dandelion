@@ -1,0 +1,61 @@
+organisations:
+  _activities:
+    create:
+      en: Create an activity
+      de: Aktivität erstellen
+      es: Crear una actividad
+      fr: Créer une activité
+      pt-PT: Criar uma atividade
+      sv: Skapa en aktivitet
+    show_inactive:
+      en:
+        one: Show %{count} inactive activity
+        other: Show %{count} inactive activities
+      de:
+        one: "%{count} inaktive Aktivität anzeigen"
+        other: "%{count} inaktive Aktivitäten anzeigen"
+      es:
+        one: Mostrar %{count} actividad inactiva
+        other: Mostrar %{count} actividades inactivas
+      fr:
+        one: Afficher %{count} activité inactive
+        other: Afficher %{count} activités inactives
+      pt-PT:
+        one: Mostrar %{count} atividade inativa
+        other: Mostrar %{count} atividades inativas
+      sv:
+        one: Visa %{count} inaktiv aktivitet
+        other: Visa %{count} inaktiva aktiviteter
+    inactive:
+      en: Inactive activities
+      de: Inaktive Aktivitäten
+      es: Actividades inactivas
+      fr: Activités inactives
+      pt-PT: Atividades inativas
+      sv: Inaktiva aktiviteter
+    show_locked:
+      en:
+        one: Show %{count} locked activity
+        other: Show %{count} locked activities
+      de:
+        one: "%{count} gesperrte Aktivität anzeigen"
+        other: "%{count} gesperrte Aktivitäten anzeigen"
+      es:
+        one: Mostrar %{count} actividad bloqueada
+        other: Mostrar %{count} actividades bloqueadas
+      fr:
+        one: Afficher %{count} activité verrouillée
+        other: Afficher %{count} activités verrouillées
+      pt-PT:
+        one: Mostrar %{count} atividade bloqueada
+        other: Mostrar %{count} atividades bloqueadas
+      sv:
+        one: Visa %{count} låst aktivitet
+        other: Visa %{count} låsta aktiviteter
+    locked:
+      en: Locked activities
+      de: Gesperrte Aktivitäten
+      es: Actividades bloqueadas
+      fr: Activités verrouillées
+      pt-PT: Atividades bloqueadas
+      sv: Låsta aktiviteter

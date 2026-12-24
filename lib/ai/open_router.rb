@@ -1,20 +1,9 @@
 class OpenRouter
   BASE_URL = 'https://openrouter.ai'.freeze
-  # Haiku 5.5 at low effort: against gemini-3.8-flash on recent prod prompts (Nov 2026) it was about a quarter of the
-  # cost and twice as fast, and made less up in feedback summaries and reports
-  CHAT_DEFAULTS = {
-    model: 'anthropic/claude-haiku-5.5',
-    context_window_size: 1_000_000,
-    reasoning_effort: 'low'
-  }.freeze
-  # voyage-4-large at 1024 dimensions: better retrieval than gemini-embedding-001 at a third of its dimensions, and
-  # about twice as fast to embed a search query. The Voyage 4 models share an embedding space, so switching between
-  # them keeps existing vectors comparable; another model or dimension count means re-embedding every event and
-  # rebuilding Searchable::VECTOR_INDEX
-  EMBEDDING_DEFAULTS = {
-    model: 'voyageai/voyage-4-large',
-    dimensions: 1024
-  }.freeze
+  # The models, and why each, are in config/models.yml
+  CHAT_DEFAULTS = AI_MODELS[:app][:chat]
+  EMBEDDING_DEFAULTS = AI_MODELS[:app][:embedding]
+  TRANSCRIPTION_DEFAULTS = AI_MODELS[:app][:transcription]
   PROMPT_LOG_LIMIT = 10_000
   # The audio formats transcription takes, as file extensions (MediaRecorder records webm in Chrome and Firefox and mp4,
   # an m4a, in Safari), and the most audio it takes inline
@@ -37,6 +26,9 @@ class OpenRouter
 
   def initialize
     @client = Faraday.new(url: BASE_URL) do |conn|
+      # For calls that don't give their own (api_post): a long completion can take most of it
+      conn.options.timeout = 60
+      conn.options.open_timeout = 10
       conn.request :json
       conn.response :json
       # Only Faraday::RetriableResponse (retry_statuses), not timeouts — so embedding timeouts stay a hard cap.
@@ -100,7 +92,10 @@ class OpenRouter
         result = schema && r ? JSON.parse(r) : r
       end
 
-      break if result
+      # Only an empty answer is asked again. An error answers the same however often it's asked (a refusal: Gemini's
+      # content filter refused 'psilocybin close to totnes' every time, after 4-8s each), and Faraday has already
+      # retried those that might pass (429s and 5xxs)
+      break if result || !response.success?
     end
 
     log_generation(prompt, result, model) if result
@@ -126,7 +121,7 @@ class OpenRouter
     end
   end
 
-  def transcribe(audio, format: 'ogg', model: 'nvidia/parakeet-tdt-0.6b-v3', full_response: false, language: nil, timeout: nil)
+  def transcribe(audio, format: 'ogg', model: TRANSCRIPTION_DEFAULTS[:model], full_response: false, language: nil, timeout: nil)
     audio_bytes = if audio.is_a?(String)
                     audio
                   else

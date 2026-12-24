@@ -1,0 +1,9 @@
+emails:
+  feedback:
+    opt_out:
+      en: Opt out of requests for feedback
+      de: Anfragen nach Feedback abbestellen
+      es: Dejar de recibir solicitudes de opiniones
+      fr: Ne plus recevoir de demandes d'avis
+      pt-PT: Deixar de receber pedidos de feedback
+      sv: Avstå från förfrågningar om feedback

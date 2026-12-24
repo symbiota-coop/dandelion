@@ -1,7 +1,0 @@
-pt-PT:
-  events:
-    _event_labels:
-      featured: Em destaque
-      sales_ended: Vendas terminadas
-      sold_out: Esgotado
-      locked: Bloqueado

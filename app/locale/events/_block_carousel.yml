@@ -1,0 +1,30 @@
+events:
+  _block_carousel:
+    on_demand:
+      en: On-demand
+      de: On-Demand
+      es: A la carta
+      fr: À la demande
+      pt-PT: A pedido
+      sv: On demand
+    recording_from_html:
+      en: ! "Recording from %{month} \U0001F37F"
+      de: ! "Aufzeichnung vom %{month} \U0001F37F"
+      es: ! "Grabación de %{month} \U0001F37F"
+      fr: ! "Enregistrement de %{month} \U0001F37F"
+      pt-PT: ! "Gravação de %{month} \U0001F37F"
+      sv: ! "Inspelning från %{month} \U0001F37F"
+    sales_ended:
+      en: Sales ended
+      de: Verkauf beendet
+      es: Ventas finalizadas
+      fr: Ventes terminées
+      pt-PT: Vendas terminadas
+      sv: Försäljningen har avslutats
+    sold_out:
+      en: Sold out
+      de: Ausverkauft
+      es: Agotado
+      fr: Complet
+      pt-PT: Esgotado
+      sv: Slutsåld

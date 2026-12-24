@@ -1,9 +1,0 @@
-fr:
-  rotas:
-    _shift_summary:
-      your_shifts: Vos créneaux
-      points:
-        one: "%{number} point"
-        other: "%{number} points"
-      resign_confirm: Se retirer de ce créneau ?
-      remove_confirm: Retirer cette personne de ce créneau ?

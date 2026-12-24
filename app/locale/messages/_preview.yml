@@ -1,0 +1,16 @@
+messages:
+  _preview:
+    active:
+      en: Active %{time} ago
+      de: Vor %{time} aktiv
+      es: Activo hace %{time}
+      fr: Actif il y a %{time}
+      pt-PT: Ativo há %{time}
+      sv: Aktiv för %{time} sedan
+    never_logged_in:
+      en: Never logged in
+      de: Noch nie angemeldet
+      es: Nunca ha iniciado sesión
+      fr: Jamais connecté
+      pt-PT: Nunca iniciou sessão
+      sv: Har aldrig loggat in

@@ -1,0 +1,21 @@
+locations:
+  _header:
+    check_out:
+      en:
+        one: Check out %{count} upcoming event near %{query} on Dandelion
+        other: Check out %{count} upcoming events near %{query} on Dandelion
+      de:
+        one: "Entdecken Sie %{count} bevorstehende Veranstaltung in der Nähe von %{query} auf Dandelion"
+        other: "Entdecken Sie %{count} bevorstehende Veranstaltungen in der Nähe von %{query} auf Dandelion"
+      es:
+        one: Descubre %{count} próximo evento cerca de %{query} en Dandelion
+        other: Descubre %{count} próximos eventos cerca de %{query} en Dandelion
+      fr:
+        one: Découvrez %{count} événement à venir près de %{query} sur Dandelion
+        other: Découvrez %{count} événements à venir près de %{query} sur Dandelion
+      pt-PT:
+        one: Descubra %{count} próximo evento perto de %{query} no Dandelion
+        other: Descubra %{count} próximos eventos perto de %{query} no Dandelion
+      sv:
+        one: Kolla in %{count} kommande evenemang nära %{query} på Dandelion
+        other: Kolla in %{count} kommande evenemang nära %{query} på Dandelion

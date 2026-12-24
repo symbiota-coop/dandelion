@@ -1,4 +1,0 @@
-pt-PT:
-  emails:
-    event_destroyed:
-      deleted: "%{name} eliminou o evento %{event}, %{when}."
