@@ -110,7 +110,7 @@ module AccountFields
     def location_shown_to(viewer, also: [])
       return all if viewer&.admin?
 
-      any_of({ :location_privacy.in => ['Public', nil], :has_signed_in => true, :hidden => false }, { :id.in => [viewer&.id, *also].compact })
+      self.and('$or' => [{ :location_privacy.in => ['Public', nil], :has_signed_in => true, :hidden => false }, { :id.in => [viewer&.id, *also].compact }])
     end
 
     # The English name is stored; each is shown in the page's language

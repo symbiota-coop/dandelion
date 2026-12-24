@@ -133,7 +133,7 @@ class Gathering
   # someone who joined by a ticket counts once their application is accepted
   def memberships_let_in
     applications_let_in = mapplications.and(:processed_by_id.ne => nil).pluck(:id) + Verdict.proposers.and(gathering_id: id).pluck(:mapplication_id)
-    memberships.any_of({ account_id: account_id }, { :added_by_id.ne => nil }, { :mapplication_id.in => applications_let_in })
+    memberships.and('$or' => [{ account_id: account_id }, { :added_by_id.ne => nil }, { :mapplication_id.in => applications_let_in }])
   end
 
   def stripe_webhook_url

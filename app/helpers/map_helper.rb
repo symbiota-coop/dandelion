@@ -17,10 +17,10 @@ Dandelion::App.helpers do
     return false unless in_gatherings && current_account
 
     viewer_memberships = current_account.memberships
-    Membership.and(account_id: account.id).any_of(
+    Membership.and(account_id: account.id).and('$or' => [
       { location_shared_with: 'members', :gathering_id.in => viewer_memberships.pluck(:gathering_id) },
       { location_shared_with: 'admins', :gathering_id.in => viewer_memberships.and(admin: true).pluck(:gathering_id) }
-    ).exists?
+    ]).exists?
   end
 
   def encrypt_map_id(model_name, id)
