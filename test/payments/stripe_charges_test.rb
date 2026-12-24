@@ -64,7 +64,7 @@ class PaymentsStripeChargesTest < ActiveSupport::TestCase
         Struct.new(:id, :result).new(id, Struct.new(:url).new('https://files.stripe.com/v1/files/file_1/contents'))
       }) do
         StripeTransaction.stub(:sleep, nil) do
-          Net::HTTP.stub(:start, lambda { |host, _port, use_ssl:, &block|
+          Net::HTTP.stub(:start, lambda { |host, _port, use_ssl:, **_timeouts, &block|
             calls[:downloads] << [host, use_ssl]
             block.call(http)
           }) do
