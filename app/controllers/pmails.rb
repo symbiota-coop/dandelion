@@ -165,7 +165,7 @@ Dandelion::App.controller do
     @organisation = @_organisation
     # Only the organisation's admins: deleting an attachment breaks it in mails already sent
     halt 403 unless organisation_admin?
-    @organisation.attachments.find(params[:attachment_id]).try(:destroy)
+    @organisation.attachments.find(params[:attachment_id])&.destroy
     200
   end
 end

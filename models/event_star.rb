@@ -13,6 +13,6 @@ class EventStar
   end
 
   after_destroy do
-    account.notifications_as_circle.find_by(notifiable_type: 'Event', notifiable_id: event.id, type: 'starred_event').try(:destroy)
+    account.notifications_as_circle.find_by(notifiable_type: 'Event', notifiable_id: event.id, type: 'starred_event')&.destroy
   end
 end

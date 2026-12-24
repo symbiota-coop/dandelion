@@ -10,11 +10,11 @@
           <input type="hidden" id="ticket-type-waitlist-ticket-type-id">
           <div class="mb-3">
             <label for="ticket-type-waitlist-name"><%= t('common.name') %></label>
-            <input type="text" class="form-control" id="ticket-type-waitlist-name" value="<%= current_account.try(:name) %>" required>
+            <input type="text" class="form-control" id="ticket-type-waitlist-name" value="<%= current_account&.name %>" required>
           </div>
           <div class="mb-3">
             <label for="ticket-type-waitlist-email"><%= t('common.email') %></label>
-            <input type="email" class="form-control" id="ticket-type-waitlist-email" value="<%= current_account.try(:email) %>" required>
+            <input type="email" class="form-control" id="ticket-type-waitlist-email" value="<%= current_account&.email %>" required>
           </div>
           <% if ENV['RECAPTCHA_SITE_KEY'] %>
             <div class="g-recaptcha mb-2" data-sitekey="<%= ENV['RECAPTCHA_SITE_KEY'] %>"></div>

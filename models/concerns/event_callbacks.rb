@@ -9,7 +9,7 @@ module EventCallbacks
       event_facilitations.create account: revenue_sharer if revenue_sharer
 
       activity.set(locked: false) if activity
-      organisation.try(:update_paid_up)
+      organisation&.update_paid_up
     end
 
     after_save do
@@ -57,7 +57,7 @@ module EventCallbacks
     end
 
     after_destroy do
-      organisation.try(:update_paid_up)
+      organisation&.update_paid_up
     end
 
     after_create do

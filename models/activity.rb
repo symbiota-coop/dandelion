@@ -145,7 +145,7 @@ class Activity
           activity_application.created_at.to_fs(:db_local),
           activity_application.word_count,
           activity_application.status,
-          activity_application.statused_by.try(:name),
+          activity_application.statused_by&.name,
           (activity_application.statused_at.to_fs(:db_local) if activity_application.statused_at),
           activity_application.answers
         ]

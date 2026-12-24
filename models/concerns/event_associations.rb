@@ -162,13 +162,13 @@ module EventAssociations
 
   def discussers
     Account.and(:id.in =>
-        [account.try(:id), revenue_sharer.try(:id), coordinator.try(:id)].compact +
+        [account&.id, revenue_sharer&.id, coordinator&.id].compact +
         event_facilitator_ids)
   end
 
   def subscribed_members
     Account.and(:id.in =>
-        [account.try(:id), revenue_sharer.try(:id), coordinator.try(:id)].compact +
+        [account&.id, revenue_sharer&.id, coordinator&.id].compact +
         event_facilitator_ids +
         attendee_ids)
   end

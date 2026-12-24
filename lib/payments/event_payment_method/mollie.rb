@@ -33,7 +33,7 @@ class EventPaymentMethod
     def self.refund(record, on_error:, amount: nil, **)
       return if record.mollie_payment_id.blank?
 
-      amount ||= record.try(:value)
+      amount ||= record.value
       ::Mollie::Payment::Refund.create(
         payment_id: record.mollie_payment_id,
         amount: amount_hash(amount, record.currency),

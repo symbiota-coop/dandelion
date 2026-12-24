@@ -79,6 +79,7 @@ class LintTest < Minitest::Test
         'refute has_css?(".x")' => 1, 'assert_equal false, page.has_sibling?("x")' => 1, 'assert_equal true, page.has_css?(".x")' => 0,
         'assert page.has_css?(".x")' => 0, 'refute page.has_no_css?(".x")' => 0, 'refute foo.valid?' => 0
       },
+      'Dandelion/Try' => { 'x.try { |y| y.z }' => 1, 'x&.try(:y, 1)' => 1, 'x.try!(:y)' => 1, 'try(:y)' => 1, 'x&.y' => 0, 'x.try' => 0 },
       'Dandelion/RefuteNot' => {
         'assert_not x, "y"' => 1, 'assert !x.y?' => 1, 'assert !!x' => 1, 'assert_not !x' => 1, 'assert((not x))' => 1,
         'assert !(a && b), "y"' => 1, 'assert x' => 0, 'refute x' => 0, 'assert !x == y' => 0

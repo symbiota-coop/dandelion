@@ -17,7 +17,7 @@ Dandelion::App.helpers do
       if fragment && fragment.expires > Time.now
         fragment.value
       else
-        fragment.try(:destroy)
+        fragment&.destroy
         begin
           Fragment.create(event: event, key: key, value: render.call, expires: expires).value
         rescue Mongo::Error::OperationFailure # protect against race condition

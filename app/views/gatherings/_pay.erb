@@ -28,9 +28,9 @@
     currencySymbol: money_symbol(@gathering.currency),
     stripePk: @gathering.stripe_pk,
     evmAddress: @gathering.evm_address,
-    contractAddress: (@gathering.currency == 'USD' ? Token.object('BREAD').contract_address : @gathering.token.try(:contract_address)),
-    networkId: @gathering.chain.try(:network_id),
-    networkName: @gathering.chain.try(:name)
+    contractAddress: (@gathering.currency == 'USD' ? Token.object('BREAD').contract_address : @gathering.token&.contract_address),
+    networkId: @gathering.chain&.network_id,
+    networkName: @gathering.chain&.name
   }
 %>
 <script type="application/json" id="gathering-pay-config">

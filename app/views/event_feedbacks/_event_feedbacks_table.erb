@@ -167,7 +167,7 @@
     <td>
       <%= event_feedback.created_at %>
     </td>
-    <% if organisation_admin?(event_feedback.event.try(:organisation)) %>
+    <% if organisation_admin?(event_feedback.event&.organisation) %>
       <td class="desktop">
         <a data-method="post" class="btn btn-danger" href="/event_feedbacks/<%= event_feedback.id %>/destroy" data-confirm="<%= t('.delete_confirm') %>"><i class="bi bi-x-lg"></i></a>
       </td>

@@ -222,7 +222,7 @@ class Gathering
     if currency == 'USD'
       Chain.object('Gnosis Chain')
     else
-      token.try(:chain)
+      token&.chain
     end
   end
 

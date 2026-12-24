@@ -66,7 +66,7 @@ module EventNotifications
         subject: reminder_subject,
         locals: { event: event, tickets_table: tickets_table, include_cancel_rsvp: include_cancel_rsvp },
         from: ENV['REMINDERS_EMAIL_FULL'],
-        reply_to: event.email || event.organisation.try(:reply_to)
+        reply_to: event.email || event.organisation&.reply_to
       )
     end
     set(sent_reminders_at: Time.now) if account_id == :all
@@ -108,7 +108,7 @@ module EventNotifications
       subject: -> { I18n.t('models.event_notifications.star_reminder_subject', name: event.name) },
       locals: { event: event, tickets_table: EmailHelper.render(:_tickets_table, event: event) },
       from: ENV['REMINDERS_EMAIL_FULL'],
-      reply_to: event.email || event.organisation.try(:reply_to)
+      reply_to: event.email || event.organisation&.reply_to
     )
     set(sent_star_reminders_at: Time.now) if account_id == :all
   end
@@ -158,7 +158,7 @@ module EventNotifications
       ),
       locals: { event: event },
       from: ENV['FEEDBACK_EMAIL_FULL'],
-      reply_to: event.email || event.organisation.try(:reply_to)
+      reply_to: event.email || event.organisation&.reply_to
     )
     set(sent_feedback_requests_at: Time.now) if account_id == :all
     puts "#{log_prefix}: done sent_feedback_requests_at=#{sent_feedback_requests_at}"
@@ -174,7 +174,7 @@ module EventNotifications
       to: waiters.and(unsubscribed: false),
       subject: -> { I18n.t('models.event_notifications.waitlist_tickets_available_subject', name: name) },
       locals: { event: self },
-      reply_to: email || organisation.try(:reply_to)
+      reply_to: email || organisation&.reply_to
     )
   end
 
@@ -192,7 +192,7 @@ module EventNotifications
       to: Account.and(:id.in => ticket_type.ticket_type_waitships.pluck(:account_id).compact, unsubscribed: false),
       subject: -> { I18n.t('models.event_notifications.ticket_type_waitlist_tickets_available_subject', ticket_type: ticket_type.name, name: name) },
       locals: { event: self, ticket_type: ticket_type },
-      reply_to: email || organisation.try(:reply_to)
+      reply_to: email || organisation&.reply_to
     )
   end
 

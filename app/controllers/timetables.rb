@@ -235,7 +235,7 @@ Dandelion::App.controller do
     @gathering = gathering_from_params
     @tactivity = @gathering.tactivities.find(params[:id]) || not_found
     membership_required!
-    @tactivity.attendances.find_by(account: current_account).try(:destroy)
+    @tactivity.attendances.find_by(account: current_account)&.destroy
     request.xhr? ? 200 : redirect(back)
   end
 end

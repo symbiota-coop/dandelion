@@ -492,7 +492,7 @@ Dandelion::App.controller do
     verification_required!(return_to: '/accounts/providers', notice: t('controllers.accounts.disconnect_code'))
     @provider = Provider.object(params[:provider]) || not_found
     @account = current_account
-    if @account.provider_links.find_by(provider: @provider.display_name).try(:destroy)
+    if @account.provider_links.find_by(provider: @provider.display_name)&.destroy
       flash[:notice] = "<i class=\"#{@provider.icon}\"></i> #{t('controllers.accounts.disconnected')}"
       redirect '/accounts/providers'
     else

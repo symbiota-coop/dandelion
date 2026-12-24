@@ -134,7 +134,7 @@ module OrderNotifications
     return unless account&.phone.present?
 
     order_url = "#{ENV['BASE_URI']}/orders/#{public_id}"
-    wd = event.when_details(account.try(:time_zone))
+    wd = event.when_details(account&.time_zone)
     when_text = wd ? ", #{wd.split(' (UTC')[0]}" : ''
     message = I18n.t('models.order_notifications.signal_order_link', name: event.name, when_text: when_text, order_url: order_url)
 

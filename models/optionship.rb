@@ -25,5 +25,5 @@ class Optionship
   validates_same_parent :option, via: :gathering
 
   after_save { option.optionships.each { |optionship| optionship.membership.update_requested_contribution } }
-  after_destroy { option.optionships.each { |optionship| optionship.membership.try(:update_requested_contribution) } }
+  after_destroy { option.optionships.each { |optionship| optionship.membership&.update_requested_contribution } }
 end

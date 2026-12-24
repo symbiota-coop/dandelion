@@ -346,7 +346,7 @@ Dandelion::App.controller do
     sign_in_required!
     @event = event_from_params
     @event_star = @event.event_stars.find_by(account: current_account)
-    @event_star.try(:destroy)
+    @event_star&.destroy
     200
   end
 

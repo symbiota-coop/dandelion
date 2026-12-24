@@ -46,7 +46,7 @@ class Order
     end
     if cohost && !affiliate_type && !affiliate_id
       self.affiliate_type = 'Organisation'
-      self.affiliate_id = Organisation.find_by(slug: cohost).try(:id)
+      self.affiliate_id = Organisation.find_by(slug: cohost)&.id
     end
     if affiliate_type && %w[Account Organisation].include?(affiliate_type) && affiliate_id
       resolved = affiliate_type.constantize.find(affiliate_id)
@@ -236,7 +236,7 @@ class Order
   def description(include_donations: true)
     d = description_elements(include_donations: include_donations)
     text = event.organisation.use_event_slugs_in_order_descriptions ? "#{event.slug}, " : "#{event.name}, "
-    text + "#{event.when_details(account.try(:time_zone))}#{" at #{event.location}" if event.location != 'Online'}#{": #{d.join(', ')}" unless d.empty?}"
+    text + "#{event.when_details(account&.time_zone)}#{" at #{event.location}" if event.location != 'Online'}#{": #{d.join(', ')}" unless d.empty?}"
   end
 
   def update_destination_payment
@@ -268,7 +268,7 @@ class Order
   # which come after its orders in the event's associations, so they're still there when its orders are destroyed
   after_destroy :refund_later
   def refund_later
-    return if prevent_refund || event.try(:prevent_order_refunds)
+    return if prevent_refund || event&.prevent_order_refunds
     return unless refund_due?
 
     Order.delay.refund_destroyed(id.to_s, event.contacts.map { |contact| contact.id.to_s })
@@ -311,7 +311,7 @@ class Order
           pdf.move_down 0.5 * cm
           pdf.text order.event.name, align: :center, size: 32
           pdf.move_down 0.5 * cm
-          pdf.text order.event.when_details(order.account.try(:time_zone)), align: :center, size: 14
+          pdf.text order.event.when_details(order.account&.time_zone), align: :center, size: 14
           pdf.move_down 0.5 * cm
           pdf.indent((width / 2) - (qr_size / 2) - margin) do
             pdf.print_qr_code ticket.public_id, extent: qr_size

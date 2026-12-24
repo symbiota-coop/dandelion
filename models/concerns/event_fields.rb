@@ -102,7 +102,7 @@ module EventFields
     if event_terms_and_conditions_override?
       terms_and_conditions if terms_and_conditions.present?
     else
-      organisation.try(:terms_and_conditions)
+      organisation&.terms_and_conditions
     end
   end
 
@@ -110,7 +110,7 @@ module EventFields
     if event_terms_and_conditions_override?
       terms_and_conditions_url if terms_and_conditions_url.present?
     else
-      organisation.try(:terms_and_conditions_url)
+      organisation&.terms_and_conditions_url
     end
   end
 
@@ -122,7 +122,7 @@ module EventFields
     if event_terms_and_conditions_override?
       terms_and_conditions_check_box
     else
-      organisation.try(:terms_and_conditions_check_box)
+      organisation&.terms_and_conditions_check_box
     end
   end
 

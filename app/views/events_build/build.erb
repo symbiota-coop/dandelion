@@ -40,10 +40,10 @@
     organisationId: @event.organisation_id.to_s,
     newRecord: @event.new_record?,
     timeZoneSuffix: t('.time_zone_suffix', zone: Time.zone.now.strftime('%Z'), offset: Time.zone.now.formatted_offset),
-    imageRequiredWidth: @event.organisation.try(:event_image_required_width),
-    imageRequiredHeight: @event.organisation.try(:event_image_required_height),
+    imageRequiredWidth: @event.organisation&.event_image_required_width,
+    imageRequiredHeight: @event.organisation&.event_image_required_height,
     isOrgAdmin: !!organisation_admins_or_event_managers?(@event.organisation),
-    revenueSharingEnabled: !!@event.organisation.try(:stripe_client_id),
+    revenueSharingEnabled: !!@event.organisation&.stripe_client_id,
     eventSlug: (@event.slug unless @event.new_record?)
   }
 %>
