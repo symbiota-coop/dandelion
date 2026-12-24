@@ -57,7 +57,8 @@ class SearchQuerySplitter
       @months ||= names(:month_names, Date::MONTHNAMES).merge(Date::ABBR_MONTHNAMES.each_with_index.to_h.compact_blank.except(nil).transform_keys(&:downcase), 'sept' => 9)
     end
 
-    # The number of each day of the week (Sunday is 0) by its normalised name, in every language
+    # The number of each day of the week (Sunday is 0) by its normalised name, with spaces for hyphens, in every
+    # language
     def weekdays
       @weekdays ||= names(:day_names, Date::DAYNAMES)
     end
@@ -123,7 +124,7 @@ class SearchQuerySplitter
 
     def names(key, english)
       ([english] + (Translation::LOCALES.keys - ['en']).map { |locale| I18n.t("date.#{key}", locale: locale) })
-        .flat_map { |list| list.each_with_index.reject { |name, _| name.blank? } }.to_h { |name, number| [normalise(name), number] }
+        .flat_map { |list| list.each_with_index.reject { |name, _| name.blank? } }.to_h { |name, number| [normalise(name).tr('-', ' '), number] }
     end
   end
 
@@ -220,7 +221,7 @@ class SearchQuerySplitter
     else
       return
     end
-    day = from + ((self.class.weekdays[match[:weekday]] - from.wday) % 7)
+    day = from + ((self.class.weekdays[match[:weekday].tr('-', ' ')] - from.wday) % 7)
     [day, day]
   end
 
