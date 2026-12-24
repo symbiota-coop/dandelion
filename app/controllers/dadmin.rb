@@ -40,7 +40,7 @@ Dandelion::App.controller :dadmin do
       end
     end
 
-    @resources = @resources.order_by(@o => @d) if @o && @d
+    @resources = @resources.order("#{@o} #{@d}") if @o && @d
     @index_fields = dadmin_fields(@model).select { |_fieldname, options| options[:index] }
     case content_type
     when :html

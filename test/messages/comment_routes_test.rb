@@ -37,7 +37,7 @@ class MessagesCommentRoutesTest < ActiveSupport::TestCase
 
     post '/comment', comment: { commentable_type: 'Team', commentable_id: @team.id, post_id: @post.id, body: 'Allowed' }
     assert last_response.redirect?
-    assert_equal ['Secret plans', 'Allowed'], @post.comments.order(created_at: :asc).pluck(:body)
+    assert_equal ['Secret plans', 'Allowed'], @post.comments.order('created_at asc').pluck(:body)
   end
 
   # Deleting comments

@@ -204,7 +204,7 @@ class Organisation
   # an order whose payment confirms days later (GoCardless) still reaches the top of the feed; orders from before
   # completed_at existed sort last, newest first, so the same ones fill the end of the feed on every poll
   def admin_orders(limit: 100)
-    Order.complete.and(:event_id.in => events_including_cohosted.hinted(Event::HOSTS_INDEX).pluck(:id)).includes(:account, :event).order(completed_at: :desc, created_at: :desc).limit(limit)
+    Order.complete.and(:event_id.in => events_including_cohosted.hinted(Event::HOSTS_INDEX).pluck(:id)).includes(:account, :event).order('completed_at desc, created_at desc').limit(limit)
   end
 
   # A local group's option in the events page's Location select, which is also what's geocoded when it's picked:

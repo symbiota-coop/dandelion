@@ -93,19 +93,19 @@ module Daily
 
   # The latest date with an edition, up to today
   def self.latest_date(location: nil)
-    date_of(Stash.and(:key.gt => prefix(location), :key.lte => key(today, location: location)).order(key: -1), location)
+    date_of(Stash.and(:key.gt => prefix(location), :key.lte => key(today, location: location)).order('key desc'), location)
   end
 
   # The nearest dates either side of date with an edition, for the arrows. Forward goes to today if no later
   # edition is out, so today stays reachable before errands:late has made it
   def self.previous_date(date, location: nil)
-    date_of(Stash.and(:key.gt => prefix(location), :key.lt => key(date, location: location)).order(key: -1), location)
+    date_of(Stash.and(:key.gt => prefix(location), :key.lt => key(date, location: location)).order('key desc'), location)
   end
 
   def self.next_date(date, location: nil)
     return if date >= today
 
-    date_of(Stash.and(:key.gt => key(date, location: location), :key.lte => key(today, location: location)).order(key: 1), location) || today
+    date_of(Stash.and(:key.gt => key(date, location: location), :key.lte => key(today, location: location)).order('key asc'), location) || today
   end
 
   def self.date_of(stashes, location)

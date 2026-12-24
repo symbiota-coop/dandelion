@@ -160,7 +160,7 @@ class GatheringPaymentsTest < ActiveSupport::TestCase
     assert_equal [900, 'SEK'], sent[:hash][:line_items].first.values_at(:amount, :currency)
     start_card_payment('3')
     assert_equal 200, last_response.status
-    assert_equal [1, 9, 3], membership_of(member).payments.order(created_at: :asc).map(&:amount)
+    assert_equal [1, 9, 3], membership_of(member).payments.order('created_at asc').map(&:amount)
 
     # Stripe's least in pesos is a whole number already, and tokens take any whole number
     @gathering.set(currency: 'MXN')

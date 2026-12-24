@@ -494,7 +494,7 @@ class Account
   # it would go, leaving its membership behind. The gatherings it admins stay locked until its memberships are gone,
   # so another admin can't leave meanwhile; taken in id order, like every hold on several gatherings
   around_destroy do |_account, destroy|
-    gatherings = Gathering.and(:id.in => memberships.and(admin: true).pluck(:gathering_id)).order_by(id: 1).to_a
+    gatherings = Gathering.and(:id.in => memberships.and(admin: true).pluck(:gathering_id)).order('id asc').to_a
     RecordLock.hold(*gatherings) { destroy.call if gatherings_as_only_admin.none? }
   end
 
