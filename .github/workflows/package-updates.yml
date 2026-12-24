@@ -2,6 +2,7 @@ name: Package Updates
 
 # Each night, updates what /stats/packages lists (script/update_packages.rb) and opens a pull request with the changes,
 # or updates the one already open, on the package-updates branch, which each run rebuilds from master.
+# package-updates-merge.yml merges it once CI passes, if the PACKAGE_UPDATES_AUTO_MERGE variable is true
 #
 # Auth: PACKAGE_UPDATES_TOKEN secret, a fine-grained PAT for this repo with Contents, Pull requests and Workflows: read
 # and write. Not the workflow's own token: that can't push changes to workflow files (the actions' pins), and its pushes

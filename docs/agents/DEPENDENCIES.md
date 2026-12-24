@@ -6,6 +6,8 @@ The detail behind AGENTS.md's Dependencies section. Read it before adding or bum
 
 Each night `.github/workflows/package-updates.yml` runs `script/update_packages.rb`, which updates the gems, frontend packages, the linters' and MCP servers' npm packages, and actions `/stats/packages` lists to their newest releases out of the cooldown, and opens (or refreshes) a pull request from the `package-updates` branch. To keep a package on a major version, add it to `HOLD` in the script (or give a gem a constraint in the Gemfile).
 
+While the repository variable `PACKAGE_UPDATES_AUTO_MERGE` is `true` (GitHub's Settings > Secrets and variables > Actions > Variables), `.github/workflows/package-updates-merge.yml` rebase-merges that pull request once all its checks pass, with nobody reviewing it. It leaves one with a failing check, or with commits the nightly workflow didn't make, for someone to merge. Unset the variable, or set it to anything else, to merge them all by hand.
+
 The nightly updates bump the exact pins in both `package.json` files, their `overrides` included, then run `npm update --before=<a week ago> --ignore-scripts`, which moves the packages' own dependencies in the lockfiles within their ranges, as `bundle lock --update` does for gems'.
 
 ## How each kind keeps the cooldown
