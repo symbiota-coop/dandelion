@@ -426,6 +426,70 @@ class MessagesPmailSendingTest < ActiveSupport::TestCase
     assert last_response.redirect?
   end
 
+  # The params naming each kind of owner, the owner, and the to_option of a mail to its people
+  def each_pmail_owner
+    { organisation_id: [@organisation, 'everyone'],
+      activity_id: [@activity, "activity:#{@activity.id}"],
+      local_group_id: [@local_group, "local_group:#{@local_group.id}"],
+      event_id: [@event, "event:#{@event.id}"] }.each do |param, (owner, to_option)|
+      yield "#{param}=#{owner.id}", owner, to_option
+    end
+  end
+
+  test "a mail written for an organisation, activity, local group or event is the organisation's, and sending or deleting it goes back to the owner's mails" do
+    covers_route 'POST /pmails/new'
+    covers_route 'POST /pmails/:pmail_id/edit'
+    covers_route 'POST /pmails/:pmail_id/destroy'
+    create_full_event_hierarchy
+    link_mailgun
+    sign_in_with_rack(@account)
+
+    each_pmail_owner do |scope, owner, to_option|
+      fields = { from: "Admin <admin@#{ENV['DOMAIN']}>", subject: "For the #{owner.class}", body: 'Hi', to_option: to_option }
+      assert_difference 'Pmail.count', 1 do
+        post "/pmails/new?#{scope}", pmail: fields
+      end
+      pmail = Pmail.find_by(subject: fields[:subject])
+      assert_equal [@organisation, @account, to_option], [pmail.organisation, pmail.account, pmail.to_selected]
+      assert_equal edit_path(pmail, scope), URI(last_response.location).request_uri
+
+      post edit_path(pmail, scope), pmail: { subject: fields[:subject] }, send: 1
+      assert_equal "#{owner.path}/pmails", URI(last_response.location).request_uri
+      assert pmail.reload.requested_send_at
+
+      draft = FactoryBot.create(:pmail, organisation: @organisation, to_option: to_option)
+      post "/pmails/#{draft.id}/destroy?#{scope}"
+      assert_equal "#{owner.path}/pmails", URI(last_response.location).request_uri
+      assert_nil Pmail.find(draft.id)
+    end
+    assert_equal 4, queued_jobs(:send_pmail).count
+  end
+
+  test "someone who isn't an admin of the organisation, activity, local group or event can't write, send or delete its mails" do
+    covers_route 'POST /pmails/new'
+    covers_route 'POST /pmails/:pmail_id/edit'
+    covers_route 'POST /pmails/:pmail_id/destroy'
+    create_full_event_hierarchy
+    link_mailgun
+    sign_in_with_rack(follower_of(@organisation))
+
+    each_pmail_owner do |scope, owner, to_option|
+      pmail = FactoryBot.create(:pmail, organisation: @organisation, to_option: to_option, subject: 'Unchanged')
+      assert_no_difference 'Pmail.count' do
+        post "/pmails/new?#{scope}", pmail: { from: pmail.from, subject: 'Mine', body: 'Hi', to_option: to_option }
+        assert_equal owner.path, URI(last_response.location).request_uri
+        post edit_path(pmail, scope), pmail: { subject: 'Changed' }, send: 1
+        assert_equal owner.path, URI(last_response.location).request_uri
+        post "/pmails/#{pmail.id}/destroy?#{scope}"
+        assert_equal owner.path, URI(last_response.location).request_uri
+      end
+      pmail.reload
+      assert_equal 'Unchanged', pmail.subject
+      assert_nil pmail.requested_send_at
+    end
+    assert_equal 0, queued_jobs(:send_pmail).count
+  end
+
   # Sending
 
   test 'a test goes only to the admin sending it, marked as a test' do
