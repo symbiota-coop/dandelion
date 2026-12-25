@@ -2,6 +2,7 @@ class Order
   include Mongoid::Document
   include Mongoid::Timestamps
   include CoreExtensions
+  include Currencies
 
   include Mongoid::Paranoia
 
@@ -84,10 +85,6 @@ class Order
   end
   after_destroy do
     event.clear_cache if event
-  end
-
-  def self.currencies
-    CURRENCY_OPTIONS
   end
 
   def self.affiliate_types

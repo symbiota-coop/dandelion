@@ -2,6 +2,7 @@ class Crediting
   include Mongoid::Document
   include Mongoid::Timestamps
   include CoreExtensions
+  include Currencies
 
   extend Dragonfly::Model
 
@@ -13,8 +14,4 @@ class Crediting
 
 
   validates_presence_of :amount, :currency
-
-  def self.currencies
-    CURRENCY_OPTIONS
-  end
 end

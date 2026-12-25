@@ -7,6 +7,7 @@ class Organisation
   include Mongoid::Document
   include Mongoid::Timestamps
   include CoreExtensions
+  include Currencies
   include SlugLookup
 
   extend Dragonfly::Model
@@ -171,10 +172,6 @@ class Organisation
                                                              { '$match' => { count: { '$gt' => 1 } } }
                                                            ]).map { |group| group['_id'] }
     candidates.and(:id.nin => more_followers).order('created_at asc')
-  end
-
-  def self.currencies
-    CURRENCY_OPTIONS
   end
 
   def self.lead
