@@ -33,23 +33,23 @@ function calendarOptions (options) {
 // them from, the view and date to open on, and in embeds (data-embed) the organisation's own colour, with events opening
 // in the parent window
 document.addEventListener('DOMContentLoaded', function () {
-  var calendarEl = document.querySelector('#calendar[data-events-url]')
+  const calendarEl = document.querySelector('#calendar[data-events-url]')
   if (!calendarEl) return
-  var data = calendarEl.dataset
+  const data = calendarEl.dataset
 
-  var options = calendarOptions({
+  const options = calendarOptions({
     initialView: data.view,
     initialDate: data.date || undefined,
     events: function (fetchInfo, successCallback, failureCallback) {
       // The page's own filters, with the dates FullCalendar is showing
-      var params = $.deparam(window.location.search.substring(1))
+      const params = $.deparam(window.location.search.substring(1))
       params.from = fetchInfo.start.toISOString().split('T')[0]
       params.to = fetchInfo.end.toISOString().split('T')[0]
       $.getJSON(data.eventsUrl + '?' + $.param(params))
         .then(function (events) {
           successCallback(events.map(function (event) {
             // Multi-day events show on their start day only, as all-day events
-            var isMultiDay = new Date(event.start_time).toDateString() !== new Date(event.end_time).toDateString()
+            const isMultiDay = new Date(event.start_time).toDateString() !== new Date(event.end_time).toDateString()
             return {
               id: event.id,
               title: isMultiDay ? event.name + ' starts' : event.name,
@@ -76,8 +76,8 @@ document.addEventListener('DOMContentLoaded', function () {
       info.jsEvent.preventDefault()
     },
     eventDidMount: function (info) {
-      var location = info.event.extendedProps.location
-      var locationIcon = location === 'Online' ? '<i class="bi bi-camera-video-fill"></i> ' : '<i class="bi bi-geo-alt-fill"></i> '
+      const location = info.event.extendedProps.location
+      const locationIcon = location === 'Online' ? '<i class="bi bi-camera-video-fill"></i> ' : '<i class="bi bi-geo-alt-fill"></i> '
       $(info.el).tooltip({
         title: '<strong>' + info.event.title + '</strong><br>' +
           (location ? locationIcon + location + '<br>' : '') +

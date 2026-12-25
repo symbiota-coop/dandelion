@@ -5,7 +5,7 @@
 
 <script>
   $(function () {
-    var colIndex = $("#stripe-charges th").toArray().indexOf($("th[data-col-name='created-at']")[0])
+    const colIndex = $("#stripe-charges th").toArray().indexOf($("th[data-col-name='created-at']")[0])
     $('#stripe-charges').DataTable({info: false, paging: false, searching: false, order: [[colIndex, "desc"]]})
   })
 </script>

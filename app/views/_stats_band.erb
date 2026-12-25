@@ -160,12 +160,12 @@
   $(function () {
     // Sparklines: a line over a soft area, from the monthly values
     $('.stats-band [data-sparkline]').each(function () {
-      var values = $(this).data('sparkline').split(',').map(Number)
-      var max = Math.max.apply(null, values)
-      var min = Math.min.apply(null, values) * 0.8
-      var w = 120
-      var h = 32
-      var line = values.map(function (v, i) {
+      const values = $(this).data('sparkline').split(',').map(Number)
+      const max = Math.max.apply(null, values)
+      const min = Math.min.apply(null, values) * 0.8
+      const w = 120
+      const h = 32
+      const line = values.map(function (v, i) {
         return [(i / (values.length - 1)) * w, h - ((v - min) / (max - min)) * h].join(',')
       }).join(' ')
       $(this).html('<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none">' +
@@ -175,11 +175,11 @@
 
     // Count up once the band scrolls into view, unless motion is reduced (or for the how-to video)
     if (<%== (ENV['CREATE_VIDEO'] ? true : false).to_json %> || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    var observer = new IntersectionObserver(function (entries) {
+    const observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return
         observer.unobserve(entry.target)
-        var $el = $(entry.target)
+        const $el = $(entry.target)
         countUp(entry.target, Number($el.data('count-up')), Number($el.data('decimals') || 0))
       })
     })

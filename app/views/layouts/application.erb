@@ -60,7 +60,7 @@
         <script>
           // Restore before first paint so the sidebar doesn't visibly jump
           try {
-            var sidebarScrollPosition = localStorage.getItem('sidebarScrollPosition')
+            const sidebarScrollPosition = localStorage.getItem('sidebarScrollPosition')
             if (sidebarScrollPosition) document.currentScript.previousElementSibling.scrollTop = parseInt(sidebarScrollPosition)
           } catch {}
         </script>

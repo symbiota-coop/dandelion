@@ -14,9 +14,9 @@
   <script>
     $(function () {
 
-      var dateIndex = $("#event_stats th").toArray().indexOf($("th[data-col-name='date']")[0])
+      const dateIndex = $("#event_stats th").toArray().indexOf($("th[data-col-name='date']")[0])
 
-      var table = $('#event_stats').DataTable({
+      const table = $('#event_stats').DataTable({
         info: false,
         paging: false,
         order: [[dateIndex, "asc"]],
@@ -24,10 +24,10 @@
       })
       table.on('draw.dt', function() {
         $("#event_stats th[data-sum], #event_stats th[data-money]").each(function() {
-          var index = $("#event_stats th").index(this)
-          var sum = 0
+          const index = $("#event_stats th").index(this)
+          let sum = 0
           $('#event_stats tbody tr').each(function() {
-            var f = parseFloat($('td:eq('+index+')', this).attr('data-sort'))
+            let f = parseFloat($('td:eq('+index+')', this).attr('data-sort'))
             if (isNaN(f))
               f = 0
             sum += f

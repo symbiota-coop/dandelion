@@ -1,7 +1,7 @@
 <script>
   // The search options slide open or shut under their header like the sidebar's groups, and the chevron turns to point up while they're open
   function toggleAdvancedSearch () {
-    var open = $('#toggle-search').attr('aria-expanded') !== 'true'
+    const open = $('#toggle-search').attr('aria-expanded') !== 'true'
     $('#toggle-search').attr('aria-expanded', open)
     $('.search-body').stop(true)[open ? 'slideDown' : 'slideUp'](175, function () {
       window.dispatchEvent(new Event('resize'))

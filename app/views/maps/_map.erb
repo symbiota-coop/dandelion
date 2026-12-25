@@ -23,10 +23,10 @@
 <script>
   $(function () {
 
-    var points = <%== map_points.to_json %>
-    var polygonPaths = <%== polygon_paths.to_json %>
+    const points = <%== map_points.to_json %>
+    const polygonPaths = <%== polygon_paths.to_json %>
 
-    var config = {
+    const config = {
       points: points,
       polygonPaths: polygonPaths,
       fillScreen: <%== (defined?(fill_screen) && fill_screen ? true : false).to_json %>,
@@ -37,7 +37,7 @@
     }
 
     if (<%== start_on_interaction.to_json %>) {
-      var interactions = 'pointermove.mapStart pointerdown.mapStart touchstart.mapStart wheel.mapStart keydown.mapStart scroll.mapStart'
+      const interactions = 'pointermove.mapStart pointerdown.mapStart touchstart.mapStart wheel.mapStart keydown.mapStart scroll.mapStart'
       $(window).on(interactions, function () {
         $(window).off('.mapStart')
         $('#map-start').remove()

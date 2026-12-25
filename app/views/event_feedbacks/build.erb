@@ -44,8 +44,8 @@
 
 <script>
   $(function() {
-    var $stars = $('.feedback-stars label')
-    var $radios = $('.feedback-stars input')
+    const $stars = $('.feedback-stars label')
+    const $radios = $('.feedback-stars input')
 
     function chosenRating() {
       return parseInt($radios.filter(':checked').val(), 10) || 0

@@ -44,7 +44,7 @@
 <script>
   $(function () {
 
-      var colIndex = $("#orders th").toArray().indexOf($("th[data-col-name='created-at']")[0])
+      const colIndex = $("#orders th").toArray().indexOf($("th[data-col-name='created-at']")[0])
 
       $(document).ajaxStop(function() {
         if (!$('#orders').hasClass('dataTable')) {
