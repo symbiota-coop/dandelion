@@ -83,188 +83,36 @@ module Searchable
       # "of", or "circle" alone, would, while a typo in a longer query doesn't empty the list
       words = most_words ? significant_words(query) : []
 
-      if regex_search
-        results = if words.any?
-                    regex_word_search(scope, words, searched_fields)
-                  else
-                    scope.and('$or': searched_fields.map { |field| { field => search_regex(query) } })
-                  end
-        results = results.limit(limit) if limit
-        results
-      else
-        query = query.strip
-        query_variants = apostrophe_variants(query)
+      return regex_search_results(scope, query, words, searched_fields, limit) if regex_search
 
-        search_filters = []
-        search_filters_vector = []
-        remaining_selector = {}
-        # Parse scope selector to extract conditions that can be handled by Atlas Search
-        selector = scope.selector
+      query = query.strip
+      filters, vector_filters, remaining_selector = split_selector_for_atlas(scope.selector, vector_weight)
+      should_clauses = text_search_clauses(query, searched_fields, autocomplete, phrase_boost: phrase_boost, fuzzy_text: fuzzy_text)
+      word_clauses = words.map { |word| word_clause(word, searched_fields, autocomplete, fuzzy_text) }
+      # Atlas $search spec (passed as the stage body for $search)
+      search_spec = { index: to_s.underscore.pluralize, compound: text_search_compound(should_clauses, word_clauses, filters) }
 
-        selector.each do |field, value|
-          # Push simple boolean combinations into Atlas Search when every branch has
-          # equivalent Search semantics. Unsupported branches remain in $match.
-          if field.to_s.start_with?('$')
-            search_filter = atlas_search_filter_for_selector({ field => value }) unless vector_weight&.positive?
-            if search_filter
-              search_filters << search_filter
-            else
-              remaining_selector[field] = value
-            end
-          # Skip null checks - Atlas Search equals filter doesn't handle null properly
-          # Leave them to the $match stage instead (else below), where MongoDB can properly distinguish
-          # between missing fields and fields explicitly set to null
-          elsif !value.nil? && (search_filter = atlas_search_leaf_filter(field, value))
-            search_filters << search_filter
-            if (vector_filter = vector_search_leaf_filter(field, value))
-              search_filters_vector << vector_filter
-            end
-          else
-            remaining_selector[field] = value
-          end
-        end
+      suffix_stages = search_suffix_stages(remaining_selector, limit, build_records)
+      text_pipeline = text_search_stages(search_spec) + suffix_stages
+      query_vector = search_query_vector(query, vector_weight, query_vector)
+      fusion_pipeline = [rank_fusion_stage(search_spec, query_vector, vector_weight, vector_filters, limit)] + suffix_stages if query_vector
 
-        should_clauses = query_variants.map do |variant|
-          { phrase: { query: variant, path: searched_fields, score: { boost: { value: phrase_boost } } } }
-        end
-        if fuzzy_text
-          should_clauses.concat(query_variants.map do |variant|
-            { text: { query: variant, path: searched_fields, fuzzy: { maxEdits: 2, prefixLength: 2 } } }
-          end)
-        end
-        # autocomplete (autocomplete_fields unless given): fields the model's Atlas Search index also maps as autocomplete
-        # (edge n-grams), so the start of a word in any of them matches ("Alek" finds Aleksandra), with a clause each as
-        # the operator takes one path. Not fuzzy: that scored near misses ("Alesya" for "Aleks") as high as real prefixes
-        Array(autocomplete).each do |path|
-          should_clauses.concat(query_variants.map do |variant|
-            { autocomplete: { query: variant, path: path } }
-          end)
-        end
+      documents = Sentry.with_child_span(op: 'search.query', description: 'Atlas Search') do |span|
+        span&.set_data('search.model', name)
+        span&.set_data('search.limit', limit) if limit
+        span&.set_data('search.build_records', build_records)
+        span&.set_data('search.fuzzy_text', fuzzy_text)
 
-        # Atlas $search compound spec (passed as the stage body for $search). With words to match the should clauses
-        # only score: the words decide what matches
-        compound = { should: should_clauses, filter: search_filters, minimumShouldMatch: words.any? ? 0 : 1 }
-        if words.any?
-          word_clauses = words.map { |word| word_clause(word, searched_fields, autocomplete, fuzzy_text) }
-          compound[:must] = [{ compound: { should: word_clauses, minimumShouldMatch: required_word_count(words.length) } }]
-        end
-        search_spec = { index: to_s.underscore.pluralize, compound: compound }
+        found, pipeline_label = run_atlas_search(text_pipeline, fusion_pipeline)
 
-        text_stages = [
-          { '$search': search_spec },
-          { '$addFields': { score: { '$meta': 'searchScore' } } }
-        ]
+        pipeline_metadata[:pipeline] = pipeline_label if pipeline_metadata
+        span&.set_data('search.pipeline', pipeline_label)
+        span&.set_data('search.result_count', found.length)
 
-        suffix_stages = []
-        suffix_stages << { '$match': remaining_selector } if remaining_selector.any?
-        suffix_stages << { '$limit': limit } if limit
-        suffix_stages << { '$unset' => [EMBEDDING_FIELD] } if build_records && fields.key?(EMBEDDING_FIELD)
-        suffix_stages << { '$project': { _id: 1 } } unless build_records
-
-        # Vector search when asked for and the model has embeddings, with the query's embedding unless given one
-        # (query_vector: /stats/atlas searches with a stored event's)
-        if vector_weight && vector_weight > 0 && fields.key?(EMBEDDING_FIELD)
-          query_vector ||= Searchable.query_embedding(query)
-        else
-          query_vector = nil
-        end
-
-        fusion_stages =
-          if query_vector
-            vector_filter = if search_filters_vector.empty?
-                              nil
-                            elsif search_filters_vector.length == 1
-                              search_filters_vector.first
-                            else
-                              { '$and' => search_filters_vector }
-                            end
-
-            fetch_limit = limit ? limit * 2 : 100
-
-            # exact compares the query with every vector the filter leaves (about 1,000 of 19,500 events, Dec 2026) rather
-            # than going through the index's graph of them all, which MongoDB says is slow when a filter excludes 90% or
-            # more: 17 of 58 searches took over half a second. It suits up to about 10,000 vectors
-            vector_search_stage = {
-              index: VECTOR_INDEX,
-              path: EMBEDDING_FIELD,
-              queryVector: query_vector,
-              exact: true,
-              limit: fetch_limit
-            }
-            vector_search_stage[:filter] = vector_filter if vector_filter
-
-            [
-              {
-                '$rankFusion': {
-                  input: {
-                    pipelines: {
-                      vectorPipeline: [
-                        { '$vectorSearch': vector_search_stage }
-                      ],
-                      textPipeline: [
-                        { '$search': search_spec },
-                        { '$limit': fetch_limit }
-                      ]
-                    }
-                  },
-                  combination: {
-                    weights: {
-                      vectorPipeline: vector_weight,
-                      textPipeline: 1 - vector_weight
-                    }
-                  }
-                }
-              }
-            ]
-          end
-
-        results = Sentry.with_child_span(op: 'search.query', description: 'Atlas Search') do |span|
-          span&.set_data('search.model', name)
-          span&.set_data('search.limit', limit) if limit
-          span&.set_data('search.build_records', build_records)
-          span&.set_data('search.fuzzy_text', fuzzy_text)
-
-          text_fallback = false
-          documents =
-            if fusion_stages
-              begin
-                collection
-                  .aggregate(fusion_stages + suffix_stages, max_time_ms: VECTOR_AGGREGATE_MAX_TIME_MS)
-                  .to_a
-              rescue Mongo::Error::OperationFailure => e
-                raise unless atlas_search_timeout?(e)
-
-                text_fallback = true
-                collection.aggregate(text_stages + suffix_stages).to_a
-              end
-            else
-              collection.aggregate(text_stages + suffix_stages).to_a
-            end
-
-          pipeline_label =
-            if fusion_stages && !text_fallback
-              'vector'
-            elsif fusion_stages && text_fallback
-              'text_fallback'
-            else
-              'text'
-            end
-          pipeline_metadata[:pipeline] = pipeline_label if pipeline_metadata
-          span&.set_data('search.pipeline', pipeline_label)
-          span&.set_data('search.result_count', documents.length)
-
-          documents
-        end
-
-        if build_records
-          # instantiate (not new) so the records count as saved, like a query's, and their associations query the database
-          results.map do |hash|
-            instantiate(hash.select { |k, _v| fields.keys.include?(k.to_s) })
-          end
-        else
-          results.map { |doc| { id: doc[:_id] } }
-        end
+        found
       end
+
+      build_records ? records_from_documents(documents) : documents.map { |doc| { id: doc[:_id] } }
     end
 
     def search_fields
@@ -422,6 +270,169 @@ module Searchable
       return nil if lower_bound && upper_bound && lower_bound >= upper_bound
 
       range_values
+    end
+
+    private
+
+    # The search outside production, whose MongoDB has no Atlas Search
+    def regex_search_results(scope, query, words, fields, limit)
+      results = if words.any?
+                  regex_word_search(scope, words, fields)
+                else
+                  scope.and('$or': fields.map { |field| { field => search_regex(query) } })
+                end
+      limit ? results.limit(limit) : results
+    end
+
+    # A scope's selector as the conditions Atlas can handle, as filters for $search and for $vectorSearch, and the rest,
+    # left for a $match after them
+    def split_selector_for_atlas(selector, vector_weight)
+      search_filters = []
+      vector_filters = []
+      remaining_selector = {}
+
+      selector.each do |field, value|
+        # Push simple boolean combinations into Atlas Search when every branch has
+        # equivalent Search semantics. Unsupported branches remain in $match.
+        if field.to_s.start_with?('$')
+          search_filter = atlas_search_filter_for_selector({ field => value }) unless vector_weight&.positive?
+        else
+          # Skip null checks - Atlas Search equals filter doesn't handle null properly
+          # Leave them to the $match stage instead (atlas_search_leaf_filter gives none), where MongoDB can properly
+          # distinguish between missing fields and fields explicitly set to null
+          search_filter = atlas_search_leaf_filter(field, value)
+          vector_filter = vector_search_leaf_filter(field, value) if search_filter
+        end
+
+        if search_filter
+          search_filters << search_filter
+          vector_filters << vector_filter if vector_filter
+        else
+          remaining_selector[field] = value
+        end
+      end
+
+      [search_filters, vector_filters, remaining_selector]
+    end
+
+    # The clauses a record matches the whole query by: the phrase, the text fuzzily, and the start of a word
+    def text_search_clauses(query, paths, autocomplete, phrase_boost:, fuzzy_text:)
+      query_variants = apostrophe_variants(query)
+
+      clauses = query_variants.map do |variant|
+        { phrase: { query: variant, path: paths, score: { boost: { value: phrase_boost } } } }
+      end
+      if fuzzy_text
+        clauses.concat(query_variants.map do |variant|
+          { text: { query: variant, path: paths, fuzzy: { maxEdits: 2, prefixLength: 2 } } }
+        end)
+      end
+      # autocomplete (autocomplete_fields unless given): fields the model's Atlas Search index also maps as autocomplete
+      # (edge n-grams), so the start of a word in any of them matches ("Alek" finds Aleksandra), with a clause each as
+      # the operator takes one path. Not fuzzy: that scored near misses ("Alesya" for "Aleks") as high as real prefixes
+      Array(autocomplete).each do |path|
+        clauses.concat(query_variants.map do |variant|
+          { autocomplete: { query: variant, path: path } }
+        end)
+      end
+      clauses
+    end
+
+    # With words to match (most_words) the should clauses only score: the words decide what matches
+    def text_search_compound(should_clauses, word_clauses, filters)
+      compound = { should: should_clauses, filter: filters, minimumShouldMatch: word_clauses.any? ? 0 : 1 }
+      if word_clauses.any?
+        compound[:must] = [{ compound: { should: word_clauses, minimumShouldMatch: required_word_count(word_clauses.length) } }]
+      end
+      compound
+    end
+
+    def text_search_stages(search_spec)
+      [
+        { '$search': search_spec },
+        { '$addFields': { score: { '$meta': 'searchScore' } } }
+      ]
+    end
+
+    # The stages after a text or a vector search: the conditions Atlas couldn't handle, the limit and the fields needed
+    def search_suffix_stages(remaining_selector, limit, build_records)
+      stages = []
+      stages << { '$match': remaining_selector } if remaining_selector.any?
+      stages << { '$limit': limit } if limit
+      stages << { '$unset' => [EMBEDDING_FIELD] } if build_records && fields.key?(EMBEDDING_FIELD)
+      stages << { '$project': { _id: 1 } } unless build_records
+      stages
+    end
+
+    # Vector search when asked for and the model has embeddings, with the query's embedding unless given one
+    # (query_vector: /stats/atlas searches with a stored event's). Nil means searching by text only
+    def search_query_vector(query, vector_weight, query_vector)
+      return unless vector_weight&.positive? && fields.key?(EMBEDDING_FIELD)
+
+      query_vector || Searchable.query_embedding(query)
+    end
+
+    # A vector and a text search, each by its weight
+    def rank_fusion_stage(search_spec, query_vector, vector_weight, vector_filters, limit)
+      fetch_limit = limit ? limit * 2 : 100
+
+      {
+        '$rankFusion': {
+          input: {
+            pipelines: {
+              vectorPipeline: [
+                { '$vectorSearch': vector_search_spec(query_vector, vector_filters, fetch_limit) }
+              ],
+              textPipeline: [
+                { '$search': search_spec },
+                { '$limit': fetch_limit }
+              ]
+            }
+          },
+          combination: {
+            weights: {
+              vectorPipeline: vector_weight,
+              textPipeline: 1 - vector_weight
+            }
+          }
+        }
+      }
+    end
+
+    def vector_search_spec(query_vector, filters, limit)
+      # exact compares the query with every vector the filter leaves (about 1,000 of 19,500 events, Dec 2026) rather
+      # than going through the index's graph of them all, which MongoDB says is slow when a filter excludes 90% or
+      # more: 17 of 58 searches took over half a second. It suits up to about 10,000 vectors
+      spec = {
+        index: VECTOR_INDEX,
+        path: EMBEDDING_FIELD,
+        queryVector: query_vector,
+        exact: true,
+        limit: limit
+      }
+      spec[:filter] = filters.one? ? filters.first : { '$and' => filters } if filters.any?
+      spec
+    end
+
+    # The documents found, and which pipeline found them: vector if there's a fusion pipeline, text if not, or
+    # text_fallback when the fusion one timed out, so the text one was run instead
+    def run_atlas_search(text_pipeline, fusion_pipeline)
+      return [collection.aggregate(text_pipeline).to_a, 'text'] unless fusion_pipeline
+
+      begin
+        [collection.aggregate(fusion_pipeline, max_time_ms: VECTOR_AGGREGATE_MAX_TIME_MS).to_a, 'vector']
+      rescue Mongo::Error::OperationFailure => e
+        raise unless atlas_search_timeout?(e)
+
+        [collection.aggregate(text_pipeline).to_a, 'text_fallback']
+      end
+    end
+
+    def records_from_documents(documents)
+      # instantiate (not new) so the records count as saved, like a query's, and their associations query the database
+      documents.map do |hash|
+        instantiate(hash.select { |k, _v| fields.keys.include?(k.to_s) })
+      end
     end
   end
 end
