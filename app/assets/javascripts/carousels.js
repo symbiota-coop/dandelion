@@ -1,5 +1,5 @@
 // Carousels (events/_carousel.erb, organisations/_carousel.erb) scroll natively, snapping to their items with CSS
-// scroll-snap (app.css). This adds the arrows, which page through a screenful of items at a time and wrap round at
+// scroll-snap (carousels.css). This adds the arrows, which page through a screenful of items at a time and wrap round at
 // the ends, and a dot for each page, shown only while the items overflow
 $(function () {
   function setUpCarousel (carousel) {

@@ -39,7 +39,7 @@ window.DandelionMap = {
     }
   },
 
-  // Model configurations for map markers: app.css draws a .map-marker pin in the colour, with the icon on it, or for a
+  // Model configurations for map markers: maps.css draws a .map-marker pin in the colour, with the icon on it, or for a
   // point with an area (a person), a round .map-person badge, so nothing points at one spot where they might be
   models: [
     { name: 'Account', color: 'var(--color-green-500)', icon: 'bi bi-person-fill' },
@@ -254,7 +254,7 @@ window.DandelionMap = {
     return polygons
   },
 
-  // A cluster is a .map-cluster circle (app.css) that turns from green to orange to red as it grows
+  // A cluster is a .map-cluster circle (maps.css) that turns from green to orange to red as it grows
   renderCluster: function (cluster) {
     const count = cluster.count
     const circle = document.createElement('div')
