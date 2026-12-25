@@ -8,10 +8,7 @@ Dandelion::App.controller do
   post '/organisations/stripe_webhook' do
     event = stripe_webhook_event(ENV['STRIPE_ENDPOINT_SECRET_ORGANISATIONS'])
 
-    session = StripeCheckout.paid_session(event)
-    # Claimed atomically, so concurrent deliveries complete it once
-    if session && (organisation_contribution = OrganisationContribution.and(session_id: session.id, payment_completed: false)
-                                                                       .find_one_and_update({ '$set' => { payment_completed: true, updated_at: Time.now } }, return_document: :after))
+    if (organisation_contribution = StripeCheckout.complete(OrganisationContribution, event))
       organisation_contribution.organisation.update_paid_up
       organisation_contribution.send_notification
     end

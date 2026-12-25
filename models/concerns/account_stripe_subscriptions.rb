@@ -23,21 +23,23 @@ module AccountStripeSubscriptions
       account = Account.find_by(email: email.downcase.strip)
       return unless account
 
+      # Each change is claimed atomically, so of two deliveries of the same event at once only one tells the admins
       if keep_subscription?(subscription)
-        was_subscriber = account.stripe_subscription_id.present?
-        account.set(stripe_subscription_id: subscription.id)
-        account.send_stripe_subscription_created_notification(subscription) if notify && !was_subscriber
-      elsif clear_subscription_status?(subscription) && account.stripe_subscription_id == subscription.id
-        account.set(stripe_subscription_id: nil)
-        account.send_stripe_subscription_deleted_notification(subscription) if notify
+        newly_subscribed = Account.and(_id: account.id, :stripe_subscription_id.in => [nil, ''])
+                                  .find_one_and_update({ '$set' => { stripe_subscription_id: subscription.id } })
+        account.set(stripe_subscription_id: subscription.id) unless newly_subscribed
+        account.send_stripe_subscription_created_notification(subscription) if notify && newly_subscribed
+      elsif clear_subscription_status?(subscription)
+        cleared = Account.and(_id: account.id, stripe_subscription_id: subscription.id).find_one_and_update({ '$set' => { stripe_subscription_id: nil } })
+        account.send_stripe_subscription_deleted_notification(subscription) if notify && cleared
       end
     end
 
     def clear_subscription(subscription, notify: false)
-      account = Account.find_by(stripe_subscription_id: subscription.id)
+      # Claimed atomically, so of two deliveries at once only one tells the admins
+      account = Account.and(stripe_subscription_id: subscription.id).find_one_and_update({ '$set' => { stripe_subscription_id: nil } })
       return unless account
 
-      account.set(stripe_subscription_id: nil)
       account.send_stripe_subscription_deleted_notification(subscription) if notify
     end
 
