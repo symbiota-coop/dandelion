@@ -74,6 +74,7 @@ module PmailMailgun
     "#{base_url}?#{params.to_query}"
   end
 
+  # The rates the mail's page shows, or nil if there are none to show
   def metrics
     credentials = mailgun_credentials
     return nil unless credentials[:api_key] && credentials[:domain]
@@ -91,94 +92,25 @@ module PmailMailgun
       return nil
     end
 
-    totals = {
-      'accepted' => { 'incoming' => 0, 'outgoing' => 0, 'total' => 0 },
-      'delivered' => { 'smtp' => 0, 'http' => 0, 'optimized' => 0, 'total' => 0 },
-      'failed' => {
-        'temporary' => { 'espblock' => 0, 'total' => 0 },
-        'permanent' => {
-          'suppress-bounce' => 0,
-          'suppress-unsubscribe' => 0,
-          'suppress-complaint' => 0,
-          'bounce' => 0,
-          'delayed-bounce' => 0,
-          'webhook' => 0,
-          'optimized' => 0,
-          'total' => 0
-        }
-      },
-      'stored' => { 'total' => 0 },
-      'opened' => { 'total' => 0, 'unique' => 0 },
-      'clicked' => { 'total' => 0, 'unique' => 0 },
-      'unsubscribed' => { 'total' => 0 },
-      'complained' => { 'total' => 0 }
+    # Every month's count together. Mailgun can leave out the unique ones
+    total = ->(*path) { stats_data['stats'].sum { |month| month.dig(*path) || 0 } }
+
+    delivered = total.call('delivered', 'total')
+    opened = total.call('opened', 'total')
+    return nil if opened.zero?
+
+    # Suppressed addresses count as permanent failures, but weren't sent to
+    suppressed = %w[suppress-bounce suppress-unsubscribe suppress-complaint].sum { |reason| total.call('failed', 'permanent', reason) }
+    sent_count = delivered + total.call('failed', 'permanent', 'total') - suppressed
+    rate = ->(count, of) { sent_count > 0 ? (count.to_f / of * 100).round(2) : 0.0 }
+
+    # In the order the page shows them
+    {
+      'delivered_rate' => rate.call(delivered, sent_count),
+      'opened_rate' => rate.call(opened, delivered),
+      'unique_opened_rate' => rate.call(total.call('opened', 'unique'), delivered),
+      'clicked_rate' => rate.call(total.call('clicked', 'total'), delivered),
+      'unique_clicked_rate' => rate.call(total.call('clicked', 'unique'), delivered)
     }
-
-    stats_data['stats'].each do |month_stats|
-      # Sum accepted stats
-      totals['accepted']['incoming'] += month_stats['accepted']['incoming']
-      totals['accepted']['outgoing'] += month_stats['accepted']['outgoing']
-      totals['accepted']['total'] += month_stats['accepted']['total']
-
-      # Sum delivered stats
-      totals['delivered']['smtp'] += month_stats['delivered']['smtp']
-      totals['delivered']['http'] += month_stats['delivered']['http']
-      totals['delivered']['optimized'] += month_stats['delivered']['optimized']
-      totals['delivered']['total'] += month_stats['delivered']['total']
-
-      # Sum failed stats
-      totals['failed']['temporary']['espblock'] += month_stats['failed']['temporary']['espblock']
-      totals['failed']['temporary']['total'] += month_stats['failed']['temporary']['total']
-
-      totals['failed']['permanent']['suppress-bounce'] += month_stats['failed']['permanent']['suppress-bounce']
-      totals['failed']['permanent']['suppress-unsubscribe'] += month_stats['failed']['permanent']['suppress-unsubscribe']
-      totals['failed']['permanent']['suppress-complaint'] += month_stats['failed']['permanent']['suppress-complaint']
-      totals['failed']['permanent']['bounce'] += month_stats['failed']['permanent']['bounce']
-      totals['failed']['permanent']['delayed-bounce'] += month_stats['failed']['permanent']['delayed-bounce']
-      totals['failed']['permanent']['webhook'] += month_stats['failed']['permanent']['webhook']
-      totals['failed']['permanent']['optimized'] += month_stats['failed']['permanent']['optimized']
-      totals['failed']['permanent']['total'] += month_stats['failed']['permanent']['total']
-
-      # Sum other stats
-      totals['stored']['total'] += month_stats['stored']['total']
-      totals['opened']['total'] += month_stats['opened']['total']
-      totals['opened']['unique'] += month_stats['opened']['unique'] if month_stats['opened']['unique']
-      totals['clicked']['total'] += month_stats['clicked']['total']
-      totals['clicked']['unique'] += month_stats['clicked']['unique'] if month_stats['clicked']['unique']
-      totals['unsubscribed']['total'] += month_stats['unsubscribed']['total']
-      totals['complained']['total'] += month_stats['complained']['total']
-    end
-
-    # Calculate rates
-    delivered_total = totals['delivered']['total']
-    opened_total = totals['opened']['total']
-    opened_unique = totals['opened']['unique']
-    clicked_total = totals['clicked']['total']
-    clicked_unique = totals['clicked']['unique']
-
-    # Calculate sent_count = delivered + permanent_failures - suppressions
-    permanent_failures = totals['failed']['permanent']['total']
-    suppressions = totals['failed']['permanent']['suppress-bounce'] + totals['failed']['permanent']['suppress-unsubscribe'] + totals['failed']['permanent']['suppress-complaint']
-
-    sent_count = delivered_total + permanent_failures - suppressions
-
-    return nil if opened_total.zero?
-
-    rates = {}
-    if sent_count > 0
-      rates['delivered_rate'] = (delivered_total.to_f / sent_count * 100).round(2)
-      rates['opened_rate'] = (opened_total.to_f / delivered_total * 100).round(2)
-      rates['unique_opened_rate'] = (opened_unique.to_f / delivered_total * 100).round(2)
-      rates['clicked_rate'] = (clicked_total.to_f / delivered_total * 100).round(2)
-      rates['unique_clicked_rate'] = (clicked_unique.to_f / delivered_total * 100).round(2)
-    else
-      rates['delivered_rate'] = 0.0
-      rates['opened_rate'] = 0.0
-      rates['unique_opened_rate'] = 0.0
-      rates['clicked_rate'] = 0.0
-      rates['unique_clicked_rate'] = 0.0
-    end
-
-    totals.merge('rates' => rates)
   end
 end
