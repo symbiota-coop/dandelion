@@ -16,49 +16,9 @@
       $('#slug-replace-stripe-webhook').text(<%== "#{ENV['BASE_URI']}/g/".to_json %> + $('#gathering_slug').val() + '/stripe_webhook')
     }).keyup()
 
-    $('#gathering-build-nav a[data-bs-toggle="tab"]').on('show.bs.tab', function (e) {
-      const form = $('#gathering-build-nav').closest('form')[0]
-        if (form.reportValidity()) {
-          // continue
-        } else {
-          e.preventDefault()
-          $(window).scrollTop($(form).find(":invalid").first().offset()['top'] - fixedHeaderHeight() - 36)
-          $(form).find(":invalid").first().focus()
-        }
-    })
-
-    $('#gathering-build-nav a[data-bs-toggle="tab"]').on('shown.bs.tab', function () {
-      window.scrollTo(0, 0)
-    })
-
     if (<%== @gathering.new_record?.to_json %>) {
-      $('.tab-pane').each(function () {
-        const tabPane = this
-        $('<a href="javascript:;" class="next btn btn-primary"></a>').text(<%== t('.next').to_json %>).appendTo(tabPane)
-        $(this).find('a.next').on('click', function () {
-          const nextTab = $(tabPane).next().attr('id')
-          $('#gathering-build-nav a[href="#' + nextTab + '"]').tab('show')
-        })
-      })
-      $('.tab-pane:last').find('a.next').remove()
       $('#gathering_name').focus().attr('autocomplete', 'off')
     }
-
-    const pairs = []
-    $.each(pairs, function (i, pair) {
-      const a = pair[0]
-      const b = pair[1]
-      $(a).on('click', function () {
-        if ($(a).is(':checked'))
-          $(b).parent().parent().show()
-        else
-          $(b).parent().parent().hide()
-      })
-      if ($(a).is(':checked'))
-        $(b).parent().parent().show()
-      else
-        $(b).parent().parent().hide()
-    })
 
     $('#gathering_privacy').on('change', function () {
       if ($(this).val() === 'closed')
@@ -103,6 +63,10 @@
 
   })
 </script>
+<script type="application/json" id="build-tabs-config">
+  <%== { nav: '#gathering-build-nav', next: (t('.next') if @gathering.new_record?) }.to_json %>
+</script>
+<script src="<%= cachebust('/javascripts/build_tabs.js') %>"></script>
 <% if @gathering.errors.exists? %>
   <div class="alert alert-danger">
     <ul class="mb-0">

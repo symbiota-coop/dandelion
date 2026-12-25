@@ -269,22 +269,6 @@ $(function () {
 
   $('label[for$="_email_greeting"], label[for$="_email_body"]').hide()
 
-  // Validate on tab change
-  $('#event-build-nav a[data-bs-toggle="tab"]').on('show.bs.tab', function (e) {
-    const form = $('#event-build-nav').closest('form')[0]
-    if (form.reportValidity()) {
-      // continue
-    } else {
-      e.preventDefault()
-      $(window).scrollTop($(form).find(':invalid').first().offset().top - fixedHeaderHeight() - 36)
-      $(form).find(':invalid').first().focus()
-    }
-  })
-
-  $('#event-build-nav a[data-bs-toggle="tab"]').on('shown.bs.tab', function () {
-    window.scrollTo(0, 0)
-  })
-
   $('#show-page-image a').on('click', function () {
     $('#show-page-image').hide()
     $('#page-image-fields').show()

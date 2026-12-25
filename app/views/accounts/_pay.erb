@@ -82,34 +82,10 @@
             <% end %>
           </div>
 
-          <script>
-            $(function () {
-
-              $('#pay-form button[data-payment-method]').on('click', function () {
-                const method = $(this).attr('data-payment-method')
-                $('input[type=hidden][name=payment_method]').attr('disabled', true)
-                  .filter(function () { return this.value === method }).removeAttr('disabled')
-                $(this).attr('data-payment-method-clicked', true)
-              })
-
-              $('#pay-form').on('submit', function () {
-                $('#pay-form button[data-payment-method-clicked] i').show()
-                $.post('/accounts/pay', $(this).serializeObject(), function (data) {
-                  if (data['session_id']) {
-                    const stripe = Stripe(<%== ENV['STRIPE_PK'].to_json %>)
-                    stripe.redirectToCheckout({sessionId: data['session_id']})
-                  }
-                }).fail(function () {
-                  $('#pay-form').hide()
-                }).always(function () {
-                  $('#pay-form').css('opacity', 1)
-                })
-
-                return false
-
-              })
-            })
+          <script type="application/json" id="pay-form-config">
+            <%== { url: '/accounts/pay', stripePk: ENV['STRIPE_PK'] }.to_json %>
           </script>
+          <script src="<%= cachebust('/javascripts/pay_form.js') %>"></script>
         </div>
         <div class="d-none d-sm-block col-sm-3">
           <img alt="" class="w-100" style="aspect-ratio: 1" src="/images/dandelions/<%= Dir["#{Padrino.root}/app/assets/images/dandelions/*"].sample.split('/').last %>">

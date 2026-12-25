@@ -38,23 +38,12 @@
 
     placeAutocomplete('#organisation_location')
 
-    $('#organisation-build-nav a[data-bs-toggle="tab"]').on('show.bs.tab', function (e) {
-      const form = $('#organisation-build-nav').closest('form')[0]
-        if (form.reportValidity()) {
-          // continue
-        } else {
-          e.preventDefault()
-          $(window).scrollTop($(form).find(":invalid").first().offset()['top'] - fixedHeaderHeight() - 36)
-          $(form).find(":invalid").first().focus()
-        }
-    })
-
-    $('#organisation-build-nav a[data-bs-toggle="tab"]').on('shown.bs.tab', function () {
-      window.scrollTo(0, 0)
-    })
-
   })
 </script>
+<script type="application/json" id="build-tabs-config">
+  <%== { nav: '#organisation-build-nav' }.to_json %>
+</script>
+<script src="<%= cachebust('/javascripts/build_tabs.js') %>"></script>
 <% if @organisation.errors.exists? %>
   <div class="alert alert-danger">
     <ul class="mb-0">
