@@ -47,7 +47,6 @@ Dandelion::App.controller do
 
   get '/g/:slug/options/:id/edit' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     @option = @gathering.options.find(params[:id]) || not_found
     @option.cost > 0 ? gathering_admins_only! : membership_required!
     request.xhr? ? partial(:modal_content, locals: { title: @option.name, form: :'options/build' }) : erb(:'options/build')
@@ -55,7 +54,6 @@ Dandelion::App.controller do
 
   post '/g/:slug/options/:id/edit' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     @option = @gathering.options.find(params[:id]) || not_found
     @option.cost > 0 ? gathering_admins_only! : membership_required!
     params[:option].delete(:cost) if params[:option] && !gathering_admin?
@@ -69,7 +67,6 @@ Dandelion::App.controller do
 
   post '/g/:slug/options/:id/destroy' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @option = @gathering.options.find(params[:id]) || not_found
     @option.destroy
@@ -90,7 +87,6 @@ Dandelion::App.controller do
   post '/g/:slug/optionships/:id/destroy' do
     @gathering = gathering_from_params
     @optionship = @gathering.optionships.find(params[:id]) || not_found
-    @membership = @gathering.memberships.find_by(account: current_account)
     own_or_gathering_admins_only!(@optionship)
     @optionship.destroy
     request.xhr? ? 200 : redirect("/g/#{@gathering.slug}/options")
@@ -98,7 +94,6 @@ Dandelion::App.controller do
 
   post '/g/:slug/optionships/new' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @optionship = @gathering.optionships.build(mass_assigning(params[:optionship], Optionship))
     if @optionship.save
@@ -111,7 +106,6 @@ Dandelion::App.controller do
 
   get '/g/:slug/optionships/:id/edit' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @optionship = @gathering.optionships.find(params[:id]) || not_found
     if request.xhr?
@@ -123,7 +117,6 @@ Dandelion::App.controller do
 
   post '/g/:slug/optionships/:id/edit' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @optionship = @gathering.optionships.find(params[:id]) || not_found
     if @optionship.update_attributes(mass_assigning(params[:optionship], Optionship))

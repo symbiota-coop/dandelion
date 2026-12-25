@@ -123,7 +123,6 @@ Dandelion::App.controller do
   post '/g/:slug/mapplications/:id/process' do
     @gathering = gathering_from_params
     @mapplication = @gathering.mapplications.find(params[:id]) || not_found
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @mapplication.set(processed_by_id: current_account.id)
     case params[:status]
@@ -140,7 +139,6 @@ Dandelion::App.controller do
   post '/g/:slug/mapplications/:id/destroy' do
     @gathering = gathering_from_params
     @mapplication = @gathering.mapplications.find(params[:id]) || not_found
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @mapplication.destroy
     redirect back

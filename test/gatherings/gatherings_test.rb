@@ -292,4 +292,40 @@ class GatheringsTest < ActiveSupport::TestCase
     assert last_response.redirect?
     refute @gathering.memberships.find_by(account: site_admin)
   end
+
+  test "admin pages' nav shows what the viewer has paid when they're a member, site admins included, and nothing for a site admin who isn't" do
+    create_gathering
+    create_rota
+    shift = Shift.create!(account: @account, role: @role, rslot: @rslot, rota: @rota)
+    option = @gathering.options.create!(name: 'Tent', type: 'Accommodation', cost: 10, account: @account)
+    paths = ['/edit', '/rotas/new', "/shifts/#{shift.id}/edit", "/options/#{option.id}/edit"]
+    site_admin = FactoryBot.create(:account, admin: true)
+    member_site_admin = FactoryBot.create(:account, admin: true)
+    @gathering.memberships.create!(account: member_site_admin)
+    outsider = FactoryBot.create(:account)
+
+    { @account => true, member_site_admin => true, site_admin => false }.each do |viewer, member|
+      sign_in_with_rack(viewer)
+      paths.each do |path|
+        get "/g/#{@gathering.slug}#{path}"
+        assert last_response.ok?, path
+        assert_includes last_response.body, 'id="gathering-nav"', path
+        assert_equal member, last_response.body.include?('contribution-label'), path
+      end
+      # The form shown again, refused because the shift can't go to someone who isn't a member
+      post "/g/#{@gathering.slug}/shifts/#{shift.id}/edit", shift: { account_id: outsider.id }
+      assert last_response.ok?
+      assert_equal member, last_response.body.include?('contribution-label')
+    end
+  end
+
+  test "an admin page looks the viewer's membership up once" do
+    create_gathering
+    sign_in_with_rack(@account)
+    lookups = mongo_commands_during { get "/g/#{@gathering.slug}/rotas/new" }.count do |command|
+      command['find'] == 'memberships' && command['filter'].slice('gathering_id', 'account_id') == { 'gathering_id' => @gathering.id, 'account_id' => @account.id }
+    end
+    assert last_response.ok?
+    assert_equal 1, lookups
+  end
 end

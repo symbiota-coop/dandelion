@@ -85,7 +85,6 @@ Dandelion::App.controller do
 
   post '/g/:slug/teamships/new' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @teamship = @gathering.teamships.build(mass_assigning(params[:teamship], Teamship))
     if @teamship.save

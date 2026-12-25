@@ -1,7 +1,6 @@
 Dandelion::App.controller do
   get '/g/:slug/rotas/new' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @rota = @gathering.rotas.build
     erb :'rotas/build'
@@ -9,7 +8,6 @@ Dandelion::App.controller do
 
   post '/g/:slug/rotas/new' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @rota = @gathering.rotas.build(mass_assigning(params[:rota], Rota))
     @rota.account = current_account
@@ -61,7 +59,6 @@ Dandelion::App.controller do
 
   get '/g/:slug/rotas/:id/edit' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @rota = @gathering.rotas.find(params[:id]) || not_found
     erb :'rotas/build'
@@ -69,7 +66,6 @@ Dandelion::App.controller do
 
   post '/g/:slug/rotas/:id/edit' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @rota = @gathering.rotas.find(params[:id]) || not_found
     if @rota.update_attributes(mass_assigning(params[:rota], Rota))
@@ -82,7 +78,6 @@ Dandelion::App.controller do
 
   post '/g/:slug/rotas/:id/destroy' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @rota = @gathering.rotas.find(params[:id]) || not_found
     @rota.destroy
@@ -91,7 +86,6 @@ Dandelion::App.controller do
 
   get '/g/:slug/rotas/:id/create_shift' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @rota = @gathering.rotas.find(params[:id]) || not_found
     erb :'rotas/create_shift'
@@ -99,7 +93,6 @@ Dandelion::App.controller do
 
   post '/g/:slug/rotas/:id/create_shift' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @rota = @gathering.rotas.find(params[:id]) || not_found
     shift_params = (params[:shift] || {}).dup
@@ -118,7 +111,6 @@ Dandelion::App.controller do
 
   post '/g/:slug/roles/order' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @rota = @gathering.rotas.find(params[:rota_id]) || not_found
     # Ids that aren't the rota's are ignored
@@ -130,7 +122,6 @@ Dandelion::App.controller do
 
   post '/g/:slug/roles/create' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @rota = @gathering.rotas.find(params[:rota_id]) || not_found
     role = Role.new(name: params[:name], rota: @rota)
@@ -140,7 +131,6 @@ Dandelion::App.controller do
 
   get '/g/:slug/roles/:id/edit' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @role = @gathering.roles.find(params[:id]) || not_found
     request.xhr? ? partial(:modal_content, locals: { title: @role.name, form: :'rotas/role_form' }) : erb(:'rotas/role')
@@ -148,7 +138,6 @@ Dandelion::App.controller do
 
   post '/g/:slug/roles/:id/edit' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @role = @gathering.roles.find(params[:id]) || not_found
     if @role.update_attributes(mass_assigning(params[:role], Role))
@@ -161,7 +150,6 @@ Dandelion::App.controller do
 
   post '/g/:slug/roles/:id/destroy' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @role = @gathering.roles.find(params[:id]) || not_found
     @role.destroy
@@ -170,7 +158,6 @@ Dandelion::App.controller do
 
   post '/g/:slug/rslots/order' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @rota = @gathering.rotas.find(params[:rota_id]) || not_found
     # Ids that aren't the rota's are ignored
@@ -182,7 +169,6 @@ Dandelion::App.controller do
 
   post '/g/:slug/rslots/create' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @rota = @gathering.rotas.find(params[:rota_id]) || not_found
     rslot = Rslot.new(name: params[:name], rota: @rota)
@@ -192,7 +178,6 @@ Dandelion::App.controller do
 
   get '/g/:slug/rslots/:id/edit' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @rslot = @gathering.rslots.find(params[:id]) || not_found
     request.xhr? ? partial(:modal_content, locals: { title: @rslot.name, form: :'rotas/rslot_form' }) : erb(:'rotas/rslot')
@@ -200,7 +185,6 @@ Dandelion::App.controller do
 
   post '/g/:slug/rslots/:id/edit' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @rslot = @gathering.rslots.find(params[:id]) || not_found
     if @rslot.update_attributes(mass_assigning(params[:rslot], Rslot))
@@ -213,7 +197,6 @@ Dandelion::App.controller do
 
   post '/g/:slug/rslots/:id/destroy' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @rslot = @gathering.rslots.find(params[:id]) || not_found
     @rslot.destroy
@@ -233,7 +216,6 @@ Dandelion::App.controller do
 
   get '/g/:slug/shifts/:id/edit' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     membership_required! unless gathering_admin?
     @shift = @gathering.shifts.find(params[:id]) || not_found
     own_or_gathering_admins_only!(@shift)
@@ -242,7 +224,6 @@ Dandelion::App.controller do
 
   post '/g/:slug/shifts/:id/edit' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     membership_required! unless gathering_admin?
     @shift = @gathering.shifts.find(params[:id]) || not_found
     own_or_gathering_admins_only!(@shift)
@@ -258,7 +239,6 @@ Dandelion::App.controller do
 
   post '/g/:slug/shifts/:id/destroy' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     membership_required! unless gathering_admin?
     @shift = @gathering.shifts.find(params[:id]) || not_found
     own_or_gathering_admins_only!(@shift)
