@@ -116,7 +116,6 @@ Dandelion::App.controller do
 
   post '/g/:slug/add_member' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     membership_required! unless gathering_admin?
 
     if !gathering_admin? && @membership.invitations_remaining <= 0
@@ -137,7 +136,6 @@ Dandelion::App.controller do
   post '/g/:slug/memberships/:id/make_admin' do
     @gathering = gathering_from_params
     membership = @gathering.memberships.find(params[:id]) || not_found
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     membership.admin = true
     membership.admin_status_changed_by = current_account
@@ -150,7 +148,6 @@ Dandelion::App.controller do
   post '/g/:slug/memberships/:id/unadmin' do
     @gathering = gathering_from_params
     membership = @gathering.memberships.find(params[:id]) || not_found
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     # Under the gathering's lock, so two admins unadmining each other at once can't each see the other stay
     RecordLock.hold(@gathering) do
@@ -170,7 +167,6 @@ Dandelion::App.controller do
   post '/g/:slug/memberships/:id/remove' do
     @gathering = gathering_from_params
     membership = @gathering.memberships.find(params[:id]) || not_found
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     # Under the gathering's lock, so two admins removing each other at once can't each see the other stay
     RecordLock.hold(@gathering) do
@@ -183,38 +179,22 @@ Dandelion::App.controller do
     redirect back
   end
 
-  post '/g/:slug/memberships/:id/paid' do
-    @gathering = gathering_from_params
-    membership = @gathering.memberships.find(params[:id]) || not_found
-    @membership = @gathering.memberships.find_by(account: current_account)
-    gathering_admins_only!
-    # A blank (nil) value clears the field; a refused one is reported, for the members table to show by the field
-    membership.paid = params[:paid]
-    halt 422, membership.errors.full_messages.to_sentence unless membership.save
-    200
+  # The members table's fields that admins edit in place, each set by its own route, so a request can't choose the field
+  set_membership_field = lambda do |field|
+    proc do
+      @gathering = gathering_from_params
+      membership = @gathering.memberships.find(params[:id]) || not_found
+      gathering_admins_only!
+      # A blank (nil) value clears the field; a refused one is reported, for the members table to show by the field
+      membership.send("#{field}=", params[field])
+      halt 422, membership.errors.full_messages.to_sentence unless membership.save
+      200
+    end
   end
 
-  post '/g/:slug/memberships/:id/invitations_granted' do
-    @gathering = gathering_from_params
-    membership = @gathering.memberships.find(params[:id]) || not_found
-    @membership = @gathering.memberships.find_by(account: current_account)
-    gathering_admins_only!
-    # A blank (nil) value clears the field; a refused one is reported, for the members table to show by the field
-    membership.invitations_granted = params[:invitations_granted]
-    halt 422, membership.errors.full_messages.to_sentence unless membership.save
-    200
-  end
-
-  post '/g/:slug/memberships/:id/shift_points_required' do
-    @gathering = gathering_from_params
-    membership = @gathering.memberships.find(params[:id]) || not_found
-    @membership = @gathering.memberships.find_by(account: current_account)
-    gathering_admins_only!
-    # A blank (nil) value clears the field; a refused one is reported, for the members table to show by the field
-    membership.shift_points_required = params[:shift_points_required]
-    halt 422, membership.errors.full_messages.to_sentence unless membership.save
-    200
-  end
+  post '/g/:slug/memberships/:id/paid', &set_membership_field.call(:paid)
+  post '/g/:slug/memberships/:id/invitations_granted', &set_membership_field.call(:invitations_granted)
+  post '/g/:slug/memberships/:id/shift_points_required', &set_membership_field.call(:shift_points_required)
 
   get '/g/:slug/membership_row/:id' do
     @gathering = gathering_from_params

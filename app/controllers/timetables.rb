@@ -1,7 +1,6 @@
 Dandelion::App.controller do
   get '/g/:slug/timetables/new' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @timetable = @gathering.timetables.build
     erb :'timetables/build'
@@ -9,7 +8,6 @@ Dandelion::App.controller do
 
   post '/g/:slug/timetables/new' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @timetable = @gathering.timetables.build(mass_assigning(params[:timetable], Timetable))
     @timetable.account = current_account
@@ -29,7 +27,6 @@ Dandelion::App.controller do
 
   get '/g/:slug/timetables/:id' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     @timetable = @gathering.timetables.find(params[:id]) || not_found
     membership_required!
     if request.xhr?
@@ -41,7 +38,6 @@ Dandelion::App.controller do
 
   get '/g/:slug/timetables/:id/edit' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @timetable = @gathering.timetables.find(params[:id]) || not_found
     erb :'timetables/build'
@@ -49,7 +45,6 @@ Dandelion::App.controller do
 
   post '/g/:slug/timetables/:id/edit' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @timetable = @gathering.timetables.find(params[:id]) || not_found
     if @timetable.update_attributes(mass_assigning(params[:timetable], Timetable))
@@ -62,7 +57,6 @@ Dandelion::App.controller do
 
   post '/g/:slug/timetables/:id/destroy' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @timetable = @gathering.timetables.find(params[:id]) || not_found
     @timetable.destroy
@@ -72,7 +66,6 @@ Dandelion::App.controller do
   post '/g/:slug/spaces/order' do
     @gathering = gathering_from_params
     @timetable = @gathering.timetables.find(params[:timetable_id]) || not_found
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     # Ids that aren't the timetable's are ignored
     Array(params[:space_ids]).each_with_index do |space_id, i|
@@ -84,7 +77,6 @@ Dandelion::App.controller do
   post '/g/:slug/spaces/create' do
     @gathering = gathering_from_params
     @timetable = @gathering.timetables.find(params[:timetable_id]) || not_found
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     space = Space.new(name: params[:name], timetable: @timetable)
     halt 422, space.errors.full_messages.to_sentence unless space.save
@@ -94,7 +86,6 @@ Dandelion::App.controller do
   post '/g/:slug/spaces/:id/destroy' do
     @gathering = gathering_from_params
     @space = @gathering.spaces.find(params[:id]) || not_found
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @space.destroy
     200
@@ -103,7 +94,6 @@ Dandelion::App.controller do
   post '/g/:slug/tslots/order' do
     @gathering = gathering_from_params
     @timetable = @gathering.timetables.find(params[:timetable_id]) || not_found
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     # Ids that aren't the timetable's are ignored
     Array(params[:tslot_ids]).each_with_index do |tslot_id, i|
@@ -115,7 +105,6 @@ Dandelion::App.controller do
   post '/g/:slug/tslots/create' do
     @gathering = gathering_from_params
     @timetable = @gathering.timetables.find(params[:timetable_id]) || not_found
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     tslot = Tslot.new(name: params[:name], timetable: @timetable)
     halt 422, tslot.errors.full_messages.to_sentence unless tslot.save
@@ -125,7 +114,6 @@ Dandelion::App.controller do
   post '/g/:slug/tslots/:id/destroy' do
     @gathering = gathering_from_params
     @tslot = @gathering.tslots.find(params[:id]) || not_found
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @tslot.destroy
     200
@@ -148,7 +136,6 @@ Dandelion::App.controller do
 
   get '/g/:slug/tactivities/:id' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     @tactivity = @gathering.tactivities.find(params[:id]) || not_found
     @timetable = @tactivity.timetable
     membership_required!
@@ -177,7 +164,6 @@ Dandelion::App.controller do
   post '/g/:slug/tactivities/:id/destroy' do
     @gathering = gathering_from_params
     @tactivity = @gathering.tactivities.find(params[:id]) || not_found
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @tactivity.destroy
     redirect "/g/#{@gathering.slug}/timetables/#{@tactivity.timetable_id}"
@@ -186,7 +172,6 @@ Dandelion::App.controller do
   post '/g/:slug/tactivities/:id/schedule' do
     @gathering = gathering_from_params
     @tactivity = @gathering.tactivities.find(params[:id]) || not_found
-    @membership = @gathering.memberships.find_by(account: current_account)
     membership_required! unless gathering_admin?
     halt 403 unless gathering_admin? || @tactivity.timetable.scheduling_by_all
     @tactivity.tslot_id = params[:tslot_id]
@@ -202,7 +187,6 @@ Dandelion::App.controller do
   post '/g/:slug/tactivities/:id/unschedule' do
     @gathering = gathering_from_params
     @tactivity = @gathering.tactivities.find(params[:id]) || not_found
-    @membership = @gathering.memberships.find_by(account: current_account)
     membership_required! unless gathering_admin?
     halt 403 unless gathering_admin? || @tactivity.timetable.scheduling_by_all
     @tactivity.tslot_id = nil

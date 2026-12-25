@@ -86,14 +86,12 @@ Dandelion::App.controller do
 
   get '/g/:slug/edit' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     erb :'gatherings/build'
   end
 
   post '/g/:slug/edit' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     if @gathering.update_attributes(mass_assigning(params[:gathering], Gathering))
       flash[:notice] = t('controllers.gatherings.saved')
@@ -107,7 +105,6 @@ Dandelion::App.controller do
 
   post '/g/:slug/destroy' do
     @gathering = gathering_from_params
-    @membership = @gathering.memberships.find_by(account: current_account)
     gathering_admins_only!
     @gathering.destroy
     flash[:notice] = t('controllers.gatherings.deleted')

@@ -290,20 +290,25 @@ Dandelion::App.helpers do
     end
   end
 
+  # As Gathering.admin?, but with the membership the request looks up once (membership_in). It leaves @membership alone,
+  # as it can be asked about another gathering or account, or once a route has put another member's in @membership
   def gathering_admin?(gathering = nil, account = current_account)
     gathering ||= @gathering
     cached_permission(:@gathering_admin_cache, gathering, account) do
-      Gathering.admin?(gathering, account)
+      account && gathering && (account.admin? || ((membership = membership_in(gathering, account)) && membership.admin?))
     end
   end
 
+  # Sets @membership, to nil for a site admin who isn't a member
   def gathering_admins_only!
+    find_membership(@gathering, current_account)
     kick!(redirect_url: "/g/#{@gathering.slug}") unless gathering_admin?
   end
 
   # For a gathering record that's someone's own (a shift, teamship or optionship): refuses anyone but them and the
-  # gathering's admins
+  # gathering's admins. Sets @membership, as gathering_admins_only! does
   def own_or_gathering_admins_only!(record)
+    find_membership(@gathering, current_account)
     halt 403 unless (current_account && record.account_id == current_account.id) || gathering_admin?
   end
 
@@ -385,10 +390,17 @@ Dandelion::App.helpers do
     site_admins && gathering && request.get? && admin?(account)
   end
 
+  # The account's membership of the gathering, looked up once a request
+  def membership_in(gathering, account)
+    cached_permission(:@membership_cache, gathering, account) do
+      gathering.memberships.find_by(account: account) if account && gathering
+    end
+  end
+
   # The account's membership of the gathering, kept in @membership when it's the viewer's of @gathering, so a route that
   # checks membership needn't look it up again
   def find_membership(gathering, account)
-    membership = gathering.memberships.find_by(account: account) if account && gathering
+    membership = membership_in(gathering, account)
     @membership = membership if gathering && gathering == @gathering && account == current_account
     membership
   end
