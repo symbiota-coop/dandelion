@@ -17,6 +17,12 @@ module OrdersHelpers
     )
   end
 
+  # An order paid with another provider than Stripe, by its payment ids (mollie_payment_id:, paypal_capture_id:...)
+  def create_order_paid_with(event, **payment_ids)
+    Order.create!(event: event, account: FactoryBot.create(:account), value: 10, payment_completed: true,
+                  currency: event.currency, **payment_ids)
+  end
+
   def create_paid_order(event)
     Order.create!(
       event: event,

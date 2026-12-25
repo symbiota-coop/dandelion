@@ -513,4 +513,26 @@ class PaymentsPaypalCheckoutTest < ActiveSupport::TestCase
     refute_includes failed.recipients, order.account.email
     assert_includes failed.html, 'The capture has already been fully refunded'
   end
+
+  test 'an error of our own in a PayPal refund raises, rather than emailing that the refund failed' do
+    create_paypal_organisation
+    create_event(prices: [10])
+    order = create_paid_paypal_order
+    stubs = lambda do |stub, requests|
+      stub.post('/v2/payments/captures/CAPTURE/refund') do |env|
+        requests << env
+        [201, JSON_HEADERS, { id: 'REFUND', status: 'COMPLETED' }.to_json]
+      end
+    end
+
+    emails = with_paypal_api(stubs) do |requests|
+      Paypal.stub :amount_hash, proc { raise NoMethodError, "undefined method 'to_d' for nil" } do
+        recorded_emails do
+          assert_raises(NoMethodError) { order.refund }
+        end
+      end.tap { assert_empty requests_to(requests, :post, '/v2/payments/captures/CAPTURE/refund') }
+    end
+
+    assert_empty emails
+  end
 end

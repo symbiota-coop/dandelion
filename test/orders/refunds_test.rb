@@ -255,11 +255,6 @@ class OrderRefundsTest < ActiveSupport::TestCase
     assert_equal ENV['STRIPE_SK'], captured_opts[:api_key]
   end
 
-  def create_order_paid_with(event, **payment_ids)
-    Order.create!(event: event, account: FactoryBot.create(:account), value: 10, payment_completed: true,
-                  currency: event.currency, **payment_ids)
-  end
-
   test 'Mollie, PayPal and GoCardless refunds go back to the payment they were made with' do
     covers 'events/refunds-to-original-method@119ce8'
     create_event(prices: [10])
@@ -278,6 +273,8 @@ class OrderRefundsTest < ActiveSupport::TestCase
     end
     assert_equal [['CAPTURE1', 10, 'GBP']], paypal_refunds
 
+    # A GoCardless payment was taken with the organisation's access token, so it still has one
+    @organisation.set(gocardless_access_token: 'gc_token')
     gocardless_refunds = []
     payments = Object.new
     payments.define_singleton_method(:get) { |_id| Struct.new(:amount_refunded).new(0) }
