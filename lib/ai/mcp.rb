@@ -24,6 +24,45 @@ module Dandelion
       }
     }.freeze
 
+    # The tools that read what an organisation or event's admins can see, by its slug or id: each calls its perform method
+    ADMIN_TOOLS = [
+      {
+        name: 'get_organisation_events_tool',
+        title: 'Get Organisation Events',
+        description: 'Get all events hosted or cohosted by an organisation you admin, by slug or ID. Requires a Bearer API key.',
+        model_name: 'Organisation',
+        perform: :perform_get_organisation_events
+      },
+      {
+        name: 'get_organisation_followers_tool',
+        title: 'Get Organisation Followers',
+        description: 'Get organisation followers from the last 24 hours for an organisation you admin, by slug or ID. Requires a Bearer API key.',
+        model_name: 'Organisation',
+        perform: :perform_get_organisation_followers
+      },
+      {
+        name: 'get_organisation_orders_tool',
+        title: 'Get Organisation Orders',
+        description: 'Get the 100 most recently completed orders across all events hosted or cohosted by an organisation you admin, by slug or ID. Requires a Bearer API key.',
+        model_name: 'Organisation',
+        perform: :perform_get_organisation_orders
+      },
+      {
+        name: 'get_event_orders_tool',
+        title: 'Get Event Orders',
+        description: 'Get all completed orders for a Dandelion event you admin, by slug or ID. Requires a Bearer API key.',
+        model_name: 'Event',
+        perform: :perform_get_event_orders
+      },
+      {
+        name: 'get_event_tickets_tool',
+        title: 'Get Event Tickets',
+        description: 'Get all completed tickets for a Dandelion event you admin, by slug or ID. Requires a Bearer API key.',
+        model_name: 'Event',
+        perform: :perform_get_event_tickets
+      }
+    ].freeze
+
     AUTH_REQUIRED_MESSAGE = 'Authentication required. Provide your API key as a Bearer token.'.freeze
     BEARER_PATTERN = /\ABearer\s+(\S+)\z/i
 
@@ -179,31 +218,25 @@ module Dandelion
       tool_error(AUTH_REQUIRED_MESSAGE)
     end
 
-    def self.with_event_admin(server_context, slug: nil, id: nil)
-      with_account(server_context) do |account|
-        if slug.blank? && id.blank?
-          next tool_error('Provide event slug or id')
-        end
-
-        event = Event.find_by_slug_or_id(slug: slug, id: id)
-        next tool_error('Event not found') unless event
-        next tool_error('You do not have access to this event') unless Event.admin?(event, account)
-
-        yield(account, event)
-      end
+    def self.with_event_admin(server_context, slug: nil, id: nil, &)
+      with_record_admin(Event, server_context, slug: slug, id: id, &)
     end
 
-    def self.with_organisation_admin(server_context, slug: nil, id: nil)
+    def self.with_organisation_admin(server_context, slug: nil, id: nil, &)
+      with_record_admin(Organisation, server_context, slug: slug, id: id, &)
+    end
+
+    def self.with_record_admin(model_class, server_context, slug: nil, id: nil)
+      model_name = model_class.name
+
       with_account(server_context) do |account|
-        if slug.blank? && id.blank?
-          next tool_error('Provide organisation slug or id')
-        end
+        next tool_error("Provide #{model_name.downcase} slug or id") if slug.blank? && id.blank?
 
-        organisation = Organisation.find_by_slug_or_id(slug: slug, id: id)
-        next tool_error('Organisation not found') unless organisation
-        next tool_error('You do not have access to this organisation') unless Organisation.admin?(organisation, account)
+        record = model_class.find_by_slug_or_id(slug: slug, id: id)
+        next tool_error("#{model_name} not found") unless record
+        next tool_error("You do not have access to this #{model_name.downcase}") unless model_class.admin?(record, account)
 
-        yield(account, organisation)
+        yield(account, record)
       end
     end
 
@@ -269,234 +302,211 @@ module Dandelion
       ::MCP::Tool::Response.new([{ type: 'text', text: result.to_json }])
     end
 
-    # Generate Search and Get tools from MODEL_CONFIGS (lazy loaded)
+    # The Search and Get tools for a model in MODEL_CONFIGS, which take their tool names from their constants
+    def self.define_search_tool(model_name, config)
+      search_tool = Class.new(::MCP::Tool) do
+        title "Search #{model_name.pluralize}"
+        description config[:search_description]
+        input_schema(properties: {
+                       query: { type: 'string', description: 'Search term' },
+                       limit: { type: 'integer', description: 'Max results (default 20, max 100)' }
+                     }, required: [:query])
+        annotations(read_only_hint: true, destructive_hint: false)
+
+        define_singleton_method(:call) do |query:, limit: nil, _server_context: {}|
+          Dandelion::MCP.perform_search(model_name.constantize, query, limit: limit)
+        end
+      end
+      const_set("Search#{model_name.pluralize}Tool", search_tool)
+      search_tool
+    end
+
+    def self.define_get_tool(model_name, config)
+      finder_field = config[:finder_field]
+
+      get_tool = Class.new(::MCP::Tool) do
+        title "Get #{model_name}"
+        description "Get a Dandelion #{model_name.downcase} by #{finder_field} or ID."
+        input_schema(properties: {
+                       finder_field => { type: 'string', description: "#{model_name} #{finder_field}" },
+                       id: { type: 'string', description: "#{model_name} ID" }
+                     })
+        annotations(read_only_hint: true, destructive_hint: false)
+
+        define_singleton_method(:call) do |id: nil, _server_context: {}, **finder_args|
+          Dandelion::MCP.perform_get(model_name.constantize, id: id, **finder_args)
+        end
+      end
+      const_set("Get#{model_name}Tool", get_tool)
+      get_tool
+    end
+
+    def self.define_upcoming_organisation_events_tool
+      Class.new(::MCP::Tool) do
+        tool_name 'get_organisation_upcoming_events_tool'
+        title 'Get Organisation Upcoming Events'
+        description 'Get upcoming events for a Dandelion organisation by slug or ID. Optionally filter by from and to dates (YYYY-MM-DD).'
+        input_schema(properties: {
+                       slug: { type: 'string', description: 'Organisation slug' },
+                       id: { type: 'string', description: 'Organisation ID' },
+                       from: { type: 'string', description: 'Start date for events (YYYY-MM-DD). Defaults to today.' },
+                       to: { type: 'string', description: 'End date for events (YYYY-MM-DD). Optional.' },
+                       limit: { type: 'integer', description: 'Max results (default 20, max 100)' }
+                     })
+        annotations(read_only_hint: true, destructive_hint: false)
+
+        define_singleton_method(:call) do |slug: nil, id: nil, from: nil, to: nil, limit: nil, _server_context: {}|
+          Dandelion::MCP.perform_get_upcoming_organisation_events(slug: slug, id: id, from: from, to: to, limit: limit)
+        end
+      end
+    end
+
+    def self.define_event_checkout_requirements_tool
+      Class.new(::MCP::Tool) do
+        tool_name 'get_event_checkout_requirements_tool'
+        title 'Get Event Checkout Requirements'
+        description 'Get what booking a Dandelion event involves, by slug or ID: whether it can be booked, its ticket types with prices, availability and waitlists, the buyer details and questions the checkout form asks for, opt-ins, any donation it offers, whether it takes discount codes, terms and the payment methods on offer. Pass a secret_ticket_type_id to list the hidden ticket type its link unlocks, and a discount_code to see what it takes off. Call this before create_checkout_tool or join_waitlist_tool.'
+        input_schema(properties: {
+                       slug: { type: 'string', description: 'Event slug, or a link to the event. A secret event is only found by its slug or link, as the buyer has it' },
+                       id: { type: 'string', description: 'Event ID' },
+                       secret_ticket_type_id: { type: 'string', description: "A hidden ticket type's secret link, or the ticket_type_id in its query string" },
+                       discount_code: { type: 'string', description: 'A discount code the buyer has' }
+                     })
+        annotations(read_only_hint: true, destructive_hint: false)
+
+        define_singleton_method(:call) do |slug: nil, id: nil, secret_ticket_type_id: nil, discount_code: nil, _server_context: {}, **_rest|
+          Dandelion::MCP.perform_get_event_checkout_requirements(slug: slug, id: id, secret_ticket_type_id: secret_ticket_type_id, discount_code: discount_code)
+        end
+      end
+    end
+
+    def self.define_create_checkout_tool
+      Class.new(::MCP::Tool) do
+        tool_name 'create_checkout_tool'
+        title 'Create Checkout'
+        description "Book tickets to a Dandelion event: for the authenticated account with a Bearer API key, or without one for the buyer given. Free bookings are confirmed straight away; paid ones return a checkout_url where the buyer pays, which they must open themselves before pay_by, when unpaid orders are released. Call get_event_checkout_requirements_tool first, and confirm the tickets, prices, any donation and discount, the total and any terms with the buyer before calling this. Where the donation goes to Dandelion (added_by_default), the booking includes its minimum unless you pass donation_amount: include it in the total you tell the buyer, say it's optional, and pass 0 if they don't want it or more if they want to give more. Range and pay-what-you-want tickets need the price the buyer chose, in prices: never choose one for them. When the buyer has to finish on the event page, the error links to it with their choices filled in."
+        input_schema(properties: {
+                       slug: { type: 'string', description: 'Event slug, or a link to the event. A secret event is only found by its slug or link, as the buyer has it' },
+                       id: { type: 'string', description: 'Event ID' },
+                       quantities: { type: 'object', description: 'Ticket type id => number of tickets', additionalProperties: { type: 'integer' } },
+                       prices: { type: 'object', description: 'Ticket type id => the price per ticket the buyer chose, for range (within price_min and price_max) and pay_what_you_want ticket types', additionalProperties: { type: 'number' } },
+                       answers: { type: 'object', description: 'Question index => answer: a string, true/false for a checkbox, or an array of options for checkboxes' },
+                       accept_terms: { type: 'boolean', description: 'The buyer has accepted the terms and conditions (required when terms.must_accept)' },
+                       idempotency_key: { type: 'string', description: 'A unique key for this booking. Retrying with the same key returns the first order instead of booking again (status processing while it is still being set up)' },
+                       buyer: {
+                         type: 'object',
+                         description: 'Who the tickets are for, with the fields buyer_fields lists. Required without an API key; with one, the booking is for that account, whose phone, postcode and country the details given update',
+                         properties: { name: { type: 'string' }, email: { type: 'string' }, phone: { type: 'string' }, postcode: { type: 'string' }, country: { type: 'string' },
+                                       hear_about: { type: 'string' } }
+                       },
+                       opt_ins: { type: 'array', items: { type: 'string' }, description: 'The names of the opt_ins the buyer chose, from get_event_checkout_requirements_tool' },
+                       discount_code: { type: 'string', description: 'A discount code the buyer has' },
+                       payment_method: { type: 'string', description: 'The payment method the buyer chose, from the payment_methods with agent_checkout. Defaults to the first one that pays by link' },
+                       secret_ticket_type_id: { type: 'string', description: "A hidden ticket type's secret link, or the ticket_type_id in its query string, to book that ticket type" },
+                       donation_amount: { type: 'number', description: "A donation the buyer chose to add, where the requirements list a donation: at least its minimum, if it has one (needed when required, and otherwise only if the buyer gives one). Left out for a donation to Dandelion, the booking adds its minimum. 0 for none" },
+                       confirm_duplicate: { type: 'boolean', description: 'The buyer confirmed they want to book again, though this account already has a ticket' },
+                       confirm_email: { type: 'boolean', description: "The buyer confirmed their email address is right, though it looks mistyped (a slip from a common provider's)" },
+                       attribution: {
+                         type: 'object',
+                         description: 'From the query string of the event link the buyer followed, if it has them',
+                         properties: CHECKOUT_ATTRIBUTION_FIELDS.index_with { { type: 'string' } }
+                       }
+                     }, required: [:quantities])
+        annotations(read_only_hint: false, destructive_hint: false, idempotent_hint: false, open_world_hint: true)
+
+        # **_rest ignores arguments the tool doesn't take, rather than failing the call
+        define_singleton_method(:call) do |slug: nil, id: nil, quantities: nil, prices: nil, answers: nil, accept_terms: false, idempotency_key: nil, buyer: nil, opt_ins: nil,
+                                           discount_code: nil, payment_method: nil, secret_ticket_type_id: nil, donation_amount: nil, confirm_duplicate: false,
+                                           confirm_email: false, attribution: nil, server_context: {}, **_rest|
+          Dandelion::MCP.perform_create_checkout(server_context: server_context, slug: slug, id: id, quantities: quantities, prices: prices, answers: answers,
+                                                 accept_terms: accept_terms, idempotency_key: idempotency_key, buyer: buyer, opt_ins: opt_ins,
+                                                 discount_code: discount_code, payment_method: payment_method, secret_ticket_type_id: secret_ticket_type_id,
+                                                 donation_amount: donation_amount, confirm_duplicate: confirm_duplicate, confirm_email: confirm_email,
+                                                 attribution: attribution)
+        end
+      end
+    end
+
+    def self.define_join_waitlist_tool
+      Class.new(::MCP::Tool) do
+        tool_name 'join_waitlist_tool'
+        title 'Join Waitlist'
+        description "Join the waitlist for a sold-out ticket type of a Dandelion event (one get_event_checkout_requirements_tool lists with waitlist true), or for the event itself when event_waitlist is true: for the authenticated account with a Bearer API key, or without one for the buyer given. They're emailed when tickets become available. Check with the buyer before calling this."
+        input_schema(properties: {
+                       slug: { type: 'string', description: 'Event slug, or a link to the event. A secret event is only found by its slug or link, as the buyer has it' },
+                       id: { type: 'string', description: 'Event ID' },
+                       ticket_type_id: { type: 'string', description: "The sold-out ticket type's id. Leave it out to join the event's waitlist" },
+                       buyer: {
+                         type: 'object',
+                         description: 'Who is joining the waitlist. Required without an API key',
+                         properties: { name: { type: 'string' }, email: { type: 'string' } }
+                       }
+                     })
+        annotations(read_only_hint: false, destructive_hint: false, idempotent_hint: true, open_world_hint: true)
+
+        define_singleton_method(:call) do |slug: nil, id: nil, ticket_type_id: nil, buyer: nil, server_context: {}, **_rest|
+          Dandelion::MCP.perform_join_waitlist(server_context: server_context, slug: slug, id: id, ticket_type_id: ticket_type_id, buyer: buyer)
+        end
+      end
+    end
+
+    def self.define_trending_events_tool
+      Class.new(::MCP::Tool) do
+        tool_name 'get_trending_events_tool'
+        title 'Get Trending Events'
+        description 'Get trending Dandelion events.'
+        input_schema(properties: {
+                       limit: { type: 'integer', description: 'Max results (default 20, max 100)' }
+                     })
+        annotations(read_only_hint: true, destructive_hint: false)
+
+        define_singleton_method(:call) do |limit: nil, _server_context: {}|
+          Dandelion::MCP.perform_get_trending_events(limit: limit)
+        end
+      end
+    end
+
+    def self.define_me_tool
+      Class.new(::MCP::Tool) do
+        tool_name 'get_me_tool'
+        title 'Get Me'
+        description 'Get the authenticated Dandelion account. Requires a Bearer API key.'
+        annotations(read_only_hint: true, destructive_hint: false)
+
+        define_singleton_method(:call) do |server_context: {}|
+          Dandelion::MCP.perform_get_me(server_context: server_context)
+        end
+      end
+    end
+
+    def self.define_admin_tool(name:, title:, description:, model_name:, perform:)
+      Class.new(::MCP::Tool) do
+        tool_name name
+        title title
+        description description
+        input_schema(properties: {
+                       slug: { type: 'string', description: "#{model_name} slug" },
+                       id: { type: 'string', description: "#{model_name} ID" }
+                     })
+        annotations(read_only_hint: true, destructive_hint: false)
+
+        define_singleton_method(:call) do |slug: nil, id: nil, server_context: {}|
+          Dandelion::MCP.public_send(perform, server_context: server_context, slug: slug, id: id)
+        end
+      end
+    end
+
+    # Lazy loaded, in the order clients list them
     def self.tools
       @tools ||= [
-        *MODEL_CONFIGS.flat_map do |model_name, config|
-          finder_field = config[:finder_field]
-
-          search_tool = Class.new(::MCP::Tool) do
-            title "Search #{model_name.pluralize}"
-            description config[:search_description]
-            input_schema(properties: {
-                           query: { type: 'string', description: 'Search term' },
-                           limit: { type: 'integer', description: 'Max results (default 20, max 100)' }
-                         }, required: [:query])
-            annotations(read_only_hint: true, destructive_hint: false)
-
-            define_singleton_method(:call) do |query:, limit: nil, _server_context: {}|
-              Dandelion::MCP.perform_search(model_name.constantize, query, limit: limit)
-            end
-          end
-          const_set("Search#{model_name.pluralize}Tool", search_tool)
-
-          get_tool = Class.new(::MCP::Tool) do
-            title "Get #{model_name}"
-            description "Get a Dandelion #{model_name.downcase} by #{finder_field} or ID."
-            input_schema(properties: {
-                           finder_field => { type: 'string', description: "#{model_name} #{finder_field}" },
-                           id: { type: 'string', description: "#{model_name} ID" }
-                         })
-            annotations(read_only_hint: true, destructive_hint: false)
-
-            define_singleton_method(:call) do |id: nil, _server_context: {}, **finder_args|
-              Dandelion::MCP.perform_get(model_name.constantize, id: id, **finder_args)
-            end
-          end
-          const_set("Get#{model_name}Tool", get_tool)
-
-          [search_tool, get_tool]
-        end,
-        Class.new(::MCP::Tool) do
-          tool_name 'get_organisation_upcoming_events_tool'
-          title 'Get Organisation Upcoming Events'
-          description 'Get upcoming events for a Dandelion organisation by slug or ID. Optionally filter by from and to dates (YYYY-MM-DD).'
-          input_schema(properties: {
-                         slug: { type: 'string', description: 'Organisation slug' },
-                         id: { type: 'string', description: 'Organisation ID' },
-                         from: { type: 'string', description: 'Start date for events (YYYY-MM-DD). Defaults to today.' },
-                         to: { type: 'string', description: 'End date for events (YYYY-MM-DD). Optional.' },
-                         limit: { type: 'integer', description: 'Max results (default 20, max 100)' }
-                       })
-          annotations(read_only_hint: true, destructive_hint: false)
-
-          define_singleton_method(:call) do |slug: nil, id: nil, from: nil, to: nil, limit: nil, _server_context: {}|
-            Dandelion::MCP.perform_get_upcoming_organisation_events(slug: slug, id: id, from: from, to: to, limit: limit)
-          end
-        end,
-        Class.new(::MCP::Tool) do
-          tool_name 'get_event_checkout_requirements_tool'
-          title 'Get Event Checkout Requirements'
-          description 'Get what booking a Dandelion event involves, by slug or ID: whether it can be booked, its ticket types with prices, availability and waitlists, the buyer details and questions the checkout form asks for, opt-ins, any donation it offers, whether it takes discount codes, terms and the payment methods on offer. Pass a secret_ticket_type_id to list the hidden ticket type its link unlocks, and a discount_code to see what it takes off. Call this before create_checkout_tool or join_waitlist_tool.'
-          input_schema(properties: {
-                         slug: { type: 'string', description: 'Event slug, or a link to the event. A secret event is only found by its slug or link, as the buyer has it' },
-                         id: { type: 'string', description: 'Event ID' },
-                         secret_ticket_type_id: { type: 'string', description: "A hidden ticket type's secret link, or the ticket_type_id in its query string" },
-                         discount_code: { type: 'string', description: 'A discount code the buyer has' }
-                       })
-          annotations(read_only_hint: true, destructive_hint: false)
-
-          define_singleton_method(:call) do |slug: nil, id: nil, secret_ticket_type_id: nil, discount_code: nil, _server_context: {}, **_rest|
-            Dandelion::MCP.perform_get_event_checkout_requirements(slug: slug, id: id, secret_ticket_type_id: secret_ticket_type_id, discount_code: discount_code)
-          end
-        end,
-        Class.new(::MCP::Tool) do
-          tool_name 'create_checkout_tool'
-          title 'Create Checkout'
-          description "Book tickets to a Dandelion event: for the authenticated account with a Bearer API key, or without one for the buyer given. Free bookings are confirmed straight away; paid ones return a checkout_url where the buyer pays, which they must open themselves before pay_by, when unpaid orders are released. Call get_event_checkout_requirements_tool first, and confirm the tickets, prices, any donation and discount, the total and any terms with the buyer before calling this. Where the donation goes to Dandelion (added_by_default), the booking includes its minimum unless you pass donation_amount: include it in the total you tell the buyer, say it's optional, and pass 0 if they don't want it or more if they want to give more. Range and pay-what-you-want tickets need the price the buyer chose, in prices: never choose one for them. When the buyer has to finish on the event page, the error links to it with their choices filled in."
-          input_schema(properties: {
-                         slug: { type: 'string', description: 'Event slug, or a link to the event. A secret event is only found by its slug or link, as the buyer has it' },
-                         id: { type: 'string', description: 'Event ID' },
-                         quantities: { type: 'object', description: 'Ticket type id => number of tickets', additionalProperties: { type: 'integer' } },
-                         prices: { type: 'object', description: 'Ticket type id => the price per ticket the buyer chose, for range (within price_min and price_max) and pay_what_you_want ticket types', additionalProperties: { type: 'number' } },
-                         answers: { type: 'object', description: 'Question index => answer: a string, true/false for a checkbox, or an array of options for checkboxes' },
-                         accept_terms: { type: 'boolean', description: 'The buyer has accepted the terms and conditions (required when terms.must_accept)' },
-                         idempotency_key: { type: 'string', description: 'A unique key for this booking. Retrying with the same key returns the first order instead of booking again (status processing while it is still being set up)' },
-                         buyer: {
-                           type: 'object',
-                           description: 'Who the tickets are for, with the fields buyer_fields lists. Required without an API key; with one, the booking is for that account, whose phone, postcode and country the details given update',
-                           properties: { name: { type: 'string' }, email: { type: 'string' }, phone: { type: 'string' }, postcode: { type: 'string' }, country: { type: 'string' },
-                                         hear_about: { type: 'string' } }
-                         },
-                         opt_ins: { type: 'array', items: { type: 'string' }, description: 'The names of the opt_ins the buyer chose, from get_event_checkout_requirements_tool' },
-                         discount_code: { type: 'string', description: 'A discount code the buyer has' },
-                         payment_method: { type: 'string', description: 'The payment method the buyer chose, from the payment_methods with agent_checkout. Defaults to the first one that pays by link' },
-                         secret_ticket_type_id: { type: 'string', description: "A hidden ticket type's secret link, or the ticket_type_id in its query string, to book that ticket type" },
-                         donation_amount: { type: 'number', description: "A donation the buyer chose to add, where the requirements list a donation: at least its minimum, if it has one (needed when required, and otherwise only if the buyer gives one). Left out for a donation to Dandelion, the booking adds its minimum. 0 for none" },
-                         confirm_duplicate: { type: 'boolean', description: 'The buyer confirmed they want to book again, though this account already has a ticket' },
-                         confirm_email: { type: 'boolean', description: "The buyer confirmed their email address is right, though it looks mistyped (a slip from a common provider's)" },
-                         attribution: {
-                           type: 'object',
-                           description: 'From the query string of the event link the buyer followed, if it has them',
-                           properties: CHECKOUT_ATTRIBUTION_FIELDS.index_with { { type: 'string' } }
-                         }
-                       }, required: [:quantities])
-          annotations(read_only_hint: false, destructive_hint: false, idempotent_hint: false, open_world_hint: true)
-
-          # **_rest ignores arguments the tool doesn't take, rather than failing the call
-          define_singleton_method(:call) do |slug: nil, id: nil, quantities: nil, prices: nil, answers: nil, accept_terms: false, idempotency_key: nil, buyer: nil, opt_ins: nil,
-                                             discount_code: nil, payment_method: nil, secret_ticket_type_id: nil, donation_amount: nil, confirm_duplicate: false,
-                                             confirm_email: false, attribution: nil, server_context: {}, **_rest|
-            Dandelion::MCP.perform_create_checkout(server_context: server_context, slug: slug, id: id, quantities: quantities, prices: prices, answers: answers,
-                                                   accept_terms: accept_terms, idempotency_key: idempotency_key, buyer: buyer, opt_ins: opt_ins,
-                                                   discount_code: discount_code, payment_method: payment_method, secret_ticket_type_id: secret_ticket_type_id,
-                                                   donation_amount: donation_amount, confirm_duplicate: confirm_duplicate, confirm_email: confirm_email,
-                                                   attribution: attribution)
-          end
-        end,
-        Class.new(::MCP::Tool) do
-          tool_name 'join_waitlist_tool'
-          title 'Join Waitlist'
-          description "Join the waitlist for a sold-out ticket type of a Dandelion event (one get_event_checkout_requirements_tool lists with waitlist true), or for the event itself when event_waitlist is true: for the authenticated account with a Bearer API key, or without one for the buyer given. They're emailed when tickets become available. Check with the buyer before calling this."
-          input_schema(properties: {
-                         slug: { type: 'string', description: 'Event slug, or a link to the event. A secret event is only found by its slug or link, as the buyer has it' },
-                         id: { type: 'string', description: 'Event ID' },
-                         ticket_type_id: { type: 'string', description: "The sold-out ticket type's id. Leave it out to join the event's waitlist" },
-                         buyer: {
-                           type: 'object',
-                           description: 'Who is joining the waitlist. Required without an API key',
-                           properties: { name: { type: 'string' }, email: { type: 'string' } }
-                         }
-                       })
-          annotations(read_only_hint: false, destructive_hint: false, idempotent_hint: true, open_world_hint: true)
-
-          define_singleton_method(:call) do |slug: nil, id: nil, ticket_type_id: nil, buyer: nil, server_context: {}, **_rest|
-            Dandelion::MCP.perform_join_waitlist(server_context: server_context, slug: slug, id: id, ticket_type_id: ticket_type_id, buyer: buyer)
-          end
-        end,
-        Class.new(::MCP::Tool) do
-          tool_name 'get_trending_events_tool'
-          title 'Get Trending Events'
-          description 'Get trending Dandelion events.'
-          input_schema(properties: {
-                         limit: { type: 'integer', description: 'Max results (default 20, max 100)' }
-                       })
-          annotations(read_only_hint: true, destructive_hint: false)
-
-          define_singleton_method(:call) do |limit: nil, _server_context: {}|
-            Dandelion::MCP.perform_get_trending_events(limit: limit)
-          end
-        end,
-        Class.new(::MCP::Tool) do
-          tool_name 'get_me_tool'
-          title 'Get Me'
-          description 'Get the authenticated Dandelion account. Requires a Bearer API key.'
-          annotations(read_only_hint: true, destructive_hint: false)
-
-          define_singleton_method(:call) do |server_context: {}|
-            Dandelion::MCP.perform_get_me(server_context: server_context)
-          end
-        end,
-        Class.new(::MCP::Tool) do
-          tool_name 'get_organisation_events_tool'
-          title 'Get Organisation Events'
-          description 'Get all events hosted or cohosted by an organisation you admin, by slug or ID. Requires a Bearer API key.'
-          input_schema(properties: {
-                         slug: { type: 'string', description: 'Organisation slug' },
-                         id: { type: 'string', description: 'Organisation ID' }
-                       })
-          annotations(read_only_hint: true, destructive_hint: false)
-
-          define_singleton_method(:call) do |slug: nil, id: nil, server_context: {}|
-            Dandelion::MCP.perform_get_organisation_events(server_context: server_context, slug: slug, id: id)
-          end
-        end,
-        Class.new(::MCP::Tool) do
-          tool_name 'get_organisation_followers_tool'
-          title 'Get Organisation Followers'
-          description 'Get organisation followers from the last 24 hours for an organisation you admin, by slug or ID. Requires a Bearer API key.'
-          input_schema(properties: {
-                         slug: { type: 'string', description: 'Organisation slug' },
-                         id: { type: 'string', description: 'Organisation ID' }
-                       })
-          annotations(read_only_hint: true, destructive_hint: false)
-
-          define_singleton_method(:call) do |slug: nil, id: nil, server_context: {}|
-            Dandelion::MCP.perform_get_organisation_followers(server_context: server_context, slug: slug, id: id)
-          end
-        end,
-        Class.new(::MCP::Tool) do
-          tool_name 'get_organisation_orders_tool'
-          title 'Get Organisation Orders'
-          description 'Get the 100 most recently completed orders across all events hosted or cohosted by an organisation you admin, by slug or ID. Requires a Bearer API key.'
-          input_schema(properties: {
-                         slug: { type: 'string', description: 'Organisation slug' },
-                         id: { type: 'string', description: 'Organisation ID' }
-                       })
-          annotations(read_only_hint: true, destructive_hint: false)
-
-          define_singleton_method(:call) do |slug: nil, id: nil, server_context: {}|
-            Dandelion::MCP.perform_get_organisation_orders(server_context: server_context, slug: slug, id: id)
-          end
-        end,
-        Class.new(::MCP::Tool) do
-          tool_name 'get_event_orders_tool'
-          title 'Get Event Orders'
-          description 'Get all completed orders for a Dandelion event you admin, by slug or ID. Requires a Bearer API key.'
-          input_schema(properties: {
-                         slug: { type: 'string', description: 'Event slug' },
-                         id: { type: 'string', description: 'Event ID' }
-                       })
-          annotations(read_only_hint: true, destructive_hint: false)
-
-          define_singleton_method(:call) do |slug: nil, id: nil, server_context: {}|
-            Dandelion::MCP.perform_get_event_orders(server_context: server_context, slug: slug, id: id)
-          end
-        end,
-        Class.new(::MCP::Tool) do
-          tool_name 'get_event_tickets_tool'
-          title 'Get Event Tickets'
-          description 'Get all completed tickets for a Dandelion event you admin, by slug or ID. Requires a Bearer API key.'
-          input_schema(properties: {
-                         slug: { type: 'string', description: 'Event slug' },
-                         id: { type: 'string', description: 'Event ID' }
-                       })
-          annotations(read_only_hint: true, destructive_hint: false)
-
-          define_singleton_method(:call) do |slug: nil, id: nil, server_context: {}|
-            Dandelion::MCP.perform_get_event_tickets(server_context: server_context, slug: slug, id: id)
-          end
-        end
+        *MODEL_CONFIGS.flat_map { |model_name, config| [define_search_tool(model_name, config), define_get_tool(model_name, config)] },
+        define_upcoming_organisation_events_tool,
+        define_event_checkout_requirements_tool,
+        define_create_checkout_tool,
+        define_join_waitlist_tool,
+        define_trending_events_tool,
+        define_me_tool,
+        *ADMIN_TOOLS.map { |tool| define_admin_tool(**tool) }
       ].freeze
     end
 

@@ -270,6 +270,57 @@ class McpTest < ActiveSupport::TestCase
     end
   end
 
+  test 'admin tools say when the event or organisation is missing or not found' do
+    account = FactoryBot.create(:account)
+    headers = { 'Authorization' => "Bearer #{account.api_key}" }
+
+    {
+      'event' => %w[get_event_orders_tool get_event_tickets_tool],
+      'organisation' => %w[get_organisation_events_tool get_organisation_followers_tool get_organisation_orders_tool]
+    }.each do |model_name, tools|
+      tools.each do |name|
+        { {} => "Provide #{model_name} slug or id",
+          { slug: 'no-such-slug' } => "#{model_name.capitalize} not found",
+          { id: BSON::ObjectId.new.to_s } => "#{model_name.capitalize} not found" }.each do |arguments, message|
+          rpc = mcp_tool_call(name, arguments: arguments, headers: headers)
+
+          assert_equal true, rpc.dig('result', 'isError'), name
+          assert_equal message, tool_text(rpc), name
+        end
+      end
+    end
+  end
+
+  test 'admin tools fail on arguments they do not take' do
+    create_event_with_order_and_ticket
+    headers = { 'Authorization' => "Bearer #{@account.api_key}" }
+
+    { 'get_event_orders_tool' => @event, 'get_event_tickets_tool' => @event, 'get_organisation_events_tool' => @organisation,
+      'get_organisation_followers_tool' => @organisation, 'get_organisation_orders_tool' => @organisation }.each do |name, record|
+      assert_equal false, mcp_tool_call(name, arguments: { slug: record.slug }, headers: headers).dig('result', 'isError'), name
+
+      rpc = mcp_tool_call(name, arguments: { slug: record.slug, unknown: 1 }, headers: headers)
+      assert_nil rpc['result'], name
+      assert_equal "Internal error calling tool #{name}", rpc.dig('error', 'data')
+    end
+  end
+
+  test 'tools are listed in order, the admin tools taking the slug or id of an event or organisation' do
+    tools = mcp_rpc('tools/list').dig('result', 'tools')
+
+    assert_equal %w[search_events_tool get_event_tool search_accounts_tool get_account_tool search_organisations_tool get_organisation_tool
+                    search_gatherings_tool get_gathering_tool get_organisation_upcoming_events_tool get_event_checkout_requirements_tool
+                    create_checkout_tool join_waitlist_tool get_trending_events_tool get_me_tool get_organisation_events_tool
+                    get_organisation_followers_tool get_organisation_orders_tool get_event_orders_tool get_event_tickets_tool], tools.pluck('name')
+
+    tools.last(5).each do |tool|
+      model_name = tool['name'].start_with?('get_event') ? 'Event' : 'Organisation'
+      assert_equal tool['name'].delete_suffix('_tool').titleize, tool['title']
+      assert_equal({ 'slug' => { 'type' => 'string', 'description' => "#{model_name} slug" }, 'id' => { 'type' => 'string', 'description' => "#{model_name} ID" } },
+                   tool.dig('inputSchema', 'properties'), tool['name'])
+    end
+  end
+
   test 'event order and ticket tools hide emails from event admins who cannot view them' do
     covers 'events/facilitator-no-organisation-access@ec2446', 'organisations/attendee-emails-admins-and-managers-only@10b712', 'integrations/order-email-may-be-empty@d03f03', 'integrations/ticket-emails-may-be-empty@54ad94', 'integrations/emails-only-when-allowed@a6c1bb'
     facilitator = FactoryBot.create(:account)
