@@ -203,7 +203,7 @@ Dandelion::App.controller do
     @min_s = params[:min_s] ? params[:min_s].to_f : 2
     # Leaving out the stats pages themselves, and the WhatsApp webhook
     @summaries = Trace.summary.select do |summary|
-      summary[:"#{@percentile}_ms"] > @min_s * 1000 && summary[:name] !~ %r{\A[A-Z]+ /stats(/|\z)} && summary[:name] != 'POST /whatsapp'
+      summary[:"#{@percentile}_ms"] > @min_s * 1000 && summary[:name] !~ Trace::STATS_PAGES && summary[:name] != 'POST /whatsapp'
     end
     @search_summaries = Trace.search_summary
     erb :'stats/transactions'

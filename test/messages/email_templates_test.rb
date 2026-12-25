@@ -78,7 +78,7 @@ class MessagesEmailTemplatesTest < ActiveSupport::TestCase
     'Only the founder and site admins read them, like the staff pages' => [
       'question to the founder', 'feedback to the founder', 'account contribution', 'organisation contribution', 'stripe subscription created',
       'stripe subscription deleted', 'event boost', 'referral reward claim', 'mailgun delivery stats', 'ASN blocked',
-      'site limit reached'
+      'site limit reached', 'slow pages'
     ]
   }.values.flatten.freeze
   # Text in emails that comes from outside, in English: Stripe's error messages
@@ -521,6 +521,12 @@ class MessagesEmailTemplatesTest < ActiveSupport::TestCase
   email 'site limit reached', source: 'lib/security/site_limit.rb' do
     admin
     sent { SiteLimit.alert(:voice_note, SiteLimit::LIMITS[:voice_note]) }
+  end
+
+  email 'slow pages', source: 'models/trace.rb' do
+    admin
+    slow = [{ name: 'GET /e/:slug', xhr: false, count: 120, p50_ms: 400.0, p99_ms: 2500.0 }]
+    Trace.stub(:slow_gets, slow) { sent { Trace.notify_slow_gets } }
   end
 
   email 'ASN blocked', source: 'lib/security/asn.rb' do

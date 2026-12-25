@@ -120,6 +120,9 @@ namespace :errands do
       Errand.step('mailgun delivery stats alert') do
         MailgunDeliveryStats.check_and_notify
       end
+      Errand.step('slow pages alert') do
+        Trace.notify_slow_gets
+      end
       Errand.step('star reminders') do
         Event.live.and(:start_time.gte => Date.tomorrow + 6, :start_time.lt => Date.tomorrow + 7).each { |event| event.send_star_reminders(:all) }
       end

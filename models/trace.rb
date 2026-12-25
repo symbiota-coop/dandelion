@@ -184,6 +184,48 @@ class Trace
     end
   end
 
+  # The stats pages themselves, which only admins wait for
+  STATS_PAGES = %r{\A[A-Z]+ /stats(/|\z)}
+
+  # How slow a GET transaction's p99 can be over SLOW_PERIOD before the admins are emailed: 2s for one with 100 requests
+  # or more, rising evenly to 3s for one with a single request, as with few requests the p99 is just the slowest
+  SLOW_PERIOD = 24.hours
+  SLOW_MS = 2000
+  SLOW_MS_FOR_ONE = 3000
+  SLOW_FULL_COUNT = 100
+
+  def self.slow_threshold_ms(count)
+    fewer = (SLOW_FULL_COUNT - count).clamp(0, SLOW_FULL_COUNT - 1)
+    SLOW_MS + ((SLOW_MS_FOR_ONE - SLOW_MS) * fewer / (SLOW_FULL_COUNT - 1).to_f)
+  end
+
+  # The summaries of GET transactions over their threshold, slowest first. Finds the few with any slow request first,
+  # so on most days no others' traces are read
+  def self.slow_gets
+    recent = self.and(:created_at.gte => SLOW_PERIOD.ago)
+    names = recent.and(name: /\AGET /, :duration_ms.gt => SLOW_MS).distinct(:name).grep_v(STATS_PAGES)
+    return [] if names.empty?
+
+    recent.and(:name.in => names).summary.select { |summary| summary[:p99_ms] > slow_threshold_ms(summary[:count]) }.sort_by { |summary| -summary[:p99_ms] }
+  end
+
+  # Run nightly (tasks/errands.rake)
+  def self.notify_slow_gets
+    slow = slow_gets
+    return if slow.empty?
+
+    lines = slow.map do |summary|
+      seconds = ->(ms) { format('%.1fs', ms / 1000.0) }
+      "- #{summary[:name]}#{' (XHR)' if summary[:xhr]}: p99 #{seconds.(summary[:p99_ms])}, p50 #{seconds.(summary[:p50_ms])}, requests: #{summary[:count]}\n" \
+        "  #{ENV['BASE_URI']}/stats/traces?#{{ name: summary[:name], xhr: summary[:xhr] ? 1 : 0 }.to_query}"
+    end
+    Mailer.deliver(
+      to: Account.and(admin: true),
+      subject: "[Dandelion] Slow pages: #{slow.length}",
+      text: "GET transactions with a slow p99 in the last #{SLOW_PERIOD.in_hours.to_i} hours:\n\n#{lines.join("\n\n")}"
+    )
+  end
+
   # The same for Atlas Search queries, per pipeline (see Searchable): text, vector, or text_fallback when the vector
   # search timed out. An index on search_spans.pipeline means only traces with a search are read
   def self.search_summary
