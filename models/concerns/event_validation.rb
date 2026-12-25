@@ -186,7 +186,7 @@ module EventValidation
       if location_changed?
         if location
           geocode || (self.coordinates = nil) unless coordinates_known && coordinates
-          if coordinates
+          if coordinates && !(time_zone_known && time_zone)
             self.time_zone = begin
               Timezone.lookup(*coordinates.reverse)
             rescue Timezone::Error::InvalidZone, Timezone::Error::InvalidConfig, Timezone::Error::Google
