@@ -102,7 +102,8 @@ module PmailMailgun
     # Suppressed addresses count as permanent failures, but weren't sent to
     suppressed = %w[suppress-bounce suppress-unsubscribe suppress-complaint].sum { |reason| total.call('failed', 'permanent', reason) }
     sent_count = delivered + total.call('failed', 'permanent', 'total') - suppressed
-    rate = ->(count, of) { sent_count > 0 ? (count.to_f / of * 100).round(2) : 0.0 }
+    # Opens can be recorded when nothing was delivered, so what each rate divides by can be zero too
+    rate = ->(count, of) { sent_count > 0 && of > 0 ? (count.to_f / of * 100).round(2) : 0.0 }
 
     # In the order the page shows them
     {
