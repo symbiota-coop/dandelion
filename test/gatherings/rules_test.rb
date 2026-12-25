@@ -1,7 +1,7 @@
 require_relative '../test_config'
 
 # A gathering's rules, seen in the browser: what people can't do or see, and the limits on who gets in and what fills up.
-# What each feature does is in features_test.rb
+# What each feature does is in the *_features_test.rb files
 class GatheringRulesTest < ActiveSupport::TestCase
   include Capybara::DSL
 

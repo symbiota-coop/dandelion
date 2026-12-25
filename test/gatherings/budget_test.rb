@@ -2,7 +2,8 @@ require_relative '../test_config'
 require_relative '../helpers/gatherings_helpers'
 
 # A gathering's budget, inventory and options: who may list and change expenses and items, mark them reimbursed or
-# provided, and move members between options. Listing and editing them in the browser are also in features_test.rb
+# provided, and move members between options. Listing and editing them in the browser are also in
+# budget_and_inventory_features_test.rb and option_and_team_features_test.rb
 class GatheringBudgetTest < ActiveSupport::TestCase
   include Capybara::DSL
   include Rack::Test::Methods
