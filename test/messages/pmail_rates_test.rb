@@ -57,6 +57,19 @@ class PmailRatesTest < ActiveSupport::TestCase
     assert_equal [['delivered_rate', 0.0], ['opened_rate', 0.0], ['unique_opened_rate', 0.0], ['clicked_rate', 0.0], ['unique_clicked_rate', 0.0]], rates.to_a
   end
 
+  test 'the rates are zero when everything bounced but an open is recorded' do
+    rates = metrics_from(month_stats(bounced: 3, opened: { 'total' => 2, 'unique' => 1 }))
+    assert_equal [['delivered_rate', 0.0], ['opened_rate', 0.0], ['unique_opened_rate', 0.0], ['clicked_rate', 0.0], ['unique_clicked_rate', 0.0]], rates.to_a
+  end
+
+  test 'the rates are zero when more addresses were suppressed than failed, leaving none sent to, though some were delivered' do
+    stats = month_stats(delivered: 2, suppressed: [1, 1, 1], opened: { 'total' => 2, 'unique' => 1 }, clicked: { 'total' => 1, 'unique' => 1 })
+    [1, 0].each do |failed| # 0 and -1 sent to
+      stats['failed']['permanent']['total'] = failed
+      assert_equal [['delivered_rate', 0.0], ['opened_rate', 0.0], ['unique_opened_rate', 0.0], ['clicked_rate', 0.0], ['unique_clicked_rate', 0.0]], metrics_from(stats).to_a
+    end
+  end
+
   test 'there are no rates until something is opened, when Mailgun fails, or without its credentials' do
     opened = month_stats(delivered: 10, opened: { 'total' => 5, 'unique' => 5 })
     assert_equal 50.0, metrics_from(opened)['opened_rate']
