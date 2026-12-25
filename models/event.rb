@@ -2,6 +2,7 @@ class Event
   include Mongoid::Document
   include Mongoid::Timestamps
   include CoreExtensions
+  include Currencies
   include WhenDetails
   include SlugLookup
 
@@ -121,10 +122,6 @@ class Event
 
   def to_param
     slug
-  end
-
-  def self.currencies
-    CURRENCY_OPTIONS
   end
 
   # Each live, public, future event's id and its attendees' ids, as strings, for recommending events. One query for

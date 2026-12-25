@@ -2,6 +2,7 @@ class Gathering
   include Mongoid::Document
   include Mongoid::Timestamps
   include CoreExtensions
+  include Currencies
   include SlugLookup
 
   extend Dragonfly::Model
@@ -66,10 +67,6 @@ class Gathering
 
   def self.admin?(gathering, account)
     account && gathering && (account.admin? || ((membership = gathering.memberships.find_by(account: account)) && membership.admin?))
-  end
-
-  def self.currencies
-    CURRENCY_OPTIONS
   end
 
   validates_presence_of :name, :slug, :currency

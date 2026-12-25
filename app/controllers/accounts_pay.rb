@@ -4,12 +4,7 @@ Dandelion::App.controller do
 
     case event['type']
     when *StripeCheckout::PAID_EVENT_TYPES
-      session = StripeCheckout.paid_session(event)
-      # Claimed atomically, so concurrent deliveries complete it once
-      if session && (account_contribution = AccountContribution.and(session_id: session.id, payment_completed: false)
-                                                               .find_one_and_update({ '$set' => { payment_completed: true, updated_at: Time.now } }, return_document: :after))
-        account_contribution.send_notification
-      end
+      StripeCheckout.complete(AccountContribution, event)&.send_notification
     when 'customer.subscription.created', 'customer.subscription.updated'
       Account.sync_subscription(event.data.object, notify: event['type'] == 'customer.subscription.created')
     when 'customer.subscription.deleted'

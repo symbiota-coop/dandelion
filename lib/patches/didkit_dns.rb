@@ -30,6 +30,10 @@ module DIDKit
       nil
     rescue Faraday::Error, JSON::ParserError
       nil
+    rescue StandardError => e
+      # An answer not shaped as expected: signing in goes on to resolve the handle over HTTPS
+      ErrorReporting.capture_exception(e, context: { domain: domain })
+      nil
     end
 
     private

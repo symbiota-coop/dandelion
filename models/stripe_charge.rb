@@ -63,6 +63,9 @@ class StripeCharge
         organisation.stripe_charges.create(c)
       rescue Mongo::Error::OperationFailure
         # Transferred already: its id is taken
+      rescue StandardError => e
+        # This charge is skipped, rather than stopping the organisation's transfer
+        ErrorReporting.capture_exception(e, context: { organisation_id: organisation.id.to_s, stripe_charge_id: c['id'] })
       end
     end
   end

@@ -53,36 +53,6 @@ class PaymentsDandelionContributionsTest < ActiveSupport::TestCase
     queued_jobs(:send_notification).select { |job| job.handler.include?("session_id: #{session_id}\n") }
   end
 
-  # Delivers payload to path twice at once, as Stripe can, holding each delivery once it has read the paid session
-  # until both have, so both then claim the contribution together
-  def deliver_twice_at_once(path, env, secret, payload)
-    read = Queue.new
-    paid_session = StripeCheckout.method(:paid_session)
-    signature = stripe_signature_header(payload, secret)
-    statuses = with_env({ env => secret }) do
-      gate = proc do |event|
-        session = paid_session.call(event)
-        read << true
-        deadline = Time.now + 2
-        sleep 0.01 until read.size >= 2 || Time.now > deadline
-        session
-      end
-      StripeCheckout.stub(:paid_session, gate) do
-        Array.new(2) do
-          Thread.new do
-            session = Rack::Test::Session.new(app)
-            session.header 'Stripe-Signature', signature
-            session.header 'Content-Type', 'application/json'
-            session.post path, payload
-            session.last_response.status
-          end
-        end.map(&:value)
-      end
-    end
-    assert_equal 2, read.size, 'both deliveries should have reached the gate'
-    statuses
-  end
-
   # Organisations paying
 
   test 'an organisation admin pays its contribution through Dandelion\'s own Stripe account, for the amount and currency asked' do
@@ -394,8 +364,8 @@ class PaymentsDandelionContributionsTest < ActiveSupport::TestCase
   test 'two deliveries of a paid contribution at once complete and notify once' do
     contribution = create_pending_organisation_contribution
 
-    statuses = deliver_twice_at_once('/organisations/stripe_webhook', 'STRIPE_ENDPOINT_SECRET_ORGANISATIONS', ORGANISATIONS_SECRET,
-                                     checkout_completed_payload(contribution.session_id))
+    statuses = deliver_twice_writing_at_once('/organisations/stripe_webhook', 'STRIPE_ENDPOINT_SECRET_ORGANISATIONS', ORGANISATIONS_SECRET,
+                                             checkout_completed_payload(contribution.session_id), collection: 'organisation_contributions')
 
     assert_equal [200, 200], statuses
     assert contribution.reload.payment_completed?
@@ -587,8 +557,8 @@ class PaymentsDandelionContributionsTest < ActiveSupport::TestCase
   test 'two deliveries of a paid donation at once complete and notify once' do
     donation = AccountContribution.create!(amount: 5, currency: 'GBP', session_id: 'cs_donation', payment_completed: false)
 
-    statuses = deliver_twice_at_once('/accounts/stripe_webhook', 'STRIPE_ENDPOINT_SECRET_ACCOUNTS', ACCOUNTS_SECRET,
-                                     checkout_completed_payload('cs_donation'))
+    statuses = deliver_twice_writing_at_once('/accounts/stripe_webhook', 'STRIPE_ENDPOINT_SECRET_ACCOUNTS', ACCOUNTS_SECRET,
+                                             checkout_completed_payload('cs_donation'), collection: 'account_contributions')
 
     assert_equal [200, 200], statuses
     assert donation.reload.payment_completed?
@@ -666,6 +636,22 @@ class PaymentsDandelionContributionsTest < ActiveSupport::TestCase
     assert_equal "[Account] #{donor.name} created a subscription of 10 GBP per month", email.subject_line
   end
 
+  test 'two deliveries of a new monthly subscription at once tell Dandelion\'s admins once' do
+    donor = create_donor
+
+    statuses = nil
+    emails = recorded_emails do
+      stub_customer('donor@example.com') do
+        statuses = deliver_twice_writing_at_once('/accounts/stripe_webhook', 'STRIPE_ENDPOINT_SECRET_ACCOUNTS', ACCOUNTS_SECRET,
+                                                 subscription_payload('customer.subscription.created'), collection: 'accounts')
+      end
+    end
+
+    assert_equal [200, 200], statuses
+    assert_equal 'sub_monthly', donor.reload.stripe_subscription_id
+    assert_equal ["[Account] #{donor.name} created a subscription of 10 GBP per month"], emails.filter_map(&:subject_line)
+  end
+
   test 'a subscription with its customer already expanded needs no lookup' do
     donor = create_donor
 
@@ -737,6 +723,21 @@ class PaymentsDandelionContributionsTest < ActiveSupport::TestCase
     assert_nil donor.reload.stripe_subscription_id
     assert_equal 'sub_other', other_donor.reload.stripe_subscription_id
     assert_equal "[Account] #{donor.name} deleted a subscription of 10 GBP per month", email.subject_line
+  end
+
+  test 'two deliveries of a deleted subscription at once tell Dandelion\'s admins once' do
+    donor = create_donor
+    donor.set(stripe_subscription_id: 'sub_monthly')
+
+    statuses = nil
+    emails = recorded_emails do
+      statuses = deliver_twice_writing_at_once('/accounts/stripe_webhook', 'STRIPE_ENDPOINT_SECRET_ACCOUNTS', ACCOUNTS_SECRET,
+                                               subscription_payload('customer.subscription.deleted', status: 'canceled'), collection: 'accounts')
+    end
+
+    assert_equal [200, 200], statuses
+    assert_nil donor.reload.stripe_subscription_id
+    assert_equal ["[Account] #{donor.name} deleted a subscription of 10 GBP per month"], emails.filter_map(&:subject_line)
   end
 
   test 'subscriptions for no account, or not yet active, change nothing' do

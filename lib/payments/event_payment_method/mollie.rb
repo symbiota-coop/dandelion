@@ -39,7 +39,9 @@ class EventPaymentMethod
         amount: amount_hash(amount, record.currency),
         api_key: record.event.organisation.mollie_api_key
       )
-    rescue StandardError => e
+    # Mollie refused the refund or couldn't be reached: the client raises Mollie::Exception for both (Mollie::RequestError
+    # for an error response, and wraps network errors). Any other error is a bug of ours, so it raises
+    rescue ::Mollie::Exception => e
       on_error.call(e) if on_error
       true
     end

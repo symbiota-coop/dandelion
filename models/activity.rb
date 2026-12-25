@@ -41,16 +41,8 @@ class Activity
     %w[feedback_summary feedback_summary_last_refreshed_at feedback_summary_requested_at feedback_summary_failed_at has_image]
   end
 
-  def self.feedback_summaries_scope
-    Activity.and(:id.in => EventFeedback.pluck(:activity_id))
-  end
-
   def feedback_summaries_source
     public_event_feedbacks.and(deleted_at: nil)
-  end
-
-  def feedback_summary_log_label
-    "#{organisation.name}: #{name}"
   end
 
   def feedback_summary_prompt

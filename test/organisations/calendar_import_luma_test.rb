@@ -1,10 +1,12 @@
 require_relative '../test_config'
 require_relative '../helpers/calendar_import_helpers'
+require_relative '../helpers/error_reporting_helpers'
 
 # What imports take from Luma: which links count as its event pages, the cover image and theme colour from them, and
 # the city label for venues it hides until people register
 class OrganisationsCalendarImportLumaTest < ActiveSupport::TestCase
   include CalendarImportHelpers
+  include ErrorReportingHelpers
 
   OG_IMAGE_URL = 'https://og.luma.com/cover.jpg?width=800,height=420'.freeze
   OG_IMAGE_URL_LARGE = 'https://og.luma.com/cover.jpg?width=1200,height=630'.freeze
@@ -160,6 +162,40 @@ class OrganisationsCalendarImportLumaTest < ActiveSupport::TestCase
     assert_equal 'Luma evening', event.name
     assert event.image.blank?
     assert_nil event.theme_color, "the refused image's colour isn't kept either"
+  end
+
+  test "an event whose cover libvips reads unexpectedly is imported without its colour, and the error reported" do
+    create_organisation(calendar_import_urls: LUMA_FEED_URL)
+    # libvips gives the import no pixel for the cover's corner, so there's no colour to format; Dragonfly's own reads
+    # of the image are left as they are
+    new_from_file = Vips::Image.method(:new_from_file)
+    unexpected_read = lambda do |path, **options|
+      image = new_from_file.call(path, **options)
+      if caller_locations(1, 5).any? { |location| location.path.end_with?('organisation_calendar_imports.rb') }
+        image.define_singleton_method(:colourspace) { |*| self }
+        image.define_singleton_method(:getpoint) { |*| [] }
+      end
+      image
+    end
+
+    result = nil
+    reported = reported_exceptions do
+      Vips::Image.stub(:new_from_file, unexpected_read) do
+        stub_luma_images do
+          stub_faraday(LUMA_FEED_URL => { status: 200, body: ical(luma_event) },
+                       'https://luma.com/event/evt-abc' => { status: 200, body: luma_page(OG_IMAGE_URL) }) do
+            result = @organisation.sync_calendar_imports
+          end
+        end
+      end
+    end
+
+    assert_equal 1, result[:created]
+    assert_empty result[:errors]
+    event = @organisation.events.find_by(calendar_import_uid: 'evt-abc@events.lu.ma')
+    assert event.image.present?
+    assert_nil event.theme_color
+    assert_equal [ArgumentError], reported.map(&:class)
   end
 
   # ── Venues Luma hides ─────────────────────────────────────────────────────

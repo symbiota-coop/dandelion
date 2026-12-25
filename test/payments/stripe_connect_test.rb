@@ -77,6 +77,17 @@ class PaymentsStripeConnectTest < ActiveSupport::TestCase
     assert_equal 1, send_tickets_jobs(order, by: :session_id).count
   end
 
+  test 'two deliveries of a paid checkout at once complete the order and send the tickets once' do
+    order = create_connect_order
+
+    statuses = deliver_twice_writing_at_once('/organisations/stripe_connect_webhook', 'STRIPE_ENDPOINT_SECRET_CONNECT', CONNECT_SECRET,
+                                             checkout_completed_payload(order.session_id), collection: 'orders')
+
+    assert_equal [200, 200], statuses
+    assert order.reload.payment_completed?
+    assert_equal 1, send_tickets_jobs(order, by: :session_id).count
+  end
+
   test 'an order already completed is left as it was' do
     order = create_connect_order
     order.payment_completed!
