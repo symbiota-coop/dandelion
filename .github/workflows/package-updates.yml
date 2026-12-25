@@ -14,10 +14,6 @@ name: Package Updates
 # job, on a fresh runner that runs no gem code, checks the patch touches only those files, applies it, updates the
 # actions' pins itself, and only then has PACKAGE_UPDATES_TOKEN. In one job, a gem could have left a git hook, a git
 # config or a gh on the PATH for the token's step to run, and pushed a workflow of its own
-#
-# Notifying: PACKAGE_UPDATES_TOKEN is a maintainer's, and GitHub doesn't notify anyone of their own activity, so the
-# pull request it opens would notify nobody. The workflow's own token (github-actions[bot]) assigns a new one to NOTIFY,
-# which notifies them as anyone else's assigning would, without a comment
 
 concurrency:
   group: package-updates
@@ -74,7 +70,6 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: read
-      pull-requests: write
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -119,8 +114,6 @@ jobs:
       - name: Open or update the pull request
         env:
           GH_TOKEN: ${{ secrets.PACKAGE_UPDATES_TOKEN }}
-          BOT_TOKEN: ${{ github.token }}
-          NOTIFY: stephenreid321
         run: |
           if [ -z "$GH_TOKEN" ]; then
             echo "::error::Set the PACKAGE_UPDATES_TOKEN secret (see the top of this workflow)"
@@ -145,6 +138,5 @@ jobs:
           if [ -n "$open" ]; then
             gh pr edit "$open" --body-file "$RUNNER_TEMP/summary.md"
           else
-            url=$(gh pr create --base master --head package-updates --title 'Update packages' --body-file "$RUNNER_TEMP/summary.md")
-            GH_TOKEN="$BOT_TOKEN" gh pr edit "$url" --add-assignee "$NOTIFY"
+            gh pr create --base master --head package-updates --title 'Update packages' --body-file "$RUNNER_TEMP/summary.md"
           fi
