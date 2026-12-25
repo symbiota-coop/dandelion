@@ -106,6 +106,20 @@ class BookingsDiscountCodesTest < ActiveSupport::TestCase
     assert_equal 0, @organisation.discount_codes.count
   end
 
+  test "a new code's currency is the organisation's for an organisation, activity or local group, and an event's own" do
+    create_full_event_hierarchy
+    @organisation.set(currency: 'SEK')
+    @event.set(currency: 'EUR')
+    sign_in(@account)
+
+    { @organisation => 'SEK', @activity => 'SEK', @local_group => 'SEK', @event => 'EUR' }.each do |owner, currency|
+      visit "#{owner.path}/discount_codes"
+      click_link 'Create a discount code'
+      assert page.has_button? 'Create discount code'
+      assert_equal currency, find('#discount_code_fixed_discount_currency').value, "for the #{owner.class}"
+    end
+  end
+
   test 'a code with both a percentage and a fixed discount is not saved, and the form says why' do
     covers_route 'GET /discount_codes/new'
     create_event
@@ -191,6 +205,29 @@ class BookingsDiscountCodesTest < ActiveSupport::TestCase
     assert_equal [@organisation], DiscountCode.all.map(&:codeable)
     get "/discount_codes/new?activity_id=#{BSON::ObjectId.new}&local_group_id=#{@local_group.id}"
     assert_equal 404, last_response.status
+  end
+
+  test 'creating, editing and deleting a code each go back to the codes of the owner it belongs to' do
+    covers_route 'POST /discount_codes/new'
+    covers_route 'POST /discount_codes/:discount_code_id/edit'
+    covers_route 'POST /discount_codes/:discount_code_id/destroy'
+    create_full_event_hierarchy
+    sign_in_with_rack(@account)
+
+    { organisation_id: @organisation, activity_id: @activity, local_group_id: @local_group, event_id: @event }.each do |param, owner|
+      post '/discount_codes/new', param => owner.id.to_s, discount_code: { code: 'CODE', percentage_discount: '10' }
+      assert_equal "#{owner.path}/discount_codes", URI(last_response.location).path
+      discount_code = DiscountCode.find_by(code: 'CODE')
+      assert_equal owner, discount_code.codeable
+
+      post "/discount_codes/#{discount_code.id}/edit", param => owner.id.to_s, discount_code: { code: 'CODE', percentage_discount: '20' }
+      assert_equal "#{owner.path}/discount_codes", URI(last_response.location).path
+      assert_equal 20, discount_code.reload.percentage_discount
+
+      post "/discount_codes/#{discount_code.id}/destroy", param => owner.id.to_s
+      assert_equal "#{owner.path}/discount_codes", URI(last_response.location).path
+      assert_equal 0, DiscountCode.count
+    end
   end
 
   test "an admin of one organisation can't reach another's codes through their own" do
