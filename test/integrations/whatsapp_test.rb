@@ -11,7 +11,7 @@ class IntegrationsWhatsappTest < ActiveSupport::TestCase
 
   # Meta's Graph API as the webhook calls it: the audio's download URL, then its bytes, and the messages it sends. It
   # records the client's timeouts, and raises `error` (a timeout, a refused connection) instead of answering if given one
-  FakeGraph = Struct.new(:requests, :timeouts, :error) do
+  FakeGraph = Struct.new(:requests, :send_status, :timeouts, :error) do
     def auth(_token) = self
 
     def get(url)
@@ -24,6 +24,7 @@ class IntegrationsWhatsappTest < ActiveSupport::TestCase
 
     def post(url, json:)
       requests << [:post, url, json]
+      Struct.new(:status).new(HTTP::Response::Status.new(send_status))
     end
   end
 
@@ -38,12 +39,12 @@ class IntegrationsWhatsappTest < ActiveSupport::TestCase
   end
 
   # Delivers a payload signed as Meta signs it, with the Graph API and OpenRouter faked; gives the Graph API requests
-  def deliver(body, secret: SECRET, transcript: 'um so this is the note', cleaned: 'This is the note.', graph: FakeGraph.new([]))
+  def deliver(body, secret: SECRET, transcript: 'um so this is the note', cleaned: 'This is the note.', send_status: 200, graph: FakeGraph.new([], send_status))
     payload = body.to_json
     signature = "sha256=#{OpenSSL::HMAC.hexdigest('sha256', secret, payload)}"
     with_env('WHATSAPP_APP_SECRET' => SECRET, 'WHATSAPP_ACCESS_TOKEN' => 'token', 'WHATSAPP_PHONE_NUMBER_ID' => '999', 'REDIS_URL' => nil) do
       HTTP.stub(:timeout, ->(options) { graph.tap { graph.timeouts = options } }) do
-        OpenRouter.stub(:transcribe, ->(*, **) { transcript }) do
+        OpenRouter.stub(:transcribe, ->(*, **) { transcript.is_a?(Exception) ? raise(transcript) : transcript }) do
           OpenRouter.stub(:chat, ->(*, **) { cleaned }) do
             post '/whatsapp', payload, 'CONTENT_TYPE' => 'application/json', 'HTTP_X_HUB_SIGNATURE_256' => signature
           end
@@ -127,13 +128,13 @@ class IntegrationsWhatsappTest < ActiveSupport::TestCase
 
   test "the Graph API gets a few seconds, and one that doesn't answer in them fails the delivery as a refused one does" do
     admin_on_whatsapp
-    graph = FakeGraph.new([])
+    graph = FakeGraph.new([], 200)
     deliver(audio_message, graph: graph)
     assert_equal 200, last_response.status
     assert_equal({ connect: 5, write: 10, read: 15 }, graph.timeouts)
 
     [HTTP::TimeoutError, HTTP::ConnectionError].each do |error|
-      graph = FakeGraph.new([], nil, error)
+      graph = FakeGraph.new([], 200, nil, error)
       assert_raises(error) { deliver(audio_message, graph: graph) }
       assert_equal [[:get, 'https://graph.facebook.com/v21.0/12345']], graph.requests
       assert_empty sent_texts(graph.requests)
@@ -144,5 +145,41 @@ class IntegrationsWhatsappTest < ActiveSupport::TestCase
     admin_on_whatsapp
     error = assert_raises(RuntimeError) { deliver(audio_message, transcript: '') }
     assert_match(/blank/, error.message)
+  end
+
+  test "a delivery whose transcription fails releases its wamid, so Meta's retry of it is transcribed" do
+    admin_on_whatsapp
+    body = audio_message
+    error = assert_raises(RuntimeError) { deliver(body, transcript: RuntimeError.new('OpenRouter is down')) }
+    assert_equal 'OpenRouter is down', error.message
+
+    requests = deliver(body)
+    assert_equal 200, last_response.status
+    assert_equal ['This is the note.'], sent_texts(requests)
+  end
+
+  test "a delivery whose reply Meta refuses is an error, and Meta's retry of it sends the transcript again" do
+    admin_on_whatsapp
+    body = audio_message
+    error = assert_raises(RuntimeError) { deliver(body, send_status: 500) }
+    assert_match(/HTTP 500/, error.message)
+
+    assert_equal ['This is the note.'], sent_texts(deliver(body))
+  end
+
+  test "a repeat of a delivery that was transcribed, or is being transcribed, is turned away, and other notes aren't" do
+    admin_on_whatsapp
+    body = audio_message
+    assert_equal ['This is the note.'], sent_texts(deliver(body))
+
+    assert_empty deliver(body)
+    assert_equal 200, last_response.status
+
+    in_progress = audio_message
+    WhatsappVoiceNote.claims.write("whatsapp/webhook/wamid/#{in_progress.dig(:entry, 0, :changes, 0, :value, :messages, 0, :id)}", '1')
+    assert_empty deliver(in_progress)
+    assert_equal 200, last_response.status
+
+    assert_equal ['This is the note.'], sent_texts(deliver(audio_message))
   end
 end

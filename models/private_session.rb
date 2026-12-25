@@ -4,6 +4,7 @@ class PrivateSession
   include Mongoid::Document
   include Mongoid::Timestamps
   include CoreExtensions
+  include Currencies
   include SlugLookup
   include Geocoded
   include Taggable

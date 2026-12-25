@@ -2,6 +2,7 @@ class Donation
   include Mongoid::Document
   include Mongoid::Timestamps
   include CoreExtensions
+  include Currencies
 
   include Mongoid::Paranoia
 
@@ -33,10 +34,6 @@ class Donation
 
   def self.protected_attributes
     %w[payment_completed]
-  end
-
-  def self.currencies
-    CURRENCY_OPTIONS
   end
 
   def self.email_viewer?(donation, account, order_email_viewer: nil)
