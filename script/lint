@@ -8,8 +8,8 @@
 #
 # Add --only <linter> (rubocop, erb_lint, eslint, stylelint, herb, zizmor, actionlint, shellcheck or lint_test) to run just one, as CI's separate steps do.
 # A changed linter config (or one of our own cops or linters) runs that linter on everything, as CI would, and
-# test/lint_test.rb when a file it checks changes. A built file (bootstrap5.css, ckeditor.js, the jQuery UI builds) given without its source
-# fails, as it was edited by hand.
+# test/lint_test.rb runs on any change, as its checks read nearly every file. A built file (bootstrap5.css,
+# ckeditor.js, the jQuery UI builds) given without its source fails, as it was edited by hand.
 # Exits non-zero if any linter fails.
 require 'fileutils'
 require 'open3'
@@ -109,19 +109,12 @@ LINTERS = [
     uv: true
   },
   {
-    # Tests our checks and the rules no linter covers, so runs when what they read changes: our linters and
-    # their configs, the files its other tests compare, and a new test file (which needs listing in ruby.yml). It reads
-    # the whole checkout from disk, so --staged runs it in a copy of the index (staged_tree)
+    # Tests our checks and the rules no linter covers, so runs on every change: between them its tests read nearly every
+    # file (translations, app/locale mirroring app/views, routes and the tests that cover them, docs claims, the design
+    # guide and the CSS it names, and every file for disables and AGENTS.md citations), deletions included, and it takes
+    # about 10s. It reads the whole checkout from disk, so --staged runs it in a copy of the index (staged_tree)
     name: 'lint_test',
-    files: %r{
-      \A(
-        \.rubocop\.yml | \.rubocop/.+ | \.erb_lint\.yml | \.erb_linters/.+ | eslint\.config\.mjs | stylelint\.config\.mjs | \.herb\.yml |
-        package(-lock)?\.json | config/bootstrap4_leftovers\.json | script/lint | test/lint_test\.rb |
-        \.github/workflows/ruby\.yml | \.mcp\.json | \.opencode/opencode\.json | \.codex/config\.toml |
-        tasks/.+\.rake | config/frontend_dependencies\.rb | frontend/(package|integrity)\.json | app/views/layouts/_dependencies\.erb | ckeditor/package\.json
-      )\z
-    }x,
-    added: %r{\Atest/.+_test\.rb\z},
+    always: true,
     command: %w[bundle exec ruby -I test test/lint_test.rb],
     whole: true, # runs on its own files, never the ones given
     # LINT_TEST: its tests run script/lint, which mustn't run it again
@@ -164,8 +157,8 @@ files =
   when '--all' then []
   else ARGV.map { |f| f.delete_prefix('./') }
   end
-# New files, for checks that only care about those
-added = mode == '--staged' ? `git diff --cached --name-only --diff-filter=A -z`.split("\0") : []
+# Deleted files, which a linter that runs on every change (lint_test) counts as one
+deleted = mode == '--staged' ? `git diff --cached --name-only --diff-filter=D -z`.split("\0") : []
 
 # Each job is a command, its env and what to pipe to it
 hand_edited = GENERATED.select { |file, built| files.include?(file) && files.none? { |f| f.match?(built[:sources]) } }
@@ -188,7 +181,7 @@ jobs = LINTERS.flat_map do |linter|
   next [] if linter[:whole] && ENV['LINT_TEST']
 
   all = mode == '--all' || (linter[:configs] && files.any? { |f| f.match?(linter[:configs]) })
-  mine = files.select { |f| f.match?(linter[:files]) } + added.select { |f| linter[:added]&.match?(f) }
+  mine = linter[:always] ? files + deleted : files.select { |f| f.match?(linter[:files]) }
   next [] unless all || mine.any?
 
   # Only the versions package-lock.json installs: npx would otherwise fetch a missing linter, of any age
