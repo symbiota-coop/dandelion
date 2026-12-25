@@ -6,7 +6,7 @@
 # Attribution: the middleware marks the thread handling the request (a thread variable, so fibers on it count too), and
 # only that thread's commands count. Browser tests run the app on Capybara's server threads while the test thread talks
 # to Mongo too, and the test thread's writes are never blamed on a request. A request's own threads (the Thread.new in
-# /stats/asn and StatsHelper, which only call outside APIs) aren't marked. A job a GET queues counts as the GET's write
+# /stats/asn and PackageVersions, which only call outside APIs) aren't marked. A job a GET queues counts as the GET's write
 # (the insert into delayed_backend_mongoid_jobs), but what the job writes when a test runs it (run_jobs, on the test
 # thread) is the job's, not the request's
 module GetWrites
