@@ -18,6 +18,7 @@ class Account
   include AccountDemographics
   include Geocoded
   include Searchable
+  include FirstName
 
   def self.slug_field
     :username
@@ -444,18 +445,6 @@ class Account
 
     now = Time.zone.today
     now.year - dob.year - (now.month > dob.month || (now.month == dob.month && now.day >= dob.day) ? 0 : 1)
-  end
-
-  def firstname
-    return if name.blank?
-
-    parts = name.split
-    n = if parts.count > 1 && %w[mr mrs ms dr].include?(parts[0].downcase.gsub('.', ''))
-          parts[1]
-        else
-          parts[0]
-        end
-    n.capitalize
   end
 
   def lastname

@@ -10,6 +10,7 @@ class Ticket
   include TicketNotifications
   include TicketPaymentMethods
   include PublicToken
+  include FirstName
 
   belongs_to_without_parent_validation :event
   belongs_to_without_parent_validation :account, optional: true
@@ -333,18 +334,6 @@ class Ticket
       stash.save!
     end
     stats
-  end
-
-  def firstname
-    return if name.blank?
-
-    parts = name.split
-    n = if parts.count > 1 && %w[mr mrs ms dr].include?(parts[0].downcase.gsub('.', ''))
-          parts[1]
-        else
-          parts[0]
-        end
-    n.capitalize
   end
 
   def calculate_discounted_price

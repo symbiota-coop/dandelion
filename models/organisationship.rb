@@ -72,13 +72,7 @@ class Organisationship
     account.orders_as_affiliate.complete.and(:event_id.in => organisation.events.pluck(:id), :account_id.ne => account.id).each do |order|
       credits << [Money.new(order.event.organisation&.affiliate_credit_percentage.to_f / 100 * (order.value || 0) * 100, order.currency), "for #{order.account ? order.account.name : 'deleted account'}'s order to #{order.event.name} at #{order.created_at}"] if order.event.organisation&.affiliate_credit_percentage
     end
-    if description_hash
-      credits.map { |c| [c[0].exchange_to(organisation.currency).format, c[1]] }
-    else
-      r = Money.new(0, organisation.currency)
-      credits.each { |c| r += c[0] }
-      r
-    end
+    list_or_total(credits, description_hash: description_hash)
   end
 
   def credit_used(description_hash: false)
@@ -86,13 +80,7 @@ class Organisationship
     account.orders.and(:event_id.in => organisation.events.pluck(:id)).and(:credit_applied.ne => nil).each do |order|
       credits << [Money.new(order.credit_applied * 100, order.currency), "on #{order.event.name} at #{order.created_at}"]
     end
-    if description_hash
-      credits.map { |c| [c[0].exchange_to(organisation.currency).format, c[1]] }
-    else
-      r = Money.new(0, organisation.currency)
-      credits.each { |c| r += c[0] }
-      r
-    end
+    list_or_total(credits, description_hash: description_hash)
   end
 
   def credit_balance
@@ -324,5 +312,19 @@ class Organisationship
 
   def self.monthly_donation_methods
     [''] + %w[GoCardless Patreon Other]
+  end
+
+  private
+
+  # Credits ([amount, description] pairs) as [formatted amount, description] pairs, or their total, in the
+  # organisation's currency
+  def list_or_total(credits, description_hash:)
+    if description_hash
+      credits.map { |c| [c[0].exchange_to(organisation.currency).format, c[1]] }
+    else
+      r = Money.new(0, organisation.currency)
+      credits.each { |c| r += c[0] }
+      r
+    end
   end
 end

@@ -242,6 +242,32 @@ class OrganisationPaymentsTest < ActiveSupport::TestCase
     refute_includes last_response.body, 'credit</a>'
   end
 
+  test "credit given and used in other currencies is totalled and listed in the organisation's currency" do
+    create_organisation(currency: 'GBP')
+    account = FactoryBot.create(:account)
+    organisationship = @organisation.organisationships.create!(account: account)
+    assert_equal Money.new(0, 'GBP'), organisationship.credit_granted
+    assert_equal Money.new(0, 'GBP'), organisationship.credit_used
+    assert_equal [], organisationship.credit_granted(description_hash: true)
+    assert_equal [], organisationship.credit_used(description_hash: true)
+
+    admin = FactoryBot.create(:account, name: 'Ada Admin')
+    pounds = organisationship.creditings.create!(account: admin, amount: 10, currency: 'GBP')
+    euros = organisationship.creditings.create!(account: admin, amount: 20, currency: 'EUR')
+    create_event(prices: [1], suggested_donation: 0)
+    order = @event.orders.create!(account: account, currency: 'EUR', value: 0, credit_applied: 5, payment_completed: true)
+    organisationship = Organisationship.find(organisationship.id)
+
+    twenty_euros = Money.new(2000, 'EUR').exchange_to('GBP')
+    five_euros = Money.new(500, 'EUR').exchange_to('GBP')
+    refute_equal 2000, twenty_euros.cents
+    assert_equal Money.new(1000, 'GBP') + twenty_euros, organisationship.credit_granted
+    assert_equal five_euros, organisationship.credit_used
+    assert_equal [['£10.00', "on #{pounds.reload.created_at} by Ada Admin"], [twenty_euros.format, "on #{euros.reload.created_at} by Ada Admin"]],
+                 organisationship.credit_granted(description_hash: true)
+    assert_equal [[five_euros.format, "on #{@event.name} at #{order.reload.created_at}"]], organisationship.credit_used(description_hash: true)
+  end
+
   # An organisation taking payment through Dandelion's Stripe Connect, so that checkout donations go to Dandelion
   # while it's behind with its contribution
   def create_stripe_connect_organisation
