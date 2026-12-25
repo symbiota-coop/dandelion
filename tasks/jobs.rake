@@ -11,9 +11,8 @@ namespace :jobs do
   desc 'Start a delayed_job worker'
   task work: :environment do
     # Each line as it's printed: Ruby otherwise buffers them when writing to a pipe, so Render's log had none of the
-    # worker's or the warm-up's until it stopped
+    # worker's until it stopped
     $stdout.sync = true
-    VectorWarmUp.start
     Delayed::Worker.new.start
   end
 
