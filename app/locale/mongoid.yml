@@ -2386,12 +2386,6 @@ mongoid:
         fr: Coordonnées
         pt-PT: Coordenadas
         sv: Koordinater
-      post_url:
-        de: Beitrags-URL
-        es: URL de la publicación
-        fr: URL de la publication
-        pt-PT: URL de publicação
-        sv: Inläggs-URL
       event_footer:
         de: Fußzeile der Veranstaltung
         es: Pie de página del evento
@@ -3186,12 +3180,6 @@ mongoid:
         fr: Nom du fichier
         pt-PT: Nome do ficheiro
         sv: Filnamn
-      cid:
-        de: CID
-        es: CID
-        fr: CID
-        pt-PT: CID
-        sv: CID
     cohostship:
       image_width_unmagic:
         de: Bildbreite (nicht magisch)

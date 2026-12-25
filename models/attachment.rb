@@ -15,7 +15,6 @@ class Attachment
 
   field :file_uid, type: String
   field :file_name, type: String
-  field :cid, type: String
 
   validates_presence_of :file
   dragonfly_accessor :file
