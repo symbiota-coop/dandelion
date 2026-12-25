@@ -2,6 +2,7 @@ class Rpayment
   include Mongoid::Document
   include Mongoid::Timestamps
   include CoreExtensions
+  include Currencies
 
   belongs_to_without_parent_validation :event
   belongs_to_without_parent_validation :account
@@ -22,10 +23,6 @@ class Rpayment
     I18n.t("models.rpayment.roles.#{role}", default: role.to_s.tr("_", " "))
   end
 
-
-  def self.currencies
-    CURRENCY_OPTIONS
-  end
 
   def amount_money
     Money.new amount * 100, currency

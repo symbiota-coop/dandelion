@@ -2,6 +2,7 @@ class Ticket
   include Mongoid::Document
   include Mongoid::Timestamps
   include CoreExtensions
+  include Currencies
 
   include Mongoid::Paranoia
   include Refundable
@@ -258,10 +259,6 @@ class Ticket
       order_id: order_id&.to_s,
       created_at: created_at.iso8601
     }
-  end
-
-  def self.currencies
-    CURRENCY_OPTIONS
   end
 
   def self.counts_by_type
