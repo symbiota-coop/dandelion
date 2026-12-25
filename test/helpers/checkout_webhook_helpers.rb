@@ -45,6 +45,38 @@ module CheckoutWebhookHelpers
     end
   end
 
+  # Delivers payload to path twice at once, as Stripe can, holding each delivery as it sends its first write to collection until both
+  # have, so a delivery that reads the record before writing it reads it before the other has written: a claim that
+  # isn't atomic then completes twice
+  def deliver_twice_writing_at_once(path, env, secret, payload, collection:)
+    writing = Queue.new
+    hold = lambda do |event|
+      next unless %w[update findAndModify].include?(event.command_name) && event.command[event.command_name] == collection
+      next if Thread.current[:held_at_write]
+
+      Thread.current[:held_at_write] = true
+      writing << true
+      deadline = Time.now + 2
+      sleep 0.01 until writing.size >= 2 || Time.now > deadline
+    end
+    signature = stripe_signature_header(payload, secret)
+    statuses = on_mongo_command(hold) do
+      with_env({ env => secret }) do
+        Array.new(2) do
+          Thread.new do
+            session = Rack::Test::Session.new(app)
+            session.header 'Stripe-Signature', signature
+            session.header 'Content-Type', 'application/json'
+            session.post path, payload
+            session.last_response.status
+          end
+        end.map(&:value)
+      end
+    end
+    assert_equal 2, writing.size, "both deliveries should have written to #{collection}"
+    statuses
+  end
+
   # The Stripe-Signature header Stripe would send with payload, signed with secret
   def stripe_signature_header(payload, secret, timestamp: Time.now)
     Stripe::Webhook::Signature.generate_header(timestamp, Stripe::Webhook::Signature.compute_signature(timestamp, payload, secret))
