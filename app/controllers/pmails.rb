@@ -1,11 +1,11 @@
 Dandelion::App.controller do
   before do
-    owner = owner_admins_only!
-    @_organisation = owner.is_a?(Organisation) ? owner : owner.organisation
-    @pmails = case owner
-              when Organisation then owner.pmails
-              when Event then owner.pmails_as_mailable
-              else owner.pmails_including_events
+    @owner = owner_admins_only!
+    @_organisation = @owner.is_a?(Organisation) ? @owner : @owner.organisation
+    @pmails = case @owner
+              when Organisation then @owner.pmails
+              when Event then @owner.pmails_as_mailable
+              else @owner.pmails_including_events
               end
   end
 
@@ -20,15 +20,7 @@ Dandelion::App.controller do
   post '/pmails/new' do
     @pmail = Pmail.new(mass_assigning(params[:pmail], Pmail))
     @pmail.account = current_account
-    if @organisation
-      @pmail.organisation = @organisation
-    elsif @activity
-      @pmail.organisation = @activity.organisation
-    elsif @local_group
-      @pmail.organisation = @local_group.organisation
-    elsif @event
-      @pmail.organisation = @event.organisation
-    end
+    @pmail.organisation = @_organisation
     if @pmail.save
       flash[:notice] = t('controllers.pmails.saved')
       redirect "/pmails/#{@pmail.id}/edit?#{@scope}"
@@ -90,15 +82,7 @@ Dandelion::App.controller do
           flash[:error] = t('controllers.pmails.choose_send_time')
           redirect "/pmails/#{@pmail.id}/edit?#{@scope}"
         end
-        if @organisation
-          redirect "#{@organisation.path}/pmails"
-        elsif @activity
-          redirect "#{@activity.path}/pmails"
-        elsif @local_group
-          redirect "#{@local_group.path}/pmails"
-        elsif @event
-          redirect "#{@event.path}/pmails"
-        end
+        redirect "#{@owner.path}/pmails"
       elsif params[:preview]
         redirect "/pmails/#{@pmail.id}/edit?#{@scope}&preview=1"
       elsif params[:file_q]
@@ -121,15 +105,7 @@ Dandelion::App.controller do
     @pmail = @pmails.find(params[:pmail_id]) || not_found
     halt 403 if @pmail.sent_at
     @pmail.destroy
-    if @organisation
-      redirect "#{@organisation.path}/pmails"
-    elsif @activity
-      redirect "#{@activity.path}/pmails"
-    elsif @local_group
-      redirect "#{@local_group.path}/pmails"
-    elsif @event
-      redirect "#{@event.path}/pmails"
-    end
+    redirect "#{@owner.path}/pmails"
   end
 
   get '/pmails/:oid/attachments' do
