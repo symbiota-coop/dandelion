@@ -17,7 +17,8 @@ Dandelion::App.controller do
     halt 403 unless ActiveSupport::SecurityUtils.secure_compare(expected, provided)
 
     token = ENV['WHATSAPP_ACCESS_TOKEN']
-    http_client = HTTP.auth("Bearer #{token}")
+    # Meta waits on this request, and retries one that's slow, so the Graph API gets seconds (the http gem's default is to wait forever)
+    http_client = HTTP.timeout(connect: 5, write: 10, read: 15).auth("Bearer #{token}")
 
     body = JSON.parse(payload)
     message = body.dig('entry', 0, 'changes', 0, 'value', 'messages', 0)
