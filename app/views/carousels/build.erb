@@ -1,12 +1,12 @@
 <%= partial :'organisations/nav', locals: { organisation: @organisation } %>
 
 <div class="container-fluid">
-  <% form_for @carousel, @carousel.new_record? ? "/o/#{@organisation.slug}/carousels/new" : "/o/#{@organisation.slug}/carousels/#{@carousel.id}/edit", multipart: true do |f| %>
+  <% form_for @carousel, @carousel.new_record? ? "#{@organisation.path}/carousels/new" : "#{@organisation.path}/carousels/#{@carousel.id}/edit", multipart: true do |f| %>
     <%= f.text_block :name %>
     <%= f.number_block :weeks %>
     <%= partial :tags_select, locals: { object: @carousel, tag_class: EventTag } %>
     <%= f.check_box_block :button %>
     <%= f.check_box_block :hidden %>
-    <%= f.submit_block destroy_url: "/o/#{@organisation.slug}/carousels/#{@carousel.id}/destroy" %>
+    <%= f.submit_block destroy_url: "#{@organisation.path}/carousels/#{@carousel.id}/destroy" %>
   <% end %>
 </div>

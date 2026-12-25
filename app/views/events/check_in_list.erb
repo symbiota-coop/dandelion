@@ -21,6 +21,6 @@
   <%= submit_tag t('common.search'), class: 'btn btn-primary' %>
 <% end %>
 
-<div id="tickets-table" data-pagelet-url="/e/<%= @event.slug %>/check_in_list">
+<div id="tickets-table" data-pagelet-url="<%= @event.path %>/check_in_list">
   <%= partial :'events/check_in_list_table', locals: { tickets: @tickets } %>
 </div>

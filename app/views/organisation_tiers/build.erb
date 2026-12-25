@@ -1,7 +1,7 @@
 <%= partial :'organisations/nav', locals: { organisation: @organisation } %>
 <div class="row justify-content-center">
   <div class="col-lg-8">
-    <%= partial :back, locals: { to: t('.return_to'), path: "/o/#{@organisation.slug}/tiers" } %>
+    <%= partial :back, locals: { to: t('.return_to'), path: "#{@organisation.path}/tiers" } %>
     <h2><%= @organisation_tier.new_record? ? t('.create') : @organisation_tier.name_was %></h2>
     <%= partial :'organisation_tiers/build' %>
   </div>

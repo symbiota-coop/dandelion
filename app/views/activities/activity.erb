@@ -32,9 +32,9 @@
         <td><%= t('common.organisation') %></td>
         <td>
           <% if @activity.organisation.image %>
-            <a href="/o/<%= @activity.organisation.slug %>"><img alt="<%= @activity.organisation.name %>" src="<%= u @activity.organisation.image.thumb('500x500#').url %>" style="width: 3.125rem"></a>
+            <a href="<%= @activity.organisation.path %>"><img alt="<%= @activity.organisation.name %>" src="<%= u @activity.organisation.image.thumb('500x500#').url %>" style="width: 3.125rem"></a>
           <% end %>
-          <a href="/o/<%= @activity.organisation.slug %>"><%= @activity.organisation.name %></a>
+          <a href="<%= @activity.organisation.path %>"><%= @activity.organisation.name %></a>
         </td>
       </tr>
       <% if activity_admin? || @activity.admins.exists? %>
@@ -85,7 +85,7 @@
 <% end %>
 
 <h2 class="mt-5"><%= t('common.events') %></h2>
-<a class="btn btn-primary mb-3" href="/o/<%= @activity.organisation.slug %>/events?search=1&activity_id=<%= @activity.id %>"><%= t('common.all_events') %></a>
+<a class="btn btn-primary mb-3" href="<%= @activity.organisation.path %>/events?search=1&activity_id=<%= @activity.id %>"><%= t('common.all_events') %></a>
 <% if activity_admin? %>
   <a class="btn btn-primary mb-3" href="/events/new?activity_id=<%= @activity.id %>"><%= t('common.create_an_event') %></a>
 <% end %>

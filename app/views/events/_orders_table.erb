@@ -25,8 +25,8 @@
       <p><%== pagination_details orders, model: 'Order' %></p>
     </div>
     <div class="col-auto">
-      <a class="btn btn-primary" href="/e/<%= @event.slug %>/orders.csv?<%= request.query_string %>"><i class="bi bi-download"></i> <%= t('.csv') %></a>
-      <a class="btn btn-primary" href="/e/<%= @event.slug %>/orders.pdf?<%= request.query_string %>"><i class="bi bi-download"></i> <%= t('.pdf') %></a>
+      <a class="btn btn-primary" href="<%= @event.path %>/orders.csv?<%= request.query_string %>"><i class="bi bi-download"></i> <%= t('.csv') %></a>
+      <a class="btn btn-primary" href="<%= @event.path %>/orders.pdf?<%= request.query_string %>"><i class="bi bi-download"></i> <%= t('.pdf') %></a>
     </div>
   </div>
 <% elsif @organisation %>
@@ -35,7 +35,7 @@
       <p><%== pagination_details orders, model: 'Order' %></p>
     </div>
     <div class="col-auto">
-      <a class="btn btn-primary" href="/o/<%= @organisation.slug %>/orders.csv?<%= request.query_string %>"><i class="bi bi-download"></i> <%= t('.csv') %></a>
+      <a class="btn btn-primary" href="<%= @organisation.path %>/orders.csv?<%= request.query_string %>"><i class="bi bi-download"></i> <%= t('.csv') %></a>
     </div>
   </div>
 <% else %>
@@ -77,7 +77,7 @@
         <th class="answers-col">
           <%= t('.answers') %>
           <% if orders.unscoped.with_answers.exists? %>
-            <a data-method="post" data-confirm="<%= t('.clear_answers_confirm') %>" href="/e/<%= @event.slug %>/orders/clear_answers"><i class="bi bi-x-lg"></i></a>
+            <a data-method="post" data-confirm="<%= t('.clear_answers_confirm') %>" href="<%= @event.path %>/orders/clear_answers"><i class="bi bi-x-lg"></i></a>
           <% end %>
         </th>
         <th><%= t('.updates_organisation') %></th>
@@ -91,7 +91,7 @@
         <th>
           <%= t('common.feedback') %>
           <% if @event.started? && @event.organisation && !@event.evergreen? && @event.feedback_questions.present? %>
-            <a data-method="post" data-confirm="<%= @event.finished? ? t('.resend_feedback_confirm') : t('.send_feedback_confirm') %>" href="/e/<%= @event.slug %>/resend_all_feedback_emails"><i class="bi bi-send"></i></a>
+            <a data-method="post" data-confirm="<%= @event.finished? ? t('.resend_feedback_confirm') : t('.send_feedback_confirm') %>" href="<%= @event.path %>/resend_all_feedback_emails"><i class="bi bi-send"></i></a>
           <% end %>
         </th>
       <% end %>
@@ -109,7 +109,7 @@
     </td>
     <% if defined?(event_name) %>
       <td>
-        <a href="/e/<%= order.event.slug %>"><%= order.event.name %></a>
+        <a href="<%= order.event.path %>"><%= order.event.name %></a>
         <div class="text-nowrap">
           <% if order.event.start_time %>
             <span data-bs-toggle="tooltip" title="<%= d = (order.event.start_time.to_date - Time.zone.today).to_i; t('.to_go', time: distance_of_time_in_words(order.event.start_time.to_date, Time.zone.today)) %>" class="text-primary">
@@ -126,7 +126,7 @@
           <% end %>
         </div>
         <% if event_admin?(order.event) %>
-          <div data-pagelet-url="/e/<%= order.event.slug %>/progress?full_width=true" class="my-1">
+          <div data-pagelet-url="<%= order.event.path %>/progress?full_width=true" class="my-1">
             <% progress_by_event[order.event_id] ||= partial(:'events/progress', locals: { event: order.event, full_width: true }) %>
             <%= progress_by_event[order.event_id] %>
           </div>
@@ -143,7 +143,7 @@
             <img alt="<%= order.event.organisation.name %>" src="<%= order.event.organisation.image.thumb('500x500#').url %>" style="max-width: 3.125rem;">
             <br>
           <% end %>
-          <a href="/o/<%= order.event.organisation.slug %>"><%= order.event.organisation.name %></a>
+          <a href="<%= order.event.organisation.path %>"><%= order.event.organisation.name %></a>
         <% end %>
       </td>
     <% end %>
@@ -202,10 +202,10 @@
       <% if order.affiliate.is_a?(Account) %>
         <a href="/u/<%= order.affiliate.username %>"><%= order.affiliate.name %></a><br>
       <% elsif order.affiliate.is_a?(Organisation) %>
-        <a href="/o/<%= order.affiliate.slug %>"><%= order.affiliate.name %></a><br>
+        <a href="<%= order.affiliate.path %>"><%= order.affiliate.name %></a><br>
       <% end %>
       <% referrer = HttpUrl.parse(order.http_referrer); base_host = URI(ENV['BASE_URI']).host %>
-      <% if referrer && !"#{referrer.host}#{referrer.path}".in?(["#{base_host}/events/#{order.event_id}", "#{base_host}/e/#{order.event.slug}"]) %>
+      <% if referrer && !"#{referrer.host}#{referrer.path}".in?(["#{base_host}/events/#{order.event_id}", "#{base_host}#{order.event.path}"]) %>
         <a href="<%= order.http_referrer %>">
           <% if referrer.host == base_host %>
             <% if (match = referrer.path.match(%r{\A/events/([a-z0-9]+)\Z})) && (event = Event.find(match[1])) %>
@@ -247,15 +247,15 @@
     <td nowrap>
       <% if order.deleted? %>
         <%= dropdown_nav [
-        [t('.restore_and_complete'), "/e/#{order.event.slug}/orders/#{order.id}/restore_and_complete", { 'data-method' => 'post' }],
+        [t('.restore_and_complete'), "#{order.event.path}/orders/#{order.id}/restore_and_complete", { 'data-method' => 'post' }],
       ].compact, button_text: t('.actions'), container_class: 'btn-group mb-1' %>
       <% else %>
         <%= dropdown_nav [
         [t('.link_to_confirmation'), "/orders/#{order.public_id}"],
         [t('.resend_confirmation'), "/orders/#{order.id}/send_tickets", { 'data-method' => 'post' }],
         [t('.transfer'), "/orders/#{order.id}/transfer"],
-        ([t('.remove_and_refund'), "/e/#{order.event.slug}/orders/#{order.id}/refund_and_destroy", { 'data-method' => 'post' }] if order.refundable?),
-        [t('.remove'), "/e/#{order.event.slug}/orders/#{order.id}/destroy", { 'data-method' => 'post' }],
+        ([t('.remove_and_refund'), "#{order.event.path}/orders/#{order.id}/refund_and_destroy", { 'data-method' => 'post' }] if order.refundable?),
+        [t('.remove'), "#{order.event.path}/orders/#{order.id}/destroy", { 'data-method' => 'post' }],
       ].compact, button_text: t('.actions'), container_class: 'btn-group mb-1' %>
       <% end %>
     </td>

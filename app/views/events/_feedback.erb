@@ -16,6 +16,6 @@
 <% elsif @event.organisation.public_event_feedbacks.exists? %>
   <div class="card mt-3" id="feedback">
     <h3 class="card-header"><%= t('.events_of', name: @event.organisation.name) %></h3>
-    <div class="card-body pt-2" data-pagelet-url="/o/<%= @event.organisation.slug %>/show_feedback"></div>
+    <div class="card-body pt-2" data-pagelet-url="<%= @event.organisation.path %>/show_feedback"></div>
   </div>
 <% end %>

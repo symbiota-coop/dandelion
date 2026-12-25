@@ -12,7 +12,7 @@
     <% if account.unsubscribed || account.unsubscribed_feedback %>
       <span class="text-body-secondary"><%= t('.unsubscribed') %></span>
     <% else %>
-      <a data-method="post" href="/e/<%= event.slug %>/resend_feedback_email/<%= account.id %>"><%= event.finished? ? t('.resend') : t('.send') %></a>
+      <a data-method="post" href="<%= event.path %>/resend_feedback_email/<%= account.id %>"><%= event.finished? ? t('.resend') : t('.send') %></a>
     <% end %>
   <% end %>
 <% end %>

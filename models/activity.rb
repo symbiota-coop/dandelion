@@ -60,7 +60,7 @@ class Activity
   has_many :pmails_as_exclusion, class_name: 'Pmail', inverse_of: :activity, dependent: :nullify
   # Its URLs are under its organisation's, as its slug is unique only within the organisation
   def path
-    "/o/#{organisation.slug}/a/#{slug}"
+    "#{organisation.path}/a/#{slug}"
   end
 
   with_options class_name: 'Account' do

@@ -33,7 +33,7 @@ class AccountContribution
     lines << "Account: #{ENV['BASE_URI']}/u/#{account.username}" if account
     if event
       lines << "Event name: #{event.name}"
-      lines << "Event URL: #{ENV['BASE_URI']}/e/#{event.slug}"
+      lines << "Event URL: #{event.url}"
       lines << "Event Feedback URL: #{ENV['BASE_URI']}/event_feedbacks/#{event_feedback.id}" if event_feedback
     else
       lines << "Source: #{source}"

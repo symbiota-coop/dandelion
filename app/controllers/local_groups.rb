@@ -98,7 +98,7 @@ Dandelion::App.controller do
     @local_group = local_group_from_params
     local_group_admins_only!
     @local_group.destroy
-    redirect "/o/#{@local_group.organisation.slug}/local_groups"
+    redirect "#{@local_group.organisation.path}/local_groups"
   end
 
   # Someone who doesn't follow the local group is made an unsubscribed follower

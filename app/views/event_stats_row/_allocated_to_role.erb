@@ -14,7 +14,7 @@
       <%= t('.paid', amount: m(event.send("paid_to_#{role}"), event.currency)) %>
     </div>
     <% remaining = event.send("remaining_to_#{role}") %>
-    <a href="/e/<%= event.slug %>/rpayments<% if remaining > 0 %>?create=1&role=<%= role %>&amount=<%= remaining.abs %>&currency=<%= event.currency %><% end %>" class="<% if remaining > 0 %>badge text-bg-warning<% elsif remaining < 0 %>badge text-bg-danger<% end %>">
+    <a href="<%= event.path %>/rpayments<% if remaining > 0 %>?create=1&role=<%= role %>&amount=<%= remaining.abs %>&currency=<%= event.currency %><% end %>" class="<% if remaining > 0 %>badge text-bg-warning<% elsif remaining < 0 %>badge text-bg-danger<% end %>">
       <%= remaining < 0 ? t('.overpaid', amount: m(remaining.abs, event.currency)) : t('.remaining', amount: m(remaining.abs, event.currency)) %>
     </a>
   </td>

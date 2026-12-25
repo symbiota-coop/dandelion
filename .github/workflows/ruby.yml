@@ -24,8 +24,10 @@ on:
 permissions:
   contents: read
 
+# A branch's push and its pull request share one group, so the two runs a push starts are one; a fork's branch is
+# named with its repository, so a fork's master can't cancel ours
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 
 # Each job has a time limit, so a step that hangs (a checkout that never finishes, say) fails in minutes rather than at

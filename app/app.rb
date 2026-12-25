@@ -315,7 +315,7 @@ module Dandelion
         text: [
           "Reward claimer: #{ENV['BASE_URI']}/u/#{current_account.username}",
           "Referrer: #{@organisation.referrer ? "#{ENV['BASE_URI']}/u/#{@organisation.referrer.username}" : '—'}",
-          "Organisation: #{ENV['BASE_URI']}/o/#{@organisation.slug}",
+          "Organisation: #{@organisation.url}",
           "Total revenue: #{m(revenue, revenue.currency.iso_code)}"
         ].join("\n")
       )

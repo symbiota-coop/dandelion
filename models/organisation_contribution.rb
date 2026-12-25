@@ -28,7 +28,7 @@ class OrganisationContribution
     Mailer.deliver(
       to: Account.and(admin: true),
       subject: "[Organisation] #{organisation.name} made a contribution of #{amount} #{currency}",
-      text: "#{ENV['BASE_URI']}/o/#{organisation.slug}"
+      text: organisation.url
     )
   end
   handle_asynchronously :send_notification

@@ -20,7 +20,7 @@
                 <p><%= t('.your_rating') %> <% event_feedback.rating.times do %><i class="bi bi-star-fill"></i><% end %></p>
               <% end %>
             <% else %>
-              <p><a href="/e/<%= @event.slug %>/give_feedback"><%= t('.give_feedback') %></a></p>
+              <p><a href="<%= @event.path %>/give_feedback"><%= t('.give_feedback') %></a></p>
             <% end %>
           <% end %>
           <%= partial :'events/orders', locals: { event: @event, orders: orders, tickets: tickets } %>

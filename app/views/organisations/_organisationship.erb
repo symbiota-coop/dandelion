@@ -23,7 +23,7 @@
 
      action_options.delete('not_following') if organisationship && (organisationship.admin? || organisationship.monthly_donor?) %>
   <% if current_state == 'not_following' %>
-    <a class="pagelet-trigger btn mb-1 btn-outline-primary <%= btn_class if defined?(btn_class) %>" data-method="post" href="/o/<%= organisation.slug %>/organisationship?f=follow_and_subscribe" data-bs-toggle="tooltip" title="<%= t('.tooltip_follow') %>"><%= t('.follow') %></a>
+    <a class="pagelet-trigger btn mb-1 btn-outline-primary <%= btn_class if defined?(btn_class) %>" data-method="post" href="<%= organisation.path %>/organisationship?f=follow_and_subscribe" data-bs-toggle="tooltip" title="<%= t('.tooltip_follow') %>"><%= t('.follow') %></a>
 
     <% if defined?(create_event) && create_event %>
       <% if @organisation.allow_event_submissions %>
@@ -38,24 +38,24 @@
       </button>
       <div class="dropdown-menu">
         <% action_options.invert.each { |text,value| %>
-        <a class="pagelet-trigger dropdown-item" data-method="post" href="/o/<%= organisation.slug %>/organisationship?f=<%= value %>"><%== text %></a>
+        <a class="pagelet-trigger dropdown-item" data-method="post" href="<%= organisation.path %>/organisationship?f=<%= value %>"><%== text %></a>
         <% } %>
       </div>
     </div>
 
     <% if organisationship.admin? %>
       <% if organisationship.receive_feedback? %>
-        <a class="btn mb-1 btn-primary" data-method="post" href="/o/<%= organisation.slug %>/receive_feedback/0" data-bs-toggle="tooltip" title="<%= t('.tooltip_receiving') %>"><%= t('.receiving_feedback') %></a>
+        <a class="btn mb-1 btn-primary" data-method="post" href="<%= organisation.path %>/receive_feedback/0" data-bs-toggle="tooltip" title="<%= t('.tooltip_receiving') %>"><%= t('.receiving_feedback') %></a>
       <% else %>
-        <a class="btn mb-1 btn-outline-primary" data-method="post" href="/o/<%= organisation.slug %>/receive_feedback/1" data-bs-toggle="tooltip" title="<%= t('.tooltip_not_receiving') %>"><%= t('.not_receiving_feedback') %></a>
+        <a class="btn mb-1 btn-outline-primary" data-method="post" href="<%= organisation.path %>/receive_feedback/1" data-bs-toggle="tooltip" title="<%= t('.tooltip_not_receiving') %>"><%= t('.not_receiving_feedback') %></a>
       <% end %>
     <% end %>
 
     <% if defined?(membership_toggle) && membership_toggle %>
       <% if !organisationship.hide_membership? %>
-        <a class="btn mb-1 btn-primary" data-method="post" href="/o/<%= organisation.slug %>/show_membership/0" data-bs-toggle="tooltip" title="<%= t('.tooltip_showing') %>"><%= t('.showing') %></a>
+        <a class="btn mb-1 btn-primary" data-method="post" href="<%= organisation.path %>/show_membership/0" data-bs-toggle="tooltip" title="<%= t('.tooltip_showing') %>"><%= t('.showing') %></a>
       <% else %>
-        <a class="btn mb-1 btn-outline-primary" data-method="post" href="/o/<%= organisation.slug %>/show_membership/1" data-bs-toggle="tooltip" title="<%= t('.tooltip_not_showing') %>"><%= t('.not_showing') %></a>
+        <a class="btn mb-1 btn-outline-primary" data-method="post" href="<%= organisation.path %>/show_membership/1" data-bs-toggle="tooltip" title="<%= t('.tooltip_not_showing') %>"><%= t('.not_showing') %></a>
       <% end %>
     <% end %>
 

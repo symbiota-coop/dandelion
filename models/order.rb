@@ -137,7 +137,7 @@ class Order
       event_id: event_id&.to_s,
       event_name: event&.name,
       event_slug: event&.slug,
-      event_url: event ? "#{ENV['BASE_URI']}/e/#{event.slug}" : nil,
+      event_url: event ? event.url : nil,
       event_start_time: event&.start_time&.iso8601,
       completed_at: completed_at&.iso8601,
       created_at: created_at.iso8601
@@ -348,7 +348,7 @@ class Order
       pdf.move_down 24
       rows = [[I18n.t('common.description'), I18n.t('models.order.receipt_amount')]]
       order.donations.each do |donation|
-        rows << [I18n.t('models.order.receipt_donation_line', event_name: order.event.name, url: "#{ENV['BASE_URI']}/e/#{order.event.slug}"), Money.new(donation.amount * 100, order.currency).format]
+        rows << [I18n.t('models.order.receipt_donation_line', event_name: order.event.name, url: "#{order.event.url}"), Money.new(donation.amount * 100, order.currency).format]
       end
       rows << [I18n.t('models.order.receipt_total_received'), order.donation_revenue.format]
       pdf.table(rows, width: pdf.bounds.width, column_widths: { 1 => 100 }, cell_style: { size: 10, padding: 8, border_color: 'BBBBBB' }) do

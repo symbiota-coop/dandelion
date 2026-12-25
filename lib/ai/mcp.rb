@@ -3,7 +3,7 @@ module Dandelion
     MODEL_CONFIGS = {
       'Event' => {
         finder_field: :slug,
-        search_fields: ->(e) { { id: e.id.to_s, name: e.name, slug: e.slug, url: "#{ENV['BASE_URI']}/e/#{e.slug}", start_time: e.start_time, end_time: e.end_time, location: e.location } },
+        search_fields: ->(e) { { id: e.id.to_s, name: e.name, slug: e.slug, url: e.url, start_time: e.start_time, end_time: e.end_time, location: e.location } },
         get_fields: ->(e) { e.public_data.merge(currency: e.currency, ticket_types: e.public_ticket_types) },
         search_description: 'Search recent and upcoming Dandelion events.'
       },
@@ -14,7 +14,7 @@ module Dandelion
       },
       'Organisation' => {
         finder_field: :slug,
-        fields: ->(o) { { id: o.id.to_s, name: o.name, slug: o.slug, url: "#{ENV['BASE_URI']}/o/#{o.slug}" } },
+        fields: ->(o) { { id: o.id.to_s, name: o.name, slug: o.slug, url: o.url } },
         search_description: 'Search Dandelion organisations.'
       },
       'Gathering' => {

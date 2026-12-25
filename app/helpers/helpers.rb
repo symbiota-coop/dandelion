@@ -270,12 +270,12 @@ Dandelion::App.helpers do
     kick! unless @account
     unless @event.attendees.include?(@account)
       flash[:error] = t('helpers.helpers.not_attended')
-      redirect "/o/#{@event.organisation.slug}/events"
+      redirect "#{@event.organisation.path}/events"
     end
     return unless @event.event_feedbacks.find_by(account: @account)
 
     flash[:error] = t('helpers.helpers.already_left_feedback')
-    redirect "/o/#{@event.organisation.slug}/events"
+    redirect "#{@event.organisation.path}/events"
   end
 
   def cachebust(path)

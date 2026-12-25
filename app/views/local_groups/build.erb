@@ -3,7 +3,7 @@
   <%= hidden_field_tag :'local_group[organisation_id]', value: @local_group.organisation_id %>
   <%= f.text_block :name %>
   <div class="slugify">
-    <%= f.shorturl_block :slug, stem: "#{ENV['BASE_URI']}/o/#{@local_group.organisation.slug}/lg/" %>
+    <%= f.shorturl_block :slug, stem: "#{@local_group.organisation.url}/lg/" %>
   </div>
   <%= f.wysiwyg_block :intro_text %>
   <script>

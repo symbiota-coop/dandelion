@@ -1,7 +1,7 @@
 <%= partial :'events/nav', locals: { event: @event } %>
 <div class="row justify-content-center">
   <div class="col-lg-8">
-    <%= partial :back, locals: { to: t('.tickets'), path: "/e/#{@event.slug}/tickets" } %>
+    <%= partial :back, locals: { to: t('.tickets'), path: "#{@event.path}/tickets" } %>
     <h2><%= t('.change_name_or_email') %></h2>
     <%= partial :'events/ticket_form', locals: { ticket: @ticket } %>
   </div>

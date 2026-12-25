@@ -9,8 +9,8 @@ class EventPaymentMethod
       stripe_session_hash = {
         customer_email: account.email,
         locale: Translation.stripe_checkout_locale,
-        success_url: URI::DEFAULT_PARSER.escape("#{ENV['BASE_URI']}/e/#{event.slug}?success=true&order_id=#{order.public_id}&utm_source=#{utm[:source]}&utm_medium=#{utm[:medium]}&utm_campaign=#{utm[:campaign]}"),
-        cancel_url: URI::DEFAULT_PARSER.escape("#{ENV['BASE_URI']}/e/#{event.slug}?cancelled=true"),
+        success_url: URI::DEFAULT_PARSER.escape("#{event.url}?success=true&order_id=#{order.public_id}&utm_source=#{utm[:source]}&utm_medium=#{utm[:medium]}&utm_campaign=#{utm[:campaign]}"),
+        cancel_url: URI::DEFAULT_PARSER.escape("#{event.url}?cancelled=true"),
         # Closes as the order's hold on its tickets ends, so no one pays for tickets the cleanup has released (Stripe's
         # default is 24 hours)
         expires_at: (order.created_at + Order::UNPAID_HOLD).to_i,

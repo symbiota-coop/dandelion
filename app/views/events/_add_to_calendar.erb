@@ -9,7 +9,7 @@ end
 <% if addable.start_time && addable.end_time %>
   <%
   name = addable.name
-  details = "#{ENV['BASE_URI']}/e/#{addable.slug}"
+  details = (addable.is_a?(Event) ? addable : addable.event).url
   location = addable.location
   start_time = addable.start_time.utc.iso8601.gsub('-', '').gsub(':', '')
   end_time = addable.end_time.utc.iso8601.gsub('-', '').gsub(':', '')
@@ -21,7 +21,7 @@ end
     <%= defined?(add_to) || item_class ? t('.add_to_google_calendar') : t('.google') %>
   </a>
   <% unless item_class %>&middot;<% end %>
-  <a class="<%= item_class %>" target="_blank" href="<%= addable.is_a?(Event) ? "/e/#{addable.slug}" : "/event_sessions/#{addable.id}" %>.ics">
+  <a class="<%= item_class %>" target="_blank" href="<%= addable.is_a?(Event) ? addable.path : "/event_sessions/#{addable.id}" %>.ics">
     <%= defined?(add_to) || item_class ? t('.add_as_ics') : t('.ics') %>
   </a>
 <% end %>

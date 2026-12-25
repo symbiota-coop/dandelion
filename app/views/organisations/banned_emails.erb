@@ -4,7 +4,7 @@
   <%= t('.intro') %>
 </p>
 
-<% form_for @organisation, "/o/#{@organisation.slug}/banned_emails" do  |f| %>
+<% form_for @organisation, "#{@organisation.path}/banned_emails" do  |f| %>
   <%= f.text_area_block :banned_emails %>
   <div class="my-3">
     <%= f.submit_block %>

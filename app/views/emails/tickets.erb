@@ -44,11 +44,11 @@
     <% end %>
     <% if !event.evergreen? && !event.recording? && event.organisation.show_ticketholder_link_in_ticket_emails %>
       <p>
-        <%= t('.add_details_html', url: "#{ENV['BASE_URI']}/e/#{event.slug}?order_id=#{order.public_id}") %>
+        <%= t('.add_details_html', url: "#{event.url}?order_id=#{order.public_id}") %>
       </p>
     <% end %>
     <% if event.organisation&.affiliate_credit_percentage && account.persisted? %>
-      <% affiliate_link = "#{ENV['BASE_URI']}/e/#{event.slug}?affiliate_type=Account&affiliate_id=#{account.id}" %>
+      <% affiliate_link = "#{event.url}?affiliate_type=Account&affiliate_id=#{account.id}" %>
       <p>
         <%= t('.affiliate_html', link: affiliate_link, percentage: event.organisation.affiliate_credit_percentage) %>
       </p>
@@ -60,7 +60,7 @@
       <% if !account.has_signed_in? %>
         <%= t(event.recording? ? 'emails.tickets.create_profile_attended_html' : 'emails.tickets.create_profile_attending_html', url: "#{ENV['BASE_URI']}/accounts/edit?link_token=%recipient.token%&event_id=#{event.id}") %>
       <% else %>
-        <%= t(event.recording? ? 'emails.tickets.sign_in_attended_html' : 'emails.tickets.sign_in_attending_html', url: "#{ENV['BASE_URI']}/e/#{event.slug}?link_token=%recipient.token%") %>
+        <%= t(event.recording? ? 'emails.tickets.sign_in_attended_html' : 'emails.tickets.sign_in_attending_html', url: "#{event.url}?link_token=%recipient.token%") %>
       <% end %>
     </p>
   <% end %>

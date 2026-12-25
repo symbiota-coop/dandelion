@@ -7,9 +7,9 @@
       <% if (next_event = @event.future_events_with_same_name.reject(&:sold_out?).first) %>
         <%= t('.missed_out', name: @event.name) %>
         <% if next_event.start_time %>
-          <%= t('.happening_again_html', path: "/e/#{next_event.slug}", date: next_event.start_time.to_date) %>
+          <%= t('.happening_again_html', path: next_event.path, date: next_event.start_time.to_date) %>
         <% else %>
-          <%= t('.on_demand_html', path: "/e/#{next_event.slug}") %>
+          <%= t('.on_demand_html', path: next_event.path) %>
         <% end %>
         <% unless @event.hide_waitlist %>
           <%= t('.join_if_date_fails_html') %>
@@ -19,7 +19,7 @@
           <% if @event.email %>
             <%= t('.contact_html', email: @event.email) %>
           <% else %>
-            <%= t('.see_all_html', name: @event.organisation.name, path: "/o/#{@event.organisation.slug}") %>
+            <%= t('.see_all_html', name: @event.organisation.name, path: @event.organisation.path) %>
           <% end %>
         <% else %>
           <%= t('.missed_out', name: @event.name) %>
@@ -40,7 +40,7 @@
 
         })
       </script>
-      <% form_for Waitship.new, "/e/#{@event.slug}/waitship/new", id: 'waitlist-form'  do |f| %>
+      <% form_for Waitship.new, "#{@event.path}/waitship/new", id: 'waitlist-form'  do |f| %>
         <%= f.text_block :name %>
         <%= f.text_block :email %>
         <% if ENV['RECAPTCHA_SITE_KEY'] %>

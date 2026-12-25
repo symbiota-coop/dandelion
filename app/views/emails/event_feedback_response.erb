@@ -1,5 +1,5 @@
 <div class="main">
-  <p><%= t('.responded_html', organisation: event.organisation.name, url: "#{ENV['BASE_URI']}/e/#{event.slug}", event: "#{event.name}, #{event.when_details(nil)}") %></p>
+  <p><%= t('.responded_html', organisation: event.organisation.name, url: event.url, event: "#{event.name}, #{event.when_details(nil)}") %></p>
   <p class="stars">
     <%= event_feedback.rating.times.each.map { '★' }.join if event_feedback.rating %>
   </p>

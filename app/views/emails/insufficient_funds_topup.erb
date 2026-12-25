@@ -4,7 +4,7 @@
     <%= t('.declined', organisation: organisation.name) %>
   </p>
   <p>
-    <%= t('.retry_html', url: "#{ENV['BASE_URI']}/o/#{organisation.slug}/contribute") %>
+    <%= t('.retry_html', url: "#{organisation.url}/contribute") %>
   </p>
   <p>
     <%= t('.thanks') %>

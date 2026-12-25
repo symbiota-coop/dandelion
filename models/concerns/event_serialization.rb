@@ -23,7 +23,7 @@ module EventSerialization
     {
       id: id.to_s,
       slug: slug,
-      url: "#{ENV['BASE_URI']}/e/#{slug}",
+      url: url,
       name: name,
       cohosts: cohostships.map { |cohostship| { name: cohostship.organisation.name, slug: cohostship.organisation.slug } },
       facilitators: event_facilitations.map { |event_facilitation| { name: event_facilitation.account.name, username: event_facilitation.account.username } },
@@ -120,7 +120,7 @@ module EventSerialization
     restrictions << 'no_tickets' unless secret_ticket_type || ticket_types.and(hidden: false).exists?
 
     {
-      event: { id: id.to_s, slug: slug, name: name, url: "#{ENV['BASE_URI']}/e/#{slug}", start_time: start_time, end_time: end_time, time_zone: time_zone },
+      event: { id: id.to_s, slug: slug, name: name, url: url, start_time: start_time, end_time: end_time, time_zone: time_zone },
       purchasable: restrictions.empty? && (!sold_out? || secret_ticket_type&.sold_out? == false),
       restrictions: restrictions,
       currency: currency,

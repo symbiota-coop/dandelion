@@ -18,7 +18,7 @@
     </thead>
     <% events.each { |event| %>
     <tr>
-      <td><a href="/e/<%= event.slug %>"><%= event.name %></a>, <%= concise_when_details(event) %></td>
+      <td><a href="<%= event.path %>"><%= event.name %></a>, <%= concise_when_details(event) %></td>
       <td>
         <%= m event.contribution_gbp, currency %>
         <% if event.promotion_fee_gbp %>

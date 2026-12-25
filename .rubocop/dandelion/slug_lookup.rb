@@ -21,7 +21,7 @@ module RuboCop
       #   @activity = activity_from_params
       #   @organisation = Organisation.find(params[:organisation_id])
       #   cohost = Organisation.find_by_slug_or_id(slug: params[:cohost])
-      #   redirect_to_slug_url(Event.unscoped, '/events') { |event| "/e/#{event.slug}" }
+      #   redirect_to_slug_url(Event.unscoped, '/events') { |event| event.path }
       class SlugLookup < Base
         MSG = 'Find %<model>s from a URL with `find_by_slug_or_id` (or redirect an old id URL with `redirect_to_slug_url`).'
         HELPER_MSG = 'Find %<model>s from the URL with `%<helper>s`, which 404s when there is none.'

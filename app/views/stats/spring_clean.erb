@@ -4,7 +4,7 @@
 </p>
 
 <% [
-  [t('common.organisations'), @organisations, t('.organisations_description'), ->(organisation) { "/o/#{organisation.slug}" }],
+  [t('common.organisations'), @organisations, t('.organisations_description'), ->(organisation) { organisation.path }],
   [t('common.gatherings'), @gatherings, t('.gatherings_description'), ->(gathering) { "/g/#{gathering.slug}" }]
 ].each do |title, records, description, path| %>
   <div class="mb-5">

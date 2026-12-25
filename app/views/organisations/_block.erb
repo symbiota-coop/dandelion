@@ -1,7 +1,7 @@
 <%= partial :block, locals: {
       title: organisation.name,
       image: organisation.image,
-      view_url: request.path == '/events' ? "/o/#{organisation.slug}/events" : (defined?(most_recent) && most_recent ? "/o/#{organisation.slug}/events?search=1&order=created_at" : "/o/#{organisation.slug}"),
-      edit_url: "/o/#{organisation.slug}/edit",
+      view_url: request.path == '/events' ? "#{organisation.path}/events" : (defined?(most_recent) && most_recent ? "#{organisation.path}/events?search=1&order=created_at" : organisation.path),
+      edit_url: "#{organisation.path}/edit",
       admin: organisation_admin?(organisation)
     } %>

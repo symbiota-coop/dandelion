@@ -6,7 +6,7 @@
   </div>
 <% end %>
 
-<% form_for @organisation, "/o/#{@organisation.slug}/emails" do |f| %>
+<% form_for @organisation, "#{@organisation.path}/emails" do |f| %>
   <div class="nav-wrapper">
     <ul class="nav nav-tabs" role="tablist">
       <li class="nav-item">

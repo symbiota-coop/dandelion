@@ -2,7 +2,7 @@ Dandelion::App.helpers do
   def duplicate_event_prerequisites!
     organisation = @event.organisation
     if organisation.contribution_reminder && !params[:contribution_skipped]
-      redirect "/o/#{organisation.slug}/contribute?return_to=#{CGI.escape("/e/#{@event.slug}/duplicate")}"
+      redirect "#{organisation.path}/contribute?return_to=#{CGI.escape("#{@event.path}/duplicate")}"
     end
   end
 
@@ -91,15 +91,15 @@ Dandelion::App.helpers do
   # The paginated list of an organisation's events, with the current filters
   def all_events_url(organisation)
     query = request.GET.except('display', 'minimal', 'page', 'per_page', '_t')
-    "/o/#{organisation.slug}/events#{"?#{query.to_query}" unless query.empty?}"
+    "#{organisation.path}/events#{"?#{query.to_query}" unless query.empty?}"
   end
 
   def event_block_cache_key(event)
-    "/e/#{event.slug}?organisation_id=#{@organisation&.id}&current_account=#{current_account ? 1 : 0}"
+    "#{event.path}?organisation_id=#{@organisation&.id}&current_account=#{current_account ? 1 : 0}"
   end
 
   def event_block_carousel_cache_key(event)
-    "/e/#{event.slug}/block_carousel?organisation_id=#{@organisation&.id}"
+    "#{event.path}/block_carousel?organisation_id=#{@organisation&.id}"
   end
 
   def apply_random_or_trending_order(events, from)
@@ -168,7 +168,7 @@ Dandelion::App.helpers do
           e.dtend = same_day ? event.end_time.utc.strftime('%Y%m%dT%H%M%SZ') : nil
         end
         e.location = event.location
-        e.description = "#{ENV['BASE_URI']}/e/#{event.slug}"
+        e.description = event.url
         e.uid = event.id.to_s
       end
     end

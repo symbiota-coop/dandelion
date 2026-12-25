@@ -5,6 +5,6 @@
       add_and_remove: organisation_admin?,
       min_accounts: 1,
       new_object: Organisationship.new,
-      new_url: "/o/#{@organisation.slug}/organisationships/admin",
-      destroy_url: "/o/#{@organisation.slug}/organisationships/unadmin"
+      new_url: "#{@organisation.path}/organisationships/admin",
+      destroy_url: "#{@organisation.path}/organisationships/unadmin"
     } %>

@@ -29,12 +29,12 @@
           alert(<%= t('.csv_format').to_json %>)
           $('#member-upload').show().find('input').click()
          "><%= t('.upload_csv') %></a>
-  <a class="btn btn-primary" data-method="post" href="/o/<%= @organisation.slug %>/followers/csv"><%= t('.download_csv') %></a>
+  <a class="btn btn-primary" data-method="post" href="<%= @organisation.path %>/followers/csv"><%= t('.download_csv') %></a>
   <a class="btn btn-primary" href="javascript:;" onclick="$(this).hide();$('#add-follower-form').show().find('input[name=email]').focus()"><i class="bi bi-plus-lg"></i> <%= t('.add_a_follower') %></a>
 </div>
 
 <div class="mb-3">
-  <% form_tag "/o/#{@organisation.slug}/add_follower", style: 'display: none', id: 'add-follower-form' do %>
+  <% form_tag "#{@organisation.path}/add_follower", style: 'display: none', id: 'add-follower-form' do %>
     <div class="input-group d-inline-flex w-auto">
       <%= email_field_tag :email, class: 'form-control', placeholder: t('common.email'), 'aria-label': t('common.email') %>
       <%= submit_tag t('.add_follower'), class: 'btn btn-primary' %>
@@ -87,12 +87,12 @@
         <% } %>
       </td>
       <td>
-        <div data-pagelet-url="/o/<%= @organisation.slug %>/subscribed/<%= organisationship.id %>">
+        <div data-pagelet-url="<%= @organisation.path %>/subscribed/<%= organisationship.id %>">
           <%= partial :'organisations/subscribed', locals: { organisationship: organisationship } %>
         </div>
       </td>
       <td>
-        <div data-pagelet-url="/o/<%= @organisation.slug %>/event_manager/<%= organisationship.id %>">
+        <div data-pagelet-url="<%= @organisation.path %>/event_manager/<%= organisationship.id %>">
           <%= partial :'organisations/event_manager', locals: { organisationship: organisationship } %>
         </div>
       </td>

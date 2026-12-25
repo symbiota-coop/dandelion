@@ -14,7 +14,7 @@
   </div>
 <% end %>
 
-<% form_for @organisation, "/o/#{@organisation.slug}/calendar_import" do |f| %>
+<% form_for @organisation, "#{@organisation.path}/calendar_import" do |f| %>
   <%= f.text_area_block :calendar_import_urls %>
   <% if @organisation.calendar_import_last_synced_at %>
     <div class="field-note mb-3">

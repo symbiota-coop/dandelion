@@ -169,7 +169,7 @@ module Dandelion
         'prices' => prices,
         'donation_amount' => donation_amount
       }.merge(attribution).reject { |_key, value| value.nil? || (value.respond_to?(:empty?) && value.empty?) }
-      "#{ENV['BASE_URI']}/e/#{event.slug}#{"?#{Rack::Utils.build_nested_query(query)}" unless query.empty?}#select-tickets"
+      "#{event.url}#{"?#{Rack::Utils.build_nested_query(query)}" unless query.empty?}#select-tickets"
     end
 
     # OrderBuilder's errors say what went wrong; this only adds what an agent can do about it. Whether there's anything
@@ -236,7 +236,7 @@ module Dandelion
       {
         order_id: order.id.to_s,
         status: status,
-        event: { name: event.name, slug: event.slug, url: "#{ENV['BASE_URI']}/e/#{event.slug}", start_time: event.start_time },
+        event: { name: event.name, slug: event.slug, url: event.url, start_time: event.start_time },
         tickets: order.tickets.map { |ticket| { ticket_type: ticket.ticket_type&.name, price: ticket.discounted_price } },
         donation: (donation if donation.positive?),
         discounts: {
@@ -273,7 +273,7 @@ module Dandelion
       WaitlistJoiner.new(event: event, ticket_type: ticket_type, account: account, name: buyer[:name], email: buyer[:email]).call
       tool_json(
         status: 'joined',
-        event: { name: event.name, slug: event.slug, url: "#{ENV['BASE_URI']}/e/#{event.slug}" },
+        event: { name: event.name, slug: event.slug, url: event.url },
         ticket_type: ticket_type&.name,
         message: "They'll get an email when tickets become available#{" to #{event.name} or the organiser's future events" unless ticket_type}."
       )

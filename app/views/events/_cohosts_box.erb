@@ -5,6 +5,6 @@
       add: event_cohost_adder?,
       remove: event_cohost_remover?,
       new_object: Cohostship.new,
-      new_url: "/e/#{@event.slug}/cohostships/new",
-      destroy_url: "/e/#{@event.slug}/cohostships/destroy"
+      new_url: "#{@event.path}/cohostships/new",
+      destroy_url: "#{@event.path}/cohostships/destroy"
     } %>

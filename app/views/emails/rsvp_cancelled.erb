@@ -1,13 +1,13 @@
 <div class="main">
   <%== EmailHelper.render(:_greeting) %>
   <p>
-    <%= t('.cancelled_html', url: "#{ENV['BASE_URI']}/e/#{event.slug}", event: event.name) %>
+    <%= t('.cancelled_html', url: event.url, event: event.name) %>
   </p>
   <p>
     <%= t('.mistake') %>
   </p>
   <p class="action">
-    <a href="<%= ENV['BASE_URI'] %>/e/<%= event.slug %>"><%= t('.view_event') %></a>
+    <a href="<%= event.url %>"><%= t('.view_event') %></a>
   </p>
 </div>
 <div class="footer">

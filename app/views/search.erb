@@ -67,16 +67,16 @@
       <li>
         <div class="search-result-media h-auto">
           <% if organisation.image %>
-            <a href="/o/<%= organisation.slug %>"><img alt="<%= organisation.name %>" src="<%= u organisation.image.thumb('400x400').url %>"<% if organisation.image_width_unmagic && organisation.image_height_unmagic %> style="aspect-ratio: <%= organisation.image_width_unmagic %> / <%= organisation.image_height_unmagic %>"<% end %>></a>
+            <a href="<%= organisation.path %>"><img alt="<%= organisation.name %>" src="<%= u organisation.image.thumb('400x400').url %>"<% if organisation.image_width_unmagic && organisation.image_height_unmagic %> style="aspect-ratio: <%= organisation.image_width_unmagic %> / <%= organisation.image_height_unmagic %>"<% end %>></a>
           <% else %>
-            <a href="/o/<%= organisation.slug %>">
+            <a href="<%= organisation.path %>">
               <div class="block-fill" style="height: 5.625rem"></div>
             </a>
           <% end %>
         </div>
         <div class="search-result-content">
           <h2>
-            <a class="text-body" href="/o/<%= organisation.slug %>"><%= organisation.name %></a>
+            <a class="text-body" href="<%= organisation.path %>"><%= organisation.name %></a>
           </h2>
         </div>
       </li>

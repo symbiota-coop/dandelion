@@ -9,7 +9,7 @@
       <% end %>
     </div>
     <% if @organisation %>
-      <p><%= t('.see_other_html', path: "/o/#{@organisation.slug}/events", name: @organisation.name) %></p>
+      <p><%= t('.see_other_html', path: "#{@organisation.path}/events", name: @organisation.name) %></p>
     <% end %>
   </div>
 </div>

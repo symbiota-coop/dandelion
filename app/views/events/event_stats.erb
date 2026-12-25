@@ -113,7 +113,7 @@
   </div>
   <div class="col-auto">
     <% if @organisation %>
-      <a class="btn btn-primary" href="/o/<%= organisation.slug %>/events/stats.csv?<%= request.query_string %>"><i class="bi bi-download"></i> <%= t('.csv') %></a>
+      <a class="btn btn-primary" href="<%= organisation.path %>/events/stats.csv?<%= request.query_string %>"><i class="bi bi-download"></i> <%= t('.csv') %></a>
     <% end %>
   </div>
 </div>

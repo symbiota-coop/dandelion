@@ -9,8 +9,8 @@ class EventPaymentMethod
         amount: order.total,
         currency: order.currency,
         description: order.description,
-        return_url: "#{ENV['BASE_URI']}/e/#{event.slug}?success=true&order_id=#{order.public_id}",
-        cancel_url: "#{ENV['BASE_URI']}/e/#{event.slug}?cancelled=true",
+        return_url: "#{event.url}?success=true&order_id=#{order.public_id}",
+        cancel_url: "#{event.url}?cancelled=true",
         custom_id: order.id.to_s,
         brand_name: event.organisation.name,
         request_id: "dandelion-order-#{order.id}"

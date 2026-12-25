@@ -8,7 +8,7 @@
     <%= t('.heading_html', slug: @organisation.slug, name: @organisation.name) %>
   </h1>
   <% if current_account %>
-    <div class="d-inline-block" data-pagelet-url="/o/<%= @organisation.slug %>/organisationship?membership_toggle=1&create_event=1">
+    <div class="d-inline-block" data-pagelet-url="<%= @organisation.path %>/organisationship?membership_toggle=1&create_event=1">
       <%= partial :'organisations/organisationship', locals: { organisation: @organisation, membership_toggle: true, create_event: true } %>
     </div>
   <% elsif !@organisation.disable_new_account_form? %>
@@ -39,13 +39,13 @@
 <% if !params[:search] && !params[:event_tag_id] && !params[:page] && !params[:carousel_ids] && !params[:near] && (params[:display] == 'grid' || !params[:display]) %>
   <% @carousels = true %>
   <% if @organisation.featured_events.exists? %>
-    <div data-with-placeholder data-pagelet-url="/o/<%= @organisation.slug %>/carousels/featured?hide_featured_title=<%= params[:hide_featured_title] %>">
+    <div data-with-placeholder data-pagelet-url="<%= @organisation.path %>/carousels/featured?hide_featured_title=<%= params[:hide_featured_title] %>">
       <%= partial :'events/carousel_placeholder' %>
     </div>
   <% end %>
   <% if (carousels = @organisation.carousels.visible.order('o asc')).exists? %>
     <% carousels.each_with_index { |carousel,i| next if params[:first_carousel_only] && i > 0 %>
-    <div id="carousel-<%= carousel.id %>" data-with-placeholder data-pagelet-url="/o/<%= @organisation.slug %>/carousels/<%= carousel.id %>?minimal=<%= params[:minimal] %>">
+    <div id="carousel-<%= carousel.id %>" data-with-placeholder data-pagelet-url="<%= @organisation.path %>/carousels/<%= carousel.id %>?minimal=<%= params[:minimal] %>">
       <%= partial :'events/carousel_placeholder' %>
     </div>
     <% } %>
@@ -53,13 +53,13 @@
 <% end %>
 
 <% if params[:display] == 'map' %>
-  <%= partial :'maps/map', locals: { url: "/o/#{@organisation.slug}/events", bounding_box: @bounding_box&.flatten, fill_screen: true } %>
+  <%= partial :'maps/map', locals: { url: "#{@organisation.path}/events", bounding_box: @bounding_box&.flatten, fill_screen: true } %>
 <% elsif params[:display] == 'calendar' %>
   <%= partial :'events/calendar' %>
 <% elsif params[:display] == 'grid' %>
   <%= partial :'events/grid' %>
 <% else %>
-  <div data-with-placeholder data-pagelet-url="/o/<%= @organisation.slug %>/events?<%= request.query_string %>">
+  <div data-with-placeholder data-pagelet-url="<%= @organisation.path %>/events?<%= request.query_string %>">
     <%= partial :'events/blocks_placeholder' %>
   </div>
 <% end %>

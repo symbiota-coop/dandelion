@@ -15,7 +15,7 @@ Dandelion::App.controller do
     @rpayment = @event.rpayments.new(mass_assigning(params[:rpayment], Rpayment))
     @rpayment.account = current_account
     if @rpayment.save
-      redirect "/e/#{@event.slug}/rpayments"
+      redirect "#{@event.path}/rpayments"
     else
       flash.now[:error] = t('controllers.rpayments.save_error')
       erb :'rpayments/build'
@@ -30,7 +30,7 @@ Dandelion::App.controller do
   post '/e/:event_slug/rpayments/:id/edit' do
     @rpayment = @event.rpayments.find(params[:id]) || not_found
     if @rpayment.update_attributes(mass_assigning(params[:rpayment], Rpayment))
-      redirect "/e/#{@event.slug}/rpayments"
+      redirect "#{@event.path}/rpayments"
     else
       flash.now[:error] = t('controllers.rpayments.save_error')
       erb :'rpayments/build'

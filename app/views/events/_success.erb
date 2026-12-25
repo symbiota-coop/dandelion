@@ -87,12 +87,12 @@
             <h5 class="mb-2"><%= ticket.ticket_type&.name %></h5>
             <div class="row gy-2">
               <div class="col-12 col-sm">
-                <div data-pagelet-url="/e/<%= @event.slug %>/orders/<%= @order.public_id %>/ticketholders/<%= ticket.public_id %>/name" data-pagelet-no-opacity-change="true">
+                <div data-pagelet-url="<%= @event.path %>/orders/<%= @order.public_id %>/ticketholders/<%= ticket.public_id %>/name" data-pagelet-no-opacity-change="true">
                   <%= partial :"events/ticketholder_name", locals: { ticket: ticket } %>
                 </div>
               </div>
               <div class="col-12 col-sm">
-                <div data-pagelet-url="/e/<%= @event.slug %>/orders/<%= @order.public_id %>/ticketholders/<%= ticket.public_id %>/email?success=<%= params[:success] ? 1 : 0 %>" data-pagelet-no-opacity-change="true">
+                <div data-pagelet-url="<%= @event.path %>/orders/<%= @order.public_id %>/ticketholders/<%= ticket.public_id %>/email?success=<%= params[:success] ? 1 : 0 %>" data-pagelet-no-opacity-change="true">
                   <%= partial :"events/ticketholder_email", locals: { ticket: ticket, success: (params[:success] ? 1 : 0) } %>
                 </div>
               </div>
@@ -106,7 +106,7 @@
       <% end %>
 
       <% if @event.organisation&.affiliate_credit_percentage %>
-        <% affiliate_link = "#{ENV['BASE_URI']}/e/#{@event.slug}?affiliate_type=Account&affiliate_id=#{@order.account_id}" %>
+        <% affiliate_link = "#{@event.url}?affiliate_type=Account&affiliate_id=#{@order.account_id}" %>
         <p>
           <%= t('.affiliate_html', link: affiliate_link, percentage: @event.organisation.affiliate_credit_percentage) %>
         </p>

@@ -6,6 +6,6 @@
       edit_url: "#{activity.path}/edit",
       admin: activity_admin?(activity),
       bottom_text: (activity.organisation.name unless @organisation),
-      bottom_url: ("/o/#{activity.organisation.slug}" unless @organisation)
+      bottom_url: (activity.organisation.path unless @organisation)
 
     } %>

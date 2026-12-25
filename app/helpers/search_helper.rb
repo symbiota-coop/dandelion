@@ -3,7 +3,7 @@ Dandelion::App.helpers do
     {
       Event => {
         icon: 'bi-calendar-event',
-        redirect_path: ->(item) { "/e/#{item.slug}" },
+        redirect_path: ->(item) { item.path },
         label_formatter: ->(item) { "#{item.name} (#{concise_when_details(item)})" },
         subtitle: ->(item) { concise_when_details(item) },
         image: ->(item) { item.image&.thumb('992x992') }
@@ -16,7 +16,7 @@ Dandelion::App.helpers do
       },
       Organisation => {
         icon: 'bi-flag-fill',
-        redirect_path: ->(item) { "/o/#{item.slug}" },
+        redirect_path: ->(item) { item.path },
         label_formatter: ->(item) { item.name },
         subtitle: ->(item) { I18n.t('helpers.search_helper.followers', count: item.followers_count.to_i) },
         image: ->(item) { item.image&.thumb('200x200') }

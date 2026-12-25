@@ -1,6 +1,6 @@
 <%# A ticket made by an event's admins (Create a ticket, in a modal on the tickets page), or its name or email changed
     (Change name or email, in a modal from its Actions). ticket: the ticket %>
-<% form_for ticket, ticket.new_record? ? "/e/#{@event.slug}/create_ticket" : "/tickets/#{ticket.id}/edit" do |f| %>
+<% form_for ticket, ticket.new_record? ? "#{@event.path}/create_ticket" : "/tickets/#{ticket.id}/edit" do |f| %>
   <%= f.text_block :name %>
   <%= f.email_block :email %>
   <% if ticket.new_record? %>

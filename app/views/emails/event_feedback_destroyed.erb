@@ -1,5 +1,5 @@
 <div class="main">
-  <p><%= t('.deleted_html', name: destroyed_by.name, url: "#{ENV['BASE_URI']}/e/#{event.slug}", event: "#{event.name}, #{event.when_details(nil)}") %></p>
+  <p><%= t('.deleted_html', name: destroyed_by.name, url: event.url, event: "#{event.name}, #{event.when_details(nil)}") %></p>
   <p>
     <% if event_feedback.anonymous? %><%= t('.feedback_from_anonymous') %><% else %><%= t('.feedback_from_html', url: "#{ENV['BASE_URI']}/u/#{event_feedback.account.username}", name: event_feedback.account.name) %><% end %>
   </p>

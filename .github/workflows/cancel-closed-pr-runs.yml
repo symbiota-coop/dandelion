@@ -1,0 +1,34 @@
+name: Cancel Closed PR Runs
+
+# Once a pull request is merged or closed, its branch's runs still waiting or running test what's already on master or
+# won't be: cancel them, so they don't hold up master's
+on:
+  pull_request:
+    types: [closed]
+
+permissions: {}
+
+jobs:
+  cancel:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+    - name: Cancel the branch's runs
+      env:
+        GH_TOKEN: ${{ github.token }}
+        BRANCH: ${{ github.event.pull_request.head.ref }}
+      # The list of a branch's runs lags behind: a run the closing push started seconds before was missing from it, so
+      # wait for the list to catch up
+      run: |
+        sleep 30
+        for status in queued in_progress; do
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs?branch=$BRANCH&status=$status&per_page=100" \
+            --jq ".workflow_runs[] | select(.id != $GITHUB_RUN_ID) | \"\\(.id) \\(.name) #\\(.run_number)\"" |
+            while read -r id name; do
+              echo "Cancelling $name ($status)"
+              gh api --silent -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$id/cancel" || echo "Couldn't cancel $name"
+            done
+        done
