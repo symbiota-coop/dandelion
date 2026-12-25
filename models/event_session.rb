@@ -58,7 +58,7 @@ class EventSession
       e.dtend = same_day ? event_session.end_time.utc.strftime('%Y%m%dT%H%M%SZ') : nil
       e.transp = same_day ? 'OPAQUE' : 'TRANSPARENT'
       e.location = event.location
-      e.description = order ? %(#{ENV['BASE_URI']}/orders/#{order.public_id}) : %(#{ENV['BASE_URI']}/e/#{event.slug})
+      e.description = order ? %(#{ENV['BASE_URI']}/orders/#{order.public_id}) : %(#{event.url})
       e.organizer = event.email
       e.uid = event_session.id.to_s
       if order

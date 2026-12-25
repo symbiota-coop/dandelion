@@ -196,7 +196,7 @@ class EventBoost
         "Hours: #{hours}",
         "Hourly amount: #{hourly_amount} #{currency}",
         "Total amount: #{total_amount} #{currency}",
-        "Boosts URL: #{ENV['BASE_URI']}/e/#{event.slug}/boosts"
+        "Boosts URL: #{event.url}/boosts"
       ].join("\n")
     )
   end

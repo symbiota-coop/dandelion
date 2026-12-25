@@ -160,7 +160,7 @@ class Organisationship
     header = if organisation.image
                %(
       <div style="text-align: center">
-          <a href="#{EmailHelper.h(organisation.website || "#{ENV['BASE_URI']}/o/#{organisation.slug}")}">
+          <a href="#{EmailHelper.h(organisation.website || organisation.url)}">
             <img src="#{organisation.image.url}" style="max-width: 100px; padding-top: 16px">
           </a>
       </div>

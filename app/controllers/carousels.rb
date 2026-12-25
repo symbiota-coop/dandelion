@@ -15,7 +15,7 @@ Dandelion::App.controller do
     @carousel.organisation = @organisation
     if @carousel.save
       flash[:notice] = t('controllers.carousels.saved')
-      redirect "/o/#{@organisation.slug}/carousels"
+      redirect "#{@organisation.path}/carousels"
     else
       erb :'carousels/build'
     end
@@ -30,7 +30,7 @@ Dandelion::App.controller do
     @carousel = @carousels.find(params[:carousel_id]) || not_found
     if @carousel.update_attributes(mass_assigning(params[:carousel], Carousel))
       flash[:notice] = t('controllers.carousels.saved')
-      redirect "/o/#{@organisation.slug}/carousels"
+      redirect "#{@organisation.path}/carousels"
     else
       erb :'carousels/build'
     end
@@ -39,7 +39,7 @@ Dandelion::App.controller do
   post '/o/:slug/carousels/:carousel_id/destroy' do
     @carousel = @carousels.find(params[:carousel_id]) || not_found
     @carousel.destroy
-    redirect "/o/#{@organisation.slug}/carousels"
+    redirect "#{@organisation.path}/carousels"
   end
 
   post '/o/:slug/carousels/order' do

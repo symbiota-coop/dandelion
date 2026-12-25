@@ -10,16 +10,16 @@
     <td>
       <div class="d-flex align-items-center gap-2">
         <% if @event.organisation.image %>
-          <a class="flex-shrink-0" href="/o/<%= @event.organisation.slug %>/events"><img alt="<%= @event.organisation.name %>" src="<%= u @event.organisation.image.thumb('500x500#').url %>" style="width: 3.125rem"></a>
+          <a class="flex-shrink-0" href="<%= @event.organisation.path %>/events"><img alt="<%= @event.organisation.name %>" src="<%= u @event.organisation.image.thumb('500x500#').url %>" style="width: 3.125rem"></a>
         <% end %>
-        <a href="/o/<%= @event.organisation.slug %>/events"><%= @event.organisation.name %></a>
+        <a href="<%= @event.organisation.path %>/events"><%= @event.organisation.name %></a>
       </div>
       <% if event_admin? && @event.revenue_sharer && !@event.organisation.organisationships.find_by(:account => @event.revenue_sharer, :stripe_connect_json.ne => nil) %>
         <span class="badge text-bg-danger">
           <i class="bi bi-exclamation-triangle-fill"></i> <%= t('.revenue_sharer_not_connected') %>
         </span>
       <% end %>
-      <div data-pagelet-url="/e/<%= @event.slug %>/cohostships">
+      <div data-pagelet-url="<%= @event.path %>/cohostships">
         <%= partial :'events/cohosts_box' %>
       </div>
     </td>
@@ -44,7 +44,7 @@
     <tr>
       <td><%= t('common.facilitators') %></td>
       <td>
-        <div data-pagelet-url="/e/<%= @event.slug %>/event_facilitations">
+        <div data-pagelet-url="<%= @event.path %>/event_facilitations">
           <%= partial :'events/facilitators_box' %>
         </div>
       </td>
@@ -80,7 +80,7 @@
     <tr>
       <td><%= t('common.qr_code') %></td>
       <td>
-        <a target="_blank" href="/qr.png?url=<%= "#{ENV['BASE_URI']}/e/#{@event.slug}" %>"><img alt="<%= t('common.qr_code') %>" src="/qr.png?url=<%= "#{ENV['BASE_URI']}/e/#{@event.slug}" %>" style="width: 3.125rem"></a>
+        <a target="_blank" href="/qr.png?url=<%= @event.url %>"><img alt="<%= t('common.qr_code') %>" src="/qr.png?url=<%= @event.url %>" style="width: 3.125rem"></a>
       </td>
     </tr>
   <% end %>

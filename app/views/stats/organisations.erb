@@ -41,7 +41,7 @@
       <% row = @rows[organisation.id] %>
     <tr>
       <td>
-        <a href="/o/<%= organisation.slug %>"><%= organisation.name %></a>
+        <a href="<%= organisation.path %>"><%= organisation.name %></a>
       </td>
       <td>
         <%= row[:events] %>

@@ -25,7 +25,7 @@ class Notification
     when Activity, LocalGroup
       "#{ENV['BASE_URI']}#{circle.path}"
     when Organisation
-      "#{ENV['BASE_URI']}/o/#{circle.slug}"
+      circle.url
     end
   end
 
@@ -233,15 +233,15 @@ class Notification
     when :created_inventory_item
       [I18n.t('models.notification.link_view_inventory'), "#{ENV['BASE_URI']}/g/#{circle.slug}/inventory"]
     when :created_event, :updated_event, :starred_event
-      [I18n.t('models.notification.link_view_event'), "#{ENV['BASE_URI']}/e/#{notifiable.slug}"]
+      [I18n.t('models.notification.link_view_event'), notifiable.url]
     when :created_organisation
-      [I18n.t('models.notification.link_view_organisation'), "#{ENV['BASE_URI']}/o/#{notifiable.slug}"]
+      [I18n.t('models.notification.link_view_organisation'), notifiable.url]
     when :created_order
-      [I18n.t('models.notification.link_view_event'), "#{ENV['BASE_URI']}/e/#{notifiable.event.slug}"]
+      [I18n.t('models.notification.link_view_event'), notifiable.event.url]
     when :left_feedback
       # Feedback can outlive its event
       if (event = notifiable.event)
-        [I18n.t('models.notification.link_view_event'), "#{ENV['BASE_URI']}/e/#{event.slug}"]
+        [I18n.t('models.notification.link_view_event'), event.url]
       else
         [I18n.t('models.notification.link_view_profile'), "#{ENV['BASE_URI']}/u/#{notifiable.account.username}"]
       end

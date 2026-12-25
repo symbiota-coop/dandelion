@@ -26,7 +26,7 @@ Dandelion::App.controller do
     event_feedbacks_with_answers = @event.event_feedbacks.and(:answers.ne => nil)
     halt 404 unless event_feedbacks_with_answers.exists?
     halt 404 unless event_feedbacks_with_answers.count >= 5 || Padrino.env == :development
-    stash_partial(:'event_feedbacks/report', locals: { feedback: event_feedbacks_with_answers.joined, subject: 'this event', intro: t('controllers.event_feedbacks.intro_event') }, key: "/e/#{@event.slug}/feedback_report")
+    stash_partial(:'event_feedbacks/report', locals: { feedback: event_feedbacks_with_answers.joined, subject: 'this event', intro: t('controllers.event_feedbacks.intro_event') }, key: "#{@event.path}/feedback_report")
   end
 
   get '/e/:slug/feedback', provides: %i[html csv] do
@@ -77,7 +77,7 @@ Dandelion::App.controller do
     @event = @event_feedback.event
     admins_only!
     @event_feedback.destroy!
-    redirect "/e/#{@event.slug}/feedback"
+    redirect "#{@event.path}/feedback"
   end
 
   get '/e/:slug/give_feedback' do
@@ -109,7 +109,7 @@ Dandelion::App.controller do
     if !last_completed_contribution || last_completed_contribution.created_at < 1.month.ago
       redirect "/donate?event_feedback_id=#{@event_feedback.id}"
     elsif @event.organisation.events_including_cohosted.hinted(Event::HOSTS_INDEX).live.publicly_visible.future_current_evergreen.exists?
-      redirect "/o/#{@event.organisation.slug}/events?gave_feedback=1"
+      redirect "#{@event.organisation.path}/events?gave_feedback=1"
     else
       redirect '/events'
     end

@@ -15,9 +15,9 @@ Dandelion::App.controller do
         if @organisation.events.empty?
           "/events/new?organisation_id=#{@organisation.id}&new_org=1"
         elsif current_account.organisations.count == 1
-          "/o/#{@organisation.slug}"
+          @organisation.path
         else
-          "/o/#{@organisation.slug}/edit"
+          "#{@organisation.path}/edit"
         end
       )
     else
@@ -57,7 +57,7 @@ Dandelion::App.controller do
     organisation_admins_only!
     if @organisation.update_attributes(mass_assigning(params[:organisation], Organisation))
       flash[:notice] = t('controllers.organisations_admin.settings_saved')
-      redirect "/o/#{@organisation.slug}/emails"
+      redirect "#{@organisation.path}/emails"
     else
       flash.now[:error] = t('controllers.organisations_admin.settings_error')
       erb :'organisations/emails'
@@ -80,7 +80,7 @@ Dandelion::App.controller do
       else
         flash[:notice] = t('controllers.organisations_admin.ical_settings_saved')
       end
-      redirect "/o/#{@organisation.slug}/calendar_import"
+      redirect "#{@organisation.path}/calendar_import"
     else
       flash.now[:error] = t('controllers.organisations_admin.settings_error')
       erb :'organisations/calendar_import'
@@ -98,7 +98,7 @@ Dandelion::App.controller do
     organisation_admins_only!
     if @organisation.set(banned_emails: params[:organisation][:banned_emails])
       flash[:notice] = t('controllers.organisations_admin.settings_saved')
-      redirect "/o/#{@organisation.slug}/banned_emails"
+      redirect "#{@organisation.path}/banned_emails"
     else
       flash.now[:error] = t('controllers.organisations_admin.settings_error')
       erb :'organisations/banned_emails'
@@ -154,7 +154,7 @@ Dandelion::App.controller do
     organisation_admins_only!
     @organisation_tier = @organisation.organisation_tiers.build(mass_assigning(params[:organisation_tier], OrganisationTier))
     if @organisation_tier.save
-      redirect "/o/#{@organisation.slug}/tiers"
+      redirect "#{@organisation.path}/tiers"
     else
       flash.now[:error] = t('controllers.organisations_admin.tier_error')
       erb :'organisation_tiers/organisation_tiers'
@@ -173,7 +173,7 @@ Dandelion::App.controller do
     organisation_admins_only!
     @organisation_tier = @organisation.organisation_tiers.find(params[:organisation_tier_id]) || not_found
     if @organisation_tier.update_attributes(mass_assigning(params[:organisation_tier], OrganisationTier))
-      redirect "/o/#{@organisation.slug}/tiers"
+      redirect "#{@organisation.path}/tiers"
     else
       flash.now[:error] = t('controllers.organisations_admin.tier_error')
       erb :'organisation_tiers/build'
@@ -185,7 +185,7 @@ Dandelion::App.controller do
     organisation_admins_only!
     @organisation_tier = @organisation.organisation_tiers.find(params[:organisation_tier_id]) || not_found
     @organisation_tier.destroy
-    redirect "/o/#{@organisation.slug}/tiers"
+    redirect "#{@organisation.path}/tiers"
   end
 
   get '/o/:slug/followers' do
@@ -225,7 +225,7 @@ Dandelion::App.controller do
       @organisation.import_from_csv(csv, :organisationships)
       flash[:notice] = t('controllers.organisations_admin.followers_importing')
     end
-    redirect "/o/#{@organisation.slug}/followers"
+    redirect "#{@organisation.path}/followers"
   end
 
   post '/organisationships/:id/destroy' do

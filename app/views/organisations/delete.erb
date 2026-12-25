@@ -1,7 +1,7 @@
 <%= partial :'organisations/nav', locals: { organisation: @organisation } %>
 
 <p><%= t('.instructions', name: @organisation.name) %></p>
-<% form_tag "/o/#{@organisation.slug}/destroy" do %>
+<% form_tag "#{@organisation.path}/destroy" do %>
   <div class="input-group d-inline-flex w-auto">
     <%= text_field_tag :organisation_name, class: 'form-control', 'aria-label': t('.name_label') %>
     <button type="submit" class="btn btn-danger"><%= t('.submit') %></button>

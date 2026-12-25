@@ -341,13 +341,13 @@ Dandelion::App.controller do
       redirect(if params[:slug]
                  "/g/#{params[:slug]}"
                elsif @organisation
-                 "/o/#{@organisation.slug}"
+                 @organisation.path
                elsif @activity
                  @activity.path
                elsif @local_group
                  @local_group.path
                elsif @event
-                 "/e/#{@event.slug}"
+                 @event.path
                elsif @account.sign_ins_count == 1
                  '/'
                else

@@ -111,13 +111,13 @@ Dandelion::App.controller do
           redirect "/pmails/#{@pmail.id}/edit?#{@scope}"
         end
         if @organisation
-          redirect "/o/#{@organisation.slug}/pmails"
+          redirect "#{@organisation.path}/pmails"
         elsif @activity
           redirect "#{@activity.path}/pmails"
         elsif @local_group
           redirect "#{@local_group.path}/pmails"
         elsif @event
-          redirect "/e/#{@event.slug}/pmails"
+          redirect "#{@event.path}/pmails"
         end
       elsif params[:preview]
         redirect "/pmails/#{@pmail.id}/edit?#{@scope}&preview=1"
@@ -142,13 +142,13 @@ Dandelion::App.controller do
     halt 403 if @pmail.sent_at
     @pmail.destroy
     if @organisation
-      redirect "/o/#{@organisation.slug}/pmails"
+      redirect "#{@organisation.path}/pmails"
     elsif @activity
       redirect "#{@activity.path}/pmails"
     elsif @local_group
       redirect "#{@local_group.path}/pmails"
     elsif @event
-      redirect "/e/#{@event.slug}/pmails"
+      redirect "#{@event.path}/pmails"
     end
   end
 

@@ -8,7 +8,7 @@
       <% if example %>
         <%= t('.example_organisation') %>
       <% else %>
-        <a href="/o/<%= organisation.slug %>"><%= organisation.name %></a>
+        <a href="<%= organisation.path %>"><%= organisation.name %></a>
       <% end %>
     </h5>
     <%= partial :progress_bar, locals: { percent: percentage, label: "#{percentage.round}%", bar_class: 'mb-2', bar_style: 'height: 1.25rem;' } %>

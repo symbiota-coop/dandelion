@@ -1,7 +1,7 @@
 <%= partial :'events/fullcalendar' %>
 <div
   id="calendar"
-  data-events-url="<%= "/o/#{@organisation.slug}/events.json" %>"
+  data-events-url="<%= "#{@organisation.path}/events.json" %>"
   data-view="<%= params[:list] ? 'listMonth' : 'dayGridMonth' %>"
   data-date="<%= params[:date] %>"
   <% if params[:minimal] %>

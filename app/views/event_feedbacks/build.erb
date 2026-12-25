@@ -9,7 +9,7 @@
           <div class="alert alert-warning"><%= t('.preview') %></div>
         <% end %>
 
-        <% form_for @event_feedback, "/e/#{@event.slug}/give_feedback" do |f| %>
+        <% form_for @event_feedback, "#{@event.path}/give_feedback" do |f| %>
           <% if params[:email] %>
             <%= hidden_field_tag :email, value: params[:email] %>
           <% elsif params[:token] %>

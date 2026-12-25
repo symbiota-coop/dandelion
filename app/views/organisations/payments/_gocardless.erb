@@ -4,7 +4,7 @@
     <p>
       <%= t('.access_token_html') %>
       <br>
-      <%= t('.webhook_html', url: "#{ENV['BASE_URI']}/o/#{@organisation.slug}/gocardless_webhook") %>
+      <%= t('.webhook_html', url: "#{@organisation.url}/gocardless_webhook") %>
       <br>
       <%= t('.secret_html') %>
     </p>

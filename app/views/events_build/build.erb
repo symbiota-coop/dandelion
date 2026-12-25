@@ -162,7 +162,7 @@
       <div role="tabpanel" class="tab-pane" id="tab-questions">
         <%= f.check_box_block :ask_hear_about %>
 
-        <%= partial :'questions/questions_with_preview', locals: { f: f, field_name: :questions, placeholder: t('.questions_placeholder'), help_text: t('.questions_help'), questions_help_locals: { answers_url: "/e/#{@event.slug}/orders" } } %>
+        <%= partial :'questions/questions_with_preview', locals: { f: f, field_name: :questions, placeholder: t('.questions_placeholder'), help_text: t('.questions_help'), questions_help_locals: { answers_url: "#{@event.path}/orders" } } %>
         <div class="row">
           <div class="col-lg-6">
             <%= f.text_area_block :feedback_questions, rows: 8, autosize: true %>

@@ -3,7 +3,7 @@
   <div class="col-12 col-sm">
     <div class="text-center text-lg-start">
       <h1>
-        <%= t('.group_of_html', name: @local_group.name, path: "/o/#{@local_group.organisation.slug}", organisation: @local_group.organisation.name) %>
+        <%= t('.group_of_html', name: @local_group.name, path: @local_group.organisation.path, organisation: @local_group.organisation.name) %>
       </h1>
       <% if current_account %>
         <div class="mb-2">
@@ -40,7 +40,7 @@
   </style>
 <% end %>
 <h2 class="mt-5"><%= t('common.events') %></h2>
-<a class="btn btn-primary mb-3" href="/o/<%= @local_group.organisation.slug %>/events?search=1&local_group_id=<%= @local_group.id %>"><%= t('common.all_events') %></a>
+<a class="btn btn-primary mb-3" href="<%= @local_group.organisation.path %>/events?search=1&local_group_id=<%= @local_group.id %>"><%= t('common.all_events') %></a>
 <% if local_group_admin? %>
   <a class="btn btn-primary mb-3" href="/events/new?local_group_id=<%= @local_group.id %>"><%= t('common.create_an_event') %></a>
 <% end %>

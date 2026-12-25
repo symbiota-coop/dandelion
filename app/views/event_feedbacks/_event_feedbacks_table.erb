@@ -1,7 +1,7 @@
 <% if @event %>
   <div class="row justify-content-end mb-2">
     <div class="col-auto">
-      <a class="btn btn-primary" href="/e/<%= @event.slug %>/feedback.csv?<%= request.query_string %>"><i class="bi bi-download"></i> <%= t('.csv') %></a>
+      <a class="btn btn-primary" href="<%= @event.path %>/feedback.csv?<%= request.query_string %>"><i class="bi bi-download"></i> <%= t('.csv') %></a>
     </div>
   </div>
 <% end %>
@@ -114,9 +114,9 @@
     <% if defined?(event_name) %>
       <td>
         <% if event_feedback.event %>
-          <a href="/e/<%= event_feedback.event.slug %>"><%= event_feedback.event.name %></a>
+          <a href="<%= event_feedback.event.path %>"><%= event_feedback.event.name %></a>
           <% if defined?(organisation_name) && event_feedback.event.organisation %>
-            <div class="small mt-1"><a href="/o/<%= event_feedback.event.organisation.slug %>"><%= event_feedback.event.organisation.name %></a></div>
+            <div class="small mt-1"><a href="<%= event_feedback.event.organisation.path %>"><%= event_feedback.event.organisation.name %></a></div>
           <% end %>
         <% end %>
       </td>

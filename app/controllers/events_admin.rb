@@ -19,7 +19,7 @@ Dandelion::App.controller do
     if @event.update_attributes(mass_assigning(params[:event], Event))
       @event.delete_atproto if @event.locked
       flash[:notice] = t('controllers.events_admin.saved')
-      redirect "/e/#{@event.slug}/edit"
+      redirect "#{@event.path}/edit"
     else
       @edit_slug = params[:slug] # Use original slug for form action, not the (possibly invalid) in-memory value
       flash.now[:error] = t('controllers.events_admin.error_saving')
@@ -47,10 +47,10 @@ Dandelion::App.controller do
     @event.destroy
     if cancel
       flash[:notice] = t('controllers.events_admin.cancelled')
-      redirect "/e/#{@event.slug}"
+      redirect @event.path
     else
       flash[:notice] = t('controllers.events_admin.deleted')
-      redirect "/o/#{@event.organisation.slug}/events"
+      redirect "#{@event.organisation.path}/events"
     end
   end
 
@@ -80,7 +80,7 @@ Dandelion::App.controller do
     event_admins_only!
     duplicate_event_prerequisites!
     duplicated_event = @event.duplicate!(current_account)
-    redirect "/e/#{duplicated_event.slug}/edit"
+    redirect "#{duplicated_event.path}/edit"
   end
 
   get '/e/:slug/ticket_email' do
@@ -173,7 +173,7 @@ Dandelion::App.controller do
     else
       flash[:error] = @account.errors.full_messages.join('; ')
     end
-    redirect "/e/#{@event.slug}/tickets"
+    redirect "#{@event.path}/tickets"
   end
 
   get '/e/:slug/stripe_charges' do
@@ -282,7 +282,7 @@ Dandelion::App.controller do
   post '/e/:slug/cohostships/new' do
     @event = event_from_params
     event_admins_only!
-    kick!(redirect_url: "/e/#{@event.slug}") unless event_cohost_adder?
+    kick!(redirect_url: @event.path) unless event_cohost_adder?
     if params[:cohostship] && params[:cohostship][:organisation_id]
       @organisation = Organisation.find(params[:cohostship][:organisation_id]) || not_found
       organisation_admins_or_event_managers_only! if @organisation.restrict_cohosting?
@@ -295,7 +295,7 @@ Dandelion::App.controller do
   post '/e/:slug/cohostships/destroy' do
     @event = event_from_params
     event_admins_only!
-    kick!(redirect_url: "/e/#{@event.slug}") unless event_cohost_remover?
+    kick!(redirect_url: @event.path) unless event_cohost_remover?
     @event.cohostships.find_by(organisation_id: params[:organisation_id])&.destroy
     redirect back
   end
@@ -313,7 +313,7 @@ Dandelion::App.controller do
     # Featuring places the event in the cohost organisation's carousels
     params[:cohostship].delete(:featured) if params[:cohostship] && !organisation_admins_or_event_managers?(@cohostship.organisation)
     if @cohostship.update_attributes(mass_assigning(params[:cohostship], Cohostship))
-      redirect "/e/#{@event.slug}/cohosts"
+      redirect "#{@event.path}/cohosts"
     else
       flash.now[:error] = t('controllers.events_admin.error_saving_cohost')
       erb :'events/cohosts'

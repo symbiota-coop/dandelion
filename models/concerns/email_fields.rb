@@ -29,13 +29,13 @@ module EmailFields
       end
     end
 
-    event_name = plain_text ? h.call(event.name) : "<a href='#{ENV['BASE_URI']}/e/#{event.slug}'>#{h.call(event.name)}</a>"
+    event_name = plain_text ? h.call(event.name) : "<a href='#{event.url}'>#{h.call(event.name)}</a>"
     html = html
            .gsub('[event_name]', event_name)
            .gsub('[event_link]', event_name) # deprecated: use [event_name]
            .gsub('[organisation_name]', h.call(event.organisation.name))
            .gsub('[event_location]', h.call(event.location))
-           .gsub('[event_url]', "#{ENV['BASE_URI']}/e/#{event.slug}")
+           .gsub('[event_url]', event.url)
            .gsub(' [at_event_location_if_not_online]', event.online? ? '' : " #{h.call(I18n.t('models.email_fields.at_location', location: event.location))}")
            .gsub('[at_event_location_if_not_online]', event.online? ? '' : h.call(I18n.t('models.email_fields.at_location', location: event.location)))
            .gsub('[key_information_again]', event.extra_info_for_ticket_email ? "<p>#{h.call(I18n.t('models.email_fields.key_information_again'))}</p><hr><p>#{event.extra_info_for_ticket_email}</p>" : '')

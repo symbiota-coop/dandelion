@@ -1,4 +1,4 @@
-<% form_tag "/o/#{@organisation.slug}/subscribed/#{organisationship.id}" do %>
+<% form_tag "#{@organisation.path}/subscribed/#{organisationship.id}" do %>
   <div class="form-check form-switch">
     <%= check_box_tag :subscribed, id: "organisationship-subscribed-#{organisationship.id}", class: 'form-check-input', 'aria-label': t('.subscribed'), checked: !organisationship.unsubscribed, onclick: '$(this.form).submit()' %>
   </div>

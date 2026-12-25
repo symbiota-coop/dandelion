@@ -233,8 +233,17 @@ class Organisation
     events.each(&:set_browsable) if saved_change_to_paid_up?
   end
 
+  def path
+    "/o/#{slug}"
+  end
+
+  # The full URL, for emails, feeds and anything read outside the site
+  def url
+    "#{ENV['BASE_URI']}#{path}"
+  end
+
   def stripe_webhook_url
-    "#{ENV['BASE_URI']}/o/#{slug}/stripe_webhook"
+    "#{url}/stripe_webhook"
   end
 
   # Only the organisation's own key: Dandelion's (MAILGUN_WEBHOOK_SIGNING_KEY) signs events for every organisation, so

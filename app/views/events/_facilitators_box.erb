@@ -4,6 +4,6 @@
       accounts: @event.event_facilitators.order('name asc'),
       add_and_remove: event_admin?,
       new_object: EventFacilitation.new,
-      new_url: "/e/#{@event.slug}/event_facilitations/new",
-      destroy_url: "/e/#{@event.slug}/event_facilitations/destroy"
+      new_url: "#{@event.path}/event_facilitations/new",
+      destroy_url: "#{@event.path}/event_facilitations/destroy"
     } %>

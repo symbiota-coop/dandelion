@@ -12,7 +12,7 @@
 
   <div class="row justify-content-center">
     <div class="col-lg-6">
-      <% form_tag "/e/#{@event.slug}/destroy", id: 'cancel-or-delete-event' do %>
+      <% form_tag "#{@event.path}/destroy", id: 'cancel-or-delete-event' do %>
         <div class="form-check mb-3">
           <input class="form-check-input" type="radio" name="outcome" value="cancel" id="outcome_cancel" checked>
           <label class="form-check-label" for="outcome_cancel">
@@ -73,6 +73,6 @@
   </script>
 <% else %>
   <div class="alert alert-warning">
-    <%= t('.ask_admin_html', path: "/o/#{@event.organisation.slug}", name: @event.organisation.name) %>
+    <%= t('.ask_admin_html', path: @event.organisation.path, name: @event.organisation.name) %>
   </div>
 <% end %>

@@ -16,7 +16,7 @@
         revenue = organisation.referral_revenue
       %>
       <tr>
-        <td><a href="/o/<%= organisation.slug %>"><%= organisation.name %></a></td>
+        <td><a href="<%= organisation.path %>"><%= organisation.name %></a></td>
         <td><a href="/u/<%= organisation.referrer.username %>"><%= organisation.referrer.name %></a></td>
         <td><%= organisation.referred_at ? organisation.referred_at.to_date : '—' %></td>
         <td><%= m(revenue, revenue.currency.iso_code) %></td>

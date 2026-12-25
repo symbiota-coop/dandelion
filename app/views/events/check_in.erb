@@ -52,7 +52,7 @@
         if (!code)
           return
         checkingIn = true
-        $.post(<%== "/e/#{@event.slug}/check_in/".to_json %> + code, {checked_in: true}, function(accountName) {
+        $.post(<%== "#{@event.path}/check_in/".to_json %> + code, {checked_in: true}, function(accountName) {
           alert(<%== t('.checked_in', name: '%{name}', code: '%{code}').to_json %>.replace('%{name}', function () { return accountName }).replace('%{code}', function () { return code }))
         }).fail(function(data) {
           switch (data.status) {

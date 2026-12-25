@@ -204,7 +204,7 @@ discount_code_used_up = discount_code_problem == :used_up
 <%
   config = {
     eventSlug: @event.slug,
-    eventUrl: "#{ENV['BASE_URI']}/e/#{@event.slug}",
+    eventUrl: @event.url,
     currency: @event.currency,
     currencySymbol: money_symbol(@event.currency),
     minimumApplicationFee: FiatCurrency.minimum_unit_amount(@event.currency),

@@ -36,6 +36,15 @@ class Event
     includes(:organisation, :activity, :local_group, cohostships: :organisation, event_facilitations: :account, event_tagships: :event_tag)
   end
 
+  def path
+    "/e/#{slug}"
+  end
+
+  # The full URL, for emails, feeds and anything read outside the site
+  def url
+    "#{ENV['BASE_URI']}#{path}"
+  end
+
   def self.prewarmed_image_derivative_sizes
     %w[32x32 992x992]
   end
@@ -481,7 +490,7 @@ class Event
       e.dtend = same_day ? event.end_time.utc.strftime('%Y%m%dT%H%M%SZ') : nil
       e.transp = same_day ? 'OPAQUE' : 'TRANSPARENT'
       e.location = event.location
-      e.description = order ? %(#{ENV['BASE_URI']}/orders/#{order.public_id}) : %(#{ENV['BASE_URI']}/e/#{event.slug})
+      e.description = order ? %(#{ENV['BASE_URI']}/orders/#{order.public_id}) : %(#{event.url})
       e.organizer = event.email
       e.uid = event.id.to_s
       if order

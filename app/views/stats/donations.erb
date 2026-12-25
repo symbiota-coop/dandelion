@@ -38,11 +38,11 @@
       <% row = @rows[event.id] %>
       <tr>
         <td>
-          <a href="/e/<%= event.slug %>"><%= event.name %></a>
+          <a href="<%= event.path %>"><%= event.name %></a>
           <% if event.deleted_at %><span class="badge text-bg-secondary"><%= t('.deleted') %></span><% end %>
         </td>
         <td>
-          <% if event.organisation %><a href="/o/<%= event.organisation.slug %>"><%= event.organisation.name %></a><% end %>
+          <% if event.organisation %><a href="<%= event.organisation.path %>"><%= event.organisation.name %></a><% end %>
         </td>
         <td data-sort="<%= event.start_time&.to_fs(:db_local) %>"><%= event.start_time&.to_date %></td>
         <td><%= row[:donations] %></td>

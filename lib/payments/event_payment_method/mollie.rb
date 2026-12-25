@@ -4,9 +4,9 @@ class EventPaymentMethod
       payment = ::Mollie::Payment.create(
         amount: amount_hash(order.total, order.currency),
         description: order.description.truncate(255),
-        redirect_url: "#{ENV['BASE_URI']}/e/#{event.slug}?success=true&order_id=#{order.public_id}",
-        cancel_url: "#{ENV['BASE_URI']}/e/#{event.slug}?cancelled=true",
-        webhook_url: "#{ENV['BASE_URI']}/o/#{event.organisation.slug}/mollie_webhook",
+        redirect_url: "#{event.url}?success=true&order_id=#{order.public_id}",
+        cancel_url: "#{event.url}?cancelled=true",
+        webhook_url: "#{event.organisation.url}/mollie_webhook",
         metadata: {
           de_order_id: order.id.to_s,
           de_event_id: event.id.to_s

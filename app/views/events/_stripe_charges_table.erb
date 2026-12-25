@@ -61,7 +61,7 @@
     </td>
     <td>
       <% if stripe_charge.order %>
-        <a href="/e/<%= stripe_charge.order.event.slug %>/orders"><%= t('.order_on', name: stripe_charge.order.account ? stripe_charge.order.account.name : t('.deleted_account_plain'), date: stripe_charge.order.created_at.to_date) %></a>
+        <a href="<%= stripe_charge.order.event.path %>/orders"><%= t('.order_on', name: stripe_charge.order.account ? stripe_charge.order.account.name : t('.deleted_account_plain'), date: stripe_charge.order.created_at.to_date) %></a>
         <% if stripe_charge.order.transferred? %>
           <span class="badge text-bg-secondary"><%= t('.transferred') %></span>
         <% end %>

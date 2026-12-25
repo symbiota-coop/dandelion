@@ -14,7 +14,7 @@ Dandelion::App.controller do
 
     if @organisation.verify_and_set_atproto_credentials!
       flash[:notice] = t('controllers.organisations_atproto.connected')
-      redirect "/o/#{@organisation.slug}/atproto/connect"
+      redirect "#{@organisation.path}/atproto/connect"
     else
       @organisation.atproto_handle = nil
       @organisation.atproto_app_password = nil
@@ -28,6 +28,6 @@ Dandelion::App.controller do
     organisation_admins_only!
     @organisation.disconnect_atproto!
     flash[:notice] = t('controllers.organisations_atproto.disconnected')
-    redirect "/o/#{@organisation.slug}/atproto/connect"
+    redirect "#{@organisation.path}/atproto/connect"
   end
 end

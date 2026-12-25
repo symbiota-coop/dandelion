@@ -22,7 +22,7 @@ class EventPaymentMethod
         ticket.update_attributes!(gocardless_billing_request_id: billing_request.id)
       end
 
-      return_base = "#{ENV['BASE_URI']}/e/#{event.slug}?billing_request_id=#{billing_request.id}"
+      return_base = "#{event.url}?billing_request_id=#{billing_request.id}"
       billing_request_flow = client.billing_request_flows.create(
         params: {
           redirect_uri: URI::DEFAULT_PARSER.escape("#{return_base}&success=true"),

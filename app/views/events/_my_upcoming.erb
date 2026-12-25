@@ -8,7 +8,7 @@
     <tr>
       <td class="pe-2" style="width: 1px">
 
-        <a href="/e/<%= event.slug %>" class="event-detail calendar-date mt-1 fs-4" data-bs-toggle="tooltip" title="<%= t('.in_time', time: distance_of_time_in_words(event.start_time - Time.now)) %>">
+        <a href="<%= event.path %>" class="event-detail calendar-date mt-1 fs-4" data-bs-toggle="tooltip" title="<%= t('.in_time', time: distance_of_time_in_words(event.start_time - Time.now)) %>">
           <span class="month">
             <span class="month-text">
               <%= I18n.l(event.start_time, format: '%b') %>
@@ -20,8 +20,8 @@
       </td>
       <td>
         <h4 class="mb-2">
-          <a href="/e/<%= event.slug %>"><%= event.name %></a>
-          <div class="d-inline" data-pagelet-url="/e/<%= event.slug %>/star?block_edit=1">
+          <a href="<%= event.path %>"><%= event.name %></a>
+          <div class="d-inline" data-pagelet-url="<%= event.path %>/star?block_edit=1">
             <%= partial :'events/star', locals: { event: event, event_star: event_stars[event.id], block_edit: true } %>
           </div>
         </h4>

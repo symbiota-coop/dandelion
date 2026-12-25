@@ -20,10 +20,10 @@
         <% tickets_count = event.tickets.deleted.complete.count %>
         <% donations_count = event.donations.deleted.complete.count %>
         <%= dropdown_nav [
-            [t('.view_deleted_event'), "/e/#{event.slug}/edit"],
-            ([t('.orders_html', number: orders_count), "/e/#{event.slug}/orders"] if orders_count.positive?),
-            ([t('.tickets_html', number: tickets_count), "/e/#{event.slug}/tickets"] if has_ticket_types || tickets_count.positive?),
-            ([t('.donations_html', number: donations_count), "/e/#{event.slug}/donations"] if donations_count.positive?),
+            [t('.view_deleted_event'), "#{event.path}/edit"],
+            ([t('.orders_html', number: orders_count), "#{event.path}/orders"] if orders_count.positive?),
+            ([t('.tickets_html', number: tickets_count), "#{event.path}/tickets"] if has_ticket_types || tickets_count.positive?),
+            ([t('.donations_html', number: donations_count), "#{event.path}/donations"] if donations_count.positive?),
           ].compact, button_text: %(#{event.name}), container_class: 'btn-group mb-1' %>
       <% else %>
         <% discount_codes_count = event.discount_codes.count %>
@@ -34,38 +34,38 @@
         <% waitships_count = event.waitships.count %>
         <% event_feedbacks_count = event.event_feedbacks.count %>
         <%= dropdown_nav [
-            [t('.view_event'), "/e/#{event.slug}"],
+            [t('.view_event'), event.path],
             [t('.stats'), 'javascript:;', { 'data-stats-sheet' => '#event_stats' }],
-            [t('.edit_event'), "/e/#{event.slug}/edit"],
-            [t('.cancel_or_delete_event'), "/e/#{event.slug}/delete"],
-            [t('.duplicate_event'), "/e/#{event.slug}/duplicate", { 'data-method' => 'post', 'data-confirm' => t('.duplicate_confirm') }],
-            [(discount_codes_count.positive? ? t('.discount_codes_html', number: discount_codes_count) : t('.discount_codes')), "/e/#{event.slug}/discount_codes"],
-            ([t('.orders_html', number: orders_count), "/e/#{event.slug}/orders"] if orders_count.positive?),
-            ([t('.tickets_html', number: tickets_count), "/e/#{event.slug}/tickets"] if has_ticket_types || tickets_count.positive?),
-            ([t('.donations_html', number: donations_count), "/e/#{event.slug}/donations"] if donations_count.positive?),
-            [(event_boosts_count.positive? ? t('.boosts_html', number: event_boosts_count) : t('.boosts')), "/e/#{event.slug}/boosts"],
-            ([t('.payments_html', number: event.rpayments.count), "/e/#{event.slug}/rpayments"] if event.organisation.stripe_client_id),
-            ([t('.waitlist_html', number: waitships_count), "/e/#{event.slug}/waitlist"] if waitships_count.positive?),
+            [t('.edit_event'), "#{event.path}/edit"],
+            [t('.cancel_or_delete_event'), "#{event.path}/delete"],
+            [t('.duplicate_event'), "#{event.path}/duplicate", { 'data-method' => 'post', 'data-confirm' => t('.duplicate_confirm') }],
+            [(discount_codes_count.positive? ? t('.discount_codes_html', number: discount_codes_count) : t('.discount_codes')), "#{event.path}/discount_codes"],
+            ([t('.orders_html', number: orders_count), "#{event.path}/orders"] if orders_count.positive?),
+            ([t('.tickets_html', number: tickets_count), "#{event.path}/tickets"] if has_ticket_types || tickets_count.positive?),
+            ([t('.donations_html', number: donations_count), "#{event.path}/donations"] if donations_count.positive?),
+            [(event_boosts_count.positive? ? t('.boosts_html', number: event_boosts_count) : t('.boosts')), "#{event.path}/boosts"],
+            ([t('.payments_html', number: event.rpayments.count), "#{event.path}/rpayments"] if event.organisation.stripe_client_id),
+            ([t('.waitlist_html', number: waitships_count), "#{event.path}/waitlist"] if waitships_count.positive?),
             (if event.allow_ticket_type_waitlists?
                  ticket_type_waitship_count = TicketTypeWaitship.and(:ticket_type_id.in => event.ticket_type_ids).count
-                 [t('.ticket_type_waitlists_html', number: ticket_type_waitship_count), "/e/#{event.slug}/ticket_type_waitlists"] if ticket_type_waitship_count.positive?
+                 [t('.ticket_type_waitlists_html', number: ticket_type_waitship_count), "#{event.path}/ticket_type_waitlists"] if ticket_type_waitship_count.positive?
              end),
-            ([t('.feedback_html', number: event_feedbacks_count), "/e/#{event.slug}/feedback"] if event_feedbacks_count.positive?),
-            ([t('.ticket_type_photos'), "/e/#{event.slug}/ticket_types"] if has_ticket_types),
-            ([t('.co_host_settings'), "/e/#{event.slug}/cohosts"] if event.cohostships.exists?),
-            ([t('.preview_confirmation_email'), "/e/#{event.slug}/ticket_email"] if has_ticket_types),
-            ([t('.preview_reminder_email'), "/e/#{event.slug}/reminder_email"] if has_ticket_types && !event.evergreen?),
-            ([t('.preview_feedback_request_email'), "/e/#{event.slug}/feedback_request_email"] if has_ticket_types && !event.evergreen?),
-            ([t('.stripe_report'), "/e/#{event.slug}/stripe_report"] if event_revenue_admin? && !event.organisation.stripe_client_id && event.organisation.stripe_connect_json),
-            [t('.audience_stats'), "/e/#{event.slug}/stats"],
-            ([t('.check_in_scanner'), "/e/#{event.slug}/check_in"] if has_ticket_types || tickets_count.positive?),
-            [t('.mailer'), "/e/#{event.slug}/pmails"]
+            ([t('.feedback_html', number: event_feedbacks_count), "#{event.path}/feedback"] if event_feedbacks_count.positive?),
+            ([t('.ticket_type_photos'), "#{event.path}/ticket_types"] if has_ticket_types),
+            ([t('.co_host_settings'), "#{event.path}/cohosts"] if event.cohostships.exists?),
+            ([t('.preview_confirmation_email'), "#{event.path}/ticket_email"] if has_ticket_types),
+            ([t('.preview_reminder_email'), "#{event.path}/reminder_email"] if has_ticket_types && !event.evergreen?),
+            ([t('.preview_feedback_request_email'), "#{event.path}/feedback_request_email"] if has_ticket_types && !event.evergreen?),
+            ([t('.stripe_report'), "#{event.path}/stripe_report"] if event_revenue_admin? && !event.organisation.stripe_client_id && event.organisation.stripe_connect_json),
+            [t('.audience_stats'), "#{event.path}/stats"],
+            ([t('.check_in_scanner'), "#{event.path}/check_in"] if has_ticket_types || tickets_count.positive?),
+            [t('.mailer'), "#{event.path}/pmails"]
           ].compact, button_text: %(#{event.name}), container_class: 'btn-group mb-1' %>
       <% end %>
     <% end %>
   </div>
   <% if defined?(notes) && notes %>
-    <div data-pagelet-url="/e/<%= event.slug %>/notes" class="mb-3">
+    <div data-pagelet-url="<%= event.path %>/notes" class="mb-3">
       <%= partial :'events/notes' %>
     </div>
   <% end %>

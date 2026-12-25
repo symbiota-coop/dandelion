@@ -15,7 +15,7 @@
   <hr>
 
   <%== EmailHelper.render(:_greeting) %>
-  <p><%= t('.starred_html', url: "#{ENV['BASE_URI']}/e/#{event.slug}", event: event.name) %></p>
+  <p><%= t('.starred_html', url: event.url, event: event.name) %></p>
   <p>
     <%= t('.best_wishes') %>
     <br>

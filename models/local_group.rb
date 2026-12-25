@@ -28,7 +28,7 @@ class LocalGroup
 
   # Its URLs are under its organisation's, as its slug is unique only within the organisation
   def path
-    "/o/#{organisation.slug}/lg/#{slug}"
+    "#{organisation.path}/lg/#{slug}"
   end
 
   with_options class_name: 'Account', through: :local_groupships do

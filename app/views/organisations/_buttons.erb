@@ -1,6 +1,6 @@
 <% organisationship = @organisation.organisationships.find_by(account: current_account) %>
 
-<div class="d-inline-block mb-1" data-pagelet-url="/o/<%= @organisation.slug %>/organisationship?membership_toggle=1">
+<div class="d-inline-block mb-1" data-pagelet-url="<%= @organisation.path %>/organisationship?membership_toggle=1">
   <%= partial :'organisations/organisationship', locals: { organisation: @organisation, membership_toggle: true } %>
 </div>
 <% if current_account && organisationship %>
@@ -18,7 +18,7 @@
           <i class="bi bi-credit-card"></i>
           <%= organisationship.stripe_account_name ? t('.connected_to_account', name: organisationship.stripe_account_name, id: organisationship.stripe_user_id) : t('.connected_to_stripe', id: organisationship.stripe_user_id) %>
         </div>
-        <a class="btn btn-danger btn-sm" data-method="post" href="/o/<%= @organisation.slug %>/stripe_disconnect"><%= t('.disconnect') %></a>
+        <a class="btn btn-danger btn-sm" data-method="post" href="<%= @organisation.path %>/stripe_disconnect"><%= t('.disconnect') %></a>
       </div>
     </div>
   <% elsif current_account %>

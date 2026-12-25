@@ -1,4 +1,4 @@
-<p><a href="/e/<%= @order.event.slug %>/orders"><%= t('.return_to_event_html') %></a></p>
+<p><a href="<%= @order.event.path %>/orders"><%= t('.return_to_event_html') %></a></p>
 
 <%# The buyer may have deleted their account %>
 <h2><%= @order.account ? t('.transfer_order_of', name: @order.account.name) : t('.transfer_this_order') %></h2>

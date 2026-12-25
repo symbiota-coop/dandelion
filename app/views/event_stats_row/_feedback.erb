@@ -1,6 +1,6 @@
 <td>
   <% if (feedback_count = event.feedback_count) > 0 %>
-    <a href="/e/<%= event.slug %>/feedback"><%= t('.responses', count: feedback_count) %></a>
+    <a href="<%= event.path %>/feedback"><%= t('.responses', count: feedback_count) %></a>
     <% if (attendees_count = event.attendees_count) > 0 %>
       (<%= "#{(100 * (feedback_count.to_f / attendees_count)).round}%" %>)
     <% end %>

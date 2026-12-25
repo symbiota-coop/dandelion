@@ -41,8 +41,8 @@ Dandelion::App.controller do
     session = Stripe::Checkout::Session.create({
                                                  customer_email: current_account.email,
                                                  locale: Translation.stripe_checkout_locale,
-                                                 success_url: "#{ENV['BASE_URI']}/e/#{@event.slug}/boosts?thanks=1",
-                                                 cancel_url: "#{ENV['BASE_URI']}/e/#{@event.slug}/boosts?cancelled=1",
+                                                 success_url: "#{@event.url}/boosts?thanks=1",
+                                                 cancel_url: "#{@event.url}/boosts?cancelled=1",
                                                  line_items: [{
                                                    name: t('controllers.event_boosts.line_item_name', name: @event.name),
                                                    description: t('controllers.event_boosts.line_item_description', hours: @event_boost.hours, amount: Money.new((@event_boost.hourly_amount * 100).round, @event_boost.currency).format(no_cents_if_whole: true), start_time: @event_boost.start_time),

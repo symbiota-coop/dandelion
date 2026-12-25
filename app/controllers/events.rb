@@ -85,7 +85,7 @@ Dandelion::App.controller do
     end
 
     if @event.organisation.contribution_reminder && !params[:contribution_skipped]
-      redirect "/o/#{@event.organisation.slug}/contribute?return_to=#{CGI.escape(request.fullpath)}"
+      redirect "#{@event.organisation.path}/contribute?return_to=#{CGI.escape(request.fullpath)}"
     else
       @event.location = 'Online'
       @event.feedback_questions = 'Comments/suggestions'
@@ -122,7 +122,7 @@ Dandelion::App.controller do
     @event.locked = true if public_submission || (!@event.organisation.payment_method? && @event.paid_tickets?)
     if @event.save
       @event.send_public_submission_notification if public_submission
-      redirect "/e/#{@event.slug}?created=1"
+      redirect "#{@event.path}?created=1"
     else
       flash.now[:error] = t('controllers.events.error_saving')
       erb :'events_build/build'
@@ -160,12 +160,12 @@ Dandelion::App.controller do
 
   # Event URLs named events by id before they used slugs: /events/:id/... is now /e/:slug/...
   get '/events/:id', provides: %i[html ics json] do
-    redirect_to_slug_url(Event.without_heavy_fields, '/events') { |event| "/e/#{event.slug}" }
+    redirect_to_slug_url(Event.without_heavy_fields, '/events') { |event| event.path }
   end
 
   %i[get post].each do |verb|
     send(verb, '/events/:id/*') do
-      redirect_to_slug_url(Event.unscoped, '/events') { |event| "/e/#{event.slug}" }
+      redirect_to_slug_url(Event.unscoped, '/events') { |event| event.path }
     end
   end
 
@@ -180,16 +180,16 @@ Dandelion::App.controller do
       @title = @event.name
       @organisation = @event.organisation
       # As for a live event, below: a locked event is only for its admins, cancelled or not
-      kick!(redirect_url: ("/o/#{@organisation.slug}/events" if @organisation)) if @event.locked? && !event_admin?
+      kick!(redirect_url: ("#{@organisation.path}/events" if @organisation)) if @event.locked? && !event_admin?
       halt 410, erb(:'events/cancelled')
     end
-    redirect request.url.sub("/e/#{params[:slug]}", "/e/#{@event.slug}") unless @event.slug == params[:slug]
+    redirect request.url.sub("/e/#{params[:slug]}", @event.path) unless @event.slug == params[:slug]
 
     redirect @event.purchase_url if @event.minimal_only? && @event.purchase_url
 
     kick! unless @event.organisation
-    kick!(redirect_url: "/o/#{@event.organisation.slug}/events") if @event.locked? && !event_admin?
-    session[:return_to] = "/e/#{@event.slug}" unless current_account
+    kick!(redirect_url: "#{@event.organisation.path}/events") if @event.locked? && !event_admin?
+    session[:return_to] = @event.path unless current_account
     halt 200 if request.head?
 
     if params[:order_id]
@@ -287,10 +287,10 @@ Dandelion::App.controller do
     validate_recaptcha
 
     WaitlistJoiner.new(event: @event, name: params[:waitship][:name], email: params[:waitship][:email], signed_in_account: current_account).call
-    redirect "/e/#{@event.slug}?added_to_waitlist=true"
+    redirect "#{@event.path}?added_to_waitlist=true"
   rescue WaitlistJoiner::Error => e
     flash[:error] = e.message
-    redirect "/e/#{@event.slug}"
+    redirect @event.path
   end
 
   # Email notifications for the discussion, before anyone has written in it: makes its post to subscribe to
@@ -312,13 +312,13 @@ Dandelion::App.controller do
       event = event_from_params
       @event = event unless event.locked? && !event_admin?(event)
       if @event
-        confirm_by_post!(t('controllers.events.unsubscribe_discussion_question', name: @event.name), button: t('controllers.events.unsubscribe_button'), cancel_path: "/e/#{@event.slug}", nav: @event)
+        confirm_by_post!(t('controllers.events.unsubscribe_discussion_question', name: @event.name), button: t('controllers.events.unsubscribe_button'), cancel_path: @event.path, nav: @event)
       else
         confirm_by_post!(t('controllers.events.unsubscribe_this_discussion_question'), button: t('controllers.events.unsubscribe_button'))
       end
       event.discussion_post&.subscriptions&.and(account: current_account)&.destroy_all
       flash[:notice] = @event ? t('controllers.events.unsubscribed_from_discussion_of', name: @event.name) : t('controllers.events.unsubscribed_from_discussion')
-      redirect @event ? "/e/#{@event.slug}" : '/'
+      redirect @event ? @event.path : '/'
     end
   end
 

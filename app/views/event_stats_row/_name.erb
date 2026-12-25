@@ -1,8 +1,8 @@
 <td>
   <% if event.deleted? %>
-    <a href="/e/<%= event.slug %>/edit"><%= event.name %></a>
+    <a href="<%= event.path %>/edit"><%= event.name %></a>
   <% else %>
-    <a href="<%= "/e/#{event.slug}#{if organisation && organisation != event.organisation; "?cohost=#{organisation.slug}"; end }" %>"><%= event.name %></a>
+    <a href="<%= "#{event.path}#{if organisation && organisation != event.organisation; "?cohost=#{organisation.slug}"; end }" %>"><%= event.name %></a>
   <% end %>
   <% if event.locked? %>
     <span class="badge text-bg-warning"><%= t('.locked') %></span>

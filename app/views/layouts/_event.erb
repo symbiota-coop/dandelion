@@ -1,7 +1,7 @@
  <% if params[:cohost] %>
-  <link rel="canonical" href="<%= ENV['BASE_URI'] %>/e/<%= @event.slug %>?cohost=<%= params[:cohost] %>">
+  <link rel="canonical" href="<%= @event.url %>?cohost=<%= params[:cohost] %>">
 <% else %>
-  <link rel="canonical" href="<%= ENV['BASE_URI'] %>/e/<%= @event.slug %>">
+  <link rel="canonical" href="<%= @event.url %>">
 <% end %>
 <% if @event.persisted? && @event.errors.empty? && !@event.evergreen? %>
   <script type="application/ld+json">
@@ -36,7 +36,7 @@
       offers: (@event.ticket_types.map { |ticket_type|
         {
           "@type": "Offer",
-          url: "#{ENV['BASE_URI']}/e/#{@event.slug}",
+          url: @event.url,
           price: (ticket_type.price || ticket_type.range_min),
           priceCurrency: @event.currency,
           availability: ticket_type.number_of_tickets_available_in_single_purchase > 0 ? "https://schema.org/InStock" : "https://schema.org/SoldOut",
