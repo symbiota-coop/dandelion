@@ -27,8 +27,8 @@
       </td>
       <td><%= rpayment.created_at %><% if rpayment.account %> <%= t('.by_html', link: link_to(rpayment.account.name, "/u/#{rpayment.account.username}")) %><% end %></td>
       <td>
-        <a href="/e/<%= @event.slug %>/rpayments/<%= rpayment.id %>/edit" class="btn btn-primary" data-open-in-modal><i class="bi bi-pencil-fill"></i></a>
-        <a data-method="post" href="/e/<%= @event.slug %>/rpayments/<%= rpayment.id %>/destroy" class="btn btn-danger"><i class="bi bi-x-lg"></i></a>
+        <a href="<%= @event.path %>/rpayments/<%= rpayment.id %>/edit" class="btn btn-primary" data-open-in-modal><i class="bi bi-pencil-fill"></i></a>
+        <a data-method="post" href="<%= @event.path %>/rpayments/<%= rpayment.id %>/destroy" class="btn btn-danger"><i class="bi bi-x-lg"></i></a>
       </td>
     </tr>
     <% } %>

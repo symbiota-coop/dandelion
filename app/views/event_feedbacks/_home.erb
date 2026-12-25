@@ -48,7 +48,7 @@
             <%= partial :'accounts/square', locals: { account: account, size: :'2xl', cors: true } %>
           </div>
           <div class="col">
-            <a class="home-feedback readable" href="/e/<%= event_feedback.event.slug %>">
+            <a class="home-feedback readable" href="<%= event_feedback.event.path %>">
               <%== quote %>
             </a>
 

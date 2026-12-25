@@ -31,7 +31,7 @@
 
         <p class="lead">
           <% suggested = t('.suggested_amount', amount: m(r, currency)) %>
-          <% suggested = link_to(suggested, "/o/#{organisation.slug}/contribute") unless request.path.split('/').last == 'contribute' %>
+          <% suggested = link_to(suggested, "#{organisation.path}/contribute") unless request.path.split('/').last == 'contribute' %>
           <% if balance <= 0 %>
             <%= t('.listed_html', name: organisation.name, count: c, paid: m(p, currency), suggested: suggested) %>
           <% else %>
@@ -64,13 +64,13 @@
         <p class="mb-0">
           <% if organisation.stripe_customer_id %>
             <% if organisation.card_last4 %>
-              <%= t('.auto_topup_card_html', last4: organisation.card_last4, url: "/o/#{organisation.slug}/clear_stripe_customer_id") %>
+              <%= t('.auto_topup_card_html', last4: organisation.card_last4, url: "#{organisation.path}/clear_stripe_customer_id") %>
             <% else %>
-              <%= t('.auto_topup_html', url: "/o/#{organisation.slug}/clear_stripe_customer_id") %>
+              <%= t('.auto_topup_html', url: "#{organisation.path}/clear_stripe_customer_id") %>
             <% end %>
           <% else %>
             <a href="javascript:;" onclick="
-               $.post(<%= "/o/#{organisation.slug}/stripe_setup".to_json %>, $(this).serializeObject(), function (data) {
+               $.post(<%= "#{organisation.path}/stripe_setup".to_json %>, $(this).serializeObject(), function (data) {
                   const stripe = Stripe(<%= ENV['STRIPE_PK'].to_json %>)
                   stripe.redirectToCheckout({sessionId: data['session_id']})
                 })
@@ -92,7 +92,7 @@
 
             $('#pay-form').on('submit', function () {
               $('#pay-form button[data-payment-method-clicked] i').show()
-              $.post(<%== "/o/#{organisation.slug}/pay".to_json %>, $(this).serializeObject(), function (data) {
+              $.post(<%== "#{organisation.path}/pay".to_json %>, $(this).serializeObject(), function (data) {
                 if (data['session_id']) {
                   const stripe = Stripe(<%== ENV['STRIPE_PK'].to_json %>)
                   stripe.redirectToCheckout({sessionId: data['session_id']})

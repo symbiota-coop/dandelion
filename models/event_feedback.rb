@@ -142,7 +142,7 @@ class EventFeedback
   def clear_event_feedback_report_stash
     return unless event
 
-    Stash.and(:key.in => Translation::LOCALES.keys.map { |locale| Fragment.localized_key("/e/#{event.slug}/feedback_report", locale) }).destroy_all
+    Stash.and(:key.in => Translation::LOCALES.keys.map { |locale| Fragment.localized_key("#{event.path}/feedback_report", locale) }).destroy_all
   end
 
   def generate_public_answers

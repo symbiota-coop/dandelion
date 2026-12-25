@@ -4,7 +4,7 @@
     <h3 class="card-header text-bg-primary"><%= @event.select_tickets_title || t('.select_tickets') %></h3>
     <div class="card-body">
       <p class="lead mb-0">
-        <% organisation_link = link_to(@event.organisation.name, "/o/#{@event.organisation.slug}") %>
+        <% organisation_link = link_to(@event.organisation.name, @event.organisation.path) %>
         <% if current_account %>
           <%= t('.monthly_donors_html', link: organisation_link) %>
         <% else %>

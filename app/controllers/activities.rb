@@ -127,7 +127,7 @@ Dandelion::App.controller do
     @activity = activity_from_params
     activity_admins_only!
     @activity.destroy
-    redirect "/o/#{@activity.organisation.slug}/activities"
+    redirect "#{@activity.organisation.path}/activities"
   end
 
   # Unlike a local group's, this doesn't make someone who doesn't follow the activity a follower

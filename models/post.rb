@@ -56,7 +56,7 @@ class Post
       "#{ENV['BASE_URI']}/g/#{mapplication.gathering.slug}/mapplications/#{mapplication.id}#post-#{id}"
     when Event
       event = commentable
-      "#{ENV['BASE_URI']}/e/#{event.slug}"
+      event.url
     when ActivityApplication
       activity_application = commentable
       "#{ENV['BASE_URI']}#{activity_application.activity.path}/activity_applications/#{activity_application.id}"

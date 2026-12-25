@@ -4,7 +4,7 @@
   <%= t('.about') %>
 </p>
 
-<div data-with-placeholder data-pagelet-url="/e/<%= @event.slug %>/stripe_report">
+<div data-with-placeholder data-pagelet-url="<%= @event.path %>/stripe_report">
   <%# The totals, then a few charges %>
   <%= partial :table_placeholder, locals: { columns: [5, 6, 6, 6, 6, 6], rows: 1 } %>
   <h2 class="mt-4"><%= t('.charges') %></h2>

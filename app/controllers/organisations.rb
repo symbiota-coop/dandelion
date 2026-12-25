@@ -27,7 +27,7 @@ Dandelion::App.controller do
   # Organisation URLs that named organisations by id: /organisations/:id/... is now /o/:slug/...
   %i[get post].each do |verb|
     send(verb, '/organisations/:id/*') do
-      redirect_to_slug_url(Organisation, '/organisations') { |organisation| "/o/#{organisation.slug}" }
+      redirect_to_slug_url(Organisation, '/organisations') { |organisation| organisation.path }
     end
   end
 
@@ -130,7 +130,7 @@ Dandelion::App.controller do
     @organisation.collect_phone = true
     if @organisation.save
       session.delete(:organisation_referrer_id)
-      redirect "/o/#{@organisation.slug}/edit?created=1"
+      redirect "#{@organisation.path}/edit?created=1"
     else
       flash.now[:error] = t('controllers.organisations.save_error')
       erb :'organisations/build'
@@ -159,7 +159,7 @@ Dandelion::App.controller do
     if request.xhr?
       partial :'organisations/organisationship', locals: { organisation: @organisation, membership_toggle: params[:membership_toggle], create_event: params[:create_event], btn_class: params[:btn_class] }
     else
-      redirect "/o/#{@organisation.slug}"
+      redirect @organisation.path
     end
   end
 
@@ -177,7 +177,7 @@ Dandelion::App.controller do
       organisationship = current_account.organisationships.find_by(organisation: @organisation) || current_account.organisationships.create(organisation: @organisation)
       organisationship.set_unsubscribed!(false)
     end
-    request.xhr? ? 200 : redirect("/o/#{@organisation.slug}")
+    request.xhr? ? 200 : redirect(@organisation.path)
   end
 
   %w[get post].each do |verb|
@@ -185,12 +185,12 @@ Dandelion::App.controller do
       @organisation = organisation_from_params
       @account = current_account || Account.from_organisation_unsubscribe_token(@organisation, params[:token]) || sign_in_required!
       confirm_by_post!(t('controllers.organisations.unsubscribe_confirm', email: @account.email, organisation: @organisation.name),
-                       button: t('controllers.organisations.unsubscribe_button'), cancel_path: "/o/#{@organisation.slug}", hidden: { token: params[:token] }.compact, nav: @organisation)
+                       button: t('controllers.organisations.unsubscribe_button'), cancel_path: @organisation.path, hidden: { token: params[:token] }.compact, nav: @organisation)
       @organisationship = @account.organisationships.find_by(organisation: @organisation) || @account.organisationships.create(organisation: @organisation)
       @organisationship.set_unsubscribed!(true)
       flash[:notice] = t('controllers.organisations.unsubscribed', email: @account.email, organisation: @organisation.name)
       # Someone here by the token alone isn't signed in, so has no subscriptions page
-      redirect current_account ? '/accounts/subscriptions' : "/o/#{@organisation.slug}"
+      redirect current_account ? '/accounts/subscriptions' : @organisation.path
     end
   end
 
@@ -223,7 +223,7 @@ Dandelion::App.controller do
     if request.xhr? || params[:minimal]
       partial :'event_feedbacks/event_feedbacks', locals: { event_feedbacks: @organisation.public_event_feedbacks }, layout: (params[:minimal] ? 'minimal' : false)
     else
-      redirect "/o/#{@organisation.slug}"
+      redirect @organisation.path
     end
   end
 end

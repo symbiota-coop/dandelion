@@ -16,7 +16,7 @@
       <span class="float-end badge text-bg-<%= mapplication.label %>"><%= Mapplication.status_name(mapplication.status) %></span>
     <% end %>
     <% if full_view && notification.type.to_sym == :left_feedback && (event_feedback = notification.notifiable).event %>
-      <a href="/e/<%= event_feedback.event.slug %>" class="float-md-end">
+      <a href="<%= event_feedback.event.path %>" class="float-md-end">
         <br class="d-md-none">
         <% if event_feedback.rating %>
           <% event_feedback.rating.times do %><i class="bi bi-star-fill"></i><% end %>

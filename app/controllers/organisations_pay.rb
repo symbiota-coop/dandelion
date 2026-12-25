@@ -25,7 +25,7 @@ Dandelion::App.controller do
                                                  customer_creation: 'always',
                                                  client_reference_id: @organisation.id.to_s,
                                                  locale: Translation.stripe_checkout_locale,
-                                                 success_url: "#{ENV['BASE_URI']}/o/#{@organisation.slug}/stripe_setup_complete?session_id={CHECKOUT_SESSION_ID}",
+                                                 success_url: "#{@organisation.url}/stripe_setup_complete?session_id={CHECKOUT_SESSION_ID}",
                                                  cancel_url: "#{ENV['BASE_URI']}/events/new?organisation_id=#{@organisation.id}"
                                                }, StripeOpts.call)
 
@@ -53,7 +53,7 @@ Dandelion::App.controller do
       ErrorReporting.capture_exception(e, context: { payment_method_id: payment_method&.id })
     end
 
-    redirect "/o/#{@organisation.slug}/contribute"
+    redirect "#{@organisation.path}/contribute"
   end
 
   post '/o/:slug/clear_stripe_customer_id' do
@@ -61,7 +61,7 @@ Dandelion::App.controller do
     organisation_admins_only!
 
     @organisation.set(stripe_customer_id: nil)
-    redirect "/o/#{@organisation.slug}/contribute"
+    redirect "#{@organisation.path}/contribute"
   end
 
   post '/o/:slug/pay', provides: :json do

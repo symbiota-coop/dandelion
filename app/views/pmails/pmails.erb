@@ -6,7 +6,7 @@
     <% recent_pmail = @_organisation.pmails.and(:mailable_type.ne => 'Event', :requested_send_at.gte => 1.month.ago).first %>
     <% if recent_pmail&.sent_at %>
       <%= t('.free_gift', limit: ENV['MAILGUN_FREE_SUBSCRIBER_LIMIT'].to_i) %>
-      <a href="/o/<%= @_organisation.slug %>/edit#tab-mailgun"><%= t('.link_mailgun') %></a>
+      <a href="<%= @_organisation.path %>/edit#tab-mailgun"><%= t('.link_mailgun') %></a>
     <% elsif recent_pmail %>
       <%= t('.being_sent') %>
     <% end %>

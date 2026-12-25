@@ -9,7 +9,7 @@
         event_sessions: @event.event_sessions.order('start_time asc'),
         add_and_remove: event_admin?,
         new_object: EventSession.new,
-        new_url: "/e/#{@event.slug}/event_sessions/new",
-        destroy_url: "/e/#{@event.slug}/event_sessions/destroy"
+        new_url: "#{@event.path}/event_sessions/new",
+        destroy_url: "#{@event.path}/event_sessions/destroy"
       } %>
 </div>

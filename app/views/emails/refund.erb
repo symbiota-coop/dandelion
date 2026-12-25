@@ -1,10 +1,10 @@
 <div class="main">
   <%== EmailHelper.render(:_greeting) %>
   <p>
-    <%= t('.issued_html', amount: amount, url: "#{ENV['BASE_URI']}/e/#{event.slug}", event: event.name, provider: provider) %>
+    <%= t('.issued_html', amount: amount, url: event.url, event: event.name, provider: provider) %>
   </p>
   <p class="action">
-    <a href="<%= ENV['BASE_URI'] %>/e/<%= event.slug %>"><%= t('.view_event') %></a>
+    <a href="<%= event.url %>"><%= t('.view_event') %></a>
   </p>
 </div>
 <div class="footer">

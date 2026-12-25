@@ -114,7 +114,7 @@ module EventAtproto
     # Primary event URI
     uris << {
       '$type' => 'community.lexicon.calendar.event#uri',
-      'uri' => "#{ENV['BASE_URI']}/e/#{slug}",
+      'uri' => url,
       'name' => name
     }
 

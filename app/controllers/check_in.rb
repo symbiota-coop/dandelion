@@ -2,7 +2,7 @@ Dandelion::App.controller do
   before do
     @event = event_from_params
     @check_in_secret = OpenSSL::HMAC.hexdigest('SHA256', ENV['CHECK_IN_SECRET'], "check_in:#{@event.id}")[0, 32]
-    @check_in_url = "#{ENV['BASE_URI']}/e/#{@event.slug}/check_in?secret=#{@check_in_secret}"
+    @check_in_url = "#{@event.url}/check_in?secret=#{@check_in_secret}"
     unless event_admin?
       provided = params[:secret] || session[:"check_in_secret_#{@event.id}"]
       if provided

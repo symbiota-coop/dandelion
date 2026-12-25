@@ -3,7 +3,7 @@
 
   <p>
     <% ticket_type_waitlist = defined?(ticket_type) && ticket_type %>
-    <% event_url = "#{ENV['BASE_URI']}/e/#{event.slug}?link_token=%recipient.token%" %>
+    <% event_url = "#{event.url}?link_token=%recipient.token%" %>
     <% if ticket_type_waitlist %>
       <%= t('.previously_ticket_type_html', ticket_type: ticket_type.name, url: event_url, event: event.name) %>
     <% else %>

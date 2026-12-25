@@ -29,7 +29,7 @@
         <%= account.abbrname %>
       <% end %>
       <% if event_feedback.event %>
-        <span class="text-body-secondary"><%= t('.on_event') %></span> <a <% if params[:minimal] %> target="_blank"<% end %> href="/e/<%= event_feedback.event.slug %>"><%= event_feedback.event.name %></a>
+        <span class="text-body-secondary"><%= t('.on_event') %></span> <a <% if params[:minimal] %> target="_blank"<% end %> href="<%= event_feedback.event.path %>"><%= event_feedback.event.name %></a>
       <% end %>
     </div>
     <% if answers.any? && event_feedback.response && event_feedback.respondable? %>

@@ -32,13 +32,13 @@ Dandelion::App.controller do
     if @discount_code.save
       flash[:notice] = t('controllers.discount_codes.saved')
       if @organisation
-        redirect "/o/#{@organisation.slug}/discount_codes"
+        redirect "#{@organisation.path}/discount_codes"
       elsif @activity
         redirect "#{@activity.path}/discount_codes"
       elsif @local_group
         redirect "#{@local_group.path}/discount_codes"
       elsif @event
-        redirect "/e/#{@event.slug}/discount_codes"
+        redirect "#{@event.path}/discount_codes"
       end
     else
       erb :'discount_codes/build'
@@ -55,13 +55,13 @@ Dandelion::App.controller do
     if @discount_code.update_attributes(mass_assigning(params[:discount_code], DiscountCode))
       flash[:notice] = t('controllers.discount_codes.saved')
       if @organisation
-        redirect "/o/#{@organisation.slug}/discount_codes"
+        redirect "#{@organisation.path}/discount_codes"
       elsif @activity
         redirect "#{@activity.path}/discount_codes"
       elsif @local_group
         redirect "#{@local_group.path}/discount_codes"
       elsif @event
-        redirect "/e/#{@event.slug}/discount_codes"
+        redirect "#{@event.path}/discount_codes"
       end
     else
       erb :'discount_codes/build'
@@ -72,13 +72,13 @@ Dandelion::App.controller do
     @discount_code = @discount_codes.find(params[:discount_code_id]) || not_found
     @discount_code.destroy
     if @organisation
-      redirect "/o/#{@organisation.slug}/discount_codes"
+      redirect "#{@organisation.path}/discount_codes"
     elsif @activity
       redirect "#{@activity.path}/discount_codes"
     elsif @local_group
       redirect "#{@local_group.path}/discount_codes"
     elsif @event
-      redirect "/e/#{@event.slug}/discount_codes"
+      redirect "#{@event.path}/discount_codes"
     end
   end
 end

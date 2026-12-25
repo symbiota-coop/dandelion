@@ -9,9 +9,9 @@
   </p>
   <p>
     <% if defined?(ticket_type) && ticket_type %>
-      <%= t('.view_waitlist_html', url: "#{ENV['BASE_URI']}/e/#{event.slug}/ticket_type_waitlists?link_token=%recipient.token%") %>
+      <%= t('.view_waitlist_html', url: "#{event.url}/ticket_type_waitlists?link_token=%recipient.token%") %>
     <% else %>
-      <%= t('.view_waitlist_html', url: "#{ENV['BASE_URI']}/e/#{event.slug}/waitlist?link_token=%recipient.token%") %>
+      <%= t('.view_waitlist_html', url: "#{event.url}/waitlist?link_token=%recipient.token%") %>
     <% end %>
   </p>
 </div>

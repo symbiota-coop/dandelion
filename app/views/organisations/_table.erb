@@ -19,7 +19,7 @@
     <tr>
       <td><%= t('.admins') %></td>
       <td>
-        <div data-pagelet-url="/o/<%= @organisation.slug %>/organisationships/admins">
+        <div data-pagelet-url="<%= @organisation.path %>/organisationships/admins">
           <%= partial :'organisations/admins_box' %>
         </div>
       </td>

@@ -60,7 +60,7 @@ Dandelion::App.helpers do
   end
 
   def organisation_admins_only!
-    kick!(redirect_url: "/o/#{@organisation.slug}") unless organisation_admin?
+    kick!(redirect_url: @organisation.path) unless organisation_admin?
   end
 
   def organisation_admins_or_event_managers?(organisation = nil, account = current_account)
@@ -72,7 +72,7 @@ Dandelion::App.helpers do
 
   def organisation_admins_or_event_managers_only!
     allowed = organisation_admins_or_event_managers?
-    kick!(redirect_url: "/o/#{@organisation.slug}") unless allowed
+    kick!(redirect_url: @organisation.path) unless allowed
   end
 
   def can_create_events_for_organisation?(organisation = nil, account = current_account)
@@ -95,7 +95,7 @@ Dandelion::App.helpers do
 
   # A locked activity is visible to its admins only: its page, and the feedback on its events
   def locked_activity_admins_only!
-    kick!(redirect_url: "/o/#{@activity.organisation.slug}") if @activity.locked? && !activity_admin?
+    kick!(redirect_url: @activity.organisation.path) if @activity.locked? && !activity_admin?
   end
 
   def local_group_admin?(local_group = nil, account = current_account)
@@ -123,13 +123,13 @@ Dandelion::App.helpers do
   end
 
   def event_admins_only!
-    kick!(redirect_url: "/e/#{@event.slug}") unless event_admin?
+    kick!(redirect_url: @event.path) unless event_admin?
   end
 
   # A locked event is visible to its admins only: its page (which checks this itself), its sessions' calendar files and
   # its waitlists
   def locked_event_admins_only!
-    kick!(redirect_url: ("/o/#{@event.organisation.slug}/events" if @event.organisation)) if @event.locked? && !event_admin?
+    kick!(redirect_url: ("#{@event.organisation.path}/events" if @event.organisation)) if @event.locked? && !event_admin?
   end
 
   def can_delete_event?(event = nil, account = current_account)
@@ -147,7 +147,7 @@ Dandelion::App.helpers do
   end
 
   def can_delete_event_only!
-    kick!(redirect_url: "/e/#{@event.slug}") unless can_delete_event?
+    kick!(redirect_url: @event.path) unless can_delete_event?
   end
 
   # Admins and event managers of an event's organisation are revenue admins of it, so that's checked first, once per
@@ -217,11 +217,11 @@ Dandelion::App.helpers do
   end
 
   def event_revenue_admins_only!
-    kick!(redirect_url: "/e/#{@event.slug}") unless event_revenue_admin?
+    kick!(redirect_url: @event.path) unless event_revenue_admin?
   end
 
   def event_admins_or_revenue_admins_only!
-    kick!(redirect_url: "/e/#{@event.slug}") unless event_admin? || event_revenue_admin?
+    kick!(redirect_url: @event.path) unless event_admin? || event_revenue_admin?
   end
 
   def event_email_viewer?(event = nil, account = current_account)

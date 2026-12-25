@@ -25,7 +25,7 @@
 
         <%# Not on a cancelled event's page: its forms post to routes a deleted event no longer answers %>
         <% if !@event.deleted_at && (@event.event_sessions.exists? || (@event.start_time.to_date != @event.end_time.to_date)) %>
-          <div data-pagelet-url="/e/<%= @event.slug %>/event_sessions">
+          <div data-pagelet-url="<%= @event.path %>/event_sessions">
             <%= partial :'events/sessions_box' %>
           </div>
         <% end %>
@@ -76,8 +76,8 @@
     </td>
     <td>
 
-      <a href="javascript:;" class="copy-link text-body" data-bs-toggle="tooltip" title="<%= t('.click_to_copy') %>" data-url="<%= ENV['BASE_URI'] %>/e/<%= @event.slug %>">
-        <span class="d-none d-md-inline"><%= ENV['BASE_URI'][%r{https?://}] %></span><%= ENV['BASE_URI'].gsub(%r{https?://}, '') %>/e/<%= @event.slug %>
+      <a href="javascript:;" class="copy-link text-body" data-bs-toggle="tooltip" title="<%= t('.click_to_copy') %>" data-url="<%= @event.url %>">
+        <span class="d-none d-md-inline"><%= ENV['BASE_URI'][%r{https?://}] %></span><%= ENV['BASE_URI'].gsub(%r{https?://}, '') %><%= @event.path %>
       </a>
       <script>
         $(function() {

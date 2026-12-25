@@ -171,7 +171,7 @@ Dandelion::App.controller do
     @order.prevent_refund = true
     @order.destroy
     if params[:from_confirm]
-      redirect "/e/#{@order.event.slug}"
+      redirect @order.event.path
     else
       redirect back
     end
@@ -197,7 +197,7 @@ Dandelion::App.controller do
     recipient = { 'email' => current_account.email, 'firstname' => current_account.firstname, 'token' => current_account.link_token_for_email, 'id' => current_account.id.to_s }
     Order.delay.send_rsvp_cancelled_email(@event.id.to_s, [recipient])
     if params[:from_confirm]
-      redirect "/e/#{@event.slug}"
+      redirect @event.path
     else
       redirect back
     end

@@ -10,7 +10,7 @@
   </a>
 <% elsif (event.live? || tc > 0) %>
   <% if show_count %>
-    <a href="/e/<%= event.slug %>/tickets">
+    <a href="<%= event.path %>/tickets">
       <% if defined?(full_width) %>
         <%= t('.tickets', count: tc) %>
       <% else %>
@@ -19,7 +19,7 @@
     </a>
   <% end %>
   <% if bar; w = ((slots_taken/event.capacity.to_f)*100).round %>
-    <a class="d-block text-decoration-none" href="/e/<%= event.slug %>/tickets">
+    <a class="d-block text-decoration-none" href="<%= event.path %>/tickets">
       <%# The small bar has room for places filled alone, with the capacity in its tooltip %>
       <% label = defined?(full_width) ? "#{slots_taken}/#{event.capacity}" : slots_taken %>
       <%= partial :progress_bar, locals: { percent: w, label: label, title: t('.places_filled', taken: slots_taken, capacity: event.capacity) } %>

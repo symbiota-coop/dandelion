@@ -11,11 +11,11 @@
     <i class="bi bi-bluesky"></i>
     <%= t('.connected_as_html', url: @organisation.atproto_profile_url, handle: @organisation.atproto_handle) %>
   </div>
-  <a class="btn btn-secondary btn-sm mb-3" data-method="post" href="/o/<%= @organisation.slug %>/atproto/disconnect"><%= t('.disconnect') %></a>
+  <a class="btn btn-secondary btn-sm mb-3" data-method="post" href="<%= @organisation.path %>/atproto/disconnect"><%= t('.disconnect') %></a>
 <% end %>
 
 <% unless @organisation.atproto_connected? %>
-  <% form_tag "/o/#{@organisation.slug}/atproto/connect", method: 'post' do %>
+  <% form_tag "#{@organisation.path}/atproto/connect", method: 'post' do %>
     <div class="mb-3">
       <label for="atproto_handle"><%= Organisation.human_attribute_name(:atproto_handle) %></label>
       <%= text_field_tag :atproto_handle, value: @organisation.atproto_handle, class: 'form-control', placeholder: t('.handle_placeholder'), required: true %>

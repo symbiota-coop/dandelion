@@ -5,7 +5,7 @@
   <div class="alert alert-<%= warning ? 'warning' : 'primary' %>">
     <% if copy_of %>
       <% original_when = concise_when_details(copy_of) %>
-      <% original = link_to("#{copy_of.name}#{" (#{original_when})" if original_when}", "/e/#{copy_of.slug}/edit") %>
+      <% original = link_to("#{copy_of.name}#{" (#{original_when})" if original_when}", "#{copy_of.path}/edit") %>
       <% if @event.locked? && event_lock_admin? && !@event.locked_error && !payment_method_missing %>
         <%# The usual case: a new copy is locked, so one sentence says what it is and how to unlock it %>
         <p>
@@ -13,7 +13,7 @@
           <% if request.path.include?('/edit') %>
             <%= t('.duplicate_unlock_html', original: original) %>
           <% else %>
-            <%= t('.duplicate_unlock_edit_html', original: original, path: "/e/#{@event.slug}/edit") %>
+            <%= t('.duplicate_unlock_edit_html', original: original, path: "#{@event.path}/edit") %>
           <% end %>
         </p>
         <% warning = false %>
@@ -29,7 +29,7 @@
         <%== EmailHelper.render(:_purchase_error, account: nil, event: @event, provider: @event.locked_error_provider, message: @event.locked_error, help: EventPaymentMethod.dashboard_help_for(@event.locked_error_provider)) %>
         <% if payment_method_missing %>
           <p>
-            <%= t('.add_payment_details_html', path: "/o/#{@event.organisation.slug}/edit#tab-payments") %>
+            <%= t('.add_payment_details_html', path: "#{@event.organisation.path}/edit#tab-payments") %>
           </p>
         <% end %>
       <% else %>
@@ -39,13 +39,13 @@
             <%= t('.locked_admin') %>
           <% end %>
           <% if payment_method_missing %>
-            <%= t('.add_payment_details_html', path: "/o/#{@event.organisation.slug}/edit#tab-payments") %>
+            <%= t('.add_payment_details_html', path: "#{@event.organisation.path}/edit#tab-payments") %>
           <% elsif @event.locked? %>
             <% if event_lock_admin? %>
               <% if request.path.include?('/edit') %>
                 <%= t('.unlock') %>
               <% else %>
-                <%= t('.edit_and_unlock_html', path: "/e/#{@event.slug}/edit") %>
+                <%= t('.edit_and_unlock_html', path: "#{@event.path}/edit") %>
               <% end %>
             <% else %>
               <%= t('.submitted') %>

@@ -8,10 +8,10 @@
   bg_class = if event.end_time && event.end_time.to_date < Time.zone.today - 1; (close_enough ? 'text-bg-primary' : 'text-bg-warning'); end
 %>
 <td data-sort="<%= event_method_in_organisation_currency(event, :stripe_revenue, organisation) %>" <% if bg_class %> class="<%= bg_class %>" <% end %>>
-  <%= (bg_class ? t('.from_charges_highlighted_html', amount: m(stripe_charges_money, event.currency), charges: t('.charges', count: stripe_charges.count), path: "/e/#{event.slug}/stripe_charges") : t('.from_charges_html', amount: m(stripe_charges_money, event.currency), charges: t('.charges', count: stripe_charges.count), path: "/e/#{event.slug}/stripe_charges")) %>
+  <%= (bg_class ? t('.from_charges_highlighted_html', amount: m(stripe_charges_money, event.currency), charges: t('.charges', count: stripe_charges.count), path: "#{event.path}/stripe_charges") : t('.from_charges_html', amount: m(stripe_charges_money, event.currency), charges: t('.charges', count: stripe_charges.count), path: "#{event.path}/stripe_charges")) %>
   <% if stripe_charges_transferred.any? %>
     +
-    <%= (bg_class ? t('.from_charges_highlighted_html', amount: m(stripe_charges_transferred_money, event.currency), charges: t('.transferred_charges', count: stripe_charges_transferred.count), path: "/e/#{event.slug}/stripe_charges") : t('.from_charges_html', amount: m(stripe_charges_transferred_money, event.currency), charges: t('.transferred_charges', count: stripe_charges_transferred.count), path: "/e/#{event.slug}/stripe_charges")) %>
+    <%= (bg_class ? t('.from_charges_highlighted_html', amount: m(stripe_charges_transferred_money, event.currency), charges: t('.transferred_charges', count: stripe_charges_transferred.count), path: "#{event.path}/stripe_charges") : t('.from_charges_html', amount: m(stripe_charges_transferred_money, event.currency), charges: t('.transferred_charges', count: stripe_charges_transferred.count), path: "#{event.path}/stripe_charges")) %>
   <% end %>
   <% if event.stripe_revenue_adjustment && event.stripe_revenue_adjustment != 0 %>
     +

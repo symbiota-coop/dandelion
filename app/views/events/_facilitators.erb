@@ -9,7 +9,7 @@
   <% end %>
 <% end %>
 <% if !@organisation && event.organisation %>
-  <% organisations = []; organisations << %(<a target="_parent" class="#{text_class}" href="/o/#{strip_html(event.organisation.slug)}">#{strip_html(event.organisation.name)}</a>) %>
-  <% event.cohostships.map(&:organisation).compact.each { |organisation| organisations << %(<a target="_parent" class="#{text_class}" href="/o/#{strip_html(organisation.slug)}">#{strip_html(organisation.name)}</a>) } %>
+  <% organisations = []; organisations << %(<a target="_parent" class="#{text_class}" href="#{event.organisation.path}">#{strip_html(event.organisation.name)}</a>) %>
+  <% event.cohostships.map(&:organisation).compact.each { |organisation| organisations << %(<a target="_parent" class="#{text_class}" href="#{organisation.path}">#{strip_html(organisation.name)}</a>) } %>
   <%== organisations.to_sentence(last_word_connector: t('.and')) %>
 <% end %>

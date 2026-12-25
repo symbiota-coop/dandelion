@@ -6,7 +6,7 @@ module PaypalWebhooks
   end
 
   def paypal_webhook_url
-    "#{ENV['BASE_URI']}/o/#{slug}/paypal_webhook"
+    "#{url}/paypal_webhook"
   end
 
   def create_paypal_webhook_if_necessary

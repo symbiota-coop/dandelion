@@ -242,6 +242,10 @@ Dandelion/IpRateLimit:
     - lib/**/*.rb
     - app/**/*.rb
     - config/**/*.rb
+# Tests check what the URLs are, so keep them literal
+Dandelion/HandBuiltPath:
+  Exclude:
+    - test/**/*
 Dandelion/MongoidIndex:
   Include:
     - models/**/*.rb

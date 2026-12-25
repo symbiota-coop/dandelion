@@ -1,7 +1,7 @@
 <%# A payment provider's error on a purchase, quoted, with what to do about it: for the purchase_failed email and the locked alert on the event page (events/_locked.erb), where account is nil, and which needn't say it's on Dandelion %>
 <p>
   <% if account %>
-    <%= t(provider ? 'emails._purchase_error.account_error_from_html' : 'emails._purchase_error.account_error_html', provider: provider, name: account.name, email: account.email, event_url: "#{ENV['BASE_URI']}/e/#{event.slug}", event_name: event.name) %>
+    <%= t(provider ? 'emails._purchase_error.account_error_from_html' : 'emails._purchase_error.account_error_html', provider: provider, name: account.name, email: account.email, event_url: event.url, event_name: event.name) %>
   <% else %>
     <%= t(provider ? 'emails._purchase_error.someone_error_from' : 'emails._purchase_error.someone_error', provider: provider) %>
   <% end %>
@@ -20,7 +20,7 @@
       <%= t('.log_in', provider: provider) %><% if help.is_a?(String) %> <%= help %><% end %>
     <% end %>
     <% if event.locked? %>
-      <%= t('.unlock_html', url: "#{ENV['BASE_URI']}/e/#{event.slug}/edit") %>
+      <%= t('.unlock_html', url: "#{event.url}/edit") %>
     <% end %>
   </p>
 <% end %>

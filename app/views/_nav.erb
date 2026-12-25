@@ -65,7 +65,7 @@
             [t('.create_organisation'), '/o/new'],
             [t('.all_organisations'), '/organisations']
           ] +
-        Organisation.and(:id.in => current_account.organisationships.pluck(:organisation_id) + (@organisation && @organisation.persisted? ? [@organisation.id] : [])).sort_by(&:name).map { |organisation| [organisation.name, "/o/#{organisation.slug}"] }
+        Organisation.and(:id.in => current_account.organisationships.pluck(:organisation_id) + (@organisation && @organisation.persisted? ? [@organisation.id] : [])).sort_by(&:name).map { |organisation| [organisation.name, organisation.path] }
                  ),
                  ul_class: "sub-menu list-unstyled collapse #{'show' if active}",
                  ul_id: 'sidebar-organisations',

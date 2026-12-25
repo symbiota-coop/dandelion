@@ -158,7 +158,7 @@ Dandelion::App.controller do
     @event.refresh_sold_out_cache_and_notify_waitlist
     new_event.refresh_sold_out_cache_and_notify_waitlist
     flash[:notice] = t('controllers.orders_admin.transferred')
-    redirect "/e/#{@event.slug}/orders"
+    redirect "#{@event.path}/orders"
   end
 
   post '/e/:slug/orders/clear_answers' do
@@ -234,7 +234,7 @@ Dandelion::App.controller do
     event_admins_only!
     if @ticket.update_attributes(name: params[:ticket][:name], email: params[:ticket][:email])
       flash[:notice] = t('controllers.orders_admin.ticket_updated')
-      redirect "/e/#{@event.slug}/tickets"
+      redirect "#{@event.path}/tickets"
     else
       flash.now[:error] = t('controllers.orders_admin.ticket_update_error')
       erb :'events/ticket'

@@ -9,7 +9,7 @@
     &middot;
   </span>
   <span class="text-nowrap">
-    <a href="/e/<%= event.slug %>?order_id=<%= order.public_id %>"><%= t('.edit_ticketholders') %></a>
+    <a href="<%= event.path %>?order_id=<%= order.public_id %>"><%= t('.edit_ticketholders') %></a>
     <% if order.value.nil? || order.value.zero? %>
       &middot;
     <% end %>
