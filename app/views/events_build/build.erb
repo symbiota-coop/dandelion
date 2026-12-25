@@ -51,6 +51,10 @@
   <%== events_build_config.to_json %>
 </script>
 <script src="<%= cachebust('/javascripts/events_build.js') %>"></script>
+<script type="application/json" id="build-tabs-config">
+  <%== { nav: '#event-build-nav' }.to_json %>
+</script>
+<script src="<%= cachebust('/javascripts/build_tabs.js') %>"></script>
 
 <%= partial :'events_build/drafts' %>
 

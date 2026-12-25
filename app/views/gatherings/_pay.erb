@@ -23,6 +23,7 @@
 
 <%
   pay_config = {
+    url: "/g/#{@gathering.slug}/pay",
     gatheringSlug: @gathering.slug,
     currency: @gathering.currency,
     currencySymbol: money_symbol(@gathering.currency),
@@ -33,11 +34,11 @@
     networkName: @gathering.chain&.name
   }
 %>
-<script type="application/json" id="gathering-pay-config">
+<script type="application/json" id="pay-form-config">
   <%== pay_config.to_json %>
 </script>
 <% if @gathering.evm_address && @gathering.chain %>
   <script src="<%= cachebust('/javascripts/evm_payment.js') %>"></script>
 <% end %>
 <script src="<%= cachebust('/javascripts/gathering_payment_handlers.js') %>"></script>
-<script src="<%= cachebust('/javascripts/gathering_pay.js') %>"></script>
+<script src="<%= cachebust('/javascripts/pay_form.js') %>"></script>

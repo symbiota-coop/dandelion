@@ -69,45 +69,16 @@
               <%= t('.auto_topup_html', url: "#{organisation.path}/clear_stripe_customer_id") %>
             <% end %>
           <% else %>
-            <a href="javascript:;" onclick="
-               $.post(<%= "#{organisation.path}/stripe_setup".to_json %>, $(this).serializeObject(), function (data) {
-                  const stripe = Stripe(<%= ENV['STRIPE_PK'].to_json %>)
-                  stripe.redirectToCheckout({sessionId: data['session_id']})
-                })
-        "><%= t('.enable_topup') %></a>
+            <a href="javascript:;" id="stripe-setup"><%= t('.enable_topup') %></a>
             <br>
             <%= t('.topup_explanation', amount: m(Money.new(100 * 100, 'GBP'), currency), percent: (organisation.paid_up_fraction_or_default * 100).to_i) %>
           <% end %>
         </p>
 
-        <script>
-          $(function () {
-
-            $('#pay-form button[data-payment-method]').on('click', function () {
-              const method = $(this).attr('data-payment-method')
-              $('input[type=hidden][name=payment_method]').attr('disabled', true)
-                .filter(function () { return this.value === method }).removeAttr('disabled')
-              $(this).attr('data-payment-method-clicked', true)
-            })
-
-            $('#pay-form').on('submit', function () {
-              $('#pay-form button[data-payment-method-clicked] i').show()
-              $.post(<%== "#{organisation.path}/pay".to_json %>, $(this).serializeObject(), function (data) {
-                if (data['session_id']) {
-                  const stripe = Stripe(<%== ENV['STRIPE_PK'].to_json %>)
-                  stripe.redirectToCheckout({sessionId: data['session_id']})
-                }
-              }).fail(function () {
-                $('#pay-form').hide()
-              }).always(function () {
-                $('#pay-form').css('opacity', 1)
-              })
-
-              return false
-
-            })
-          })
+        <script type="application/json" id="pay-form-config">
+          <%== { url: "#{organisation.path}/pay", stripePk: ENV['STRIPE_PK'], stripeSetupUrl: "#{organisation.path}/stripe_setup" }.to_json %>
         </script>
+        <script src="<%= cachebust('/javascripts/pay_form.js') %>"></script>
 
       </div>
     </div>
