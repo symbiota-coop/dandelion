@@ -94,6 +94,28 @@ class OrganisationsCalendarImportUpdatesTest < ActiveSupport::TestCase
     assert_equal 'meetup-1-reissued', event.reload.calendar_import_uid
   end
 
+  test 'an event with an empty UID is matched by its title and start, not to another event with an empty UID' do
+    create_organisation(calendar_import_urls: FEED_URL)
+    feed = ical(vevent(uid: '', dtstart: '20270501T180000Z', summary: 'Picnic'), vevent(uid: '', dtstart: '20270502T180000Z', summary: 'Walk'))
+
+    assert_equal 2, import(@organisation, feed)[:created]
+    assert_equal [nil, nil], @organisation.events.pluck(:calendar_import_uid)
+    assert_equal({ created: 0, updated: 0, skipped: 2, removed: 0 }, import(@organisation, feed).slice(:created, :updated, :skipped, :removed))
+  end
+
+  test 'an imported event cancelled after it has passed is removed as cancelled, rather than skipped as past' do
+    create_organisation(calendar_import_urls: FEED_URL)
+    import(@organisation, ical(meetup))
+    event = @organisation.events.first
+
+    travel_to Time.utc(2027, 5, 10) do
+      result = import(@organisation, ical(meetup(status: 'CANCELLED')))
+
+      assert_equal({ updated: 1, skipped: 0, removed: 0 }, result.slice(:updated, :skipped, :removed))
+    end
+    assert_nil Event.find(event.id)
+  end
+
   # ── Feeds listed twice, or in another order ───────────────────────────────
 
   test 'a feed listed twice, once as webcal, is fetched once and makes one copy of each event' do
