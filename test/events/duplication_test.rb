@@ -63,8 +63,7 @@ class EventDuplicationTest < ActiveSupport::TestCase
 
     duplicate = @event.duplicate!(@account)
 
-    # Saving a new location sets the time zone from its coordinates, which tests can't look up
-    (EventDuplication::DUPLICATED_FIELDS - %w[time_zone]).each do |field|
+    EventDuplication::DUPLICATED_FIELDS.each do |field|
       assert_equal @event.attributes[field], duplicate.attributes[field], field
     end
     original_type = @event.ticket_types.first
@@ -79,6 +78,31 @@ class EventDuplicationTest < ActiveSupport::TestCase
     assert_equal feedback_activity, @event.feedback_activity
     assert_nil duplicate.feedback_activity
     refute_equal @event.slug, duplicate.slug
+  end
+
+  test 'a duplicate keeps the coordinates and time zone of its location, without looking either up again' do
+    create_full_event_hierarchy
+    @event.update!(location: 'Lisbon, Portugal')
+    @event.set(coordinates: [-9.1393, 38.7223], time_zone: 'Europe/Lisbon')
+    @event.reload
+
+    lookups = []
+    geocode = lambda { |query, *|
+      lookups << [:geocode, query]
+      []
+    }
+    look_up_zone = lambda { |*coordinates|
+      lookups << [:time_zone, coordinates]
+      raise Timezone::Error::Google, 'refused'
+    }
+    duplicate = Geocoder.stub(:search, geocode) do
+      Timezone.stub(:lookup, look_up_zone) { @event.duplicate!(@account) }
+    end
+
+    assert_empty lookups
+    assert_equal 'Lisbon, Portugal', duplicate.location
+    assert_equal [-9.1393, 38.7223], duplicate.reload.coordinates
+    assert_equal 'Europe/Lisbon', duplicate.time_zone
   end
 
   # A value unlike the default for each copied setting with none above: true for a boolean, text for a string, so every
