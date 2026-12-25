@@ -3,64 +3,64 @@
 (function() {
   $('#doc-body pre code').each(function() { hljs.highlightElement(this) })
 
-  var $layout = $('#docs-layout')
-  var $inputs = $('.doc-search-input')
-  var $results = $('#doc-search-results')
-  var MIN_TERM_LENGTH = 2
-  var MAX_RESULTS = 30
-  var SNIPPET_RADIUS = 90
-  var indexEl = document.getElementById('doc-search-index')
-  var docIndex = indexEl ? JSON.parse(indexEl.textContent) : []
+  const $layout = $('#docs-layout')
+  const $inputs = $('.doc-search-input')
+  const $results = $('#doc-search-results')
+  const MIN_TERM_LENGTH = 2
+  const MAX_RESULTS = 30
+  const SNIPPET_RADIUS = 90
+  const indexEl = document.getElementById('doc-search-index')
+  const docIndex = indexEl ? JSON.parse(indexEl.textContent) : []
 
   // scrollspy.js is deferred, so it's ready once the DOM is
-  var updateIndex = function() {}
+  let updateIndex = function() {}
   $(function() {
     updateIndex = scrollspy('.doc-link', '#sticky-index .doc-index-headings, #sticky-index')
   })
 
-  var parseTerms = function(query) {
+  const parseTerms = function(query) {
     return query.toLowerCase().split(/\s+/).filter(function(term) { return term.length >= MIN_TERM_LENGTH })
   }
-  var termIndex = function(text, term) {
-    var down = String(text || '').toLowerCase()
-    var i = 0
-    var idx
+  const termIndex = function(text, term) {
+    const down = String(text || '').toLowerCase()
+    let i = 0
+    let idx
     while ((idx = down.indexOf(term, i)) !== -1) {
       if (idx === 0 || !/[a-z0-9]/.test(down.charAt(idx - 1))) return idx
       i = idx + 1
     }
     return -1
   }
-  var snippet = function(text, terms) {
+  const snippet = function(text, terms) {
     if (!text) return ''
-    var indexes = terms.map(function(term) { return termIndex(text, term) }).filter(function(idx) { return idx !== -1 })
+    const indexes = terms.map(function(term) { return termIndex(text, term) }).filter(function(idx) { return idx !== -1 })
     if (!indexes.length) return text.length > SNIPPET_RADIUS * 2 ? text.slice(0, SNIPPET_RADIUS * 2).trim() + '…' : text
-    var idx = Math.min.apply(null, indexes)
-    var startAt = Math.max(idx - SNIPPET_RADIUS, 0)
-    var endAt = Math.min(idx + SNIPPET_RADIUS, text.length)
+    const idx = Math.min.apply(null, indexes)
+    let startAt = Math.max(idx - SNIPPET_RADIUS, 0)
+    let endAt = Math.min(idx + SNIPPET_RADIUS, text.length)
     while (startAt > 0 && startAt < idx && text.charAt(startAt) !== ' ') startAt++
     while (endAt < text.length && endAt > idx && text.charAt(endAt - 1) !== ' ') endAt--
     return (startAt > 0 ? '…' : '') + text.slice(startAt, endAt).trim() + (endAt < text.length ? '…' : '')
   }
-  var escapeHtml = function(text) {
+  const escapeHtml = function(text) {
     return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
   }
-  var highlight = function(text, terms) {
-    var escaped = escapeHtml(text)
+  const highlight = function(text, terms) {
+    const escaped = escapeHtml(text)
     if (!terms.length) return escaped
-    var pattern = terms.map(function(term) {
+    const pattern = terms.map(function(term) {
       return term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
     }).join('|')
     return escaped.replace(new RegExp('(' + pattern + ')', 'gi'), '<mark>$1</mark>')
   }
 
-  var searchDocs = function(terms) {
+  const searchDocs = function(terms) {
     return docIndex.filter(function(section) {
-      var haystack = (section.heading + ' ' + section.text).toLowerCase()
+      const haystack = (section.heading + ' ' + section.text).toLowerCase()
       return terms.every(function(term) { return termIndex(haystack, term) !== -1 })
     }).map(function(section) {
-      var heading = section.heading.toLowerCase()
-      var score = 0
+      const heading = section.heading.toLowerCase()
+      let score = 0
       terms.forEach(function(term) {
         if (termIndex(section.pageName.toLowerCase(), term) !== -1) score += 12
         if (termIndex(heading, term) !== -1) score += 8
@@ -82,12 +82,12 @@
     }).slice(0, MAX_RESULTS)
   }
 
-  var renderResults = function(query, terms, results) {
+  const renderResults = function(query, terms, results) {
     if (!results.length) {
       $results.html('<p class="text-body-secondary mb-0">' + t('docs.no_results_html', { query: escapeHtml(query) }) + '</p>')
       return
     }
-    var html = '<p class="doc-search-count">' + t('docs.result_count_html', { count: results.length, query: escapeHtml(query) }) + '</p><ul class="doc-search-list">'
+    let html = '<p class="doc-search-count">' + t('docs.result_count_html', { count: results.length, query: escapeHtml(query) }) + '</p><ul class="doc-search-list">'
     results.forEach(function(result) {
       html += '<li><a href="' + escapeHtml(result.href) + '" class="doc-search-result">'
       html += '<span class="doc-search-page">' + escapeHtml(result.pageName) + '</span>'
@@ -98,13 +98,13 @@
     $results.html(html + '</ul>')
   }
 
-  var stopSearch = function() {
+  const stopSearch = function() {
     $layout.removeClass('is-searching')
     $results.empty()
     updateIndex()
   }
 
-  var runSearch = function(q, source) {
+  const runSearch = function(q, source) {
     q = (q || '').trim()
     $inputs.each(function() {
       if (this !== source && this.value !== q) this.value = q
@@ -113,10 +113,10 @@
       stopSearch()
       return
     }
-    var terms = parseTerms(q)
+    const terms = parseTerms(q)
     if (terms.length) renderResults(q, terms, searchDocs(terms))
     else $results.html('<p class="text-body-secondary mb-0">' + t('docs.keep_typing') + '</p>')
-    var wasSearching = $layout.hasClass('is-searching')
+    const wasSearching = $layout.hasClass('is-searching')
     $layout.addClass('is-searching')
     if (wasSearching) return
     window.scrollTo(0, 0)
@@ -131,7 +131,7 @@
       $(this).blur()
     } else if (e.key === 'Enter') {
       e.preventDefault()
-      var first = $results.find('.doc-search-result')[0]
+      const first = $results.find('.doc-search-result')[0]
       if (first) first.click()
     }
   })
@@ -145,11 +145,11 @@
     $(this).closest('details').removeAttr('open')
   })
   $(document).on('click', '.doc-search-result', function() {
-    var url = new URL(this.href, location.href)
+    const url = new URL(this.href, location.href)
     if (url.pathname !== location.pathname) return
     $inputs.val('')
     stopSearch()
-    var heading = document.getElementById(decodeURIComponent((url.hash || '').slice(1)))
+    const heading = document.getElementById(decodeURIComponent((url.hash || '').slice(1)))
     if (!heading) return
     requestAnimationFrame(function() {
       heading.scrollIntoView()

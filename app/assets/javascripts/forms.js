@@ -67,22 +67,22 @@ $(function () {
       altFormat: 'Y-m-d'
     })
     $('.datetimepicker').once('flatpickr').each(function () {
-      var opts = {
+      const opts = {
         altInput: true,
         altFormat: 'J F Y, H:i',
         enableTime: true,
         time_24hr: true
       }
-      var minDate = $(this).data('flatpickr-min-date')
-      var maxDate = $(this).data('flatpickr-max-date')
+      const minDate = $(this).data('flatpickr-min-date')
+      const maxDate = $(this).data('flatpickr-max-date')
       if (minDate) opts.minDate = minDate
       if (maxDate) opts.maxDate = maxDate
       $(this).flatpickr(opts)
 
-      var linkedEnd = $(this).data('flatpickr-linked-end')
+      const linkedEnd = $(this).data('flatpickr-linked-end')
       if (linkedEnd) {
         $(this).on('change', function () {
-          var endEl = $(linkedEnd)[0]
+          const endEl = $(linkedEnd)[0]
           if (endEl && endEl._flatpickr) {
             endEl._flatpickr.set('minDate', this._flatpickr.selectedDates[0])
           }

@@ -1273,7 +1273,7 @@ class LintTest < Minitest::Test
       <a href="#" onclick="$(this).addClass('d-none'); return false">x</a>
       <% if x %>
         <script>
-          var url = <%== '/x'.to_json %> + '<%= y %>'
+          const url = <%== '/x'.to_json %> + '<%= y %>'
           fetch(url)
         </script>
       <% end %>

@@ -631,8 +631,8 @@
           <div id="dg-flatpickr-inline" class="mb-3"></div>
           <script>
             $(function () {
-              var today = new Date()
-              var el = document.getElementById('dg-flatpickr-inline')
+              const today = new Date()
+              const el = document.getElementById('dg-flatpickr-inline')
               // appendTo puts the calendar inside el, so it gets el's margin; inline would otherwise put it after el
               flatpickr(el, { inline: true, appendTo: el, mode: 'range', defaultDate: [today, new Date(today.getTime() + 2 * 864e5)] })
             })
@@ -1436,7 +1436,7 @@
       <div id="calendar"></div>
       <script>
         $(function () {
-          var d = function (day, hour) { var t = new Date(); return new Date(t.getFullYear(), t.getMonth(), day, hour) }
+          const d = function (day, hour) { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), day, hour) }
           new FullCalendar.Calendar(document.getElementById('calendar'), calendarOptions({
             initialView: 'dayGridMonth',
             events: [['Ecstatic dance', 4, 19], ['Breathwork', 9, 18], ['Sound bath', 9, 20], ['Community supper', 15, 19], ['Full moon gathering', 21, 20], ['Men\'s circle', 27, 19]].map(function (e) {
@@ -1657,26 +1657,26 @@
     scrollspy('#design-nav a', '#design-nav')
 
     // Custom properties come back as written (e.g. oklch(from ...)), so paint each one to resolve it to hex
-    var ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
-    var probe = $('<span>').hide().appendTo('body')[0]
+    const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
+    const probe = $('<span>').hide().appendTo('body')[0]
     $('[data-css-var]').each(function () {
       probe.style.color = 'var(' + $(this).attr('data-css-var') + ')'
       ctx.clearRect(0, 0, 1, 1)
       ctx.fillStyle = getComputedStyle(probe).color
       ctx.fillRect(0, 0, 1, 1)
-      var d = ctx.getImageData(0, 0, 1, 1).data
-      var hex = '#' + [0, 1, 2].map(function (i) { return d[i].toString(16).padStart(2, '0') }).join('')
+      const d = ctx.getImageData(0, 0, 1, 1).data
+      const hex = '#' + [0, 1, 2].map(function (i) { return d[i].toString(16).padStart(2, '0') }).join('')
       $(this).text(d[3] < 255 ? hex + ' / ' + Math.round(d[3] / 2.55) + '%' : hex)
     })
     $('[data-css-value]').each(function () {
       $(this).text(getComputedStyle(document.documentElement).getPropertyValue($(this).attr('data-css-value')).trim())
     })
     $('[data-spec-row]').has('[data-sample]').each(function () {
-      var px = parseFloat(getComputedStyle($(this).find('[data-sample]')[0]).fontSize)
+      const px = parseFloat(getComputedStyle($(this).find('[data-sample]')[0]).fontSize)
       $(this).find('[data-px]').text(Math.round(px * 10) / 10 + 'px')
     })
     $('[data-space-sample]').each(function () {
-      var px = parseFloat(getComputedStyle(this).height)
+      const px = parseFloat(getComputedStyle(this).height)
       $(this).closest('[data-spec-row]').find('[data-space-px]').text(Math.round(px * 10) / 10 + 'px')
     })
   })

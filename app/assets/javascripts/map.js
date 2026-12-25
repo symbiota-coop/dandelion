@@ -57,10 +57,10 @@ window.DandelionMap = {
   validateBounds: function (bounds) {
     if (!bounds) return null
 
-    var west = parseFloat(bounds.west || bounds[0])
-    var south = parseFloat(bounds.south || bounds[1])
-    var east = parseFloat(bounds.east || bounds[2])
-    var north = parseFloat(bounds.north || bounds[3])
+    const west = parseFloat(bounds.west || bounds[0])
+    const south = parseFloat(bounds.south || bounds[1])
+    const east = parseFloat(bounds.east || bounds[2])
+    const north = parseFloat(bounds.north || bounds[3])
 
     if (!isNaN(west) && !isNaN(south) && !isNaN(east) && !isNaN(north)) {
       return { west: west, south: south, east: east, north: north }
@@ -75,7 +75,7 @@ window.DandelionMap = {
   },
 
   fitValidBounds: function (bounds) {
-    var validBounds = this.validateBounds(bounds)
+    const validBounds = this.validateBounds(bounds)
     if (validBounds) {
       window.map.fitBounds(validBounds)
       return true
@@ -114,22 +114,22 @@ window.DandelionMap = {
     window.mapTimer = null
 
     if (config.fillScreen) {
-      var self = this
+      const self = this
       self.fillScreen()
       $(window).on('resize', function () { self.fillScreen() })
     }
 
     // Advanced markers need a map ID
     window.map = new google.maps.Map(document.getElementById('map-canvas'), Object.assign({ mapId: config.mapId }, this.mapOptions))
-    var bounds = new google.maps.LatLngBounds()
+    const bounds = new google.maps.LatLngBounds()
 
-    var infowindow = new google.maps.InfoWindow()
+    const infowindow = new google.maps.InfoWindow()
     window.mapInfoWindow = infowindow
     window.mapAreas = []
 
-    var markers = this.createMarkers(config.points, infowindow, bounds)
+    const markers = this.createMarkers(config.points, infowindow, bounds)
 
-    var polygons = this.createPolygons(config.polygonPaths, bounds)
+    const polygons = this.createPolygons(config.polygonPaths, bounds)
 
     this.setupClustering(markers, infowindow)
 
@@ -147,20 +147,20 @@ window.DandelionMap = {
   },
 
   createMarkers: function (points, infowindow, bounds) {
-    var markers = []
+    const markers = []
     // The people in each hexagon drawn, by its corners
-    var areas = {}
+    const areas = {}
 
-    for (var i = 0; i < points.length; i++) {
+    for (let i = 0; i < points.length; i++) {
       const point = points[i]
-      var modelConfig = this.models.find(model => model.name === point.model_name)
+      const modelConfig = this.models.find(model => model.name === point.model_name)
 
-      var pin = document.createElement('div')
+      const pin = document.createElement('div')
       pin.className = point.corners ? 'map-person' : 'map-marker'
       pin.style.setProperty('--map-marker-color', modelConfig.color)
       pin.innerHTML = '<i class="' + modelConfig.icon + '"></i>'
 
-      var marker = new google.maps.marker.AdvancedMarkerElement({
+      const marker = new google.maps.marker.AdvancedMarkerElement({
         position: { lat: point.lat, lng: point.lng },
         content: pin,
         gmpClickable: true
@@ -174,7 +174,7 @@ window.DandelionMap = {
       bounds.extend(marker.position)
 
       if (point.corners) {
-        var key = JSON.stringify(point.corners)
+        const key = JSON.stringify(point.corners)
         areas[key] = areas[key] || this.createArea(point, modelConfig.color, infowindow, bounds)
         areas[key].markers.push(marker)
       }
@@ -187,10 +187,10 @@ window.DandelionMap = {
 
   // A person's hexagon, which opens everyone in it when clicked, as a cluster of them does
   createArea: function (point, color, infowindow, bounds) {
-    var self = this
-    var path = point.corners.map(function (corner) { return { lat: corner[0], lng: corner[1] } })
-    var polygon = new google.maps.Polygon(Object.assign({ map: window.map, paths: path }, this.areaStyle(cssColor(color))))
-    var area = { polygon: polygon, markers: [] }
+    const self = this
+    const path = point.corners.map(function (corner) { return { lat: corner[0], lng: corner[1] } })
+    const polygon = new google.maps.Polygon(Object.assign({ map: window.map, paths: path }, this.areaStyle(cssColor(color))))
+    const area = { polygon: polygon, markers: [] }
     polygon.addListener('click', function () {
       self.openPoints(area.markers, { lat: point.lat, lng: point.lng }, infowindow, null)
     })
@@ -205,9 +205,9 @@ window.DandelionMap = {
   },
 
   addMarkerClickListener: function (marker, infowindow) {
-    var self = this
+    const self = this
     marker.addEventListener('gmp-click', function () {
-      var timeout = self.dynamicLoadingTimeout
+      const timeout = self.dynamicLoadingTimeout
       setTimeout(function () {
         clearTimeout(window.mapTimer)
       }, timeout)
@@ -232,18 +232,18 @@ window.DandelionMap = {
   },
 
   createPolygons: function (polygonPaths, bounds) {
-    var polygons = []
+    const polygons = []
 
-    for (var i = 0; i < polygonPaths.length; i++) {
-      var polygon = new google.maps.Polygon(Object.assign({}, this.polygonStyle, {
+    for (let i = 0; i < polygonPaths.length; i++) {
+      const polygon = new google.maps.Polygon(Object.assign({}, this.polygonStyle, {
         map: window.map,
         paths: polygonPaths[i]
       }))
 
-      var paths = polygon.getPaths()
-      for (var ii = 0; ii < paths.getLength(); ii++) {
-        var path = paths.getAt(ii)
-        for (var iii = 0; iii < path.getLength(); iii++) {
+      const paths = polygon.getPaths()
+      for (let ii = 0; ii < paths.getLength(); ii++) {
+        const path = paths.getAt(ii)
+        for (let iii = 0; iii < path.getLength(); iii++) {
           bounds.extend(path.getAt(iii))
         }
       }
@@ -256,8 +256,8 @@ window.DandelionMap = {
 
   // A cluster is a .map-cluster circle (app.css) that turns from green to orange to red as it grows
   renderCluster: function (cluster) {
-    var count = cluster.count
-    var circle = document.createElement('div')
+    const count = cluster.count
+    const circle = document.createElement('div')
     circle.className = 'map-cluster ' + (count < 10 ? 'map-cluster-sm' : count < 100 ? 'map-cluster-md' : 'map-cluster-lg')
     circle.textContent = count
 
@@ -270,7 +270,7 @@ window.DandelionMap = {
   },
 
   setupClustering: function (markers, infowindow) {
-    var self = this
+    const self = this
     window.markerClusterer = new markerClusterer.MarkerClusterer({
       map: window.map,
       markers: markers,
@@ -306,17 +306,17 @@ window.DandelionMap = {
     }, this.dynamicLoadingTimeout)
 
     // Fade the cluster while its details load
-    var clusterMarker = fadedMarker
+    const clusterMarker = fadedMarker
     if (clusterMarker) {
       clusterMarker.classList.add('map-loading')
     }
 
     // Show those that load, in order, once every request has settled: one that fails (a profile the viewer may not
     // open) leaves the others to show, where $.when would give up on them all
-    var contents = []
-    var pending = markers.length
-    var finish = function () {
-      var content = contents.filter(Boolean).join('')
+    const contents = []
+    let pending = markers.length
+    const finish = function () {
+      const content = contents.filter(Boolean).join('')
       infowindow.setContent('<div class="infowindow">' + (content.length > 0 ? content : '<em>' + t('map.nothing_to_show') + '</em>') + '</div>')
       infowindow.open({ map: window.map })
       if (clusterMarker) {
@@ -361,46 +361,46 @@ window.DandelionMap = {
   },
 
   setupDynamicLoading: function (config) {
-    var self = this
-    var isFirstLoad = true
+    const self = this
+    let isFirstLoad = true
     google.maps.event.addListenerOnce(window.map, 'idle', function () {
       window.map.addListener('bounds_changed', function () {
-        var bounds = window.map.getBounds().toJSON()
+        const bounds = window.map.getBounds().toJSON()
 
         // Normalize bounds when crossing the antimeridian (date line)
         // If west > east, we're crossing the date line
-        var west = bounds['west']
-        var east = bounds['east']
+        const west = bounds['west']
+        let east = bounds['east']
 
         if (west > east) {
           // When crossing date line, convert east from negative to 0-360 range
           east += 360
         }
 
-        var q = {
+        const q = {
           south: bounds['south'],
           west: west,
           north: bounds['north'],
           east: east,
         }
 
-        var url = config.url
-        var urlParts = url.split('?')
-        var basePath = urlParts[0]
-        var urlParams = {}
+        const url = config.url
+        const urlParts = url.split('?')
+        const basePath = urlParts[0]
+        let urlParams = {}
 
         if (urlParts.length > 1) {
           urlParams = $.deparam(urlParts[1])
         }
 
-        var queryParams = $.deparam(window.location.search.substring(1))
+        const queryParams = $.deparam(window.location.search.substring(1))
 
         // The map's width in pixels, so maps of many people can size their hexagons to the screen
-        var requestParams = jQuery.extend({}, urlParams, queryParams, q, { display: 'map', width: Math.round($('#map-canvas').width()) })
-        var jsonUrl = basePath + '.json?' + $.param(requestParams)
+        const requestParams = jQuery.extend({}, urlParams, queryParams, q, { display: 'map', width: Math.round($('#map-canvas').width()) })
+        const jsonUrl = basePath + '.json?' + $.param(requestParams)
 
         clearTimeout(window.mapTimer)
-        var timeout = self.dynamicLoadingTimeout
+        const timeout = self.dynamicLoadingTimeout
         window.mapTimer = setTimeout(function () {
 
           $.ajax({
@@ -430,20 +430,20 @@ window.DandelionMap = {
     window.mapCells = []
     if (!cells || cells.length === 0) return
 
-    var color = cssColor('var(--theme-500)')
+    const color = cssColor('var(--theme-500)')
     // Shade by where a count ranks among the map's different counts, not by its size, so the shades spread evenly over
     // the hexagons: a city's thousands don't wash out the dozens and hundreds around it, and each step up in count is a
     // step darker however big the step
-    var counts = cells.map(function (cell) { return cell.count })
+    const counts = cells.map(function (cell) { return cell.count })
       .filter(function (count, i, all) { return all.indexOf(count) === i })
       .sort(function (a, b) { return a - b })
     // Corners 0 and 3 are the hexagon's furthest apart east to west
-    var width = Math.abs(cells[0].corners[0][1] - cells[0].corners[3][1])
-    var widthPixels = width * 256 * Math.pow(2, window.map.getZoom()) / 360
+    const width = Math.abs(cells[0].corners[0][1] - cells[0].corners[3][1])
+    const widthPixels = width * 256 * Math.pow(2, window.map.getZoom()) / 360
 
     cells.forEach(function (cell) {
-      var path = cell.corners.map(function (corner) { return { lat: corner[0], lng: corner[1] } })
-      var shade = counts.length > 1 ? counts.indexOf(cell.count) / (counts.length - 1) : 1
+      const path = cell.corners.map(function (corner) { return { lat: corner[0], lng: corner[1] } })
+      const shade = counts.length > 1 ? counts.indexOf(cell.count) / (counts.length - 1) : 1
       window.mapCells.push(new google.maps.Polygon({
         map: window.map,
         paths: path,
@@ -457,7 +457,7 @@ window.DandelionMap = {
       path.forEach(function (corner) { bounds.extend(corner) })
 
       if (widthPixels >= 32) {
-        var label = document.createElement('div')
+        const label = document.createElement('div')
         label.className = 'map-cell-count'
         label.textContent = cell.count
         window.mapCells.push(new google.maps.marker.AdvancedMarkerElement({
@@ -470,8 +470,8 @@ window.DandelionMap = {
   },
 
   updateMapWithNewData: function (data, config, isFirstLoad) {
-    var bounds = new google.maps.LatLngBounds()
-    var markers = []
+    const bounds = new google.maps.LatLngBounds()
+    let markers = []
     this.clearAreas()
     if (data.points && data.points.length > 0) {
       markers = this.createMarkers(data.points, window.mapInfoWindow, bounds)

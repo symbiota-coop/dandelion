@@ -2,14 +2,14 @@
   // The URL is worked out here, from the page's own, rather than written into each button: a page listing every next
   // combination of carousels gave crawlers an endless supply of listing URLs to request. The other filters are kept
   function navigateCarousel(button) {
-    var carouselId = button.getAttribute('data-carousel-id')
-    var current = new URLSearchParams(window.location.search)
-    var carouselIds = current.getAll('carousel_ids[]')
+    const carouselId = button.getAttribute('data-carousel-id')
+    const current = new URLSearchParams(window.location.search)
+    let carouselIds = current.getAll('carousel_ids[]')
     carouselIds = carouselIds.includes(carouselId)
       ? carouselIds.filter(function (id) { return id !== carouselId })
       : carouselIds.concat([carouselId])
 
-    var params = new URLSearchParams()
+    const params = new URLSearchParams()
     current.forEach(function (value, key) {
       if (key !== 'carousel_ids[]' && value !== '') params.append(key, value)
     })
@@ -19,11 +19,11 @@
 
   // Preserve all query parameters if search well is visible
   $(function() {
-    var searchWell = $('.search')
-    var form = $('#local-group-form').last()
+    const searchWell = $('.search')
+    const form = $('#local-group-form').last()
 
     if (searchWell.length && searchWell.is(':visible')) {
-      var urlParams = new URLSearchParams(window.location.search)
+      const urlParams = new URLSearchParams(window.location.search)
       urlParams.forEach(function(value, key) {
         // Skip parameters that are already handled by the form
         if (key !== 'minimal' && key !== 'carousel_ids[]' && key !== 'near' && key !== 'display') {

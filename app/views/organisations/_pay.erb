@@ -71,7 +71,7 @@
           <% else %>
             <a href="javascript:;" onclick="
                $.post(<%= "/o/#{organisation.slug}/stripe_setup".to_json %>, $(this).serializeObject(), function (data) {
-                  var stripe = Stripe(<%= ENV['STRIPE_PK'].to_json %>)
+                  const stripe = Stripe(<%= ENV['STRIPE_PK'].to_json %>)
                   stripe.redirectToCheckout({sessionId: data['session_id']})
                 })
         "><%= t('.enable_topup') %></a>
@@ -94,7 +94,7 @@
               $('#pay-form button[data-payment-method-clicked] i').show()
               $.post(<%== "/o/#{organisation.slug}/pay".to_json %>, $(this).serializeObject(), function (data) {
                 if (data['session_id']) {
-                  var stripe = Stripe(<%== ENV['STRIPE_PK'].to_json %>)
+                  const stripe = Stripe(<%== ENV['STRIPE_PK'].to_json %>)
                   stripe.redirectToCheckout({sessionId: data['session_id']})
                 }
               }).fail(function () {
