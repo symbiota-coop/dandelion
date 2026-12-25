@@ -55,6 +55,10 @@ module ImportFromCsv
       rescue Mongoid::Errors::Validations, Mongo::Error::OperationFailure
         # An email that isn't valid, or someone already a member
         next
+      rescue StandardError => e
+        # This row is skipped, rather than stopping the rest of the import
+        ErrorReporting.capture_exception(e, context: { model: self.class.name, id: id.to_s, association: association.to_s })
+        next
       end
     end
   end

@@ -135,12 +135,12 @@
                 .gsub('<table', '<table class="table table-bordered"')) %>
             <% if @event.raw_description %>
               <%== d %>
-            <% else # previously only if @event.organisation.allow_iframes? (otherwise Sanitize.fragment(d, Sanitize::Config::DANDELION)) %>
-              <%== Sanitize.fragment(d, Sanitize::Config::IFRAMES) %>
+            <% else # previously only if @event.organisation.allow_iframes? (otherwise rich_text(d)) %>
+              <%= rich_text(d, iframes: true) %>
             <% end %>
           <% end %>
           <% if !@event.hide_organisation_footer && @event.organisation.event_footer %>
-            <%== Sanitize.fragment(Rinku.auto_link(@event.organisation.event_footer), Sanitize::Config::DANDELION) %>
+            <%= rich_text(@event.organisation.event_footer, links: true) %>
           <% end %>
         </div>
       <% end %>

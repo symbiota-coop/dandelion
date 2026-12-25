@@ -30,7 +30,7 @@
   </div>
 </div>
 <div class="wysiwyg mt-3">
-  <%== Sanitize.fragment(@local_group.intro_text, Sanitize::Config::DANDELION) %>
+  <%= rich_text(@local_group.intro_text) %>
 </div>
 
 <% unless @local_group.hide_members? %>

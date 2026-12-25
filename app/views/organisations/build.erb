@@ -39,7 +39,7 @@
     placeAutocomplete('#organisation_location')
 
     $('#organisation-build-nav a[data-bs-toggle="tab"]').on('show.bs.tab', function (e) {
-      var form = $('#organisation-build-nav').closest('form')[0]
+      const form = $('#organisation-build-nav').closest('form')[0]
         if (form.reportValidity()) {
           // continue
         } else {
@@ -122,8 +122,8 @@
           <script>
             $(function () {
               $('#tab-payments .card[id^="payment-"]').each(function () {
-                var card = $(this)
-                var filled = card.find('input:not([type=hidden]), textarea, select').filter(function () {
+                const card = $(this)
+                const filled = card.find('input:not([type=hidden]), textarea, select').filter(function () {
                   return $(this).is(':checkbox') ? this.checked : $(this).val() || $(this).data('saved')
                 }).length
                 if (filled) return

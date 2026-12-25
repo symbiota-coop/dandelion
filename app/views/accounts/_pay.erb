@@ -2,7 +2,7 @@
 
 <% if !account || !account.stripe_subscription_id %>
 
-  <% last_completed_contribution = account&.account_contributions&.and(payment_completed: true)&.order('created_at desc')&.first %>
+  <% last_completed_contribution = account&.account_contributions&.complete&.order('created_at desc')&.first %>
   <% if (defined?(force) && force) || !last_completed_contribution || last_completed_contribution.created_at < 1.month.ago %>
     <div class="<%= div_class if defined?(div_class) %>">
 
@@ -96,7 +96,7 @@
                 $('#pay-form button[data-payment-method-clicked] i').show()
                 $.post('/accounts/pay', $(this).serializeObject(), function (data) {
                   if (data['session_id']) {
-                    var stripe = Stripe(<%== ENV['STRIPE_PK'].to_json %>)
+                    const stripe = Stripe(<%== ENV['STRIPE_PK'].to_json %>)
                     stripe.redirectToCheckout({sessionId: data['session_id']})
                   }
                 }).fail(function () {

@@ -7,6 +7,7 @@ class Organisation
   include Mongoid::Document
   include Mongoid::Timestamps
   include CoreExtensions
+  include Currencies
   include SlugLookup
 
   extend Dragonfly::Model
@@ -57,16 +58,8 @@ class Organisation
     all
   end
 
-  def self.feedback_summaries_scope
-    Organisation.all
-  end
-
   def feedback_summaries_source
     public_event_feedbacks.and(deleted_at: nil)
-  end
-
-  def feedback_summary_log_label
-    name
   end
 
   def feedback_summary_prompt
@@ -171,10 +164,6 @@ class Organisation
                                                              { '$match' => { count: { '$gt' => 1 } } }
                                                            ]).map { |group| group['_id'] }
     candidates.and(:id.nin => more_followers).order('created_at asc')
-  end
-
-  def self.currencies
-    CURRENCY_OPTIONS
   end
 
   def self.lead
@@ -336,8 +325,8 @@ class Organisation
     }
 
     event_ids = events.pluck(:id)
-    cents = Donation.and(:event_id.in => event_ids, payment_completed: true, application_fee_paid_to_dandelion: true).sum { |d| to_target.call(d.amount, d.currency) }
-    cents += organisation_contributions.and(payment_completed: true).sum { |oc| to_target.call(oc.amount, oc.currency) }
+    cents = Donation.complete.and(:event_id.in => event_ids, application_fee_paid_to_dandelion: true).sum { |d| to_target.call(d.amount, d.currency) }
+    cents += organisation_contributions.complete.sum { |oc| to_target.call(oc.amount, oc.currency) }
     Money.new(cents, target_currency)
   end
 

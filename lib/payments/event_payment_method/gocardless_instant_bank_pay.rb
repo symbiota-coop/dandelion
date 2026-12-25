@@ -1,5 +1,8 @@
 class EventPaymentMethod
   module GoCardlessInstantBankPay
+    # A refund for an organisation that no longer has a GoCardless access token fails, as GoCardless would refuse it
+    NoAccessToken = Class.new(StandardError)
+
     def self.call(order:, event:, **)
       client = GoCardlessPro::Client.new(access_token: event.organisation.gocardless_access_token)
       billing_request = client.billing_requests.create(
@@ -39,7 +42,10 @@ class EventPaymentMethod
 
       amount ||= record.value
 
-      client = GoCardlessPro::Client.new(access_token: record.event.organisation.gocardless_access_token)
+      access_token = record.event.organisation.gocardless_access_token
+      raise NoAccessToken, 'No GoCardless access token' if access_token.blank?
+
+      client = GoCardlessPro::Client.new(access_token: access_token)
       refund_amount = (amount * 100).to_i
       payment = client.payments.get(payment_id)
 
@@ -52,7 +58,10 @@ class EventPaymentMethod
           }
         }
       )
-    rescue StandardError => e
+    # GoCardless refused the refund (GoCardlessPro::Error, its API errors) or couldn't be reached (Faraday::Error, which
+    # the client raises once its retries run out), or there's no access token to ask with. Any other error is a bug of
+    # ours, so it raises
+    rescue GoCardlessPro::Error, Faraday::Error, NoAccessToken => e
       on_error.call(e) if on_error
       true
     end

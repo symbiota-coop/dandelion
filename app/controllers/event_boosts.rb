@@ -3,7 +3,7 @@ Dandelion::App.controller do
     @event = event_from_params
     event_admins_only!
 
-    @event_boosts = @event.event_boosts.and(:payment_completed => true).order('created_at desc').includes(:account).to_a
+    @event_boosts = @event.event_boosts.complete.order('created_at desc').includes(:account).to_a
     currency = @event.currency_or_default
     @min_hourly_boost = EventBoost.minimum_hourly_amount(currency)
 

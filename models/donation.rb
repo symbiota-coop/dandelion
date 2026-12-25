@@ -2,6 +2,8 @@ class Donation
   include Mongoid::Document
   include Mongoid::Timestamps
   include CoreExtensions
+  include PaymentCompletable
+  include Currencies
 
   include Mongoid::Paranoia
 
@@ -12,31 +14,10 @@ class Donation
   field :amount, type: Float
   field :currency, type: String
   field :application_fee_paid_to_dandelion, type: Boolean
-  field :payment_completed, type: Boolean
   field :transferred, type: Boolean
-
-  def incomplete?
-    !payment_completed
-  end
-
-  def complete?
-    payment_completed
-  end
-
-  def self.incomplete
-    self.and(payment_completed: false)
-  end
-
-  def self.complete
-    self.and(payment_completed: true)
-  end
 
   def self.protected_attributes
     %w[payment_completed]
-  end
-
-  def self.currencies
-    CURRENCY_OPTIONS
   end
 
   def self.email_viewer?(donation, account, order_email_viewer: nil)

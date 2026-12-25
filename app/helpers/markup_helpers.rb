@@ -76,6 +76,24 @@ Dandelion::App.helpers do
     plain_text_html(message.body)
   end
 
+  # Rich text people wrote (CKEditor HTML: descriptions, intros, questions and answers, thank-you texts), sanitized with
+  # Sanitize::Config::DANDELION, so it keeps its formatting but no scripts, event handlers or javascript: links. links:
+  # true first links bare URLs and email addresses (Rinku), for text that may have been typed plain; iframes: true keeps
+  # http(s) iframes too (Sanitize::Config::IFRAMES), for event descriptions. Templates show rich text with this rather
+  # than calling Sanitize themselves (Dandelion/RichText). Emails use EmailHelper.rich_text, which makes the HTML
+  # email-friendly and stops it using Mailgun's %recipient% variables
+  def rich_text(html, links: false, iframes: false)
+    html = html.to_s
+    html = Rinku.auto_link(html) if links
+    Sanitize.fragment(html, iframes ? Sanitize::Config::IFRAMES : Sanitize::Config::DANDELION).html_safe
+  end
+
+  # The text of some HTML with every tag taken out, still escaped, for names and the like that may hold markup: unlike
+  # rich_text, no formatting is kept
+  def strip_html(html)
+    Sanitize.fragment(html.to_s).html_safe
+  end
+
   # Plain text someone typed into a textarea, like a message or how to book a private session: escaped, with line
   # breaks, and links for URLs and email addresses. links: false leaves them as text (a vouch's testimonial, where
   # links would invite spam)

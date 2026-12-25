@@ -21,87 +21,89 @@
       </div>
     </div>
     <script>
-      var video = document.createElement("video")
-      var canvasElement = document.getElementById("canvas")
-      var canvas = canvasElement.getContext("2d")
-      var loadingMessage = document.getElementById("loadingMessage")
-      var outputContainer = document.getElementById("output")
-      var outputMessage = document.getElementById("outputMessage")
-      var outputData = document.getElementById("outputData")
+      (function () {
+        const video = document.createElement("video")
+        const canvasElement = document.getElementById("canvas")
+        const canvas = canvasElement.getContext("2d")
+        const loadingMessage = document.getElementById("loadingMessage")
+        const outputContainer = document.getElementById("output")
+        const outputMessage = document.getElementById("outputMessage")
+        const outputData = document.getElementById("outputData")
 
-      function drawLine(begin, end, color) {
-        canvas.beginPath()
-        canvas.moveTo(begin.x, begin.y)
-        canvas.lineTo(end.x, end.y)
-        canvas.lineWidth = 4
-        canvas.strokeStyle = color
-        canvas.stroke()
-      }
-
-      // Use facingMode: environment to attemt to get the front camera on phones
-      navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } }).then(function(stream) {
-        video.srcObject = stream
-        video.setAttribute("playsinline", true) // required to tell iOS safari we don't want fullscreen
-        video.play()
-        requestAnimationFrame(tick)
-      })
-
-      var checkingIn = false
-
-      function checkIn(code) {
-        if (!code)
-          return
-        checkingIn = true
-        $.post(<%== "#{@event.path}/check_in/".to_json %> + code, {checked_in: true}, function(accountName) {
-          alert(<%== t('.checked_in', name: '%{name}', code: '%{code}').to_json %>.replace('%{name}', function () { return accountName }).replace('%{code}', function () { return code }))
-        }).fail(function(data) {
-          switch (data.status) {
-          case 403:
-            alert(<%== t('.ticket_not_found').to_json %>)
-            break
-          case 409:
-            alert(<%== t('.already_checked_in').to_json %>)
-            break
+        function drawLine(begin, end, color) {
+          canvas.beginPath()
+          canvas.moveTo(begin.x, begin.y)
+          canvas.lineTo(end.x, end.y)
+          canvas.lineWidth = 4
+          canvas.strokeStyle = color
+          canvas.stroke()
         }
-        }).always(function() {
-          checkingIn = false
+
+        // Use facingMode: environment to attemt to get the front camera on phones
+        navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } }).then(function(stream) {
+          video.srcObject = stream
+          video.setAttribute("playsinline", true) // required to tell iOS safari we don't want fullscreen
+          video.play()
+          requestAnimationFrame(tick)
         })
-      }
 
-      // Resolved on first use, as cssColor comes from utils.js, which is deferred and so not loaded while this runs
-      var scanLineColor
-      function tick() {
-        loadingMessage.innerText = '⌛ ' + <%== t('.loading_video').to_json %>
-        if (video.readyState === video.HAVE_ENOUGH_DATA) {
-          loadingMessage.hidden = true
-          canvasElement.hidden = false
-          outputContainer.hidden = false
+        let checkingIn = false
 
-          canvasElement.height = video.videoHeight
-          canvasElement.width = video.videoWidth
-          canvas.drawImage(video, 0, 0, canvasElement.width, canvasElement.height)
-          var imageData = canvas.getImageData(0, 0, canvasElement.width, canvasElement.height)
-          var code = jsQR(imageData.data, imageData.width, imageData.height, {
-            inversionAttempts: "dontInvert",
-          })
-          if (code) {
-            scanLineColor ||= cssColor('var(--color-red-500)')
-            drawLine(code.location.topLeftCorner, code.location.topRightCorner, scanLineColor)
-            drawLine(code.location.topRightCorner, code.location.bottomRightCorner, scanLineColor)
-            drawLine(code.location.bottomRightCorner, code.location.bottomLeftCorner, scanLineColor)
-            drawLine(code.location.bottomLeftCorner, code.location.topLeftCorner, scanLineColor)
-            outputMessage.hidden = true
-            outputData.parentElement.hidden = false
-            outputData.innerText = code.data
-            if (!checkingIn)
-              checkIn(code.data)
-          } else {
-            outputMessage.hidden = false
-            outputData.parentElement.hidden = true
+        function checkIn(code) {
+          if (!code)
+            return
+          checkingIn = true
+          $.post(<%== "#{@event.path}/check_in/".to_json %> + code, {checked_in: true}, function(accountName) {
+            alert(<%== t('.checked_in', name: '%{name}', code: '%{code}').to_json %>.replace('%{name}', function () { return accountName }).replace('%{code}', function () { return code }))
+          }).fail(function(data) {
+            switch (data.status) {
+            case 403:
+              alert(<%== t('.ticket_not_found').to_json %>)
+              break
+            case 409:
+              alert(<%== t('.already_checked_in').to_json %>)
+              break
           }
+          }).always(function() {
+            checkingIn = false
+          })
         }
-        requestAnimationFrame(tick)
-      }
+
+        // Resolved on first use, as cssColor comes from utils.js, which is deferred and so not loaded while this runs
+        let scanLineColor
+        function tick() {
+          loadingMessage.innerText = '⌛ ' + <%== t('.loading_video').to_json %>
+          if (video.readyState === video.HAVE_ENOUGH_DATA) {
+            loadingMessage.hidden = true
+            canvasElement.hidden = false
+            outputContainer.hidden = false
+
+            canvasElement.height = video.videoHeight
+            canvasElement.width = video.videoWidth
+            canvas.drawImage(video, 0, 0, canvasElement.width, canvasElement.height)
+            const imageData = canvas.getImageData(0, 0, canvasElement.width, canvasElement.height)
+            const code = jsQR(imageData.data, imageData.width, imageData.height, {
+              inversionAttempts: "dontInvert",
+            })
+            if (code) {
+              scanLineColor ||= cssColor('var(--color-red-500)')
+              drawLine(code.location.topLeftCorner, code.location.topRightCorner, scanLineColor)
+              drawLine(code.location.topRightCorner, code.location.bottomRightCorner, scanLineColor)
+              drawLine(code.location.bottomRightCorner, code.location.bottomLeftCorner, scanLineColor)
+              drawLine(code.location.bottomLeftCorner, code.location.topLeftCorner, scanLineColor)
+              outputMessage.hidden = true
+              outputData.parentElement.hidden = false
+              outputData.innerText = code.data
+              if (!checkingIn)
+                checkIn(code.data)
+            } else {
+              outputMessage.hidden = false
+              outputData.parentElement.hidden = true
+            }
+          }
+          requestAnimationFrame(tick)
+        }
+      })()
     </script>
   </div>
 </div>

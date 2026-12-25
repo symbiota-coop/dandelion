@@ -53,7 +53,7 @@
 
 <script>
   $(function() {
-    var table = $('#frontend-deps-table').DataTable({
+    const table = $('#frontend-deps-table').DataTable({
       paging: false,
       searching: false,
       info: false,
@@ -62,27 +62,27 @@
 
     function formatBytes(bytes) {
       if (bytes === 0) return '0 B'
-      var k = 1024
-      var sizes = ['B', 'KB', 'MB']
-      var i = Math.floor(Math.log(bytes) / Math.log(k))
+      const k = 1024
+      const sizes = ['B', 'KB', 'MB']
+      const i = Math.floor(Math.log(bytes) / Math.log(k))
       return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i]
     }
 
     $('#frontend-deps-table tbody tr').each(function() {
-      var $row = $(this)
-      var $sizeCell = $row.find('.file-size')
-      var fileUrls = $row.data('file-urls')
+      const $row = $(this)
+      const $sizeCell = $row.find('.file-size')
+      const fileUrls = $row.data('file-urls')
 
       if (!fileUrls || !fileUrls.length) {
         $sizeCell.html('<small>-</small>')
         return
       }
 
-      var sizePromises = fileUrls.map(function(url) {
+      const sizePromises = fileUrls.map(function(url) {
         return new Promise(function(resolve) {
           $.ajax({ url: url, method: 'HEAD' })
             .done(function(data, status, xhr) {
-              var contentLength = xhr.getResponseHeader('content-length')
+              const contentLength = xhr.getResponseHeader('content-length')
               resolve(contentLength ? parseInt(contentLength, 10) : 0)
             })
             .fail(function() { resolve(0) })
@@ -90,7 +90,7 @@
       })
 
       Promise.all(sizePromises).then(function(sizes) {
-        var totalSize = sizes.reduce(function(a, b) { return a + b }, 0)
+        const totalSize = sizes.reduce(function(a, b) { return a + b }, 0)
         $sizeCell.attr('data-order', totalSize)
         $sizeCell.html('<small>' + formatBytes(totalSize) + '</small>')
         table.row($row).invalidate()

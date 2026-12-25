@@ -4,7 +4,7 @@ module EventDuplication
   # Every stored field of an event is in one of these two lists, so a new field can't be left out of a duplicate by
   # forgetting it: test_every_event_field_says_whether_it_is_duplicated fails until it's in one
   DUPLICATED_FIELDS = %w[
-    name start_time end_time time_zone location currency description email theme_color
+    name start_time end_time time_zone location coordinates currency description email theme_color
     activity_id local_group_id organisation_id coordinator_id revenue_sharer_id
     capacity suggested_donation minimum_donation add_a_donation_to donation_text carousel_text
     revenue_share_to_revenue_sharer profit_share_to_organiser profit_share_to_coordinator
@@ -26,20 +26,20 @@ module EventDuplication
     _id created_at updated_at slug deleted_at cancelled cancellation_message
     account_id last_saved_by_id organiser_id duplicated_from_id locked
     image_uid page_image_uid
-    coordinates has_image has_organisation has_recording image_width_unmagic image_height_unmagic page_image_width_unmagic page_image_height_unmagic
+    has_image has_organisation has_recording image_width_unmagic image_height_unmagic page_image_width_unmagic page_image_height_unmagic
     cohosts_ids_cache hosts_ids_cache tag_names_cache sold_out_cache sold_out_due_to_sales_end_cache browsable voyage_embedding ai_tagged
     sent_feedback_requests_at sent_reminders_at sent_star_reminders_at page_views_count locked_error locked_error_provider
     atproto_uri calendar_import_feed_url calendar_import_uid calendar_import_source_url calendar_import_last_synced_at
     oc_slug facebook_event_url gathering_id notes stripe_revenue_adjustment
     featured trending carousel_ids hidden_from_homepage raw_description hide_deleted_filters feedback_activity_id
     direct_charges donations_to_organisation fixed_contribution_gbp cap_gbp promotion_fee_gbp
-    profit_share_to_category_steward profit_share_to_social_media refund_deleted_orders
+    profit_share_to_category_steward profit_share_to_social_media
   ].freeze
   # Why each of those stays behind:
   # - The new event's own identity and state: its id, times, slug, deletion and cancellation
   # - Set below for the new event: who made it, whether it's locked, which event it's a copy of
   # - Images: given below as attachments, so the copy gets its own file rather than sharing the original's
-  # - Worked out on save, from the location, image, organisation, recording email or hosts
+  # - Worked out on save, from the image, organisation, recording email or hosts
   # - Caches, embeddings and what's been sent or counted for this event, and its import from a calendar or Bluesky
   # - Links to this event elsewhere: its Open Collective event, its Facebook event; and its gathering, as linking one
   #   adds its ticket buyers to it, which only a gathering admin may do (EventValidation)
@@ -61,6 +61,10 @@ module EventDuplication
       attributes.slice(*DUPLICATED_FIELDS).merge(
         duplicate: true,
         duplicated_from: self,
+        # The original's coordinates and time zone are already those of its location, so neither is looked up again.
+        # Without coordinates, its location is geocoded again, and the zone looked up for what that finds
+        coordinates_known: true,
+        time_zone_known: coordinates.present?,
         locked: true,
         account: account,
         last_saved_by: account,

@@ -25,7 +25,7 @@ module OrganisationAccounting
 
   def contribution_paid
     s = Money.new(0, 'GBP')
-    organisation_contributions.and(payment_completed: true).each do |organisation_contribution|
+    organisation_contributions.complete.each do |organisation_contribution|
       s += Money.new(organisation_contribution.amount * 100, organisation_contribution.currency)
     end
     s.exchange_to(FIAT_CURRENCIES.include?(currency) ? currency : ENV['DEFAULT_CURRENCY'])

@@ -58,7 +58,7 @@
   <tr>
     <td colspan="2">
       <% if @event.add_a_donation_to || @event.organisation.add_a_donation_to %>
-        <%== Sanitize.fragment(@event.add_a_donation_to || @event.organisation.add_a_donation_to || t('.add_to', name: @event.organisation.name), Sanitize::Config::DANDELION) %>
+        <%= rich_text(@event.add_a_donation_to || @event.organisation.add_a_donation_to || t('.add_to', name: @event.organisation.name)) %>
         <%= t('.minimum', amount: m(donation[:minimum], @event.currency)) if donation[:minimum] %>
       <% end %>
     </td>
@@ -92,7 +92,7 @@
         <% if donation_text_unsanitized_ok %>
           <%== donation_text %>
         <% else %>
-          <%== Sanitize.fragment(donation_text, Sanitize::Config::DANDELION) %>
+          <%= rich_text(donation_text) %>
         <% end %>
       <% end %>
     </td>
@@ -103,7 +103,7 @@
         <% if donation_text_unsanitized_ok %>
           <%== donation_text %>
         <% else %>
-          <%== Sanitize.fragment(donation_text, Sanitize::Config::DANDELION) %>
+          <%= rich_text(donation_text) %>
         <% end %>
       </td>
     </tr>

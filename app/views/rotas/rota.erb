@@ -26,7 +26,7 @@
 <% if @rota.description %>
   <div class="my-3">
     <div class="wysiwyg">
-      <%== Sanitize.fragment(@rota.description, Sanitize::Config::DANDELION) %>
+      <%= rich_text(@rota.description) %>
     </div>
   </div>
 <% end %>

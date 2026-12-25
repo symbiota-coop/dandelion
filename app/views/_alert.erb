@@ -5,7 +5,7 @@
         <div class="toast toast-<%= v %> fade show" role="<%= k == :notice ? 'status' : 'alert' %>" aria-live="<%= k == :notice ? 'polite' : 'assertive' %>" aria-atomic="true" data-bs-delay="<%= k == :notice ? 3000 : 6000 %>">
           <div class="d-flex">
             <div class="toast-body">
-              <%== Sanitize.fragment(flash[k], Sanitize::Config::DANDELION) %>
+              <%= rich_text(flash[k]) %>
             </div>
             <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="<%= t('common.close') %>"></button>
           </div>
@@ -17,7 +17,7 @@
     // Toasts are rendered already shown, as Bootstrap only loads after the other deferred scripts
     document.addEventListener('DOMContentLoaded', function () {
       document.querySelectorAll('.flash-toasts .toast').forEach(function (el) {
-        var toast = bootstrap.Toast.getOrCreateInstance(el)
+        const toast = bootstrap.Toast.getOrCreateInstance(el)
         setTimeout(function () { toast.hide() }, el.dataset.bsDelay)
       })
     })

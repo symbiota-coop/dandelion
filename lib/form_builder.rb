@@ -233,13 +233,6 @@ module Padrino
         end
 
         def block_layout(fieldname, content, tip: nil, hint: nil, container_class: nil, label_class: nil, div_class: nil, required: nil)
-          tip = if tip
-                  tip
-                elsif object.new_record? && model.respond_to?(:new_tips) && model.new_tips[fieldname]
-                  model.new_tips[fieldname]
-                elsif !object.new_record? && model.respond_to?(:edit_tips) && model.edit_tips[fieldname]
-                  model.edit_tips[fieldname]
-                end
           tip_html = if tip
                        "
             <i id=\"tip-#{fieldname}\" class=\"bi bi-question-circle\" title=\"#{tip}\"></i>

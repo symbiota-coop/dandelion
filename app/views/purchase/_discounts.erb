@@ -1,38 +1,38 @@
 <script>
   function applyDiscountCode(discountCode) {
-    var qs = $.deparam(window.location.search.substring(1))
+    const qs = $.deparam(window.location.search.substring(1))
     if (discountCode) {
       qs['discount_code'] = discountCode
     } else {
       delete qs['discount_code']
     }
 
-    var quantities = {}
+    const quantities = {}
     $('#ticket-types form select[data-ticket-type-id]').each(function() {
       quantities[$(this).attr('data-ticket-type-id')] = $(this).val()
     })
 
-    var prices = {}
+    const prices = {}
     $('[name^=prices]').each(function() {
-      var name = $(this).attr('name')
-      var match = name.match(/prices\[([a-f0-9]+)\]/)
+      const name = $(this).attr('name')
+      const match = name.match(/prices\[([a-f0-9]+)\]/)
       if (match && $(this).val()) {
         // For range inputs, only include value if user has interacted with it
         if ($(this).attr('type') === 'range' && $(this).attr('data-interacted') !== 'true') {
           return
         }
-        var ticketTypeId = match[1]
+        const ticketTypeId = match[1]
         prices[ticketTypeId] = $(this).val()
       }
     })
 
-    var answersObj = {}
+    const answersObj = {}
     $('[name^=answers]').each(function() {
-      var name = $(this).attr('name')
-      var match = name.match(/answers\[(\d+)\](?:\[(\d+)\])?/)
+      const name = $(this).attr('name')
+      const match = name.match(/answers\[(\d+)\](?:\[(\d+)\])?/)
       if (match) {
-        var questionIndex = match[1]
-        var optionIndex = match[2]
+        const questionIndex = match[1]
+        const optionIndex = match[2]
         if (optionIndex !== undefined) {
           // Multiple checkbox field
           if (!answersObj[questionIndex]) {
@@ -50,7 +50,7 @@
     qs['prices'] = prices
     qs['answers'] = answersObj
 
-    var donationAmount = $('#donation_amount').val()
+    const donationAmount = $('#donation_amount').val()
     if (donationAmount) {
       qs['donation_amount'] = donationAmount
     }

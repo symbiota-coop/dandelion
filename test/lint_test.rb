@@ -25,6 +25,12 @@ class LintTest < Minitest::Test
   DANDELION_COPS = RuboCop::Cop::Registry.global.select { |cop| cop.department == :Dandelion }
   BOOTSTRAP_4 = JSON.parse(File.read(File.join(ROOT, 'config/bootstrap4_leftovers.json'), encoding: 'UTF-8'))
 
+  # app/locale's text in a language, kept for the tests after, as reading it parses every file
+  def locale_texts(locale)
+    @@locale_texts ||= {}
+    @@locale_texts[locale] ||= LocaleFiles.texts(locale)
+  end
+
   # A file a cop checks: one in its Include, if it has one (Dandelion/RailsController only checks controllers)
   def cop_path(cop)
     (RUBOCOP_CONFIG.for_cop(cop)['Include']&.first || 'app/**/*.rb').sub('**/*', 'x')
@@ -95,7 +101,9 @@ class LintTest < Minitest::Test
       'Dandelion/HttpTimeout' => {
         '::Faraday.post(url, timeout)' => 1, 'Faraday.get(url, { open_timeout: 5 })' => 1, 'Faraday.new { |f| f.options.open_timeout = 5 }' => 1,
         'Faraday.get(url) { |r| r.options.timeout = 5 }' => 0, 'Faraday.new(request: { timeout: 5 })' => 0, 'Faraday.default_adapter' => 0,
-        'Net::HTTP.start(host, 443, open_timeout: 5) { |http| http.request(r) }' => 1, 'Net::HTTP.post_form(uri, read_timeout: 5)' => 1, 'Net::HTTP::Get.new(uri)' => 0
+        'Net::HTTP.start(host, 443, open_timeout: 5) { |http| http.request(r) }' => 1, 'Net::HTTP.post_form(uri, read_timeout: 5)' => 1, 'Net::HTTP::Get.new(uri)' => 0,
+        'HTTP.get(url)' => 1, '::HTTP.headers(a).post(url, json: b)' => 1, 'HTTP.timeout(5).get(url)' => 0, 'HTTP.auth(a).timeout(5).get(url)' => 0,
+        'HTTP.merge(max_redirects: 0)' => 0, 'HTTP::Client.new.get(url)' => 0
       },
       'Dandelion/MongoidIn' => { 'x&.in(id: y)' => 1, 'x.any_in(id: y)' => 1, 'not_in(id: y)' => 1, 'x.nin(id: y)' => 1, 'x.and(:id.in => y)' => 0, 'x.in(y)' => 0 },
       'Dandelion/MongoidOr' => { 'x.or(a: 1)' => 1, 'a or b' => 0, 'x.any_of({ a: 1 }, { b: 1 })' => 1, 'any_of({ a: 1 }, { b: 1 })' => 1, 'x&.any_of(a: 1)' => 1, "x.and('$or' => [{ a: 1 }])" => 0 },
@@ -146,6 +154,10 @@ class LintTest < Minitest::Test
         'Mailgun::BatchMessage.stub(:new, email) { x }' => 0, 'Mailer.deliver(:csv, to: account, subject: "x")' => 0
       },
       'Dandelion/Redcarpet' => { '::Redcarpet::Render::HTML.new' => 1, 'Redcarpet' => 1, 'Foo::Redcarpet' => 0, 'MarkdownRenderer.render(x)' => 0 },
+      'Dandelion/RichText' => {
+        'Sanitize.fragment(x)' => 1, 'Sanitize::Config::DANDELION' => 1, '::Sanitize.fragment(x, Sanitize::Config::IFRAMES)' => 2, 'Foo::Sanitize' => 0,
+        'rich_text(x, links: true)' => 0, 'strip_html(x)' => 0, 'EmailHelper.rich_text(x)' => 0
+      },
       'Dandelion/SlugLookup' => {
         'Gathering.find_by(slug: params[:gathering_slug], x: 1)' => 1, 'Event&.find(params[:event_slug])' => 1, 'Event.find(params[:event_id])' => 0,
         'organisation.activities.find(params[:id])' => 0, 'Order.find(params[:id])' => 0, 'Event.find(id)' => 0, 'Event.find_by(slug: slug)' => 0,
@@ -205,6 +217,12 @@ class LintTest < Minitest::Test
     cop = RuboCop::Cop::Registry.global.find_by_cop_name('Dandelion/MailgunDirect')
     assert_empty cop_offenses(cop, 'Mailgun::Client.new(key, region)', 'lib/mail/mailer.rb')
     assert_equal 1, cop_offenses(cop, 'Mailgun::Client.new(key, region)', 'models/x.rb').size
+  end
+
+  def test_rich_text_only_checks_templates
+    cop = RuboCop::Cop::Registry.global.find_by_cop_name('Dandelion/RichText')
+    assert_equal 1, cop_offenses(cop, 'Sanitize.fragment(x)', 'app/views/events/event.erb').size
+    assert_empty cop_offenses(cop, 'Sanitize.fragment(x)', 'app/helpers/markup_helpers.rb')
   end
 
   def test_redcarpet_is_allowed_only_in_markdown_renderer
@@ -328,7 +346,7 @@ class LintTest < Minitest::Test
 
   # What confirm.js asks when a destroy link has no question of its own. One written for a link says what will happen
   def test_confirmations_ask_a_real_question
-    english = LocaleFiles.texts('en')
+    english = locale_texts('en')
     generic = english.fetch('js.confirm.are_you_sure')
     vague = english.select { |key, text| text == generic && !key.start_with?('js.') }.keys
     assert_empty vague, 'Ask a question with the consequence in it (Delete this option?), or leave data-confirm off a destroy link'
@@ -577,7 +595,7 @@ class LintTest < Minitest::Test
     errors = LocaleFiles.read(File.join(LocaleFiles::ROOT, 'errors.yml')).fetch('en')
     shared = errors.dig('errors', 'messages').to_h { |name, text| [text, ":#{name}"] }
     errors.dig('mongoid', 'errors', 'models').each { |model, messages| messages.each { |name, text| shared[text] ||= ":#{name} (#{model})" if text.is_a?(String) } }
-    english = LocaleFiles.texts('en')
+    english = locale_texts('en')
     offenders = Dir[File.join(ROOT, '{app,models,lib}/**/*.rb')].flat_map do |file|
       File.read(file, encoding: 'UTF-8').scan(/errors\.add\([^,]+, I18n\.t\('([\w.]+)'/).flatten.filter_map do |key|
         "#{file.delete_prefix("#{ROOT}/")}: #{key} is #{shared[english[key]]}" if shared.key?(english[key])
@@ -615,7 +633,7 @@ class LintTest < Minitest::Test
   # of them in every language uses common.<label> instead. Where a language words it differently, its context
   # differs, so it keeps a key of its own (AGENTS.md, Translation)
   def test_common_labels
-    languages = Translation::LOCALES.keys.to_h { |locale| [locale, LocaleFiles.texts(locale)] }
+    languages = Translation::LOCALES.keys.to_h { |locale| [locale, locale_texts(locale)] }
     common = languages['en'].select { |key, _| key.start_with?('common.') }.keys
     long = common.reject { |key| languages['en'][key].is_a?(String) && languages['en'][key].split.size <= 3 && !languages['en'][key].match?(/[%<]/) }
     assert_empty long, 'common.yml is for short labels (three words at most, no values or HTML): give a sentence a key of its own'
@@ -681,7 +699,7 @@ class LintTest < Minitest::Test
   # key in a branch no test takes would go unnoticed: every literal key the code passes to t or I18n.t must exist, and
   # every one JavaScript passes to its t, under js (AGENTS.md, Translation)
   def test_translation_keys_exist
-    keys = LocaleFiles.texts('en').keys
+    keys = locale_texts('en').keys
     # A key above others counts too, as t gives its hash
     keys = keys.flat_map { |key| key.split('.').each_index.map { |i| key.split('.')[0..i].join('.') } }.to_set
     known = ->(key) { keys.include?(key) }
@@ -716,7 +734,7 @@ class LintTest < Minitest::Test
       (theirs[0] - ours[0]).empty? && ours[1..] == theirs[1..]
     end
     framework = /\A(date|time|datetime|number|errors|support|mongoid|will_paginate|models\.errors\.template)(\.|\z)/
-    english = LocaleFiles.texts('en')
+    english = locale_texts('en')
     # t escapes a key's text unless it ends _html, and in an email, escaped text goes through EmailHelper.untrusted,
     # which disables every Mailgun variable but the public ones: a sign in code would arrive as %recipient.token%
     # (f991ae3a). Every language has English's variables (below), so English is the one to check
@@ -726,7 +744,7 @@ class LintTest < Minitest::Test
     end
     assert_empty disabled, 'A key with a %recipient.x% variable that isn\'t public (EmailHelper::PUBLIC_RECIPIENT_VARIABLES) must end _html, or t escapes it and the email shows it as text'
     (Translation::LOCALES.keys - ['en']).each do |locale|
-      theirs = LocaleFiles.texts(locale)
+      theirs = locale_texts(locale)
       problems = []
       english.each do |key, value|
         translation = theirs[key]
@@ -1194,6 +1212,73 @@ class LintTest < Minitest::Test
     assert_match(/\A4\./, version, "iframe-resizer #{version}: keep iframe-resizer on 4")
   end
 
+  # rake test:coverage's table of refusals no test triggered, from SimpleCov's results for a file
+  def test_untaken_refusals_lists_refusals_in_branches_no_test_took
+    require 'simplecov'
+    require_relative 'setup/coverage'
+    source = <<~RUBY
+      halt 403 unless admin? || owner?
+      kick! if banned?
+      if missing
+        # raise in a comment
+        flash[:notice] = 'Not found'
+        not_found
+      end
+      halt 404 unless found?
+      redirect '/' unless signed_in?
+      halt 403 unless event&.public?
+    RUBY
+    branch = ->(line, end_line = line) { "[:then, #{line}, #{line}, 0, #{end_line}, 10]" }
+    branches = {
+      '[:unless, 0, 1, 0, 1, 20]' => { branch.call(1) => 0, '[:else, 1, 1, 0, 1, 20]' => 2 },
+      '[:if, 2, 2, 0, 2, 16]' => { branch.call(2) => 0 },
+      '[:if, 3, 3, 0, 7, 3]' => { branch.call(4, 6) => 0 },
+      '[:unless, 4, 8, 0, 8, 20]' => { branch.call(8) => 1 }, # taken, so the test triggers it
+      '[:unless, 5, 9, 0, 9, 20]' => { branch.call(9) => 0 }, # untaken, but not a refusal
+      # the halt ran when event was nil, so its &. never called public?
+      '[:unless, 6, 10, 0, 10, 30]' => { branch.call(10) => 1 },
+      '[:"&.", 7, 10, 16, 10, 30]' => { '[:then, 8, 10, 16, 10, 30]' => 0, '[:else, 9, 10, 16, 10, 30]' => 1 }
+    }
+    Dir.mktmpdir do |dir|
+      ['app/controllers/x.rb', 'lib/ai/x.rb'].each do |path|
+        FileUtils.mkdir_p(File.dirname("#{dir}/#{path}"))
+        File.write("#{dir}/#{path}", source)
+      end
+      SimpleCov.root(dir)
+      files = ['app/controllers/x.rb', 'lib/ai/x.rb'].map do |path|
+        SimpleCov::SourceFile.new("#{dir}/#{path}", { 'lines' => [1] * 10, 'branches' => branches })
+      end
+      refusals = TestCoverage.untaken_refusals(files)
+      assert_equal([['app/controllers/x.rb', 1, 'halt 403 unless admin? || owner?'], ['app/controllers/x.rb', 2, 'kick! if banned?'],
+                    ['app/controllers/x.rb', 6, 'not_found']], refusals.map(&:to_a))
+
+      summary = TestCoverage.untaken_refusals_summary(files, limit: 2)
+      assert_includes summary, "\n### Untaken refusals: 3\n"
+      assert_includes summary, '| app/controllers/x.rb:1 | <code>halt 403 unless admin? &#124;&#124; owner?</code> |'
+      assert_includes summary, "\n…and 1 more"
+      refute(summary.any? { |row| row.include?('x.rb:6') })
+    end
+  ensure
+    SimpleCov.root(Dir.pwd)
+  end
+
+  # The map draws each point's pin from map.js's models, with its colour and icon: a model the /points route shows
+  # popups for (app/controllers/map.rb) but map.js doesn't list puts no pin on the map at all
+  def test_every_model_on_maps_has_a_pin
+    points_models = File.read(File.join(ROOT, 'app/controllers/map.rb'))[/%w\[([^\]]+)\]\.include\?\(decrypted\[:model_name\]\)/, 1].split
+    pin_models = File.read(File.join(ROOT, 'app/assets/javascripts/map.js')).scan(/\{ name: '(\w+)', color:/).flatten
+    assert_includes points_models, 'Event'
+    assert_empty points_models - pin_models, 'Add these models to the models in app/assets/javascripts/map.js, with a colour and icon for their pins'
+  end
+end
+
+# The tests that run linters as commands. They mostly wait for them, so they run at the same time: a test here mustn't
+# change anything others share (ENV, the working directory, constants, files outside its own temporary directory)
+class LintCommandsTest < Minitest::Test
+  parallelize_me!
+
+  ROOT = LintTest::ROOT
+
   def node_modules!
     skip 'needs ESLint, Stylelint and Herb installed (npm ci)' unless %w[eslint stylelint herb-lint].all? { |tool| File.exist?(File.join(ROOT, 'node_modules/.bin', tool)) }
   end
@@ -1273,7 +1358,7 @@ class LintTest < Minitest::Test
       <a href="#" onclick="$(this).addClass('d-none'); return false">x</a>
       <% if x %>
         <script>
-          var url = <%== '/x'.to_json %> + '<%= y %>'
+          const url = <%== '/x'.to_json %> + '<%= y %>'
           fetch(url)
         </script>
       <% end %>
@@ -1387,7 +1472,8 @@ class LintTest < Minitest::Test
   end
 
   def lint(*args)
-    Open3.capture2e(File.join(ROOT, 'script/lint'), *args, chdir: ROOT)
+    # LINT_TEST, as script/lint sets when it runs this file, so that a test giving it script/lint doesn't run this file again
+    Open3.capture2e({ 'LINT_TEST' => '1' }, File.join(ROOT, 'script/lint'), *args, chdir: ROOT)
   end
 
   def test_script_lint_usage
@@ -1400,7 +1486,7 @@ class LintTest < Minitest::Test
 
   def test_script_lint_runs_each_linter_on_its_files
     node_modules!
-    files = %w[script/lint app/views/design.erb app/assets/javascripts/utils.js app/assets/stylesheets/docs.css]
+    files = %w[script/lint app/views/contact.erb app/assets/javascripts/utils.js app/assets/stylesheets/docs.css]
     output, status = lint(*files)
     assert status.success?, output
     assert_match(/Passed: RuboCop, erb_lint, ESLint, Stylelint, Herb/, output)
@@ -1481,64 +1567,5 @@ class LintTest < Minitest::Test
       assert_match(/SC2086/, output) # ShellCheck, on the run: script
       refute_match(%r{actions/ours}, output) # the $/ self-repository syntax is fine
     end
-  end
-  # rake test:coverage's table of refusals no test triggered, from SimpleCov's results for a file
-  def test_untaken_refusals_lists_refusals_in_branches_no_test_took
-    require 'simplecov'
-    require_relative 'setup/coverage'
-    source = <<~RUBY
-      halt 403 unless admin? || owner?
-      kick! if banned?
-      if missing
-        # raise in a comment
-        flash[:notice] = 'Not found'
-        not_found
-      end
-      halt 404 unless found?
-      redirect '/' unless signed_in?
-      halt 403 unless event&.public?
-    RUBY
-    branch = ->(line, end_line = line) { "[:then, #{line}, #{line}, 0, #{end_line}, 10]" }
-    branches = {
-      '[:unless, 0, 1, 0, 1, 20]' => { branch.call(1) => 0, '[:else, 1, 1, 0, 1, 20]' => 2 },
-      '[:if, 2, 2, 0, 2, 16]' => { branch.call(2) => 0 },
-      '[:if, 3, 3, 0, 7, 3]' => { branch.call(4, 6) => 0 },
-      '[:unless, 4, 8, 0, 8, 20]' => { branch.call(8) => 1 }, # taken, so the test triggers it
-      '[:unless, 5, 9, 0, 9, 20]' => { branch.call(9) => 0 }, # untaken, but not a refusal
-      # the halt ran when event was nil, so its &. never called public?
-      '[:unless, 6, 10, 0, 10, 30]' => { branch.call(10) => 1 },
-      '[:"&.", 7, 10, 16, 10, 30]' => { '[:then, 8, 10, 16, 10, 30]' => 0, '[:else, 9, 10, 16, 10, 30]' => 1 }
-    }
-    Dir.mktmpdir do |dir|
-      ['app/controllers/x.rb', 'lib/ai/x.rb'].each do |path|
-        FileUtils.mkdir_p(File.dirname("#{dir}/#{path}"))
-        File.write("#{dir}/#{path}", source)
-      end
-      SimpleCov.root(dir)
-      files = ['app/controllers/x.rb', 'lib/ai/x.rb'].map do |path|
-        SimpleCov::SourceFile.new("#{dir}/#{path}", { 'lines' => [1] * 10, 'branches' => branches })
-      end
-      refusals = TestCoverage.untaken_refusals(files)
-      assert_equal([['app/controllers/x.rb', 1, 'halt 403 unless admin? || owner?'], ['app/controllers/x.rb', 2, 'kick! if banned?'],
-                    ['app/controllers/x.rb', 6, 'not_found']], refusals.map(&:to_a))
-
-      summary = TestCoverage.untaken_refusals_summary(files, limit: 2)
-      assert_includes summary, "\n### Untaken refusals: 3\n"
-      assert_includes summary, '| app/controllers/x.rb:1 | <code>halt 403 unless admin? &#124;&#124; owner?</code> |'
-      assert_includes summary, "\n…and 1 more"
-      refute(summary.any? { |row| row.include?('x.rb:6') })
-    end
-  ensure
-    SimpleCov.root(Dir.pwd)
-  end
-
-
-  # The map draws each point's pin from map.js's models, with its colour and icon: a model the /points route shows
-  # popups for (app/controllers/map.rb) but map.js doesn't list puts no pin on the map at all
-  def test_every_model_on_maps_has_a_pin
-    points_models = File.read(File.join(ROOT, 'app/controllers/map.rb'))[/%w\[([^\]]+)\]\.include\?\(decrypted\[:model_name\]\)/, 1].split
-    pin_models = File.read(File.join(ROOT, 'app/assets/javascripts/map.js')).scan(/\{ name: '(\w+)', color:/).flatten
-    assert_includes points_models, 'Event'
-    assert_empty points_models - pin_models, 'Add these models to the models in app/assets/javascripts/map.js, with a colour and icon for their pins'
   end
 end

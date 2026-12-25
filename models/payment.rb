@@ -2,6 +2,7 @@ class Payment
   include Mongoid::Document
   include Mongoid::Timestamps
   include CoreExtensions
+  include PaymentCompletable
 
   belongs_to_without_parent_validation :account
   belongs_to_without_parent_validation :gathering
@@ -15,7 +16,6 @@ class Payment
   field :coinbase_checkout_id, type: String
   field :evm_secret, type: String
   field :evm_amount, type: BigDecimal
-  field :payment_completed, type: Boolean
 
   has_many :notifications, as: :notifiable, dependent: :destroy
 

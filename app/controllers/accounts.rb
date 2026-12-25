@@ -131,7 +131,7 @@ Dandelion::App.controller do
     @body_class = 'lavender-wash'
     @account = Account.new
     @account.default_currency ||= visitor_currency
-    load_context
+    owner_from_params
     erb :'accounts/new'
   end
 
@@ -140,7 +140,7 @@ Dandelion::App.controller do
     @account.password = Account.generate_password # not used
     @account.default_currency ||= visitor_currency
     @account.locale = Account.visitor_locale if @account.locale.blank? # the language they were reading in
-    load_context
+    owner_from_params
 
     validate_recaptcha unless recaptcha_skip_secret_valid?
     omniauth_data = session['omniauth.auth'] if params[:omniauth_signup]
@@ -178,7 +178,7 @@ Dandelion::App.controller do
     sign_in_code_required!
     @account = current_account
     @account.default_currency ||= visitor_currency
-    load_context
+    owner_from_params
     erb :'accounts/edit'
   end
 
@@ -326,7 +326,7 @@ Dandelion::App.controller do
   post '/accounts/edit' do
     sign_in_required!
     @account = current_account
-    load_context
+    owner_from_params
 
     account_params = params[:account]
     if account_params.is_a?(Hash)

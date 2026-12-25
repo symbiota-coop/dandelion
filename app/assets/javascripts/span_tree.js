@@ -7,9 +7,9 @@
 // with an elbow, ├ or, for the last child, └ where the line stops. Which child is last depends on the order,
 // so call this again after reordering rows.
 window.drawSpanTreeGuides = function(table) {
-  var rows = $(table).find('tbody tr').get()
-  var parentOf = {}
-  var lastChildOf = {}
+  const rows = $(table).find('tbody tr').get()
+  const parentOf = {}
+  const lastChildOf = {}
   rows.forEach(function(row) {
     parentOf[row.dataset.id] = row.dataset.parent
     lastChildOf[row.dataset.parent] = row.dataset.id
@@ -17,14 +17,14 @@ window.drawSpanTreeGuides = function(table) {
 
   rows.forEach(function(row) {
     // The row and its ancestors, from the top down
-    var chain = [row.dataset.id]
+    const chain = [row.dataset.id]
     while (parentOf[chain[0]]) chain.unshift(parentOf[chain[0]])
 
     $(row).find('.span-tree-guide').each(function(i) {
       // Guide i holds the line of chain[i]'s children; chain[i + 1] is the one on this row's path
-      var id = chain[i + 1]
-      var last = lastChildOf[chain[i]] === id
-      var kind = id === row.dataset.id ? (last ? 'elbow' : 'tee') : (last ? '' : 'line')
+      const id = chain[i + 1]
+      const last = lastChildOf[chain[i]] === id
+      const kind = id === row.dataset.id ? (last ? 'elbow' : 'tee') : (last ? '' : 'line')
       this.className = 'span-tree-guide ' + kind
     })
   })
@@ -43,20 +43,20 @@ $(function() {
   }
   $('.span-tree').each(function() { showSort($(this)) })
   $(document).on('click', '.span-tree th[data-sort]', function() {
-    var table = $(this).closest('table')
-    var key = $(this).data('sort')
+    const table = $(this).closest('table')
+    const key = $(this).data('sort')
     // Names and starts go up first, times down
-    var dir = table.data('sort') === key ? -table.data('sort-dir') : (key === 'name' || key === 'start' ? 1 : -1)
+    const dir = table.data('sort') === key ? -table.data('sort-dir') : (key === 'name' || key === 'start' ? 1 : -1)
     table.data('sort', key).data('sort-dir', dir)
 
-    var tbody = table.children('tbody')
-    var byParent = {}
+    const tbody = table.children('tbody')
+    const byParent = {}
     tbody.children('tr').each(function() { (byParent[this.dataset.parent] = byParent[this.dataset.parent] || []).push(this) })
-    var ordered = []
+    const ordered = []
     ;(function add(parentId) {
       (byParent[parentId] || []).sort(function(a, b) {
-        var x = $(a).data(key)
-        var y = $(b).data(key)
+        const x = $(a).data(key)
+        const y = $(b).data(key)
         return (key === 'name' ? String(x).localeCompare(String(y)) : x - y) * dir
       }).forEach(function(row) {
         ordered.push(row)
@@ -78,8 +78,8 @@ $(function() {
     })
   }
   $(document).on('click', '.span-tree .span-tree-toggle', function() {
-    var table = $(this).closest('table')
-    var row = $(this).closest('tr')
+    const table = $(this).closest('table')
+    const row = $(this).closest('tr')
     row.toggleClass('collapsed')
     row.hasClass('collapsed') ? hide(table, row[0].dataset.id) : show(table, row[0].dataset.id)
   })

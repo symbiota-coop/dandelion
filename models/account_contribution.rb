@@ -2,6 +2,7 @@ class AccountContribution
   include Mongoid::Document
   include Mongoid::Timestamps
   include CoreExtensions
+  include PaymentCompletable
 
   belongs_to_without_parent_validation :account, optional: true
   belongs_to_without_parent_validation :event, optional: true
@@ -12,7 +13,6 @@ class AccountContribution
   field :session_id, type: String
   field :payment_intent, type: String
   field :coinbase_checkout_id, type: String
-  field :payment_completed, type: Boolean
   field :source, type: String
 
   before_validation do

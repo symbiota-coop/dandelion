@@ -33,7 +33,7 @@
   <% @event_feedback.answers.each_with_index { |qa,i| q = qa[0]; a = qa[1] %>
   <tr>
     <th>
-      <%== Sanitize.fragment(Rinku.auto_link(q), Sanitize::Config::DANDELION) %>
+      <%= rich_text(q, links: true) %>
     </th>
     <td>
       <% if a %>

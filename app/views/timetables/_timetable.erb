@@ -14,8 +14,8 @@
           $('.tactivity').draggable({revert: "invalid"})
           $('.tactivity-accept').droppable({
             drop: function (event, ui) {
-              var tactivity = $(ui.draggable)
-              var accept = $(this)
+              const tactivity = $(ui.draggable)
+              const accept = $(this)
               $.post(<%== "/g/#{@gathering.slug}/tactivities/".to_json %> + $(tactivity).attr('data-tactivity-id') + '/schedule', {tslot_id: $(accept).attr('data-tslot-id'), space_id: $(accept).attr('data-space-id')}, function () {
                 $(accept).droppable("option", "disabled", true)
                 if (tactivity.parent().hasClass('tactivity-accept'))

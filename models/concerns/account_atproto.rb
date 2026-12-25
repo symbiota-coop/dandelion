@@ -14,6 +14,10 @@ module AccountAtproto
     feed_data['feed'] || []
   rescue Faraday::Error
     nil
+  rescue StandardError => e
+    # A response not shaped as expected: the profile page goes on without the posts
+    ErrorReporting.capture_exception(e, context: { atproto_handle: atproto_handle })
+    nil
   end
 
   def atproto_links

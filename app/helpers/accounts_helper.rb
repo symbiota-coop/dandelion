@@ -73,18 +73,6 @@ Dandelion::App.helpers do
     followerships.find_by(account_id: account_id) || halt(422, t('helpers.accounts_helper.only_followers_made_admins'))
   end
 
-  def load_context
-    if params[:organisation_id]
-      @organisation = Organisation.find(params[:organisation_id])
-    elsif params[:activity_id]
-      @activity = Activity.find(params[:activity_id])
-    elsif params[:local_group_id]
-      @local_group = LocalGroup.find(params[:local_group_id])
-    elsif params[:event_id]
-      @event = Event.find(params[:event_id])
-    end
-  end
-
   def handle_successful_account_creation
     flash[:notice] = t('helpers.accounts_helper.created_html')
     unless params[:recaptcha_skip_secret]

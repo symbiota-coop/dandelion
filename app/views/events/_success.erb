@@ -15,7 +15,7 @@
 
     <% if @event.thank_you_text %>
       <div class="wysiwyg">
-        <%== Sanitize.fragment(@event.thank_you_text, Sanitize::Config::DANDELION) %>
+        <%= rich_text(@event.thank_you_text) %>
       </div>
     <% end %>
 

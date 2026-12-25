@@ -234,7 +234,7 @@ Read `docs/agents/SECURITY.md` before reporting a vulnerability, and when you ch
 
 - `name`, `title` and `subject` are stripped of tags before validation (`sanitize_fields`), so outputting one unescaped isn't an XSS on its own without a write path that skips validation
 - Forms set only a model's `form_attributes` (or `permitted_attributes`), less its `protected_attributes`. A new field forms mustn't set goes in `protected_attributes`
-- `<%= %>` escapes; look at `<%==`, `.html_safe` and `raw` for XSS. Form params have `$` operators stripped; JSON bodies don't
+- `<%= %>` escapes; look at `<%==`, `.html_safe` and `raw` for XSS. Templates show rich text with `rich_text(html)`, not Sanitize (`Dandelion/RichText`). Form params have `$` operators stripped; JSON bodies don't
 - A user's file reaches libvips only after `ImageSignature` has seen image bytes; anything new that hands one to libvips needs the same check
 - Never rate limit by IP or by account (`Dandelion/IpRateLimit`): cap costly routes for everyone at once (`SiteLimit`), and emails by the receiving address (`RecipientLimit`)
 

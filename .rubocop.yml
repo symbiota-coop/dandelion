@@ -282,6 +282,10 @@ Dandelion/MailgunDirect:
 Dandelion/Redcarpet:
   Exclude:
     - lib/markdown_renderer.rb
+# Templates show rich text with the helpers in app/helpers/markup_helpers.rb, which call Sanitize themselves
+Dandelion/RichText:
+  Include:
+    - app/views/**/*.erb
 # The emails' own nl2br (email templates don't have the app's helpers), for everything else
 Dandelion/EscapedLineBreaks:
   Exclude:

@@ -22,7 +22,7 @@
       <td><%= m rpayment.amount, rpayment.currency %></td>
       <td>
         <% if rpayment.notes %>
-          <%== Sanitize.fragment(rpayment.notes.gsub("\n",'<br />'), Sanitize::Config::DANDELION) %>
+          <%= rich_text(rpayment.notes.gsub("\n",'<br />')) %>
         <% end %>
       </td>
       <td><%= rpayment.created_at %><% if rpayment.account %> <%= t('.by_html', link: link_to(rpayment.account.name, "/u/#{rpayment.account.username}")) %><% end %></td>

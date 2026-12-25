@@ -31,11 +31,11 @@
       <script>
         $(function () {
           $('#subscriptions-filter').on('input', function () {
-            var q = $(this).val().toLowerCase()
+            const q = $(this).val().toLowerCase()
             $('#subscriptions .subscription-cards .card').each(function () {
-              var card = $(this)
-              var matchesParent = card.find('.subscription-row:not(.subscription-child) > a:not(.subscription-toggle)').text().toLowerCase().indexOf(q) !== -1
-              var matchesChild = q && card.find('.subscription-child > a').text().toLowerCase().indexOf(q) !== -1
+              const card = $(this)
+              const matchesParent = card.find('.subscription-row:not(.subscription-child) > a:not(.subscription-toggle)').text().toLowerCase().indexOf(q) !== -1
+              const matchesChild = q && card.find('.subscription-child > a').text().toLowerCase().indexOf(q) !== -1
               card.toggle(matchesParent || !!matchesChild)
               if (matchesChild && !matchesParent) setSubscriptionChildren(card, true)
             })
@@ -55,7 +55,7 @@
       $(function () {
         $('#subscriptions').on('click', '.subscription-toggle', function (e) {
           e.preventDefault()
-          var card = $(this).closest('.card')
+          const card = $(this).closest('.card')
           setSubscriptionChildren(card, !$(this).hasClass('open'))
         })
       })

@@ -33,7 +33,7 @@
 <%= comment_reactions.count %>
 </a>
 <span style="display: none">
-  <%== comment_reactions.map { |comment_reaction| Sanitize.fragment(comment_reaction.account.name) }.join('<br />') %>
+  <%== comment_reactions.map { |comment_reaction| strip_html(comment_reaction.account.name) }.join('<br />') %>
 </span>
 <% } %>
 <% end %>

@@ -9,10 +9,15 @@ class IntegrationsWhatsappTest < ActiveSupport::TestCase
   SECRET = 'whatsapp-app-secret'.freeze
   ADMIN_PHONE = '447700900123'.freeze
 
-  # Meta's Graph API as the webhook calls it: the audio's download URL, then its bytes, and the messages it sends
-  FakeGraph = Struct.new(:requests, :send_status) do
+  # Meta's Graph API as the webhook calls it: the audio's download URL, then its bytes, and the messages it sends. It
+  # records the client's timeouts, and raises `error` (a timeout, a refused connection) instead of answering if given one
+  FakeGraph = Struct.new(:requests, :send_status, :timeouts, :error) do
+    def auth(_token) = self
+
     def get(url)
       requests << [:get, url]
+      raise error if error
+
       body = url.start_with?('https://graph.facebook.com/') ? { url: 'https://lookaside.fbsbx.com/audio.ogg' }.to_json : 'OGG BYTES'
       Struct.new(:body).new(body)
     end
@@ -34,12 +39,11 @@ class IntegrationsWhatsappTest < ActiveSupport::TestCase
   end
 
   # Delivers a payload signed as Meta signs it, with the Graph API and OpenRouter faked; gives the Graph API requests
-  def deliver(body, secret: SECRET, transcript: 'um so this is the note', cleaned: 'This is the note.', send_status: 200)
-    graph = FakeGraph.new([], send_status)
+  def deliver(body, secret: SECRET, transcript: 'um so this is the note', cleaned: 'This is the note.', send_status: 200, graph: FakeGraph.new([], send_status))
     payload = body.to_json
     signature = "sha256=#{OpenSSL::HMAC.hexdigest('sha256', secret, payload)}"
     with_env('WHATSAPP_APP_SECRET' => SECRET, 'WHATSAPP_ACCESS_TOKEN' => 'token', 'WHATSAPP_PHONE_NUMBER_ID' => '999', 'REDIS_URL' => nil) do
-      HTTP.stub(:auth, ->(*) { graph }) do
+      HTTP.stub(:timeout, ->(options) { graph.tap { graph.timeouts = options } }) do
         OpenRouter.stub(:transcribe, ->(*, **) { transcript.is_a?(Exception) ? raise(transcript) : transcript }) do
           OpenRouter.stub(:chat, ->(*, **) { cleaned }) do
             post '/whatsapp', payload, 'CONTENT_TYPE' => 'application/json', 'HTTP_X_HUB_SIGNATURE_256' => signature
@@ -120,6 +124,21 @@ class IntegrationsWhatsappTest < ActiveSupport::TestCase
     end
     assert texts.first.start_with?('Paragraph 0')
     assert_equal (paragraphs + [long_paragraph.strip]).join(' ').split.length, texts.map { |text| text.sub(/ \(\d+\/\d+\)\z/, '') }.join(' ').split.length
+  end
+
+  test "the Graph API gets a few seconds, and one that doesn't answer in them fails the delivery as a refused one does" do
+    admin_on_whatsapp
+    graph = FakeGraph.new([], 200)
+    deliver(audio_message, graph: graph)
+    assert_equal 200, last_response.status
+    assert_equal({ connect: 5, write: 10, read: 15 }, graph.timeouts)
+
+    [HTTP::TimeoutError, HTTP::ConnectionError].each do |error|
+      graph = FakeGraph.new([], 200, nil, error)
+      assert_raises(error) { deliver(audio_message, graph: graph) }
+      assert_equal [[:get, 'https://graph.facebook.com/v21.0/12345']], graph.requests
+      assert_empty sent_texts(graph.requests)
+    end
   end
 
   test 'a transcription that comes back blank is an error, and nothing is sent' do

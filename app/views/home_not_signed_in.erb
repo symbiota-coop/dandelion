@@ -139,10 +139,10 @@
   </div>
   <script>
     $(function () {
-      var $mapContainer = $('#homepage-map')
-      var mapLoaded = false
+      const $mapContainer = $('#homepage-map')
+      let mapLoaded = false
 
-      var observer = new IntersectionObserver(function (entries) {
+      const observer = new IntersectionObserver(function (entries) {
         if (entries[0].isIntersecting && !mapLoaded) {
           mapLoaded = true
           observer.disconnect()

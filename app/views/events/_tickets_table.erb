@@ -12,7 +12,7 @@
       name = ticket.name.present? ? ticket.name : (ticket.account&.name)
       email = ticket.email.present? ? ticket.email : (ticket.account&.email)
       next unless name && email
-      "#{Sanitize.fragment(name)} &lt;#{Sanitize.fragment(email)}&gt;"
+      "#{strip_html(name)} &lt;#{strip_html(email)}&gt;"
     end.compact.uniq
     %>
     <%== email_list.join(', ') %>
@@ -37,7 +37,7 @@
 <script>
   $(function () {
 
-    var colIndex = $("#tickets th").toArray().indexOf($("th[data-col-name='created-at']")[0])
+    const colIndex = $("#tickets th").toArray().indexOf($("th[data-col-name='created-at']")[0])
 
     $(document).ajaxStop(function() {
       if (!$('#tickets').hasClass('dataTable')) {

@@ -2,8 +2,8 @@
 
 <script>
   $(function () {
-    var currencyPrefix = <%== money_symbol(@event_boost.currency).to_json %>
-    var minHourlyAmount = <%== @min_hourly_boost.to_f.to_json %>
+    const currencyPrefix = <%== money_symbol(@event_boost.currency).to_json %>
+    const minHourlyAmount = <%== @min_hourly_boost.to_f.to_json %>
 
     function formatBoostInputNumber (n) {
       if (typeof n !== 'number' || isNaN(n)) return ''
@@ -11,21 +11,21 @@
     }
 
     function updateBoostTotal() {
-      var hours = parseInt($('#event_boost_hours').val(), 10)
-      var hourlyAmount = parseFloat($('#event_boost_hourly_amount').val())
+      const hours = parseInt($('#event_boost_hours').val(), 10)
+      const hourlyAmount = parseFloat($('#event_boost_hourly_amount').val())
 
       if (isNaN(hours) || isNaN(hourlyAmount)) {
         $('#event-boost-total').text('')
         return
       }
 
-      var total = hours * hourlyAmount
-      var totalStr = total.toFixed(2).replace(/\.?0+$/, '').replace(/\.$/, '')
+      const total = hours * hourlyAmount
+      const totalStr = total.toFixed(2).replace(/\.?0+$/, '').replace(/\.$/, '')
       $('#event-boost-total').text(currencyPrefix + totalStr)
     }
 
     $('#event_boost_hourly_amount').on('change', function () {
-      var v = parseFloat($(this).val())
+      const v = parseFloat($(this).val())
       if (!isNaN(v) && v > 0 && v < minHourlyAmount) {
         $(this).val(formatBoostInputNumber(minHourlyAmount))
         updateBoostTotal()
@@ -33,7 +33,7 @@
     })
 
     $('#event_boost_hourly_amount').on('blur', function () {
-      var v = parseFloat($(this).val())
+      const v = parseFloat($(this).val())
       if (!isNaN(v) && v > 0) {
         $(this).val(formatBoostInputNumber(v))
       }
@@ -43,15 +43,15 @@
     updateBoostTotal()
 
     $('#event-boost-form').on('submit', function () {
-      var $form = $(this)
-      var $button = $form.find('button[type=submit]')
+      const $form = $(this)
+      const $button = $form.find('button[type=submit]')
 
       $button.find('i').show()
       $form.css('opacity', 0.5)
 
       $.post(<%== "#{@event.path}/boosts".to_json %>, $form.serializeObject(), function (data) {
         if (data.session_id) {
-          var stripe = Stripe(<%== ENV['STRIPE_PK'].to_json %>)
+          const stripe = Stripe(<%== ENV['STRIPE_PK'].to_json %>)
           stripe.redirectToCheckout({sessionId: data.session_id})
         } else if (data.error) {
           alert(data.error)

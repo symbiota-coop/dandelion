@@ -43,8 +43,8 @@ if youngest && oldest %>
       </div>
       <script>
         $(function() {
-          var ctx = document.getElementById("canvas-age").getContext("2d")
-          var config = {
+          const ctx = document.getElementById("canvas-age").getContext("2d")
+          const config = {
             type: 'doughnut',
             data: {
               labels: <%== data.keys.map { |p| t('.people_in_their_chart', decade: p) }.to_json %>,
@@ -106,8 +106,8 @@ if youngest && oldest %>
     </div>
     <script>
       $(function() {
-        var ctx = document.getElementById("canvas-gender").getContext("2d")
-        var config = {
+        const ctx = document.getElementById("canvas-gender").getContext("2d")
+        const config = {
           type: 'doughnut',
           data: {
             labels: <%== [t('.women'), t('.men'), t('.other')].to_json %>,

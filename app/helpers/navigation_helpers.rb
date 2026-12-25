@@ -85,10 +85,10 @@ Dandelion::App.helpers do
 
   # The title of the bottom sheet a dropdown opens as on mobile: the toggle's text without its HTML
   def mobile_modal_title(html)
-    ERB::Util.html_escape(CGI.unescapeHTML(Sanitize.fragment(html)).squish)
+    ERB::Util.html_escape(CGI.unescapeHTML(strip_html(html)).squish)
   end
 
-  # The organisation, activity, local group or event a page shared between them is for (load_context sets which), and
+  # The organisation, activity, local group or event a page shared between them is for (owner_from_params sets which), and
   # its kind, for pages like discount codes and mailers
   def context_record
     if @organisation then [:organisation, @organisation]

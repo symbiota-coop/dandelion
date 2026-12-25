@@ -78,9 +78,9 @@
 <script>
   $(function () {
     function fitColumns () {
-      var body = $('.newspaper-body').removeClass('newspaper-sidebar')
+      const body = $('.newspaper-body').removeClass('newspaper-sidebar')
       $('.newspaper-columns').removeClass('newspaper-single').each(function () {
-        var block = $(this)
+        const block = $(this)
         if (parseInt(block.css('column-count'), 10) > 1 && block.outerHeight() > window.innerHeight * 0.75) {
           if (block.hasClass('newspaper-stories') && $('.newspaper-features').length) {
             body.addClass('newspaper-sidebar')

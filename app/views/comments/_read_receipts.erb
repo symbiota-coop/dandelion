@@ -1,6 +1,6 @@
 <% if comment.read_receipts.exists? %>
   <a href="javascript:;" class="subtle" data-bs-toggle="tooltip"><%= t('.read_this', count: comment.read_receipts.count) %></a>
   <span style="display: none">
-    <%== comment.read_receipts(true).map { |read_receipt| Sanitize.fragment(read_receipt.account.name) }.join('<br />') %>
+    <%== comment.read_receipts(true).map { |read_receipt| strip_html(read_receipt.account.name) }.join('<br />') %>
   </span>
 <% end %>

@@ -20,7 +20,7 @@
 <div class="mt-3">
   <script>
     $(function () {
-      var colIndex = $("#donations th").toArray().indexOf($("th[data-col-name='amount']")[0])
+      const colIndex = $("#donations th").toArray().indexOf($("th[data-col-name='amount']")[0])
       $('#donations').DataTable({info: false, paging: false, searching: false, order: [[colIndex, "desc"]]})
     })
   </script>

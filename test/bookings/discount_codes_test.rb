@@ -167,6 +167,32 @@ class BookingsDiscountCodesTest < ActiveSupport::TestCase
     assert_nil DiscountCode.find_by(code: 'MINE')
   end
 
+  test "an activity's or local group's codes are for its admins only, and the first of the owners named is the one used" do
+    create_full_event_hierarchy
+    stranger = FactoryBot.create(:account)
+
+    { activity_id: @activity, local_group_id: @local_group }.each do |param, owner|
+      sign_in_with_rack(stranger)
+      post '/discount_codes/new', param => owner.id.to_s, discount_code: { code: 'STRANGER', percentage_discount: '100' }
+      assert last_response.redirect?
+      assert_equal owner.path, URI(last_response.location).path
+      assert_equal 0, DiscountCode.count
+
+      # The same request from its admin
+      sign_in_with_rack(@account)
+      post '/discount_codes/new', param => owner.id.to_s, discount_code: { code: param.to_s.upcase, percentage_discount: '10' }
+      assert_equal "#{owner.path}/discount_codes", URI(last_response.location).path
+      assert_equal [param.to_s.upcase], owner.discount_codes.pluck(:code)
+      DiscountCode.delete_all
+    end
+
+    # An organisation named alongside an activity wins; one named but not found is a 404, not the next one
+    post '/discount_codes/new', organisation_id: @organisation.id.to_s, activity_id: @activity.id.to_s, discount_code: { code: 'BOTH', percentage_discount: '10' }
+    assert_equal [@organisation], DiscountCode.all.map(&:codeable)
+    get "/discount_codes/new?activity_id=#{BSON::ObjectId.new}&local_group_id=#{@local_group.id}"
+    assert_equal 404, last_response.status
+  end
+
   test "an admin of one organisation can't reach another's codes through their own" do
     covers_route 'GET /discount_codes/:discount_code_id/edit'
     covers_route 'POST /discount_codes/:discount_code_id/destroy'

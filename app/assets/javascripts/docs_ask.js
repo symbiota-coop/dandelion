@@ -1,12 +1,12 @@
 /* global $, marked, DOMPurify */
 
 (function () {
-  var TICK_MS = 30
-  var TIMEOUT_MS = 120000
-  var VERB_MS = 3000
-  var FADE_MS = 1000
+  const TICK_MS = 30
+  const TIMEOUT_MS = 120000
+  const VERB_MS = 3000
+  const FADE_MS = 1000
   // https://gist.github.com/TeamDman/c7ef26ca8f2b64b2770681438a65e830
-  var VERBS = [
+  const VERBS = [
     'Accomplishing', 'Actioning', 'Actualizing', 'Architecting', 'Baking', 'Beaming', "Beboppin'",
     'Befuddling', 'Billowing', 'Blanching', 'Bloviating', 'Boogieing', 'Boondoggling', 'Booping',
     'Bootstrapping', 'Brewing', 'Bunning', 'Burrowing', 'Calculating', 'Canoodling', 'Caramelizing',
@@ -35,42 +35,42 @@
     'Waddling', 'Wandering', 'Warping', 'Whatchamacalliting', 'Whirlpooling', 'Whirring', 'Whisking',
     'Wibbling', 'Working', 'Wrangling', 'Zesting', 'Zigzagging'
   ]
-  var REPO = 'symbiota-coop/dandelion'
-  var HOST = 'https://deepwiki.com'
-  var WIKI_URL = HOST + '/' + REPO
-  var USER_FOCUS = 'This question is from a Dandelion organiser or attendee using the product, not a developer reading the code. Answer in product terms: what to click and what happens. Never mention file names, file paths, partials, models, routes, helpers, class names, or line numbers. Do not include a Notes section. Do not include a "Wiki pages you might want to explore" section.'
+  const REPO = 'symbiota-coop/dandelion'
+  const HOST = 'https://deepwiki.com'
+  const WIKI_URL = HOST + '/' + REPO
+  const USER_FOCUS = 'This question is from a Dandelion organiser or attendee using the product, not a developer reading the code. Answer in product terms: what to click and what happens. Never mention file names, file paths, partials, models, routes, helpers, class names, or line numbers. Do not include a Notes section. Do not include a "Wiki pages you might want to explore" section.'
 
-  var root = document.getElementById('deepwiki-answer')
+  const root = document.getElementById('deepwiki-answer')
   if (!root) return
 
-  var MCP_URL = root.getAttribute('data-deepwiki-mcp') || 'https://mcp.deepwiki.com/mcp'
-  var question = (root.getAttribute('data-deepwiki-question') || '').trim()
+  const MCP_URL = root.getAttribute('data-deepwiki-mcp') || 'https://mcp.deepwiki.com/mcp'
+  const question = (root.getAttribute('data-deepwiki-question') || '').trim()
   if (!question) return
 
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  var targetHtml = ''
-  var targetChars = 0
-  var shownChars = 0
-  var done = false
-  var failed = false
-  var tickTimer = null
-  var timeoutTimer = null
-  var verbTimer = null
-  var fadeTimer = null
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  let targetHtml = ''
+  let targetChars = 0
+  let shownChars = 0
+  let done = false
+  let failed = false
+  let tickTimer = null
+  let timeoutTimer = null
+  let verbTimer = null
+  let fadeTimer = null
 
   function textLength (el) {
     return el ? (el.textContent || '').length : 0
   }
 
   function parseHtml (html) {
-    var div = document.createElement('div')
+    const div = document.createElement('div')
     div.innerHTML = html || ''
     return div
   }
 
   function eachChild (node, fn) {
-    var children = Array.prototype.slice.call(node.childNodes)
-    for (var i = 0; i < children.length; i++) fn(children[i])
+    const children = Array.prototype.slice.call(node.childNodes)
+    for (let i = 0; i < children.length; i++) fn(children[i])
   }
 
   function htmlTextLength (html) {
@@ -78,10 +78,10 @@
   }
 
   function htmlUpTo (html, maxChars) {
-    var div = parseHtml(html)
-    var left = maxChars
+    const div = parseHtml(html)
+    let left = maxChars
 
-    var walk = function (node) {
+    const walk = function (node) {
       if (left <= 0) {
         if (node.parentNode) node.parentNode.removeChild(node)
         return
@@ -113,7 +113,7 @@
 
   function readCache () {
     try {
-      var raw = window.sessionStorage.getItem(cacheKey())
+      const raw = window.sessionStorage.getItem(cacheKey())
       return raw ? JSON.parse(raw) : null
     } catch {
       return null
@@ -150,26 +150,26 @@
   }
 
   function extractSourceUrl (text) {
-    var match = String(text || '').match(/View this search on DeepWiki:\s*(https:\/\/deepwiki\.com\/search\/[^\s]+)/i)
+    const match = String(text || '').match(/View this search on DeepWiki:\s*(https:\/\/deepwiki\.com\/search\/[^\s]+)/i)
     return match ? match[1] : ''
   }
 
   function answerHtml (markdown) {
     if (!markdown || !window.marked || !window.DOMPurify) return ''
 
-    var html = marked.parse(markdown, { gfm: true })
-    var clean = DOMPurify.sanitize(html, { ADD_ATTR: ['target'] })
-    var div = parseHtml(clean)
+    const html = marked.parse(markdown, { gfm: true })
+    const clean = DOMPurify.sanitize(html, { ADD_ATTR: ['target'] })
+    const div = parseHtml(clean)
 
     Array.prototype.forEach.call(div.querySelectorAll('table'), function (table) {
       table.className = ['table', 'table-bordered', table.className].filter(Boolean).join(' ')
-      var wrap = document.createElement('div')
+      const wrap = document.createElement('div')
       wrap.className = 'doc-table-wrap'
       table.parentNode.insertBefore(wrap, table)
       wrap.appendChild(table)
     })
     Array.prototype.forEach.call(div.querySelectorAll('a[href]'), function (a) {
-      var href = a.getAttribute('href') || ''
+      const href = a.getAttribute('href') || ''
       if (/^https?:\/\//i.test(href)) {
         a.setAttribute('target', '_blank')
         a.setAttribute('rel', 'noopener noreferrer')
@@ -179,8 +179,8 @@
   }
 
   function parseSse (text) {
-    var blocks = []
-    var current = []
+    const blocks = []
+    let current = []
     String(text || '').split(/\r?\n/).forEach(function (line) {
       if (line.indexOf('data:') === 0) current.push(line.replace(/^data:\s?/, ''))
       else if (!line && current.length) {
@@ -195,9 +195,9 @@
 
   function mcpText (payload) {
     if (payload.error) throw new Error(payload.error.message || 'DeepWiki error')
-    var result = payload.result || {}
+    const result = payload.result || {}
     if (result.isError) throw new Error('DeepWiki error')
-    var content = result.content
+    const content = result.content
     if (Array.isArray(content)) {
       return content.map(function (item) {
         return item && item.type === 'text' ? item.text : ''
@@ -208,7 +208,7 @@
   }
 
   function pickVerb (current) {
-    var verb
+    let verb
     do {
       verb = VERBS[Math.floor(Math.random() * VERBS.length)] + '...'
     } while (VERBS.length > 1 && verb === current)
@@ -223,7 +223,7 @@
   }
 
   function startVerbs () {
-    var el = root.querySelector('.docs-ask-status-word')
+    const el = root.querySelector('.docs-ask-status-word')
     if (!el) return
     el.textContent = pickVerb(el.textContent)
     if (reduceMotion) return
@@ -240,22 +240,22 @@
   function render () {
     if (failed) {
       stopVerbs()
-      var href = sourceUrl()
+      const href = sourceUrl()
       root.innerHTML = '<div class="alert alert-danger">' + t('docs_ask.failed_html', { href: href }) + '</div>'
       return
     }
     if (!targetHtml) return
 
     stopVerbs()
-    var html = (done && shownChars >= targetChars) || reduceMotion ? targetHtml : htmlUpTo(targetHtml, shownChars)
+    const html = (done && shownChars >= targetChars) || reduceMotion ? targetHtml : htmlUpTo(targetHtml, shownChars)
     root.innerHTML = '<div class="docs-deepwiki-answer">' + html + '</div>'
   }
 
   function step () {
     if (failed) return
     if (shownChars < targetChars) {
-      var behind = targetChars - shownChars
-      var jump = reduceMotion ? behind : (behind > 400 ? 28 : behind > 80 ? 10 : 3)
+      const behind = targetChars - shownChars
+      const jump = reduceMotion ? behind : (behind > 400 ? 28 : behind > 80 ? 10 : 3)
       shownChars = Math.min(targetChars, shownChars + jump)
       render()
     } else if (done) {
@@ -292,7 +292,7 @@
   }
 
   function ask () {
-    var cached = readCache()
+    const cached = readCache()
     if (cached && cached.html) {
       finish(cached.html, cached.source_url)
       return
@@ -318,10 +318,10 @@
       })
     }).then(function (body) {
       if (failed) return
-      var text = mcpText(parseSse(body))
+      const text = mcpText(parseSse(body))
       if (!text.trim()) throw new Error('empty')
-      var href = extractSourceUrl(text)
-      var html = answerHtml(cleanMarkdown(text))
+      const href = extractSourceUrl(text)
+      const html = answerHtml(cleanMarkdown(text))
       if (!html) throw new Error('empty html')
       writeCache({ html: html, source_url: href })
       finish(html, href)

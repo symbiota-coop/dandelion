@@ -2,14 +2,14 @@
 <% text_class = defined?(event_facilitators) ? 'text-body' : '' %>
 <% if ef.exists? %>
   <%== ef.map { |event_facilitation|
-          %(<a target="_parent" class="#{text_class}" href="/u/#{event_facilitation.account.username}">#{Sanitize.fragment(event_facilitation.account.name)}</a>)
+          %(<a target="_parent" class="#{text_class}" href="/u/#{event_facilitation.account.username}">#{strip_html(event_facilitation.account.name)}</a>)
         }.to_sentence(last_word_connector: t('.and')) %>
   <% if !@organisation && event.organisation %>
     <%= t('.in_collaboration_with') %>
   <% end %>
 <% end %>
 <% if !@organisation && event.organisation %>
-  <% organisations = []; organisations << %(<a target="_parent" class="#{text_class}" href="/o/#{Sanitize.fragment(event.organisation.slug)}">#{Sanitize.fragment(event.organisation.name)}</a>) %>
-  <% event.cohostships.map(&:organisation).compact.each { |organisation| organisations << %(<a target="_parent" class="#{text_class}" href="/o/#{Sanitize.fragment(organisation.slug)}">#{Sanitize.fragment(organisation.name)}</a>) } %>
+  <% organisations = []; organisations << %(<a target="_parent" class="#{text_class}" href="#{event.organisation.path}">#{strip_html(event.organisation.name)}</a>) %>
+  <% event.cohostships.map(&:organisation).compact.each { |organisation| organisations << %(<a target="_parent" class="#{text_class}" href="#{organisation.path}">#{strip_html(organisation.name)}</a>) } %>
   <%== organisations.to_sentence(last_word_connector: t('.and')) %>
 <% end %>

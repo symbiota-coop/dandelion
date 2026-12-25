@@ -2,6 +2,7 @@ class EventBoost
   include Mongoid::Document
   include Mongoid::Timestamps
   include CoreExtensions
+  include PaymentCompletable
 
   MINIMUM_HOURLY_AMOUNT_MULTIPLIER = 1
 
@@ -17,7 +18,6 @@ class EventBoost
   field :hourly_weight_gbp_pence, type: Integer
   field :session_id, type: String
   field :payment_intent, type: String
-  field :payment_completed, type: Boolean
 
   validates_presence_of :event, :account, :start_time, :hours, :hourly_amount, :currency, :total_amount
   validates_inclusion_of :currency, in: FIAT_CURRENCIES
@@ -36,14 +36,6 @@ class EventBoost
   validate :start_time_in_the_future
 
   before_validation :set_derived_fields
-
-  def self.complete
-    self.and(payment_completed: true)
-  end
-
-  def self.incomplete
-    self.and(payment_completed: false)
-  end
 
   def self.active_at(time = Time.current)
     complete.and(:start_time.lte => time, :end_time.gt => time)
@@ -160,14 +152,6 @@ class EventBoost
     return nil unless m
 
     m * MINIMUM_HOURLY_AMOUNT_MULTIPLIER
-  end
-
-  def complete?
-    payment_completed?
-  end
-
-  def incomplete?
-    !payment_completed?
   end
 
   def active?(time = Time.current)

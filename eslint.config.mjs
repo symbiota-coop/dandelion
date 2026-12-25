@@ -149,6 +149,9 @@ const rules = {
   // Files that define the shared functions above declare them, which is not a redeclaration
   'no-redeclare': ['error', { builtinGlobals: false }],
   'no-empty': ['error', { allowEmptyCatch: true }],
+  // let and const are block-scoped and can't be read before they're declared. A top-level var in a classic script is a
+  // window global that other files and templates may read (shared above): keep one of those with a disable saying so
+  'no-var': 'error',
   'prefer-const': 'error',
   // == converts types ('' == 0); smart still allows == null, which matches null and undefined
   eqeqeq: ['error', 'smart'],

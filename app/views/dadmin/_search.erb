@@ -14,16 +14,16 @@
 <script>
   $(function () {
 
-    var fields = <%== dadmin_search_fields(@model).to_json %>
+    const fields = <%== dadmin_search_fields(@model).to_json %>
 
-    var textInput = '<input name="qv[]" class="form-control" type="text" style="width: 20em">'
+    const textInput = '<input name="qv[]" class="form-control" type="text" style="width: 20em">'
     function addCriterion(selected, bValue, inputValue) {
-      var criterion = $('<div class="criterion d-flex align-items-center gap-1 mb-2"></div>')
+      const criterion = $('<div class="criterion d-flex align-items-center gap-1 mb-2"></div>')
 
-      var select = $('<select name="qk[]" class="form-select" style="width: 20em"><option></option></select>')
-      var equality = $('<select name="qb[]" class="form-select" style="width: 6em"><option value="in">is</option><option value="nin">is not</option><option value="gt">&gt;</option><option value="gte">&gt;=</option><option value="lt">&lt;</option><option value="lte">&lt;=</option></select>')
-      var input = $(textInput)
-      var cross = $('<i class="bi bi-x"></i>')
+      const select = $('<select name="qk[]" class="form-select" style="width: 20em"><option></option></select>')
+      const equality = $('<select name="qb[]" class="form-select" style="width: 6em"><option value="in">is</option><option value="nin">is not</option><option value="gt">&gt;</option><option value="gte">&gt;=</option><option value="lt">&lt;</option><option value="lte">&lt;=</option></select>')
+      const input = $(textInput)
+      const cross = $('<i class="bi bi-x"></i>')
 
       select.appendTo(criterion)
       equality.appendTo(criterion)
@@ -31,14 +31,14 @@
       cross.appendTo(criterion)
 
       select.on('change', function () {
-        var valueEl = criterion.children().eq(2)
-        var valToUse = inputValue != null ? inputValue : (valueEl.is('select') ? valueEl.find('option:selected').val() : valueEl.val())
-        var parts = select.val().split('.')
-        var fieldOpts = parts.length === 1 ? fields[parts[0]] : (fields[parts[0]] && fields[parts[0]][parts[1]])
-        var fieldName = parts[0] && (parts.length === 1 ? parts[0] : parts[1])
+        const valueEl = criterion.children().eq(2)
+        const valToUse = inputValue != null ? inputValue : (valueEl.is('select') ? valueEl.find('option:selected').val() : valueEl.val())
+        const parts = select.val().split('.')
+        const fieldOpts = parts.length === 1 ? fields[parts[0]] : (fields[parts[0]] && fields[parts[0]][parts[1]])
+        const fieldName = parts[0] && (parts.length === 1 ? parts[0] : parts[1])
 
         if (fieldOpts && fieldOpts.class_name) {
-          var lookupSelect = $('<select name="qv[]" class="form-select" style="width: 20em"></select>')
+          const lookupSelect = $('<select name="qv[]" class="form-select" style="width: 20em"></select>')
           lookupSelect.append($('<option value=""></option>'))
           if (valToUse) lookupSelect.append($('<option></option>').attr('value', valToUse).prop('selected', true).text('Loading...'))
           if (valueEl.hasClass('select2-hidden-accessible')) {
@@ -64,12 +64,12 @@
 
       $.each(fields, function (fieldname, options) {
         if (options.type) {
-          var option = $("<option></option>")
+          const option = $("<option></option>")
           option.attr("value", fieldname).text(fieldname)
           option.appendTo(select)
         } else { // collection
           $.each(options, function (f2) {
-            var nestedOption = $("<option></option>")
+            const nestedOption = $("<option></option>")
             nestedOption.attr("value", fieldname + '.' + f2).text(fieldname + '.' + f2)
             nestedOption.appendTo(select)
           })
@@ -87,7 +87,7 @@
       addCriterion(null, 'in', null)
     })
 
-    var criteria = <%== Array(params[:qk]).each_with_index.map { |fieldname, i| [fieldname, params[:qb][i], params[:qv][i]] }.to_json %>
+    const criteria = <%== Array(params[:qk]).each_with_index.map { |fieldname, i| [fieldname, params[:qb][i], params[:qv][i]] }.to_json %>
     criteria.forEach(function (criterion) {
       addCriterion(criterion[0], criterion[1], criterion[2])
     })

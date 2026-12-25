@@ -92,7 +92,9 @@ class EventPaymentMethod
         amount: amount,
         currency: record.currency
       )
-    rescue StandardError => e
+    # PayPal refused the refund or couldn't be reached: our client (lib/payments/paypal.rb) raises Paypal::RequestError
+    # for both. Any other error is a bug of ours, so it raises
+    rescue ::Paypal::RequestError => e
       on_error.call(e) if on_error
       true
     end

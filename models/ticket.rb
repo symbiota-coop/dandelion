@@ -2,6 +2,8 @@ class Ticket
   include Mongoid::Document
   include Mongoid::Timestamps
   include CoreExtensions
+  include PaymentCompletable
+  include Currencies
 
   include Mongoid::Paranoia
   include Refundable
@@ -29,7 +31,6 @@ class Ticket
   field :checked_in_at, type: Time
   field :name, type: String
   field :email, type: String
-  field :payment_completed, type: Boolean
   field :transferred, type: Boolean
   field :made_available_at, type: Time
   field :original_ticket_type_name, type: String
@@ -260,10 +261,6 @@ class Ticket
     }
   end
 
-  def self.currencies
-    CURRENCY_OPTIONS
-  end
-
   def self.counts_by_type
     collection.aggregate(
       [
@@ -281,14 +278,6 @@ class Ticket
       hash[ticket_type.id] = ticket_type.slots
     end
     counts.sum { |type_id, count| count * (type_id ? slots_by_id.fetch(type_id, 1) : 1) }
-  end
-
-  def self.incomplete
-    self.and(payment_completed: false)
-  end
-
-  def self.complete
-    self.and(payment_completed: true)
   end
 
   # Tickets created by admins (complimentary tickets) have no order
@@ -320,10 +309,17 @@ class Ticket
 
   def self.refresh_home_page_stats!
     m = Money.new(0, 'GBP')
+    unexpected = []
     Order.and(:value.ne => nil, :currency.in => FIAT_CURRENCIES).each do |o|
       m += Money.new(o.value * 100, o.currency)
     rescue Money::Bank::UnknownRate
       # Leave out orders that can't be converted to GBP, with no exchange rate for their currency
+    rescue StandardError => e
+      # Left out too, rather than stopping the refresh, and reported once below rather than for each order
+      unexpected << [o.id.to_s, e]
+    end
+    if unexpected.any?
+      ErrorReporting.capture_exception(unexpected.first.last, context: { orders_left_out: unexpected.size, first_order_id: unexpected.first.first })
     end
     rated = EventFeedback.rated
     stats = {
@@ -337,14 +333,6 @@ class Ticket
       stash.save!
     end
     stats
-  end
-
-  def incomplete?
-    !payment_completed
-  end
-
-  def complete?
-    payment_completed
   end
 
   def firstname

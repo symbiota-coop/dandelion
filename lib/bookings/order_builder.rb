@@ -16,10 +16,12 @@ class OrderBuilder
   # Each error's message says what went wrong, for whoever is booking. The details of an unexpected error or a payment
   # provider's go to Sentry or the failed purchase email instead. A class's message is its message_key's text in
   # app/locale, which is also its MESSAGE constant (a lookup of a constant a class doesn't have, so it's translated when
-  # it's read, never when the file loads)
+  # it's read, never when the file loads). The key is the class's name in snake_case (SalesEnded's is
+  # lib.order_builder.sales_ended, Error's lib.order_builder.error). Errors with no fixed message, whose message is given
+  # when they're raised or built from values (AnswersInvalid, DonationTooSmall...), keep Error's as their default
   class Error < StandardError
     def self.message_key
-      'lib.order_builder.error'
+      "lib.order_builder.#{name.demodulize.underscore}"
     end
 
     def self.message
@@ -39,85 +41,61 @@ class OrderBuilder
     end
   end
 
-  class AccountInvalid < Error
-    def self.message_key
-      'lib.order_builder.account_invalid'
-    end
-  end
+  class AccountInvalid < Error; end
 
-  class PaymentFailed < Error
-    def self.message_key
-      'lib.order_builder.payment_failed'
-    end
-  end
+  class PaymentFailed < Error; end
 
   class BannedEmail < Error
-    def self.message_key
-      'lib.order_builder.banned_email'
-    end
-
     def status
       403
     end
   end
 
   class TicketTypeNotFound < Error
-    def self.message_key
-      'lib.order_builder.ticket_type_not_found'
-    end
-
     def status
       404
     end
   end
 
-  class NotEnoughTickets < Error
-    def self.message_key
-      'lib.order_builder.not_enough_tickets'
-    end
-  end
+  class NotEnoughTickets < Error; end
 
-  class SalesEnded < Error
-    def self.message_key
-      'lib.order_builder.sales_ended'
-    end
-  end
+  class SalesEnded < Error; end
 
-  class MonthlyDonationRequired < Error
-    def self.message_key
-      'lib.order_builder.monthly_donation_required'
-    end
-  end
+  class MonthlyDonationRequired < Error; end
 
-  class NoTickets < Error
-    def self.message_key
-      'lib.order_builder.no_tickets'
-    end
-  end
+  class NoTickets < Error; end
 
-  class TermsNotAccepted < Error
-    def self.message_key
-      'lib.order_builder.terms_not_accepted'
-    end
-  end
+  class TermsNotAccepted < Error; end
 
   # Says which questions: an unknown one, an option that isn't offered or a required one left unanswered
-  class AnswersInvalid < Error; end
-
-  # A range or pay-what-you-want ticket without a price, or with one outside its range. Says which, and what's allowed
-  class PriceInvalid < Error; end
-
-  # Not one of the event's, used up, or not for every ticket chosen. Says which
-  class DiscountCodeInvalid < Error; end
-
-  class DonationInvalid < Error
+  class AnswersInvalid < Error
     def self.message_key
-      'lib.order_builder.donation_invalid'
+      Error.message_key
     end
   end
+
+  # A range or pay-what-you-want ticket without a price, or with one outside its range. Says which, and what's allowed
+  class PriceInvalid < Error
+    def self.message_key
+      Error.message_key
+    end
+  end
+
+  # Not one of the event's, used up, or not for every ticket chosen. Says which
+  class DiscountCodeInvalid < Error
+    def self.message_key
+      Error.message_key
+    end
+  end
+
+  class DonationInvalid < Error; end
 
   # A donation to Dandelion below the currency's smallest unit (Event#checkout_donation's minimum)
   class DonationTooSmall < Error
+    def self.message_key
+      Error.message_key
+    end
+
     def initialize(minimum, currency)
       super(I18n.t('lib.order_builder.donation_too_small', minimum: Money.new((minimum * 100).round, currency).format(no_cents_if_whole: true)))
     end
@@ -125,6 +103,10 @@ class OrderBuilder
 
   # The event asks for a donation to the organisation of at least its minimum_donation
   class DonationRequired < Error
+    def self.message_key
+      Error.message_key
+    end
+
     def initialize(minimum, currency)
       super(I18n.t('lib.order_builder.donation_required', minimum: Money.new((minimum * 100).round, currency).format(no_cents_if_whole: true)))
     end
@@ -132,6 +114,10 @@ class OrderBuilder
 
   # The order comes to less than its payment method's provider takes (EventPaymentMethod#minimum_amount)
   class PaymentTooSmall < Error
+    def self.message_key
+      Error.message_key
+    end
+
     def initialize(provider, minimum, currency)
       minimum = Money.new((minimum * 100).round, currency).format(no_cents_if_whole: true)
       super(I18n.t('lib.order_builder.payment_too_small', provider: provider, minimum: minimum))
@@ -140,26 +126,26 @@ class OrderBuilder
 
   # Other bookings held the event, its discount code or the buyer's credit for longer than RecordLock waits
   class Busy < Error
-    def self.message_key
-      'lib.order_builder.busy'
-    end
-
     def status
       503
     end
   end
 
-  class PaymentMethodUnavailable < Error
-    def self.message_key
-      'lib.order_builder.payment_method_unavailable'
-    end
-  end
+  class PaymentMethodUnavailable < Error; end
 
   # Another request with the same idempotency key created its order first
   # (orders' unique index on event_id, account_id and idempotency_key)
-  class IdempotencyKeyTaken < Error; end
+  class IdempotencyKeyTaken < Error
+    def self.message_key
+      Error.message_key
+    end
+  end
 
   class NotAllowed < Error
+    def self.message_key
+      Error.message_key
+    end
+
     # What Event#booking_restriction gave: :no_organisation, :locked, :monthly_donors_only or :members_only
     attr_reader :restriction
 
@@ -185,16 +171,16 @@ class OrderBuilder
   # (RecipientLimit), as each can email them tickets. Signing up signs in before the email is confirmed, so being signed
   # in alone doesn't show the address is theirs
   class TooManyBookings < Error
-    def self.message_key
-      'lib.order_builder.too_many_bookings'
-    end
-
     def status
       429
     end
   end
 
   class Duplicate < Error
+    def self.message_key
+      Error.message_key
+    end
+
     def status
       409
     end
@@ -203,6 +189,10 @@ class OrderBuilder
   # The email typed in is a slip from a common provider's (EmailTypos), so the tickets would go nowhere. The buyer can
   # confirm it with confirmed_email
   class EmailLooksMistyped < Error
+    def self.message_key
+      Error.message_key
+    end
+
     attr_reader :email
 
     def initialize(email)

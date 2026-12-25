@@ -4,44 +4,44 @@
 <%= cdn_tag 'cytoscape-cola', 'cytoscape-cola.js' %>
 
 <script>
-  var elements = <%== elements.to_json %>
-  var link = <%== link.to_json %>
-  var tapHandler = function() { window.open(link.prefix + this.data(link.data) + link.suffix, '_blank') }
-
-  function drawNetwork() {
-    var cy = cytoscape({
-      container: $('#cy'),
-      elements: elements,
-      style: [
-        {
-          selector: 'node',
-          style: {
-            'color': cssColor('var(--bs-body-color)'),
-            'background-color': cssColor('var(--theme-500)'),
-            'opacity': 0.85,
-            'label': 'data(name)',
-            'width': 'data(width)',
-            'height': 'data(width)'
-          }
-        },
-        {
-          selector: 'edge',
-          style: {
-            'opacity': 'data(opacity)',
-            'line-color': cssColor('var(--theme-500)'),
-          }
-        }
-      ],
-      layout: {
-        name: 'cola',
-        nodeSpacing: function() { return 40 },
-      }
-    })
-    cy.minZoom(0.5)
-    cy.on('tap', 'node', tapHandler)
-  }
-
   $(function() {
+    const elements = <%== elements.to_json %>
+    const link = <%== link.to_json %>
+    const tapHandler = function() { window.open(link.prefix + this.data(link.data) + link.suffix, '_blank') }
+
+    function drawNetwork() {
+      const cy = cytoscape({
+        container: $('#cy'),
+        elements: elements,
+        style: [
+          {
+            selector: 'node',
+            style: {
+              'color': cssColor('var(--bs-body-color)'),
+              'background-color': cssColor('var(--theme-500)'),
+              'opacity': 0.85,
+              'label': 'data(name)',
+              'width': 'data(width)',
+              'height': 'data(width)'
+            }
+          },
+          {
+            selector: 'edge',
+            style: {
+              'opacity': 'data(opacity)',
+              'line-color': cssColor('var(--theme-500)'),
+            }
+          }
+        ],
+        layout: {
+          name: 'cola',
+          nodeSpacing: function() { return 40 },
+        }
+      })
+      cy.minZoom(0.5)
+      cy.on('tap', 'node', tapHandler)
+    }
+
     drawNetwork()
     $(window).one('focus', function() { drawNetwork() })
   })

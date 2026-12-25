@@ -83,12 +83,12 @@
         $(function() {
           $('.copy-link, .copy-link-icon').on('click', function(e) {
             e.preventDefault()
-            var textToCopy = $('.copy-link').data('url')
-            var $clicked = $(this)
+            const textToCopy = $('.copy-link').data('url')
+            const $clicked = $(this)
 
             navigator.clipboard.writeText(textToCopy).then(function() {
-              var tooltip = bootstrap.Tooltip.getOrCreateInstance($clicked[0])
-              var title = $clicked.attr('data-bs-original-title')
+              const tooltip = bootstrap.Tooltip.getOrCreateInstance($clicked[0])
+              const title = $clicked.attr('data-bs-original-title')
               tooltip.setContent({ '.tooltip-inner': 'Copied!' })
               tooltip.show()
               setTimeout(function() {

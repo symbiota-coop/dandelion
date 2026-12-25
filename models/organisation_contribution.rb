@@ -2,6 +2,7 @@ class OrganisationContribution
   include Mongoid::Document
   include Mongoid::Timestamps
   include CoreExtensions
+  include PaymentCompletable
 
   belongs_to_without_parent_validation :organisation
 
@@ -10,7 +11,6 @@ class OrganisationContribution
   field :session_id, type: String
   field :payment_intent, type: String
   field :coinbase_checkout_id, type: String
-  field :payment_completed, type: Boolean
 
   validates_presence_of :amount, :currency
   # Money's subunits must match Stripe's for amount * 100 to be what was paid, so only the currencies we take

@@ -218,18 +218,18 @@ $.fn.serializeObject = function () {
 (function ($) {
   $.fn.lookup = function (options) {
     return this.each(function () {
-      var $el = $(this)
-      var initialId = $el.find('option:selected').val()
+      const $el = $(this)
+      const initialId = $el.find('option:selected').val()
 
       // If there's an initial value, fetch its display text from the server (like v3 initSelection)
       if (initialId && initialId !== '') {
-        var $option = $el.find('option:selected')
+        const $option = $el.find('option:selected')
         $option.text(t('utils.loading'))
-        var data = {}
+        const data = {}
         data[(options.id_param || $el.attr('name'))] = initialId
         data.rtype = options.rtype
         $.getJSON(options.lookup_url, data, function (response) {
-          var result = response.results.filter(function (r) {
+          const result = response.results.filter(function (r) {
             return String(r.id) === String(initialId)
           })[0]
           $option.text(result ? result.text : initialId)

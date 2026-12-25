@@ -2,6 +2,7 @@ class Event
   include Mongoid::Document
   include Mongoid::Timestamps
   include CoreExtensions
+  include Currencies
   include WhenDetails
   include SlugLookup
 
@@ -132,16 +133,12 @@ class Event
     slug
   end
 
-  def self.currencies
-    CURRENCY_OPTIONS
-  end
-
   # Each live, public, future event's id and its attendees' ids, as strings, for recommending events. One query for
   # all the events' tickets, rather than one per event (~1,000 queries, 6 seconds, on an account's first visit to
   # /recommendations/events)
   def self.participant_ids_for_recommendations
     event_ids = live.publicly_visible.future.pluck(:id)
-    attendee_ids = Ticket.and(:event_id.in => event_ids, payment_completed: true, :account_id.ne => nil)
+    attendee_ids = Ticket.complete.and(:event_id.in => event_ids, :account_id.ne => nil)
                          .pluck(:event_id, :account_id)
                          .group_by(&:first)
     event_ids.map do |event_id|

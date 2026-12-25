@@ -6,17 +6,17 @@
   $(function () {
     Chart.register(ChartDataLabels)
 
-    var projectedRemainderLabel = <%== t('.projected_remainder').to_json %>
-    var monthlyTotalLabel = <%== t('.monthly_total').to_json %>
-    var projectedTotalLabel = <%== t('.projected_total').to_json %>
-    var labels = <%== chart_labels.to_json %>
-    var breakdownValues = <%== chart_breakdown_values.to_json %>
-    var breakdownLabels = <%== chart_breakdown_labels.to_json %>
-    var breakdownColors = <%== chart_breakdown_colors.to_json %>
-    var actualData = <%== chart_actual_values.to_json %>
-    var projectionData = <%== chart_projection_values.to_json %>
-    var averageData = <%== chart_average_values.to_json %>
-    var totalData = actualData.map(function (actual, index) {
+    const projectedRemainderLabel = <%== t('.projected_remainder').to_json %>
+    const monthlyTotalLabel = <%== t('.monthly_total').to_json %>
+    const projectedTotalLabel = <%== t('.projected_total').to_json %>
+    const labels = <%== chart_labels.to_json %>
+    const breakdownValues = <%== chart_breakdown_values.to_json %>
+    const breakdownLabels = <%== chart_breakdown_labels.to_json %>
+    const breakdownColors = <%== chart_breakdown_colors.to_json %>
+    const actualData = <%== chart_actual_values.to_json %>
+    const projectionData = <%== chart_projection_values.to_json %>
+    const averageData = <%== chart_average_values.to_json %>
+    const totalData = actualData.map(function (actual, index) {
       return (actual || 0) + (projectionData[index] || 0)
     })
 
@@ -24,7 +24,7 @@
       return '£' + Math.round(value || 0).toLocaleString()
     }
 
-    var datasets = Object.keys(breakdownValues).map(function (key) {
+    const datasets = Object.keys(breakdownValues).map(function (key) {
       return {
         type: 'bar',
         label: breakdownLabels[key] || key,
@@ -117,18 +117,18 @@
                   return context.dataset.label + ': ' + formatCurrency(context.parsed.y)
                 }
 
-                var actual = actualData[context.dataIndex] || 0
-                var projected = projectionData[context.dataIndex] || 0
-                var isProjection = context.dataset.label === projectedRemainderLabel
-                var value = isProjection ? actual + projected : context.parsed.y
-                var label = isProjection ? projectedTotalLabel : context.dataset.label
+                const actual = actualData[context.dataIndex] || 0
+                const projected = projectionData[context.dataIndex] || 0
+                const isProjection = context.dataset.label === projectedRemainderLabel
+                const value = isProjection ? actual + projected : context.parsed.y
+                const label = isProjection ? projectedTotalLabel : context.dataset.label
                 return label + ': ' + formatCurrency(value)
               }
             }
           },
           datalabels: {
             display: function(context) {
-              var value = context.dataset.data[context.dataIndex] || 0
+              const value = context.dataset.data[context.dataIndex] || 0
               if (context.dataset.label === monthlyTotalLabel) {
                 return value > 0
               }

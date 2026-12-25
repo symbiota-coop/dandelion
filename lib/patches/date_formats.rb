@@ -44,31 +44,12 @@ Date::DATE_FORMATS.merge!(
   post: ->(date) { LocaleDates.date(date, date.year == Time.zone.today.year ? :post : :post_with_year, plain_day: date.day) }
 )
 
-# Ruby's and ActiveSupport's own to_s (Rails 7.1 removed its to_default_s alias), for formats DATE_FORMATS lacks.
-# The guard keeps a reload from aliasing the override below
-module ActiveSupport
-  class TimeWithZone
-    alias_method :to_default_s, :to_s unless method_defined?(:to_default_s)
-
-    def to_s(format = :default)
-      if (formatter = Time::DATE_FORMATS[format])
-        if formatter.respond_to?(:call)
-          formatter.call(self).to_s
-        else
-          strftime(formatter)
-        end
-      else
-        to_default_s
-      end
-    end
-  end
-end
-
-class Time
-  alias_method :to_default_s, :to_s unless method_defined?(:to_default_s)
-
+# to_s(format) for times and dates, with the format from Time::DATE_FORMATS (Date::DATE_FORMATS for a date): a lambda
+# it calls or a strftime string. For formats DATE_FORMATS lacks it falls back to Ruby's and ActiveSupport's own to_s,
+# kept as to_default_s (Rails 7.1 removed its alias). DateTime keeps its own to_s
+module DateFormatsToS
   def to_s(format = :default)
-    if (formatter = Time::DATE_FORMATS[format])
+    if (formatter = (is_a?(Date) ? Date::DATE_FORMATS : Time::DATE_FORMATS)[format])
       if formatter.respond_to?(:call)
         formatter.call(self).to_s
       else
@@ -80,18 +61,8 @@ class Time
   end
 end
 
-class Date
-  alias_method :to_default_s, :to_s unless method_defined?(:to_default_s)
-
-  def to_s(format = :default)
-    if (formatter = Date::DATE_FORMATS[format])
-      if formatter.respond_to?(:call)
-        formatter.call(self).to_s
-      else
-        strftime(formatter)
-      end
-    else
-      to_default_s
-    end
-  end
+# The guard keeps a reload from aliasing the override, and prepending a module a class already has does nothing
+[ActiveSupport::TimeWithZone, Time, Date].each do |klass|
+  klass.alias_method :to_default_s, :to_s unless klass.method_defined?(:to_default_s)
+  klass.prepend DateFormatsToS
 end
