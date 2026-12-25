@@ -316,8 +316,8 @@ class Organisation
     }
 
     event_ids = events.pluck(:id)
-    cents = Donation.and(:event_id.in => event_ids, payment_completed: true, application_fee_paid_to_dandelion: true).sum { |d| to_target.call(d.amount, d.currency) }
-    cents += organisation_contributions.and(payment_completed: true).sum { |oc| to_target.call(oc.amount, oc.currency) }
+    cents = Donation.complete.and(:event_id.in => event_ids, application_fee_paid_to_dandelion: true).sum { |d| to_target.call(d.amount, d.currency) }
+    cents += organisation_contributions.complete.sum { |oc| to_target.call(oc.amount, oc.currency) }
     Money.new(cents, target_currency)
   end
 

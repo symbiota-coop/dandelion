@@ -116,7 +116,7 @@ module EventNotifications
   # Attendees all of whose tickets the hosts have marked not to get the feedback email (POST
   # /e/:slug/tickets/:ticket_id/skip_feedback_request). Someone with another ticket still gets it
   def account_ids_skipping_feedback_request
-    complete_tickets = tickets.and(payment_completed: true)
+    complete_tickets = tickets.complete
     complete_tickets.and(skip_feedback_request: true).distinct(:account_id) - complete_tickets.and(:skip_feedback_request.ne => true).distinct(:account_id)
   end
 

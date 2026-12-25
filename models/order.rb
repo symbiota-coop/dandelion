@@ -2,6 +2,7 @@ class Order
   include Mongoid::Document
   include Mongoid::Timestamps
   include CoreExtensions
+  include PaymentCompletable
   include Currencies
 
   include Mongoid::Paranoia
@@ -91,14 +92,6 @@ class Order
     %w[Account Organisation]
   end
 
-  def self.incomplete
-    self.and(payment_completed: false)
-  end
-
-  def self.complete
-    self.and(payment_completed: true)
-  end
-
   # The unpaid order matching criteria, or else a deleted one: a payment can arrive after its unpaid order was removed,
   # and completing it restores the order
   def self.find_incomplete_including_deleted(criteria)
@@ -149,14 +142,6 @@ class Order
 
   def circle
     account
-  end
-
-  def incomplete?
-    !payment_completed
-  end
-
-  def complete?
-    payment_completed
   end
 
   def payment_provider
