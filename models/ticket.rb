@@ -320,10 +320,17 @@ class Ticket
 
   def self.refresh_home_page_stats!
     m = Money.new(0, 'GBP')
+    unexpected = []
     Order.and(:value.ne => nil, :currency.in => FIAT_CURRENCIES).each do |o|
       m += Money.new(o.value * 100, o.currency)
     rescue Money::Bank::UnknownRate
       # Leave out orders that can't be converted to GBP, with no exchange rate for their currency
+    rescue StandardError => e
+      # Left out too, rather than stopping the refresh, and reported once below rather than for each order
+      unexpected << [o.id.to_s, e]
+    end
+    if unexpected.any?
+      ErrorReporting.capture_exception(unexpected.first.last, context: { orders_left_out: unexpected.size, first_order_id: unexpected.first.first })
     end
     rated = EventFeedback.rated
     stats = {

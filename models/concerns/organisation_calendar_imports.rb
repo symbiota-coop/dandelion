@@ -335,6 +335,10 @@ module OrganisationCalendarImports
         end
       rescue Vips::Error
         nil
+      rescue StandardError => e
+        # The event imports without a colour from its image, rather than stopping its feed's sync
+        ErrorReporting.capture_exception(e, context: { organisation_id: id.to_s, calendar_import_uid: event.calendar_import_uid })
+        nil
       end
     end
 
