@@ -79,29 +79,25 @@
           }
         </script>
         <p class="mb-3">
-          <strong>
-            <%= @event.send_ticketholder_confirmation ? t('.for_someone_else_with_confirmation', count: @order.tickets.count) : t('.for_someone_else', count: @order.tickets.count) %>
-          </strong></p>
+          <%= @event.send_ticketholder_confirmation ? t('.for_someone_else_with_confirmation', count: @order.tickets.count) : t('.for_someone_else', count: @order.tickets.count) %>
+        </p>
         <div class="mb-3">
           <% @order.tickets.each_with_index { |ticket,i| %>
-          <div class="alert alert-primary ticket">
-            <h4 class="mb-2">
-              <i class="bi bi-ticket-detailed-fill"></i>
-              <%= ticket.ticket_type&.name %>
-            </h4>
-            <div class="row">
-              <div class="col-6 col-sm">
+          <div class="ticket ticket-paper mb-3">
+            <h5 class="mb-2"><%= ticket.ticket_type&.name %></h5>
+            <div class="row gy-3">
+              <div class="col-12 col-sm">
                 <div data-pagelet-url="/e/<%= @event.slug %>/orders/<%= @order.public_id %>/ticketholders/<%= ticket.public_id %>/name" data-pagelet-no-opacity-change="true">
                   <%= partial :"events/ticketholder_name", locals: { ticket: ticket } %>
                 </div>
               </div>
-              <div class="col-6 col-sm">
+              <div class="col-12 col-sm">
                 <div data-pagelet-url="/e/<%= @event.slug %>/orders/<%= @order.public_id %>/ticketholders/<%= ticket.public_id %>/email?success=<%= params[:success] ? 1 : 0 %>" data-pagelet-no-opacity-change="true">
                   <%= partial :"events/ticketholder_email", locals: { ticket: ticket, success: (params[:success] ? 1 : 0) } %>
                 </div>
               </div>
-              <div class="col-12 col-sm-auto mt-3 mt-sm-0">
-                <button type="button" class="btn btn-primary" onclick="saveTicketholder(this)"><%= t('common.save') %></button>
+              <div class="col-12 col-sm-auto">
+                <button type="button" class="btn btn-secondary" onclick="saveTicketholder(this)"><%= t('common.save') %></button>
               </div>
             </div>
           </div>

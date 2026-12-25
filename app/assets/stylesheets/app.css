@@ -59,6 +59,9 @@
   --ai-well-from: var(--color-lavender-100);
   --ai-well-to: var(--color-lavender-300);
   --color-paper: #FFFAF3;
+  /* A focused field's glow and border on paper, one colour so they read as one band. The hue is --color-paper's, written
+     out as browsers drop the hue of a colour that pale in oklch(from ...) */
+  --color-paper-glow: oklch(0.83 0.04 78);
   --body-font-family: "Plus Jakarta Sans", sans-serif;
   --header-font-family: "Hanken Grotesk", "Plus Jakarta Sans", sans-serif;
   /* Type scale: base is body text. From md up, each step is 1.2 times the last (a minor third). The headings use it, h1
@@ -3303,6 +3306,47 @@ so it doesn't point at one spot */
 
 .ticket-type-description p {
   margin-bottom: 0;
+}
+
+/* A ticket drawn as one, on a white card, with a notch punched out of each side: half circles in the card's white, laid
+   over the ticket's border. A bigger shadow would show across them */
+.ticket-paper {
+  --notch: var(--space-lg);
+  --bs-focus-ring-color: var(--color-paper-glow);
+  position: relative;
+  padding: var(--space-base) var(--space-lg);
+  background: var(--color-paper);
+  border: var(--bs-border-width) solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  box-shadow: var(--bs-box-shadow-sm);
+}
+
+/* A focused field glows in a deeper paper, not the theme colour. */
+.ticket-paper .form-control:focus:not(.is-invalid) {
+  border-color: var(--color-paper-glow);
+}
+
+.ticket-paper::before,
+.ticket-paper::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - var(--notch) / 2);
+  width: calc(var(--notch) / 2);
+  height: var(--notch);
+  background: var(--bs-white);
+  border: var(--bs-border-width) solid var(--bs-border-color);
+}
+
+.ticket-paper::before {
+  left: calc(var(--bs-border-width) * -1);
+  border-left: 0;
+  border-radius: 0 var(--notch) var(--notch) 0;
+}
+
+.ticket-paper::after {
+  right: calc(var(--bs-border-width) * -1);
+  border-right: 0;
+  border-radius: var(--notch) 0 0 var(--notch);
 }
 
 /* The checkout form's totals fade back while the quote that replaces them is on its way (purchase.js) */

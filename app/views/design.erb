@@ -139,7 +139,8 @@
     <% design_subsection 'Accents and surfaces', 'Single colours with one role each.' do %>
       <div class="row g-3 row-cols-2 row-cols-md-3">
         <% [
-             [%w[--color-paper], 'end of the lavender wash: .lavender-wash, .block-fill, onboarding callout'],
+             [%w[--color-paper], 'end of the lavender wash: .lavender-wash, .block-fill, onboarding callout · .ticket-paper'],
+             [%w[--color-paper-glow], 'a focused field on a .ticket-paper: its glow and border'],
              [%w[--color-highlight], 'mark, .highlight'],
              [%w[--color-midnight], 'header sunset; root of the marketing pages\' purple']
            ].each do |vars, note| %>
@@ -379,7 +380,7 @@
 
   <% design_section 'components' do %>
 
-    <% design_subsection 'Buttons', 'Primary and danger are flat: their variant\'s 500 over a transparent border, and the 600 on hover. Other fills (progress bars, text-bg-* elements other than badges, like card headers, and p.action) are the same flat 500. btn-warning is styled the same but not used yet. Secondary is quiet: white with a --bs-border-color border and body text, --bs-secondary-bg on hover. It\'s for dismissive actions like Cancel, Not now and Disconnect. btn-outline-secondary is only for buttons joined to an input (Apply, Remove, Copy), the donation toggle group, and an icon button second to a btn-primary beside it (Mark as not needed on a rota, a voice note). btn-outline-danger is for smaller destructive actions (removing a vouch), and btn-light and btn-outline-light for buttons on a dark or coloured fill (the mobile header, the marketing pages\' call to action, paying what\'s owed to a gathering). Brand buttons like btn-signal stay flat. Put buttons side by side in <code>d-flex flex-wrap gap-2</code>, not <code>ms-*</code> on the second, so they line up and keep their gap when they wrap on phones.' do %>
+    <% design_subsection 'Buttons', 'Primary and danger are flat: their variant\'s 500 over a transparent border, and the 600 on hover. Other fills (progress bars, text-bg-* elements other than badges, like card headers, and p.action) are the same flat 500. btn-warning is styled the same but not used yet. Secondary is quiet: white with a --bs-border-color border and body text, --bs-secondary-bg on hover. It\'s for dismissive actions like Cancel, Not now and Disconnect, and for Save on a .ticket-paper, whose fields save themselves. btn-outline-secondary is only for buttons joined to an input (Apply, Remove, Copy), the donation toggle group, and an icon button second to a btn-primary beside it (Mark as not needed on a rota, a voice note). btn-outline-danger is for smaller destructive actions (removing a vouch), and btn-light and btn-outline-light for buttons on a dark or coloured fill (the mobile header, the marketing pages\' call to action, paying what\'s owed to a gathering). Brand buttons like btn-signal stay flat. Put buttons side by side in <code>d-flex flex-wrap gap-2</code>, not <code>ms-*</code> on the second, so they line up and keep their gap when they wrap on phones.' do %>
       <div class="border rounded p-4 d-flex flex-wrap gap-3 align-items-center">
         <a class="btn btn-primary" href="#components">Book tickets</a>
         <a class="btn btn-outline-primary" href="#components">Outline primary</a>
@@ -1282,6 +1283,25 @@
             </div>
           </div>
           <div class="spec">Ticket groups: a .ticket-group-heading row, a bold --font-size-lg (1.2rem) heading at line-height 1.2 with .25rem below it, its group's first divider a 2px rule in --bs-emphasis-color · each type: the name bold at --font-size-md (.ticket-type-name), a lock icon if it's secret or for members, "3 left" or fewer as a text-bg-secondary badge · price at the same --font-size-md (.ticket-type-price), not bold: fixed, a form-range for a range (the price shows once dragged), or a £ input group for pay what you like, which enables the quantity · quantity a full-width form-select, 0 to 99, or to the number left if fewer · the description in --bs-secondary-color, its paragraphs without margin · sold out: Join waitlist (btn-sm btn-outline-primary), which opens the waitlist modal (purchase/_ticket_type_waitlist_modal.erb), or a Sold out badge in text-bg-danger, as in event blocks, the carousel and the places-filled bar · a ticket type whose sales have ended says Sales closed in text-bg-secondary · the right-hand column: Apply a code, a membership discount, the donation (1/5/10% of the total, 1/2.5/5% on large orders, or a set amount for the organisation) and the disabled Total, Credit, Discount and Balance fields from currency_input_row, each a bold label over a 5em input group, Total and Balance written by purchase.js from the server's quote (POST /e/:slug/quote), fading to half opacity and holding the payment buttons while one is on its way · below 576px cells take table-sm's .5rem with none at the table's edges, and the range hint says just Drag, so the three columns fit a phone</div>
+        </div>
+        <div class="col-12 d-flex flex-column gap-3">
+          <div class="border rounded p-4">
+            <div class="ticket-paper">
+              <h5 class="mb-2">Weekend pass</h5>
+              <div class="row gy-3">
+                <div class="col-12 col-sm">
+                  <input type="text" class="form-control" autocomplete="off" placeholder="Name" aria-label="Name" value="Maya">
+                </div>
+                <div class="col-12 col-sm">
+                  <input type="email" class="form-control" autocomplete="off" placeholder="Email" aria-label="Email" value="maya@example.com">
+                </div>
+                <div class="col-12 col-sm-auto">
+                  <button type="button" class="btn btn-secondary">Save</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="spec">After booking, each ticket is a .ticket-paper: --color-paper with a thin border, the sm shadow and a notch punched out of each side, holding its name, its fields and Save. A focused field glows in a deeper paper rather than the theme colour</div>
         </div>
       </div>
     <% end %>
