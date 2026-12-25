@@ -217,7 +217,9 @@ export default [
   {
     files: ['app/assets/javascripts/**/*.js'],
     languageOptions: javascript,
-    rules
+    // Split a file by what its parts do before it's this long. Templates have a limit of their own, scripts included
+    // (FILE_LIMITS in test/lint_test.rb)
+    rules: { ...rules, 'max-lines': ['error', { max: 450, skipBlankLines: true, skipComments: true }] }
   },
   {
     files: ['app/views/**/*.erb'],

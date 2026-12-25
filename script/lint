@@ -24,7 +24,7 @@ ERB_ENV = { 'RUBYOPT' => '-W0' }.freeze # hides the parser gem warning that it o
 LINTERS = [
   {
     name: 'RuboCop',
-    files: %r{\.(rb|rake|ru|gemspec)\z|\A(Gemfile|Rakefile)\z|\Ascript/lint\z},
+    files: %r{\.(rb|rake|ru|gemspec)\z|\A(Gemfile|Rakefile)\z|\Ascript/(lint|i18n_verify)\z},
     configs: %r{\A(\.rubocop\.yml|\.rubocop/)},
     command: %w[bundle exec rubocop --fail-level warning --display-only-fail-level-offenses --force-exclusion],
     stdin: ->(file) { ['--stdin', file] }
@@ -197,7 +197,10 @@ jobs = LINTERS.flat_map do |linter|
   env = linter[:env] || {}
   if linter[:whole] && mode == '--staged'
     git_dir = Open3.capture2('git', 'rev-parse', '--absolute-git-dir').first.strip
-    [{ name: linter[:name], command: linter[:command], env: env.merge('GIT_DIR' => git_dir), chdir: staged_tree.call }]
+    git_env = { 'GIT_DIR' => git_dir }
+    # git commit gives its hooks the index relative to the checkout, where the copy's git ls-files would find none and list nothing
+    git_env['GIT_INDEX_FILE'] = File.expand_path(ENV['GIT_INDEX_FILE']) if ENV['GIT_INDEX_FILE']
+    [{ name: linter[:name], command: linter[:command], env: env.merge(git_env), chdir: staged_tree.call }]
   elsif linter[:whole]
     [{ name: linter[:name], command: linter[:command], env: env }]
   elsif all && linter[:shards]

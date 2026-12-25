@@ -82,11 +82,7 @@ module AccountValidation
     geocode || (self.coordinates = nil)
     return unless coordinates
 
-    self.time_zone = begin
-      Timezone.lookup(*coordinates.reverse)
-    rescue Timezone::Error::InvalidZone, Timezone::Error::InvalidConfig, Timezone::Error::Google
-      nil
-    end
+    self.time_zone = time_zone_at_coordinates
   end
 
   # For accounts saved with skip_geocoding (checkout), run in the background. Also joins the local groups of

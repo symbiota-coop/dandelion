@@ -276,7 +276,7 @@ module EventAtproto
     # @param client [AtprotoClient] optional client (defaults to env-based client)
     # @param fix [Boolean] if true, attempts to fix any issues found
     # @return [Hash] results with :orphaned, :missing, :stale, :errors, :summary (includes valid count)
-    def verify_atproto_collection(client: nil, fix: false)
+    def verify_atproto_collection(client: nil, fix: false) # rubocop:disable Metrics/MethodLength, Metrics/PerceivedComplexity -- one report, with a branch and its fix for each way a record can be wrong
       client ||= AtprotoClient.new
       results = {
         valid: [],         # Tracked for count only, excluded from final output
@@ -352,7 +352,7 @@ module EventAtproto
             if fix
               begin
                 event.update_atproto_without_delay(client: client)
-              rescue StandardError => e
+              rescue StandardError => e # rubocop:disable Metrics/BlockNesting -- the same rescue as the two fixes above, one branch deeper
                 results[:errors] << { event_id: event.id.to_s, action: 'update_stale', error: e.message }
               end
             end

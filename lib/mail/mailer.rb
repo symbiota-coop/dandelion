@@ -31,7 +31,7 @@ module Mailer
   NOT_GIVEN = Object.new.freeze
 
   class << self
-    def deliver(template = nil, to:, subject:, locals: {}, content: nil, html: nil, text: nil, stream: :notifications,
+    def deliver(template = nil, to:, subject:, locals: {}, content: nil, html: nil, text: nil, stream: :notifications, # rubocop:disable Metrics/PerceivedComplexity -- its branches are the choices its arguments offer: template or content, whose Mailgun account, which language
                 microsoft_workaround: false, via: nil, from: nil, reply_to: NOT_GIVEN, attachments: {}, send_when: :production)
       raise ArgumentError, "Unknown stream #{stream.inspect}" unless STREAMS.key?(stream)
       raise ArgumentError, "Unknown send_when #{send_when.inspect}" unless SEND_WHEN.include?(send_when)

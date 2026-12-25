@@ -386,6 +386,7 @@ class Order
       event&.questions_a_from_orders&.each { |q| row << q }
       csv << row
       orders.each do |order|
+        order_event = event || order.event
         row = [
           order.account ? order.account.name : '',
           order.account ? order.account.firstname : '',
@@ -395,26 +396,10 @@ class Order
           else
             ''
           end,
-          if event
-            event.name
-          else
-            (order.event ? order.event.name : '')
-          end,
-          if event
-            event.slug
-          else
-            (order.event ? order.event.slug : '')
-          end,
-          if event
-            event.start_time
-          else
-            (order.event ? order.event.start_time : '')
-          end,
-          if event
-            event.end_time
-          else
-            (order.event ? order.event.end_time : '')
-          end,
+          order_event ? order_event.name : '',
+          order_event ? order_event.slug : '',
+          order_event ? order_event.start_time : '',
+          order_event ? order_event.end_time : '',
           order.description_elements.join(', '),
           order.value,
           order.discounted_ticket_revenue,

@@ -19,4 +19,11 @@ module Geocoded
       coordinates[0] if coordinates
     end
   end
+
+  # Google's time zone for the coordinates, or nil if it has none or can't be asked
+  def time_zone_at_coordinates
+    Timezone.lookup(*coordinates.reverse)
+  rescue Timezone::Error::InvalidZone, Timezone::Error::InvalidConfig, Timezone::Error::Google
+    nil
+  end
 end

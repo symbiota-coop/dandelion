@@ -216,7 +216,7 @@ Dandelion::App.helpers do
 
   # What /stats/packages shows in a package's major, minor and patch columns: the version to upgrade to, :check where
   # there's none, or nil for a blank. nil altogether when its versions aren't known (PackageVersions' available_versions)
-  def version_bump_cells(current_version, version_strings)
+  def version_bump_cells(current_version, version_strings) # rubocop:disable Metrics/PerceivedComplexity -- the major, minor and patch columns each depend on the ones before
     return nil if version_strings.nil? || version_strings.empty?
 
     current = Gem::Version.new(current_version)

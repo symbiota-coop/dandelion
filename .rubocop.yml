@@ -54,6 +54,28 @@ Style/InverseMethods:
   Enabled: true
   Severity: warning
 
+# Limits that stop methods growing back to the sizes we split up. Set just above what the code needs, so a method over one
+# is split into named steps, or disabled there with a reason. Route, helpers and class_methods blocks and tests aren't
+# methods, so only the methods in them count, and Metrics/BlockLength stays off. Files have limits too: FILE_LIMITS in
+# test/lint_test.rb, and max-lines in eslint.config.mjs
+# Lines of code: comments and blank lines don't count, and a hash, array or heredoc is one line, as data isn't steps
+Metrics/MethodLength:
+  Enabled: true
+  Max: 60
+  CountAsOne:
+    - array
+    - hash
+    - heredoc
+  Severity: warning
+Metrics/PerceivedComplexity:
+  Enabled: true
+  Max: 25
+  Severity: warning
+Metrics/BlockNesting:
+  Enabled: true
+  Max: 3
+  Severity: warning
+
 # Eval, YAML.load, Marshal.load, Kernel#open... are convention-level by default; warning, so they fail CI
 Security:
   Severity: warning
@@ -218,6 +240,9 @@ Dandelion/GatheringScope:
   Include:
     - app/controllers/**/*.rb
 Dandelion/GatheringPermission:
+  Include:
+    - app/controllers/**/*.rb
+Dandelion/RedundantMembershipLookup:
   Include:
     - app/controllers/**/*.rb
 Dandelion/AssertReload:

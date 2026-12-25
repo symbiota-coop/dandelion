@@ -296,7 +296,7 @@ class Pmail
   end
 
   # rubocop:disable Dandelion/MailgunDirect -- newsletters pick their Mailgun account, domain and sender three ways, tag each send, check what the organisation's account has already sent, and can optimise delivery time
-  def send_batch_message(test_to: nil, check_already_sent: false)
+  def send_batch_message(test_to: nil, check_already_sent: false) # rubocop:disable Metrics/MethodLength, Metrics/PerceivedComplexity -- the three ways of sending each set up the client, sender and reply-to the rest of it uses
     pmail_links.destroy_all
     mailgun_sto = nil
 

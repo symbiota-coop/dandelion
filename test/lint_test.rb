@@ -174,6 +174,17 @@ class LintTest < Minitest::Test
         "post '/g/:slug/x' do\n  halt 403 unless y\n  z\nend" => 0, "get '/g/:slug/x' do\n  membership_required!\n  erb :x\nend" => 0,
         "get '/events/:slug' do\n  erb :x\nend" => 0, "get '/g/new' do\n  erb :x\nend" => 0
       },
+      'Dandelion/RedundantMembershipLookup' => {
+        "get '/g/:slug/x' do\n  @membership = @gathering.memberships.find_by(account: current_account)\n  gathering_admins_only!\nend" => 1,
+        "get '/g/:slug/x' do\n  own_or_gathering_admins_only!(@shift)\n  @membership ||= @gathering.memberships.find_by(account: current_account)\nend" => 1,
+        "get '/g/:slug/x' do\n  membership_required!(@gathering, site_admins: false)\n  @membership = @gathering.memberships.find_by(account: current_account)\nend" => 1,
+        # Another account's membership, another gathering's, or a lookup that isn't the viewer's
+        "get '/g/:slug/x' do\n  membership_required!(@gathering, account)\n  @membership = @gathering.memberships.find_by(account: current_account)\nend" => 0,
+        "get '/g/:slug/x' do\n  membership_required!(other)\n  @membership = @gathering.memberships.find_by(account: current_account)\nend" => 0,
+        "get '/g/:slug/x' do\n  membership_required!\n  @membership = @gathering.memberships.find_by(account: account)\nend" => 0,
+        # Each route is on its own
+        "get '/g/:slug/x' do\n  membership_required!\nend\nget '/g/:slug' do\n  @membership = @gathering.memberships.find_by(account: current_account)\nend" => 0
+      },
       'Dandelion/RailsController' => {
         'params[:event].permit(:name)' => 1, 'skip_before_action :x' => 1, 'pdf.render' => 0, 'EmailHelper.render(:x)' => 0,
         'require "x"' => 0, 'x.respond_to?(:y)' => 0, 'event.permit(:x)' => 0
@@ -192,6 +203,98 @@ class LintTest < Minitest::Test
   def test_gathering_permission_only_checks_controllers
     cop = RuboCop::Cop::Registry.global.find_by_cop_name('Dandelion/GatheringPermission')
     assert_empty cop_offenses(cop, "get '/g/:slug/x' do\n  erb :x\nend", 'lib/x.rb')
+  end
+
+  def test_redundant_membership_lookup_only_checks_controllers
+    cop = RuboCop::Cop::Registry.global.find_by_cop_name('Dandelion/RedundantMembershipLookup')
+    assert_empty cop_offenses(cop, "get '/g/:slug/x' do\n  membership_required!\n  @membership = @gathering.memberships.find_by(account: current_account)\nend", 'lib/x.rb')
+  end
+
+  # The size limits in .rubocop.yml: a method at each passes and one past it fails, as a warning, which fails CI
+  def test_method_limits
+    lines = ->(count) { "def x\n#{"  y\n" * count}end" }
+    ifs = ->(count) { "def x\n#{"  y if z\n" * count}end" }
+    nested = ->(depth) { "#{"if x\n" * depth}y\n#{"end\n" * depth}" }
+    {
+      'Metrics/MethodLength' => {
+        lines.call(60) => 0, lines.call(61) => 1, lines.call(60).sub('  y', "  # a comment\n\n  y") => 0,
+        "def x\n  {\n#{"    y: 1,\n" * 70}  }\nend" => 0, "def x\n  [\n#{"    y,\n" * 70}  ]\nend" => 0, "def x\n  <<~Y\n#{"    y\n" * 70}  Y\nend" => 0,
+        "get '/x' do\n#{"  y\n" * 70}end" => 0, "class_methods do\n#{"  y\n" * 70}end" => 0, "test 'x' do\n#{"  y\n" * 70}end" => 0
+      },
+      'Metrics/PerceivedComplexity' => { ifs.call(24) => 0, ifs.call(25) => 1 },
+      'Metrics/BlockNesting' => { nested.call(3) => 0, nested.call(4) => 1 }
+    }.each do |name, cases|
+      cop = RuboCop::Cop::Registry.global.find_by_cop_name(name)
+      cases.each do |code, count|
+        offenses = cop_offenses(cop, code, 'app/x.rb')
+        assert_equal count, offenses.size, "#{name} on #{code}"
+        assert(offenses.all? { |offense| offense.severity == :warning }, "#{name} wouldn't fail CI")
+      end
+    end
+  end
+
+  # The most lines a file of each kind may have (JavaScript's is max-lines in eslint.config.mjs), not counting blank lines
+  # and comments, so explaining something never puts a file over. Split one that reaches its limit by what its parts do.
+  # Built and vendored files don't count
+  FILE_LIMITS = {
+    'Ruby' => [%r{\A(?!test/|ckeditor/|vendor/).+\.(rb|rake)\z|\Ascript/(lint|i18n_verify)\z}, 500],
+    'tests' => [%r{\Atest/.+\.rb\z}, 650],
+    'templates' => [%r{\Aapp/views/.+\.erb\z}, 300],
+    'stylesheets' => [%r{\Aapp/assets/stylesheets/(?!bootstrap5\.css).+\.s?css\z}, 400]
+  }.freeze
+  # Files that were over their kind's limit when it was set, each with a limit a little above its size then, so that it can't
+  # keep growing. Lower one when its file shrinks; don't add a file, or raise one, instead of splitting it
+  FILE_LIMIT_EXCEPTIONS = {
+    'app/assets/stylesheets/app.css' => 2_900, # the whole site's styles: a page's own go in a file only it loads
+    'app/views/design.erb' => 1_650, # the design guide, one page showing every component
+    'app/views/events_build/build.erb' => 400, # the event form, one form of many fields
+    'app/views/wheel_of_the_year.erb' => 850, # a page of its own outside the layout, with its styles and script in it
+    'test/accounts/accounts_test.rb' => 800,
+    'test/lint_test.rb' => 1_500 # has the cases for every check, so grows a little with each new one
+  }.freeze
+
+  def code_lines(path, source)
+    comments =
+      case path
+      when /css\z/ then %r{/\*.*?\*/}m
+      when /\.erb\z/ then /<%#.*?%>|<!--.*?-->/m
+      else /^\s*#.*$/
+      end
+    source.gsub(comments, '').lines.count { |line| !line.strip.empty? }
+  end
+
+  # The limit a file is over, or nil
+  def file_limit_exceeded(path, source)
+    _, limit = FILE_LIMITS.values.find { |files, _| path.match?(files) }
+    limit = FILE_LIMIT_EXCEPTIONS.fetch(path, limit)
+    limit if limit && code_lines(path, source) > limit
+  end
+
+  def test_file_length
+    output, = Open3.capture2('git', 'ls-files', '-z', chdir: ROOT)
+    # A file deleted but not yet staged is still listed
+    paths = output.split("\0").select { |path| FILE_LIMITS.values.any? { |files, _| path.match?(files) } && File.exist?(File.join(ROOT, path)) }
+    assert_empty FILE_LIMIT_EXCEPTIONS.keys - paths, 'FILE_LIMIT_EXCEPTIONS names files that are gone'
+    over = paths.filter_map do |path|
+      source = File.read(File.join(ROOT, path), encoding: 'UTF-8')
+      limit = file_limit_exceeded(path, source)
+      "#{path}: #{code_lines(path, source)} lines of code, over its limit of #{limit}" if limit
+    end
+    assert_empty over, 'Split these files by what their parts do (FILE_LIMITS)'
+  end
+
+  def test_file_limits
+    {
+      'models/x.rb' => ["x\n", 500], 'tasks/x.rake' => ["x\n", 500], 'test/x_test.rb' => ["x\n", 650], 'app/views/x.erb' => ["<p>\n", 300],
+      'app/assets/stylesheets/x.css' => ["a {}\n", 400], 'app/assets/stylesheets/app.css' => ["a {}\n", 2_900]
+    }.each do |path, (line, limit)|
+      assert_nil file_limit_exceeded(path, line * limit), path
+      assert_equal limit, file_limit_exceeded(path, line * (limit + 1)), path
+    end
+    { 'models/x.rb' => "  # x\n\n", 'app/views/x.erb' => "<%# x\n x %>\n<!-- x\n-->\n", 'app/assets/stylesheets/x.css' => "/* x\n x */\n\n" }.each do |path, comment|
+      assert_equal 1, code_lines(path, "#{comment * 700}x\n"), path
+    end
+    assert_nil file_limit_exceeded('app/assets/stylesheets/bootstrap5.css', "a {}\n" * 20_000)
   end
 
   def test_slug_lookup_only_checks_controllers
@@ -1330,7 +1433,8 @@ class LintCommandsTest < Minitest::Test
       %($('#x').append('<span class="y">' + t('x') + ' more</span>')) => /app\/locale/,
       %(/* global el */\nel.textContent = `${1} left`) => /app\/locale/,
       %($('#x').attr('title', 'Edit')) => /app\/locale/,
-      %(alert('Done')) => /app\/locale/
+      %(alert('Done')) => /app\/locale/,
+      "$('#x').show()\n" * 451 => /too many lines \(451\)/
     }
     good = <<~JS
       /* global data, el, url, rules */
@@ -1343,6 +1447,7 @@ class LintCommandsTest < Minitest::Test
       data.append('audio', 'voice-note.webm')
       el.textContent = '⌛ ' + t('loading') + ' ×'
     JS
+    good += "$('#x').show()\n// x\n\n" * 440 # up to max-lines, which counts neither comments nor blank lines
     *results, good_result = node_lint('eslint', [*bad.keys, good].map { |source| [source, 'app/assets/javascripts/x.js'] })
     bad.each_with_index do |(source, message), index|
       assert_equal 1, results[index].size, "ESLint on #{source}: #{results[index].inspect}"

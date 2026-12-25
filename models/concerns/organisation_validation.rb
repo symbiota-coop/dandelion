@@ -70,11 +70,7 @@ module OrganisationValidation
         if location
           geocode || (self.coordinates = nil)
           if coordinates
-            self.time_zone = begin
-              Timezone.lookup(*coordinates.reverse)
-            rescue Timezone::Error::InvalidZone, Timezone::Error::InvalidConfig, Timezone::Error::Google
-              nil
-            end
+            self.time_zone = time_zone_at_coordinates
           end
         else
           self.coordinates = nil

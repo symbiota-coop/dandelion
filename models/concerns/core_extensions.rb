@@ -137,7 +137,7 @@ module CoreExtensions
       auto_admin_fields
     end
 
-    def auto_admin_fields
+    def auto_admin_fields # rubocop:disable Metrics/PerceivedComplexity -- numbered steps in the order the fields are shown, each a simple loop skipping what an earlier one added
       result = {}
 
       # 1. Add all identifying fields at top (before checkboxes)
