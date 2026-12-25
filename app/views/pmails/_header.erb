@@ -28,7 +28,7 @@
           'unique_clicked_rate' => t('.unique_clicked_rate')
         }
           %>
-          <% metrics['rates'].each do |name, value| %>
+          <% metrics.each do |name, value| %>
             <tr>
               <td style="width: 1px; white-space: nowrap;" data-bs-toggle="tooltip" title="<%= tooltip_descriptions[name.downcase] || name.humanize %>">
                 <%= name.humanize %>
