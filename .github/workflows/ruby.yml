@@ -288,7 +288,8 @@ jobs:
       with:
         name: file-times-${{ matrix.shard }}
         path: tmp/file_times.json
-        retention-days: 1
+        # A week, for slow-test-files.yml, which takes the medians of the last few runs' times once a week
+        retention-days: 7
 
   # How long each test job took, and the slowest test files, in the run's summary; and every file's time, saved for the
   # next run's plan-tests
