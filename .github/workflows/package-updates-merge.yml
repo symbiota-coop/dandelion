@@ -9,6 +9,10 @@ name: Merge Package Updates
 # It merges only the commit CI passed on, and only if every commit is the package updates workflow's: with anyone else's
 # on the branch (a fix for a breaking update, say), it's left for someone to merge.
 #
+# If CI, another check or the merge fails, it comments on the pull request mentioning NOTIFY, whether or not the variable
+# is set. The comment is from the workflow's own token (github-actions[bot]): PACKAGE_UPDATES_TOKEN is a maintainer's, and
+# GitHub doesn't notify anyone of their own comments
+#
 # Auth: PACKAGE_UPDATES_TOKEN (see package-updates.yml), as a merge with the workflow's own token starts no workflows on
 # master and can't change workflow files (the actions' pins). Nothing from the pull request is checked out or run here
 
@@ -78,3 +82,42 @@ jobs:
           GH_TOKEN: ${{ secrets.PACKAGE_UPDATES_TOKEN }}
           NUMBER: ${{ steps.find.outputs.number }}
         run: gh api --method PUT "repos/$GH_REPO/pulls/$NUMBER/merge" -f merge_method=rebase -f sha="$HEAD_SHA" --jq .message
+
+  # Not when CI was cancelled, as a newer push does that. A merge job that runs out of time counts as cancelled, though
+  notify:
+    needs: merge
+    if: >-
+      !cancelled() &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.head_branch == 'package-updates' &&
+      (contains(fromJSON('["failure", "timed_out", "startup_failure"]'), github.event.workflow_run.conclusion) ||
+      contains(fromJSON('["failure", "cancelled"]'), needs.merge.result))
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    # To comment on the pull request
+    permissions:
+      pull-requests: write
+
+    steps:
+      - name: Comment on the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          CI_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          CI_URL: ${{ github.event.workflow_run.html_url }}
+          MERGE_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          NOTIFY: stephenreid321
+        run: |
+          number=$(gh api "repos/$GH_REPO/pulls?state=open&base=master&head=$GITHUB_REPOSITORY_OWNER:package-updates" --jq '.[] | select(.head.sha == env.HEAD_SHA) | .number')
+          if [ -z "$number" ]; then
+            echo "No open package updates pull request at $HEAD_SHA: it was merged, closed or updated since"
+            exit 0
+          fi
+          if [ "$CI_CONCLUSION" = success ]; then
+            body="@$NOTIFY These updates passed CI but weren't merged, as [another check or the merge failed]($MERGE_URL)."
+          else
+            body="@$NOTIFY These updates [failed CI]($CI_URL), so they won't be merged automatically."
+          fi
+          gh api --method POST "repos/$GH_REPO/issues/$number/comments" -f body="$body" --jq .html_url
