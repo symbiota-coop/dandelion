@@ -1,29 +1,17 @@
-require 'faraday/follow_redirects'
-require 'nokogiri'
-
 module OrganisationCalendarImports
   extend ActiveSupport::Concern
+  include LumaCalendarImports
 
   class ConfigurationError < StandardError; end
 
-  LUMA_PAGE_HOSTS = %w[luma.com lu.ma].freeze
-  LUMA_FEED_HOSTS = %w[api.luma.com api2.luma.com].freeze
-  # Luma's own image hosts, the only ones a cover image is fetched from: og.luma.com until July 2026, then its CDN
-  LUMA_IMAGE_HOSTS = %w[og.luma.com images.lumacdn.com].freeze
   ALLOWED_FEED_HOSTS = [
-    *LUMA_FEED_HOSTS,
+    *LumaCalendarImports::LUMA_FEED_HOSTS,
     'calendar.google.com',
     'www.google.com',
     'outlook.office365.com',
     'outlook.live.com',
     'calendars.icloud.com'
   ].freeze
-  # Luma's og:image uses this segment; we bump dimensions for a sharper stored cover.
-  LUMA_OG_CDN_DIMENSIONS_DEFAULT = 'width=800,height=420'.freeze
-  LUMA_OG_CDN_DIMENSIONS_IMPORT = 'width=1200,height=630'.freeze
-  # In-person: strip "Address:" … + "Hosted by …". Online: keep "Get up-to-date information at: …", strip only trailing "Hosted by …".
-  LUMA_DESCRIPTION_ADDRESS_FOOTER = /\n{1,2}Address:\s*\r?\n[\s\S]*?\r?\nHosted by .+$/m
-  LUMA_DESCRIPTION_HOSTED_BY_AFTER_ONLINE_LINK = /\n{1,2}Hosted by .+$/m
   # Seconds to connect to, and then to wait on, a feed or Luma page, so a slow one can't stall the hourly sync (the
   # adapter's defaults are a minute each)
   FETCH_OPEN_TIMEOUT = 10
@@ -197,32 +185,15 @@ module OrganisationCalendarImports
     { error: e.message, feed_url: feed_url }
   end
 
+  # Creates, updates or removes the event a feed's iCal event stands for, returning :created, :updated or :skipped
   def upsert_calendar_import_event(ical_event, feed_url:)
     start_time = property_time(ical_event.dtstart)
     summary = property_text(ical_event.summary)
-
-    luma_calendar_feed = begin
-      uri = URI.parse(feed_url)
-      LUMA_FEED_HOSTS.any? { |host| uri.host.to_s.casecmp(host).zero? }
-    rescue URI::InvalidURIError
-      false
-    end
-
-    url = property_text(ical_event.url)
-    location_text = property_text(ical_event.location)
-    description_text = property_text(ical_event.description)
     uid = property_text(ical_event.uid)
     uid = nil if uid.blank?
+    source_url = calendar_import_source_url(ical_event, uid: uid, feed_url: feed_url)
 
-    # Only http(s): the edit page links to it, so a javascript: URL from the feed would run there
-    source_url = url if HttpUrl.valid?(url)
-    source_url ||= location_text if luma_event_page_url?(location_text)
-    # In-person Luma events often omit URL and put the venue in LOCATION; UID still points at the event page.
-    if luma_calendar_feed && source_url.blank?
-      from_uid = luma_event_url_from_uid(uid)
-      source_url = from_uid if from_uid.present?
-    end
-
+    # A cancelled event is removed, and one still in the feed kept, even if it's one that would be skipped below
     event = find_existing_imported_event(feed_url: feed_url, uid: uid, source_url: source_url, summary: summary, start_time: start_time)
     return unpublish_cancelled_imported_event(event) if property_text(ical_event.status).to_s.casecmp('CANCELLED').zero?
 
@@ -232,55 +203,59 @@ module OrganisationCalendarImports
     return :skipped if start_time < 1.day.ago
     return :skipped if summary.blank?
 
-    end_time = property_time(ical_event.dtend)
-    end_time ||= start_time + 1.hour
-    end_time = start_time + 1.hour if end_time <= start_time
-
     event ||= events.new
-
     event_was_new = event.new_record?
+    previous_theme_color = event.theme_color
+
+    assign_imported_event_ownership(event)
+    assign_imported_event_details(event, ical_event, name: summary, start_time: start_time, uid: uid, source_url: source_url, feed_url: feed_url)
+    assign_luma_cover_image(event, source_url) if event.image.blank? && luma_event_page_url?(source_url)
+    assign_theme_color_from_image(event) if event.image.present? && event.image_changed?
+
+    # Dragonfly sets image in before_save; Mongoid changed? stays false until then, so require image_changed?
+    return :skipped unless event.new_record? || event.changed? || event.image_changed?
+
+    save_imported_event(event, previous_theme_color: previous_theme_color)
+    mark_present_imported(event)
+    event_was_new ? :created : :updated
+  end
+
+  # The page the event came from: its URL, or a Luma event page given in its LOCATION or, in Luma's feeds, by its UID
+  def calendar_import_source_url(ical_event, uid:, feed_url:)
+    url = property_text(ical_event.url)
+    # Only http(s): the edit page links to it, so a javascript: URL from the feed would run there
+    return url if HttpUrl.valid?(url)
+
+    location_text = property_text(ical_event.location)
+    return location_text if luma_event_page_url?(location_text)
+
+    # In-person Luma events often omit URL and put the venue in LOCATION; UID still points at the event page.
+    luma_event_url_from_uid(uid) if luma_calendar_feed?(feed_url)
+  end
+
+  def assign_imported_event_ownership(event)
     sync_account = account || admins.first
 
     event.organisation = self
     event.account ||= sync_account
     event.last_saved_by = sync_account
     event.prevent_notifications = true if @initial_calendar_import
+  end
 
-    previous_theme_color = event.theme_color
-
-    location_text_is_http_url = location_text.present? && HttpUrl.valid?(location_text.strip)
-
-    # Luma often puts the public event URL in LOCATION when the street address is gated ("Register to
-    # see address"); GEO still reflects the real venue. Keep GEO as the event's coordinates, and label it with the
-    # city they're in. Without GEO, URL-only LOCATION means online.
-    import_coordinates = nil
-    import_location = if luma_calendar_feed && location_text_is_http_url
-                        if (lat_lon = luma_ical_geo_lat_lon(ical_event))
-                          import_coordinates = lat_lon.reverse
-                          luma_location_label(event, import_coordinates)
-                        else
-                          'Online'
-                        end
-                      else
-                        location_text.present? ? location_text : 'Online'
-                      end
-
-    import_description =
-      if luma_calendar_feed && description_text.present?
-        text = description_text.to_s.sub(LUMA_DESCRIPTION_ADDRESS_FOOTER, '')
-        text = text.sub(LUMA_DESCRIPTION_HOSTED_BY_AFTER_ONLINE_LINK, '')
-        text.strip
-      else
-        description_text
-      end
+  def assign_imported_event_details(event, ical_event, name:, start_time:, uid:, source_url:, feed_url:)
+    from_luma = luma_calendar_feed?(feed_url)
+    location = property_text(ical_event.location)
+    description = property_text(ical_event.description)
+    # Before the event's location and coordinates are set, as the label is looked up again only if they've changed
+    location, coordinates = luma_gated_venue(event, ical_event) if from_luma && HttpUrl.valid?(location)
 
     {
-      name: summary,
-      description: import_description,
-      location: import_location,
+      name: name,
+      description: from_luma ? clean_luma_description(description) : description,
+      location: location.present? ? location : 'Online',
       start_time: start_time,
-      end_time: end_time,
-      purchase_url: (source_url if source_url && HttpUrl.valid?(source_url)),
+      end_time: calendar_import_end_time(ical_event, start_time),
+      purchase_url: source_url,
       calendar_import_feed_url: feed_url,
       calendar_import_uid: uid,
       calendar_import_source_url: source_url,
@@ -288,75 +263,43 @@ module OrganisationCalendarImports
     }.each do |field, value|
       event.send("#{field}=", value)
     end
-    if import_coordinates
-      event.coordinates = import_coordinates
-      event.coordinates_known = true
-    end
+    return unless coordinates
 
-    if event.image.blank? && source_url && luma_event_page_url?(source_url)
-      begin
-        response = (@luma_og_html_faraday ||= Faraday.new(request: { open_timeout: FETCH_OPEN_TIMEOUT, timeout: FETCH_TIMEOUT }) do |f|
-          f.response :follow_redirects, limit: 5, callback: lambda { |_response_env, new_request_env|
-            raise OrganisationCalendarImports::ConfigurationError, I18n.t('models.organisation_calendar_imports.unexpected_redirect_host') unless luma_event_page_url?(new_request_env[:url].to_s)
-          }
-          f.adapter Faraday.default_adapter
-        end).get(source_url) do |req|
-          req.headers['Accept'] = 'text/html,application/xhtml+xml'
-        end
-        if response.success?
-          doc = Nokogiri::HTML(response.body.to_s)
-          candidates = doc.css('meta[property="og:image"], meta[property="og:image:secure_url"]')
-                          .filter_map { |n| n['content']&.strip }
-                          .reject(&:blank?)
-                          .uniq
-          luma_composite = candidates.find do |candidate|
-            LUMA_IMAGE_HOSTS.include?(URI.parse(candidate).host.to_s.downcase)
-          rescue URI::InvalidURIError
-            false
-          end
-          # Only fetch Luma's own CDN — avoids SSRF via arbitrary og:image URLs.
-          if luma_composite.present?
-            og_url = luma_composite.gsub(LUMA_OG_CDN_DIMENSIONS_DEFAULT, LUMA_OG_CDN_DIMENSIONS_IMPORT)
-            event.image_url = og_url
-          end
-        end
-      rescue StandardError, Dragonfly::Shell::CommandFailed # rubocop:disable Dandelion/SwallowedError -- an event's image is optional: one that can't be fetched or read mustn't stop its import, and a calendar's broken image would report on every sync
-        nil
-      end
-    end
+    event.coordinates = coordinates
+    event.coordinates_known = true
+  end
 
-    if event.image.present? && event.image_changed?
-      begin
-        path = event.image.path
-        if path && File.exist?(path)
-          # The top-left pixel, as RGB whatever the image's colour space
-          pixel = Vips::Image.new_from_file(path).colourspace(:srgb).getpoint(0, 0).first(3)
-          event.theme_color = format('#%02X%02X%02X', *pixel.map(&:round))
-        end
-      rescue Vips::Error
-        nil
-      rescue StandardError => e
-        # The event imports without a colour from its image, rather than stopping its feed's sync
-        ErrorReporting.capture_exception(e, context: { organisation_id: id.to_s, calendar_import_uid: event.calendar_import_uid })
-        nil
-      end
-    end
+  # An hour after the start, if the feed gives no end or one that isn't after it
+  def calendar_import_end_time(ical_event, start_time)
+    end_time = property_time(ical_event.dtend)
+    end_time && end_time > start_time ? end_time : start_time + 1.hour
+  end
 
-    # Dragonfly sets image in before_save; Mongoid changed? stays false until then, so require image_changed?
-    return :skipped unless event.new_record? || event.changed? || event.image_changed?
+  def assign_theme_color_from_image(event)
+    path = event.image.path
+    return unless path && File.exist?(path)
 
+    # The top-left pixel, as RGB whatever the image's colour space
+    pixel = Vips::Image.new_from_file(path).colourspace(:srgb).getpoint(0, 0).first(3)
+    event.theme_color = format('#%02X%02X%02X', *pixel.map(&:round))
+  rescue Vips::Error
+    nil
+  rescue StandardError => e
+    # The event imports without a colour from its image, rather than stopping its feed's sync
+    ErrorReporting.capture_exception(e, context: { organisation_id: id.to_s, calendar_import_uid: event.calendar_import_uid })
+    nil
+  end
+
+  # Saves the event, without its new image and the colour from it if the image is what's refused
+  def save_imported_event(event, previous_theme_color:)
     event.calendar_import_last_synced_at = Time.now
-    begin
-      event.save!
-    rescue Mongoid::Errors::Validations
-      raise unless event.errors[:image].present?
+    event.save!
+  rescue Mongoid::Errors::Validations
+    raise unless event.errors[:image].present?
 
-      event.image = nil
-      event.theme_color = previous_theme_color
-      event.save!
-    end
-    mark_present_imported(event)
-    event_was_new ? :created : :updated
+    event.image = nil
+    event.theme_color = previous_theme_color
+    event.save!
   end
 
   def calendar_import_event_error(event)
@@ -436,63 +379,5 @@ module OrganisationCalendarImports
 
   def calendar_import_time_zone
     Time.find_zone!(time_zone || ENV['DEFAULT_TIME_ZONE'])
-  end
-
-  # Returns [lat, lon] or nil (iCal GEO is latitude;longitude).
-  def luma_ical_geo_lat_lon(ical_event)
-    return unless ical_event.respond_to?(:geo)
-
-    geo = unwrap_property(ical_event.geo)
-    return if geo.blank?
-
-    coords = geo.is_a?(Array) ? geo : Array(geo)
-    return if coords.size < 2
-
-    lat = coords[0].to_f
-    lon = coords[1].to_f
-    return unless lat.abs <= 90 && lon.abs <= 180 && !(lat.zero? && lon.zero?)
-
-    [lat, lon]
-  end
-
-  # The city a gated Luma venue is in, from Google's reverse geocoding, or "In person". Looked up only when GEO has
-  # moved, so each sync doesn't look it up again
-  def luma_location_label(event, coordinates)
-    return event.location if event.persisted? && event.coordinates == coordinates && event.location.present? && event.location != 'Online'
-
-    city = Geocoder.search(coordinates.reverse).first&.city
-    city.present? ? city : 'In person'
-  rescue StandardError => e
-    ErrorReporting.capture_exception(e)
-    'In person'
-  end
-
-  # evt-xxx@events.lu.ma -> https://luma.com/event/evt-xxx (resolves to the public slug URL)
-  def luma_event_url_from_uid(uid)
-    return if uid.blank?
-
-    m = /\A(evt-[a-zA-Z0-9]+)@events\.lu\.ma\z/i.match(uid.to_s.strip)
-    return unless m
-
-    "https://luma.com/event/#{m[1]}"
-  end
-
-  def luma_event_page_url?(url)
-    return false unless (uri = HttpUrl.parse(url))
-
-    host = uri.host.downcase.delete_prefix('www.')
-    return false unless LUMA_PAGE_HOSTS.include?(host)
-
-    return true if host == 'lu.ma'
-
-    path = uri.path.to_s
-    return true if path.include?('/event/')
-
-    # https://luma.com/2j1ninpb (short slug; 307s like /event/evt-…)
-    segments = path.split('/').reject(&:blank?)
-    return false unless segments.length == 1
-
-    seg = segments.first.downcase
-    seg.match?(/\A[a-z0-9-]+\z/i)
   end
 end
