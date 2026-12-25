@@ -51,6 +51,8 @@ class AtprotoKeyManager
       }
     end
 
+    # Run by hand, once per install, from a console (AtprotoKeyManager.generate_keys), to make the key for
+    # ATPROTO_PRIVATE_KEY_PEM, without which Bluesky sign-in is refused: nothing in the app calls it
     def generate_keys
       pem = OpenSSL::PKey::EC.generate('prime256v1').to_pem
 

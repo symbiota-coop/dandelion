@@ -1419,12 +1419,6 @@ mongoid:
         fr: Case à cocher des conditions générales
         pt-PT: Caixa de seleção dos termos e condições
         sv: Kryssruta för villkor
-      refund_deleted_orders:
-        de: Gelöschte Bestellungen erstatten
-        es: Reembolsar pedidos eliminados
-        fr: Rembourser les commandes supprimées
-        pt-PT: Reembolsar encomendas eliminadas
-        sv: Återbetala borttagna beställningar
       page_image_width_unmagic:
         de: Seitenbildbreite (nicht magisch)
         es: Ancho de la imagen de página sin procesar
