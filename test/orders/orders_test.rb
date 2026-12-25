@@ -387,6 +387,39 @@ class OrdersTest < ActiveSupport::TestCase
     assert_equal 1, emails.length
   end
 
+  test "a ticketholder's Save button saves what the fields haven't saved themselves, telling the organisers once" do
+    create_complete_order_with_ticket
+    emails = recorded_emails do
+      visit "/e/#{@event.slug}?order_id=#{@order.token}"
+      assert page.has_button? 'Save'
+      # Set without a change event, so the fields don't save themselves
+      page.execute_script("$('.ticket [name=name]').val('New Holder'); $('.ticket [name=email]').val('holder@example.com')")
+      click_on 'Save'
+      wait_until('details not saved') { @ticket.reload.name == 'New Holder' && @ticket.email == 'holder@example.com' }
+      assert page.has_css? '.ticket input[name=email][value="holder@example.com"]'
+      assert page.has_css? '.ticket input[name=name][value="New Holder"]'
+    end
+    assert_equal 1, emails.length
+
+    # Clicked straight after typing, when the field is saving itself
+    emails = recorded_emails do
+      fill_in 'email', with: 'friend@example.com'
+      click_on 'Save'
+      wait_until('email not saved') { @ticket.reload.email == 'friend@example.com' }
+      assert page.has_css? '.ticket input[name=email][value="friend@example.com"]'
+    end
+    assert_equal 1, emails.length
+
+    # With nothing left to save, it says so and sends nothing
+    emails = recorded_emails do
+      assert page.has_no_css? '.tooltip'
+      click_on 'Save'
+      assert page.has_css? '.tooltip', text: 'Saved'
+      assert page.has_no_css? '.tooltip'
+    end
+    assert_empty emails
+  end
+
   test 'the ticket keeps its token, which its PDF holds, when the ticketholder changes' do
     covers 'events/ticket-pdf-works-after-transfer@a22930'
     create_complete_order_with_ticket
