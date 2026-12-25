@@ -2,6 +2,7 @@ class Ticket
   include Mongoid::Document
   include Mongoid::Timestamps
   include CoreExtensions
+  include PaymentCompletable
 
   include Mongoid::Paranoia
   include Refundable
@@ -29,7 +30,6 @@ class Ticket
   field :checked_in_at, type: Time
   field :name, type: String
   field :email, type: String
-  field :payment_completed, type: Boolean
   field :transferred, type: Boolean
   field :made_available_at, type: Time
   field :original_ticket_type_name, type: String
@@ -283,14 +283,6 @@ class Ticket
     counts.sum { |type_id, count| count * (type_id ? slots_by_id.fetch(type_id, 1) : 1) }
   end
 
-  def self.incomplete
-    self.and(payment_completed: false)
-  end
-
-  def self.complete
-    self.and(payment_completed: true)
-  end
-
   # Tickets created by admins (complimentary tickets) have no order
   def self.without_order
     self.and(order_id: nil)
@@ -337,14 +329,6 @@ class Ticket
       stash.save!
     end
     stats
-  end
-
-  def incomplete?
-    !payment_completed
-  end
-
-  def complete?
-    payment_completed
   end
 
   def firstname

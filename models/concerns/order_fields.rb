@@ -9,7 +9,6 @@ module OrderFields
     field :original_description, type: String
     field :percentage_discount, type: Integer
     field :percentage_discount_monthly_donor, type: Integer
-    field :payment_completed, type: Mongoid::Boolean
     field :application_fee_amount, type: Float
     field :application_fee_paid_to_dandelion, type: Mongoid::Boolean
     field :currency, type: String

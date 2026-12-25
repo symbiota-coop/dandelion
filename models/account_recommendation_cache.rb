@@ -21,7 +21,7 @@ class AccountRecommendationCache
     events = Event.past.and(:id.in => event_ids).only(:id)
 
     # Batch fetch all tickets for these events in a single query
-    event_attendees = Ticket.and(:event_id.in => events.pluck(:id), payment_completed: true)
+    event_attendees = Ticket.complete.and(:event_id.in => events.pluck(:id))
                             .pluck(:event_id, :account_id)
                             .group_by(&:first)
                             .transform_values { |pairs| pairs.map(&:last).uniq }
