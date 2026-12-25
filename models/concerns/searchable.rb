@@ -35,6 +35,11 @@ module Searchable
   # damp_resonance_8 and Mr.Smith one each), starting and ending with a letter, digit or underscore
   # ('trees' is trees)
   SEARCH_WORD = /#{WORD_CHAR}(?:(?:#{WORD_CHAR}|#{APOSTROPHE_CHAR_CLASS}|\.)*#{WORD_CHAR})?/
+  # most_words: where a word starts, for a regex that both Ruby and MongoDB (PCRE) run: not after a letter, digit or
+  # underscore, nor after one and a full stop (Mr.Smith is one word). (?-i:) because under the i flag Ruby lets one
+  # character match its longer foldings (ß as ss), so a class before the \. has no fixed length and, in a pattern or text
+  # that isn't ASCII, raises "invalid pattern in look-behind". \p{} because MongoDB's [[:alnum:]] is only ASCII
+  WORD_START = '(?-i:(?<![\p{L}\p{M}\p{Nd}_])(?<![\p{L}\p{M}\p{Nd}_]\.))'.freeze
 
   class << self
     attr_writer :query_embedding_cache
@@ -134,7 +139,7 @@ module Searchable
     end
 
     def word_start_regex(word)
-      /(?<![[:alnum:]_])(?<![[:alnum:]_]\.)#{search_regex(word).source}/i
+      /#{WORD_START}#{search_regex(word).source}/i
     end
 
     def significant_words(query)

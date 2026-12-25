@@ -325,6 +325,48 @@ class SearchTest < ActiveSupport::TestCase
     assert_not_includes labels, 'Sound Sabbath'
   end
 
+  # The names of the events a search for most words finds, in the test database
+  def event_names_found(query)
+    Event.search(query, Event.all, most_words: true).pluck(:name).sort
+  end
+
+  test 'a search for most words finds words with an apostrophe, whichever apostrophe the query and the record have' do
+    ["An evening with O'Neil", 'An evening with O’NEIL', 'An evening with OʼNeil', "O'Brien in concert", 'Rock’n’roll night'].each { |name| create_event(name: name, prices: [0]) }
+    oneils = ["An evening with O'Neil", 'An evening with O’NEIL', 'An evening with OʼNeil'].sort
+
+    Searchable::APOSTROPHES.each do |apostrophe|
+      assert_equal oneils, event_names_found("o#{apostrophe}neil"), apostrophe
+      assert_equal ['Rock’n’roll night'], event_names_found("rock#{apostrophe}n#{apostrophe}roll"), apostrophe
+    end
+    assert_empty event_names_found("O'Neil's")
+  end
+
+  test 'a search for most words finds accented words, and plain words in accented text' do
+    create_event(name: 'Café Bath', prices: [0])
+    create_event(name: 'Decafé Sabbath', prices: [0])
+
+    assert_equal ['Café Bath'], event_names_found('CAFÉ')
+    assert_equal ['Café Bath'], event_names_found('bath')
+  end
+
+  test 'a search for most words matches words with an apostrophe or an accent only at the start of a word' do
+    ["Meet O'Neil", "Meet Mr.O'Neil", "Meet damp_o'neil_8", "Meet McO'Neil", "Meet ÉO'Neil", "Meet É.O'Neil"].each { |name| create_event(name: name, prices: [0]) }
+    ['Été bath', 'Été Sabbath', 'Été damp_bath_8', 'Été Mr.Bath'].each { |name| create_event(name: name, prices: [0]) }
+
+    assert_equal ["Meet O'Neil"], event_names_found('O’Neil')
+    assert_equal ['Été bath'], event_names_found('bath')
+  end
+
+  test "the start of a word means the same to MongoDB as to Ruby, so the database's candidates are those Ruby counts" do
+    names = ["O'Neil", 'Mr O’NEIL', "Mr.O'Neil", "damp_o'neil", "McO'Neil", "ÉO'Neil", "É.O'Neil", "ß.O'Neil", "e\u0301O'Neil", '٣.OʼNeil', "É. O'Neil"]
+    names.each { |name| create_event(name: name, prices: [0]) }
+
+    regex = Event.word_start_regex("O'Neil")
+    starting = ["O'Neil", 'Mr O’NEIL', "É. O'Neil"].sort
+    assert_equal starting, names.grep(regex).sort
+    assert_equal starting, Event.and(name: regex).pluck(:name).sort
+  end
+
   test 'the quick search finds what has all but one word of three, and not what has only one' do
     create_organisation(name: 'Oxford Psychedelic Society')
     create_organisation(name: 'Society for Humanity')
