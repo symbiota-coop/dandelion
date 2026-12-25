@@ -291,6 +291,15 @@ class Gathering
   # The filters above the members list: a select per question whose answers rule each other out (gender, shifts...),
   # each answer a [param value, label, memberships] triple, and a checkbox for each filter on its own. Filters combine
   # with AND
+  # What its members have paid, and what it has spent
+  def total_paid
+    memberships.pluck(:paid).compact.sum
+  end
+
+  def total_spent
+    spends.pluck(:amount).sum
+  end
+
   def member_filters
     selects = []
     checkboxes = []

@@ -47,7 +47,7 @@
   </div>
 <% end %>
 
-<% if organisation_admin? || @organisation.activities.and(locked: false).exists? %>
+<% if organisation_admin? || @organisation.activities.unlocked.exists? %>
   <h2 class="mt-5"><%= t('common.activities') %></h2>
   <div data-with-placeholder data-pagelet-url="/o/<%= @organisation.slug %>/activities">
     <%= partial :placeholder %>

@@ -148,6 +148,22 @@ module MonthlyContributionsCalculator
     existing_data << current_month_data unless updated
   end
 
+  # The fragment the monthly totals are cached in, if they have been worked out
+  def self.cached_totals
+    Fragment.find_by(key: 'monthly_contributions')
+  end
+
+  # Each month /stats/contributions charts, from the cached totals: its label, total and, from when they were recorded,
+  # the totals of each of BREAKDOWN_KEYS
+  def self.entries
+    fragment = cached_totals
+    rows = fragment&.value ? JSON.parse(fragment.value) : []
+    rows.map do |row|
+      breakdown = row[2].is_a?(Hash) ? row[2].transform_values(&:to_i) : {}
+      { month: row[0], total: row[1].to_i, breakdown: breakdown }
+    end
+  end
+
   def self.contribution_data(currency = nil)
     currency ||= ENV['DEFAULT_CURRENCY'] || 'GBP'
     fragment = Fragment.find_by(key: 'monthly_contributions')

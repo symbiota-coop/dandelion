@@ -488,4 +488,55 @@ Dandelion::App.helpers do
       degrees.finite? ? "oklch(from var(--theme-500) 0.71 0.11 calc(h + #{degrees.round(2)}))" : 'var(--bs-gray-200)'
     end
   end
+
+  # The first of each month from months_ago months ago to this one, in UTC
+  def chart_months(months_ago)
+    earliest = months_ago.months.ago.to_date
+    months = [Date.new(earliest.year, earliest.month, 1)]
+    months << (months.last + 1.month) while months.last < Date.new(Time.now.utc.to_date.year, Time.now.utc.to_date.month, 1)
+    months
+  end
+
+  # How many of countable (a criteria) were created in each month from months_ago months ago, labelled "May 2026", for
+  # the chart partial: one aggregation, starting from months_ago rather than scanning the whole collection
+  def monthly_counts(countable, months_ago: 12)
+    months = chart_months(months_ago)
+    criteria = countable.and(:created_at.gte => months.first, :created_at.lt => months.last + 1.month)
+    results = criteria.collection.aggregate([
+      { '$match' => criteria.selector },
+      { '$group' => {
+        '_id' => { 'year' => { '$year' => '$created_at' }, 'month' => { '$month' => '$created_at' } },
+        'count' => { '$sum' => 1 }
+      } }
+    ]).to_a
+    counts = Hash.new(0)
+    results.each { |doc| counts[Date.new(doc['_id']['year'], doc['_id']['month'], 1)] = doc['count'] }
+    months.to_h { |month| ["#{Date::MONTHNAMES[month.month]} #{month.year}", counts[month]] }
+  end
+
+  # For each of the last 24 months, the events the lead organisation made as a percentage of everyone else's (0 when
+  # either made none), for /stats/charts
+  def lead_organisation_share_by_month
+    organisation_id = Organisation.lead.id
+    chart_months(24).to_h do |month|
+      start_time = month.to_time.utc
+      end_time = (month + 1.month).to_time.utc
+      in_month = Event.and(:created_at.gte => start_time, :created_at.lt => end_time)
+      lead = in_month.and(organisation_id: organisation_id).count
+      other = in_month.and(:organisation_id.ne => organisation_id).count
+      ["#{Date::MONTHNAMES[month.month]} #{month.year}", lead.zero? || other.zero? ? 0 : (100 * (lead.to_f / other)).round]
+    end
+  end
+
+  # For each of the last 24 months, how many organisations had an order with a value on one of their events, for
+  # /stats/charts
+  def active_organisations_by_month
+    chart_months(24).to_h do |month|
+      start_time = month.to_time.utc
+      end_time = (month + 1.month).to_time.utc
+      event_ids = Order.and(:created_at.gte => start_time, :created_at.lt => end_time, :value.ne => nil).pluck(:event_id)
+      organisation_ids = Event.and(:id.in => event_ids).pluck(:organisation_id)
+      ["#{Date::MONTHNAMES[month.month]} #{month.year}", Organisation.and(:id.in => organisation_ids).count]
+    end
+  end
 end

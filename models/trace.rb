@@ -81,6 +81,11 @@ class Trace
   # Serves Trace.releases with a DISTINCT_SCAN, so it reads one index entry per release
   RELEASES_INDEX = { release: 1, release_committed_at: -1 }.freeze
 
+  # The names of the transactions traced, A to Z, for /stats/traces' filter
+  def self.names
+    distinct(:name).sort
+  end
+
   # The releases traces were saved by, with when each was committed, newest first. Releases whose commit time
   # wasn't found are left out
   def self.releases

@@ -16,6 +16,15 @@ class Carousel
 
   validates_presence_of :name
 
+  # Those shown as buttons above the organisation's events, and those not hidden
+  def self.buttons
+    self.and(button: true)
+  end
+
+  def self.visible
+    self.and(hidden: false)
+  end
+
   has_many :carouselships, dependent: :destroy
   has_many_through :event_tags, through: :carouselships
 

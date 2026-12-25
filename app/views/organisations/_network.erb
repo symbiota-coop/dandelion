@@ -5,9 +5,9 @@
   edge_min_opacity = 0.25
   edge_opacity_scale = 1000
 
-  organisation_edges = OrganisationEdge.and(:mutual_followers.gte => Padrino.env == :development ? 1 : 10).to_a
+  organisation_edges = OrganisationEdge.for_network.to_a
   org_ids = organisation_edges.flat_map { |edge| [edge.source_id, edge.sink_id] }.uniq
-  organisations = Organisation.and(:id.in => org_ids)
+  organisations = Organisation.with_ids(org_ids)
   edges_by_source = organisation_edges.group_by(&:source_id)
 
   elements = []

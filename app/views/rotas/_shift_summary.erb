@@ -1,5 +1,5 @@
 <%# shifts: the membership's shifts, when they've been fetched already (Membership.preload_rows) %>
-<% shifts ||= defined?(rota) ? membership.shifts.and(rota: rota) : membership.shifts %>
+<% shifts ||= defined?(rota) ? membership.shifts.in_rota(rota) : membership.shifts %>
 <% if defined?(show_title) && show_title && shifts.any? %>
   <h3><%= t('.your_shifts') %></h3>
 <% end %>

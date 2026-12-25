@@ -36,6 +36,11 @@ class EventTag
     fragment.update_attributes expires: 1.day.from_now, value: tag_names.to_json
   end
 
+  # The tags of upcoming public events that are browsable, A to Z
+  def self.on_future_events
+    self.and(:id.in => EventTagship.and(:event_id.in => Event.live.publicly_visible.browsable.future.pluck(:id)).pluck(:event_tag_id)).order('name asc')
+  end
+
   def self.for_select
     fragment = Fragment.find_by(key: 'event_tags_for_select')
     fragment ? JSON.parse(fragment.value) : []

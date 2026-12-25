@@ -4,7 +4,7 @@
   })
 </script>
 
-<% @carousel_buttons = @organisation.carousels.and(button: true).exists? %>
+<% @carousel_buttons = @organisation.carousels.buttons.exists? %>
 <% if @carousel_buttons %>
   <div id="carousel-buttons-container" class="filter-buttons">
     <%= partial :'organisations/carousel_buttons' %>

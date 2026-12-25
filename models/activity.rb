@@ -88,12 +88,25 @@ class Activity
 
   validates_http_url :website
 
+  def self.locked
+    self.and(locked: true)
+  end
+
+  def self.unlocked
+    self.and(locked: false)
+  end
+
   def self.with_upcoming_events
     self.and(:id.in => Event.future.pluck(:activity_id).compact.uniq)
   end
 
   def self.without_upcoming_events
     self.and(:id.nin => Event.future.pluck(:activity_id).compact.uniq)
+  end
+
+  # The account's tickets to this activity's events
+  def tickets_of(account)
+    account.tickets.and(:event_id.in => events.pluck(:id))
   end
 
   def application_questions_a

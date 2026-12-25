@@ -17,7 +17,7 @@
     </td>
   </tr>
   <% } %>
-  <% @event.ticket_types.order('order asc, price desc').and(:quantity.gt => 0).each { |ticket_type| %>
+  <% @event.ticket_types.order('order asc, price desc').with_quantity.each { |ticket_type| %>
   <tr <% if params[:ticket_type_id] == ticket_type.id.to_s %> <% elsif params[:ticket_type_id] || params[:ticket_group_id] %> class="opacity-50"<% end %>>
     <td style="width: 1px" class="pe-3 text-nowrap">
       <% if ticket_type.hidden %>

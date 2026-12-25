@@ -878,12 +878,12 @@ class LintTest < Minitest::Test
     {
       '<% if params[:q].present? %>x<% end %>' => ['Dandelion/ParamsBlank'],
       '<% unless x.presence %>x<% end %>' => ['Dandelion/Presence'],
-      '<% if a %>x<% elsif Event.live.or(b: 1).exists? %>y<% end %>' => ['Dandelion/MongoidOr'],
+      '<% if a %>x<% elsif Event.live.or(b: 1).exists? %>y<% end %>' => ['Dandelion/MongoidOr', 'Dandelion/ViewQuery'],
       '<% if (x = y) %>x<% end %>' => [],
       '<% if a %>x<% else %>y<% end %>' => [],
       %(<% if a %>\n  <% if b %>x<% end %>\n<% end %>) => [],
       '<% x = 1 if y %>' => [],
-      '<% events.where(a: 1).each do |e| %><%= e %><% end %>' => ['Dandelion/MongoidWhere']
+      '<% events.where(a: 1).each do |e| %><%= e %><% end %>' => ['Dandelion/MongoidWhere', 'Dandelion/ViewQuery']
     }.each do |template, cops|
       flagged = erb_offenses(template).select { |linter, _| linter == 'RubocopTags' }.map { |_, message| message[/\A[\w\/]+/] }
       assert_equal cops, flagged, template

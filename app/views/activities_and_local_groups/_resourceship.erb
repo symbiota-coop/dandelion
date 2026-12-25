@@ -56,7 +56,7 @@
 
     <% end %>
   <% elsif resource.respond_to?(:privacy) && resource.privacy == 'closed'; activity = resource %>
-    <% if (existing_application = activity.activity_applications.and(account: current_account).first) %>
+    <% if (existing_application = activity.activity_applications.of_account(current_account).first) %>
       <a class="btn mb-1 btn-outline-primary" href="<%= activity.path %>/activity_applications/latest"><%= t('.view_latest_application') %></a>
     <% end %>
     <a class="btn mb-1 btn-primary" href="<%= activity.path %>/apply"><%= existing_application ? t('.apply_again') : t('.apply') %></a>

@@ -6,7 +6,7 @@
 <% form_tag '', method: 'get', class: 'submitOnChange searchForm form-inline mb-3' do %>
   <div class="form-group">
     <label><%= t('.transaction') %></label>
-    <%= select_tag :name, options: [[t('.all'), '']] + Trace.distinct(:name).sort, selected: params[:name], class: 'form-select', id: 'trace-name' %>
+    <%= select_tag :name, options: [[t('.all'), '']] + Trace.names, selected: params[:name], class: 'form-select', id: 'trace-name' %>
   </div>
   <div class="form-group">
     <label><%= t('.xhr') %></label>

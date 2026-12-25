@@ -4,7 +4,7 @@
    tickets_on_page = @tickets.to_a
    # Batch load event feedbacks to avoid N+1 queries
    ticket_account_ids = tickets_on_page.map(&:account_id).compact
-   event_feedbacks_by_account = @event.event_feedbacks.and(:account_id.in => ticket_account_ids).index_by(&:account_id) %>
+   event_feedbacks_by_account = @event.event_feedbacks_by_account(ticket_account_ids) %>
 <% if event_email_viewer? %>
   <pre>
     <%

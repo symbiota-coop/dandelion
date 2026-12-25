@@ -3,7 +3,7 @@
   <a href="/pmails/new?<%= @scope %>" class="btn btn-primary"><i class="bi bi-pencil-fill"></i> <%= t('.new_message') %></a>
 <% elsif !@_organisation.mailgun_api_key %>
   <div class="alert alert-warning">
-    <% recent_pmail = @_organisation.pmails.and(:mailable_type.ne => 'Event', :requested_send_at.gte => 1.month.ago).first %>
+    <% recent_pmail = @_organisation.recent_pmail %>
     <% if recent_pmail&.sent_at %>
       <%= t('.free_gift', limit: ENV['MAILGUN_FREE_SUBSCRIBER_LIMIT'].to_i) %>
       <a href="/o/<%= @_organisation.slug %>/edit#tab-mailgun"><%= t('.link_mailgun') %></a>

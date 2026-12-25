@@ -10,6 +10,18 @@ class Shift
   belongs_to_without_parent_validation :account, optional: true
   belongs_to_without_parent_validation :membership, optional: true
 
+  def self.taken
+    self.and(:account.ne => nil)
+  end
+
+  def self.untaken
+    self.and(account: nil)
+  end
+
+  def self.in_rota(rota)
+    self.and(rota: rota)
+  end
+
   def self.assignable_foreign_keys
     %w[account_id role_id rslot_id]
   end

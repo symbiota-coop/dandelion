@@ -1,27 +1,27 @@
 <% if @organisation %>
   <%= partial :'organisations/nav', locals: { organisation: @organisation } %>
   <% event_tags = @organisation.event_tags %>
-  <% coordinators = Account.and(:id.in => @organisation.events_including_cohosted.pluck(:coordinator_id)) %>
+  <% coordinators = @organisation.events_including_cohosted.coordinators %>
   <% organisation = @organisation %>
 <% elsif @activity %>
   <%= partial :'activities/nav', locals: { activity: @activity } %>
   <% event_tags = @activity.event_tags %>
-  <% coordinators = Account.and(:id.in => @activity.events.pluck(:coordinator_id)) %>
+  <% coordinators = @activity.events.coordinators %>
   <% organisation = @activity.organisation %>
 <% elsif @local_group %>
   <%= partial :'local_groups/nav', locals: { local_group: @local_group } %>
   <% event_tags = @local_group.event_tags %>
-  <% coordinators = Account.and(:id.in => @local_group.events.pluck(:coordinator_id)) %>
+  <% coordinators = @local_group.events.coordinators %>
   <% organisation = @local_group.organisation %>
 <% end %>
 <%# The dropdowns' names and ids, plucked, as loading whole documents (local groups' polygons) is slow %>
-<% event_tag_options = event_tags.order('name asc').pluck(:name, :id) %>
-<% coordinator_options = coordinators.order('name asc').pluck(:name, :id) %>
+<% event_tag_options = event_tags.name_options %>
+<% coordinator_options = coordinators.name_options %>
 <% if @organisation %>
-  <% local_group_options = @organisation.local_groups.order('name asc').pluck(:name, :id) %>
-  <% activity_options = @organisation.activities.order('name asc').pluck(:name, :id) %>
-  <% carousel_options = params[:deleted] ? [] : @organisation.carousels.order('o asc').pluck(:name, :id) %>
-  <% cohost_options = @organisation.cohosts.order('name asc').pluck(:name, :id) %>
+  <% local_group_options = @organisation.local_groups.name_options %>
+  <% activity_options = @organisation.activities.name_options %>
+  <% carousel_options = params[:deleted] ? [] : @organisation.carousels.name_options('o asc') %>
+  <% cohost_options = @organisation.cohosts.name_options %>
 <% end %>
 
 <div class="search border rounded p-3 pb-lg-0 mb-3">

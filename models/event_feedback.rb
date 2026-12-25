@@ -65,6 +65,40 @@ class EventFeedback
     self.and(:deleted_at => nil, :rating.ne => nil)
   end
 
+  def self.with_rating
+    self.and(:rating.ne => nil)
+  end
+
+  def self.with_answers
+    self.and(:answers.ne => nil)
+  end
+
+  # How many gave each rating, 1 to 5
+  def self.rating_counts
+    rated.pluck(:rating).map(&:to_i).tally
+  end
+
+  # The newest 5-star feedback with public answers from each of up to 15 accounts with an image that have signed in and
+  # aren't hidden, newest first, for the home page
+  def self.recent_five_star_from_people
+    eligible_account_ids = Account.and(has_image: true, has_signed_in: true, hidden: false).pluck(:id)
+    pipeline = [
+      { '$match' => {
+        'deleted_at' => nil,
+        'anonymous' => false,
+        'has_public_answers' => true,
+        'rating' => 5,
+        'account_id' => { '$in' => eligible_account_ids }
+      } },
+      { '$sort' => { 'account_id' => 1, 'created_at' => -1 } },
+      { '$group' => { '_id' => '$account_id', 'feedback' => { '$first' => '$$ROOT' } } },
+      { '$replaceRoot' => { 'newRoot' => '$feedback' } },
+      { '$sort' => { 'created_at' => -1 } },
+      { '$limit' => 15 } # the home page shows the first 10 whose image isn't a logo
+    ]
+    collection.aggregate(pipeline).map { |doc| new(doc.select { |k, _v| fields.keys.include?(k.to_s) }) }
+  end
+
   def self.average_rating
     ratings = rated.pluck(:rating)
     return if ratings.empty?

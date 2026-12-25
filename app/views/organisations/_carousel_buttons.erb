@@ -35,7 +35,7 @@
 </script>
 
 <div class="mb-3 text-center <%= 'mt-3' if params[:minimal] %>">
-  <% @organisation.carousels.and(button: true).order('o asc').each do |carousel| %>
+  <% @organisation.carousels.buttons.order('o asc').each do |carousel| %>
     <button type="button"
          data-carousel-id="<%= carousel.id %>"
          onclick="navigateCarousel(this)"

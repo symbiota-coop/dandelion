@@ -7,7 +7,7 @@
         <th><%= t('common.amount') %></th>
       </tr>
       <% Option.types.each { |type| %>
-      <% options = @gathering.options.and(type: type).select { |option| option.optionships.exists? } %>
+      <% options = @gathering.options.of_type(type).select { |option| option.optionships.exists? } %>
       <% if options.exists? %>
         <tr>
           <td colspan="2">
@@ -46,7 +46,7 @@
       <tr>
         <th class="w-50"></th>
         <th>
-          <%= m @gathering.memberships.pluck(:paid).compact.sum, @gathering.currency %>
+          <%= m @gathering.total_paid, @gathering.currency %>
           <a href="/g/<%= @gathering.slug %>/payments"><%= t('.processed_via_dandelion', amount: m(@gathering.processed_via_dandelion, @gathering.currency)) %></a>
         </th>
       </tr>
@@ -134,7 +134,7 @@
       <tr>
         <th></th>
         <th>
-          <%= m @gathering.spends.pluck(:amount).sum, @gathering.currency %>
+          <%= m @gathering.total_spent, @gathering.currency %>
         </th>
         <th></th>
         <th></th>

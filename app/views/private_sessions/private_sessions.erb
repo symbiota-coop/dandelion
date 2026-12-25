@@ -41,7 +41,7 @@
           <label for="private-sessions-search-near"><%= t('.near') %></label>
           <%= text_field_tag :near, class: 'form-control', value: params[:near], id: 'private-sessions-search-near' %>
         </div>
-        <% if (tag_names = PrivateSessionTag.in_use.pluck(:name)).any? %>
+        <% if (tag_names = PrivateSessionTag.names_in_use).any? %>
           <div class="form-group col-12 col-sm-auto">
             <label for="private-sessions-search-tag"><%= t('.tagged') %></label>
             <%= select_tag :tag, options: [''] + tag_names, selected: params[:tag], class: 'form-select', id: 'private-sessions-search-tag' %>

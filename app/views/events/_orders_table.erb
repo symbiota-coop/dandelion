@@ -9,12 +9,12 @@
    # Batch load event feedbacks to avoid N+1 queries
    if @event
      order_account_ids = orders_on_page.map(&:account_id).compact
-     event_feedbacks_by_account = @event.event_feedbacks.and(:account_id.in => order_account_ids).index_by(&:account_id)
+     event_feedbacks_by_account = @event.event_feedbacks_by_account(order_account_ids)
    end %>
 <% if @event %>
   <% if event_email_viewer? %>
     <pre>
-      <%== Account.and(:id.in => @orders.pluck(:account_id)).map { |account| "#{strip_html(account.name)} &lt;#{strip_html(account.email)}&gt;" }.join(', ') %>
+      <%== account_emails(@orders) %>
     </pre>
   <% end %>
   <% unless params[:search] %>
@@ -76,7 +76,7 @@
       <% if @event %>
         <th class="answers-col">
           <%= t('.answers') %>
-          <% if orders.unscoped.and(:answers.ne => nil).exists? %>
+          <% if orders.unscoped.with_answers.exists? %>
             <a data-method="post" data-confirm="<%= t('.clear_answers_confirm') %>" href="/e/<%= @event.slug %>/orders/clear_answers"><i class="bi bi-x-lg"></i></a>
           <% end %>
         </th>

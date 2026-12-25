@@ -67,15 +67,14 @@
 
 <% if gathering_admin? %>
   <pre class="mt-3">
-    <%== Account.and(:id.in => @memberships.pluck(:account_id)).map { |account| "#{strip_html(account.name)} &lt;#{strip_html(account.email)}&gt;" }.join(', ') %>
+    <%== account_emails(@memberships) %>
   </pre>
 <% end %>
 
 <% case display %>
 <% when 'pictures' %>
-  <% member_account_ids = @memberships.pluck(:account_id); all_member_accounts = Account.and(:id.in => member_account_ids) %>
-  <div class="row mt-3">
-    <% (all_member_accounts.and(:has_image => true).shuffle + all_member_accounts.and(image_uid: nil).shuffle).each { |account| %>
+    <div class="row mt-3">
+    <% @memberships.their_accounts.images_first_shuffled.each { |account| %>
     <%= partial :'accounts/image', locals: { account: account } %>
     <% } %>
   </div>

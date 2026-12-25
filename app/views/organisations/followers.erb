@@ -47,10 +47,8 @@
 </div>
 
 <% organisationships = @organisationships.includes(:account).paginate(page: params[:page], per_page: 10) %>
-<% org_activity_ids = @organisation.activities.pluck(:id); org_local_group_ids = @organisation.local_groups.pluck(:id) %>
-<% account_ids = organisationships.pluck(:account_id) %>
-<% activityships_by_account = Activityship.includes(:activity).and(:account_id.in => account_ids, :activity_id.in => org_activity_ids).group_by(&:account_id) %>
-<% local_groupships_by_account = LocalGroupship.includes(:local_group).and(:account_id.in => account_ids, :local_group_id.in => org_local_group_ids).group_by(&:account_id) %>
+<% activityships_by_account = @organisation.activityships_by_account(organisationships) %>
+<% local_groupships_by_account = @organisation.local_groupships_by_account(organisationships) %>
 <p><%== pagination_details organisationships, model: 'Person' %></p>
 <div class="table-responsive">
   <table class="table">

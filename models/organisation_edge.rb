@@ -10,6 +10,11 @@ class OrganisationEdge
 
   validates_uniqueness_of :sink, scope: :source
 
+  # The edges /o/network draws: those between organisations with at least 10 followers in common (1 in development)
+  def self.for_network
+    self.and(:mutual_followers.gte => Padrino.env == :development ? 1 : 10)
+  end
+
   def self.create_all(organisations)
     org_ids = organisations.pluck(:id)
     return if org_ids.empty?

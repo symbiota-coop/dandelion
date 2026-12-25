@@ -7,7 +7,7 @@ if @event || @pmail.mailable.is_a?(Event)
   to_options << [t('.event', event: event.name, when: when_details(event)), "event:#{event.id}"]
   to_options << [t('.waitlist', event: event.name, when: when_details(event)), "waitlist:#{event.id}"]
   show_ticket_type_waitlists = event.allow_ticket_type_waitlists? ||
-                               TicketTypeWaitship.and(:ticket_type_id.in => event.ticket_type_ids).exists? ||
+                               event.ticket_type_waitships.exists? ||
                                %w[all_ticket_type_waitlists ticket_type_waitlist].include?(@pmail.recipient_kind)
   if show_ticket_type_waitlists
     to_options << [t('.all_ticket_type_waitlists', event: event.name, when: when_details(event)), "all_ticket_type_waitlists:#{event.id}"]
@@ -34,12 +34,12 @@ elsif @organisation
 
   end
 
-  activities = organisation_admin? ? @organisation.activities : @organisation.activities.and(:id.in => current_account.activityships.and(admin: true).pluck(:activity_id))
+  activities = organisation_admin? ? @organisation.activities : @organisation.activities_admin_by(current_account)
   # Names and ids plucked, as loading whole documents (local groups' shapes) is slow
-  to_options += activities.order('name asc').pluck(:name, :id).map { |name, id| [t('.activity', name: name), "activity:#{id}"] }
+  to_options += activities.name_options.map { |name, id| [t('.activity', name: name), "activity:#{id}"] }
 
-  local_groups = organisation_admin? ? @organisation.local_groups : @organisation.local_groups.and(:id.in => current_account.local_groupships.and(admin: true).pluck(:local_group_id))
-  to_options += local_groups.order('name asc').pluck(:name, :id).map { |name, id| [t('.local_group', name: name), "local_group:#{id}"] }
+  local_groups = organisation_admin? ? @organisation.local_groups : @organisation.local_groups_admin_by(current_account)
+  to_options += local_groups.name_options.map { |name, id| [t('.local_group', name: name), "local_group:#{id}"] }
 
 elsif @activity
   to_options << [@activity.name, "activity:#{@activity.id}"]
