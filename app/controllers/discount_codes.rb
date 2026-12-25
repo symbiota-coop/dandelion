@@ -1,28 +1,6 @@
 Dandelion::App.controller do
   before do
-    if params[:organisation_id]
-      @organisation = Organisation.find(params[:organisation_id]) || not_found
-      @scope = "organisation_id=#{@organisation.id}"
-      organisation_admins_only!
-      @discount_codes = @organisation.discount_codes
-    elsif params[:activity_id]
-      @activity = Activity.find(params[:activity_id]) || not_found
-      @scope = "activity_id=#{@activity.id}"
-      activity_admins_only!
-      @discount_codes = @activity.discount_codes
-    elsif params[:local_group_id]
-      @local_group = LocalGroup.find(params[:local_group_id]) || not_found
-      @scope = "local_group_id=#{@local_group.id}"
-      local_group_admins_only!
-      @discount_codes = @local_group.discount_codes
-    elsif params[:event_id]
-      @event = Event.find(params[:event_id]) || not_found
-      @scope = "event_id=#{@event.id}"
-      event_admins_only!
-      @discount_codes = @event.discount_codes
-    else
-      kick!
-    end
+    @discount_codes = owner_admins_only!.discount_codes
   end
 
   get '/discount_codes/new' do
