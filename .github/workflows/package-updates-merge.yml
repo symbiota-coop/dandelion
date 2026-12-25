@@ -21,6 +21,9 @@ on:
   workflow_run:
     workflows: [Ruby]
     types: [completed]
+    # Only its runs, so every other Ruby run doesn't start one that's skipped. The jobs check the branch too, as a fork's
+    # branch can have the same name
+    branches: [package-updates]
 
 permissions: {}
 
