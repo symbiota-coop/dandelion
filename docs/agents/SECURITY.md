@@ -17,6 +17,7 @@ Every model runs `sanitize_fields` (`models/concerns/core_extensions.rb`) before
 ## Escaping and params
 
 - `<%= %>` escapes by default (Padrino `SafeErubi`); look at `<%==`, `.html_safe` and `raw` for XSS
+- Templates show people's rich text with `rich_text(html)` (`app/helpers/markup_helpers.rb`: Sanitize::Config::DANDELION, `links: true` to link bare URLs first, `iframes: true` for Sanitize::Config::IFRAMES) and strip names of tags with `strip_html(text)`, never calling Sanitize themselves (`Dandelion/RichText`); emails use `EmailHelper.rich_text`
 - `app/helpers/param_helpers.rb` strips Mongo `$` operators from form params (not from JSON request bodies)
 
 ## Images

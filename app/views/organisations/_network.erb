@@ -18,7 +18,7 @@
       data: {
         id: organisation.id.to_s,
         slug: organisation.slug,
-        name: CGI.unescapeHTML(Sanitize.fragment(organisation.name)),
+        name: CGI.unescapeHTML(strip_html(organisation.name)),
         weight: w,
         width: [node_min_width + (w.to_f / node_width_scale), node_max_width].min
       }

@@ -1,7 +1,7 @@
 <% if @team.intro %>
   <div class="mb-3">
     <div class="wysiwyg">
-      <%== Sanitize.fragment(Rinku.auto_link(@team.intro), Sanitize::Config::DANDELION) %>
+      <%= rich_text(@team.intro, links: true) %>
     </div>
   </div>
 <% end %>

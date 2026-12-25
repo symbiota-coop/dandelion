@@ -26,7 +26,7 @@
       <% if viewable?(account, :bio) %>
         <div class="row justify-content-between g-0">
           <div class="col wysiwyg links-blank readable">
-            <%== Sanitize.fragment(Rinku.auto_link(account.bio), Sanitize::Config::DANDELION) %>
+            <%= rich_text(account.bio, links: true) %>
           </div>
           <% if current_account && current_account.id == account.id %>
             <div class="col-auto">

@@ -60,7 +60,7 @@
 </div>
 
 <pre>
-  <%== Account.and(:id.in => @activity_applications.pluck(:account_id)).map { |account| "#{Sanitize.fragment(account.name)} &lt;#{Sanitize.fragment(account.email)}&gt;" }.join(', ') %>
+  <%== Account.and(:id.in => @activity_applications.pluck(:account_id)).map { |account| "#{strip_html(account.name)} &lt;#{strip_html(account.email)}&gt;" }.join(', ') %>
 </pre>
 
 <div class="my-3">

@@ -3,7 +3,7 @@
     <% membership.answers.each { |q,a| next unless q && a %>
     <p class="fs-5">
       <strong>
-        <%== Sanitize.fragment(Rinku.auto_link(q), Sanitize::Config::DANDELION) %>
+        <%= rich_text(q, links: true) %>
       </strong>
     </p>
     <p class="fs-5">
