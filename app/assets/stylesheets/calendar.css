@@ -1,0 +1,69 @@
+/*
+ * Calendar: an organisation's events by month or as a list. Loaded only by events/_fullcalendar.erb, after app.css.
+ */
+
+/* FullCalendar on its Bootstrap 5 theme (events/_fullcalendar.erb). Its elements have no class names of their own, so
+   calendarOptions (calendar.js) adds these calendar-* classes alongside the theme's. Its stylesheet loads after ours,
+   so these rules are scoped to #calendar to win.
+   Day numbers and headings are grey labels, leaving colour to the events. Today is marked by its number in a --theme-500
+   circle, in place of the theme's yellow tint. Toolbar buttons look like .btn-secondary, with the active view filled
+   --theme-500 like the active pill */
+#calendar .calendar-title {
+  font-size: var(--font-size-2xl);
+  white-space: nowrap;
+}
+
+#calendar .btn.calendar-button {
+  --bs-btn-color: var(--bs-body-color);
+  --bs-btn-bg: var(--bs-white);
+  --bs-btn-border-color: var(--bs-border-color);
+  --bs-btn-hover-color: var(--bs-body-color);
+  --bs-btn-hover-bg: var(--bs-secondary-bg);
+  --bs-btn-hover-border-color: var(--bs-border-color);
+  --bs-btn-active-color: var(--bs-white);
+  --bs-btn-active-bg: var(--theme-500);
+  --bs-btn-active-border-color: var(--theme-500);
+  --bs-btn-disabled-color: var(--bs-body-color);
+  --bs-btn-disabled-bg: var(--bs-white);
+  --bs-btn-disabled-border-color: var(--bs-border-color);
+  --bs-btn-focus-shadow-rgb: var(--theme-500-rgb);
+}
+
+#calendar .btn:is(.calendar-button-prev, .calendar-button-next) {
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-border-color: transparent;
+}
+
+#calendar :is(.calendar-day-label, .calendar-day-number) {
+  color: var(--bs-secondary-color);
+}
+
+/* The theme tints today with bg-warning, which is !important */
+#calendar .calendar-today {
+  background-color: transparent !important;
+}
+
+#calendar .calendar-today .calendar-day-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75em;
+  height: 1.75em;
+  padding: 0 0.25em;
+  border-radius: var(--bs-border-radius-pill);
+  background: var(--theme-500);
+  color: var(--bs-white);
+  font-weight: 600;
+}
+
+/* The theme writes event titles in text-body, which is !important, so they take --theme-500 through its colour */
+#calendar .calendar-event {
+  --bs-body-color-rgb: var(--theme-500-rgb);
+}
+
+/* On small screens the title drops a size (and Today hides, by its d-none d-md-inline-block) */
+@media (max-width: 767.98px) {
+  #calendar .calendar-title {
+    font-size: var(--font-size-md);
+  }
+}

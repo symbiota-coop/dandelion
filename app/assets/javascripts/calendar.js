@@ -2,7 +2,7 @@
 
 // The options every FullCalendar calendar shares (events/_calendar.erb, the design guide), merged under a calendar's own.
 // FullCalendar's elements have no class names of their own, so the *Class options add ours, alongside its Bootstrap 5
-// theme's, for app.css to style. Events take the theme's eventColor, --bs-primary, which is --theme-500
+// theme's, for calendar.css to style. Events take the theme's eventColor, --bs-primary, which is --theme-500
 function calendarOptions (options) {
   return Object.assign({
     headerToolbar: {

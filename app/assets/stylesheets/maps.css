@@ -1,0 +1,129 @@
+/*
+ * Maps: the markers, clusters and InfoWindows map.js draws. Loaded only by maps/_map.erb (and the design guide),
+ * after app.css. The attribution under place suggestions, which forms show without a map, stays in app.css.
+ */
+
+ul.map-event li {
+  font-size: var(--font-size-base) !important
+}
+
+/* Google sets InfoWindow text at weight 300 (in a stylesheet it adds after ours), so our content takes the body's weight back */
+.infowindow {
+  font-weight: var(--bs-body-font-weight);
+}
+
+/* The title line is smaller in an InfoWindow (fs-4), so body-size badges would be nearly heading-sized: they match the tags below */
+.infowindow .event-title-line .badge {
+  font-size: var(--font-size-xs);
+}
+
+/* stylelint-disable declaration-property-unit-disallowed-list -- Google Maps draws in pixels, so these overrides, the markers and the clusters stay in px to line up with it */
+#map-canvas button[title=Close] {
+  height: 36px !important;
+  margin-top: -8px !important;
+  margin-right: 2px !important;
+}
+
+/* A pin (map.js sets --map-marker-color for its model), with its white Bootstrap icon. Google anchors it at its point */
+.map-marker {
+  width: 36px;
+  height: 48px;
+  padding-top: 10px;
+  text-align: center;
+  color: var(--bs-white);
+  font-size: 18px;
+  line-height: 1;
+  background: var(--map-marker-color);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-18 -48 36 48'%3E%3Cpath d='M0-48c-9.8 0-17.8 7.9-17.8 17.6C-17.8-14.9 0 0 0 0s17.8-14.9 17.8-30.4C17.8-40.1 9.8-48 0-48z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* The icon is an 18px square, centred a little below the middle of the pin's head (17.6px down) so it looks centred in the teardrop */
+.map-marker .bi,
+.map-marker .bi::before {
+  display: block;
+  line-height: 1;
+  vertical-align: top;
+}
+
+/* A person, at the centre of the hexagon they're in (map.js draws it): a round badge centred on its point, not a pin,
+so it doesn't point at one spot */
+.map-person {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(50%);
+  border: 2px solid var(--bs-white);
+  border-radius: 50%;
+  color: var(--bs-white);
+  font-size: 16px;
+  line-height: 1;
+  background: var(--map-marker-color);
+}
+
+/* A cluster: a circle with a 40% halo, centred on its point, turning from green to orange to red as it grows */
+.map-cluster {
+  --map-cluster-color: var(--color-green-500);
+  position: relative;
+  isolation: isolate;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(50%);
+  color: var(--bs-white);
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.map-cluster::before,
+.map-cluster::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--map-cluster-color);
+}
+
+.map-cluster::before {
+  inset: 0;
+  opacity: 0.4;
+}
+
+.map-cluster::after {
+  inset: 5px;
+}
+
+.map-cluster-md {
+  --map-cluster-color: var(--color-orange-500);
+}
+
+.map-cluster-lg {
+  --map-cluster-color: var(--color-red-500);
+  font-size: 14px;
+}
+/* The number of people in a hexagon of a map of many people (map.js drawCells), centred on it */
+.map-cell-count {
+  transform: translateY(50%);
+  color: var(--bs-black);
+  font-family: var(--body-font-family);
+  font-size: 13px;
+  font-weight: 700;
+  /* A white halo, as map labels have, so it reads over any shade of hexagon and the roads and names under it: the
+  stroke is painted under the letters, so it widens them outward without thinning them */
+  -webkit-text-stroke: 3px var(--bs-white);
+  paint-order: stroke fill;
+}
+/* stylelint-enable declaration-property-unit-disallowed-list */
+
+/* A marker or cluster whose details are loading */
+.map-loading {
+  opacity: 0.5;
+}
+
+.infowindow .row {
+  margin: 0
+}

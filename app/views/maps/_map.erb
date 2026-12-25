@@ -1,3 +1,4 @@
+<link rel="stylesheet" href="<%= cachebust('/stylesheets/maps.css') %>">
 <% map_points = if defined?(points)
                   points.each_with_index.map { |point, n| map_point(point, n) }
                 else

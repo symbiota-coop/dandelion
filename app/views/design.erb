@@ -3,6 +3,10 @@
 <link rel="stylesheet" href="<%= cachebust('/stylesheets/marketing.css') %>">
 <%# For the chat bubbles %>
 <link rel="stylesheet" href="<%= cachebust('/stylesheets/messages.css') %>">
+<%# For the carousel, the timetable's activities and the map markers. The calendar's partial loads its own %>
+<link rel="stylesheet" href="<%= cachebust('/stylesheets/carousels.css') %>">
+<link rel="stylesheet" href="<%= cachebust('/stylesheets/timetables.css') %>">
+<link rel="stylesheet" href="<%= cachebust('/stylesheets/maps.css') %>">
 <%# For the feedback form's stars %>
 <link rel="stylesheet" href="<%= cachebust('/stylesheets/event_feedbacks.css') %>">
 
@@ -1505,7 +1509,7 @@
             </div>
           </div>
         </div>
-        <div class="spec">Clicking a marker loads /points/:model/:id into Google's InfoWindow, wrapped in .infowindow: a person (points/_account.erb, as here), an organisation or gathering, or an event as its block's text without the image (events/_block_main.erb as ul.map-event, list items at --font-size-base) · Google draws the white box, its tail and the close button; app.css sets its font to Plus Jakarta Sans, sizes the close button and zeroes .row margins inside</div>
+        <div class="spec">Clicking a marker loads /points/:model/:id into Google's InfoWindow, wrapped in .infowindow: a person (points/_account.erb, as here), an organisation or gathering, or an event as its block's text without the image (events/_block_main.erb as ul.map-event, list items at --font-size-base) · Google draws the white box, its tail and the close button; app.css sets its font to Plus Jakarta Sans, maps.css sizes the close button and zeroes .row margins inside</div>
       <% end %>
 
       <% design_subsection 'Email previews', col: 'col-lg-7' do %>
