@@ -6,6 +6,12 @@ module GatheringsHelpers
     @other_gathering = FactoryBot.create(:gathering, account: @other_account)
   end
 
+  # @gathering, of @account, and @other_gathering, of @other_account
+  def create_two_gatherings
+    create_gathering
+    create_other_gathering
+  end
+
   def membership_of(account, gathering = @gathering)
     gathering.memberships.find_by(account: account)
   end

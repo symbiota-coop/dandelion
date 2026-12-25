@@ -2,7 +2,7 @@ require_relative '../test_config'
 require_relative '../helpers/gatherings_helpers'
 
 # Who may make and change a gathering's rotas and their slots. Creating and editing them in the browser are also in
-# features_test.rb, and shifts in gatherings_test.rb
+# rota_and_timetable_features_test.rb, and shifts in member_records_test.rb
 class GatheringRotasTest < ActiveSupport::TestCase
   include Capybara::DSL
   include Rack::Test::Methods

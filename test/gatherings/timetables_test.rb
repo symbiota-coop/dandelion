@@ -2,7 +2,8 @@ require_relative '../test_config'
 require_relative '../helpers/gatherings_helpers'
 
 # A gathering's timetables and their activities: who may make and change them, schedule activities and say they're
-# interested. Creating, editing and dragging activities in the browser are also in features_test.rb
+# interested. Creating, editing and dragging activities in the browser are also in
+# rota_and_timetable_features_test.rb
 class GatheringTimetablesTest < ActiveSupport::TestCase
   include Capybara::DSL
   include Rack::Test::Methods
