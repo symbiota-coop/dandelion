@@ -93,10 +93,6 @@ class EventBoost
     end
   end
 
-  def self.pool_hour_stats(event, slot_start:)
-    pool_hour_stats_for(event, [slot_start]).first
-  end
-
   # The stats for each hour, in a fixed number of queries however many hours there are
   def self.pool_hour_stats_for(event, slot_starts)
     return [] if slot_starts.empty?

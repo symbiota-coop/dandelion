@@ -148,10 +148,6 @@ module OrganisationAssociations
     Account.and(organisation_ids_cache: id)
   end
 
-  def subscribed_accounts
-    subscribed_members.and(unsubscribed: false)
-  end
-
   def facilitators
     Account.and(:id.in =>
         EventFacilitation.and(:event_id.in => events.future.pluck(:id)).pluck(:account_id) +

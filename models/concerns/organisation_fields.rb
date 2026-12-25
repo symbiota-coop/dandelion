@@ -28,7 +28,6 @@ module OrganisationFields
     field :coordinates, type: Array
     field :collect_location, type: Mongoid::Boolean
     field :collect_phone, type: Mongoid::Boolean
-    field :post_url, type: String
     field :extra_info_for_ticket_email, type: String
     field :event_footer, type: String
     field :minimal_head, type: String

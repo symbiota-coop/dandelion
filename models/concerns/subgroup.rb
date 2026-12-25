@@ -68,9 +68,4 @@ module Subgroup
   def event_tags
     EventTag.and(:id.in => EventTagship.and(:event_id.in => events.pluck(:id)).pluck(:event_tag_id))
   end
-
-  # Members subscribed to the subgroup AND subscribed to the organisation AND not globally unsubscribed
-  def subscribed_accounts
-    subscribed_members.and(subscribed_organisation_ids_cache: organisation_id, unsubscribed: false)
-  end
 end

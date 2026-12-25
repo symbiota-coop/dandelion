@@ -176,7 +176,7 @@ class EventBoostsTest < ActiveSupport::TestCase
       EventBoost.pick_event_for_scope(Event.live.publicly_visible.future, rng: Struct.new(:draw) { def rand(_) = draw }.new(draw))&.name
     end
     assert_equal({ 'Breathwork Journey' => 200, 'Day Rave' => 800 }, picks.tally)
-    assert_in_delta 0.2, EventBoost.pool_hour_stats(@event1, slot_start: start_time)[:share]
+    assert_in_delta 0.2, EventBoost.pool_hour_stats_for(@event1, [start_time]).first[:share]
 
     xhr = { 'HTTP_X_REQUESTED_WITH' => 'XMLHttpRequest' }
     3.times { get '/events', { event_tag_id: breathwork.id }, xhr }
@@ -207,8 +207,9 @@ class EventBoostsTest < ActiveSupport::TestCase
     assert_equal [stats[0][:event_weight]] * 3, stats.pluck(:event_weight)
     assert_equal stats[0][:pool_total] * 4, stats[1][:pool_total]
     assert_equal stats[0][:pool_total], stats[2][:pool_total]
-    assert_equal stats.first, EventBoost.pool_hour_stats(@event1, slot_start: start_time)
-    one_hour = mongo_commands_during { EventBoost.pool_hour_stats_for(@event1, slot_starts.take(1)) }
+    first_hour = nil
+    one_hour = mongo_commands_during { first_hour = EventBoost.pool_hour_stats_for(@event1, slot_starts.take(1)) }
+    assert_equal stats.take(1), first_hour
     assert_equal one_hour.length, commands.length
   end
 
@@ -222,7 +223,7 @@ class EventBoostsTest < ActiveSupport::TestCase
 
       assert_equal [@event.id], EventBoost.active_at(slot_start + 30.minutes).pluck(:event_id)
       assert_includes Event.live.publicly_visible.future(day).pluck(:id), @event.id
-      stats = EventBoost.pool_hour_stats(@event, slot_start: slot_start)
+      stats = EventBoost.pool_hour_stats_for(@event, [slot_start]).first
       assert_equal Money.new(1000, 'GBP'), stats[:event_weight]
       assert_equal Money.new(1000, 'GBP'), stats[:pool_total]
       assert_in_delta 1.0, stats[:share]

@@ -5,7 +5,6 @@ module OrderPaymentMethods
     # Stripe
     field :session_id, type: String
     field :payment_intent, type: String
-    field :transfer_id, type: String
 
     # Coinbase
     field :coinbase_checkout_id, type: String
