@@ -167,10 +167,10 @@ Dandelion::App.controller do
   get '/stats/packages' do
     @tab = %w[gems frontend npm actions].include?(params[:tab]) ? params[:tab] : 'gems'
     @packages = case @tab
-                when 'gems' then fetch_gems
-                when 'frontend' then fetch_frontend_dependencies
-                when 'npm' then fetch_npm_packages
-                else fetch_github_actions
+                when 'gems' then PackageVersions.gems
+                when 'frontend' then PackageVersions.frontend
+                when 'npm' then PackageVersions.npm
+                else PackageVersions.github_actions
                 end
     erb :'stats/packages'
   end

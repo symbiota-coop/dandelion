@@ -1055,13 +1055,6 @@ helpers:
       fr: "%{value} h"
       pt-PT: '%{value} h'
       sv: '%{value} h'
-    ruby_info:
-      en: The Ruby running the app
-      de: Das Ruby, in dem die App läuft
-      es: El Ruby con el que se ejecuta la app
-      fr: La version de Ruby qui exécute l'application
-      pt-PT: O Ruby em que a aplicação está a correr
-      sv: Den Ruby-version som kör appen
   date_helpers:
     starts:
       en: Starts %{date}

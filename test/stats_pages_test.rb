@@ -38,7 +38,9 @@ class StatsPagesTest < ActiveSupport::TestCase
   # RubyGems', npm's and GitHub's answers, for the packages page: none has anything newer to say
   def without_package_registries(&)
     response = Faraday::Response.new(status: 404, body: '', response_headers: {})
-    Faraday.stub(:get, ->(*) { response }, &)
+    Faraday.stub(:get, ->(*) { response }) do
+      Github.stub(:get, ->(path, *) { raise "GitHub API 404 for #{path}" }, &)
+    end
   end
 
   test "the stats pages are for site admins only, and show none of what they hold to anyone else" do

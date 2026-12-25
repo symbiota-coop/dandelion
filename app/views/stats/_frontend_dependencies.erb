@@ -29,7 +29,7 @@
             <% end %>
           </td>
           <td><code><%= dep[:version] %></code></td>
-          <%= partial :'stats/version_bump_cells', locals: { cells: dep[:version_bump_cells] } %>
+          <%= partial :'stats/version_bump_cells', locals: { cells: version_bump_cells(dep[:version], dep[:available_versions]) } %>
           <%= partial :'stats/release_date_cells', locals: { package: dep } %>
           <%= partial :'stats/downloads_cell', locals: { package: dep } %>
           <td class="file-size" data-order="0">
