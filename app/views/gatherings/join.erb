@@ -17,7 +17,7 @@
   <div class="col-lg-8 order-lg-0">
     <% if @gathering.intro_for_non_members %>
       <div class="wysiwyg">
-        <%== Sanitize.fragment(Rinku.auto_link(@gathering.intro_for_non_members), Sanitize::Config::DANDELION) %>
+        <%= rich_text(@gathering.intro_for_non_members, links: true) %>
       </div>
     <% end %>
     <% if @gathering.member_limit && @gathering.memberships.count >= @gathering.member_limit %>
@@ -45,7 +45,7 @@
         <%= hidden_field_tag "questions[#{i}]", value: q %>
         <div class="mb-3">
           <label>
-            <%== Sanitize.fragment(Rinku.auto_link(q), Sanitize::Config::DANDELION) %>
+            <%= rich_text(q, links: true) %>
           </label>
           <div>
             <%= text_area_tag "answers[#{i}]", class: 'autosize form-control', value: (params[:answers][i.to_s] if params[:answers]) %>

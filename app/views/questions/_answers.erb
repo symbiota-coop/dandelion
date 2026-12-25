@@ -2,13 +2,13 @@
 <% if q && a %>
   <% question_text = Questions.extract_question_text(q).chomp('*') %>
   <p>
-    <strong><%== Sanitize.fragment(Rinku.auto_link(question_text), Sanitize::Config::DANDELION) %></strong>
+    <strong><%= rich_text(question_text, links: true) %></strong>
   </p>
   <p>
     <% if q =~ Questions::SELECT_FIELD_REGEX %>
-      <%== Sanitize.fragment(Rinku.auto_link(a), Sanitize::Config::DANDELION) %>
+      <%= rich_text(a, links: true) %>
     <% elsif q =~ Questions::MULTIPLE_CHECKBOX_FIELD_REGEX %>
-      <%== a.map { |v| Sanitize.fragment(Rinku.auto_link(v), Sanitize::Config::DANDELION) }.join(', ') %>
+      <%== a.map { |v| rich_text(v, links: true) }.join(', ') %>
     <% elsif q =~ Questions::CHECKBOX_FIELD_REGEX %>
       <i class="bi bi-check-lg"></i>
     <% else %>

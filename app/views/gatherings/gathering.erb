@@ -9,7 +9,7 @@
         <h3 class="card-header"><%= t('.welcome', name: @gathering.name) %></h3>
         <div class="card-body">
           <div class="wysiwyg">
-            <%== Sanitize.fragment(Rinku.auto_link(@gathering.intro_for_members), Sanitize::Config::DANDELION) %>
+            <%= rich_text(@gathering.intro_for_members, links: true) %>
           </div>
         </div>
       </div>

@@ -9,7 +9,7 @@ questions_a = @event.feedback_questions_a
 <%= hidden_field_tag "questions[#{i}]", value: q %>
 <div class="mb-4">
   <label class="feedback-question-label">
-    <%== Sanitize.fragment(Rinku.auto_link(q), Sanitize::Config::DANDELION) %>
+    <%= rich_text(q, links: true) %>
   </label>
   <div>
     <%= text_area_tag "answers[#{i}]", class: 'autosize form-control feedback-question-answer', disabled: defined?(questions) %>

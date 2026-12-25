@@ -246,6 +246,60 @@ class MarkupHelpersTest < ActiveSupport::TestCase
   end
 
   # ═══════════════════════════════════════════════════════════════════════════
+  # rich_text and strip_html
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  test 'rich_text removes scripts, handlers and script URLs, with links and with iframes' do
+    PAYLOADS.each do |payload|
+      assert_safe(helpers.rich_text("Before #{payload} after"))
+      assert_safe(helpers.rich_text("Before #{payload} after", links: true))
+    end
+
+    html = helpers.rich_text('<script>window.xss = 1</script><p onclick="window.xss = 1">kept</p><a href="javascript:window.xss = 1">js</a>')
+    assert_equal '<p>kept</p><a>js</a>', html.to_s
+    iframes = fragment(helpers.rich_text('<iframe src="javascript:window.xss = 1"></iframe><p onclick="window.xss = 1">x</p><script>window.xss = 1</script>',
+                                         iframes: true))
+    assert_nil iframes.at_css('iframe')['src']
+    assert_nil iframes.at_css('p')['onclick']
+    assert_nil iframes.at_css('script')
+  end
+
+  test 'rich_text keeps the formatting DANDELION allows and is html_safe' do
+    html = helpers.rich_text(<<~HTML)
+      <h2 style="text-align: center">Heading</h2><p><strong>bold</strong> <em>em</em> <a href="https://example.com" target="_blank">link</a></p>
+      <ul><li>item</li></ul><figure class="image image-style-side"><img src="https://example.com/a.png"></figure>
+      <table class="table"><tr><td>1</td></tr></table><oembed url="https://www.youtube.com/watch?v=1"></oembed>
+    HTML
+    doc = fragment(html)
+
+    assert html.html_safe?
+    assert_equal 'text-align: center', doc.at_css('h2')['style'].strip.delete_suffix(';')
+    assert_equal %w[bold em item 1], [doc.at_css('strong'), doc.at_css('em'), doc.at_css('li'), doc.at_css('td')].map(&:text)
+    assert_equal %w[https://example.com _blank], [doc.at_css('a')['href'], doc.at_css('a')['target']]
+    assert_equal 'image image-style-side', doc.at_css('figure')['class']
+    assert_equal 'https://example.com/a.png', doc.at_css('img')['src']
+    assert_equal 'https://www.youtube.com/watch?v=1', doc.at_css('oembed')['url']
+    assert_nil doc.at_css('iframe')
+  end
+
+  test 'rich_text links bare URLs only with links: true, and keeps http(s) iframes only with iframes: true' do
+    assert_empty hrefs(fragment(helpers.rich_text('See https://example.com')))
+    assert_equal ['https://example.com', 'mailto:someone@example.com'], hrefs(fragment(helpers.rich_text('See https://example.com or someone@example.com', links: true)))
+
+    iframe = '<iframe src="https://player.vimeo.com/video/1" width="640"></iframe>'
+    assert_nil fragment(helpers.rich_text(iframe)).at_css('iframe')
+    assert_equal 'https://player.vimeo.com/video/1', fragment(helpers.rich_text(iframe, iframes: true)).at_css('iframe')['src']
+    assert_equal '', helpers.rich_text(nil, links: true).to_s
+  end
+
+  test 'strip_html takes out every tag and leaves the text escaped and html_safe' do
+    html = helpers.strip_html('Ada <b>Lovelace</b> & co<script>window.xss = 1</script><img src=x onerror="window.xss = 1">')
+
+    assert_equal 'Ada Lovelace &amp; co', html.to_s
+    assert html.html_safe?
+  end
+
+  # ═══════════════════════════════════════════════════════════════════════════
   # docs_html, timeago, u, blurred_image_tag
   # ═══════════════════════════════════════════════════════════════════════════
 

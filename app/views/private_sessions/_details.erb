@@ -9,14 +9,14 @@
 
 <% if private_session.description.present? %>
   <div class="wysiwyg readable mt-3">
-    <%== Sanitize.fragment(private_session.description, Sanitize::Config::DANDELION) %>
+    <%= rich_text(private_session.description) %>
   </div>
 <% end %>
 
 <% if private_session.how_to_book.present? %>
   <div id="how-to-book" class="mt-4">
     <h3 class="heading-rule"><%= t('.how_to_book') %></h3>
-    <div class="wysiwyg readable"><%== Sanitize.fragment(Rinku.auto_link(private_session.how_to_book), Sanitize::Config::DANDELION) %></div>
+    <div class="wysiwyg readable"><%= rich_text(private_session.how_to_book, links: true) %></div>
   </div>
 <% end %>
 

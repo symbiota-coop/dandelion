@@ -146,6 +146,10 @@ class LintTest < Minitest::Test
         'Mailgun::BatchMessage.stub(:new, email) { x }' => 0, 'Mailer.deliver(:csv, to: account, subject: "x")' => 0
       },
       'Dandelion/Redcarpet' => { '::Redcarpet::Render::HTML.new' => 1, 'Redcarpet' => 1, 'Foo::Redcarpet' => 0, 'MarkdownRenderer.render(x)' => 0 },
+      'Dandelion/RichText' => {
+        'Sanitize.fragment(x)' => 1, 'Sanitize::Config::DANDELION' => 1, '::Sanitize.fragment(x, Sanitize::Config::IFRAMES)' => 2, 'Foo::Sanitize' => 0,
+        'rich_text(x, links: true)' => 0, 'strip_html(x)' => 0, 'EmailHelper.rich_text(x)' => 0
+      },
       'Dandelion/SlugLookup' => {
         'Gathering.find_by(slug: params[:gathering_slug], x: 1)' => 1, 'Event&.find(params[:event_slug])' => 1, 'Event.find(params[:event_id])' => 0,
         'organisation.activities.find(params[:id])' => 0, 'Order.find(params[:id])' => 0, 'Event.find(id)' => 0, 'Event.find_by(slug: slug)' => 0,
@@ -205,6 +209,12 @@ class LintTest < Minitest::Test
     cop = RuboCop::Cop::Registry.global.find_by_cop_name('Dandelion/MailgunDirect')
     assert_empty cop_offenses(cop, 'Mailgun::Client.new(key, region)', 'lib/mail/mailer.rb')
     assert_equal 1, cop_offenses(cop, 'Mailgun::Client.new(key, region)', 'models/x.rb').size
+  end
+
+  def test_rich_text_only_checks_templates
+    cop = RuboCop::Cop::Registry.global.find_by_cop_name('Dandelion/RichText')
+    assert_equal 1, cop_offenses(cop, 'Sanitize.fragment(x)', 'app/views/events/event.erb').size
+    assert_empty cop_offenses(cop, 'Sanitize.fragment(x)', 'app/helpers/markup_helpers.rb')
   end
 
   def test_redcarpet_is_allowed_only_in_markdown_renderer

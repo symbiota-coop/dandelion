@@ -12,7 +12,7 @@
         <%= team.name %>
       </a>
       <div class="wysiwyg">
-        <%== Sanitize.fragment(team.intro, Sanitize::Config::DANDELION) %>
+        <%= rich_text(team.intro) %>
       </div>
     </td>
     <td>

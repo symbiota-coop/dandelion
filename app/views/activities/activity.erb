@@ -75,7 +75,7 @@
   </div>
 </div>
 <div class="wysiwyg mt-3">
-  <%== Sanitize.fragment(@activity.intro_text, Sanitize::Config::DANDELION) %>
+  <%= rich_text(@activity.intro_text) %>
 </div>
 
 <% if !current_account && @activity.privacy == 'closed' %>

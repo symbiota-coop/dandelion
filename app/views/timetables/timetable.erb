@@ -24,7 +24,7 @@
 <% if @timetable.description %>
   <div class="my-3">
     <div class="wysiwyg">
-      <%== Sanitize.fragment(@timetable.description, Sanitize::Config::DANDELION) %>
+      <%= rich_text(@timetable.description) %>
     </div>
   </div>
 <% end %>
