@@ -95,7 +95,9 @@ class LintTest < Minitest::Test
       'Dandelion/HttpTimeout' => {
         '::Faraday.post(url, timeout)' => 1, 'Faraday.get(url, { open_timeout: 5 })' => 1, 'Faraday.new { |f| f.options.open_timeout = 5 }' => 1,
         'Faraday.get(url) { |r| r.options.timeout = 5 }' => 0, 'Faraday.new(request: { timeout: 5 })' => 0, 'Faraday.default_adapter' => 0,
-        'Net::HTTP.start(host, 443, open_timeout: 5) { |http| http.request(r) }' => 1, 'Net::HTTP.post_form(uri, read_timeout: 5)' => 1, 'Net::HTTP::Get.new(uri)' => 0
+        'Net::HTTP.start(host, 443, open_timeout: 5) { |http| http.request(r) }' => 1, 'Net::HTTP.post_form(uri, read_timeout: 5)' => 1, 'Net::HTTP::Get.new(uri)' => 0,
+        'HTTP.get(url)' => 1, '::HTTP.headers(a).post(url, json: b)' => 1, 'HTTP.timeout(5).get(url)' => 0, 'HTTP.auth(a).timeout(5).get(url)' => 0,
+        'HTTP.merge(max_redirects: 0)' => 0, 'HTTP::Client.new.get(url)' => 0
       },
       'Dandelion/MongoidIn' => { 'x&.in(id: y)' => 1, 'x.any_in(id: y)' => 1, 'not_in(id: y)' => 1, 'x.nin(id: y)' => 1, 'x.and(:id.in => y)' => 0, 'x.in(y)' => 0 },
       'Dandelion/MongoidOr' => { 'x.or(a: 1)' => 1, 'a or b' => 0, 'x.any_of({ a: 1 }, { b: 1 })' => 1, 'any_of({ a: 1 }, { b: 1 })' => 1, 'x&.any_of(a: 1)' => 1, "x.and('$or' => [{ a: 1 }])" => 0 },

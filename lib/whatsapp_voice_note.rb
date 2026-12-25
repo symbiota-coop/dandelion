@@ -91,7 +91,8 @@ class WhatsappVoiceNote
   end
 
   def http_client
-    @http_client ||= HTTP.auth("Bearer #{ENV['WHATSAPP_ACCESS_TOKEN']}")
+    # Meta waits on the webhook, and retries one that's slow, so the Graph API gets seconds (the http gem's default is to wait forever)
+    @http_client ||= HTTP.timeout(connect: 5, write: 10, read: 15).auth("Bearer #{ENV['WHATSAPP_ACCESS_TOKEN']}")
   end
 
   def audio_bytes
