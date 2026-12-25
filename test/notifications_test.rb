@@ -43,6 +43,47 @@ class NotificationsTest < ActiveSupport::TestCase
     awkward!(@account)
   end
 
+  # The gathering itself
+
+  test 'a gathering created, and an application to join it' do
+    create_awkward_gathering
+    assert_notification notification_of(@gathering, 'created_gathering'), "#{strong(AWKWARD)} created the gathering",
+                        ['View gathering', gathering_url], 'bi-people-fill'
+
+    mapplication = @gathering.mapplications.create!(account: awkward!(FactoryBot.create(:account)), status: 'pending')
+    assert_notification notification_of(mapplication, 'applied'), "#{strong(AWKWARD)} applied",
+                        ['View applications', gathering_url('/applications')], 'bi-file-text'
+  end
+
+  test 'a team created, and joined' do
+    create_awkward_gathering
+    team = awkward!(@gathering.teams.create!(name: 'Cooks', account: @account))
+    team_link = ['View team', gathering_url("/teams/#{team.id}")]
+    assert_notification notification_of(team, 'created_team'), "#{strong(AWKWARD)} created the team #{strong(AWKWARD)}", team_link, 'bi-people-fill'
+
+    teamship = team.teamships.create!(account: awkward!(create_gathering_member), gathering: @gathering)
+    assert_notification notification_of(teamship, 'joined_team'), "#{strong(AWKWARD)} joined the #{strong(AWKWARD)} team", team_link, 'bi-people-fill'
+  end
+
+  test 'a rota created, and a shift on it taken' do
+    create_awkward_gathering
+    create_rota
+    awkward!(@rota)
+    assert_notification notification_of(@rota, 'created_rota'), "#{strong(AWKWARD)} created the rota #{strong(AWKWARD)}",
+                        ['View rotas', gathering_url("/rotas/#{@rota.id}")], 'bi-table'
+
+    shift = @rota.shifts.create!(role: @role, rslot: @rslot, account: @account)
+    assert_notification notification_of(shift, 'signed_up_to_a_shift'), "#{strong(AWKWARD)} signed up for a #{strong(AWKWARD)} shift",
+                        ['View rotas', gathering_url('/rotas')], 'bi-hand-index'
+  end
+
+  test 'an option created' do
+    create_awkward_gathering
+    option = awkward!(@gathering.options.create!(name: 'Tent', account: @account))
+    assert_notification notification_of(option, 'created_option'), "#{strong(AWKWARD)} created the option #{strong(AWKWARD)}",
+                        ['View options', gathering_url('/options')], 'bi-check-lg'
+  end
+
   # Memberships
 
   test 'a member accepted on an application, by someone or by nobody now on record' do
@@ -91,6 +132,18 @@ class NotificationsTest < ActiveSupport::TestCase
                         ['View applications', gathering_url('/applications')], 'bi-file-text'
   end
 
+  test 'an admin makes a member an admin, which says who did' do
+    create_awkward_gathering
+    membership = membership_of(awkward!(create_gathering_member))
+    sign_in_with_rack(@account)
+
+    post gathering_path("/memberships/#{membership.id}/make_admin")
+    assert_equal 302, last_response.status
+    assert_predicate membership.reload, :admin?
+    assert_notification notification_of(membership, 'made_admin'), "#{strong(AWKWARD)} was made an admin by #{strong(AWKWARD)}",
+                        ['View members', gathering_url('/members')], 'bi-key-fill'
+  end
+
   test 'an admin unadmins a member, which says who did' do
     create_awkward_gathering
     member = awkward!(create_gathering_member)
@@ -106,6 +159,18 @@ class NotificationsTest < ActiveSupport::TestCase
   end
 
   # Activities
+
+  test 'a timetable created, and an activity proposed under it' do
+    create_awkward_gathering
+    create_timetable
+    awkward!(@timetable)
+    awkward!(@tactivity)
+    assert_notification notification_of(@timetable, 'created_timetable'), "#{strong(AWKWARD)} created the timetable #{strong(AWKWARD)}",
+                        ['View timetable', gathering_url("/timetables/#{@timetable.id}")], 'bi-table'
+    assert_notification notification_of(@tactivity, 'created_tactivity'),
+                        "#{strong(AWKWARD)} proposed the activity #{strong(AWKWARD)} under #{strong(AWKWARD)}",
+                        ['View activity', gathering_url("/tactivities/#{@tactivity.id}")], 'bi-easel'
+  end
 
   test 'scheduling and unscheduling an activity on a timetable all members schedule, saying who did while they are on record' do
     create_awkward_gathering
@@ -201,6 +266,14 @@ class NotificationsTest < ActiveSupport::TestCase
 
   # Money and things
 
+  test "a spend, in the gathering's currency" do
+    create_awkward_gathering
+    @gathering.set(currency: 'EUR')
+    spend = awkward!(@gathering.spends.create!(item: 'Wood', amount: 50, account: @account, team: @gathering.teams.first), :item)
+    assert_notification notification_of(spend, 'created_spend'), "#{strong(AWKWARD)} spent €50 on #{strong(AWKWARD)}",
+                        ['View budget', gathering_url('/budget')], 'bi-cash-coin'
+  end
+
   test 'a payment, in its currency, and none while the gathering hides what members paid' do
     create_awkward_gathering
     member = awkward!(create_gathering_member)
@@ -227,6 +300,16 @@ class NotificationsTest < ActiveSupport::TestCase
 
   # An account's own
 
+  test 'a new profile, and one updated' do
+    account = awkward!(FactoryBot.create(:account))
+    profile_link = ['View profile', "#{ENV['BASE_URI']}/u/#{account.username}"]
+    assert_notification notification_of(account, 'created_profile'), "#{strong(AWKWARD)} joined Dandelion!", profile_link, 'bi-person-fill'
+
+    account.notifications_as_notifiable.create!(circle: account, type: 'updated_profile')
+    account.set(gender: 'Woman')
+    assert_notification notification_of(account, 'updated_profile'), "#{strong(AWKWARD)} updated her profile", profile_link, 'bi-person-fill'
+  end
+
   test 'a new organisation, by its creator or by nobody now on record' do
     creator = awkward!(FactoryBot.create(:account))
     organisation = awkward!(FactoryBot.create(:organisation, account: creator))
@@ -236,6 +319,31 @@ class NotificationsTest < ActiveSupport::TestCase
 
     organisation.set(account_id: nil)
     assert_equal "A new organisation #{strong(AWKWARD)} was created", notification_of(organisation, 'created_organisation').sentence
+  end
+
+  test 'an event created and updated, with when it is unless it is evergreen' do
+    create_event
+    event_link = ['View event', "#{ENV['BASE_URI']}/e/#{@event.slug}"]
+    { 'created_event' => 'bi-calendar-plus', 'updated_event' => 'bi-calendar-event' }.each do |type, icon|
+      # Updating it replaces the notification of its creation
+      @event.update!(name: 'Renamed') if type == 'updated_event'
+      awkward!(@event)
+      awkward!(@organisation)
+      @event.set(evergreen: false, time_zone: 'Europe/London', start_time: Time.utc(2027, 2, 17, 12), end_time: Time.utc(2027, 2, 17, 14))
+      sentence = "#{strong(AWKWARD)} #{type.delete_suffix('_event')} the event #{strong(AWKWARD)}"
+      assert_notification notification_of(@event, type), "#{sentence}, Wed 17th Feb 2027", event_link, icon
+
+      @event.set(evergreen: true)
+      assert_notification notification_of(@event, type), sentence, event_link, icon
+    end
+  end
+
+  test 'an event starred' do
+    create_event
+    awkward!(@event)
+    EventStar.create!(event: @event, account: awkward!(FactoryBot.create(:account)))
+    assert_notification notification_of(@event, 'starred_event'), "#{strong(AWKWARD)} starred the event #{strong(AWKWARD)}",
+                        ['View event', "#{ENV['BASE_URI']}/e/#{@event.slug}"], 'bi-star'
   end
 
   test "an order says who is going, but not for someone who hasn't signed in" do
@@ -261,7 +369,31 @@ class NotificationsTest < ActiveSupport::TestCase
                         ['View event', "#{ENV['BASE_URI']}/e/#{@event.slug}"], 'bi-chat-left-quote'
 
     event_feedback.set(event_id: nil)
-    assert_equal "#{strong(AWKWARD)} left feedback on an event", notification_of(event_feedback, 'left_feedback').sentence
+    assert_notification notification_of(event_feedback, 'left_feedback'), "#{strong(AWKWARD)} left feedback on an event",
+                        ['View profile', "#{ENV['BASE_URI']}/u/#{reviewer.username}"], 'bi-chat-left-quote'
+  end
+
+  # Every kind
+
+  test 'every type has a sentence, a link and an icon' do
+    refute_empty Notification.types
+    Notification.types.each do |type|
+      definition = NotificationTypes::TYPES[type]
+      assert_equal %i[icon link sentence], definition.keys.sort, type
+      assert_match(/\Abi-[a-z-]+\z/, definition[:icon], type)
+      assert_respond_to definition[:sentence], :call, type
+      assert_respond_to definition[:link], :call, type
+    end
+    assert_empty Notification.mailable_types - Notification.types
+  end
+
+  test "a notification is in its reader's language, whichever it was read in first" do
+    account = FactoryBot.create(:account, name: 'Ann')
+    notification = notification_of(account, 'created_profile')
+    assert_equal ["#{strong('Ann')} joined Dandelion!", 'View profile'], [notification.sentence, notification.link.first]
+    I18n.with_locale(:de) do
+      assert_equal ["#{strong('Ann')} ist Dandelion beigetreten!", 'Profil ansehen'], [notification.sentence, notification.link.first]
+    end
   end
 
   # Newsfeeds
