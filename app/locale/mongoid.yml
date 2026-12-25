@@ -287,12 +287,6 @@ mongoid:
         fr: Échec du résumé des avis le
         pt-PT: Resumo do feedback falhou em
         sv: Sammanfattning av feedback misslyckades
-      youtube_video_url:
-        de: YouTube-Video-URL
-        es: URL del vídeo de YouTube
-        fr: URL de la vidéo YouTube
-        pt-PT: URL do vídeo do YouTube
-        sv: URL till YouTube-video
       sent_first_event_email:
         de: Erste Veranstaltungs-E-Mail gesendet
         es: Primer email de evento enviado
