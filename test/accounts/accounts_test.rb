@@ -87,6 +87,15 @@ class AccountsTest < ActiveSupport::TestCase
     assert_nil Account.avatar_initials(nil)
   end
 
+  test "an account's and a ticket's first name is the first word of their name, capitalised, after any title" do
+    { 'ada lovelace' => 'Ada', 'Dr. ada lovelace' => 'Ada', 'MRS Ada' => 'Ada', 'Dr' => 'Dr', 'ADA' => 'Ada', ' ' => nil, nil => nil }.each do |name, firstname|
+      [Account, Ticket].each do |model|
+        actual = model.new(name: name).firstname
+        firstname ? assert_equal(firstname, actual, "#{model} #{name.inspect}") : assert_nil(actual, "#{model} #{name.inspect}")
+      end
+    end
+  end
+
   test 'accounts with no image fall back to their generated avatar' do
     account = FactoryBot.create(:account, name: 'Émile Zola')
 

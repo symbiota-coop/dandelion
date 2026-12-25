@@ -89,36 +89,16 @@ module Asn
   end
 
   def self.fetch_analytics(hours:)
-    since = (Time.now.utc - (hours * 3600)).strftime('%Y-%m-%dT%H:%M:%SZ')
-    query = <<~GRAPHQL
-      {
-        viewer {
-          zones(filter: {zoneTag: "#{ENV['CLOUDFLARE_ZONE_ID']}"}) {
-            httpRequestsAdaptiveGroups(
-              filter: {datetime_geq: "#{since}", cacheStatus: "dynamic", edgeResponseStatus: 200}
-              limit: 10000
-              orderBy: [count_DESC]
-            ) {
-              count
-              dimensions {
-                datetimeHour
-                clientAsn
-                clientASNDescription
-              }
-            }
-          }
-        }
-      }
-    GRAPHQL
-    resp = conn.post('/client/v4/graphql') do |req|
-      req.headers['Authorization'] = "Bearer #{ENV['CLOUDFLARE_API_KEY']}"
-      req.headers['Content-Type'] = 'application/json'
-      req.body = { query: query }.to_json
-    end.body
-    resp.dig('data', 'viewer', 'zones', 0, 'httpRequestsAdaptiveGroups') || []
+    fetch_request_counts(hours: hours, limit: 10_000, dimensions: %w[datetimeHour clientAsn clientASNDescription])
   end
 
   def self.fetch_country_data(hours:)
+    fetch_request_counts(hours: hours, limit: 500, dimensions: %w[clientAsn clientCountryName])
+  end
+
+  # How many requests reached the app (rather than Cloudflare's cache) and succeeded in the last hours, for each
+  # combination of the dimensions, most first
+  def self.fetch_request_counts(hours:, limit:, dimensions:)
     since = (Time.now.utc - (hours * 3600)).strftime('%Y-%m-%dT%H:%M:%SZ')
     query = <<~GRAPHQL
       {
@@ -126,13 +106,12 @@ module Asn
           zones(filter: {zoneTag: "#{ENV['CLOUDFLARE_ZONE_ID']}"}) {
             httpRequestsAdaptiveGroups(
               filter: {datetime_geq: "#{since}", cacheStatus: "dynamic", edgeResponseStatus: 200}
-              limit: 500
+              limit: #{limit}
               orderBy: [count_DESC]
             ) {
               count
               dimensions {
-                clientAsn
-                clientCountryName
+                #{dimensions.join(' ')}
               }
             }
           }

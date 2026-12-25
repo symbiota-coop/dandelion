@@ -38,11 +38,11 @@ class IntegrationsAsnBlockingTest < ActiveSupport::TestCase
 
   # Answers Cloudflare's API for the block: the ruleset holds rule_answer's rule (nil for none), analytics answers rows,
   # Radar answers bot % (bot) and country and name (details: { asn => [country, name, confidence] }, or a name and no
-  # country for an ASN not in details). Yields what's recorded: the bodies of the rule PATCHes, and the ASNs Radar was
-  # asked about. Radar times out for the ASNs in bot_timeouts and details_timeouts, and answers details_errors'
+  # country for an ASN not in details). Yields what's recorded: the bodies of the rule PATCHes, the ASNs Radar was
+  # asked about, and the analytics requests. Radar times out for the ASNs in bot_timeouts and details_timeouts, and answers details_errors'
   # ASNs' details with that HTTP status and Cloudflare's JSON error body
   def with_cloudflare(rule_answer: rule('1'), rows: [], bot: {}, details: {}, patch_answer: { 'success' => true }, ruleset_status: 200, bot_timeouts: [], details_timeouts: [], details_errors: {})
-    calls = { patches: [], radar: [] }
+    calls = { patches: [], radar: [], analytics: [] }
     stubs = Faraday::Adapter::Test::Stubs.new do |stub|
       stub.get(RULESET_PATH) do
         [ruleset_status, JSON_HEADERS, { success: ruleset_status == 200, result: { rules: [rule_answer].compact } }.to_json]
@@ -51,7 +51,8 @@ class IntegrationsAsnBlockingTest < ActiveSupport::TestCase
         calls[:patches] << JSON.parse(env.body)
         [200, JSON_HEADERS, patch_answer.to_json]
       end
-      stub.post('/client/v4/graphql') do
+      stub.post('/client/v4/graphql') do |env|
+        calls[:analytics] << { headers: env.request_headers.to_h, query: JSON.parse(env.body)['query'].squish }
         [200, JSON_HEADERS, { data: { viewer: { zones: [{ httpRequestsAdaptiveGroups: rows }] } } }.to_json]
       end
       stub.get(%r{\A/client/v4/radar/http/summary/bot_class}) do |env|
@@ -76,6 +77,12 @@ class IntegrationsAsnBlockingTest < ActiveSupport::TestCase
       f.adapter :test, stubs
     end
     Asn.stub(:conn, connection) { yield calls }
+  end
+
+  def analytics_query(since:, limit:, dimensions:)
+    '{ viewer { zones(filter: {zoneTag: "zone"}) { httpRequestsAdaptiveGroups( ' \
+      "filter: {datetime_geq: \"#{since}\", cacheStatus: \"dynamic\", edgeResponseStatus: 200} limit: #{limit} orderBy: [count_DESC] " \
+      ") { count dimensions { #{dimensions} } } } } }"
   end
 
   def autoblock
@@ -263,6 +270,28 @@ class IntegrationsAsnBlockingTest < ActiveSupport::TestCase
     with_cloudflare(rows: [row(BASELINE, Asn::MIN_BASELINE_PER_HOUR - 1), row('64500', 50_000)], bot: { '64500' => 100 }) do |calls|
       autoblock
       assert_empty calls[:patches]
+    end
+  end
+
+  test 'analytics asks for the busiest networks by hour, and for their countries, over the hours given' do
+    rows = [row('64500', 10)]
+    with_cloudflare(rows: rows) do |calls|
+      assert_equal rows, Asn.fetch_analytics(hours: 3)
+      assert_equal rows, Asn.fetch_country_data(hours: 24)
+
+      assert_equal(["Bearer #{ENV['CLOUDFLARE_API_KEY']}"], calls[:analytics].map { |request| request[:headers]['Authorization'] }.uniq)
+      assert_equal(['application/json'], calls[:analytics].map { |request| request[:headers]['Content-Type'] }.uniq)
+      assert_equal [
+        analytics_query(since: '2026-06-10T09:30:00Z', limit: 10_000, dimensions: 'datetimeHour clientAsn clientASNDescription'),
+        analytics_query(since: '2026-06-09T12:30:00Z', limit: 500, dimensions: 'clientAsn clientCountryName')
+      ], calls[:analytics].pluck(:query)
+    end
+  end
+
+  test "analytics gives no rows when Cloudflare's answer has none" do
+    with_cloudflare(rows: nil) do
+      assert_equal [], Asn.fetch_analytics(hours: 3)
+      assert_equal [], Asn.fetch_country_data(hours: 3)
     end
   end
 
