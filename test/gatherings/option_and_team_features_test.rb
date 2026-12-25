@@ -1,10 +1,12 @@
 require_relative '../test_config'
+require_relative '../helpers/checkout_webhook_helpers'
 
 # A gathering's options and teams, used in the browser as its admin or a member would, and paying for an option. What
 # people can't do, and the limits on what fills up, are in rules_test.rb
 class GatheringOptionAndTeamFeaturesTest < ActiveSupport::TestCase
   include Capybara::DSL
   include Rack::Test::Methods
+  include CheckoutWebhookHelpers
 
   test 'adding an option, and a member joining and leaving it' do
     create_gathering(privacy: 'open')
@@ -127,12 +129,10 @@ class GatheringOptionAndTeamFeaturesTest < ActiveSupport::TestCase
     assert_equal [20, 'GBP'], [payment.amount, payment.currency]
     refute payment.payment_completed
 
-    # Stripe tells the gathering the checkout is paid
-    paid = Stripe::Event.construct_from({ id: 'evt_gathering', type: 'checkout.session.completed', data: { object: { id: 'cs_gathering', payment_status: 'paid' } } })
-    Stripe::Webhook.stub(:construct_event, paid) do
-      header 'Stripe-Signature', 'sig' # rubocop:disable Dandelion/TestOneParadigm -- Stripe's webhook, a program's request in the member's flow
-      post gathering_path('/stripe_webhook')
-    end
+    # Stripe tells the gathering the checkout is paid: a program's request in the member's flow, signed with the
+    # gathering's endpoint secret, so the webhook's signature check runs
+    deliver_stripe_webhook(gathering_path('/stripe_webhook'), checkout_completed_payload('cs_gathering'), secret: 'whsec_test')
+    assert_equal 200, last_response.status # rubocop:disable Dandelion/TestOneParadigm -- Stripe's webhook, a program's request in the member's flow
     assert payment.reload.payment_completed
     assert_equal 20, @gathering.memberships.find_by(account: member).paid
 
