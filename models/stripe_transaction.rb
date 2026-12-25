@@ -75,6 +75,9 @@ class StripeTransaction
         organisation.stripe_transactions.create(t)
       rescue Mongo::Error::OperationFailure
         # Transferred already: its id is taken
+      rescue StandardError => e
+        # This transaction is skipped, rather than stopping the organisation's transfer
+        ErrorReporting.capture_exception(e, context: { organisation_id: organisation.id.to_s, stripe_transaction_id: t['id'] })
       end
     end
   end

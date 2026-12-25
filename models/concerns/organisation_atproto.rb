@@ -29,6 +29,10 @@ module OrganisationAtproto
     true
   rescue Faraday::Error
     false
+  rescue StandardError => e
+    # A response not shaped as expected: the connect form says the credentials couldn't be checked
+    ErrorReporting.capture_exception(e, context: { organisation_id: id.to_s })
+    false
   end
 
   def disconnect_atproto!
