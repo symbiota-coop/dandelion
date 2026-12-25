@@ -57,16 +57,8 @@ class Organisation
     all
   end
 
-  def self.feedback_summaries_scope
-    Organisation.all
-  end
-
   def feedback_summaries_source
     public_event_feedbacks.and(deleted_at: nil)
-  end
-
-  def feedback_summary_log_label
-    name
   end
 
   def feedback_summary_prompt

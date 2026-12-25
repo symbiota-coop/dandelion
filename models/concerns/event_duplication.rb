@@ -33,7 +33,7 @@ module EventDuplication
     oc_slug facebook_event_url gathering_id notes stripe_revenue_adjustment
     featured trending carousel_ids hidden_from_homepage raw_description hide_deleted_filters feedback_activity_id
     direct_charges donations_to_organisation fixed_contribution_gbp cap_gbp promotion_fee_gbp
-    profit_share_to_category_steward profit_share_to_social_media refund_deleted_orders
+    profit_share_to_category_steward profit_share_to_social_media
   ].freeze
   # Why each of those stays behind:
   # - The new event's own identity and state: its id, times, slug, deletion and cancellation

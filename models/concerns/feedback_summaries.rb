@@ -4,18 +4,6 @@ module FeedbackSummaries
   MAX_ATTEMPTS = 10
   # Added to each model's feedback_summary_prompt: the summary is shown as it is on their page
   SUMMARY_INSTRUCTIONS = "Say only what the feedback says, leaving out criticisms and suggestions. Where it doesn't mention them by name, describe what attendees valued about the events rather than crediting them with it. Write only the paragraph itself, for people reading their page on Dandelion, with no notes or questions addressed to me.".freeze
-  MIN_FEEDBACKS = 10
-
-  class_methods do
-    def set_feedback_summaries
-      records = feedback_summaries_scope.and(feedback_summary: nil, feedback_summary_last_refreshed_at: nil)
-      records = records.select { |record| record.feedback_summaries_source.count >= MIN_FEEDBACKS }
-      records.each_with_index do |record, i|
-        puts "#{i + 1}/#{records.count} #{record.feedback_summary_log_label}"
-        record.feedback_summary!
-      end
-    end
-  end
 
   def feedback_summary!
     last_paragraph = feedback_summary_paragraph

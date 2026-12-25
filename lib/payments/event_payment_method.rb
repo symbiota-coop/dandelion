@@ -169,14 +169,12 @@ class EventPaymentMethod
     condition.call(org)
   end
 
+  # A method's own contribution_reminder lambda, or else its org_condition, unless checkout can already collect
+  # Dandelion donations through it (platform_donations) or it takes no payment (complimentary)
   def contribution_reminder_condition
-    explicit = contribution_reminder
-    return explicit if explicit.respond_to?(:call)
-    return org_condition if explicit == true
-    return if explicit == false
-    return org_condition if !platform_donations && !complimentary && org_condition
+    return contribution_reminder if contribution_reminder
 
-    nil
+    org_condition unless platform_donations || complimentary
   end
 
   def button_label(event)

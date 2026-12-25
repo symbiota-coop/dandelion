@@ -44,16 +44,8 @@ class Account
     self.and(has_signed_in: true, hidden: false)
   end
 
-  def self.feedback_summaries_scope
-    Account.and(:id.in => EventFacilitation.and(:event_id.in => Event.past.pluck(:id)).pluck(:account_id))
-  end
-
   def feedback_summaries_source
     public_event_feedbacks_as_facilitator.and(deleted_at: nil)
-  end
-
-  def feedback_summary_log_label
-    username
   end
 
   def feedback_summary_prompt
