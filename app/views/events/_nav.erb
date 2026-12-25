@@ -47,7 +47,7 @@
             ([t('.payments_html', number: event.rpayments.count), "#{event.path}/rpayments"] if event.organisation.stripe_client_id),
             ([t('.waitlist_html', number: waitships_count), "#{event.path}/waitlist"] if waitships_count.positive?),
             (if event.allow_ticket_type_waitlists?
-                 ticket_type_waitship_count = TicketTypeWaitship.and(:ticket_type_id.in => event.ticket_type_ids).count
+                 ticket_type_waitship_count = event.ticket_type_waitships.count
                  [t('.ticket_type_waitlists_html', number: ticket_type_waitship_count), "#{event.path}/ticket_type_waitlists"] if ticket_type_waitship_count.positive?
              end),
             ([t('.feedback_html', number: event_feedbacks_count), "#{event.path}/feedback"] if event_feedbacks_count.positive?),

@@ -22,12 +22,12 @@
       </div>
       <div class="form-group col-12 col-sm-auto">
         <label><%= t('.status') %></label>
-        <%= select_tag :status, class: 'form-select', selected: @status, options: ActivityApplication.statuses.map { |s| [t('.name_with_count', name: ActivityApplication.status_name(s), number: @activity.activity_applications.and(status: s).count), s] } + [[t('.name_with_count', name: t('.all'), number: @activity.activity_applications.count), 'All']] %>
+        <%= select_tag :status, class: 'form-select', selected: @status, options: ActivityApplication.statuses.map { |s| [t('.name_with_count', name: ActivityApplication.status_name(s), number: @activity.activity_applications.with_status(s).count), s] } + [[t('.name_with_count', name: t('.all'), number: @activity.activity_applications.count), 'All']] %>
       </div>
-      <% if @activity.activity_applications.and(:statused_by.ne => nil).exists? %>
+      <% if @activity.activity_applications.statused.exists? %>
         <div class="form-group col-12 col-sm-auto">
           <label><%= t('.processed_by') %></label>
-          <%= select_tag :statused_by, class: 'form-select', selected: params[:statused_by], options: [''] + @activity.activity_applications.pluck(:statused_by).compact.uniq.map { |account_id| [t('.name_with_count', name: Account.find(account_id).name, number: @activity.activity_applications.and(statused_by: account_id).count), account_id] } %>
+          <%= select_tag :statused_by, class: 'form-select', selected: params[:statused_by], options: [''] + @activity.activity_applications.statused_by_ids.map { |account_id| [t('.name_with_count', name: Account.find(account_id).name, number: @activity.activity_applications.statused_by(account_id).count), account_id] } %>
         </div>
       <% end %>
       <div class="form-group col-12 col-sm-auto">
@@ -60,7 +60,7 @@
 </div>
 
 <pre>
-  <%== Account.and(:id.in => @activity_applications.pluck(:account_id)).map { |account| "#{strip_html(account.name)} &lt;#{strip_html(account.email)}&gt;" }.join(', ') %>
+  <%== account_emails(@activity_applications) %>
 </pre>
 
 <div class="my-3">
@@ -128,7 +128,7 @@
       <% end %>
     </td>
     <td>
-      <%= partial :'events/ticket_summary', locals: { tickets: activity_application.account.tickets.and(:event_id.in => @activity.events.pluck(:id)) } %>
+      <%= partial :'events/ticket_summary', locals: { tickets: @activity.tickets_of(activity_application.account) } %>
     </td>
     <td>
       <a data-method="post" class="btn btn-danger" href="<%= @activity.path %>/activity_applications/<%= activity_application.id %>/destroy"><i class="bi bi-x-lg"></i></a>

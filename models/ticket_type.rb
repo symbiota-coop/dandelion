@@ -26,6 +26,10 @@ class TicketType
   SLOTS = { add_on: 0, standard: 1, couple: 2 }.freeze
 
   # The places a ticket of this type takes up, in the viewer's language
+  def self.with_quantity
+    self.and(:quantity.gt => 0)
+  end
+
   def self.slots_choices
     SLOTS.map { |name, slots| [I18n.t("models.ticket_type.slots_#{name}"), slots] }
   end

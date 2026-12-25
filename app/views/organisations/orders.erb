@@ -12,7 +12,7 @@
     <label><%= t('.containing') %></label>
     <%= text_field_tag :q, class: 'form-control typeWatch mx-1', value: params[:q] %>
   </div>
-  <% if (affiliates = Organisation.and(:id.in => @organisation.orders.and(:affiliate_type => 'Organisation').pluck(:affiliate_id))).exists? %>
+  <% if (affiliates = @organisation.affiliate_organisations).exists? %>
     <div class="form-group">
       <label><%= t('.via_affiliate') %></label>
       <%= select_tag :affiliate_id, selected: params[:affiliate_id], options: [''] + affiliates.map { |organisation| [organisation.name, organisation.id] }, class: 'form-select mx-1' %>

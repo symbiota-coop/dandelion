@@ -1,14 +1,5 @@
 <%
-  fragment = Fragment.find_by(key: 'monthly_contributions')
-  rows = fragment&.value ? JSON.parse(fragment.value) : []
-  entries = rows.map do |row|
-    breakdown = row[2].is_a?(Hash) ? row[2].transform_values { |value| value.to_i } : {}
-    {
-      month: row[0],
-      total: row[1].to_i,
-      breakdown: breakdown
-    }
-  end
+  entries = MonthlyContributionsCalculator.entries
   data = entries.each_with_object({}) { |entry, memo| memo[entry[:month]] = entry[:total] }
   breakdown_keys = MonthlyContributionsCalculator::BREAKDOWN_KEYS.dup
   breakdown_labels = MonthlyContributionsCalculator::BREAKDOWN_LABELS.dup
@@ -92,7 +83,7 @@
     </div>
   </div>
 
-  <% if fragment.respond_to?(:updated_at) && fragment.updated_at %>
+  <% if (fragment = MonthlyContributionsCalculator.cached_totals)&.updated_at %>
     <p class="text-body-secondary">
       <%= t('.last_refreshed_html', time: timeago(fragment.updated_at)) %>
     </p>

@@ -8,7 +8,7 @@
     </a>
   </div>
 </div>
-<% accounts_by_id = Account.and(:id.in => @account_ids).index_by { |a| a.id.to_s } %>
+<% accounts_by_id = Account.index_by_id(@account_ids) %>
 <ul class="search-result-list mb-3">
   <% @account_ids.each { |account_id| account = accounts_by_id[account_id.to_s]; next unless account %>
   <li>

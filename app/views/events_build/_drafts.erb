@@ -1,7 +1,7 @@
 <%
-drafts = current_account.drafts.and(model: 'Event')
+drafts = current_account.event_drafts
 if @draft
-  drafts = drafts.and(:id.ne => @draft.id)
+  drafts = drafts.other_than(@draft)
 end
 %>
 <% if drafts.exists? %>

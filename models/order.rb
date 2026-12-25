@@ -103,6 +103,10 @@ class Order
     incomplete.and(:created_at.lt => UNPAID_HOLD.ago).destroy_all
   end
 
+  def self.with_answers
+    self.and(:answers.ne => nil)
+  end
+
   def self.discounted
     self.and(:id.in => self.and(:percentage_discount.ne => nil).pluck(:id) + self.and(:percentage_discount_monthly_donor.ne => nil).pluck(:id))
   end

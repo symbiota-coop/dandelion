@@ -1,8 +1,8 @@
 <div class="col-lg-5">
   <div id="purchase">
     <% if current_account
-         orders = @event.orders.complete.and(account: current_account).includes(tickets: :ticket_type)
-         tickets = @event.tickets.complete.without_order.and(account: current_account).includes(:ticket_type)
+         orders = @event.orders.complete.of_account(current_account).includes(tickets: :ticket_type)
+         tickets = @event.tickets.complete.without_order.of_account(current_account).includes(:ticket_type)
        end %>
     <% if current_account && (orders.exists? || tickets.exists?) %>
       <div class="card mb-3">
@@ -25,7 +25,7 @@
           <% end %>
           <%= partial :'events/orders', locals: { event: @event, orders: orders, tickets: tickets } %>
         </div>
-        <% pmails = @event.pmails_as_mailable.and(:sent_at.ne => nil).order('sent_at desc') %>
+        <% pmails = @event.sent_pmails %>
         <% if pmails.exists? %>
           <h3 class="card-header"><%= t('.messages_from_facilitators') %></h3>
           <div class="card-body">

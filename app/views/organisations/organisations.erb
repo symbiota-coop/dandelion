@@ -9,7 +9,7 @@
   <%= hidden_field_tag :following, value: params[:following] %>
   <%= hidden_field_tag :admin, value: params[:admin] %>
   <% if current_account %>
-    <%= partial :scope_toggle, locals: { path: '/organisations', page_param: :organisations_page, scopes: [[t('.following'), :following, current_account.organisationships.count], [t('.admin'), :admin, current_account.organisationships.and(admin: true).count]] } %>
+    <%= partial :scope_toggle, locals: { path: '/organisations', page_param: :organisations_page, scopes: [[t('.following'), :following, current_account.organisationships.count], [t('.admin'), :admin, current_account.organisationships.as_admin.count]] } %>
   <% end %>
   <div class="form-group">
     <%= text_field_tag :q, class: 'form-control', value: params[:q], placeholder: t('.search_organisations'), 'aria-label': t('.search_organisations') %>

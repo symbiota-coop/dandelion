@@ -15,6 +15,7 @@ class Account
   include AccountAtproto
   include AccountAvatar
   include AccountStripeSubscriptions
+  include AccountDemographics
   include Geocoded
   include Searchable
 
@@ -108,6 +109,11 @@ class Account
     birthdays_shown_to(viewer).pluck(:id, :date_of_birth)
         .sort_by { |_, dob| (((dob.month * 100) + dob.day) - ((today.month * 100) + today.day)) % (12 * 100) }
         .map { |id, _| id }
+  end
+
+  # Those active in the last five minutes
+  def self.online
+    self.and(:last_active.gt => 5.minutes.ago)
   end
 
   def self.recommendable

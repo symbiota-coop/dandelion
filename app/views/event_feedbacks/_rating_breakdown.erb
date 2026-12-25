@@ -1,4 +1,4 @@
-<% counts = event_feedbacks.rated.pluck(:rating).map(&:to_i).tally
+<% counts = event_feedbacks.rating_counts
    total = counts.values.sum %>
 <% if total > 0 %>
   <% average = event_feedbacks.average_rating %>

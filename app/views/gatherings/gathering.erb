@@ -25,7 +25,7 @@
       <h3 class="card-header"><%= t('.online_now') %></h3>
       <div class="card-body">
         <div class="image-wall">
-          <% @gathering.members.and(:last_active.gt => 5.minutes.ago).each { |account| %>
+          <% @gathering.members.online.each { |account| %>
           <%= partial :'accounts/square', locals: { account: account, content: (t('.ago', time: time_ago_in_words(account.last_active)) if account.last_active), size: :lg } %>
           <% } %>
         </div>
@@ -43,7 +43,7 @@
         <% else %>
           <a class="btn btn-sm btn-primary mb-1" data-method="post" href="/g/<%= @gathering.slug %>/hide_from_sidebar"><%= t('.showing_in_sidebar') %></a>
         <% end %>
-        <% if current_account.memberships.and(admin: true).and(:gathering_id.ne => @gathering.id).exists? %>
+        <% if current_account.admin_of_another_gathering?(@gathering) %>
           <a class="btn btn-sm btn-outline-primary mb-1" href="/g/<%= @gathering.slug %>/copy"><%= t('.copy') %></a>
         <% end %>
         <% if @membership.only_admin? %>

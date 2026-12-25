@@ -1,6 +1,6 @@
 <%
 recommended_events = @account.recommended_events || []
-events_by_id = Event.and(:id.in => recommended_events.map(&:first)).with_key_includes.index_by { |e| e.id.to_s }
+events_by_id = Event.with_key_includes.index_by_id(recommended_events.map(&:first))
 
 # The first 20 events to show, checking what's in memory (event_facilitations come with with_key_includes) before
 # sold_out?, which queries, so events skipped anyway cost nothing
@@ -16,11 +16,11 @@ recommended_events = recommended_events.lazy.filter_map { |event_id, people|
 }.first(20)
 
 # The people, and the events and gatherings they share with this account, for all the cards at once
-accounts_by_id = Account.and(:id.in => recommended_events.flat_map { |_event, people| people.map(&:first) }.uniq).index_by { |a| a.id.to_s }
+accounts_by_id = Account.index_by_id(recommended_events.flat_map { |_event, people| people.map(&:first) }.uniq)
 connections = recommended_events.flat_map { |_event, people| people.flat_map { |_k, v| v } }
 connection_ids = ->(type) { connections.select { |connection| connection['type'] == type }.map { |connection| connection['id'] }.uniq }
-connected_events_by_id = Event.and(:id.in => connection_ids.call('Event')).only(:name, :start_time).index_by { |e| e.id.to_s }
-connected_gatherings_by_id = Gathering.and(:id.in => connection_ids.call('Gathering')).only(:name).index_by { |g| g.id.to_s }
+connected_events_by_id = Event.index_by_id(connection_ids.call('Event'), only: %i[name start_time])
+connected_gatherings_by_id = Gathering.index_by_id(connection_ids.call('Gathering'), only: %i[name])
 %>
 
 <%= partial :'recommendations/nav' %>

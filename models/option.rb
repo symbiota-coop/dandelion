@@ -35,6 +35,10 @@ class Option
     gathering
   end
 
+  def self.of_type(type)
+    self.and(type: type)
+  end
+
   def self.types
     %w[Tier Accommodation Transport Food Extra]
   end

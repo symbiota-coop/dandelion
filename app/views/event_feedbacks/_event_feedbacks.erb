@@ -4,7 +4,7 @@
   <%= partial :'event_feedbacks/feedback_summary' %>
 <% end %>
 
-<% event_feedbacks = event_feedbacks.and(:rating.ne => nil).order('created_at desc').paginate(page: params[:page], per_page: 10) %>
+<% event_feedbacks = event_feedbacks.with_rating.order('created_at desc').paginate(page: params[:page], per_page: 10) %>
 <div class="feedback-list mt-3">
   <% event_feedbacks.each { |event_feedback| account = event_feedback.account %>
   <% answers = event_feedback.deleted_at ? [] : (event_feedback.public_answers || []).map { |_q, a| a if a.present? }.compact %>

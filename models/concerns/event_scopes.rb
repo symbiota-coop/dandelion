@@ -2,6 +2,11 @@ module EventScopes
   extend ActiveSupport::Concern
 
   class_methods do
+    # The accounts coordinating these events
+    def coordinators
+      Account.and(:id.in => pluck(:coordinator_id))
+    end
+
     def course
       self.and(:id.in =>
         EventTagship.and(:event_tag_id.in =>

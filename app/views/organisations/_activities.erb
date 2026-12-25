@@ -34,7 +34,7 @@
   </div>
 <% end %>
 <% if organisation_admin? %>
-  <% if (locked_activities = @organisation.activities.and(locked: true).order('name asc')).exists? %>
+  <% if (locked_activities = @organisation.activities.locked.order('name asc')).exists? %>
     <a class="btn btn-secondary" href="javascript:;" onclick="$(this).hide().next().show()"><%= t('.show_locked', count: locked_activities.count) %></a>
     <div style="display: none">
       <h3 class="mt-3"><%= t('.locked') %></h3>

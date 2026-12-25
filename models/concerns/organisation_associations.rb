@@ -115,6 +115,35 @@ module OrganisationAssociations
     EventTag.and(:id.in => EventTagship.and(:event_id.in => events.pluck(:id)).pluck(:event_tag_id))
   end
 
+  # The organisations that referred its orders as affiliates
+  def affiliate_organisations
+    Organisation.and(:id.in => orders.and(affiliate_type: 'Organisation').pluck(:affiliate_id))
+  end
+
+  # Its activities and local groups the account given is an admin of
+  def activities_admin_by(account)
+    activities.and(:id.in => account.activityships.as_admin.pluck(:activity_id))
+  end
+
+  def local_groups_admin_by(account)
+    local_groups.and(:id.in => account.local_groupships.as_admin.pluck(:local_group_id))
+  end
+
+  # The memberships of its activities and local groups of the accounts of the organisationships given, by account id,
+  # for its followers list
+  def activityships_by_account(organisationships)
+    Activityship.includes(:activity).and(:account_id.in => organisationships.pluck(:account_id), :activity_id.in => activities.pluck(:id)).group_by(&:account_id)
+  end
+
+  def local_groupships_by_account(organisationships)
+    LocalGroupship.includes(:local_group).and(:account_id.in => organisationships.pluck(:account_id), :local_group_id.in => local_groups.pluck(:id)).group_by(&:account_id)
+  end
+
+  # A message to its followers (not an event's) asked to be sent in the last month
+  def recent_pmail
+    pmails.and(:mailable_type.ne => 'Event', :requested_send_at.gte => 1.month.ago).first
+  end
+
   def members
     Account.and(organisation_ids_cache: id)
   end

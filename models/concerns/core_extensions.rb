@@ -32,6 +32,47 @@ module CoreExtensions
   end
 
   class_methods do
+    # Query filters every model shares, so templates needn't build them (Dandelion/ViewQuery): each runs on whatever
+    # criteria it's called on, like `event.orders.complete.of_account(current_account)`
+    def of_account(account)
+      self.and(account: account)
+    end
+
+    def other_than(record)
+      self.and(:id.ne => record.id)
+    end
+
+    # The accounts these records (memberships, applications...) belong to
+    def their_accounts
+      Account.and(:id.in => pluck(:account_id))
+    end
+
+    # Joins (memberships, organisationships...) whose account is an admin
+    def as_admin
+      self.and(admin: true)
+    end
+
+    # Joins whose account hasn't hidden that they're a member
+    def shown
+      self.and(hide_membership: false)
+    end
+
+    def with_ids(ids)
+      self.and(:id.in => ids)
+    end
+
+    # These records by their id as a string, with only the fields given if only is
+    def index_by_id(ids, only: nil)
+      records = with_ids(ids)
+      records = records.only(*only) if only
+      records.index_by { |record| record.id.to_s }
+    end
+
+    # [name, id] of each, for a select, sorted by order
+    def name_options(order = 'name asc')
+      self.order(order).pluck(:name, :id)
+    end
+
     # The hint shown under a form field (lib/form_builder.rb): hints.<model>.<field> in app/locale, or its new or edit
     # form where they differ. A hint built from values in code comes from the model's computed_hint
     def field_hint(field, new_record: true)

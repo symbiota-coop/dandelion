@@ -456,28 +456,28 @@ Dandelion::App.controller do
   get '/u/:username/organisations' do
     @account = account_from_params
     kick! unless profile_viewable?(@account) && viewable?(@account, :organisations)
-    organisations = Organisation.and(:id.in => @account.organisationships.and(hide_membership: false).pluck(:organisation_id))
+    organisations = @account.shown_organisations
     partial :'organisations/blocks', locals: { organisations: organisations }
   end
 
   get '/u/:username/local_groups' do
     @account = account_from_params
     kick! unless profile_viewable?(@account) && viewable?(@account, :local_groups)
-    local_groups = LocalGroup.without_heavy_fields.and(:id.in => @account.local_groupships.and(hide_membership: false).pluck(:local_group_id))
+    local_groups = @account.shown_local_groups.without_heavy_fields
     partial :'local_groups/blocks', locals: { local_groups: local_groups }
   end
 
   get '/u/:username/activities' do
     @account = account_from_params
     kick! unless profile_viewable?(@account) && viewable?(@account, :activities)
-    activities = Activity.and(:id.in => @account.activityships.and(hide_membership: false).pluck(:activity_id))
+    activities = @account.shown_activities
     partial :'activities/blocks', locals: { activities: activities }
   end
 
   get '/u/:username/gatherings' do
     @account = account_from_params
     kick! unless profile_viewable?(@account) && viewable?(@account, :gatherings)
-    gatherings = Gathering.and(:id.in => @account.memberships.pluck(:gathering_id)).and(listed: true).and(:privacy.ne => 'secret')
+    gatherings = @account.listed_gatherings
     partial :'gatherings/blocks', locals: { gatherings: gatherings }
   end
 

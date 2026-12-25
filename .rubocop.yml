@@ -303,3 +303,7 @@ Dandelion/UntranslatedString:
     - app/views/dadmin/**/*
     - app/views/stats/**/*
     - app/views/design.erb
+# Templates render what controllers, helpers and models give them; queries are built there
+Dandelion/ViewQuery:
+  Include:
+    - app/views/**/*.erb

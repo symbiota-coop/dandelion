@@ -19,6 +19,10 @@ class PrivateSessionTag
     PrivateSessionTag.and(:id.in => PrivateSessionTagship.pluck(:private_session_tag_id)).pluck(:name).sort
   end
 
+  def self.names_in_use
+    in_use.pluck(:name)
+  end
+
   # The tags of listed sessions, for filtering the list by
   def self.in_use
     PrivateSessionTag.and(:id.in => PrivateSessionTagship.and(:private_session_id.in => PrivateSession.listed.pluck(:id)).pluck(:private_session_tag_id)).order('name asc')

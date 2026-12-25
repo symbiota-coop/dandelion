@@ -42,6 +42,10 @@ class Mapplication
     account.notifications_as_notifiable.create! circle: gathering, type: 'mapplication_removed' if gathering && !gathering.flagged_for_destroy? && !prevent_notifications
   end
 
+  def self.not_accepted
+    self.and(:status.ne => 'accepted')
+  end
+
   def self.pending
     self.and(status: 'pending')
   end

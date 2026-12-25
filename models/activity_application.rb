@@ -67,6 +67,24 @@ class ActivityApplication
     I18n.t("models.activity_application.statuses.#{status.to_s.downcase.gsub(/\W+/, '_')}", default: status.to_s)
   end
 
+  def self.with_status(status)
+    self.and(status: status)
+  end
+
+  # Those someone accepted, rejected or otherwise set the status of, and those a given account did
+  def self.statused
+    self.and(:statused_by.ne => nil)
+  end
+
+  def self.statused_by(account_id)
+    self.and(statused_by: account_id)
+  end
+
+  # The ids of the accounts that set their statuses
+  def self.statused_by_ids
+    pluck(:statused_by).compact.uniq
+  end
+
   def self.outstanding
     self.and(:status.nin => ['Rejected, to contact', 'Rejected, contacted'])
   end

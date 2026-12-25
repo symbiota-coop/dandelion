@@ -4,7 +4,7 @@
   </h3>
   <div class="card-body">
     <p class="lead">
-      <% if (next_event = @event.organisation.events_including_cohosted.live.publicly_visible.future.and(:id.nin => [@event.id]).and(name: @event.name).reject(&:sold_out?).first) %>
+      <% if (next_event = @event.future_events_with_same_name.reject(&:sold_out?).first) %>
         <%= t('.missed_out', name: @event.name) %>
         <% if next_event.start_time %>
           <%= t('.happening_again_html', path: next_event.path, date: next_event.start_time.to_date) %>

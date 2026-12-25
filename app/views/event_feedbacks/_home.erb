@@ -7,30 +7,7 @@
 </style>
 <div class="feedback-columns mt-5">
   <%
-  eligible_account_ids = Account.and(
-    :has_image => true,
-    :has_signed_in => true,
-    :hidden => false,
-  ).pluck(:id)
-
-  # Find the most recent 5-star feedback from each eligible account
-  pipeline = [
-    { '$match' => {
-      'deleted_at' => nil,
-      'anonymous' => false,
-      'has_public_answers' => true,
-      'rating' => 5,
-      'account_id' => { '$in' => eligible_account_ids }
-    } },
-    { '$sort' => { 'account_id' => 1, 'created_at' => -1 } },
-    { '$group' => { '_id' => '$account_id', 'feedback' => { '$first' => '$$ROOT' } } },
-    { '$replaceRoot' => { 'newRoot' => '$feedback' } },
-    { '$sort' => { 'created_at' => -1 } },
-    { '$limit' => 15 } # the script below shows the first 10 whose image isn't a logo
-  ]
-
-  EventFeedback.collection.aggregate(pipeline).each { |doc|
-  event_feedback = EventFeedback.new(doc.select { |k, _v| EventFeedback.fields.keys.include?(k.to_s) })
+  EventFeedback.recent_five_star_from_people.each { |event_feedback|
   account = event_feedback.account
   next if account.name.include?('_')
   next if !event_feedback.event || event_feedback.event.secret?

@@ -139,4 +139,10 @@ Dandelion::App.helpers do
       redirect "/accounts/edit?event_id=#{@event.id}"
     end
   end
+
+  # "Name <email>, ..." of the accounts of some records (orders, waitships, applications...), escaped, for copying into
+  # an email's To
+  def account_emails(records)
+    Account.and(:id.in => records.pluck(:account_id).uniq.compact).map { |account| "#{strip_html(account.name)} &lt;#{strip_html(account.email)}&gt;" }.join(', ')
+  end
 end

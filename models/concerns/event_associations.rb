@@ -189,6 +189,36 @@ module EventAssociations
     Notification.and(notifiable_type: 'EventFeedback', :notifiable_id.in => EventFeedback.unscoped.and(event_id: id).pluck(:id)).destroy_all
   end
 
+  def ticket_type_waitships
+    TicketTypeWaitship.and(:ticket_type_id.in => ticket_type_ids)
+  end
+
+  # Their feedback on this event of the accounts given, by account id
+  def event_feedbacks_by_account(account_ids)
+    event_feedbacks.and(:account_id.in => account_ids).index_by(&:account_id)
+  end
+
+  # Messages sent about the event, newest first
+  def sent_pmails
+    pmails_as_mailable.and(:sent_at.ne => nil).order('sent_at desc')
+  end
+
+  # The organisation's other upcoming public events with this one's name
+  def future_events_with_same_name
+    organisation.events_including_cohosted.live.publicly_visible.future.other_than(self).and(name: name)
+  end
+
+  # The organisation's other upcoming public dates of this event, at other times: those its match phrase finds, or
+  # with its name and location
+  def other_dates
+    scope = organisation.events_including_cohosted.live.publicly_visible.future
+    if match_phrase
+      scope.and(:id.in => Event.search(match_phrase, scope).pluck(:id), :start_time.ne => start_time)
+    else
+      scope.and(name: name, location: location, :start_time.ne => start_time)
+    end
+  end
+
   def contacts
     a = [account, revenue_sharer, coordinator].compact
     a += event_facilitators

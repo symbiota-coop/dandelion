@@ -150,6 +150,71 @@ module AccountAssociations
     EventFeedback.unscoped.and(:event_id.in => Event.and(:id.in => event_facilitations.pluck(:event_id)).publicly_visible.pluck(:id))
   end
 
+  # Facilitator feedback from the last year with answers, which /event_feedbacks/report shows them
+  def recent_event_feedbacks_as_facilitator
+    event_feedbacks_as_facilitator.and(:created_at.gte => 1.year.ago, :answers.ne => nil)
+  end
+
+  # What their profile lists of what they're in, leaving out what they've hidden
+  def shown_organisations
+    Organisation.and(:id.in => organisationships.and(hide_membership: false).pluck(:organisation_id))
+  end
+
+  def shown_local_groups
+    LocalGroup.and(:id.in => local_groupships.and(hide_membership: false).pluck(:local_group_id))
+  end
+
+  def shown_activities
+    Activity.and(:id.in => activityships.and(hide_membership: false).pluck(:activity_id))
+  end
+
+  # The listed, non-secret gatherings they're a member of
+  def listed_gatherings
+    Gathering.and(:id.in => memberships.pluck(:gathering_id)).and(listed: true).and(:privacy.ne => 'secret')
+  end
+
+  # Upcoming public events they or the people they've starred facilitate, for their profile
+  def upcoming_events_featuring
+    Event.and(:id.in => EventFacilitation.and(:account_id.in => [id] + following_starred.pluck(:id)).pluck(:event_id)).live.publicly_visible.future
+  end
+
+  # Past events they had a ticket to, and past events they facilitated
+  def past_events_attended
+    Event.past.and(:id.in => tickets.complete.pluck(:event_id))
+  end
+
+  def past_events_facilitated
+    Event.past.and(:id.in => event_facilitations.pluck(:event_id))
+  end
+
+  def follows?(account)
+    Follow.and(follower: self, followee: account).exists?
+  end
+
+  # Their stars on the events given, by event id
+  def event_stars_by_event(events)
+    event_stars.and(:event_id.in => events.map(&:id)).index_by(&:event_id)
+  end
+
+  def event_drafts
+    drafts.and(model: 'Event')
+  end
+
+  # The organisations they follow, and the one given if it's saved, for the nav's menu, A to Z
+  def nav_organisations(organisation = nil)
+    Organisation.and(:id.in => organisationships.pluck(:organisation_id) + (organisation&.persisted? ? [organisation.id] : [])).sort_by(&:name)
+  end
+
+  # The organisations with an image they show they follow or are an admin of, for the home page's carousel
+  def carousel_organisations
+    Organisation.and(:id.in => organisationships.shown.pluck(:organisation_id) + organisationships.as_admin.pluck(:organisation_id)).and(:image_uid.ne => nil)
+  end
+
+  # Whether they're an admin of a gathering other than this one
+  def admin_of_another_gathering?(gathering)
+    memberships.as_admin.and(:gathering_id.ne => gathering.id).exists?
+  end
+
   # The other members of the gatherings they're in
   def fellow_member_ids
     Membership.and(:gathering_id.in => memberships.pluck(:gathering_id), :account_id.ne => id).pluck(:account_id).uniq

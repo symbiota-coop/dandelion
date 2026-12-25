@@ -14,6 +14,12 @@ module AccountAvatar
   INITIALS = /\A(\p{Latin}\p{M}*){1,2}\z/
 
   class_methods do
+    # Those with an image, then those with none, each in a random order, for walls of faces; accounts with an image
+    # whose has_image hasn't been set yet are left out of both
+    def images_first_shuffled
+      self.and(has_image: true).shuffle + self.and(image_uid: nil).shuffle
+    end
+
     # The first letters of the first and last words of a name, skipping a title; nil if they aren't Latin letters
     def avatar_initials(name)
       words = name.to_s.unicode_normalize(:nfc).split.reject { |w| %w[mr mrs ms dr].include?(w.downcase.delete('.')) }

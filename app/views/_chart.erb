@@ -4,39 +4,7 @@
   </div>
   <%
     if !defined?(data)
-      if !defined?(months_ago); months_ago = 12; end
-
-      # Start from months_ago instead of scanning entire collection
-      earliest = months_ago.months.ago.to_date
-      months = [Date.new(earliest.year, earliest.month, 1)]
-      months << (months.last + 1.month) while months.last < Date.new(Time.now.utc.to_date.year, Time.now.utc.to_date.month, 1)
-
-      range_start = months.first
-      range_end = (months.last + 1.month)
-      criteria = countable.and(:created_at.gte => range_start, :created_at.lt => range_end)
-
-      results = criteria.collection.aggregate([
-        { '$match' => criteria.selector },
-        { '$group' => {
-            '_id' => {
-              'year' => { '$year' => '$created_at' },
-              'month' => { '$month' => '$created_at' }
-            },
-            'count' => { '$sum' => 1 }
-          }
-        }
-      ]).to_a
-
-      # Build lookup hash with default of 0 for missing months
-      counts_lookup = Hash.new(0)
-      results.each do |doc|
-        month_key = Date.new(doc['_id']['year'], doc['_id']['month'], 1)
-        counts_lookup[month_key] = doc['count']
-      end
-
-      data = months.map do |month|
-        ["#{Date::MONTHNAMES[month.month]} #{month.year}", counts_lookup[month]]
-      end.to_h
+      data = monthly_counts(countable, months_ago: defined?(months_ago) ? months_ago : 12)
     end
 
     if defined?(make_projection)

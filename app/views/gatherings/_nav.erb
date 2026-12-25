@@ -2,7 +2,7 @@
 <%# Worked out once, as the desktop and mobile navs both use them %>
 <% pending_applications = gathering.mapplications.pending.count %>
 <% members_badge = gathering.member_limit ? "#{gathering.memberships.count}/#{gathering.member_limit}" : gathering.memberships.count %>
-<% show_applications = (gathering.privacy == 'closed') || gathering.mapplications.and(:status.ne => 'accepted').exists? %>
+<% show_applications = (gathering.privacy == 'closed') || gathering.mapplications.not_accepted.exists? %>
 <% teams = gathering.teams.order('name asc').to_a if gathering.enable_teams %>
 <% timetables = gathering.timetables.to_a if gathering.enable_timetables %>
 <% rotas = gathering.rotas.to_a if gathering.enable_rotas %>
