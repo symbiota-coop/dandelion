@@ -397,6 +397,10 @@ Dandelion::App.helpers do
     JSON.parse(response.body)['downloads'] if response.status == 200
   rescue Faraday::Error, JSON::ParserError
     nil
+  rescue StandardError => e
+    # The package's row goes on without its downloads
+    ErrorReporting.capture_exception(e, context: { package: name })
+    nil
   end
 
   def fetch_gem_info(gem_name)
@@ -432,6 +436,10 @@ Dandelion::App.helpers do
 
     JSON.parse(response.body).reject { |entry| entry['prerelease'] }
   rescue Faraday::Error, JSON::ParserError
+    nil
+  rescue StandardError => e
+    # The gem's row goes on without its releases
+    ErrorReporting.capture_exception(e, context: { gem: gem_name })
     nil
   end
 

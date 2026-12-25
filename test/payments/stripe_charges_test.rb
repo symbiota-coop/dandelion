@@ -1,10 +1,12 @@
 require_relative '../test_config'
+require_relative '../helpers/error_reporting_helpers'
 
 # The charges and balance transactions synced each day from an organisation's own Stripe account (StripeCharge.transfer,
 # StripeTransaction.transfer, then each charge's balance and fees from its transactions), and what an event's money
 # reports read from them: its revenue, fees, donations and ticket revenue as Stripe has them
 class PaymentsStripeChargesTest < ActiveSupport::TestCase
   include Capybara::DSL
+  include ErrorReportingHelpers
 
   # A list of Stripe charges over pages: auto_paging_each yields them all, though data holds only the first page
   def stripe_pages(*pages)
@@ -142,6 +144,21 @@ class PaymentsStripeChargesTest < ActiveSupport::TestCase
     end
 
     assert_equal %w[ch_1 ch_2 ch_3], stored_charges.pluck(:id).sort
+  end
+
+  test "a charge that can't be stored is reported and skipped, and the sync goes on to the rest" do
+    organisation_with_own_stripe
+    # A description that isn't valid UTF-8, which Mongo can't store
+    unstorable = stripe_charge('ch_2', description: (+"An event \xFF").force_encoding('UTF-8'))
+
+    reported = reported_exceptions do
+      with_stripe_charges([stripe_charge('ch_1'), unstorable, stripe_charge('ch_3')]) do
+        StripeCharge.transfer(@organisation, from: Date.new(2026, 11, 5), to: Date.new(2026, 11, 6))
+      end
+    end
+
+    assert_equal %w[ch_1 ch_3], stored_charges.pluck(:id).sort
+    assert_equal [EncodingError], reported.map(&:class)
   end
 
   test 'syncing a charge again keeps the one stored, with the balance its transactions gave it, rather than adding another' do

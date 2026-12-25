@@ -1,4 +1,5 @@
 require_relative '../test_config'
+require_relative '../helpers/error_reporting_helpers'
 require_relative '../helpers/recaptcha_helpers'
 require_relative '../helpers/sign_in_helpers'
 
@@ -6,6 +7,7 @@ require_relative '../helpers/sign_in_helpers'
 class AccountsTest < ActiveSupport::TestCase
   include Capybara::DSL
   include Rack::Test::Methods
+  include ErrorReportingHelpers
   include RecaptchaHelpers
   include SignInHelpers
 
@@ -185,6 +187,60 @@ class AccountsTest < ActiveSupport::TestCase
 
     assert_equal(['https://example.com/post'], links.map { |l| l['url'] })
     assert_nil links.first['image']
+  end
+
+  # An account signed in with Bluesky, whose posts its profile shows
+  def bluesky_account
+    FactoryBot.create(:account, has_signed_in: true).tap do |account|
+      account.provider_links.create!(provider: 'Bluesky', provider_uid: "did:plc:#{account.id}", omniauth_hash: { 'info' => { 'handle' => 'someone.bsky.social' } })
+    end
+  end
+
+  # Bluesky's public API answering an author's feed with this JSON body, through AtprotoClient's own Faraday middleware
+  def with_bluesky_feed(body, &)
+    stubs = Faraday::Adapter::Test::Stubs.new do |stub|
+      stub.get('/xrpc/app.bsky.feed.getAuthorFeed') { [200, { 'Content-Type' => 'application/json' }, body] }
+    end
+    faraday_new = Faraday.method(:new)
+    connection = lambda do |*args, **kwargs, &block|
+      faraday_new.call(*args, **kwargs) do |conn|
+        block&.call(conn)
+        conn.adapter(:test, stubs)
+      end
+    end
+    Faraday.stub(:new, connection, &)
+    stubs.verify_stubbed_calls
+  end
+
+  # An array where Bluesky gives an object with a feed in it
+  UNEXPECTED_BLUESKY_FEED = '["not", "a feed"]'.freeze
+
+  test "a Bluesky feed of an unexpected shape gives no posts, and is reported" do
+    account = bluesky_account
+    posts = :not_called
+    reported = reported_exceptions { with_bluesky_feed(UNEXPECTED_BLUESKY_FEED) { posts = account.atproto_posts } }
+
+    assert_nil posts
+    assert_equal [TypeError], reported.map(&:class)
+
+    # A feed of the shape expected gives its posts, unreported
+    feed = { 'feed' => [{ 'post' => { 'uri' => 'at://did:plc:x/app.bsky.feed.post/1' } }] }
+    reported = reported_exceptions { with_bluesky_feed(feed.to_json) { posts = account.atproto_posts } }
+    assert_equal feed['feed'], posts
+    assert_empty reported
+  end
+
+  test "a profile still shows when Bluesky's feed has an unexpected shape, without its posts" do
+    account = bluesky_account
+    reported = reported_exceptions do
+      with_bluesky_feed(UNEXPECTED_BLUESKY_FEED) do
+        visit "/u/#{account.username}"
+        assert page.has_content?(account.name)
+      end
+    end
+
+    assert page.has_no_content?('someone.bsky.social')
+    assert_equal [TypeError], reported.map(&:class)
   end
 
   test 'network notifications reuse a notification cache created by a concurrent request' do
