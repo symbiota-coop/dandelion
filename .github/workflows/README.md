@@ -13,10 +13,17 @@ This repo's workflow logs are public, so keep emails and query results out of an
 - `daily-bug-review-claude.yml`, `-codex.yml` and `-opencode.yml` run Claude, Codex and opencode on the same prompt (`.github/prompts/daily-bug-review.md`), with the steps they share in `.github/actions`
 - Their models are in `config/models.yml`, under `workflows`. opencode takes a list, each with its own effort where it has a choice of them, and runs a review with each
 
+## Slow test files
+
+- Once a week, `slow-test-files.yml` takes each test file's median time over the last 5 successful Ruby runs on master (push events), from the `file-times-*` artifacts the Ruby workflow's test jobs upload (kept a week for it), and opens a `slow-tests` issue titled `Slow test file: <file>` for each over 60 seconds that has none open, asking for it to be split by subject and its slow tests made faster, as AGENTS.md's Tests section says, without weakening any
+- The limit, the number of runs and the fewest times a file needs (3) are in its `env`. It skips files the newest of those runs didn't run, so one that's been split or deleted isn't reported
+- `issue-to-pr.yml` has Claude work on its issues when it finishes (below)
+
 ## Issues to pull requests
 
 - When someone with write access opens an issue, Claude works on it and opens a pull request from `claude/issue-<number>`, or comments if there's nothing to change (`issue-to-pr.yml`, with the prompt `.github/prompts/issue-to-pr.md`)
 - So do the daily bug reviews' bug issues. Bots open them, with no write access, and an issue opened with a workflow's own token starts no workflow, so `issue-to-pr.yml` also runs when a review on master finishes (`workflow_run`), on the open `bug` issues `github-actions[bot]` or `claude[bot]` opened while it ran with that review's title prefix (the reviews run at the same time, so the others' issues open meanwhile too, and without it each would run twice). It takes only their title and body, never comments. Add a review's workflow name to its `workflow_run` list when adding one
+- Likewise the slow-tests issues: when `slow-test-files.yml` finishes, it takes the open `slow-tests` issues titled `Slow test file: ` that `github-actions[bot]` opened while it ran
 - The `no-pr` label skips it
 
 ## Replies to users' emails

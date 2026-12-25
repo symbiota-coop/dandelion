@@ -7,7 +7,7 @@ name: Issue to PR (Claude)
 # So do the bugs the daily bug reviews report. Their issues come from bots, which have no write access (claude[bot] is a
 # CONTRIBUTOR, github-actions[bot] NONE), and those opened with a workflow's own token start no workflows, so their
 # issues event never comes: instead, when a review on master finishes, find-bug-issues picks out the bug issues its bots
-# opened during it
+# opened during it. Likewise the slow-tests issues slow-test-files.yml opens, when it finishes
 #
 # Auth: CLAUDE_CODE_OAUTH_TOKEN secret (see config/models.yml). Claude pushes and opens the pull request with the
 # Claude GitHub App's token, which the action gets with the workflow's OIDC token (id-token: write), so the pull request
@@ -16,12 +16,13 @@ name: Issue to PR (Claude)
 on:
   issues:
     types: [opened]
-  # zizmor: ignore[dangerous-triggers] -- runs only after the scheduled or dispatched reviews on master, never a fork's or a pull request's run, and checks out master, not the run's code
+  # zizmor: ignore[dangerous-triggers] -- runs only after the scheduled or dispatched reviews and slow-test checks on master, never a fork's or a pull request's run, and checks out master, not the run's code
   workflow_run:
     workflows:
       - Daily Bug Review (Claude)
       - Daily Bug Review (Codex)
       - Daily Bug Review (opencode)
+      - Slow Test Files
     types: [completed]
 
 permissions: {}
@@ -29,7 +30,9 @@ permissions: {}
 jobs:
   # The open bug issues, without no-pr, that the review that just finished opened while it ran. The reviews run at the
   # same time, so the bots open the others' issues meanwhile too: the review's own are those with its title prefix
-  # ("🐛 [Claude] ", "🐛 [Codex] ", "🐛 [opencode <model>] "), its name in its workflow's name, or each would run twice
+  # ("🐛 [Claude] ", "🐛 [Codex] ", "🐛 [opencode <model>] "), its name in its workflow's name, or each would run twice.
+  # After Slow Test Files, the open slow-tests issues titled "Slow test file: <file>" that github-actions[bot] opened
+  # while it ran
   find-bug-issues:
     if: >-
       github.event_name == 'workflow_run' &&
@@ -43,28 +46,41 @@ jobs:
     outputs:
       issues: ${{ steps.find.outputs.issues }}
     steps:
-      - name: Find the review's bug issues
+      - name: Find the run's issues
         id: find
         env:
           GH_TOKEN: ${{ github.token }}
           STARTED: ${{ github.event.workflow_run.run_started_at }}
           WORKFLOW_NAME: ${{ github.event.workflow_run.name }}
         run: |
-          # Daily Bug Review (Codex) -> Codex
-          REVIEWER=${WORKFLOW_NAME##*(}
-          export REVIEWER=${REVIEWER%)}
-          ISSUES=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&labels=bug&since=$STARTED&per_page=100" --jq '
-            [.[] | select(.pull_request == null)
-                 | select(.user.login == "github-actions[bot]" or .user.login == "claude[bot]")
-                 | select(.created_at >= env.STARTED)
-                 | select(.title | startswith("🐛 [" + env.REVIEWER + "]") or startswith("🐛 [" + env.REVIEWER + " "))
-                 | select([.labels[].name] | index("no-pr") | not)
-                 | .number]')
+          if [ "$WORKFLOW_NAME" = 'Slow Test Files' ]; then
+            # slow-test-files.yml's LABEL and TITLE_PREFIX
+            LABEL=slow-tests
+            ISSUES=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&labels=$LABEL&since=$STARTED&per_page=100" --jq '
+              [.[] | select(.pull_request == null)
+                   | select(.user.login == "github-actions[bot]")
+                   | select(.created_at >= env.STARTED)
+                   | select(.title | startswith("Slow test file: test/"))
+                   | select([.labels[].name] | index("no-pr") | not)
+                   | .number]')
+          else
+            # Daily Bug Review (Codex) -> Codex
+            REVIEWER=${WORKFLOW_NAME##*(}
+            export REVIEWER=${REVIEWER%)}
+            ISSUES=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&labels=bug&since=$STARTED&per_page=100" --jq '
+              [.[] | select(.pull_request == null)
+                   | select(.user.login == "github-actions[bot]" or .user.login == "claude[bot]")
+                   | select(.created_at >= env.STARTED)
+                   | select(.title | startswith("🐛 [" + env.REVIEWER + "]") or startswith("🐛 [" + env.REVIEWER + " "))
+                   | select([.labels[].name] | index("no-pr") | not)
+                   | .number]')
+          fi
           echo "issues=$ISSUES" >> "$GITHUB_OUTPUT"
 
   issue-to-pr:
     needs: find-bug-issues
-    # An issue is the prompt, so only issues from people who can already push run it, or the reviews' bug issues
+    # An issue is the prompt, so only issues from people who can already push run it, or the reviews' bug issues and
+    # the slow-tests issues
     if: >-
       always() && (
         (github.event_name == 'issues' &&
@@ -132,7 +148,7 @@ jobs:
             echo "$key=$value" >> "$GITHUB_ENV"
           done
 
-      # The issue as its author wrote it: from the event, or for a review's bug issue, its title and body only. Claude
+      # The issue as its author wrote it: from the event, or for a bot's issue, its title and body only. Claude
       # reads this file rather than fetching the issue, as anyone can comment on a public issue, and a comment made before
       # Claude read it would reach it as instructions
       - name: Save issue

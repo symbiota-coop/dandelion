@@ -1,0 +1,111 @@
+name: Slow Test Files
+
+# Once a week, the test files whose median time over the last few successful Ruby runs on master is past the limit
+# (AGENTS.md's Tests: split a file "past several hundred lines or about a minute's run"). Each gets a slow-tests issue,
+# unless one is open for it already, and issue-to-pr.yml has Claude split it and speed it up when this finishes
+#
+# The times are the file-times-* artifacts the Ruby workflow's test jobs upload (file_times.json, file -> seconds)
+
+on:
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: slow-test-files
+  cancel-in-progress: false
+
+permissions: {}
+
+env:
+  # A file is slow when its median time is over this many seconds
+  SLOW_SECONDS: 60
+  # How many of the latest successful Ruby runs on master to take the times from
+  RUNS: 5
+  # Files with fewer times than this in those runs are skipped
+  MIN_TIMES: 3
+  LABEL: slow-tests
+  TITLE_PREFIX: 'Slow test file: '
+
+jobs:
+  slow-test-files:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      # To read the Ruby runs' artifacts
+      actions: read
+      issues: write
+    steps:
+      - name: Download the latest runs' file times
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/times" "$RUNNER_TEMP/zips"
+          runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ruby.yml/runs?branch=master&event=push&status=success&per_page=$RUNS" --jq '.workflow_runs[].id')
+          for run in $runs; do
+            mkdir -p "$RUNNER_TEMP/times/$run"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" --jq '
+              .artifacts[] | select(.name | test("^file-times-[0-9]+$")) | select(.expired | not) | "\(.id) \(.name)"
+            ' | while read -r id name; do
+              gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/zips/$id.zip"
+              unzip -q -o "$RUNNER_TEMP/zips/$id.zip" file_times.json -d "$RUNNER_TEMP/times/$run/$name"
+            done
+          done
+
+      # slow.json: [{file, median, times: [{run, seconds}]}], the slowest first. Only files the newest run ran, so a file
+      # that's been split or deleted since isn't reported
+      - name: Find the slow files
+        id: slow
+        run: |
+          cd "$RUNNER_TEMP/times"
+          shopt -s nullglob
+          for dir in */; do
+            run=${dir%/}
+            files=("$run"/*/file_times.json)
+            [ ${#files[@]} -gt 0 ] || continue
+            jq -s --arg run "$run" 'add | to_entries[] | {file: .key, seconds: .value, run: $run}' "${files[@]}"
+          done | jq -s --argjson slow "$SLOW_SECONDS" --argjson min "$MIN_TIMES" '
+            def median: sort | length as $n | if $n % 2 == 1 then .[($n - 1) / 2] else (.[$n / 2 - 1] + .[$n / 2]) / 2 end;
+            ([.[].run] | max_by(tonumber)) as $newest
+            | [.[] | select(.file | test("^test/[A-Za-z0-9_/]+_test\\.rb$")) | select(.seconds | type == "number")]
+            | group_by(.file)
+            | map(select(any(.run == $newest)) | select(length >= $min)
+                  | {file: .[0].file, median: ([.[].seconds] | median), times: (sort_by(.run | tonumber) | reverse | map({run, seconds}))})
+            | map(select(.median > $slow))
+            | sort_by(-.median)
+          ' > "$RUNNER_TEMP/slow.json"
+          {
+            echo "### Test files with a median over ${SLOW_SECONDS}s"
+            echo
+            jq -r 'if length == 0 then "None" else (.[] | "- `\(.file)`: \(.median)s") end' "$RUNNER_TEMP/slow.json"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open an issue for each
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/labels/$LABEL" --silent 2>/dev/null ||
+            gh api -X POST "repos/$GITHUB_REPOSITORY/labels" -f name="$LABEL" -f color=fbca04 \
+              -f description='A test file that has got slow' --silent
+          open=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&labels=$LABEL&per_page=100" --jq '[.[] | select(.pull_request == null) | .title]')
+          jq -c '.[]' "$RUNNER_TEMP/slow.json" | while read -r slow; do
+            file=$(jq -r .file <<< "$slow")
+            title="$TITLE_PREFIX$file"
+            if jq -e --arg title "$title" 'index($title)' <<< "$open" > /dev/null; then
+              echo "$file already has an open issue"
+              continue
+            fi
+            jq -r --arg slow "$SLOW_SECONDS" --arg url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs" '
+              "`\(.file)` took a median of \(.median) seconds in the last \(.times | length) successful Ruby runs on master that ran it, over the \($slow) seconds AGENTS.md allows a test file (Tests: Writing tests, split a file \"past several hundred lines or about a minute'\''s run\").",
+              "",
+              "| Run | Seconds |",
+              "|---|---:|",
+              (.times[] | "| [\(.run)](\($url)/\(.run)) | \(.seconds) |"),
+              "",
+              "Split it into files of one subject each, as AGENTS.md'\''s Tests section says (a folder per area, a class named for its area and subject, helpers shared through `test/helpers`), and make its slow tests faster: for example, by calling the models directly or using Rack where no person is on the other end of the request, rather than the browser (Choosing Rack or the browser), and by setting up only what each test needs.",
+              "",
+              "Don'\''t weaken any test to do it (Tests that can fail): every test must still check what it checked, and the tests that are moved must still cover the same routes and claims. Run the new files to see they pass, and say how long each takes."
+            ' <<< "$slow" > "$RUNNER_TEMP/body.md"
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues" -f title="$title" -F body=@"$RUNNER_TEMP/body.md" \
+              -f "labels[]=$LABEL" --jq '"Opened #\(.number) for " + .title'
+          done
