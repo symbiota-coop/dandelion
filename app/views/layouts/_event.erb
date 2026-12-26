@@ -4,6 +4,8 @@
   <link rel="canonical" href="<%= @event.url %>">
 <% end %>
 <% if @event.persisted? && @event.errors.empty? && !@event.evergreen? %>
+  <%# Blank parts are dropped, as a location like ", Quarteira, Portugal" would give the place no name %>
+  <% location_parts = @event.location.split(',').map(&:strip).compact_blank %>
   <script type="application/ld+json">
     <%==
     ERB::Util.json_escape(JSON.pretty_generate({
@@ -17,10 +19,10 @@
       location: (unless @event.online?
                      {
                        "@type": 'Place',
-                       name: @event.location.split(', ').first,
+                       name: location_parts.first || @event.location,
                        address: {
                            "@type": "PostalAddress",
-                           name: @event.location.split(', ')[1..-1].join(', ')
+                           name: location_parts.drop(1).join(', ')
                           }
                      }
                  end),
@@ -31,7 +33,7 @@
       organizer: ({
         "@type": 'Organization',
         name: @event.organisation.name,
-        url: @event.organisation.website
+        url: @event.organisation.website || @event.organisation.url
       } if @event.organisation),
       offers: (@event.ticket_types.map { |ticket_type|
         {
