@@ -42,40 +42,70 @@
             }
 
             $(element).tooltip('show')
+            setTimeout(function () { $(element).tooltip('hide') }, 1000)
           }
 
-          function showSavedTooltipAndSubmit(element) {
-            // The server refuses it, saying why by the field, so don't say it's saved
-            if (!element.checkValidity()) {
-              $(element.form).submit()
-              return
+          function savingTicketholder($ticket) {
+            return $ticket.find('form').filter(function () { return $(this).data('saving') }).length > 0
+          }
+
+          // A field's form saves it at once, and says so only when the server has it and is saving nothing else of the
+          // ticket's, so someone who leaves on seeing that leaves nothing unsaved. The forms are no-trigger, as
+          // pagelets.js would drop an edit made while the last was saving
+          $(document).on('submit', '.ticket form', function () {
+            const $form = $(this)
+            const $ticket = $form.closest('.ticket')
+            const pagelet = $form.closest('[data-pagelet-url]')
+            const field = $form.find('input:not([type=hidden])')[0]
+            const value = field.value
+
+            // Clicking the button straight after an edit submits twice, on the change and on the click: the second is
+            // for the first to save, unless the field has been edited again since
+            if ($form.data('saving')) {
+              $form.data('submittedAgain', true)
+              return false
             }
 
-            showSavedTooltip(element)
-            $(element).data('saving', true)
+            $form.data('saving', true)
+            pagelet.removeData('saved')
 
-            setTimeout(function() {
-              $(element).tooltip('hide')
-              $(element).removeData('saving')
-              $(element.form).submit()
-            }, 500)
-          }
+            $.post($form.attr('action'), $form.serialize()).done(function () {
+              field.defaultValue = value
+              $(field).removeClass('is-invalid')
+              $form.find('.pagelet-form-error').remove()
+              if (field.value !== value) return
+
+              pagelet.data('saved', true)
+              // Shows it as the server saved it (an email in lower case), unless it's been edited by then
+              $.get(pagelet.attr('data-pagelet-url'), function (html) {
+                if (field.value === value && !$form.data('saving')) pagelet.html(html)
+              })
+            }).fail(function (xhr) {
+              showFormError($form, (xhr.status === 422 && xhr.responseText) || <%== t('.not_saved').to_json %>)
+            }).always(function () {
+              const editedAgain = $form.data('submittedAgain') && field.value !== value
+              $form.removeData('saving submittedAgain')
+              if (editedAgain) {
+                $form.submit()
+              } else if (!savingTicketholder($ticket)) {
+                $ticket.find('[data-pagelet-url]').filter(function () { return $(this).data('saved') }).each(function () {
+                  $(this).removeData('saved')
+                  showSavedTooltip(this)
+                })
+              }
+            })
+
+            return false
+          })
 
           // The fields save themselves when they change, which clicking the button sets off, so it saves only what that
           // hasn't: saving an email again would tell the organisers of it again
           function saveTicketholder(button) {
-            const unsaved = $(button).closest('.ticket').find('input:not([type=hidden])').filter(function () {
-              return this.value !== this.defaultValue
+            const $ticket = $(button).closest('.ticket')
+            $ticket.find('input:not([type=hidden])').each(function () {
+              if (this.value !== this.defaultValue) $(this.form).submit()
             })
-
-            unsaved.each(function () {
-              if (!$(this).data('saving')) showSavedTooltipAndSubmit(this)
-            })
-
-            if (!unsaved.length) {
-              showSavedTooltip(button)
-              setTimeout(function () { $(button).tooltip('hide') }, 1000)
-            }
+            if (!savingTicketholder($ticket)) showSavedTooltip(button)
           }
         </script>
         <p class="mb-3">
