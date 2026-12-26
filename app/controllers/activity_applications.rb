@@ -12,32 +12,56 @@ Dandelion::App.controller do
     @activity = activity_from_params
     locked_activity_admins_only!
 
-    if (account = Account.find_by(email: params[:account][:email].downcase.strip))
-      @account = account
-      unless save_or_update_account_from_email_form(@account, params[:account])
-        flash.now[:error] = t('controllers.activity_applications.problem_saving')
-        halt 400, erb(:'activity_applications/apply')
-      end
+    account_params = params[:account].is_a?(Hash) ? params[:account] : {}
+    if current_account
+      # Signed in, the application is their own, whatever email a forged form gives, and applying doesn't change theirs
+      @account = current_account
+      saved = save_or_update_account_from_email_form(@account, account_params.except('email'))
     else
-      @account = Account.new(mass_assigning(params[:account], Account))
-      unless @account.save
-        flash.now[:error] = t('controllers.activity_applications.problem_saving')
-        halt 400, erb(:'activity_applications/apply')
+      validate_recaptcha
+
+      redirect back unless account_params[:email].is_a?(String)
+      if (@account = Account.find_by(email: account_params[:email].downcase.strip))
+        # Anyone can give someone else's email, so this may not be the account's own doing
+        submitted_signed_out = true
+        saved = true
+      else
+        @account = Account.new(mass_assigning(account_params, Account))
+        saved = @account.save
       end
+    end
+    unless saved
+      flash.now[:error] = t('controllers.activity_applications.problem_saving')
+      halt 400, erb(:'activity_applications/apply')
     end
 
     if @activity.activityships.find_by(account: @account)
       flash[:notice] = t('controllers.activity_applications.already_part')
       redirect back
-    else
-      @activity_application = @activity.activity_applications.build(account: @account, via: params[:via], status: 'Pending', answers: question_answer_pairs(params))
-      if @activity_application.save
-        redirect "#{@activity.path}/apply?applied=true"
-      else
+    end
+
+    @activity_application = @activity.activity_applications.build(
+      account: @account,
+      via: params[:via],
+      status: 'Pending',
+      answers: question_answer_pairs(params),
+      location: (account_params[:location] unless @activity.hide_location),
+      gender: (account_params[:gender] unless @activity.hide_gender),
+      submitted_signed_out: submitted_signed_out
+    )
+    # Each application emails the admins, so signed out, an address can have one waiting at a time
+    RecordLock.hold(@account) do
+      if submitted_signed_out && @activity.activity_applications.pending.find_by(account: @account)
+        flash[:notice] = t('controllers.activity_applications.already_applied')
+        redirect back
+      end
+
+      unless @activity_application.save
         flash.now[:error] = t('controllers.activity_applications.problem_saving')
         halt 400, erb(:'activity_applications/apply')
       end
     end
+    redirect "#{@activity.path}/apply?applied=true"
   end
 
   get '/o/:organisation_slug/a/:slug/applications' do
@@ -50,17 +74,18 @@ Dandelion::App.controller do
     @activity_applications = @activity_applications.and(:word_count.gte => params[:min_word_count]) if params[:min_word_count]
     @activity_applications = @activity_applications.and(:word_count.lte => params[:max_word_count]) if params[:max_word_count]
     @activity_applications = @activity_applications.and(:account_id.in => @activity.applicants.and(has_image: true).pluck(:id)) if params[:photo]
-    @activity_applications = @activity_applications.and(:account_id.in => @activity.applicants.and(:location.ne => nil).pluck(:id)) if params[:location]
+    @activity_applications = @activity_applications.with_location_shown_to(current_account) if params[:location]
     @gender = params[:gender] || 'All'
     @activity_applications = case @gender
                              when 'All'
                                @activity_applications
                              when 'Man'
-                               @activity_applications.and(:account_id.in => @activity.applicants.and(:gender.in => ['Man', 'Cis Man']).pluck(:id))
+                               @activity_applications.with_gender_shown_to(current_account, ['Man', 'Cis Man'])
                              when 'Woman'
-                               @activity_applications.and(:account_id.in => @activity.applicants.and(:gender.in => ['Woman', 'Cis Woman']).pluck(:id))
+                               @activity_applications.with_gender_shown_to(current_account, ['Woman', 'Cis Woman'])
                              else
-                               @activity_applications.and(:account_id.in => @activity.applicants.and(:gender.nin => ['Man', 'Woman', 'Cis Man', 'Cis Woman']).pluck(:id))
+                               # Those with no gender the admin can see included, so a hidden one isn't given away by its absence
+                               @activity_applications.without_gender_shown_to(current_account, ['Man', 'Woman', 'Cis Man', 'Cis Woman'])
                              end
     @status = params[:status] || 'Pending'
     @activity_applications = @activity_applications.and(status: @status) unless @status == 'All'
@@ -69,7 +94,7 @@ Dandelion::App.controller do
     @activity_applications = @activity_applications.and(:created_at.lt => @to + 1) if @to
     @order = params[:order] || 'created_at'
     @activity_applications = @activity_applications.order("#{@order} desc")
-    @points = @activity_applications.and(:account_id.in => @activity.applicants.and(:coordinates.ne => nil).pluck(:id))
+    @points = @activity_applications.and(:account_id.in => @activity.applicants.and(:coordinates.ne => nil).location_shown_to(current_account).pluck(:id))
     erb :'activity_applications/activity_applications'
   end
 
