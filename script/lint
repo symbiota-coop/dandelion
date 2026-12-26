@@ -11,6 +11,7 @@
 # test/lint_test.rb runs on any change, as its checks read nearly every file. A built file (bootstrap5.css,
 # ckeditor.js, the jQuery UI builds) given without its source fails, as it was edited by hand.
 # Exits non-zero if any linter fails.
+require 'bundler'
 require 'fileutils'
 require 'open3'
 require 'tmpdir'
@@ -176,6 +177,13 @@ staged_tree = lambda do
     File.symlink(File.expand_path('node_modules'), File.join(dir, 'node_modules')) if File.exist?('node_modules')
   end
 end
+# The copy has no .bundle/config either, so where that sets a path for the gems (setup-ruby's vendor/bundle), it's given
+# in full, as a relative one would be looked for in the copy
+staged_env = lambda do |env|
+  git_dir = Open3.capture2('git', 'rev-parse', '--absolute-git-dir').first.strip
+  gems = Bundler.settings[:path]
+  env.merge('GIT_DIR' => git_dir, **(gems ? { 'BUNDLE_PATH' => File.expand_path(gems) } : {}))
+end
 jobs = LINTERS.flat_map do |linter|
   next [] if only && linter[:name].downcase != only.downcase
   next [] if linter[:whole] && ENV['LINT_TEST']
@@ -196,8 +204,7 @@ jobs = LINTERS.flat_map do |linter|
 
   env = linter[:env] || {}
   if linter[:whole] && mode == '--staged'
-    git_dir = Open3.capture2('git', 'rev-parse', '--absolute-git-dir').first.strip
-    [{ name: linter[:name], command: linter[:command], env: env.merge('GIT_DIR' => git_dir), chdir: staged_tree.call }]
+    [{ name: linter[:name], command: linter[:command], env: staged_env.call(env), chdir: staged_tree.call }]
   elsif linter[:whole]
     [{ name: linter[:name], command: linter[:command], env: env }]
   elsif all && linter[:shards]
