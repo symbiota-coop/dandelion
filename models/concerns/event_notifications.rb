@@ -166,6 +166,7 @@ module EventNotifications
 
   def send_waitlist_tickets_available
     return unless organisation
+    return if locked?
     return unless tickets_available?
     return if waitships.empty?
 
@@ -180,6 +181,7 @@ module EventNotifications
 
   def send_ticket_type_waitlist_tickets_available(ticket_type_id)
     return unless organisation
+    return if locked?
     return unless allow_ticket_type_waitlists?
 
     ticket_type = ticket_types.find(ticket_type_id)

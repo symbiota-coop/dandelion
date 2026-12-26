@@ -3629,6 +3629,12 @@ mongoid:
         fr: Masquer de la barre latérale
         pt-PT: Ocultar da barra lateral
         sv: Dölj från sidofältet
+      welcome_on_page:
+        de: Willkommensnachricht auf der Seite
+        es: Mensaje de bienvenida en la página
+        fr: Message de bienvenue sur la page
+        pt-PT: Mensagem de boas-vindas na página
+        sv: Välkomstmeddelande på sidan
       added_without_applying:
         de: Ohne Bewerbung hinzugefügt
         es: Añadido sin solicitud

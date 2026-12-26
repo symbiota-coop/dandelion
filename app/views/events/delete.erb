@@ -2,7 +2,7 @@
 
 <% if can_delete_event?(@event) %>
 
-  <% if @event.orders.exists? %>
+  <% if @event.orders.exists? && event_emailer? %>
     <div class="alert alert-warning">
       <p class="mb-0">
         <%= t('.contact_html', path: "/pmails/new?event_id=#{@event.id}") %>

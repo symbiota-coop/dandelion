@@ -582,6 +582,20 @@ models:
       fr: Tous les membres du rassemblement
       pt-PT: Todos os participantes no encontro
       sv: Alla i sammankomsten
+    added_subject:
+      en: "You've been added to a gathering on Dandelion"
+      de: "Sie wurden zu einer Zusammenkunft auf Dandelion hinzugefügt"
+      es: "Te han añadido a un encuentro en Dandelion"
+      fr: "Vous avez été ajouté à un rassemblement sur Dandelion"
+      pt-PT: "Foi adicionado a um encontro no Dandelion"
+      sv: "Du har lagts till i en sammankomst på Dandelion"
+    joined_subject:
+      en: "You've joined a gathering on Dandelion"
+      de: "Sie sind einer Zusammenkunft auf Dandelion beigetreten"
+      es: "Te has unido a un encuentro en Dandelion"
+      fr: "Vous avez rejoint un rassemblement sur Dandelion"
+      pt-PT: "Aderiu a um encontro no Dandelion"
+      sv: "Du har gått med i en sammankomst på Dandelion"
     welcome_subject:
       en: You're now a member of %{gathering_name}
       de: Sie sind jetzt Mitglied von %{gathering_name}

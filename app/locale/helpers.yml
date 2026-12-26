@@ -174,6 +174,13 @@ helpers:
       pt-PT: "(%{amount} processados através do Dandelion)"
       sv: "(%{amount} hanterades via Dandelion)"
   access_control:
+    event_awaiting_approval:
+      en: "This event is waiting to be approved. You can create tickets for people and email them once the organisation has published it."
+      de: "Diese Veranstaltung wartet auf Freigabe. Sie können Tickets für andere erstellen und ihnen E-Mails senden, sobald die Organisation sie veröffentlicht hat."
+      es: "Este evento está pendiente de aprobación. Podrás crear entradas para otras personas y enviarles correos cuando la organización lo haya publicado."
+      fr: "Cet événement est en attente d'approbation. Vous pourrez créer des billets pour d'autres personnes et leur envoyer des e-mails une fois que l'organisation l'aura publié."
+      pt-PT: "Este evento aguarda aprovação. Poderá criar bilhetes para outras pessoas e enviar-lhes emails quando a organização o tiver publicado."
+      sv: "Det här evenemanget väntar på att godkännas. Du kan skapa biljetter åt andra och mejla dem när organisationen har publicerat det."
     no_access:
       en: You don't have access to that page
       de: Sie haben keinen Zugriff auf diese Seite
@@ -304,6 +311,13 @@ helpers:
         pt-PT: Lua minguante
         sv: Avtagande skära
   events_helper:
+    tickets_withheld:
+      en: "%{email} has been sent several tickets in the last hour, so we didn't email this one. You can resend it from the Tickets page later."
+      de: "An %{email} wurden in der letzten Stunde mehrere Tickets gesendet, deshalb haben wir dieses nicht per E-Mail verschickt. Sie können es später auf der Ticket-Seite erneut senden."
+      es: "Se han enviado varias entradas a %{email} en la última hora, así que no hemos enviado esta por correo. Puedes reenviarla más tarde desde la página Entradas."
+      fr: "Plusieurs billets ont été envoyés à %{email} au cours de la dernière heure, nous n'avons donc pas envoyé celui-ci par e-mail. Vous pourrez le renvoyer plus tard depuis la page Billets."
+      pt-PT: "Foram enviados vários bilhetes para %{email} na última hora, por isso não enviámos este por email. Pode reenviá-lo mais tarde na página Bilhetes."
+      sv: "%{email} har fått flera biljetter den senaste timmen, så vi mejlade inte den här. Du kan skicka den igen senare från biljettsidan."
     columns:
       activity:
         en: Activity

@@ -86,5 +86,15 @@ module EventAccessControl
     def lock_admin?(event, account, event_admin: nil, event_revenue_admin: nil)
       event && event.organisation.allow_event_submissions? ? (event_revenue_admin || (event_revenue_admin.nil? && revenue_admin?(event, account))) : (event_admin || (event_admin.nil? && admin?(event, account)))
     end
+
+    # Who may have the event email people: give them tickets, resend those and mail them. Its admins, but while it's
+    # locked only those who could unlock it, so someone who submitted an event for review can't use the organisation's
+    # name to email people before it's approved
+    def emailer?(event, account, event_admin: nil, event_lock_admin: nil)
+      return false unless account && event && (event_admin || (event_admin.nil? && admin?(event, account)))
+      return true unless event.locked?
+
+      event.organisation ? !!(event_lock_admin || (event_lock_admin.nil? && lock_admin?(event, account))) : account.admin?
+    end
   end
 end

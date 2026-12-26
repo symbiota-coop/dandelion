@@ -83,6 +83,8 @@ For per-link click tracking (including desktop/mobile/tablet), configure a Mailg
 
 In your organisation settings, enable **Allow anyone to submit events for review** so that any signed-in user can propose a new event under your organisation. Those events are not public until an organisation admin or event manager publishes them; organisation admins receive an email when someone submits an event. <!-- claim: community-event-submissions -->
 
+Until then, whoever submitted the event can edit it and book a ticket for themselves, but can't create tickets for other people or email anyone from it. <!-- claim: submitted-events-email-no-one --> Organisation admins and event managers can do both. <!-- claim: approvers-can-email-from-submitted-events -->
+
 ## iCal sync
 
 Paste one or more iCal URLs on the **iCal sync** page (organisation dropdown → iCal sync), one per line. <!-- claim: ical-multiple-urls --> Supported hosts: Luma (`api.luma.com`, `api2.luma.com`), Google Calendar, Outlook, and iCloud. <!-- claim: ical-supported-hosts --> Dandelion will import upcoming events for that organisation when you save, and then keep them in sync automatically. <!-- claim: ical-import-and-sync -->

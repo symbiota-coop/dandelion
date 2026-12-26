@@ -257,6 +257,7 @@ class OrderBuilder
   def call
     restriction = @event.booking_restriction(@signed_in_account)
     raise NotAllowed.new(restriction) if restriction
+    raise NotAllowed.new(:locked) if @event.locked? && !may_book_locked_event?
 
     check_choices
     check_email unless @confirmed_email
@@ -303,6 +304,13 @@ class OrderBuilder
   end
 
   private
+
+  # An admin of a locked event can try out its booking for themselves, but only those who could unlock it can book for
+  # others, whom it would email the tickets (Event.emailer?)
+  def may_book_locked_event?
+    own_email = @signed_in_account&.email_confirmed? && @signed_in_account.email.casecmp?(@buyer[:email].to_s.strip)
+    own_email || Event.emailer?(@event, @signed_in_account)
+  end
 
   # What the checkout form asks the buyer to choose, before anything is made
   def check_choices

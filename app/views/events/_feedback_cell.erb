@@ -8,7 +8,7 @@
         <%= event_feedback.id %>
       <% end %>
     </a>
-  <% elsif event.started? %>
+  <% elsif event.started? && (!event.locked? || event_emailer?(event)) %>
     <% if account.unsubscribed || account.unsubscribed_feedback %>
       <span class="text-body-secondary"><%= t('.unsubscribed') %></span>
     <% else %>

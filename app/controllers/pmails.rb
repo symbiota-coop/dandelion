@@ -1,6 +1,7 @@
 Dandelion::App.controller do
   before do
     @owner = owner_admins_only!
+    event_emailers_only! if @owner.is_a?(Event)
     @_organisation = @owner.is_a?(Organisation) ? @owner : @owner.organisation
     @pmails = case @owner
               when Organisation then @owner.pmails

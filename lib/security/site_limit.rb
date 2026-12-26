@@ -1,5 +1,5 @@
-# Caps how often requests that cost us money or work can be made, by everyone at once: an AI call, or seconds of a web
-# process. One cap for everyone, not one per account or IP: accounts are easy to make, and an attacker's requests come
+# Caps how often requests that cost us money or work can be made, by everyone at once: an AI call, seconds of a web
+# process, or an email in someone's own words to a stranger. One cap for everyone, not one per account or IP: accounts are easy to make, and an attacker's requests come
 # through residential proxies from many IPs, but however they're spread, the cap bounds the cost. Someone who uses one up
 # holds everyone else back until its window's over, so the first request past it emails the admins, who can raise it
 # if it's real use. Counts are kept in Rack::Attack's cache (Redis), in fixed windows; if Redis is down, nothing is
@@ -9,7 +9,10 @@ module SiteLimit
     # An OpenRouter transcription each
     voice_note: { limit: 60, period: 1.hour, what: 'voice notes were transcribed' },
     # Splitting a Stripe CSV can take seconds of a web process
-    stripe_row_splitter: { limit: 20, period: 10.minutes, what: 'Stripe CSVs were split' }
+    stripe_row_splitter: { limit: 20, period: 10.minutes, what: 'Stripe CSVs were split' },
+    # Tickets events' admins create for people who've never signed in, whose emails carry the admin's own words. The
+    # busiest hour in the two years to December 2026 had 23
+    tickets_to_newcomers: { limit: 100, period: 1.hour, what: "tickets were created by events' admins for people who've never signed in" }
   }.freeze
 
   # Counts one more, and says whether that's still within the limit. The first one past it emails the admins

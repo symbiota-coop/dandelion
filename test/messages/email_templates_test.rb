@@ -493,7 +493,15 @@ class MessagesEmailTemplatesTest < ActiveSupport::TestCase
 
   email 'gathering welcome', source: 'models/membership.rb' do
     member = gathering_member
+    member.set(email_confirmed: true)
     sent { @gathering.memberships.find_by(account: member).send_email_without_delay }
+  end
+
+  email 'added to gathering', renders: %i[added_to_gathering _greeting] do
+    create_gathering
+    membership = @gathering.memberships.create!(account: attendee, added_by: @account)
+    # Sent once in each language: more often than RecipientLimit lets one address be told
+    RecipientLimit.stub(:allow?, true) { sent { membership.send_email_without_delay } }
   end
 
   email 'comment', renders: %i[comment], unsubscribe: true do

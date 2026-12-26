@@ -629,6 +629,13 @@ controllers:
       pt-PT: Cancelou a subscrição da discussão
       sv: Du har avprenumererat från diskussionen
   events_admin:
+    too_many_tickets_to_newcomers:
+      en: "Lots of tickets have been created for people new to Dandelion in the last hour, so we've paused them for now. Please try again in an hour, or ask people to book for themselves."
+      de: "In der letzten Stunde wurden sehr viele Tickets für Personen erstellt, die neu bei Dandelion sind, deshalb haben wir dies vorübergehend angehalten. Bitte versuchen Sie es in einer Stunde erneut oder bitten Sie die Personen, selbst zu buchen."
+      es: "En la última hora se han creado muchas entradas para personas nuevas en Dandelion, así que las hemos pausado por ahora. Inténtalo de nuevo dentro de una hora o pide a las personas que reserven ellas mismas."
+      fr: "De nombreux billets ont été créés au cours de la dernière heure pour des personnes nouvelles sur Dandelion, nous les avons donc suspendus pour l'instant. Veuillez réessayer dans une heure, ou demander aux personnes de réserver elles-mêmes."
+      pt-PT: "Na última hora foram criados muitos bilhetes para pessoas novas no Dandelion, por isso suspendemo-los por agora. Tente novamente daqui a uma hora ou peça às pessoas que reservem elas próprias."
+      sv: "Många biljetter har skapats åt personer som är nya på Dandelion den senaste timmen, så vi har pausat dem tills vidare. Försök igen om en timme, eller be personerna att boka själva."
     saved:
       en: The event was saved.
       de: Die Veranstaltung wurde gespeichert.

@@ -156,6 +156,18 @@ class Gathering
     I18n.t('models.gathering.welcome_email_default')
   end
 
+  # Whether its admins have changed the welcome email from the default, in whichever language they made it in
+  def custom_welcome_email?
+    welcome_email.present? && Translation::LOCALES.keys.none? { |locale| I18n.t('models.gathering.welcome_email_default', locale: locale) == welcome_email }
+  end
+
+  # The welcome email's text for its page, signed in, so without the sign in link: HTML for rich_text to sanitise
+  def welcome_message_for(account)
+    welcome_email.gsub('%recipient.firstname%') { ERB::Util.html_escape(account.greeting_name) }
+                 .gsub('[sign_in_details]', '')
+                 .gsub('[gathering_name]') { ERB::Util.html_escape(name) }
+  end
+
   # Filled in after rich_text: sign_in_details is Dandelion's own %recipient.token% link. It goes first so a name
   # can't add one
   def welcome_email_html(sign_in_details)

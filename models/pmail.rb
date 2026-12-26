@@ -74,6 +74,8 @@ class Pmail
   def recipients_admin?(account)
     if organisation_wide_recipients? || !mailable
       Organisation.admin?(organisation, account)
+    elsif mailable.is_a?(Event)
+      Event.emailer?(mailable, account)
     else
       mailable.class.admin?(mailable, account)
     end

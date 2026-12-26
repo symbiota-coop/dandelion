@@ -120,7 +120,8 @@ Dandelion::App.controller do
     @ticket.email = params[:email]
     halt 422, @ticket.errors.full_messages.to_sentence unless @ticket.save
     @ticket.send_email_update_notification unless params[:success].to_i == 1
-    @ticket.send_ticket if @event.send_ticketholder_confirmation && @ticket.email.present? && @ticket.email != previous_email && @ticket.email != @order.account&.email
+    # While the event's locked, it emails no one but at the request of those who could unlock it (Event.emailer?)
+    @ticket.send_ticket if (!@event.locked? || event_emailer?) && @event.send_ticketholder_confirmation && @ticket.email.present? && @ticket.email != previous_email && @ticket.email != @order.account&.email
     200
   end
 

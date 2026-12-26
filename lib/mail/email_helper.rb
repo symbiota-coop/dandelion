@@ -52,6 +52,12 @@ module EmailHelper
     untrusted(ERB::Util.html_escape(text)).html_safe
   end
 
+  # As h, for a name in an email to someone who may never have heard of its sender: cut short, and with a zero-width
+  # non-joiner after each dot, slash, colon and @, so email apps don't turn a web address in it into a link
+  def self.h_without_links(text)
+    h(text.to_s.truncate(80).gsub(%r{[./:@](?=\S)}) { |m| "#{m}\u200C" })
+  end
+
   # A %recipient.x% value, e.g. a name: zero-width non-joiners on both sides of every % so it can neither open nor
   # close a variable with the text or values around it ('% recipient.token%' gives a firstname of '%' and a lastname
   # of 'recipient.token%'). Tokens, ids and Dandelion's own strings have no % so are unchanged.

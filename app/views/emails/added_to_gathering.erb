@@ -1,0 +1,20 @@
+<div class="main">
+  <%== EmailHelper.render(:_greeting) %>
+  <p>
+    <% if added_by %>
+      <%= t('.added_html', name: EmailHelper.h_without_links(added_by.name), gathering: EmailHelper.h_without_links(gathering.name)) %>
+    <% else %>
+      <%= t('.joined_html', gathering: EmailHelper.h_without_links(gathering.name)) %>
+    <% end %>
+  </p>
+  <p>
+    <% if account.has_signed_in? %>
+      <%= t('.view_html', url: "#{ENV['BASE_URI']}/g/#{gathering.slug}?link_token=%recipient.token%") %>
+    <% else %>
+      <%= t('.set_up_html', url: "#{ENV['BASE_URI']}/accounts/edit?link_token=%recipient.token%&slug=#{gathering.slug}") %>
+    <% end %>
+  </p>
+  <p>
+    <%= t('.not_expected') %>
+  </p>
+</div>

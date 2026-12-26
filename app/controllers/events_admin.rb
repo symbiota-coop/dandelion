@@ -153,7 +153,7 @@ Dandelion::App.controller do
 
   post '/e/:slug/create_ticket' do
     @event = event_from_params
-    event_admins_only!
+    event_emailers_only!
 
     account_hash = { name: params[:ticket][:name], email: params[:ticket][:email] }
     @account = if account_hash[:email] && (account = Account.find_by(email: account_hash[:email].downcase.strip))
@@ -162,11 +162,17 @@ Dandelion::App.controller do
                  Account.new(mass_assigning(account_hash, Account))
                end
 
+    # The ticket's email carries the organiser's words, so how many go to people who've never used Dandelion is capped
+    unless @account.has_signed_in? || SiteLimit.allow?(:tickets_to_newcomers)
+      flash[:error] = t('controllers.events_admin.too_many_tickets_to_newcomers')
+      redirect "#{@event.path}/tickets"
+    end
+
     successful_update_or_save = save_or_update_account_from_email_form(@account, account_hash)
     if successful_update_or_save
       ticket = @account.tickets.create(event: @event, ticket_type: params[:ticket][:ticket_type_id], price: params[:ticket][:price], complimentary: true)
       if ticket.persisted?
-        ticket.send_ticket
+        send_ticket_within_limit(ticket)
       else
         flash[:error] = ticket.errors.full_messages.join('; ')
       end
@@ -273,7 +279,7 @@ Dandelion::App.controller do
   get '/e/:slug/pmails' do
     @event = event_from_params
     @_organisation = @event.organisation
-    event_admins_only!
+    event_emailers_only!
     @pmails = @event.pmails_as_mailable.includes(:account).order('created_at desc').paginate(page: params[:page])
     @scope = "event_id=#{@event.id}"
     erb :'pmails/pmails'
@@ -341,7 +347,7 @@ Dandelion::App.controller do
 
   post '/e/:slug/resend_feedback_email/:account_id' do
     @event = event_from_params
-    event_admins_only!
+    event_emailers_only!
     @event.send_feedback_requests(params[:account_id])
     flash[:notice] = t('controllers.events_admin.feedback_email_resent')
     redirect back
@@ -349,7 +355,7 @@ Dandelion::App.controller do
 
   post '/e/:slug/resend_all_feedback_emails' do
     @event = event_from_params
-    event_admins_only!
+    event_emailers_only!
     @event.send_feedback_requests(:all, true)
     flash[:notice] = t('controllers.events_admin.feedback_emails_sending')
     redirect back

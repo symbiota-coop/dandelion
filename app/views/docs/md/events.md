@@ -225,6 +225,8 @@ Attendees can cancel free orders, and free complimentary tickets you've added fr
 
 So no one can flood someone's inbox with tickets, each email address can be booked for up to 10 times an hour by anyone not signed in as it, across all events. <!-- claim: guest-bookings-limited-per-email --> Someone signed in to their own account, with its email confirmed, isn't limited. <!-- claim: own-bookings-not-limited --> If you're booking tickets for lots of people on one address, sign in as that account, or add them as complimentary tickets from the Tickets page.
 
+Tickets you create from the Tickets page are emailed to the same address up to 10 times an hour: past that they're still created, and you can resend them later. <!-- claim: created-tickets-emailed-limit --> Very occasionally, if a great many tickets are being created across Dandelion for people who've never signed in, you'll be asked to try again in an hour. <!-- claim: tickets-to-newcomers-capped -->
+
 ## Feedback
 
 Attendees receive an email with a request for feedback after the event ends. <!-- claim: feedback-request-after-event --> Set **Hours after the event to send the feedback request email** in the event's Emails tab (maximum: 720 hours, or 30 days). <!-- claim: feedback-request-max-30-days --> Leave blank to send when the event ends. <!-- claim: feedback-request-blank-at-end -->
