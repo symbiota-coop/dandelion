@@ -94,8 +94,9 @@ Dandelion::App.helpers do
     "#{organisation.path}/events#{"?#{query.to_query}" unless query.empty?}"
   end
 
+  # minimal: the card's tags link to the minimal listing from one (events/_tag_labels)
   def event_block_cache_key(event)
-    "#{event.path}?organisation_id=#{@organisation&.id}&current_account=#{current_account ? 1 : 0}"
+    "#{event.path}?organisation_id=#{@organisation&.id}&current_account=#{current_account ? 1 : 0}&minimal=#{params[:minimal] ? 1 : 0}"
   end
 
   def event_block_carousel_cache_key(event)

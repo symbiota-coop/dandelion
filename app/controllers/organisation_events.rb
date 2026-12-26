@@ -104,7 +104,11 @@ Dandelion::App.controller do
       @events = @events.future_and_current(1.month.ago)
       @events = filter_events_by_search_and_tags(@events)
       @events = @events.limit(500)
-      cp(key: "#{@organisation.path}/events.ics?ical_full=#{@organisation.ical_full ? 1 : 0}&#{request.query_string}") { build_events_ical(@events, @organisation.name, ical_full: @organisation.ical_full) }
+      # Every param the feed's events depend on, those of the filters above included: one left out would let a filtered
+      # feed be served as the whole one
+      filters = params_digest(:order, :near, :north, :south, :east, :west, :local_group_id, :activity_id, :carousel_ids, :online, :in_person,
+                              :members_events, :featured, :recordings, :featured_or_course, :q, :event_type, :event_tag_id)
+      cp(key: "#{@organisation.path}/events.ics?ical_full=#{@organisation.ical_full ? 1 : 0}&filters=#{filters}") { build_events_ical(@events, @organisation.name, ical_full: @organisation.ical_full) }
     end
   end
 
