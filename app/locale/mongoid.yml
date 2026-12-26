@@ -3154,6 +3154,12 @@ mongoid:
         fr: Genre
         pt-PT: Género
         sv: Kön
+      given_coordinates:
+        de: Angegebene Koordinaten
+        es: Coordenadas indicadas
+        fr: Coordonnées indiquées
+        pt-PT: Coordenadas indicadas
+        sv: Angivna koordinater
       submitted_signed_out:
         de: Abgemeldet eingereicht
         es: Enviado sin sesión iniciada

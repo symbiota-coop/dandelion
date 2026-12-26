@@ -408,7 +408,7 @@ Edit your event(s) and assign them to this new activity. Now, people will have t
 
 You'll be notified via email when people apply. <!-- claim: activity-application-emails-organisers -->
 
-An activity's applications show the location and gender each person gave on the application form. <!-- claim: activity-application-given-details --> Where they gave none, their account's are shown only if its privacy settings let you see them. <!-- claim: activity-application-account-privacy -->
+An activity's applications show the location and gender each person gave on the application form. <!-- claim: activity-application-given-details --> Where they gave none, their account's are shown only if its privacy settings let you see them. <!-- claim: activity-application-account-privacy --> Their map shows the area of the location each person gave, or if they gave none, of their account's location if it's public. <!-- claim: activity-application-map -->
 
 ## Event boosts
 
