@@ -112,6 +112,29 @@ module AccountFields
       self.and('$or' => [{ :location_privacy.in => ['Public', nil], :has_signed_in => true, :hidden => false }, { :id.in => [viewer&.id, *also].compact }])
     end
 
+    # Accounts whose privacy settings show viewer a privacyable field, chosen in the query, for lists: the same ones as
+    # viewable? allows one at a time
+    def field_shown_to(viewer, privacyable)
+      return none if viewer.nil? && sensitive?(privacyable)
+      return all if viewer&.admin?
+
+      level = :"#{privacyable}_privacy"
+      public_levels = ['Public']
+      public_levels << nil if default_privacy_level(privacyable) == 'Public'
+      shown = [{ level => { '$in' => public_levels } }]
+      if viewer
+        shown << { _id: viewer.id }
+        shown << { level => 'People I follow', _id: { '$in' => Follow.and(followee_id: viewer.id).pluck(:follower_id) } }
+      end
+      self.and('$or' => shown)
+    end
+
+    # Accounts with a location that viewer may see written out, as on their profile (accounts/_table), which shows none
+    # with a number in it, as it may be an address or postcode
+    def with_location_shown_to(viewer)
+      self.and(:location.ne => nil).and(location: { '$not' => /[0-9]/ }).field_shown_to(viewer, :location)
+    end
+
     # The English name is stored; each is shown in the page's language
     def genders
       [''] + GENDERS.map { |gender| [gender_name(gender), gender] }

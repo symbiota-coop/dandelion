@@ -139,14 +139,16 @@ class Activity
   def send_applications_csv(account)
     csv = CSV.generate do |csv|
       csv << %w[name firstname lastname email location gender application_date word_count status statused_by statused_at answers]
-      activity_applications.each do |activity_application|
+      applications = activity_applications.includes(:account, :statused_by).to_a
+      details = ActivityApplication.details_shown_to(account, applications)
+      applications.each do |activity_application|
         csv << [
           activity_application.account.name,
           activity_application.account.firstname,
           activity_application.account.lastname,
           activity_application.account.email,
-          activity_application.account.location,
-          activity_application.account.gender,
+          details[activity_application.id][:location],
+          details[activity_application.id][:gender],
           activity_application.created_at.to_fs(:db_local),
           activity_application.word_count,
           activity_application.status,

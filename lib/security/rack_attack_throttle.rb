@@ -29,15 +29,10 @@ Rack::Attack.blocklist(BLOCKED_IP_RANGE) do |request|
   BLOCKED_IP_PREFIXES.any? { |prefix| real_ip.call(request)&.start_with?(prefix) }
 end
 
+# Refuses only the request itself, never the IP afterwards: another site's page can make its visitors' browsers send
+# this header, so remembering the IP would lock out people who did nothing, and everyone who shares their address
 Rack::Attack.blocklist(INVALID_XHR_HEADER) do |request|
-  key = "invalid-xhr:#{real_ip.call(request)}"
-
-  if invalid_xhr_header.call(request)
-    Rack::Attack.cache.store.write(key, true, expires_in: 6.hours)
-    true
-  else
-    Rack::Attack.cache.store.read(key)
-  end
+  invalid_xhr_header.call(request)
 end
 
 Rack::Attack.blocklist(BLOCK_BOTS_USING_SEARCH) do |request|

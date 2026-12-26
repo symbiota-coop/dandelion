@@ -41,7 +41,11 @@ Dandelion::App.controller do
       @events = @events.future
       @events = @events.and(:id.in => Event.search(params[:q], @events).pluck(:id)) if params[:q]
       @events = @events.limit(500)
-      cp(key: "/events.ics?#{request.query_string}") { build_events_ical(@events, 'Dandelion') }
+      # Every param the feed's events depend on, those of the filters above included: one left out would let a filtered
+      # feed be served as the whole one
+      filters = params_digest(:order, :near, :north, :south, :east, :west, :event_tag_id, :organisation_id, :activity_id, :local_group_id,
+                              :online, :in_person, :home, :images, :q)
+      cp(key: "/events.ics?filters=#{filters}") { build_events_ical(@events, 'Dandelion') }
     end
   end
 

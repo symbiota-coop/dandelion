@@ -367,6 +367,8 @@ The attendee is emailed a confirmation when the refund succeeds. <!-- claim: ref
 
 GoCardless instalment payments should be refunded from the GoCardless dashboard (see [Allowing people to pay in instalments](#allowing-people-to-pay-in-instalments)).
 
+An unpaid order expires after an hour, which frees its places and gives back any credit or discount code it used. If the payment arrives later, the order is restored and the tickets are sent. <!-- claim: late-payment-restores-order --> But if its credit has since been spent, or its discount code used up or deleted, the payment is refunded instead, and the attendee and your organisation's admins are emailed to say why. <!-- claim: late-payment-refunded --> If the payment can't be refunded automatically (as with crypto, Open Collective and GoCardless instalments, or if the refund fails), the order is restored anyway, and the admins are emailed so they can decide whether to keep it. <!-- claim: late-payment-not-refundable -->
+
 Attendees cannot refund themselves. <!-- claim: attendees-cannot-refund --> They need to contact you, or [resell the ticket](#ticket-resales) if you have enabled resales.
 
 ## Ticket resales
@@ -407,6 +409,8 @@ Click your organisation dropdown and select 'Activities' then 'Create an activit
 Edit your event(s) and assign them to this new activity. Now, people will have to apply and be accepted to the activity before they can purchase tickets to the event(s). This is enforced when tickets are bought, not only on the event page. <!-- claim: application-gates-purchase -->
 
 You'll be notified via email when people apply. <!-- claim: activity-application-emails-organisers -->
+
+An activity's applications show the location and gender each person gave on the application form. <!-- claim: activity-application-given-details --> Where they gave none, their account's are shown only if its privacy settings let you see them. <!-- claim: activity-application-account-privacy -->
 
 ## Event boosts
 

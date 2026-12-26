@@ -686,12 +686,12 @@ lib:
       pt-PT: 'Proibido: os bots não podem utilizar as funcionalidades de pesquisa. Envie um email para %{email} se acredita que recebeu esta mensagem por engano.'
       sv: 'Förbjudet: Botar får inte använda sökfunktionerna. Mejla %{email} om du tror att du har fått det här meddelandet av misstag.'
     malicious_headers:
-      en: 'Forbidden: Malicious request headers detected. Your IP has been temporarily blocked. Please email %{email} if you believe you have received this message in error.'
-      de: 'Verboten: Schädliche Anfrage-Header erkannt. Ihre IP-Adresse wurde vorübergehend gesperrt. Bitte schreiben Sie an %{email}, wenn Sie glauben, diese Nachricht irrtümlich erhalten zu haben.'
-      es: "Prohibido: se han detectado cabeceras de petición maliciosas. Tu IP se ha bloqueado temporalmente. Escribe a %{email} si crees que has recibido este mensaje por error."
-      fr: "Accès interdit : des en-têtes de requête malveillants ont été détectés. Votre adresse IP a été temporairement bloquée. Écrivez à %{email} si vous pensez avoir reçu ce message par erreur."
-      pt-PT: 'Proibido: foram detetados cabeçalhos de pedido maliciosos. O seu IP foi bloqueado temporariamente. Envie um email para %{email} se acredita que recebeu esta mensagem por engano.'
-      sv: 'Förbjudet: Skadliga förfrågningshuvuden upptäcktes. Din IP-adress har blockerats tillfälligt. Mejla %{email} om du tror att du har fått det här meddelandet av misstag.'
+      en: 'Forbidden: Malicious request headers detected. Please email %{email} if you believe you have received this message in error.'
+      de: 'Verboten: Schädliche Anfrage-Header erkannt. Bitte schreiben Sie an %{email}, wenn Sie glauben, diese Nachricht irrtümlich erhalten zu haben.'
+      es: "Prohibido: se han detectado cabeceras de petición maliciosas. Escribe a %{email} si crees que has recibido este mensaje por error."
+      fr: "Accès interdit : des en-têtes de requête malveillants ont été détectés. Écrivez à %{email} si vous pensez avoir reçu ce message par erreur."
+      pt-PT: 'Proibido: foram detetados cabeçalhos de pedido maliciosos. Envie um email para %{email} se acredita que recebeu esta mensagem por engano.'
+      sv: 'Förbjudet: Skadliga förfrågningshuvuden upptäcktes. Mejla %{email} om du tror att du har fått det här meddelandet av misstag.'
   email_helper:
     private_youtube_video:
       en: link to private YouTube video

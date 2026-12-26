@@ -1,0 +1,30 @@
+<div class="main">
+  <%== EmailHelper.render(:_greeting) %>
+  <p>
+    <% if account %>
+      <%= t('.arrived_late_html', name: account.name, email: account.email, amount: amount, url: event.url, event: event.name) %>
+    <% else %>
+      <%= t('.arrived_late_no_account_html', amount: amount, url: event.url, event: event.name) %>
+    <% end %>
+  </p>
+  <% if taken.include?(:credit) %>
+    <p><%= t('.credit_taken') %></p>
+  <% end %>
+  <% if taken.include?(:discount_code) %>
+    <p><%= t('.discount_code_taken') %></p>
+  <% end %>
+  <% if refunded %>
+    <p><%= t('.refunded', provider: provider) %></p>
+  <% else %>
+    <% if error %>
+      <p><%= t('.refund_error', provider: provider) %></p>
+      <blockquote><%== Rinku.auto_link(h(error.message)) %></blockquote>
+    <% else %>
+      <p><%= t('.not_refundable') %></p>
+    <% end %>
+    <p><%= t('.restored_html', url: "#{event.url}/orders") %></p>
+    <% if error %>
+      <p><%= t('.check_provider', provider: provider) %></p>
+    <% end %>
+  <% end %>
+</div>

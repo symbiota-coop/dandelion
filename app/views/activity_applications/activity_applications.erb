@@ -88,7 +88,9 @@
       <th></th>
     </tr>
   </thead>
-  <% @activity_applications.each { |activity_application| account = activity_application.account %>
+  <% applications = @activity_applications.to_a
+     details = ActivityApplication.details_shown_to(current_account, applications) %>
+  <% applications.each { |activity_application| account = activity_application.account %>
   <tr>
     <td>
       <a href="<%= @activity.path %>/activity_applications/<%= activity_application.id %>">
@@ -103,10 +105,10 @@
       <%= account.email %>
     </td>
     <td>
-      <%= account.location %>
+      <%= details[activity_application.id][:location] %>
     </td>
     <td>
-      <%= Account.gender_name(account.gender) %>
+      <%= Account.gender_name(details[activity_application.id][:gender]) %>
     </td>
     <td>
       <a href="<%= @activity.path %>/activity_applications/<%= activity_application.id %>"><%= activity_application.created_at %></a>

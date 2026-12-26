@@ -12,12 +12,55 @@ class ActivityApplication
   field :statused_at, type: Time
   field :word_count, type: Integer
   field :via, type: String
+  # What the applicant gave on the application form, which the activity's admins see whatever their account's privacy
+  # settings, as they gave it to them. Nil if the form didn't ask or they left it blank
+  field :location, type: String
+  field :gender, type: String
+  # Whether someone not signed in made it with the email of an account that exists, so perhaps not the account's owner
+  field :submitted_signed_out, type: Boolean
 
+  def self.protected_attributes
+    %w[location gender submitted_signed_out]
+  end
 
   has_many :posts, as: :commentable, dependent: :destroy
   has_many :subscriptions, as: :commentable, dependent: :destroy
   has_many :comments, as: :commentable, dependent: :destroy
   has_many :comment_reactions, as: :commentable, dependent: :destroy
+
+  # The location and gender viewer may see for each of these applications, by application id: what the applicant gave on
+  # the form, or else the account's own if its privacy settings show it to viewer
+  def self.details_shown_to(viewer, applications)
+    accounts = Account.and(:id.in => applications.map(&:account_id))
+    location_ids = accounts.with_location_shown_to(viewer).pluck(:id).to_set
+    gender_ids = accounts.field_shown_to(viewer, :gender).pluck(:id).to_set
+    applications.to_h do |application|
+      [application.id, {
+        location: application.location || (application.account.location if location_ids.include?(application.account_id)),
+        gender: application.gender || (application.account.gender if gender_ids.include?(application.account_id))
+      }]
+    end
+  end
+
+  # The applications details_shown_to gives viewer a location for
+  def self.with_location_shown_to(viewer)
+    accounts = Account.and(:id.in => pluck(:account_id)).with_location_shown_to(viewer)
+    self.and('$or' => [{ :location.ne => nil }, { location: nil, :account_id.in => accounts.pluck(:id) }])
+  end
+
+  # The applications details_shown_to gives viewer one of these genders for, and the rest
+  def self.with_gender_shown_to(viewer, genders)
+    self.and('$or' => gender_shown_conditions(viewer, genders))
+  end
+
+  def self.without_gender_shown_to(viewer, genders)
+    self.and('$nor' => gender_shown_conditions(viewer, genders))
+  end
+
+  def self.gender_shown_conditions(viewer, genders)
+    accounts = Account.and(:id.in => pluck(:account_id), :gender.in => genders).field_shown_to(viewer, :gender)
+    [{ gender: { '$in' => genders } }, { gender: nil, account_id: { '$in' => accounts.pluck(:id) } }]
+  end
 
   def coordinates
     account.coordinates

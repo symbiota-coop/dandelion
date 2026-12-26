@@ -35,3 +35,10 @@ activity_applications:
       fr: Postuler
       pt-PT: Candidatar-se
       sv: Ansök
+    confirm_not_robot:
+      en: "Please confirm you are not a robot"
+      de: "Bitte bestätigen Sie, dass Sie kein Roboter sind"
+      es: "Confirma que no eres un robot"
+      fr: "Veuillez confirmer que vous n'êtes pas un robot"
+      pt-PT: "Confirme que não é um robô"
+      sv: "Bekräfta att du inte är en robot"

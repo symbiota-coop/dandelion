@@ -14,7 +14,8 @@
 # authorization server, so no server can vouch for someone else's DID.
 #
 # Every request goes through SsrfFilter, as the URLs come from documents anyone can
-# publish (DIDKit's own requests too: lib/patches/didkit_dns.rb).
+# publish (DIDKit's own requests too: lib/patches/didkit_dns.rb). The strategy limits how
+# long each of start and finish takes, and how often they run.
 module AtprotoOAuth
   class Error < StandardError
     attr_reader :code
@@ -30,6 +31,8 @@ module AtprotoOAuth
   HTTP = { scheme_whitelist: %w[https], max_redirects: 3, http_options: { open_timeout: 5, read_timeout: 5 } }.freeze
   # OAuth endpoints are never redirected to
   POST_HTTP = HTTP.merge(max_redirects: 0).freeze
+  # DID documents and OAuth metadata are a few KB
+  MAX_REPLY_BYTES = 100.kilobytes
   ENDPOINTS = %w[authorization_endpoint token_endpoint pushed_authorization_request_endpoint].freeze
   HANDLE = /\A([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]([a-z0-9-]{0,61}[a-z0-9])?\z/
   DID = /\Adid:(plc|web):[a-zA-Z0-9._:%-]{1,2000}\z/
@@ -110,6 +113,18 @@ module AtprotoOAuth
       issuer
     end
 
+    # A request whose reply is read (and unzipped) only up to MAX_REPLY_BYTES, so a huge one is never held in memory
+    def fetch(verb, url, options = HTTP)
+      SsrfFilter.public_send(verb, url, options) do |response|
+        body = ''.b
+        response.read_body do |chunk|
+          body << chunk
+          raise Error.new(:invalid_auth_server, "#{url} sent over #{MAX_REPLY_BYTES} bytes") if body.bytesize > MAX_REPLY_BYTES
+        end
+        response.body = body
+      end
+    end
+
     private
 
     def resolve_identifier(identifier)
@@ -149,14 +164,14 @@ module AtprotoOAuth
           client_assertion_type: 'urn:ietf:params:oauth:client-assertion-type:jwt-bearer',
           client_assertion: client_assertion(issuer)
         )
-        response = SsrfFilter.post(url, POST_HTTP.merge(
-                                          headers: {
-                                            'Content-Type' => 'application/x-www-form-urlencoded',
-                                            'Accept' => 'application/json',
-                                            'DPoP' => dpop_proof(dpop_key, 'POST', url, dpop_nonce)
-                                          },
-                                          body: URI.encode_www_form(params)
-                                        ))
+        response = fetch(:post, url, POST_HTTP.merge(
+                                       headers: {
+                                         'Content-Type' => 'application/x-www-form-urlencoded',
+                                         'Accept' => 'application/json',
+                                         'DPoP' => dpop_proof(dpop_key, 'POST', url, dpop_nonce)
+                                       },
+                                       body: URI.encode_www_form(params)
+                                     ))
         dpop_nonce = response['DPoP-Nonce'] if response['DPoP-Nonce'].present?
         body = parse_json(response.body)
         return [body, dpop_nonce] if response.is_a?(Net::HTTPSuccess)
@@ -196,7 +211,7 @@ module AtprotoOAuth
     end
 
     def get_json(url)
-      response = SsrfFilter.get(url, HTTP)
+      response = fetch(:get, url)
       raise Error.new(:invalid_auth_server, "#{url} returned #{response.code}") unless response.is_a?(Net::HTTPSuccess)
 
       parse_json(response.body)

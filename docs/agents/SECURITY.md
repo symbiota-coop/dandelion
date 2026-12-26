@@ -29,4 +29,5 @@ Uploads reach libvips (through Dragonfly, `lib/dragonfly_vips.rb`) only once `Im
 Don't rate limit by IP (`Dandelion/IpRateLimit`): serious attacks come through residential proxies, from a new IP each request. Nor by account, as accounts are easy to make.
 
 - A route that costs us money or work for each request (an AI call, seconds of a web process) gets a cap for everyone at once, which bounds what it can cost however the requests are spread (`SiteLimit.allow?(:kind)`, `lib/security/site_limit.rb`), whose first request past it emails the admins
+- `read_timeout` applies to each read, not the whole reply, so a route that fetches from a server people name also needs an overall deadline and a cap on the reply's size (as Bluesky sign-in has: `lib/auth/atproto_strategy.rb`, `AtprotoOAuth.fetch`)
 - One that emails someone is limited by the address on the receiving end (`RecipientLimit`), so a flood aimed at one person stops without holding back everyone

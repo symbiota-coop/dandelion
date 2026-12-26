@@ -1,0 +1,44 @@
+emails:
+  late_payment_refunded:
+    logo_alt:
+      en: "Dandelion"
+      de: "Dandelion"
+      es: "Dandelion"
+      fr: "Dandelion"
+      pt-PT: "Dandelion"
+      sv: "Dandelion"
+    arrived_late_html:
+      en: "Your payment of %{amount} for <a href=\"%{url}\">%{event}</a> arrived after your order had expired, so we couldn't confirm it."
+      de: "Ihre Zahlung von %{amount} für <a href=\"%{url}\">%{event}</a> ist eingegangen, nachdem Ihre Bestellung abgelaufen war, daher konnten wir sie nicht bestätigen."
+      es: "Tu pago de %{amount} para <a href=\"%{url}\">%{event}</a> llegó cuando tu pedido ya había caducado, por lo que no hemos podido confirmarlo."
+      fr: "Votre paiement de %{amount} pour <a href=\"%{url}\">%{event}</a> est arrivé après l'expiration de votre commande, nous n'avons donc pas pu la confirmer."
+      pt-PT: "O seu pagamento de %{amount} para <a href=\"%{url}\">%{event}</a> chegou depois de a sua encomenda ter expirado, pelo que não a pudemos confirmar."
+      sv: "Din betalning på %{amount} för <a href=\"%{url}\">%{event}</a> kom in efter att din beställning hade gått ut, så vi kunde inte bekräfta den."
+    credit_taken:
+      en: "The credit it used has since been spent on another order or is no longer available."
+      de: "Das dafür verwendete Guthaben wurde inzwischen für eine andere Bestellung ausgegeben oder ist nicht mehr verfügbar."
+      es: "El crédito que utilizaba se ha gastado desde entonces en otro pedido o ya no está disponible."
+      fr: "Le crédit utilisé a depuis été dépensé pour une autre commande ou n'est plus disponible."
+      pt-PT: "O crédito que utilizava foi entretanto gasto noutra encomenda ou já não está disponível."
+      sv: "Krediten som användes har sedan dess använts till en annan beställning eller är inte längre tillgänglig."
+    discount_code_taken:
+      en: "The discount code it used has since been used up or is no longer available."
+      de: "Der dafür verwendete Rabattcode wurde inzwischen aufgebraucht oder ist nicht mehr verfügbar."
+      es: "El código de descuento que utilizaba se ha agotado desde entonces o ya no está disponible."
+      fr: "Le code de réduction utilisé a depuis été épuisé ou n'est plus disponible."
+      pt-PT: "O código de desconto que utilizava foi entretanto esgotado ou já não está disponível."
+      sv: "Rabattkoden som användes har sedan dess förbrukats eller är inte längre tillgänglig."
+    refunded:
+      en: "We've refunded the payment via %{provider}. It can take a few days to appear on your statement. You're welcome to book again."
+      de: "Wir haben die Zahlung über %{provider} erstattet. Es kann einige Tage dauern, bis sie auf Ihrem Kontoauszug erscheint. Sie können gerne erneut buchen."
+      es: "Hemos reembolsado el pago mediante %{provider}. Puede tardar unos días en aparecer en tu extracto. Puedes volver a reservar cuando quieras."
+      fr: "Nous avons remboursé le paiement via %{provider}. Il peut falloir quelques jours pour qu'il apparaisse sur votre relevé. Vous pouvez réserver à nouveau."
+      pt-PT: "Reembolsámos o pagamento através de %{provider}. Pode demorar alguns dias a aparecer no seu extrato. Pode voltar a reservar."
+      sv: "Vi har återbetalat betalningen via %{provider}. Det kan ta några dagar innan den syns på ditt kontoutdrag. Du är välkommen att boka igen."
+    view_event:
+      en: "View event"
+      de: "Veranstaltung ansehen"
+      es: "Ver evento"
+      fr: "Voir l'événement"
+      pt-PT: "Ver evento"
+      sv: "Visa evenemang"
