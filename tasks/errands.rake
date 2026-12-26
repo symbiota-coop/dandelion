@@ -87,6 +87,9 @@ namespace :errands do
         Organisation.and(:gocardless_subscriptions => true, :gocardless_access_token.ne => nil).each(&:sync_with_gocardless)
         Organisation.and(:patreon_refresh_token.ne => nil).each(&:sync_with_patreon)
       end
+      Errand.step('approve emails of organisations with a verified payment account') do
+        Organisation.approve_emails_of_verified
+      end
       Errand.step('set counts') do
         puts "set counts: #{Organisation.set_counts} organisation(s) changed"
       end

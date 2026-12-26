@@ -59,7 +59,7 @@
             ([t('.stripe_report'), "#{event.path}/stripe_report"] if event_revenue_admin? && !event.organisation.stripe_client_id && event.organisation.stripe_connect_json),
             [t('.audience_stats'), "#{event.path}/stats"],
             ([t('.check_in_scanner'), "#{event.path}/check_in"] if has_ticket_types || tickets_count.positive?),
-            [t('.mailer'), "#{event.path}/pmails"]
+            ([t('.mailer'), "#{event.path}/pmails"] if event_emailer?(event))
           ].compact, button_text: %(#{event.name}), container_class: 'btn-group mb-1' %>
       <% end %>
     <% end %>

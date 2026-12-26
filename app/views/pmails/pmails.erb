@@ -1,7 +1,10 @@
 <%= context_nav %>
-<% if @event || @_organisation.mailgun_enabled? %>
+<% if @event || !@_organisation.mailgun_api_key %>
+  <%= partial :'organisations/email_approval', locals: { organisation: @_organisation } %>
+<% end %>
+<% if (@event || @_organisation.mailgun_enabled?) && (@_organisation.emails_approved? || (!@event && @_organisation.mailgun_api_key)) %>
   <a href="/pmails/new?<%= @scope %>" class="btn btn-primary"><i class="bi bi-pencil-fill"></i> <%= t('.new_message') %></a>
-<% elsif !@_organisation.mailgun_api_key %>
+<% elsif !@event && !@_organisation.mailgun_api_key && @_organisation.emails_approved? %>
   <div class="alert alert-warning">
     <% recent_pmail = @_organisation.recent_pmail %>
     <% if recent_pmail&.sent_at %>

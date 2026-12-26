@@ -1,0 +1,28 @@
+<%# Until the organisation may email people in its own words (OrganisationEmailApproval), what that means and how to be able to. Site admins can approve or block it %>
+<% approved = organisation.emails_approved? %>
+<% unless approved %>
+  <div class="alert alert-warning">
+    <p><%= t('.not_yet') %></p>
+    <% if organisation_admin?(organisation) %>
+      <p class="mb-0"><%= t('.connect_html', url: "#{organisation.path}/edit#tab-payments") %></p>
+      <% if organisation.emails_approval_requested_at && !organisation.emails_blocked? %>
+        <p class="mt-3 mb-0"><%= t('.requested', time: organisation.emails_approval_requested_at.to_s) %></p>
+      <% end %>
+    <% else %>
+      <p class="mb-0"><%= t('.ask_admin') %></p>
+    <% end %>
+  </div>
+  <% if organisation_admin?(organisation) %>
+    <p><a class="btn btn-primary" data-method="post" href="<%= organisation.path %>/request_email_approval"><%= t('.request') %></a></p>
+  <% end %>
+<% end %>
+<% if admin? %>
+  <p>
+    <% unless approved %>
+      <a class="btn btn-outline-primary btn-sm" data-method="post" href="<%= organisation.path %>/email_approval?approve=1"><%= t('.approve') %></a>
+    <% end %>
+    <% unless organisation.emails_blocked? %>
+      <a class="btn btn-outline-danger btn-sm" data-method="post" data-confirm="<%= t('.confirm_block') %>" href="<%= organisation.path %>/email_approval?approve=0"><%= t('.block') %></a>
+    <% end %>
+  </p>
+<% end %>

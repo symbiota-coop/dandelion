@@ -88,6 +88,8 @@ module GetWrites
     # Stripe Connect's OAuth return, a GET, which only acts on a state token signed for this account and organisation
     { collection: 'organisations', fields: %w[stripe_connect_json stripe_account_json], route: 'GET /organisations/stripe_connect',
       reason: "Connecting the organisation's Stripe account" },
+    { collection: 'delayed_backend_mongoid_jobs', route: 'GET /organisations/stripe_connect',
+      reason: 'Queueing the check of whether Stripe has verified that account (Organisation#check_email_approval!)' },
     { collection: 'organisationships', route: 'GET /o/:slug/stripe_connect', reason: "Connecting a member's Stripe account, following the organisation if they don't" },
     { collection: 'accounts', fields: %w[organisation_ids_cache organisation_ids_public_cache subscribed_organisation_ids_cache unsubscribed_organisation_ids_cache],
       route: 'GET /o/:slug/stripe_connect', reason: "Following the organisation updates the member's caches of the organisations they follow" }

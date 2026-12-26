@@ -1,0 +1,58 @@
+organisations:
+  _email_approval:
+    not_yet:
+      en: "To prevent spam, new organisations need approval before Dandelion emails people in their own words. Until then, people who book get Dandelion's standard emails, with a link to your confirmation text, and you can't send mails from the Mailer, except to your followers through your own Mailgun account."
+      de: "Um Spam zu verhindern, brauchen neue Organisationen eine Freigabe, bevor Dandelion E-Mails mit ihren eigenen Texten versendet. Bis dahin erhalten Personen, die buchen, die Standard-E-Mails von Dandelion mit einem Link zu Ihrem Bestätigungstext, und Sie können über den Mailer keine Nachrichten senden, außer an Ihre Follower über Ihr eigenes Mailgun-Konto."
+      es: "Para evitar el spam, las organizaciones nuevas necesitan aprobación antes de que Dandelion envíe correos con sus propias palabras. Hasta entonces, quienes reserven recibirán los correos estándar de Dandelion, con un enlace a tu texto de confirmación, y no podrás enviar mensajes desde el Mailer, salvo a tus seguidores a través de tu propia cuenta de Mailgun."
+      fr: "Pour éviter le spam, les nouvelles organisations doivent être approuvées avant que Dandelion n'envoie des e-mails avec leurs propres textes. D'ici là, les personnes qui réservent reçoivent les e-mails standard de Dandelion, avec un lien vers votre texte de confirmation, et vous ne pouvez pas envoyer de messages depuis le Mailer, sauf à vos abonnés via votre propre compte Mailgun."
+      pt-PT: "Para evitar spam, as novas organizações precisam de aprovação antes de o Dandelion enviar emails com as suas próprias palavras. Até lá, quem fizer reservas recebe os emails padrão do Dandelion, com uma ligação para o seu texto de confirmação, e não pode enviar mensagens a partir do Mailer, exceto aos seus seguidores através da sua própria conta Mailgun."
+      sv: "För att förhindra skräppost behöver nya organisationer godkännas innan Dandelion mejlar med deras egna ord. Tills dess får de som bokar Dandelions standardmejl, med en länk till er bekräftelsetext, och ni kan inte skicka meddelanden från Mailer, utom till era följare via ett eget Mailgun-konto."
+    connect_html:
+      en: "<a href=\"%{url}\">Connect a verified Stripe or GoCardless account</a> and you'll be approved automatically, or ask us to approve you."
+      de: "<a href=\"%{url}\">Verbinden Sie ein verifiziertes Stripe- oder GoCardless-Konto</a>, um automatisch freigegeben zu werden, oder bitten Sie uns um Freigabe."
+      es: "<a href=\"%{url}\">Conecta una cuenta verificada de Stripe o GoCardless</a> y se aprobará automáticamente, o pídenos la aprobación."
+      fr: "<a href=\"%{url}\">Associez un compte Stripe ou GoCardless vérifié</a> pour être approuvé automatiquement, ou demandez-nous de vous approuver."
+      pt-PT: "<a href=\"%{url}\">Associe uma conta Stripe ou GoCardless verificada</a> para ser aprovado automaticamente, ou peça-nos a aprovação."
+      sv: "<a href=\"%{url}\">Anslut ett verifierat Stripe- eller GoCardless-konto</a> så godkänns ni automatiskt, eller be oss att godkänna er."
+    requested:
+      en: "You last asked for approval on %{time}."
+      de: "Sie haben zuletzt am %{time} um Freigabe gebeten."
+      es: "Solicitaste la aprobación por última vez el %{time}."
+      fr: "Vous avez demandé l'approbation pour la dernière fois le %{time}."
+      pt-PT: "Pediu a aprovação pela última vez em %{time}."
+      sv: "Du bad senast om godkännande %{time}."
+    request:
+      en: "Ask for approval"
+      de: "Freigabe anfragen"
+      es: "Solicitar aprobación"
+      fr: "Demander l'approbation"
+      pt-PT: "Pedir aprovação"
+      sv: "Be om godkännande"
+    ask_admin:
+      en: "Ask one of the organisation's admins to get it approved."
+      de: "Bitten Sie einen Administrator der Organisation, die Freigabe einzuholen."
+      es: "Pide a un administrador de la organización que obtenga la aprobación."
+      fr: "Demandez à un administrateur de l'organisation d'obtenir l'approbation."
+      pt-PT: "Peça a um administrador da organização que obtenha a aprovação."
+      sv: "Be någon av organisationens administratörer att få den godkänd."
+    approve:
+      en: "Approve emails"
+      de: "E-Mails freigeben"
+      es: "Aprobar los correos"
+      fr: "Approuver les e-mails"
+      pt-PT: "Aprovar emails"
+      sv: "Godkänn mejl"
+    block:
+      en: "Block emails"
+      de: "E-Mails sperren"
+      es: "Bloquear los correos"
+      fr: "Bloquer les e-mails"
+      pt-PT: "Bloquear emails"
+      sv: "Blockera mejl"
+    confirm_block:
+      en: "Block this organisation, and any others using the same payment account, from emailing people in their own words?"
+      de: "Dieser Organisation und allen anderen mit demselben Zahlungskonto das Versenden von E-Mails mit eigenen Texten sperren?"
+      es: "¿Impedir que esta organización, y cualquier otra con la misma cuenta de pagos, envíe correos con sus propias palabras?"
+      fr: "Empêcher cette organisation, et toute autre utilisant le même compte de paiement, d'envoyer des e-mails avec ses propres textes ?"
+      pt-PT: "Impedir que esta organização, e quaisquer outras com a mesma conta de pagamentos, enviem emails com as suas próprias palavras?"
+      sv: "Hindra den här organisationen, och alla andra med samma betalkonto, från att mejla med egna ord?"

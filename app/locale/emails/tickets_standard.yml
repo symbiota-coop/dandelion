@@ -1,0 +1,16 @@
+emails:
+  tickets_standard:
+    booking_html:
+      en: "You're booked for <strong>%{event}</strong>, organised by %{organisation}."
+      de: "Sie sind für <strong>%{event}</strong> angemeldet, organisiert von %{organisation}."
+      es: "Tienes una reserva para <strong>%{event}</strong>, organizado por %{organisation}."
+      fr: "Votre réservation pour <strong>%{event}</strong>, organisé par %{organisation}, est enregistrée."
+      pt-PT: "Tem uma reserva para <strong>%{event}</strong>, organizado por %{organisation}."
+      sv: "Du är bokad på <strong>%{event}</strong>, som arrangeras av %{organisation}."
+    view:
+      en: "View your booking and the details"
+      de: "Buchung und Details ansehen"
+      es: "Ver tu reserva y los detalles"
+      fr: "Voir votre réservation et les détails"
+      pt-PT: "Ver a sua reserva e os detalhes"
+      sv: "Visa din bokning och detaljerna"

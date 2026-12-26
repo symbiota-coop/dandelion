@@ -1,0 +1,16 @@
+emails:
+  emails_approved:
+    approved_html:
+      en: "<strong>%{organisation}</strong> can now email people in its own words. Its events' emails use your own subjects and text, and you can send mails from the Mailer."
+      de: "<strong>%{organisation}</strong> kann jetzt E-Mails mit eigenen Texten senden. Die E-Mails zu Ihren Veranstaltungen verwenden Ihre eigenen Betreffzeilen und Texte, und Sie können über den Mailer Nachrichten versenden."
+      es: "<strong>%{organisation}</strong> ya puede enviar correos con sus propias palabras. Los correos de tus eventos usan tus propios asuntos y textos, y puedes enviar mensajes desde el Mailer."
+      fr: "<strong>%{organisation}</strong> peut désormais envoyer des e-mails avec ses propres textes. Les e-mails de vos événements utilisent vos objets et vos textes, et vous pouvez envoyer des messages depuis le Mailer."
+      pt-PT: "<strong>%{organisation}</strong> já pode enviar emails com as suas próprias palavras. Os emails dos seus eventos usam os seus assuntos e textos, e pode enviar mensagens a partir do Mailer."
+      sv: "<strong>%{organisation}</strong> kan nu mejla med egna ord. Mejlen för era evenemang använder era egna ämnesrader och texter, och ni kan skicka meddelanden från Mailer."
+    settings:
+      en: "View email settings"
+      de: "E-Mail-Einstellungen ansehen"
+      es: "Ver los ajustes de correo"
+      fr: "Voir les paramètres d'e-mail"
+      pt-PT: "Ver as definições de email"
+      sv: "Visa e-postinställningarna"

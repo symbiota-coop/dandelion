@@ -1,0 +1,22 @@
+<%# Sent instead of reminder.erb until the organisation may email people in its own words (OrganisationEmailApproval) %>
+<div class="main">
+  <p>
+    <%= t('.reminder_html', event: EmailHelper.h_without_links(event.name), organisation: EmailHelper.h_without_links(event.organisation.name)) %>
+  </p>
+  <p>
+    %recipient.when_parts_0%
+    <br>
+    %recipient.when_parts_1%
+  </p>
+  <p class="action">
+    <a href="<%= event.url %>?link_token=%recipient.token%"><%= t('.view') %></a>
+  </p>
+  <% if include_cancel_rsvp %>
+    <p>
+      <%= t('emails.reminder.cancel_rsvp_html') %>
+    </p>
+  <% end %>
+</div>
+<div class="footer">
+  <a href="<%= ENV['BASE_URI'] %>/accounts/subscriptions?link_token=%recipient.token%"><%= t('emails.reminder.opt_out') %></a>
+</div>

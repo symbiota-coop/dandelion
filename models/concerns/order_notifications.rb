@@ -57,7 +57,9 @@ module OrderNotifications
     attachments = []
     attachments << ["#{tickets.count == 1 ? 'ticket' : 'tickets'}-#{event.name.parameterize}-#{order.id}.pdf", order.tickets_pdf.render] unless event.no_tickets_pdf
     attachments << ["donation-receipt-#{order.id}.pdf", order.donation_receipt_pdf.render] if donation_receipt?
-    unless event.evergreen?
+    own_words = event.own_words_in_emails?
+    # Calendar files carry the event's location, which can be a link: the standard email links to a page instead
+    if own_words && !event.evergreen?
       if event.event_sessions.empty?
         attachments << ["event-#{event.name.parameterize}-#{order.id}.ics", event.ical(order: order).to_ical]
       else
@@ -68,15 +70,19 @@ module OrderNotifications
     end
 
     message_ids = Mailer.deliver(
-      :tickets,
+      event.email_template(:tickets),
       to: [account.email, { 'token' => account.link_token_for_email, 'id' => account.id.to_s }],
-      subject: EmailFields.replace_magic_tags(
-        (event.recording? ? event.recording_email_title : event.ticket_email_title) || (event.recording? ? event.organisation.recording_email_title : event.organisation.ticket_email_title),
-        event: event,
-        account: account,
-        orders: [order],
-        plain_text: true
-      ),
+      subject: if own_words
+                 EmailFields.replace_magic_tags(
+                   (event.recording? ? event.recording_email_title : event.ticket_email_title) || (event.recording? ? event.organisation.recording_email_title : event.organisation.ticket_email_title),
+                   event: event,
+                   account: account,
+                   orders: [order],
+                   plain_text: true
+                 )
+               else
+                 event.standard_email_subject(:tickets)
+               end,
       locals: { event: event, order: order, account: account, tickets_table: EmailHelper.render(:_tickets_table, event: event, account: account), header_image_url: header_image_url },
       stream: :tickets,
       microsoft_workaround: true,

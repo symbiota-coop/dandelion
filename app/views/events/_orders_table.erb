@@ -91,7 +91,9 @@
         <th>
           <%= t('common.feedback') %>
           <% if @event.started? && @event.organisation && !@event.evergreen? && @event.feedback_questions.present? %>
-            <a data-method="post" data-confirm="<%= @event.finished? ? t('.resend_feedback_confirm') : t('.send_feedback_confirm') %>" href="<%= @event.path %>/resend_all_feedback_emails"><i class="bi bi-send"></i></a>
+            <% if event_emailer? %>
+              <a data-method="post" data-confirm="<%= @event.finished? ? t('.resend_feedback_confirm') : t('.send_feedback_confirm') %>" href="<%= @event.path %>/resend_all_feedback_emails"><i class="bi bi-send"></i></a>
+            <% end %>
           <% end %>
         </th>
       <% end %>
@@ -245,15 +247,16 @@
       </td>
     <% end %>
     <td nowrap>
+      <% can_email = !order.event.locked? || event_emailer?(order.event) %>
       <% if order.deleted? %>
         <%= dropdown_nav [
-        [t('.restore_and_complete'), "#{order.event.path}/orders/#{order.id}/restore_and_complete", { 'data-method' => 'post' }],
+        ([t('.restore_and_complete'), "#{order.event.path}/orders/#{order.id}/restore_and_complete", { 'data-method' => 'post' }] if can_email),
       ].compact, button_text: t('.actions'), container_class: 'btn-group mb-1' %>
       <% else %>
         <%= dropdown_nav [
         [t('.link_to_confirmation'), "/orders/#{order.public_id}"],
-        [t('.resend_confirmation'), "/orders/#{order.id}/send_tickets", { 'data-method' => 'post' }],
-        [t('.transfer'), "/orders/#{order.id}/transfer"],
+        ([t('.resend_confirmation'), "/orders/#{order.id}/send_tickets", { 'data-method' => 'post' }] if can_email),
+        ([t('.transfer'), "/orders/#{order.id}/transfer"] if can_email),
         ([t('.remove_and_refund'), "#{order.event.path}/orders/#{order.id}/refund_and_destroy", { 'data-method' => 'post' }] if order.refundable?),
         [t('.remove'), "#{order.event.path}/orders/#{order.id}/destroy", { 'data-method' => 'post' }],
       ].compact, button_text: t('.actions'), container_class: 'btn-group mb-1' %>

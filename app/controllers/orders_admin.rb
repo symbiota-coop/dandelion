@@ -116,10 +116,14 @@ Dandelion::App.controller do
   post '/orders/:id/send_tickets' do
     @order = Order.find(params[:id]) || not_found
     @event = @order.event
-    event_admins_only!
+    event_emailers_only!
     if @order.account
-      @order.send_tickets
-      flash[:notice] = t('controllers.orders_admin.tickets_resent')
+      if RecipientLimit.allow?(:ticket_from_organiser, @order.account.email)
+        @order.send_tickets
+        flash[:notice] = t('controllers.orders_admin.tickets_resent')
+      else
+        flash[:error] = t('helpers.events_helper.tickets_withheld', email: @order.account.email)
+      end
     else
       flash[:notice] = t('controllers.orders_admin.order_buyer_deleted')
     end
@@ -137,11 +141,11 @@ Dandelion::App.controller do
     @order = Order.find(params[:id]) || not_found
     @event = @order.event
     @organisation = @event.organisation
-    event_admins_only!
+    event_emailers_only!
     # The form sends no event when there's none to offer
     not_found unless (new_event_id = params.dig(:order, :event_id)).present?
     new_event = @event.organisation.events.find(new_event_id) || not_found
-    halt 403 unless event_admin?(new_event)
+    halt 403 unless event_emailer?(new_event) # it emails the tickets
     @order.set(transferred: true)
     @order.set(event_id: new_event.id)
     @order.tickets.each do |ticket|
@@ -187,7 +191,7 @@ Dandelion::App.controller do
 
   post '/e/:slug/orders/:order_id/restore_and_complete' do
     @event = event_from_params
-    event_admins_only!
+    event_emailers_only!
     (@event.orders.deleted.find(params[:order_id]) || not_found).restore_and_complete
     redirect back
   end
@@ -211,14 +215,30 @@ Dandelion::App.controller do
   post '/tickets/:id/send_ticket' do
     @ticket = Ticket.find(params[:id]) || not_found
     @event = @ticket.event
-    event_admins_only!
+    event_emailers_only!
     if @ticket.email || @ticket.account
-      @ticket.send_ticket
-      flash[:notice] = t('controllers.orders_admin.ticket_resent')
+      flash[:notice] = t('controllers.orders_admin.ticket_resent') if send_ticket_within_limit(@ticket)
     else
       flash[:notice] = t('controllers.orders_admin.ticket_buyer_deleted')
     end
     redirect back
+  end
+
+  # What a ticket's email says in full, for a ticket sent without an order of its holder's to show (tickets_standard)
+  get '/tickets/:id' do
+    ticket = Ticket.complete.find_by_id_or_token(params[:id]) || not_found
+    @event = ticket.event || not_found
+    headers['Referrer-Policy'] = 'no-referrer'
+    email_html_csp!
+    account = Account.new(name: ticket.name || ticket.account&.name)
+    order = @event.orders.new
+    order.tickets << ticket # in memory only: assigning tickets= would send a delete
+    order.account = account
+    header_image_url, = ticket.sender_info
+    tickets_table = EmailHelper.render(:_tickets_table, event: @event, account: ticket.account)
+    EmailHelper.html(:tickets, event: @event, order: order, account: account, tickets_table: tickets_table, header_image_url: header_image_url) do |content|
+      content.gsub('%recipient.token%', '')
+    end
   end
 
   get '/tickets/:id/edit' do

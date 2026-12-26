@@ -1,0 +1,9 @@
+<div class="main">
+  <%== EmailHelper.render(:_greeting) %>
+  <p>
+    <%= t('.approved_html', organisation: organisation.name) %>
+  </p>
+  <p class="action">
+    <a href="<%= organisation.url %>/edit#tab-emails"><%= t('.settings') %></a>
+  </p>
+</div>

@@ -1,4 +1,10 @@
 
+<%# For members who got the fixed email rather than this one (Membership#welcome_by_email?) %>
+<% if @membership&.welcome_message_to_show? %>
+  <div class="mb-3">
+    <%= rich_text(@gathering.welcome_message_for(@membership.account)) %>
+  </div>
+<% end %>
 <table class="table table-borderless">
   <% if @gathering.enable_contributions? && @gathering.options.exists? %>
     <tr>

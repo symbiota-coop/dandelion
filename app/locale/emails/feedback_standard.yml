@@ -1,0 +1,16 @@
+emails:
+  feedback_standard:
+    request_html:
+      en: "Thanks for coming to <strong>%{event}</strong>, organised by %{organisation}. How was it?"
+      de: "Danke für Ihre Teilnahme an <strong>%{event}</strong>, organisiert von %{organisation}. Wie war es?"
+      es: "Gracias por asistir a <strong>%{event}</strong>, organizado por %{organisation}. ¿Qué te pareció?"
+      fr: "Merci d'avoir participé à <strong>%{event}</strong>, organisé par %{organisation}. Comment était-ce ?"
+      pt-PT: "Obrigado por ter participado em <strong>%{event}</strong>, organizado por %{organisation}. Como correu?"
+      sv: "Tack för att du kom till <strong>%{event}</strong>, som arrangerades av %{organisation}. Hur var det?"
+    give_feedback:
+      en: "Give feedback"
+      de: "Feedback geben"
+      es: "Dar tu opinión"
+      fr: "Donner votre avis"
+      pt-PT: "Dar feedback"
+      sv: "Ge feedback"

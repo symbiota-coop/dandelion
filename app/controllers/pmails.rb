@@ -1,6 +1,7 @@
 Dandelion::App.controller do
   before do
     @owner = owner_admins_only!
+    event_emailers_only! if @owner.is_a?(Event)
     @_organisation = @owner.is_a?(Organisation) ? @owner : @owner.organisation
     @pmails = case @owner
               when Organisation then @owner.pmails
@@ -57,7 +58,10 @@ Dandelion::App.controller do
       # Clear orphaned will_send_at left by saving the date without scheduling
       @pmail.set(will_send_at: nil) if !(params[:send] || params[:send_later]) && @pmail.will_send_at && !@pmail.delayed_job
       flash[:notice] = t('controllers.pmails.saved')
-      if params[:send_test]
+      if (params[:send] || params[:send_test] || params[:send_later]) && @pmail.needs_email_approval?
+        flash[:error] = t('controllers.pmails.needs_email_approval')
+        redirect "/pmails/#{@pmail.id}/edit?#{@scope}"
+      elsif params[:send_test]
         @pmail.send_batch_message(test_to: Account.and(id: current_account.id))
         flash[:notice] = t('controllers.pmails.test_sent')
         redirect "/pmails/#{@pmail.id}/edit?#{@scope}"

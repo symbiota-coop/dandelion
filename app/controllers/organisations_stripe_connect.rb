@@ -16,6 +16,7 @@ Dandelion::App.controller do
         stripe_user_id = JSON.parse(stripe_connect_json).fetch('stripe_user_id')
         stripe_account_json = Stripe::Account.retrieve(stripe_user_id, StripeOpts.call).to_json
         @organisation.set(stripe_connect_json: stripe_connect_json, stripe_account_json: stripe_account_json)
+        @organisation.check_email_approval_later
         flash[:notice] = t('controllers.organisations_stripe_connect.connected')
       else
         flash[:error] = stripe_connect_link_expired_message

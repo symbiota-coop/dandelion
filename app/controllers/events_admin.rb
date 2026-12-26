@@ -100,7 +100,7 @@ Dandelion::App.controller do
     header_image_url, = order.sender_info
 
     tickets_table = EmailHelper.render(:_tickets_table, event: @event, account: current_account)
-    EmailHelper.html(:tickets, event: @event, order: order, account: current_account, tickets_table: tickets_table, header_image_url: header_image_url) do |content|
+    EmailHelper.html(@event.email_template(:tickets), event: @event, order: order, account: current_account, tickets_table: tickets_table, header_image_url: header_image_url) do |content|
       content.gsub('%recipient.token%', '') # a preview isn't sent, so it must not show a working link token
     end
   end
@@ -117,7 +117,7 @@ Dandelion::App.controller do
     email_html_csp!
 
     tickets_table = EmailHelper.render(:_tickets_table, event: @event, account: current_account)
-    EmailHelper.html(:reminder, event: @event, tickets_table: tickets_table) do |content|
+    EmailHelper.html(@event.email_template(:reminder), event: @event, tickets_table: tickets_table) do |content|
       EmailFields.replace_recipient_variables(
         content,
         EmailFields.recipient_variables(
@@ -139,7 +139,7 @@ Dandelion::App.controller do
     @event = event_from_params
     event_admins_only!
     email_html_csp!
-    EmailHelper.html(:feedback, event: @event) do |content|
+    EmailHelper.html(@event.email_template(:feedback), event: @event) do |content|
       EmailFields.replace_recipient_variables(
         content,
         EmailFields.recipient_variables(
@@ -153,7 +153,7 @@ Dandelion::App.controller do
 
   post '/e/:slug/create_ticket' do
     @event = event_from_params
-    event_admins_only!
+    event_emailers_only!
 
     account_hash = { name: params[:ticket][:name], email: params[:ticket][:email] }
     @account = if account_hash[:email] && (account = Account.find_by(email: account_hash[:email].downcase.strip))
@@ -166,7 +166,7 @@ Dandelion::App.controller do
     if successful_update_or_save
       ticket = @account.tickets.create(event: @event, ticket_type: params[:ticket][:ticket_type_id], price: params[:ticket][:price], complimentary: true)
       if ticket.persisted?
-        ticket.send_ticket
+        send_ticket_within_limit(ticket)
       else
         flash[:error] = ticket.errors.full_messages.join('; ')
       end
@@ -273,7 +273,7 @@ Dandelion::App.controller do
   get '/e/:slug/pmails' do
     @event = event_from_params
     @_organisation = @event.organisation
-    event_admins_only!
+    event_emailers_only!
     @pmails = @event.pmails_as_mailable.includes(:account).order('created_at desc').paginate(page: params[:page])
     @scope = "event_id=#{@event.id}"
     erb :'pmails/pmails'
@@ -341,7 +341,7 @@ Dandelion::App.controller do
 
   post '/e/:slug/resend_feedback_email/:account_id' do
     @event = event_from_params
-    event_admins_only!
+    event_emailers_only!
     @event.send_feedback_requests(params[:account_id])
     flash[:notice] = t('controllers.events_admin.feedback_email_resent')
     redirect back
@@ -349,7 +349,7 @@ Dandelion::App.controller do
 
   post '/e/:slug/resend_all_feedback_emails' do
     @event = event_from_params
-    event_admins_only!
+    event_emailers_only!
     @event.send_feedback_requests(:all, true)
     flash[:notice] = t('controllers.events_admin.feedback_emails_sending')
     redirect back

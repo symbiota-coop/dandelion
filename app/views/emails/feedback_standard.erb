@@ -1,0 +1,12 @@
+<%# Sent instead of feedback.erb until the organisation may email people in its own words (OrganisationEmailApproval) %>
+<div class="main">
+  <p>
+    <%= t('.request_html', event: EmailHelper.h_without_links(event.name), organisation: EmailHelper.h_without_links(event.organisation.name)) %>
+  </p>
+  <p class="action">
+    <a href="<%= event.url %>/give_feedback?token=%recipient.feedback_token%"><%= t('.give_feedback') %></a>
+  </p>
+</div>
+<div class="footer">
+  <a href="<%= ENV['BASE_URI'] %>/accounts/subscriptions?link_token=%recipient.token%"><%= t('emails.feedback.opt_out') %></a>
+</div>

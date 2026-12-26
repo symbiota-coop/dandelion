@@ -74,6 +74,8 @@ class Pmail
   def recipients_admin?(account)
     if organisation_wide_recipients? || !mailable
       Organisation.admin?(organisation, account)
+    elsif mailable.is_a?(Event)
+      Event.emailer?(mailable, account)
     else
       mailable.class.admin?(mailable, account)
     end
@@ -217,7 +219,15 @@ class Pmail
     end
   end
 
+  # Whether it would go through Dandelion's own Mailgun account, for an organisation that can't use it for its own words
+  # yet (OrganisationEmailApproval)
+  def needs_email_approval?
+    (mailable.is_a?(Event) || !organisation.mailgun_api_key) && !organisation.emails_approved?
+  end
+
   def sendable?
+    return false if needs_email_approval?
+
     mailable.is_a?(Event) || organisation.mailgun_api_key || free_gift?
   end
 
@@ -286,6 +296,8 @@ class Pmail
 
   def send_pmail
     return if sent_at
+    # Blocked since it was queued: back to a draft, to send once it's approved
+    return set(requested_send_at: nil, will_send_at: nil) if needs_email_approval?
 
     set(requested_send_at: Time.now) unless requested_send_at
 
@@ -297,6 +309,8 @@ class Pmail
 
   # rubocop:disable Dandelion/MailgunDirect -- newsletters pick their Mailgun account, domain and sender three ways, tag each send, check what the organisation's account has already sent, and can optimise delivery time
   def send_batch_message(test_to: nil, check_already_sent: false)
+    return if needs_email_approval?
+
     pmail_links.destroy_all
     mailgun_sto = nil
 

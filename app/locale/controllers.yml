@@ -1167,6 +1167,27 @@ controllers:
       pt-PT: "A subscrição de %{email} em %{organisation} foi cancelada."
       sv: '%{email} avregistrerades från %{organisation}.'
   organisations_admin:
+    emails_approved:
+      en: "The organisation can email people in its own words."
+      de: "Die Organisation kann E-Mails mit eigenen Texten senden."
+      es: "La organización puede enviar correos con sus propias palabras."
+      fr: "L'organisation peut envoyer des e-mails avec ses propres textes."
+      pt-PT: "A organização pode enviar emails com as suas próprias palavras."
+      sv: "Organisationen kan mejla med egna ord."
+    emails_blocked:
+      en: "The organisation can't email people in its own words."
+      de: "Die Organisation kann keine E-Mails mit eigenen Texten senden."
+      es: "La organización no puede enviar correos con sus propias palabras."
+      fr: "L'organisation ne peut pas envoyer d'e-mails avec ses propres textes."
+      pt-PT: "A organização não pode enviar emails com as suas próprias palavras."
+      sv: "Organisationen kan inte mejla med egna ord."
+    email_approval_requested:
+      en: "Thanks, we've been asked to approve your emails. We'll email you once we have."
+      de: "Danke, wir haben Ihre Anfrage zur Freigabe Ihrer E-Mails erhalten. Wir benachrichtigen Sie per E-Mail, sobald sie freigegeben sind."
+      es: "Gracias, hemos recibido tu solicitud para aprobar tus correos. Te escribiremos cuando los hayamos aprobado."
+      fr: "Merci, nous avons reçu votre demande d'approbation de vos e-mails. Nous vous écrirons dès que ce sera fait."
+      pt-PT: "Obrigado, recebemos o seu pedido de aprovação dos emails. Enviar-lhe-emos um email quando estiver aprovado."
+      sv: "Tack, vi har fått din begäran om att godkänna era mejl. Vi mejlar dig när det är klart."
     saved:
       en: The organisation was saved.
       de: Die Organisation wurde gespeichert.
@@ -1339,6 +1360,13 @@ controllers:
       pt-PT: Ocorreu um erro ao ligar a sua conta
       sv: Det gick inte att ansluta ditt konto
   pmails:
+    needs_email_approval:
+      en: "Your mail was saved but not sent, as the organisation needs approval to email people first. An organisation admin can ask for it in the organisation's settings, under Emails."
+      de: "Ihre Nachricht wurde gespeichert, aber nicht gesendet, da die Organisation zuerst eine Freigabe zum Versenden von E-Mails braucht. Ein Administrator der Organisation kann sie in den Einstellungen der Organisation unter E-Mails anfordern."
+      es: "Tu mensaje se ha guardado pero no se ha enviado, ya que la organización necesita aprobación para enviar correos. Un administrador puede solicitarla en los ajustes de la organización, en Correos."
+      fr: "Votre message a été enregistré mais pas envoyé, car l'organisation doit d'abord être autorisée à envoyer des e-mails. Un administrateur peut le demander dans les paramètres de l'organisation, sous E-mails."
+      pt-PT: "A sua mensagem foi guardada mas não enviada, pois a organização precisa primeiro de aprovação para enviar emails. Um administrador pode pedi-la nas definições da organização, em Emails."
+      sv: "Ditt meddelande sparades men skickades inte, eftersom organisationen först behöver godkännas för att mejla. En administratör kan be om det i organisationens inställningar, under E-post."
     saved:
       en: The mail was saved. Preview and send using the buttons below.
       de: Der Newsletter wurde gespeichert. Sehen Sie sich die Vorschau an und senden Sie ihn mit den Buttons unten.

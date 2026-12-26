@@ -40,7 +40,7 @@ module Refundable
 
   # The header image and sender of the emails an order's or ticket's holder gets: tickets, refunds and cancelled RSVPs
   def sender_info
-    if event.organisation.send_ticket_emails_from_organisation && event.organisation.image
+    if event.organisation.send_ticket_emails_from_organisation && event.organisation.image && event.own_words_in_emails?
       [event.organisation.image.url, "#{event.organisation.name} <#{ENV['TICKETS_EMAIL']}>"]
     else
       [nil, ENV['TICKETS_EMAIL_FULL']]

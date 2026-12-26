@@ -22,7 +22,7 @@ class PmailsTest < ActiveSupport::TestCase
   end
 
   test 'an organisation that has used its free gift and has no Mailgun account is asked to link one rather than offered a new message' do
-    covers 'organisations/free-gift-email@d1a3d1'
+    covers 'organisations/free-gift-email@d564bc'
     with_env('MAILGUN_FREE_SUBSCRIBER_LIMIT' => '1000') do
       create_organisation
       FactoryBot.create(:pmail, organisation: @organisation, recipient_kind: 'everyone', requested_send_at: Time.now, sent_at: Time.now)
@@ -401,7 +401,7 @@ class PmailsTest < ActiveSupport::TestCase
   end
 
   test 'the free gift is one email a month for up to 1000 subscribers, beyond which a Mailgun account is needed, and event attendees can always be emailed' do
-    covers 'organisations/free-gift-email@d1a3d1', 'mailer/free-gift-limit@fac05c'
+    covers 'organisations/free-gift-email@d564bc', 'mailer/free-gift-limit@fac05c'
     with_env('MAILGUN_FREE_SUBSCRIBER_LIMIT' => '1000') do
       create_event
       # With its creator, 1000
@@ -441,7 +441,7 @@ class PmailsTest < ActiveSupport::TestCase
   end
 
   test 'followers who unsubscribed count towards the free gift limit' do
-    covers 'organisations/free-gift-email@d1a3d1', 'mailer/free-gift-limit@fac05c'
+    covers 'organisations/free-gift-email@d564bc', 'mailer/free-gift-limit@fac05c'
     with_env('MAILGUN_FREE_SUBSCRIBER_LIMIT' => '1000') do
       create_event
       # With its creator, 1000
@@ -456,7 +456,7 @@ class PmailsTest < ActiveSupport::TestCase
   end
 
   test "the free gift counts the people mailed, so an activity's imported members beyond the limit need a Mailgun account" do
-    covers 'organisations/free-gift-email@d1a3d1', 'mailer/free-gift-limit@fac05c'
+    covers 'organisations/free-gift-email@d564bc', 'mailer/free-gift-limit@fac05c'
     with_env('MAILGUN_FREE_SUBSCRIBER_LIMIT' => '3') do
       create_event
       activity = FactoryBot.create(:activity, organisation: @organisation)

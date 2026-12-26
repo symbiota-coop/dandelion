@@ -1,3 +1,5 @@
+New organisations need [email approval](/docs/organisations#email-approval) before they can send mails from Dandelion.
+
 ## Emailing event attendees
 
 - Click the event dropdown, select Mailer, and click 'New message'
