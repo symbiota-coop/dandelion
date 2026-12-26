@@ -1,0 +1,53 @@
+name: Start MongoDB
+description: Start MongoDB on port 27017, from a cached download (requires checkout first)
+
+# mongod from MongoDB's own build, cached: a service container took about 17s to pull and create before the first step,
+# and docker run in the background still kept the tests waiting up to 22s. Restoring it takes a second or two, and
+# --fork returns once it accepts connections. Bump version and sha256 together, from
+# https://downloads.mongodb.org/full.json (the targeted ubuntu2404 x86_64 archive)
+inputs:
+  version:
+    description: MongoDB version
+    default: 8.2.12
+  sha256:
+    description: SHA-256 of that version's archive
+    default: 7489c024860eb33ee50190fba3ba75efca4a50d94265c4882de6c2d1751a9b88
+
+runs:
+  using: composite
+  steps:
+    - name: Restore MongoDB
+      id: cache
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/mongodb
+        key: mongodb-${{ inputs.version }}-ubuntu2404-x86_64
+
+    - name: Download MongoDB
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        MONGODB_VERSION: ${{ inputs.version }}
+        MONGODB_SHA256: ${{ inputs.sha256 }}
+      run: |
+        archive="mongodb-linux-x86_64-ubuntu2404-$MONGODB_VERSION"
+        curl --fail --silent --show-error --location "https://fastdl.mongodb.org/linux/$archive.tgz" --output "$RUNNER_TEMP/mongodb.tgz"
+        echo "$MONGODB_SHA256  $RUNNER_TEMP/mongodb.tgz" | sha256sum --check --quiet
+        mkdir -p ~/mongodb
+        tar --extract --gzip --file "$RUNNER_TEMP/mongodb.tgz" --directory ~/mongodb --strip-components 2 "$archive/bin/mongod"
+
+    # Saved here, as checked, rather than by actions/cache as the job ends: by then other steps (Claude's, in
+    # issue-to-pr.yml) could have changed it, and every workflow that starts MongoDB restores it
+    - name: Save MongoDB
+      if: steps.cache.outputs.cache-hit != 'true'
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/mongodb
+        key: ${{ steps.cache.outputs.cache-primary-key }}
+
+    - name: Start MongoDB
+      shell: bash
+      run: |
+        mkdir -p "$RUNNER_TEMP/mongodb-data"
+        ~/mongodb/mongod --dbpath "$RUNNER_TEMP/mongodb-data" --bind_ip 127.0.0.1 --port 27017 --fork --logpath "$RUNNER_TEMP/mongod.log" ||
+          { tail -n 30 "$RUNNER_TEMP/mongod.log"; exit 1; }

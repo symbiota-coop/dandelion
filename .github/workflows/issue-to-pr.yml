@@ -102,16 +102,14 @@ jobs:
       contents: read
       issues: read
       id-token: write
-    services:
-      mongodb:
-        image: mirror.gcr.io/library/mongo:8.2
-        ports:
-          - 27017:27017
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      - name: Start MongoDB
+        uses: $/.github/actions/start-mongodb
 
       - name: Load model
         run: | # zizmor: ignore[github-env] -- from master's models.yml, which checkout fetches for workflow_run too, not the triggering run's code
@@ -146,11 +144,7 @@ jobs:
         uses: $/.github/actions/install-libvips
 
       - name: Load env from .env.test.example
-        run: | # zizmor: ignore[github-env] -- from master's .env.test.example, which checkout fetches for workflow_run too, not the triggering run's code
-          echo "CI=true" >> "$GITHUB_ENV"
-          grep -v '^#' .env.test.example | grep -v '^$' | while IFS='=' read -r key value; do
-            echo "$key=$value" >> "$GITHUB_ENV"
-          done
+        uses: $/.github/actions/load-test-env
 
       # The issue as its author wrote it: from the event, or for a bot's issue, its title and body only. Claude
       # reads this file rather than fetching the issue, as anyone can comment on a public issue, and a comment made before

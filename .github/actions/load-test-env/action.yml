@@ -1,0 +1,13 @@
+name: Load test env
+description: Set the test environment's variables, from .env.test.example, for the job's later steps (requires checkout first)
+
+runs:
+  using: composite
+  steps:
+    - name: Load env from .env.test.example
+      shell: bash
+      run: | # zizmor: ignore[github-env] -- from the .env.test.example checked out, which for issue-to-pr.yml's workflow_run is master's, not the triggering run's
+        echo "CI=true" >> "$GITHUB_ENV"
+        grep -v '^#' .env.test.example | grep -v '^$' | while IFS='=' read -r key value; do
+          echo "$key=$value" >> "$GITHUB_ENV"
+        done

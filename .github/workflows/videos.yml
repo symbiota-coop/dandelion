@@ -34,37 +34,14 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: read
-    env:
-      MONGODB_VERSION: 8.2.12
-      MONGODB_SHA256: 7489c024860eb33ee50190fba3ba75efca4a50d94265c4882de6c2d1751a9b88
 
     steps:
-      # As in ruby.yml's test job (MongoDB's own build, under the same cache key)
-      - name: Cache MongoDB
-        id: mongodb-cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/mongodb
-          key: mongodb-${{ env.MONGODB_VERSION }}-ubuntu2404-x86_64
-
-      - name: Start MongoDB
-        env:
-          CACHE_HIT: ${{ steps.mongodb-cache.outputs.cache-hit }}
-        run: |
-          if [ "$CACHE_HIT" != true ]; then
-            archive="mongodb-linux-x86_64-ubuntu2404-$MONGODB_VERSION"
-            curl --fail --silent --show-error --location "https://fastdl.mongodb.org/linux/$archive.tgz" --output "$RUNNER_TEMP/mongodb.tgz"
-            echo "$MONGODB_SHA256  $RUNNER_TEMP/mongodb.tgz" | sha256sum --check --quiet
-            mkdir -p ~/mongodb
-            tar --extract --gzip --file "$RUNNER_TEMP/mongodb.tgz" --directory ~/mongodb --strip-components 2 "$archive/bin/mongod"
-          fi
-          mkdir -p "$RUNNER_TEMP/mongodb-data"
-          ~/mongodb/mongod --dbpath "$RUNNER_TEMP/mongodb-data" --bind_ip 127.0.0.1 --port 27017 --fork --logpath "$RUNNER_TEMP/mongod.log" ||
-            { tail -n 30 "$RUNNER_TEMP/mongod.log"; exit 1; }
-
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      - name: Start MongoDB
+        uses: $/.github/actions/start-mongodb
 
       - name: Install Ruby
         uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
@@ -73,11 +50,7 @@ jobs:
           bundler-cache: true
 
       - name: Load env from .env.test.example
-        run: |
-          echo "CI=true" >> "$GITHUB_ENV"
-          grep -v '^#' .env.test.example | grep -v '^$' | while IFS='=' read -r key value; do
-            echo "$key=$value" >> "$GITHUB_ENV"
-          done
+        uses: $/.github/actions/load-test-env
 
       # Only restored: ruby.yml's test jobs keep it up to date
       - name: Restore CDN files
