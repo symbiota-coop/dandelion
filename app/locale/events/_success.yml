@@ -127,3 +127,10 @@ events:
       fr: "Enregistré !"
       pt-PT: "Guardado!"
       sv: "Sparat!"
+    not_saved:
+      en: "This couldn't be saved. Please try again."
+      de: "Das konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+      es: "No se ha podido guardar. Inténtalo de nuevo."
+      fr: "L'enregistrement a échoué. Veuillez réessayer."
+      pt-PT: "Não foi possível guardar. Tente novamente."
+      sv: "Det gick inte att spara. Försök igen."

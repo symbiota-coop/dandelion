@@ -59,6 +59,14 @@ function hideTooltips () {
   $('.tooltip').remove()
 }
 
+// A save the server refused (a 422, its body saying why) shows by the form's field, which stays open to correct
+function showFormError ($form, message) {
+  $form.find('.pagelet-form-error').remove()
+  const $field = $form.find('input:visible, select:visible, textarea:visible').last()
+  $field.addClass('is-invalid')
+  $('<div class="invalid-feedback pagelet-form-error"></div>').text(message).insertAfter($field)
+}
+
 // Loads a live preview of a questions field (#x_questions shows in #questions-preview, with #questions-spinner while loading),
 // half a second after typing stops and whenever options.refreshOn changes. options.extraParams adds to the query
 function initQuestionsPreview (inputSelector, previewUrl, options) {

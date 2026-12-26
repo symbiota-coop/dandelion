@@ -15,6 +15,41 @@ class OrdersTest < ActiveSupport::TestCase
     create_incomplete_order(@event)
   end
 
+  # Keeps the ticketholder details the page saves from reaching the server until the block calls what it's given with the
+  # field's name, as on a slow connection
+  def hold_ticketholder_saves
+    page.execute_script(<<~JS)
+      window.heldSaves = []
+      const send = XMLHttpRequest.prototype.send
+      const open = XMLHttpRequest.prototype.open
+      XMLHttpRequest.prototype.open = function (method, url) {
+        this.held = method === 'POST' && (url.match(/\\/ticketholders\\/[^/]+\\/(\\w+)$/) || [])[1]
+        return open.apply(this, arguments)
+      }
+      XMLHttpRequest.prototype.send = function () {
+        if (this.held) window.heldSaves.push({ field: this.held, send: () => send.apply(this, arguments) })
+        else send.apply(this, arguments)
+      }
+    JS
+    yield(proc { |field| page.execute_script(<<~JS, field) })
+      window.heldSaves.splice(window.heldSaves.findIndex((save) => save.field === arguments[0]), 1)[0].send()
+    JS
+  end
+
+  # Counts the times the page says "Saved!" in saved_tooltips, as each goes again within a second, so
+  # looking for one on the page could miss it
+  def count_saved_tooltips
+    page.execute_script("window.savedTooltips = 0; document.addEventListener('show.bs.tooltip', () => { window.savedTooltips++ })")
+  end
+
+  def saved_tooltips
+    page.evaluate_script('window.savedTooltips')
+  end
+
+  def held_ticketholder_saves
+    page.evaluate_script('window.heldSaves.map((save) => save.field)')
+  end
+
   def stub_completion_side_effects(order)
     counts = { tickets: 0, notifications: 0 }
     order.stub :send_tickets, proc { counts[:tickets] += 1 } do
@@ -418,6 +453,79 @@ class OrdersTest < ActiveSupport::TestCase
       assert page.has_no_css? '.tooltip'
     end
     assert_empty emails
+  end
+
+  test "a ticketholder's details say they're saved only once the server has them all, and leaving then loses nothing" do
+    create_complete_order_with_ticket
+    @event.set(send_ticketholder_confirmation: true)
+    Delayed::Job.delete_all
+
+    organiser_emails = recorded_emails do
+      visit "/e/#{@event.slug}?order_id=#{@order.token}"
+      count_saved_tooltips
+      hold_ticketholder_saves do |release|
+        fill_in 'name', with: 'New Holder'
+        fill_in 'email', with: 'holder@example.com'
+        click_on 'Save'
+        # Sent at once, each only once, but not yet answered
+        assert_equal %w[email name], held_ticketholder_saves.sort
+        assert_equal 0, saved_tooltips
+
+        # Nor does it say so with one of them still to be saved
+        release.call 'name'
+        # The field as the server gives it back
+        assert page.has_css? '.ticket input[name=name][value="New Holder"]'
+        assert_equal 'New Holder', @ticket.reload.name
+        assert_equal 0, saved_tooltips
+        assert_nil @ticket.reload.email
+
+        release.call 'email'
+        assert page.has_css? '.tooltip', text: 'Saved'
+        assert_equal 2, saved_tooltips
+      end
+      visit '/privacy'
+    end
+
+    assert_equal ['New Holder', 'holder@example.com'], [@ticket.reload.name, @ticket.email]
+    assert_equal 1, organiser_emails.length
+    assert_equal [['holder@example.com']], emails_sent_by_jobs(:send_ticket).map(&:recipients)
+  end
+
+  test "a ticketholder's email edited again while it's being saved is saved as last edited" do
+    create_complete_order_with_ticket
+    visit "/e/#{@event.slug}?order_id=#{@order.token}"
+    count_saved_tooltips
+    hold_ticketholder_saves do |release|
+      fill_in 'email', with: 'first@example.com'
+      fill_in 'email', with: 'second@example.com'
+      assert_equal %w[email], held_ticketholder_saves
+      release.call 'email'
+      wait_until('second email not sent') { held_ticketholder_saves == %w[email] && @ticket.reload.email == 'first@example.com' }
+      assert_equal 0, saved_tooltips
+
+      release.call 'email'
+      assert page.has_css? '.tooltip', text: 'Saved'
+    end
+    assert_equal 'second@example.com', @ticket.reload.email
+    assert page.has_field? 'email', with: 'second@example.com'
+  end
+
+  test "a ticketholder's details the server fails to save say so, and the Save button tries again" do
+    create_complete_order_with_ticket
+    visit "/e/#{@event.slug}?order_id=#{@order.token}"
+    count_saved_tooltips
+    # The routes find only complete orders
+    @order.set(payment_completed: false)
+    change_ticketholder_field 'name', 'New Holder'
+    assert page.has_css? '.pagelet-form-error', text: "This couldn't be saved. Please try again."
+    assert_equal 0, saved_tooltips
+    assert_nil @ticket.reload.name
+
+    @order.set(payment_completed: true)
+    click_on 'Save'
+    assert page.has_css? '.tooltip', text: 'Saved'
+    assert page.has_no_css? '.pagelet-form-error'
+    assert_equal 'New Holder', @ticket.reload.name
   end
 
   test 'the ticket keeps its token, which its PDF holds, when the ticketholder changes' do
