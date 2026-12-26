@@ -236,6 +236,7 @@
         <%= f.check_box_block :blank_price_for_free_tickets %>
       </div>
       <div role="tabpanel" class="tab-pane" id="tab-emails">
+        <%= partial :'organisations/email_approval', locals: { organisation: @event.organisation } %>
         <div class="alert alert-primary">
           <p class="mb-0">
             <%= t('.blank_field_html', slug: @event.organisation.slug) %>

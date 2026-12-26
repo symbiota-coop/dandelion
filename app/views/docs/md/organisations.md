@@ -69,9 +69,15 @@ The Meta pixel sends `PageView` and `ViewContent` on event pages, and a single `
 
 You can also set these on an individual event; if both organisation and event values are set and different, events are sent to both. <!-- claim: analytics-org-and-event-both-sent -->
 
+## Email approval
+
+To prevent spam, Dandelion emails people in an organisation's own words only once it's approved. <!-- claim: email-approval-needed --> Organisations that connect a Stripe or GoCardless account the provider has verified are approved automatically. <!-- claim: email-approval-by-provider --> Otherwise, go to the Emails tab of your organisation's settings and click **Ask for approval**, and we'll email you once it's done. <!-- claim: email-approval-by-request -->
+
+Until then, you can publish events and take bookings as usual, but people get Dandelion's standard ticket, reminder and feedback emails, with a link to a page showing your own confirmation text, <!-- claim: email-approval-standard-emails --> and you can't send from the Mailer, unless it's a mail to your followers through your own [Mailgun](#mailgun) account. <!-- claim: email-approval-mailer -->
+
 ## Mailgun
 
-We offer a free gift of 1 email per month to up to 1000 people, from organisations with up to 1000 followers (counting any who've unsubscribed). Beyond that, you'll need to link a paid [Mailgun](https://www.mailgun.com/) account. (You can always email attendees of events even without linking a Mailgun account.) <!-- claim: free-gift-email -->
+We offer a free gift of 1 email per month to up to 1000 people, from organisations with up to 1000 followers (counting any who've unsubscribed). Beyond that, you'll need to link a paid [Mailgun](https://www.mailgun.com/) account. (You can email attendees of events even without linking a Mailgun account.) Both need [email approval](#email-approval). <!-- claim: free-gift-email -->
 
 After sending a free gift email, open and click rates appear on the sent message page under Mailer. Organisations with their own Mailgun account also get a link through to Mailgun analytics. <!-- claim: free-gift-email-analytics -->
 
@@ -82,6 +88,8 @@ For per-link click tracking (including desktop/mobile/tablet), configure a Mailg
 ## Community event submissions
 
 In your organisation settings, enable **Allow anyone to submit events for review** so that any signed-in user can propose a new event under your organisation. Those events are not public until an organisation admin or event manager publishes them; organisation admins receive an email when someone submits an event. <!-- claim: community-event-submissions -->
+
+Until then, whoever submitted the event can edit it and book a ticket for themselves, but can't create tickets for other people or email anyone from it. <!-- claim: submitted-events-email-no-one --> Organisation admins and event managers can do both. <!-- claim: approvers-can-email-from-submitted-events -->
 
 ## iCal sync
 

@@ -35,6 +35,10 @@ class Membership
   # When the member last chose, so the gathering asks them until they have
   field :sharing_chosen_at, type: Time
 
+  # Whether they were told of joining by the fixed email rather than the gathering's own (send_email), so its page shows
+  # them its welcome message until they've chosen what they share
+  field :welcome_on_page, type: Boolean
+
   # The levels that share a detail with a member of the gathering who is (or isn't) its admin
   def self.shared_with_levels(gathering_admin)
     gathering_admin ? SHARED_WITH : ['members']
@@ -117,8 +121,17 @@ class Membership
     RecordLock.hold(gathering) { yield unless only_admin? }
   end
 
+  # The gathering's own welcome email is its admins' words and links, so it goes only to someone who asked to join, at an
+  # address they've shown is theirs. Anyone can add an address to a gathering they've made, or join one with someone
+  # else's, so other new members get a short fixed email, and see the welcome message on the gathering's page
+  def welcome_by_email?
+    account.email_confirmed? && !added_without_applying
+  end
+
   after_create :send_email
   def send_email
+    return send_added_email unless welcome_by_email?
+
     account = self.account
     gathering = self.gathering
 
@@ -134,6 +147,23 @@ class Membership
                    html: -> { gathering.welcome_email_html(sign_in_details.call) })
   end
   handle_asynchronously :send_email
+
+  def send_added_email
+    set(welcome_on_page: true)
+    # Removing and adding someone again, or adding them to one gathering after another, doesn't keep emailing them
+    return unless RecipientLimit.allow?(:added_to_gathering, account.email)
+
+    Mailer.deliver(
+      :added_to_gathering,
+      to: account,
+      subject: -> { I18n.t(added_by ? 'models.membership.added_subject' : 'models.membership.joined_subject') },
+      locals: { account: account, gathering: gathering, added_by: added_by }
+    )
+  end
+
+  def welcome_message_to_show?
+    welcome_on_page && !sharing_chosen_at && gathering.custom_welcome_email?
+  end
 
   after_destroy do
     # Only create notification if account is not being destroyed (voluntary leave vs. account deletion)
@@ -206,6 +236,6 @@ class Membership
 
   # The sharing fields are the member's own choice, made only through POST /g/:slug/sharing
   def self.protected_attributes
-    %w[admin sharing_chosen_at] + SHARED_DETAILS.map { |detail| "#{detail}_shared_with" }
+    %w[admin sharing_chosen_at welcome_on_page] + SHARED_DETAILS.map { |detail| "#{detail}_shared_with" }
   end
 end

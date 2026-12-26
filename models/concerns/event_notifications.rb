@@ -10,6 +10,11 @@ module EventNotifications
     handle_asynchronously :send_public_submission_notification
   end
 
+  # The subject of the email sent in place of one in the organiser's words (OrganisationEmailApproval)
+  def standard_email_subject(template)
+    I18n.t("models.event_notifications.standard_#{template}_subject", name: EmailHelper.without_links(name))
+  end
+
   def send_public_submission_notification
     return unless organisation
 
@@ -27,12 +32,17 @@ module EventNotifications
 
     event = self
 
-    reminder_subject = EmailFields.replace_magic_tags(
-      event.reminder_email_title || event.organisation.reminder_email_title,
-      event: event,
-      recipient_variables: true,
-      plain_text: true
-    )
+    own_words = own_words_in_emails?
+    reminder_subject = lambda do
+      next standard_email_subject(:reminder) unless own_words
+
+      EmailFields.replace_magic_tags(
+        event.reminder_email_title || event.organisation.reminder_email_title,
+        event: event,
+        recipient_variables: true,
+        plain_text: true
+      )
+    end
 
     tickets_table = EmailHelper.render(:_tickets_table, event: event)
 
@@ -61,7 +71,7 @@ module EventNotifications
 
     { true => recipients_with_cancel, false => recipients_without_cancel }.each do |include_cancel_rsvp, recipients|
       Mailer.deliver(
-        :reminder,
+        email_template(:reminder),
         to: recipients,
         subject: reminder_subject,
         locals: { event: event, tickets_table: tickets_table, include_cancel_rsvp: include_cancel_rsvp },
@@ -140,6 +150,7 @@ module EventNotifications
     end
 
     event = self
+    own_words = own_words_in_emails?
     recipients = attendees.and(unsubscribed: false).and(unsubscribed_feedback: false)
     recipients = account_id == :all ? recipients.and(:id.nin => account_ids_skipping_feedback_request) : recipients.and(id: account_id)
     recipients = recipients.map do |account|
@@ -148,14 +159,18 @@ module EventNotifications
 
     puts "#{log_prefix}: sending to #{recipients.count} recipient(s)"
     Mailer.deliver(
-      :feedback,
+      email_template(:feedback),
       to: recipients,
-      subject: EmailFields.replace_magic_tags(
-        event.feedback_email_title || event.organisation.feedback_email_title,
-        event: event,
-        recipient_variables: true,
-        plain_text: true
-      ),
+      subject: lambda {
+        next standard_email_subject(:feedback) unless own_words
+
+        EmailFields.replace_magic_tags(
+          event.feedback_email_title || event.organisation.feedback_email_title,
+          event: event,
+          recipient_variables: true,
+          plain_text: true
+        )
+      },
       locals: { event: event },
       from: ENV['FEEDBACK_EMAIL_FULL'],
       reply_to: event.email || event.organisation&.reply_to
@@ -166,6 +181,7 @@ module EventNotifications
 
   def send_waitlist_tickets_available
     return unless organisation
+    return if locked?
     return unless tickets_available?
     return if waitships.empty?
 
@@ -180,6 +196,7 @@ module EventNotifications
 
   def send_ticket_type_waitlist_tickets_available(ticket_type_id)
     return unless organisation
+    return if locked?
     return unless allow_ticket_type_waitlists?
 
     ticket_type = ticket_types.find(ticket_type_id)

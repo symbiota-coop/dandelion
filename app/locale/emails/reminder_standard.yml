@@ -1,0 +1,16 @@
+emails:
+  reminder_standard:
+    reminder_html:
+      en: "This is a reminder about <strong>%{event}</strong>, organised by %{organisation}."
+      de: "Dies ist eine Erinnerung an <strong>%{event}</strong>, organisiert von %{organisation}."
+      es: "Este es un recordatorio sobre <strong>%{event}</strong>, organizado por %{organisation}."
+      fr: "Ceci est un rappel concernant <strong>%{event}</strong>, organisé par %{organisation}."
+      pt-PT: "Este é um lembrete sobre <strong>%{event}</strong>, organizado por %{organisation}."
+      sv: "Det här är en påminnelse om <strong>%{event}</strong>, som arrangeras av %{organisation}."
+    view:
+      en: "View the event"
+      de: "Veranstaltung ansehen"
+      es: "Ver el evento"
+      fr: "Voir l'événement"
+      pt-PT: "Ver o evento"
+      sv: "Visa evenemanget"

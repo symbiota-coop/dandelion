@@ -77,7 +77,7 @@ class MessagesEmailTemplatesTest < ActiveSupport::TestCase
   ENGLISH_ONLY = {
     'Only the founder and site admins read them, like the staff pages' => [
       'question to the founder', 'feedback to the founder', 'account contribution', 'organisation contribution', 'stripe subscription created',
-      'stripe subscription deleted', 'event boost', 'referral reward claim', 'mailgun delivery stats', 'ASN blocked',
+      'stripe subscription deleted', 'event boost', 'referral reward claim', 'mailgun delivery stats', 'ASN blocked', 'email approval request',
       'site limit reached', 'slow pages'
     ]
   }.values.flatten.freeze
@@ -355,6 +355,48 @@ class MessagesEmailTemplatesTest < ActiveSupport::TestCase
     sent { ticket.send_ticket_without_delay }
   end
 
+  # An event whose organisation can't yet have Dandelion email people in its own words, booked by attendee
+  def event_awaiting_email_approval
+    event_with_admin(reminder_hours_before: 24, feedback_questions: 'How was it?')
+    @event.organisation.set(emails_approved_at: nil)
+    free_order
+  end
+
+  email 'standard tickets', renders: %i[tickets_standard] do
+    order = event_awaiting_email_approval
+    sent { Order.find(order.id).send_tickets_without_delay }
+  end
+
+  email 'standard tickets for a ticketholder', renders: %i[tickets_standard] do
+    ticket = event_awaiting_email_approval.tickets.first
+    ticket.set(email: 'holder@example.com', name: 'Holder Person')
+    sent { Ticket.find(ticket.id).send_ticket_without_delay }
+  end
+
+  email 'standard reminder', renders: %i[reminder_standard], unsubscribe: true do
+    event_awaiting_email_approval
+    sent { Event.find(@event.id).send_reminders_without_delay(:all) }
+  end
+
+  email 'standard feedback', renders: %i[feedback_standard], unsubscribe: true do
+    event_awaiting_email_approval
+    sent { Event.find(@event.id).send_feedback_requests_without_delay(:all, true) }
+  end
+
+  email 'emails approved', renders: %i[emails_approved _greeting] do
+    create_organisation
+    sent { @organisation.approve_emails! }
+  end
+
+  email 'email approval request', source: 'models/concerns/organisation_email_approval.rb' do
+    attendee.set(admin: true)
+    create_organisation(emails_approved_at: nil)
+    sent do
+      @organisation.set(emails_approval_requested_at: nil)
+      @organisation.request_email_approval!(@account)
+    end
+  end
+
   email 'rsvp_cancelled', renders: %i[rsvp_cancelled] do
     event_with_admin
     order = free_order
@@ -512,7 +554,15 @@ class MessagesEmailTemplatesTest < ActiveSupport::TestCase
 
   email 'gathering welcome', source: 'models/membership.rb' do
     member = gathering_member
+    member.set(email_confirmed: true)
     sent { @gathering.memberships.find_by(account: member).send_email_without_delay }
+  end
+
+  email 'added to gathering', renders: %i[added_to_gathering _greeting] do
+    create_gathering
+    membership = @gathering.memberships.create!(account: attendee, added_by: @account)
+    # Sent once in each language: more often than RecipientLimit lets one address be told
+    RecipientLimit.stub(:allow?, true) { sent { membership.send_email_without_delay } }
   end
 
   email 'comment', renders: %i[comment], unsubscribe: true do
@@ -603,8 +653,9 @@ class MessagesEmailTemplatesTest < ActiveSupport::TestCase
       next if file == 'lib/mail/mailer.rb'
 
       source = File.read(path).gsub(/^\s*#.*$/, '')
+      # A template, given as it is or picked by Event#email_template, isn't counted, and
       # send_to_founder's own Mailer.deliver is counted at its callers
-      count = file == 'lib/mail/email_helper.rb' ? 0 : source.scan(/Mailer\.deliver\((?!\s*:)/).length
+      count = file == 'lib/mail/email_helper.rb' ? 0 : source.scan(/Mailer\.deliver\((?!\s*(?::|(?:event\.)?email_template\())/).length
       count += source.scan(/(?<!def self\.)send_to_founder\(/).length
       counts[file] = count if count.positive?
     end

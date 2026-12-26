@@ -292,6 +292,17 @@ class Event
     !locked?
   end
 
+  # Whether its emails carry the organiser's own subjects, text and links, rather than Dandelion's standard ones
+  # (OrganisationEmailApproval)
+  def own_words_in_emails?
+    organisation.present? && organisation.emails_approved?
+  end
+
+  # template, or the standard email sent in its place (tickets_standard for tickets)
+  def email_template(template)
+    own_words_in_emails? ? template : :"#{template}_standard"
+  end
+
   def sales_closed_due_to_event_end?
     no_sales_after_end_time? && end_time.present? && Time.now > end_time
   end

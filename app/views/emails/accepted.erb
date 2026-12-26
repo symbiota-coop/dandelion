@@ -3,7 +3,7 @@
   <p>
     <%= t('.body_html', activity: activity.name, url: "#{ENV['BASE_URI']}#{activity.path}?link_token=%recipient.token%") %>
   </p>
-  <% if activity.extra_info_for_acceptance_email %>
+  <% if activity.extra_info_for_acceptance_email && activity.organisation.emails_approved? %>
     <hr>
     <%= EmailHelper.rich_text(activity.extra_info_for_acceptance_email) %>
   <% end %>

@@ -1,5 +1,5 @@
-# Caps how often requests that cost us money or work can be made, by everyone at once: an AI call, or seconds of a web
-# process. One cap for everyone, not one per account or IP: accounts are easy to make, and an attacker's requests come
+# Caps how often requests that cost us money or work can be made, by everyone at once: an AI call, seconds of a web
+# process, or an email in someone's own words to a stranger. One cap for everyone, not one per account or IP: accounts are easy to make, and an attacker's requests come
 # through residential proxies from many IPs, but however they're spread, the cap bounds the cost. Someone who uses one up
 # holds everyone else back until its window's over, so the first request past it emails the admins, who can raise it
 # if it's real use. Counts are kept in Rack::Attack's cache (Redis), in fixed windows; if Redis is down, nothing is

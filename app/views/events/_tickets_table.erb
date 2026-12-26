@@ -61,7 +61,9 @@
       <th>
         <%= t('common.feedback') %>
         <% if @event && @event.started? && @event.organisation && !@event.evergreen? && @event.feedback_questions.present? %>
-          <a data-method="post" data-confirm="<%= @event.finished? ? t('.resend_feedback_confirm') : t('.send_feedback_confirm') %>" href="<%= @event.path %>/resend_all_feedback_emails"><i class="bi bi-send"></i></a>
+          <% if event_emailer? %>
+            <a data-method="post" data-confirm="<%= @event.finished? ? t('.resend_feedback_confirm') : t('.send_feedback_confirm') %>" href="<%= @event.path %>/resend_all_feedback_emails"><i class="bi bi-send"></i></a>
+          <% end %>
         <% end %>
       </th>
       <th><%= t('.actions') %></th>
@@ -113,8 +115,8 @@
       <% else %>
         <%= dropdown_nav [
         ([t('.link_to_order_confirmation'), "/orders/#{ticket.order.public_id}"] if ticket.order),
-        ([t('.resend_order_confirmation'), "/orders/#{ticket.order_id}/send_tickets", { 'data-method' => 'post' }] if ticket.order),
-        [t('.resend_single_ticket'), "/tickets/#{ticket.id}/send_ticket", { 'data-method' => 'post' }],
+        ([t('.resend_order_confirmation'), "/orders/#{ticket.order_id}/send_tickets", { 'data-method' => 'post' }] if ticket.order && event_emailer?(@event)),
+        ([t('.resend_single_ticket'), "/tickets/#{ticket.id}/send_ticket", { 'data-method' => 'post' }] if event_emailer?(@event)),
         [t('.change_name_or_email'), "/tickets/#{ticket.id}/edit", { 'data-open-in-modal' => true }],
         (if ticket.skip_feedback_request
            [t('.send_feedback_request'), "#{@event.path}/tickets/#{ticket.id}/skip_feedback_request?skip=0", { 'data-method' => 'post' }]

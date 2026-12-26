@@ -1,4 +1,17 @@
 Dandelion::App.helpers do
+  # For an event's admins sending someone a ticket: whether it was sent, or its address has had as many as it may for now
+  # (RecipientLimit), with a flash saying so
+  def send_ticket_within_limit(ticket)
+    email = ticket.email || ticket.account.email
+    if RecipientLimit.allow?(:ticket_from_organiser, email)
+      ticket.send_ticket
+      true
+    else
+      flash[:error] = t('helpers.events_helper.tickets_withheld', email: email)
+      false
+    end
+  end
+
   def duplicate_event_prerequisites!
     organisation = @event.organisation
     if organisation.contribution_reminder && !params[:contribution_skipped]

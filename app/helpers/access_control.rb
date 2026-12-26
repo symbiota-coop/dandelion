@@ -248,6 +248,24 @@ Dandelion::App.helpers do
     end
   end
 
+  def event_emailer?(event = nil, account = current_account)
+    event ||= @event
+    cached_permission(:@event_emailer_cache, event, account) do
+      Event.emailer?(
+        event,
+        account,
+        event_admin: event_admin?(event, account),
+        event_lock_admin: (event_lock_admin?(event, account) if event&.locked? && event.organisation)
+      )
+    end
+  end
+
+  # For the routes that email people from an event. Its admins who can't yet, as it's waiting to be approved, are told why
+  def event_emailers_only!(event = @event)
+    kick!(redirect_url: event.path) unless event_admin?(event)
+    kick!(notice: t('helpers.access_control.event_awaiting_approval'), redirect_url: event.path) unless event_emailer?(event)
+  end
+
   def event_participant?(event = nil, account = current_account)
     event ||= @event
     cached_permission(:@event_participant_cache, event, account) do

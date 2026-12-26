@@ -1,0 +1,37 @@
+emails:
+  added_to_gathering:
+    added_html:
+      en: "%{name} added you to the gathering <strong>%{gathering}</strong> on Dandelion."
+      de: "%{name} hat Sie zur Zusammenkunft <strong>%{gathering}</strong> auf Dandelion hinzugefügt."
+      es: "%{name} te ha añadido al encuentro <strong>%{gathering}</strong> en Dandelion."
+      fr: "%{name} vous a ajouté au rassemblement <strong>%{gathering}</strong> sur Dandelion."
+      pt-PT: "%{name} adicionou-o ao encontro <strong>%{gathering}</strong> no Dandelion."
+      sv: "%{name} har lagt till dig i sammankomsten <strong>%{gathering}</strong> på Dandelion."
+    joined_html:
+      en: "Your email address was used to join the gathering <strong>%{gathering}</strong> on Dandelion."
+      de: "Mit Ihrer E-Mail-Adresse wurde der Zusammenkunft <strong>%{gathering}</strong> auf Dandelion beigetreten."
+      es: "Se ha usado tu dirección de correo para unirse al encuentro <strong>%{gathering}</strong> en Dandelion."
+      fr: "Votre adresse e-mail a été utilisée pour rejoindre le rassemblement <strong>%{gathering}</strong> sur Dandelion."
+      pt-PT: "O seu endereço de email foi utilizado para aderir ao encontro <strong>%{gathering}</strong> no Dandelion."
+      sv: "Din e-postadress har använts för att gå med i sammankomsten <strong>%{gathering}</strong> på Dandelion."
+    view_html:
+      en: "<a href=\"%{url}\">View the gathering</a>"
+      de: "<a href=\"%{url}\">Zusammenkunft ansehen</a>"
+      es: "<a href=\"%{url}\">Ver el encuentro</a>"
+      fr: "<a href=\"%{url}\">Voir le rassemblement</a>"
+      pt-PT: "<a href=\"%{url}\">Ver o encontro</a>"
+      sv: "<a href=\"%{url}\">Visa sammankomsten</a>"
+    set_up_html:
+      en: "<a href=\"%{url}\">Set up your account to view the gathering</a>"
+      de: "<a href=\"%{url}\">Richten Sie Ihr Konto ein, um die Zusammenkunft anzusehen</a>"
+      es: "<a href=\"%{url}\">Configura tu cuenta para ver el encuentro</a>"
+      fr: "<a href=\"%{url}\">Configurez votre compte pour voir le rassemblement</a>"
+      pt-PT: "<a href=\"%{url}\">Configure a sua conta para ver o encontro</a>"
+      sv: "<a href=\"%{url}\">Gör klart ditt konto för att se sammankomsten</a>"
+    not_expected:
+      en: "If you weren't expecting this, you can ignore this email."
+      de: "Wenn Sie dies nicht erwartet haben, können Sie diese E-Mail ignorieren."
+      es: "Si no esperabas este correo, puedes ignorarlo."
+      fr: "Si vous ne vous attendiez pas à cet e-mail, vous pouvez l'ignorer."
+      pt-PT: "Se não estava à espera deste email, pode ignorá-lo."
+      sv: "Om du inte väntade dig det här kan du bortse från mejlet."

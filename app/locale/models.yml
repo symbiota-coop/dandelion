@@ -582,6 +582,20 @@ models:
       fr: Tous les membres du rassemblement
       pt-PT: Todos os participantes no encontro
       sv: Alla i sammankomsten
+    added_subject:
+      en: "You've been added to a gathering on Dandelion"
+      de: "Sie wurden zu einer Zusammenkunft auf Dandelion hinzugefügt"
+      es: "Te han añadido a un encuentro en Dandelion"
+      fr: "Vous avez été ajouté à un rassemblement sur Dandelion"
+      pt-PT: "Foi adicionado a um encontro no Dandelion"
+      sv: "Du har lagts till i en sammankomst på Dandelion"
+    joined_subject:
+      en: "You've joined a gathering on Dandelion"
+      de: "Sie sind einer Zusammenkunft auf Dandelion beigetreten"
+      es: "Te has unido a un encuentro en Dandelion"
+      fr: "Vous avez rejoint un rassemblement sur Dandelion"
+      pt-PT: "Aderiu a um encontro no Dandelion"
+      sv: "Du har gått med i en sammankomst på Dandelion"
     welcome_subject:
       en: You're now a member of %{gathering_name}
       de: Sie sind jetzt Mitglied von %{gathering_name}
@@ -1223,6 +1237,14 @@ models:
       fr: Merci de soutenir Dandelion.
       pt-PT: Obrigado por apoiar o Dandelion.
       sv: Tack för att du stöder Dandelion.
+  organisation_email_approval:
+    approved_subject:
+      en: "%{name} can now email people in its own words"
+      de: "%{name} kann jetzt E-Mails mit eigenen Texten senden"
+      es: "%{name} ya puede enviar correos con sus propias palabras"
+      fr: "%{name} peut désormais envoyer des e-mails avec ses propres textes"
+      pt-PT: "%{name} já pode enviar emails com as suas próprias palavras"
+      sv: "%{name} kan nu mejla med egna ord"
   organisation:
     ticket_email_title_default:
       en: '[ticket_or_tickets] to [event_name]'
@@ -2233,6 +2255,27 @@ models:
       pt-PT: Parabéns por listar o seu primeiro evento no Dandelion!
       sv: "Grattis till ditt första listade evenemang på Dandelion!"
   event_notifications:
+    standard_tickets_subject:
+      en: "Your booking for %{name}"
+      de: "Ihre Buchung für %{name}"
+      es: "Tu reserva para %{name}"
+      fr: "Votre réservation pour %{name}"
+      pt-PT: "A sua reserva para %{name}"
+      sv: "Din bokning till %{name}"
+    standard_reminder_subject:
+      en: "Reminder about %{name}"
+      de: "Erinnerung an %{name}"
+      es: "Recordatorio sobre %{name}"
+      fr: "Rappel concernant %{name}"
+      pt-PT: "Lembrete sobre %{name}"
+      sv: "Påminnelse om %{name}"
+    standard_feedback_subject:
+      en: "How was %{name}?"
+      de: "Wie war %{name}?"
+      es: "¿Qué te pareció %{name}?"
+      fr: "Comment était %{name} ?"
+      pt-PT: "Como correu %{name}?"
+      sv: "Hur var %{name}?"
     ticket_type_waitlist_tickets_available_subject:
       en: "Tickets now available for %{ticket_type} at %{name}"
       de: "Tickets jetzt verfügbar für %{ticket_type} bei %{name}"

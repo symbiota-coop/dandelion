@@ -2644,6 +2644,30 @@ mongoid:
         fr: Sans référent
         pt-PT: Sem referenciador
         sv: Ingen referent
+      emails_approved_at:
+        de: E-Mails freigegeben am
+        es: Correos aprobados el
+        fr: E-mails approuvés le
+        pt-PT: Emails aprovados em
+        sv: E-post godkänd
+      emails_approval_account:
+        de: Konto, das E-Mails freigibt
+        es: Cuenta que aprueba los correos
+        fr: Compte approuvant les e-mails
+        pt-PT: Conta que aprova os emails
+        sv: Konto som godkänner e-post
+      emails_approval_requested_at:
+        de: E-Mail-Freigabe angefragt am
+        es: Aprobación de correos solicitada el
+        fr: Approbation des e-mails demandée le
+        pt-PT: Aprovação de emails pedida em
+        sv: Godkännande av e-post begärt
+      emails_blocked:
+        de: E-Mails gesperrt
+        es: Correos bloqueados
+        fr: E-mails bloqués
+        pt-PT: Emails bloqueados
+        sv: E-post blockerad
       referred_at:
         de: Empfohlen am
         es: Referido
@@ -3653,6 +3677,12 @@ mongoid:
         fr: Masquer de la barre latérale
         pt-PT: Ocultar da barra lateral
         sv: Dölj från sidofältet
+      welcome_on_page:
+        de: Willkommensnachricht auf der Seite
+        es: Mensaje de bienvenida en la página
+        fr: Message de bienvenue sur la page
+        pt-PT: Mensagem de boas-vindas na página
+        sv: Välkomstmeddelande på sidan
       added_without_applying:
         de: Ohne Bewerbung hinzugefügt
         es: Añadido sin solicitud

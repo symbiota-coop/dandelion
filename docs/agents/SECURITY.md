@@ -31,3 +31,12 @@ Don't rate limit by IP (`Dandelion/IpRateLimit`): serious attacks come through r
 - A route that costs us money or work for each request (an AI call, seconds of a web process) gets a cap for everyone at once, which bounds what it can cost however the requests are spread (`SiteLimit.allow?(:kind)`, `lib/security/site_limit.rb`), whose first request past it emails the admins
 - `read_timeout` applies to each read, not the whole reply, so a route that fetches from a server people name also needs an overall deadline and a cap on the reply's size (as Bluesky sign-in has: `lib/auth/atproto_strategy.rb`, `AtprotoOAuth.fetch`)
 - One that emails someone is limited by the address on the receiving end (`RecipientLimit`), so a flood aimed at one person stops without holding back everyone
+
+## Emails in other people's words
+
+Anyone can sign up, make an organisation or a gathering and type in anyone's address, so an email that carries what its sender wrote (a subject, text, links) mustn't go through Dandelion's own Mailgun account to people who didn't ask for it unless someone has checked who the sender is:
+
+- An organisation's own words go out only once it's approved (`Organisation#emails_approved?`, `models/concerns/organisation_email_approval.rb`). Until then `Event#email_template` picks the standard email, and the mailer sends nothing (`Pmail#needs_email_approval?`). A new email with an organiser's words needs the same check
+- While an event is locked, only those who could unlock it can have it email anyone (`Event.emailer?`)
+- A gathering's welcome email goes only to people who asked to join and have confirmed their address (`Membership#welcome_by_email?`)
+- Names shown in these standard emails go through `EmailHelper.h_without_links`

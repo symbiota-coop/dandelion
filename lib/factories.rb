@@ -11,6 +11,7 @@ FactoryBot.define do
     sequence(:slug) { |n| "organisation-#{n}" }
     stripe_pk { ENV['STRIPE_PK'] }
     stripe_sk { ENV['STRIPE_SK'] }
+    emails_approved_at { Time.now }
     account
   end
 

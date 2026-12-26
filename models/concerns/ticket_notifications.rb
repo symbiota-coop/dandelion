@@ -22,9 +22,12 @@ module TicketNotifications
 
     header_image_url, from_email = sender_info
 
+    own_words = event.own_words_in_emails?
+
     attachments = []
     attachments << ["ticket-#{event.name.parameterize}-#{order.id}.pdf", order.tickets_pdf.render] unless event.no_tickets_pdf
-    unless event.evergreen?
+    # Calendar files carry the event's location, which can be a link: the standard email links to a page instead
+    if own_words && !event.evergreen?
       if event.event_sessions.empty?
         attachments << ["event-#{event.name.parameterize}-#{order.id}.ics", event.ical(order: order).to_ical]
       else
@@ -35,15 +38,19 @@ module TicketNotifications
     end
 
     Mailer.deliver(
-      :tickets,
+      event.email_template(:tickets),
       to: email || [account.email, { 'token' => account.link_token_for_email, 'id' => account.id.to_s }],
-      subject: -> { EmailFields.replace_magic_tags(
-        event.ticket_email_title || I18n.t('models.ticket_notifications.default_subject', name: event.name),
-        event: event,
-        account: account,
-        orders: [order],
-        plain_text: true
-      ) },
+      subject: lambda {
+        next event.standard_email_subject(:tickets) unless own_words
+
+        EmailFields.replace_magic_tags(
+          event.ticket_email_title || I18n.t('models.ticket_notifications.default_subject', name: event.name),
+          event: event,
+          account: account,
+          orders: [order],
+          plain_text: true
+        )
+      },
       locals: { event: event, order: order, ticket: ticket, account: account, tickets_table: EmailHelper.render(:_tickets_table, event: event, account: account), header_image_url: header_image_url },
       stream: :tickets,
       microsoft_workaround: true,

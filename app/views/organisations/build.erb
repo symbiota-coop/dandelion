@@ -145,6 +145,9 @@
           </script>
         </div>
         <div role="tabpanel" class="tab-pane" id="tab-emails">
+          <% if @organisation.persisted? %>
+            <%= partial :'organisations/email_approval', locals: { organisation: @organisation } %>
+          <% end %>
           <script>
             $(function() {
               $('label[for$="_email_greeting"], label[for$="_email_body"]').hide()

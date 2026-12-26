@@ -64,6 +64,22 @@ Dandelion::App.controller do
     end
   end
 
+  # For Dandelion to email people in the organisation's own words (OrganisationEmailApproval)
+  post '/o/:slug/request_email_approval' do
+    @organisation = organisation_from_params
+    organisation_admins_only!
+    flash[:notice] = @organisation.request_email_approval!(current_account) ? t('controllers.organisations_admin.emails_approved') : t('controllers.organisations_admin.email_approval_requested')
+    redirect "#{@organisation.path}/edit#tab-emails"
+  end
+
+  post '/o/:slug/email_approval' do
+    @organisation = organisation_from_params
+    admins_only! # The organisation's own admins ask for it (above)
+    params[:approve] == '1' ? @organisation.approve_emails! : @organisation.block_emails!
+    flash[:notice] = params[:approve] == '1' ? t('controllers.organisations_admin.emails_approved') : t('controllers.organisations_admin.emails_blocked')
+    redirect "#{@organisation.path}/edit#tab-emails"
+  end
+
   get '/o/:slug/calendar_import' do
     @organisation = organisation_from_params
     organisation_admins_only!
