@@ -10,6 +10,8 @@ Dandelion::App.controller do
     flash.now[:error] = if params[:message] == 'sign_in_paused' && paused_until
                           wait = distance_of_time_in_words(Time.now, Time.at([paused_until.to_i, Time.now.to_i + 1].max))
                           "<strong>#{t('controllers.auth.too_many_wrong_passwords')}</strong> #{t('controllers.auth.try_again_in', wait: wait)}"
+                        elsif params[:message] == 'bluesky_busy'
+                          t('controllers.auth.bluesky_busy')
                         else
                           "<strong>#{t('controllers.auth.hmm')}</strong> #{t('controllers.auth.problem_signing_in')}"
                         end

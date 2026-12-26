@@ -9,7 +9,12 @@ module SiteLimit
     # An OpenRouter transcription each
     voice_note: { limit: 60, period: 1.hour, what: 'voice notes were transcribed' },
     # Splitting a Stripe CSV can take seconds of a web process
-    stripe_row_splitter: { limit: 20, period: 10.minutes, what: 'Stripe CSVs were split' }
+    stripe_row_splitter: { limit: 20, period: 10.minutes, what: 'Stripe CSVs were split' },
+    # Starting a Bluesky sign-in, or coming back from one, so a sign-in counts twice (OmniAuth::Strategies::Atproto).
+    # Each can hold a web thread for 10 seconds, so at worst 10 hold 100 seconds of threads every 5 minutes: about
+    # 33 seconds of a process with 3 threads. Few people use it (a handful a day at most), and this lets 5 sign in every
+    # 5 minutes. A short period, so people it holds back can soon try again
+    bluesky_sign_in: { limit: 10, period: 5.minutes, what: 'steps of signing in with Bluesky were taken' }
   }.freeze
 
   # Counts one more, and says whether that's still within the limit. The first one past it emails the admins

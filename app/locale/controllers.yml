@@ -382,6 +382,13 @@ controllers:
       fr: "Un problème est survenu lors de votre connexion."
       pt-PT: Ocorreu um problema ao iniciar a sua sessão.
       sv: Det blev ett problem när du skulle loggas in.
+    bluesky_busy:
+      en: Too many people are signing in with Bluesky right now. Please try again in a few minutes, or sign in another way.
+      de: Gerade melden sich zu viele Personen mit Bluesky an. Bitte versuchen Sie es in ein paar Minuten erneut oder melden Sie sich auf andere Weise an.
+      es: "Hay demasiadas personas iniciando sesión con Bluesky ahora mismo. Inténtalo de nuevo en unos minutos o inicia sesión de otra forma."
+      fr: "Trop de personnes se connectent avec Bluesky en ce moment. Veuillez réessayer dans quelques minutes ou vous connecter autrement."
+      pt-PT: Há demasiadas pessoas a iniciar sessão com o Bluesky neste momento. Tente novamente dentro de alguns minutos ou inicie sessão de outra forma.
+      sv: För många loggar in med Bluesky just nu. Försök igen om några minuter, eller logga in på ett annat sätt.
     already_connected:
       en: Someone's already connected to that account!
       de: Jemand ist bereits mit diesem Konto verbunden!
