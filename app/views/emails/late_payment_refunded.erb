@@ -1,0 +1,23 @@
+<div class="main">
+  <%== EmailHelper.render(:_greeting) %>
+  <p>
+    <%= t('.arrived_late_html', amount: amount, url: event.url, event: event.name) %>
+  </p>
+  <% if taken.include?(:credit) %>
+    <p><%= t('.credit_taken') %></p>
+  <% end %>
+  <% if taken.include?(:discount_code) %>
+    <p><%= t('.discount_code_taken') %></p>
+  <% end %>
+  <p>
+    <%= t('.refunded', provider: provider) %>
+  </p>
+  <p class="action">
+    <a href="<%= event.url %>"><%= t('.view_event') %></a>
+  </p>
+</div>
+<div class="footer">
+  <a href="<%= ENV['BASE_URI'] %>">
+    <img alt="<%= t('.logo_alt') %>" class="footer-logo" src="<%= ENV['BASE_URI'] %>/images/logos/logo-text.png">
+  </a>
+</div>

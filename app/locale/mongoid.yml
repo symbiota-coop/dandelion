@@ -3844,6 +3844,12 @@ mongoid:
         fr: Fin prévue le
         pt-PT: A concluir em
         sv: Slutförs
+      declined_at:
+        de: Abgelehnt am
+        es: Rechazado
+        fr: Refusé le
+        pt-PT: Recusada em
+        sv: Avvisad
       completed_at:
         de: Abgeschlossen am
         es: Completado

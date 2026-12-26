@@ -367,6 +367,25 @@ class MessagesEmailTemplatesTest < ActiveSupport::TestCase
     sent { order.notify_of_failed_purchase(Stripe::CardError.new('Your card was declined.', 'card_declined'), provider: 'Stripe', help: EventPaymentMethod.dashboard_help_for('Stripe')) }
   end
 
+  email 'late_payment', renders: %i[late_payment] do
+    event_with_admin
+    order = paid_order
+    accountless_order = paid_order
+    accountless_order.set(account_id: nil)
+    sent do
+      order.notify_organisers_of_late_payment(%i[credit discount_code], refunded: true)
+      order.notify_organisers_of_late_payment(%i[credit], refunded: false)
+      order.notify_organisers_of_late_payment(%i[discount_code], refunded: false, error: StandardError.new('No such charge'))
+      Order.find(accountless_order.id).notify_organisers_of_late_payment(%i[credit], refunded: true)
+    end
+  end
+
+  email 'late_payment_refunded', renders: %i[late_payment_refunded] do
+    event_with_admin
+    order = paid_order
+    sent { order.notify_buyer_of_declined_payment(%i[credit discount_code]) }
+  end
+
   email 'refund', renders: %i[refund] do
     event_with_admin
     order = paid_order
