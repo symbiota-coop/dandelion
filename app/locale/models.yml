@@ -2269,6 +2269,13 @@ models:
       pt-PT: "Nova submissão de evento: %{name}"
       sv: "Nytt inskickat evenemang: %{name}"
   order_notifications:
+    late_payment_subject:
+      en: "Late payment for %{name}"
+      de: "Verspätete Zahlung für %{name}"
+      es: "Pago tardío para %{name}"
+      fr: "Paiement tardif pour %{name}"
+      pt-PT: "Pagamento tardio para %{name}"
+      sv: "Sen betalning för %{name}"
     failed_refund_subject:
       en: "Refund failed: %{account} in %{name}"
       de: "Rückerstattung fehlgeschlagen: %{account} bei %{name}"

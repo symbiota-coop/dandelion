@@ -19,6 +19,7 @@ class Order
   include OrderPaymentMethods
   include OrderNotifications
   include OrderAccounting
+  include OrderLatePayments
   include Refundable
   include SignalMessaging
 
@@ -36,7 +37,7 @@ class Order
   has_many :notifications, as: :notifiable, dependent: :destroy
 
   def self.protected_attributes
-    %w[payment_completed completing_at completed_at token]
+    %w[payment_completed completing_at completed_at declined_at token]
   end
 
   before_validation do
@@ -160,11 +161,20 @@ class Order
     event.clear_cache if event
   end
 
-  def restore_and_complete
+  def restore_with_tickets
     tickets.deleted.each(&:restore)
     donations.deleted.each(&:restore)
     restore
     set(restored: true)
+  end
+
+  # An admin's choice (the deleted orders list), so its credit and discount code aren't checked
+  def restore_and_complete
+    restore_with_tickets
+    complete_and_send_tickets
+  end
+
+  def complete_and_send_tickets
     payment_completed!
     update_destination_payment
     send_tickets
@@ -175,25 +185,21 @@ class Order
     # Atomically claim the order so concurrent callers (webhook, return URL, poll) only complete it once.
     # If the process dies after this claim, completing_at stays set and retries are blocked. We handle that by human intervention.
     return unless Order.collection.find_one_and_update(
-      { _id: id, payment_completed: { '$ne' => true }, completing_at: nil },
+      { _id: id, payment_completed: { '$ne' => true }, completing_at: nil, declined_at: nil },
       { '$set' => { completing_at: Time.now } }
     )
 
     restoring = deleted?
-    if restoring
-      restore_and_complete
-    else
-      payment_completed!
-      update_destination_payment
-      send_tickets
-      create_order_notification
-    end
+    return if restoring && !restore_for_late_payment
+
+    complete_and_send_tickets
     # Quantity formulas count only paid tickets, and payment_completed! marks them paid without Ticket's callbacks. Last,
     # so the tickets have been sent whatever happens here
     event.refresh_sold_out_cache_and_notify_waitlist if event&.ticket_types&.any?(&:quantity_formula)
   rescue StandardError => e
     Order.collection.update_one({ _id: id }, { '$unset' => { completing_at: true } })
-    raise unless restoring
+    # Other bookings held the event, code or credit too long to check them: raised, so the provider sends its webhook again
+    raise if !restoring || e.is_a?(RecordLock::Busy)
 
     ErrorReporting.capture_exception(e, context: error_context)
   end

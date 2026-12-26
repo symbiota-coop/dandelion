@@ -87,6 +87,17 @@ class Organisationship
     credit_granted - credit_used
   end
 
+  # How far short of an amount the balance can be when they're compared through exchange rates, which move
+  CREDIT_EXCHANGE_MARGIN = 0.05
+
+  # Whether the balance is enough for credit applied to an order earlier. If currencies were converted to compare them,
+  # a balance that was just enough then can be a little short now, with nothing spent since
+  def covers_credit?(amount)
+    balance = credit_balance.exchange_to(amount.currency)
+    converted = ([amount.currency.iso_code] + creditings.map(&:currency)).any? { |currency| currency != organisation.currency }
+    balance.positive? && balance >= (converted ? amount * (1 - CREDIT_EXCHANGE_MARGIN) : amount)
+  end
+
   attr_accessor :skip_welcome
 
   def associate_with_relevant_local_groups!
