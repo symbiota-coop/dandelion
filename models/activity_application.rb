@@ -16,11 +16,13 @@ class ActivityApplication
   # settings, as they gave it to them. Nil if the form didn't ask or they left it blank
   field :location, type: String
   field :gender, type: String
+  # Where location is, [lng, lat], for the map: looked up in the background once the application's made
+  field :given_coordinates, type: Array
   # Whether someone not signed in made it with the email of an account that exists, so perhaps not the account's owner
   field :submitted_signed_out, type: Boolean
 
   def self.protected_attributes
-    %w[location gender submitted_signed_out]
+    %w[location gender given_coordinates submitted_signed_out]
   end
 
   has_many :posts, as: :commentable, dependent: :destroy
@@ -62,8 +64,16 @@ class ActivityApplication
     [{ gender: { '$in' => genders } }, { gender: nil, account_id: { '$in' => accounts.pluck(:id) } }]
   end
 
+  # The applications the map shows viewer: where the applicant gave a location, or else the account's own is one a map
+  # shows viewer
+  def self.with_coordinates_shown_to(viewer)
+    accounts = Account.and(:id.in => pluck(:account_id), :coordinates.ne => nil).location_shown_to(viewer)
+    self.and('$or' => [{ :given_coordinates.ne => nil }, { :account_id.in => accounts.pluck(:id) }])
+  end
+
+  # Where the map shows it, for the applications with_coordinates_shown_to gives
   def coordinates
-    account.coordinates
+    given_coordinates || account.coordinates
   end
 
   def lat
@@ -77,6 +87,16 @@ class ActivityApplication
   before_validation do
     self.word_count = answers.map { |_q, a| a }.join(' ').split.count if answers
   end
+
+  after_create :look_up_given_coordinates, if: :location
+  def look_up_given_coordinates
+    # The account's have just been looked up if the applicant gave them as its location. Not if it may have been someone
+    # else, so that nothing of the account's is ever taken for what they gave
+    found = account.coordinates if !submitted_signed_out && account.location == location
+    found ||= Geocoder.coordinates(location)&.reverse
+    set(given_coordinates: found) if found.present?
+  end
+  handle_asynchronously :look_up_given_coordinates
 
   after_create :send_notification
   def send_notification

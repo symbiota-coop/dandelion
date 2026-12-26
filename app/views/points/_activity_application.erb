@@ -1,4 +1,5 @@
-<% account = activity_application.account %>
+<% account = activity_application.account
+   location = ActivityApplication.details_shown_to(current_account, [activity_application])[activity_application.id][:location] %>
 <table>
   <tr>
     <td class="pe-2">
@@ -6,8 +7,8 @@
     </td>
     <td>
       <h4 class="mt-0"><a target="_parent" href="<%= activity_application.activity.path %>/activity_applications/<%= activity_application.id %>"><%= account.name %></a></h4>
-      <% if viewable?(account, :location) && !account.location.match(/[0-9]/) %>
-        <p><%= account.location %></p>
+      <% if location %>
+        <p><%= location %></p>
       <% end %>
     </td>
   </tr>

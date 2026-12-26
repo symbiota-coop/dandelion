@@ -27,7 +27,7 @@ class OrganisationsActivityApplicantPrivacyTest < ActiveSupport::TestCase
 
   def points_on_map
     get "#{@activity.path}/applications"
-    JSON.parse(last_response.body[/const points = (.*)$/, 1]).length
+    JSON.parse(last_response.body[/const points = (.*)$/, 1])
   end
 
   # The CSV the background job emails to the account, as rows
@@ -133,7 +133,7 @@ class OrganisationsActivityApplicantPrivacyTest < ActiveSupport::TestCase
     assert_equal [], applicants_listed(gender: 'Man')
     assert_equal [hidden.name], applicants_listed(gender: 'Other')
     assert_equal [open.name], applicants_listed(location: '1')
-    assert_equal 1, points_on_map
+    assert_equal 1, points_on_map.length
 
     { hidden => false, open => true }.each do |person, shown|
       get "#{@activity.path}/activity_applications/#{@activity.activity_applications.find_by(account: person).id}"
@@ -157,9 +157,68 @@ class OrganisationsActivityApplicantPrivacyTest < ActiveSupport::TestCase
     assert_equal [applicant.name], applicants_listed(gender: 'Man')
     assert_equal [], applicants_listed(gender: 'Other')
     assert_equal [applicant.name], applicants_listed(location: '1')
-    # The map is of where accounts are, which this one hides
-    assert_equal 0, points_on_map
     assert_equal ['Lisbon, Portugal', 'Man'], applications_csv(@account).first.values_at('location', 'gender')
+  end
+
+  test 'the map shows applicants where they said they are, whatever their privacy settings, and otherwise only those whose location is public' do
+    covers 'events/activity-application-map@719b55'
+    covers_route 'GET /points/:model/:id'
+    create_closed_activity
+    Delayed::Job.delete_all
+    Geocoder::Lookup::Test.add_stub('Lisbon, Portugal', [{ 'coordinates' => [38.72, -9.14] }])
+    Geocoder::Lookup::Test.add_stub('Nowhere at all', [])
+    people = { gave: 'Lisbon, Portugal', unknown: 'Nowhere at all', hidden: nil, public: nil }.to_h do |key, location|
+      person = create_person(key == :public ? 'Public' : 'Only me', name: "Person #{key}")
+      # As someone else could, so nothing of the account's may show in place of what was given
+      application_by(person, location: location, submitted_signed_out: true)
+      [key, person]
+    end
+    sign_in_with_rack(@account)
+    assert_equal 1, points_on_map.length, 'Only the public one, until the given locations are looked up'
+
+    run_jobs(:look_up_given_coordinates)
+    points = points_on_map
+    assert_equal 2, points.length
+    popups = points.to_h do |point|
+      get "/points/ActivityApplication/#{point['id']}"
+      assert last_response.ok?
+      [[point['lat'].round, point['lng'].round], last_response.body]
+    end
+    gave = popups.find { |(lat, _lng), _body| (lat - 38.72).abs < 2 }
+    shown = popups.find { |(lat, _lng), _body| (lat - 52.5).abs < 2 }
+    assert_includes gave.last, people[:gave].name
+    assert_includes gave.last, 'Lisbon, Portugal'
+    refute_includes gave.last, 'Berlin'
+    assert_includes shown.last, people[:public].name
+    assert_includes shown.last, 'Berlin, Germany'
+
+    # The popups are for the activity's admins, even with an id from its map
+    sign_in_with_rack(FactoryBot.create(:account))
+    points.each do |point|
+      get "/points/ActivityApplication/#{point['id']}"
+      assert_equal 403, last_response.status
+    end
+  end
+
+  test "a hidden location's popup is refused to the activity's admin when the applicant gave none" do
+    covers_route 'GET /points/:model/:id'
+    create_closed_activity
+    hidden, open = %w[Only\ me Public].map { |privacy| application_by(create_person(privacy)) }
+    sign_in_with_rack(@account)
+    { hidden => 403, open => 200 }.each do |application, status|
+      get "/points/ActivityApplication/#{CGI.escape(TokenEncryptor.encrypt("map:ActivityApplication:#{application.id}"))}"
+      assert_equal status, last_response.status
+    end
+  end
+
+  test "an application's coordinates are its account's, not looked up again, only when the applicant gave its location themselves" do
+    create_closed_activity
+    Geocoder::Lookup::Test.add_stub('Berlin, Germany', [{ 'coordinates' => [1.0, 2.0] }])
+    themselves = application_by(create_person('Only me'), location: 'Berlin, Germany')
+    perhaps_not = application_by(create_person('Only me'), location: 'Berlin, Germany', submitted_signed_out: true)
+    run_jobs(:look_up_given_coordinates)
+    assert_equal BERLIN, themselves.reload.given_coordinates
+    assert_equal [2.0, 1.0], perhaps_not.reload.given_coordinates
   end
 
   test 'an account shows its own location and gender to the admins its privacy settings let see them' do
@@ -280,7 +339,7 @@ class OrganisationsActivityApplicantPrivacyTest < ActiveSupport::TestCase
     assert_equal [[nil, nil, false]], applications.map { |a| [a.location, a.gender, a.submitted_signed_out] }.uniq
     assert_equal email, person.reload.email
     assert_nil Account.find_by(email: 'unknown@example.com')
-    %w[location gender submitted_signed_out].each { |field| assert_includes ActivityApplication.protected_attributes, field }
+    %w[location gender given_coordinates submitted_signed_out].each { |field| assert_includes ActivityApplication.protected_attributes, field }
   end
 
   test 'applying signed out with no email goes back to the form' do

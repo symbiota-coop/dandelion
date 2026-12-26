@@ -94,7 +94,7 @@ Dandelion::App.controller do
     @activity_applications = @activity_applications.and(:created_at.lt => @to + 1) if @to
     @order = params[:order] || 'created_at'
     @activity_applications = @activity_applications.order("#{@order} desc")
-    @points = @activity_applications.and(:account_id.in => @activity.applicants.and(:coordinates.ne => nil).location_shown_to(current_account).pluck(:id))
+    @points = @activity_applications.with_coordinates_shown_to(current_account)
     erb :'activity_applications/activity_applications'
   end
 

@@ -7,11 +7,16 @@ Dandelion::App.controller do
 
     object = decrypted[:model_name].constantize.find(decrypted[:id]) || not_found
 
+    # An application is on its activity's applications map, for the activity's admins: at the location given on its form,
+    # or else as for a person
+    halt 403 if object.is_a?(ActivityApplication) && !activity_admin?(object.activity)
+    given = object.is_a?(ActivityApplication) && object.given_coordinates
+
     # A person, or the person an application or membership is of: only if their location is public and so is their
     # profile (a private profile is visible only to its own account), and a person also if it's shared with the viewer
     # in a gathering (location_point_viewable?)
     account = decrypted[:model_name] == 'Account' ? object : (object.account if %w[ActivityApplication Organisationship].include?(decrypted[:model_name]))
-    halt 403 if account && !location_point_viewable?(account, in_gatherings: decrypted[:model_name] == 'Account')
+    halt 403 if account && !given && !location_point_viewable?(account, in_gatherings: decrypted[:model_name] == 'Account')
 
     # Only listed private sessions are on the map, and secret ones on their creator's (My private sessions)
     not_found if object.is_a?(PrivateSession) && object.secret && object.account_id != current_account&.id
