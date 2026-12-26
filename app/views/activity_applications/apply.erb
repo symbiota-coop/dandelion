@@ -29,6 +29,18 @@
         <%= rich_text(@activity.extra_info_for_application_form) %>
       <% end %>
       <% form_for @account, "#{@activity.path}/apply", id: 'application-form', class: 'mt-3' do |f| %>
+        <% unless current_account %>
+          <script>
+            $(function () {
+              $('#application-form').on('submit', function () {
+                if ($(this).find('.g-recaptcha').length && (!grecaptcha || grecaptcha.getResponse().length === 0)) {
+                  alert(<%== t('.confirm_not_robot').to_json %>)
+                  return false
+                }
+              })
+            })
+          </script>
+        <% end %>
         <%= hidden_field_tag :via, value: (session[:via] if session[:via]) %>
         <% unless @activity.hide_location %>
           <script>
@@ -39,12 +51,15 @@
           </script>
         <% end %>
         <%= f.text_block :name %>
-        <%= f.email_block :email %>
+        <%= f.email_block :email if !current_account || @activityship %>
         <%= f.image_block :image unless @activity.hide_image %>
         <%= f.text_block :location unless @activity.hide_location %>
         <%= f.date_block :date_of_birth unless @activity.hide_date_of_birth %>
         <%= f.select_block :gender unless @activity.hide_gender %>
         <%= partial :'questions/questions', locals: { questions: @activity.application_questions } %>
+        <% if ENV['RECAPTCHA_SITE_KEY'] && !current_account %>
+          <div class="g-recaptcha mb-2" data-sitekey="<%= ENV['RECAPTCHA_SITE_KEY'] %>"></div>
+        <% end %>
         <%= f.submit_block button_text: t('.apply') %>
       <% end %>
     <% end %>

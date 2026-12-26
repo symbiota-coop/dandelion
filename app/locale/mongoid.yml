@@ -3142,6 +3142,24 @@ mongoid:
         fr: Via
         pt-PT: Através de
         sv: Via
+      location:
+        de: Ort
+        es: Ubicación
+        fr: Lieu
+        pt-PT: Localização
+        sv: Plats
+      gender:
+        de: Geschlecht
+        es: Género
+        fr: Genre
+        pt-PT: Género
+        sv: Kön
+      submitted_signed_out:
+        de: Abgemeldet eingereicht
+        es: Enviado sin sesión iniciada
+        fr: Soumis sans être connecté
+        pt-PT: Submetida sem sessão iniciada
+        sv: Skickad utloggad
     activityship:
       admin:
         de: Administrator

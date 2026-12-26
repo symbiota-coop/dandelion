@@ -1,0 +1,13 @@
+<%# What the applicant gave on the application form. The account's own details show above, as its privacy settings allow %>
+<% if activity_application.location %>
+  <p>
+    <strong><%= t('common.location') %></strong>
+  </p>
+  <p><%= activity_application.location %></p>
+<% end %>
+<% if activity_application.gender %>
+  <p>
+    <strong><%= t('common.gender') %></strong>
+  </p>
+  <p><%= Account.gender_name(activity_application.gender) %></p>
+<% end %>

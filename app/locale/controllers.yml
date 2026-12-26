@@ -346,6 +346,13 @@ controllers:
       fr: "Vous participez déjà à cette activité"
       pt-PT: Já faz parte dessa atividade
       sv: Du är redan med i den aktiviteten
+    already_applied:
+      en: You've already applied to that activity
+      de: Sie haben sich bereits für diese Aktivität beworben
+      es: Ya has enviado una solicitud a esa actividad
+      fr: Vous avez déjà postulé à cette activité
+      pt-PT: Já se candidatou a essa atividade
+      sv: Du har redan ansökt till den aktiviteten
     csv_emailed:
       en: You will receive the CSV via email shortly.
       de: Sie erhalten die CSV-Datei in Kürze per E-Mail.

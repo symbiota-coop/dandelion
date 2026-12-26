@@ -408,6 +408,8 @@ Edit your event(s) and assign them to this new activity. Now, people will have t
 
 You'll be notified via email when people apply. <!-- claim: activity-application-emails-organisers -->
 
+An activity's applications show the location and gender each person gave on the application form. <!-- claim: activity-application-given-details --> Where they gave none, their account's are shown only if its privacy settings let you see them. <!-- claim: activity-application-account-privacy -->
+
 ## Event boosts
 
 Dandelion has a 'boosted event' slot at the top of the event listings. <!-- claim: boosted-slot --> If you'd like your event to show there, you can boost your event from the **Boosts** page in the event admin menu.
