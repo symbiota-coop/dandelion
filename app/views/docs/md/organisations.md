@@ -57,6 +57,8 @@ See [Mollie](/docs/events#taking-payments-with-mollie), [PayPal](/docs/events#ta
 
 GoCardless Instant Bank Pay and instalments are only offered at checkout for **GBP** and **EUR** events (UK and supported Eurozone countries). <!-- claim: gocardless-gbp-eur-only --> For other currencies, use Stripe, Mollie, PayPal, or another processor.
 
+Your GoCardless webhook URL includes your organisation's URL. If you change your organisation's URL, change the webhook endpoint in GoCardless to match, or Dandelion won't hear about payments and tickets won't be confirmed. The settings page warns you and shows the new webhook URL as you change it. <!-- claim: gocardless-webhook-url-change-warning -->
+
 Each processor has a smallest payment it takes: £1 or €1 with GoCardless, which with instalments is £1 or €1 for each instalment, and with Stripe £0.30, €0.50 or $0.50 (more in some currencies, such as SEK 3). A booking that comes to less can't be paid that way, and the buyer is asked to choose another way to pay or a higher price or donation. <!-- claim: payment-minimums -->
 
 ## Analytics

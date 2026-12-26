@@ -81,6 +81,21 @@
         <div class="slugify">
           <%= f.shorturl_block :slug, stem: "#{ENV['BASE_URI']}/o/" %>
         </div>
+        <% if @organisation.persisted? && @organisation.gocardless_endpoint_secret %>
+          <div class="alert alert-warning" id="gocardless-webhook-warning" style="display: none">
+            <i class="bi bi-exclamation-triangle-fill"></i> <%= t('.gocardless_webhook_warning_html') %>
+          </div>
+          <script>
+            $(function () {
+              const slug = $('#organisation_slug')
+              const savedSlug = <%== (@edit_slug || @organisation.slug).to_json %>
+              slug.on('input', function () {
+                $('#gocardless-webhook-warning .webhook-url').text(<%== "#{ENV['BASE_URI']}/o/".to_json %> + slug.val() + '/gocardless_webhook')
+                $('#gocardless-webhook-warning').toggle(slug.val() !== savedSlug)
+              }).trigger('input')
+            })
+          </script>
+        <% end %>
         <% if @organisation.persisted? %>
           <%= f.wysiwyg_block :intro_text %>
           <%= f.url_block :website %>

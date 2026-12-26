@@ -105,6 +105,13 @@ organisations:
       fr: "Balises magiques :"
       pt-PT: "Etiquetas mágicas:"
       sv: "Magiska taggar:"
+    gocardless_webhook_warning_html:
+      en: 'Changing this also changes your GoCardless webhook URL. Once you''ve saved, change the webhook endpoint in GoCardless to <span class="underline-dotted webhook-url"></span>, or GoCardless payments won''t be confirmed and buyers won''t get their tickets.'
+      de: 'Wenn Sie dies ändern, ändert sich auch Ihre GoCardless-Webhook-URL. Ändern Sie nach dem Speichern den Webhook-Endpunkt in GoCardless zu <span class="underline-dotted webhook-url"></span>, sonst werden GoCardless-Zahlungen nicht bestätigt und Käufer erhalten ihre Tickets nicht.'
+      es: 'Si cambias esto, también cambia la URL de tu webhook de GoCardless. Después de guardar, cambia el endpoint del webhook en GoCardless a <span class="underline-dotted webhook-url"></span>; si no, los pagos de GoCardless no se confirmarán y quienes compren no recibirán sus entradas.'
+      fr: 'Cette modification change aussi l''URL de votre webhook GoCardless. Après avoir enregistré, remplacez le point de terminaison du webhook dans GoCardless par <span class="underline-dotted webhook-url"></span>, sinon les paiements GoCardless ne seront pas confirmés et les acheteurs ne recevront pas leurs billets.'
+      pt-PT: 'Esta alteração muda também o URL do seu webhook do GoCardless. Depois de guardar, altere o endpoint do webhook no GoCardless para <span class="underline-dotted webhook-url"></span>; caso contrário, os pagamentos do GoCardless não serão confirmados e os compradores não receberão os seus bilhetes.'
+      sv: 'Om du ändrar detta ändras även din webhook-adress för GoCardless. När du har sparat behöver du ändra webhookens slutpunkt i GoCardless till <span class="underline-dotted webhook-url"></span>, annars bekräftas inte GoCardless-betalningar och köparna får inte sina biljetter.'
     mailgun_link_html:
       en: If you'd like to use Dandelion's mailer to email everyone following your organisation, or people following your organisation's activities and local groups, you'll need to link a <a href="https://www.mailgun.com/pricing/">paid Mailgun account</a> (from $15/month for 10,000 emails).
       de: Wenn Sie den Newsletter von Dandelion nutzen möchten, um allen zu mailen, die Ihrer Organisation folgen, oder Personen, die den Aktivitäten und Lokalgruppen Ihrer Organisation folgen, müssen Sie ein <a href="https://www.mailgun.com/pricing/">kostenpflichtiges Mailgun-Konto</a> verknüpfen (ab 15 $/Monat für 10.000 E-Mails).

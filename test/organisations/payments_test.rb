@@ -70,6 +70,39 @@ class OrganisationPaymentsTest < ActiveSupport::TestCase
     assert_nil @organisation.reload.mollie_api_key
   end
 
+  test "changing an organisation's URL warns that its GoCardless webhook URL changes too" do
+    covers 'organisations/gocardless-webhook-url-change-warning@c08ee2'
+    create_organisation(gocardless_access_token: 'sandbox_token', gocardless_endpoint_secret: 'webhook_secret')
+    slug = @organisation.slug
+    new_slug = "#{slug}-renamed"
+    sign_in(@account)
+
+    visit "/o/#{slug}/edit"
+    assert page.has_field?('URL', with: slug)
+    assert page.has_no_content?('changes your GoCardless webhook URL')
+
+    fill_in 'URL', with: new_slug
+    assert page.has_content?('changes your GoCardless webhook URL')
+    assert_equal "#{ENV['BASE_URI']}/o/#{new_slug}/gocardless_webhook", find('#gocardless-webhook-warning .webhook-url').text
+
+    fill_in 'URL', with: slug
+    assert page.has_no_content?('changes your GoCardless webhook URL')
+
+    fill_in 'URL', with: new_slug
+    click_button 'Update organisation'
+    assert page.has_content? 'The organisation was saved'
+    assert_equal new_slug, @organisation.reload.slug
+  end
+
+  test "changing an organisation's URL gives no GoCardless warning without its webhook" do
+    create_organisation
+    sign_in(@account)
+    visit "/o/#{@organisation.slug}/edit"
+    fill_in 'URL', with: "#{@organisation.slug}-renamed"
+    assert page.has_button?('Update organisation')
+    assert page.has_no_css?('#gocardless-webhook-warning', visible: :all)
+  end
+
   test 'organisation admins cannot set contribution or platform-only fields' do
     create_organisation
     sign_in_with_rack(@account)
