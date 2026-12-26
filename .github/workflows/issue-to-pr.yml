@@ -1,7 +1,7 @@
 name: Issue to PR (Claude)
 
 # When someone with write access to the repo opens an issue, Claude works on it and opens a pull request from
-# claude/issue-<number> (ruby.yml tests claude/** branches), or comments on the issue if there's nothing to change.
+# claude/issue-<number> (which ruby.yml tests), or comments on the issue if there's nothing to change.
 # Add the no-pr label when opening an issue to skip it.
 #
 # So do the bugs the daily bug reviews report. Their issues come from bots, which have no write access (claude[bot] is a

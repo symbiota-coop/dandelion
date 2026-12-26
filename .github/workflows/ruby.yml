@@ -1,9 +1,10 @@
 name: Ruby
 
 on:
-  # Claude Code's branches too, so its work is tested before it reaches master
+  # Only master: other branches are tested by their pull request, as a push that started a run too would leave the pull
+  # request showing the cancelled one's checks as failed
   push:
-    branches: [ master, 'claude/**' ]
+    branches: [ master ]
   # Run workflow with coverage ticked (or `gh workflow run Ruby -f coverage=true`) measures test coverage too
   workflow_dispatch:
     inputs:
@@ -24,7 +25,7 @@ on:
 permissions:
   contents: read
 
-# A branch's push and its pull request share one group, so the two runs a push starts are one; a fork's branch is
+# A branch's newest run cancels its older ones, whether its pull request or a dispatch started them; a fork's branch is
 # named with its repository, so a fork's master can't cancel ours
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.head_ref || github.ref_name }}
