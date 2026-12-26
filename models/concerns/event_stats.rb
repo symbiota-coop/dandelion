@@ -75,6 +75,8 @@ module EventStats
     @transferred_order_ids = transferred_order_ids
     # As ticket_counts: the tickets that weren't made available again, by type
     @ticket_counts = ticket_rows.reject(&:made_available_at).map(&:ticket_type_id).tally.tap { |counts| counts.default = 0 }
+    # As complete_ticket_counts
+    @complete_ticket_counts = complete_ticket_rows.reject(&:made_available_at).map(&:ticket_type_id).tally.tap { |counts| counts.default = 0 }
     @stats_preloaded = true
   end
 

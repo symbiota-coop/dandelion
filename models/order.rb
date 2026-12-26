@@ -188,6 +188,9 @@ class Order
       send_tickets
       create_order_notification
     end
+    # Quantity formulas count only paid tickets, and payment_completed! marks them paid without Ticket's callbacks. Last,
+    # so the tickets have been sent whatever happens here
+    event.refresh_sold_out_cache_and_notify_waitlist if event&.ticket_types&.any?(&:quantity_formula)
   rescue StandardError => e
     Order.collection.update_one({ _id: id }, { '$unset' => { completing_at: true } })
     raise unless restoring

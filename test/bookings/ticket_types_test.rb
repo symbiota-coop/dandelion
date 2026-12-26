@@ -651,6 +651,48 @@ class TicketTypesTest < ActiveSupport::TestCase
     refute @follower.sold_out_cache
   end
 
+  test 'quantity formula counts a held ticket only once its order is paid, then emails the waitlist' do
+    covers 'events/formula-counts-confirmed-only@b492ab'
+    create_role_balance_event(follower_description: '[=Leader*1]')
+    @event.set(allow_ticket_type_waitlists: true)
+    @leader.set(price: 10)
+    waiter = FactoryBot.create(:account)
+    TicketTypeWaitship.create!(ticket_type: @follower, account: waiter)
+    follower = -> { Event.find(@event.id).ticket_types.find(@follower.id) }
+
+    # The first attempt is never paid for, the second is
+    _abandoned, order = Array.new(2) do
+      Order.create!(event: @event, account: FactoryBot.create(:account), value: 10, currency: @event.currency, payment_completed: false).tap do |held|
+        held.tickets.create!(event: @event, account: held.account, ticket_type: @leader, price: 10)
+      end
+    end
+    refute order.tickets.first.payment_completed?
+    # Held tickets still take places of their own type
+    assert_equal 48, Event.find(@event.id).ticket_types.find(@leader.id).remaining
+    assert_equal 0, follower.call.effective_quantity
+    assert_equal 0, Event.preload_stats(Event.and(id: @event.id)).first.ticket_types.find(@follower.id).effective_quantity
+    assert follower.call.sold_out_cache
+    Delayed::Job.delete_all
+
+    Order.find(order.id).complete_or_restore
+
+    assert_equal 1, follower.call.effective_quantity
+    assert_equal false, follower.call.sold_out_cache
+    emails = emails_sent_by_jobs(:send_ticket_type_waitlist_tickets_available).select { |email| email.recipients.any? }
+    assert_equal [[waiter.email]], emails.map(&:recipients)
+  end
+
+  test 'quantity formula counts free and complimentary tickets' do
+    covers 'events/formula-counts-confirmed-only@b492ab'
+    create_role_balance_event(follower_description: '[=Leader*1]')
+    @leader.tickets.create!(event: @event, account: FactoryBot.create(:account))
+    assert_equal 1, Event.find(@event.id).ticket_types.find(@follower.id).effective_quantity
+
+    @leader.set(price: 10)
+    Ticket.create!(event: Event.find(@event.id), ticket_type: TicketType.find(@leader.id), account: FactoryBot.create(:account), complimentary: true)
+    assert_equal 2, Event.find(@event.id).ticket_types.find(@follower.id).effective_quantity
+  end
+
   test 'duplicating an event copies a quantity formula description' do
     create_role_balance_event
     duplicate = @event.duplicate!(@account)

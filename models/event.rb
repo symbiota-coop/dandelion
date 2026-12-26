@@ -378,8 +378,15 @@ class Event
     @ticket_counts ||= tickets.and(made_available_at: nil).counts_by_type
   end
 
+  # As ticket_counts, without tickets held while they're paid for: what a quantity formula counts as sold, so a
+  # booking that's never paid for (or a second attempt at one) releases no tickets of the linked type
+  def complete_ticket_counts
+    @complete_ticket_counts ||= tickets.complete.and(made_available_at: nil).counts_by_type
+  end
+
   def reset_ticket_counts
     remove_instance_variable(:@ticket_counts) if defined?(@ticket_counts)
+    remove_instance_variable(:@complete_ticket_counts) if defined?(@complete_ticket_counts)
   end
 
   # Ticket types are looked up from to_a rather than with ticket_types.detect: Mongoid only keeps an association's

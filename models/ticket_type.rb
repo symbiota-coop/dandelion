@@ -240,7 +240,7 @@ class TicketType
       next 0 if other.id == id
       next 0 unless other.name.to_s.downcase.include?(needle)
 
-      event.ticket_counts[other.id]
+      event.complete_ticket_counts[other.id]
     end
   end
 end

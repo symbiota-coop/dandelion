@@ -74,6 +74,7 @@ To release tickets of one type based on sales of another, put a formula at the e
 That means: sell at most `max(matching tickets sold × 1.1, 15)`, and never more than this type's Quantity. <!-- claim: formula-max-capped-by-quantity -->
 
 - `Leader` is matched as a case-insensitive substring of other ticket type names on the same event (not this type). Sold counts of all matches are added together. <!-- claim: formula-matches-other-types-by-substring -->
+- Only confirmed tickets count as sold: paid, free and complimentary ones. A ticket held while its buyer pays doesn't release any until the payment is confirmed. <!-- claim: formula-counts-confirmed-only -->
 - `1.1` is the multiplier. `:15` is an optional minimum to release even if nothing matching has sold yet. <!-- claim: formula-multiplier-and-minimum -->
 - The formula is stripped from the description buyers see. <!-- claim: formula-stripped-from-description -->
 
