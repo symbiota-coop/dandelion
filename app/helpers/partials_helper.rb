@@ -27,6 +27,13 @@ Dandelion::App.helpers do
     end
   end
 
+  # These params' values as a short digest, for the key of a cp whose content depends on them. A key can't use
+  # request.query_string, as params come from a request's body too. As JSON, a string, an array and a hash that read
+  # alike differ, and params not named here don't change it
+  def params_digest(*names)
+    Digest::SHA256.hexdigest(names.map { |name| params[name] }.to_json)
+  end
+
   # Loads the fragments for keys in one query, for cp to use rather than querying each key itself
   def prefetch_fragments(keys)
     keys = keys.map { |key| Fragment.localized_key(key) }
