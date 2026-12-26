@@ -141,12 +141,9 @@ jobs:
           npm ci
           git config core.hooksPath .githooks
 
-      # The app needs it to boot, so the tests do (as in ruby.yml, which says why the Microsoft source goes and what the
-      # plugins are for)
+      # The app needs it to boot, so the tests do
       - name: Install libvips
-        run: |
-          grep -l packages.microsoft.com /etc/apt/sources.list.d/* | xargs -r sudo rm -f
-          sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends libvips-tools libheif-plugin-libde265 libheif-plugin-x265 libheif-plugin-dav1d
+        uses: $/.github/actions/install-libvips
 
       - name: Load env from .env.test.example
         run: | # zizmor: ignore[github-env] -- from master's .env.test.example, which checkout fetches for workflow_run too, not the triggering run's code
