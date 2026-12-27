@@ -3814,6 +3814,12 @@ mongoid:
         fr: Crédit appliqué
         pt-PT: Crédito aplicado
         sv: Tillämpad tillgodohavande
+      credit_exchange_rates:
+        de: Wechselkurse des Guthabens
+        es: Tipos de cambio del crédito
+        fr: Taux de change du crédit
+        pt-PT: Taxas de câmbio do crédito
+        sv: Växelkurser för tillgodohavandet
       fixed_discount_applied:
         de: Angewandter fester Rabatt
         es: Descuento fijo aplicado

@@ -37,7 +37,7 @@ class Order
   has_many :notifications, as: :notifiable, dependent: :destroy
 
   def self.protected_attributes
-    %w[payment_completed completing_at completed_at declined_at token]
+    %w[payment_completed completing_at completed_at declined_at token credit_exchange_rates]
   end
 
   before_validation do
