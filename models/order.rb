@@ -47,8 +47,8 @@ class Order
     if !percentage_discount && (monthly_donor_discount = event.monthly_donor_discount(account))
       self.percentage_discount_monthly_donor = monthly_donor_discount
     end
-    if ref && !affiliate_id && (referrer = Account.find_by(username: ref.to_s.strip.downcase))
-      self.affiliate_type = 'Account'
+    if ref && !affiliate_id && (referrer = Order.referrer_from(ref))
+      self.affiliate_type = referrer.class.to_s
       self.affiliate_id = referrer.id
     end
     if cohost && !affiliate_type && !affiliate_id
@@ -91,6 +91,13 @@ class Order
   end
   after_destroy do
     event.clear_cache if event
+  end
+
+  # Who an event link's ref names: a person by username, or an organisation as o/ and its slug, as in its URL. The o/ tells
+  # them apart, as an organisation's slug can also be someone's username
+  def self.referrer_from(ref)
+    ref = ref.to_s.strip.downcase
+    ref.start_with?('o/') ? Organisation.find_by(slug: ref.delete_prefix('o/')) : Account.find_by(username: ref)
   end
 
   def self.affiliate_types
