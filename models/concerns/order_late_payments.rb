@@ -49,11 +49,15 @@ module OrderLatePayments
     event.organisation.organisationships.find_by(account: account) if account
   end
 
+  def credit_available?
+    credit_organisationship&.covers_credit?(Money.new(credit_applied * 100, currency), exchange_rates: credit_exchange_rates)
+  end
+
   # Which of :credit and :discount_code the order used and can't have back. The order is deleted, so it isn't counted
   # itself. A code that has been deleted can't be used either
   def discounts_taken
     taken = []
-    taken << :credit if uses_credit? && !credit_organisationship&.covers_credit?(Money.new(credit_applied * 100, currency))
+    taken << :credit if uses_credit? && !credit_available?
     taken << :discount_code if discount_code_id && (discount_code.nil? || discount_code.exhausted?(excluding: self))
     taken
   end

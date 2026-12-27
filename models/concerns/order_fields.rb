@@ -15,6 +15,9 @@ module OrderFields
     field :opt_in_organisation, type: Mongoid::Boolean
     field :opt_in_facilitator, type: Mongoid::Boolean
     field :credit_applied, type: Float
+    # The rates the credit balance was converted at to work out credit_applied ({ 'EUR_GBP' => 0.8 }), or nil if it was
+    # all in one currency, for checking it again if the payment is late (OrderLatePayments)
+    field :credit_exchange_rates, type: Hash
     field :fixed_discount_applied, type: Float
     field :organisation_revenue_share, type: Float
     field :hear_about, type: String

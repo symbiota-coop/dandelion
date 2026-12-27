@@ -118,6 +118,12 @@ class Quote
     @credit_applied
   end
 
+  # The exchange rates used to work out credit_applied, or nil if there were none (Order#credit_exchange_rates)
+  def credit_exchange_rates
+    compute
+    @credit_exchange_rates
+  end
+
   def fixed_discount_applied
     compute
     @fixed_discount_applied
@@ -235,14 +241,16 @@ class Quote
   def apply_credit
     return unless (organisationship = @event.organisation.organisationships.find_by(account: @account))
 
+    bank = RecordedRatesBank.new
     begin
-      credit_balance = organisationship.credit_balance.exchange_to(currency)
+      credit_balance = organisationship.credit_balance_in(currency, bank: bank)
     rescue Money::Bank::UnknownRate, Money::Currency::UnknownCurrency
       return
     end
     return unless credit_balance.positive?
 
     @credit_applied = [credit_balance, running_total].min.cents.to_f / 100
+    @credit_exchange_rates = bank.recorded_rates if bank.recorded_rates.any?
   end
 
   def apply_fixed_discount

@@ -311,15 +311,81 @@ class LatePaymentsTest < ActiveSupport::TestCase
     assert completed?(order)
   end
 
-  test 'credit converted between currencies may be a little short, as rates move, but not credit in one currency' do
+  # With euros to the pound at this rate, and other rates as they are
+  def with_euros_per_pound(rate, &)
+    get_rate = Money.default_bank.method(:get_rate)
+    rates = { %w[GBP EUR] => rate, %w[EUR GBP] => 1 / rate }
+    Money.default_bank.stub(:get_rate, ->(from, to, *) { rates[[from.to_s, to.to_s]] || get_rate.call(from, to) }, &)
+  end
+
+  def spend_credit(amount, currency: 'GBP')
+    @event.orders.create!(account: @buyer, currency: currency, value: 0, credit_applied: amount, payment_completed: true)
+  end
+
+  test 'a late payment restores its order when rates have moved since, on credit spent earlier in another currency' do
+    covers 'events/late-payment-restores-order@d8f3c5'
+    @organisation.set(currency: 'GBP')
+    grant_credit(@buyer, amount: 100)
+    spend_credit(60, currency: 'EUR')
+    order = with_euros_per_pound(1.2) { expired_order('tr_1') }
+    assert_equal 50, order.credit_applied
+    assert_equal({ 'EUR_GBP' => 1 / 1.2 }, order.credit_exchange_rates)
+
+    with_euros_per_pound(1.15) do
+      assert_equal Money.new(47_83, 'GBP'), credit_balance
+      with_mollie do |refunds|
+        pay('tr_1')
+        assert_empty listed(refunds)
+      end
+    end
+    assert completed?(order)
+  end
+
+  test 'a late payment in another currency is refunded if even a little of its credit has been spent, and otherwise not' do
+    covers 'events/late-payment-restores-order@d8f3c5', 'events/late-payment-refunded@087470'
+    @organisation.set(currency: 'GBP')
+    create_event(prices: [100], suggested_donation: 0, currency: 'EUR')
+    grant_credit(@buyer, amount: 80, currency: 'GBP')
+    orders = with_euros_per_pound(1.2) { %w[tr_1 tr_2].map { |id| expired_order(id) } }
+    assert_equal [96, 96], orders.map(&:credit_applied)
+
+    spent = spend_credit(3)
+    with_euros_per_pound(1.2) do
+      with_mollie do |refunds|
+        pay('tr_1')
+        assert_equal [['tr_1', '4.00']], listed(refunds)
+      end
+    end
+    assert_declined(orders[0])
+
+    spent.destroy
+    with_euros_per_pound(1.1) do
+      with_mollie do |refunds|
+        pay('tr_2')
+        assert_empty listed(refunds)
+      end
+    end
+    assert completed?(orders[1])
+  end
+
+  test 'credit is enough at the rates it was applied at, or at the rates now, and to the penny in one currency' do
     @organisation.set(currency: 'GBP')
     grant_credit(@buyer, amount: 90)
     organisationship = @organisation.organisationships.find_by(account: @buyer)
-    euros = organisationship.credit_balance.exchange_to('EUR')
-
     assert organisationship.covers_credit?(Money.new(90_00, 'GBP'))
     refute organisationship.covers_credit?(Money.new(90_01, 'GBP'))
-    assert organisationship.covers_credit?(euros * 1.03)
-    refute organisationship.covers_credit?(euros * 1.1)
+
+    applied = Money.new(108_00, 'EUR')
+    rates = { 'GBP_EUR' => 1.2 }
+    with_euros_per_pound(1.15) do
+      refute organisationship.covers_credit?(applied)
+      assert organisationship.covers_credit?(applied, exchange_rates: rates)
+      refute organisationship.covers_credit?(applied + Money.new(1, 'EUR'), exchange_rates: rates)
+    end
+
+    # Some has been spent, but the pounds left are worth more euros now
+    spend_credit(5)
+    with_euros_per_pound(1.2) { refute organisationship.covers_credit?(applied, exchange_rates: rates) }
+    with_euros_per_pound(1.3) { assert organisationship.covers_credit?(applied, exchange_rates: rates) }
   end
 end

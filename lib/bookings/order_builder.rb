@@ -479,7 +479,11 @@ class OrderBuilder
   def apply_donation_and_discounts
     check_quote
     @order.donations.create!(event: @event, account: @account, amount: @quote.donation) if @quote.donation
-    discounts = { credit_applied: @quote.credit_applied, fixed_discount_applied: @quote.fixed_discount_applied }.compact
+    discounts = {
+      credit_applied: @quote.credit_applied,
+      credit_exchange_rates: @quote.credit_exchange_rates,
+      fixed_discount_applied: @quote.fixed_discount_applied
+    }.compact
     @order.set(discounts) if discounts.any?
     @order.set(original_description: @order.description)
   end

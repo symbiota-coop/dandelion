@@ -87,15 +87,18 @@ class Organisationship
     credit_granted - credit_used
   end
 
-  # How far short of an amount the balance can be when they're compared through exchange rates, which move
-  CREDIT_EXCHANGE_MARGIN = 0.05
+  # The balance in currency, converted at the rates bank (a RecordedRatesBank) has recorded
+  def credit_balance_in(currency, bank:)
+    Money.with_bank(bank) { credit_balance.exchange_to(currency) }
+  end
 
-  # Whether the balance is enough for credit applied to an order earlier. If currencies were converted to compare them,
-  # a balance that was just enough then can be a little short now, with nothing spent since
-  def covers_credit?(amount)
-    balance = credit_balance.exchange_to(amount.currency)
-    converted = ([amount.currency.iso_code] + creditings.map(&:currency)).any? { |currency| currency != organisation.currency }
-    balance.positive? && balance >= (converted ? amount * (1 - CREDIT_EXCHANGE_MARGIN) : amount)
+  # Whether the balance is enough for credit applied to an order earlier, at the exchange rates it was applied at
+  # (Order#credit_exchange_rates) or at today's. Rates move, so at today's a balance that was just enough then can be a
+  # little short with nothing spent since, while at the rates then it's short only by what has been spent
+  def covers_credit?(amount, exchange_rates: nil)
+    [exchange_rates, nil].uniq.any? do |rates|
+      credit_balance_in(amount.currency, bank: RecordedRatesBank.new(rates)) >= amount
+    end
   end
 
   attr_accessor :skip_welcome
