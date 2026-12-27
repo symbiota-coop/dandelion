@@ -1,7 +1,7 @@
 require File.expand_path("#{File.dirname(__FILE__)}/test_config.rb")
 require_relative 'helpers/checkout_webhook_helpers'
 
-# RecordLock, and what holds one: bookings of an event, its discount codes and a buyer's credit, and joining an option
+# RecordLock, and what holds one: bookings of an event and its discount codes, and joining an option
 # or a gathering. Each holds the lock in another thread, as a request would, to show the code waits for it
 class RecordLockTest < ActiveSupport::TestCase
   include Rack::Test::Methods
@@ -29,10 +29,10 @@ class RecordLockTest < ActiveSupport::TestCase
     RecordLock.stub(:wait, 0.2, &)
   end
 
-  def book_holding_locks(buyer, signed_in: false, discount_code: nil)
+  def book_holding_locks(buyer, discount_code: nil)
     OrderBuilder.new(
       event: @event, buyer: { name: buyer.name, email: buyer.email }, quantities: { @event.ticket_types.first.id.to_s => '1' },
-      payment_method: 'rsvp', signed_in_account: (buyer if signed_in), discount_code: discount_code
+      payment_method: 'rsvp', discount_code: discount_code
     ).call
   end
 
@@ -69,22 +69,20 @@ class RecordLockTest < ActiveSupport::TestCase
     end
   end
 
-  test 'a booking waits for other bookings of the event, its discount code and the buyer’s credit' do
+  test 'a booking waits for other bookings of the event and its discount code' do
     create_event(prices: [10])
     code = @event.discount_codes.create!(code: 'FREE', percentage_discount: 100, maximum_uses: 1)
     buyer = FactoryBot.create(:account)
-    organisationship = @organisation.organisationships.create!(account: buyer)
-    organisationship.creditings.create!(account: @account, amount: 10, currency: 'GBP')
 
     waiting_briefly do
-      [[@event, {}], [code, { discount_code: 'FREE' }], [organisationship, { signed_in: true }]].each do |record, options|
+      [[@event, {}], [code, { discount_code: 'FREE' }]].each do |record, options|
         held_elsewhere(record) { assert_raises(OrderBuilder::Busy) { book_holding_locks(buyer, **options) } }
         assert_equal 0, @event.orders.count, record.class.name
       end
     end
 
-    book_holding_locks(buyer, signed_in: true)
-    assert_equal 10, @event.orders.first.credit_applied
+    book_holding_locks(buyer, discount_code: 'FREE')
+    assert_equal code, @event.orders.first.discount_code
   end
 
   test 'a free booking whose buyer can’t join the event’s gathering yet is still completed, and they join later' do

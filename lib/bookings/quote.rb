@@ -1,13 +1,12 @@
 # What a booking costs, worked out without writing anything: the checkout form shows it (POST /e/:slug/quote) as the
-# buyer chooses, and OrderBuilder takes the order's credit, fixed discount and donation from it, so the form shows what
-# the order will be.
+# buyer chooses, and OrderBuilder takes the order's fixed discount and donation from it, so the form shows what the
+# order will be.
 #
 # The order of the steps: percentage discounts (a discount code's, or else a monthly donor's) come off each ticket
 # (Ticket.discounted_price). Where donations go to Dandelion, a donation is our fee, not the organisation's revenue, so
-# credit and a fixed discount pay only for the tickets: they're applied first, and the donation is added to what's left,
-# unless they paid for the tickets in full, as those complete without a payment, which a donation to Dandelion needs.
-# Otherwise the donation is added first, and credit and a fixed discount pay for it too. Each is capped at what's left
-# to pay.
+# a fixed discount pays only for the tickets: it's applied first, and the donation is added to what's left, unless it
+# paid for the tickets in full, as those complete without a payment, which a donation to Dandelion needs. Otherwise the
+# donation is added first, and a fixed discount pays for it too. It's capped at what there is to pay.
 #
 # validate! raises the OrderBuilder errors for what the checkout form wouldn't let the buyer choose. The amounts are
 # worked out once, on first use, so a quote read before its order is created stays as it was (the order counts as a
@@ -26,21 +25,19 @@ class Quote
   end
 
   # quantities and prices: keyed by ticket type id, as the checkout form sends them
-  # account: the buyer's, for a monthly donor's discount and their credit, or nil
-  # credit: whether to apply account's credit, only theirs to spend when they're signed in
+  # account: the buyer's, for a monthly donor's discount, or nil
   # discount_code: the code the buyer applied
   # payment_method: the name of the payment method, which sets the order's currency and, where donations go to
   # Dandelion, whether it takes one. nil for any, as the checkout form shows before one is chosen
   # secret_ticket_type_id: the public_id in a hidden ticket type's secret link
   # default_dandelion_donation: without a donation_amount, add the smallest donation to Dandelion there can be
   # (Event#default_dandelion_donation)
-  def initialize(event:, quantities:, prices: {}, account: nil, credit: false, discount_code: nil, donation_amount: nil,
+  def initialize(event:, quantities:, prices: {}, account: nil, discount_code: nil, donation_amount: nil,
                  payment_method: nil, secret_ticket_type_id: nil, default_dandelion_donation: false)
     @event = event
     @quantities = self.class.quantities_from(quantities)
     @prices = prices.is_a?(Hash) ? prices : {}
     @account = account
-    @credit = credit
     @discount_code_text = discount_code.to_s.strip
     @donation_amount = donation_amount
     @payment_method = payment_method
@@ -73,8 +70,8 @@ class Quote
   end
 
   # Refuses a total under the least the payment method's provider takes (EventPaymentMethod#minimum_amount), which it
-  # would refuse itself, once the order was made. Not part of validate!, as it needs the buyer's credit, which can bring
-  # the total to nothing, needing no payment
+  # would refuse itself, once the order was made. Not part of validate!, as it needs the buyer's account, whose monthly
+  # donor's discount changes the total
   def check_payment_amount!
     pm = payment_method_object
     minimum = pm.minimum_amount(@event, currency) if pm && payment_required?
@@ -113,17 +110,6 @@ class Quote
   end
 
   # As Order's: nil when not applied, and otherwise what came off, which can be 0
-  def credit_applied
-    compute
-    @credit_applied
-  end
-
-  # The exchange rates used to work out credit_applied, or nil if there were none (Order#credit_exchange_rates)
-  def credit_exchange_rates
-    compute
-    @credit_exchange_rates
-  end
-
   def fixed_discount_applied
     compute
     @fixed_discount_applied
@@ -140,14 +126,14 @@ class Quote
     Money.new((donation || 0) * 100, currency)
   end
 
-  # Tickets and donation, before credit and a fixed discount: the checkout form's Total
+  # Tickets and donation, before a fixed discount: the checkout form's Total
   def subtotal
     (discounted_ticket_revenue + donation_revenue).cents.to_f / 100
   end
 
   # What the payment method is asked for, as Order#total
   def total
-    subtotal - (credit_applied || 0) - (fixed_discount_applied || 0)
+    subtotal - (fixed_discount_applied || 0)
   end
 
   def payment_required?
@@ -155,7 +141,7 @@ class Quote
   end
 
   # Whether a payment method that can't take a donation to Dandelion is asked for anything: the order drops the
-  # donation, so whether credit and a fixed discount paid for the tickets
+  # donation, so whether a fixed discount paid for the tickets
   def payment_required_without_donation?
     @event.donations_to_dandelion? ? ticket_balance.positive? : payment_required?
   end
@@ -166,7 +152,6 @@ class Quote
       tickets: discounted_ticket_revenue.cents.to_f / 100,
       percentage_discount: percentage_discount,
       percentage_discount_monthly_donor: percentage_discount_monthly_donor,
-      credit_applied: credit_applied,
       fixed_discount_applied: fixed_discount_applied,
       donation: donation,
       subtotal: subtotal,
@@ -207,14 +192,14 @@ class Quote
     end
     amount = @donation_amount
     if @event.donations_to_dandelion?
-      apply_credit_and_fixed_discount
+      apply_fixed_discount
       # Without a donation_amount, the smallest donation to Dandelion, once what's left of the tickets' price is known
       amount = @event.default_dandelion_donation(ticket_balance) if @default_dandelion_donation && amount.nil?
       tickets_paid_for = @discounted_ticket_revenue.positive? && ticket_balance <= 0
       @donation = donation_from(amount) unless tickets_paid_for
     else
       @donation = donation_from(amount)
-      apply_credit_and_fixed_discount
+      apply_fixed_discount
     end
   end
 
@@ -222,35 +207,15 @@ class Quote
     amount.to_f.round(2) if amount.to_f.positive? && !ignore_dandelion_donation?
   end
 
-  # The tickets less credit and a fixed discount, before any donation to Dandelion
+  # The tickets less a fixed discount, before any donation to Dandelion
   def ticket_balance
     compute
-    (@discounted_ticket_revenue.cents.to_f / 100) - (@credit_applied || 0) - (@fixed_discount_applied || 0)
+    (@discounted_ticket_revenue.cents.to_f / 100) - (@fixed_discount_applied || 0)
   end
 
   def running_total
     money = ->(amount) { Money.new((amount || 0) * 100, currency) }
-    @discounted_ticket_revenue + money.(@donation) - money.(@credit_applied) - money.(@fixed_discount_applied)
-  end
-
-  def apply_credit_and_fixed_discount
-    apply_credit if @credit && @account
-    apply_fixed_discount
-  end
-
-  def apply_credit
-    return unless (organisationship = @event.organisation.organisationships.find_by(account: @account))
-
-    bank = RecordedRatesBank.new
-    begin
-      credit_balance = organisationship.credit_balance_in(currency, bank: bank)
-    rescue Money::Bank::UnknownRate, Money::Currency::UnknownCurrency
-      return
-    end
-    return unless credit_balance.positive?
-
-    @credit_applied = [credit_balance, running_total].min.cents.to_f / 100
-    @credit_exchange_rates = bank.recorded_rates if bank.recorded_rates.any?
+    @discounted_ticket_revenue + money.(@donation) - money.(@fixed_discount_applied)
   end
 
   def apply_fixed_discount

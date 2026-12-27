@@ -104,24 +104,26 @@ class BookingPaymentMinimumsTest < ActiveSupport::TestCase
     assert_equal 0.3, @event.orders.last.total
   end
 
-  test 'credit that pays for all but less than the minimum is checked against what is left, and credit that pays for it all needs no payment' do
-    # In the event's currency, so the credit isn't exchanged
+  test 'a fixed discount that pays for all but less than the minimum is refused, and one that pays for it all needs no payment' do
     create_organisation(currency: 'GBP')
     create_event(prices: [10.2])
     buyer = FactoryBot.create(:account)
-    # Credit is in whole units
-    grant_credit(buyer, amount: 10)
-    builder = ->(**args) { OrderBuilder.new(event: @event, buyer: { name: buyer.name, email: buyer.email }, signed_in_account: buyer, quantities: { @event.ticket_types.first.id.to_s => '1' }, payment_method: 'stripe', **args) }
+    { 'MOST' => 10, 'ALL' => 11 }.each do |code, amount|
+      FactoryBot.create(:discount_code, codeable: @event, code: code, fixed_discount_amount: amount, fixed_discount_currency: 'GBP')
+    end
+    book = lambda do |code|
+      OrderBuilder.new(event: @event, buyer: { name: buyer.name, email: buyer.email }, quantities: { @event.ticket_types.first.id.to_s => '1' },
+                       payment_method: 'stripe', discount_code: code).call
+    end
 
-    error = assert_raises(OrderBuilder::PaymentTooSmall) { with_stubbed_stripe_session { builder.call.call } }
+    # £10.20 before the discount, and £0.20 after
+    error = assert_raises(OrderBuilder::PaymentTooSmall) { with_stubbed_stripe_session { book.call('MOST') } }
     assert_includes error.message, '£0.30'
     assert_equal 0, Order.and(event_id: @event.id).count
 
-    # Before credit, the booking comes to £10.20, so the minimum is checked once the credit is known
-    grant_credit(buyer, amount: 1)
-    builder.call.call
+    book.call('ALL')
     order = @event.orders.last
-    assert_equal 10.2, order.credit_applied
+    assert_equal 10.2, order.fixed_discount_applied
     assert order.payment_completed
   end
 

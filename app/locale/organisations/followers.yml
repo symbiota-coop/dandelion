@@ -105,13 +105,6 @@ organisations:
       fr: Abonné
       pt-PT: Subscrito
       sv: Prenumererar
-    credit_balance:
-      en: Credit balance
-      de: Guthaben
-      es: Saldo de crédito
-      fr: Solde de crédit
-      pt-PT: Saldo de crédito
-      sv: Tillgodohavande
     following_since:
       en: Following since
       de: Folgt seit

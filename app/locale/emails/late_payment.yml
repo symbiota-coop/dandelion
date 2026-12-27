@@ -14,13 +14,6 @@ emails:
       fr: "Une personne qui a depuis supprimé son compte a payé %{amount} pour <a href=\"%{url}\">%{event}</a> après l'expiration de sa commande."
       pt-PT: "Alguém que entretanto eliminou a sua conta pagou %{amount} para <a href=\"%{url}\">%{event}</a> depois de a encomenda ter expirado."
       sv: "Någon som sedan dess har raderat sitt konto betalade %{amount} för <a href=\"%{url}\">%{event}</a> efter att beställningen hade gått ut."
-    credit_taken:
-      en: "The credit it used has since been spent on another order or is no longer available."
-      de: "Das dafür verwendete Guthaben wurde inzwischen für eine andere Bestellung ausgegeben oder ist nicht mehr verfügbar."
-      es: "El crédito que utilizaba se ha gastado desde entonces en otro pedido o ya no está disponible."
-      fr: "Le crédit utilisé a depuis été dépensé pour une autre commande ou n'est plus disponible."
-      pt-PT: "O crédito que utilizava foi entretanto gasto noutra encomenda ou já não está disponível."
-      sv: "Krediten som användes har sedan dess använts till en annan beställning eller är inte längre tillgänglig."
     discount_code_taken:
       en: "The discount code it used has since been used up or is no longer available."
       de: "Der dafür verwendete Rabattcode wurde inzwischen aufgebraucht oder ist nicht mehr verfügbar."

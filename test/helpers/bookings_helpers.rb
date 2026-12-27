@@ -28,9 +28,8 @@ module BookingsHelpers
     execute_script 'window.confirm = function () { return false }'
   end
 
-  # Gives account credit of amount with @organisation, granted by @account, in @event's currency unless another
-  def grant_credit(account, amount:, currency: @event.currency)
-    organisationship = @organisation.organisationships.find_or_create_by(account: account)
-    organisationship.creditings.create!(account: @account, amount: amount, currency: currency)
+  # A discount code for @event, FIXED, taking amount off the order
+  def fixed_discount_code(amount)
+    FactoryBot.create(:discount_code, codeable: @event, code: 'FIXED', fixed_discount_amount: amount, fixed_discount_currency: @event.currency)
   end
 end

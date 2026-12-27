@@ -27,7 +27,7 @@ Dandelion::App.controller do
     @event = event_from_params
     builder = OrderBuilder.new(**order_builder_args)
     result = JSON.parse(builder.call)
-    # Whether the order waits for a payment: without one (RSVPs, and tickets credit or a fixed discount paid for), the
+    # Whether the order waits for a payment: without one (RSVPs, and tickets a fixed discount paid for), the
     # form goes straight to its confirmation
     result.merge(payment_required: builder.quote.payment_required?).to_json
   rescue OrderBuilder::Duplicate => e
@@ -51,9 +51,8 @@ Dandelion::App.controller do
       event: @event,
       quantities: ticket_form[:quantities],
       prices: ticket_form[:prices],
-      # Signed in, the form books as the account, so with its credit and any monthly donor's discount
+      # Signed in, the form books as the account, so with any monthly donor's discount
       account: current_account,
-      credit: true,
       # The code applied, rather than one typed into the box but not applied
       discount_code: ticket_form[:applied_discount_code],
       donation_amount: ticket_form[:donation_amount],

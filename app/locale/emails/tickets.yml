@@ -28,13 +28,6 @@ emails:
       fr: '<a href="%{url}">Rendez-vous sur cette page pour ajouter les informations des détenteurs de billets.</a>'
       pt-PT: '<a href="%{url}">Visite esta página para adicionar os dados dos titulares dos bilhetes.</a>'
       sv: '<a href="%{url}">Besök den här sidan för att lägga till uppgifter om biljettinnehavarna.</a>'
-    affiliate_html:
-      en: "<a href=\"%{link}\">Here's your affiliate link for this event.</a> For each order made via this link, you receive credit towards future events equal to %{percentage}% of the order value."
-      de: "<a href=\"%{link}\">Hier ist Ihr Partnerlink für diese Veranstaltung.</a> Für jede über diesen Link aufgegebene Bestellung erhalten Sie Guthaben für künftige Veranstaltungen in Höhe von %{percentage}% des Bestellwerts."
-      es: "<a href=\"%{link}\">Este es tu enlace de afiliado para este evento.</a> Por cada pedido hecho con este enlace, recibes crédito para futuros eventos equivalente al %{percentage}% del valor del pedido."
-      fr: "<a href=\"%{link}\">Voici votre lien d'affiliation pour cet événement.</a> Pour chaque commande passée via ce lien, vous recevez un crédit pour de futurs événements égal à %{percentage} % de la valeur de la commande."
-      pt-PT: "<a href=\"%{link}\">Aqui está a sua ligação de afiliado para este evento.</a> Por cada encomenda feita através desta ligação, recebe crédito para eventos futuros equivalente a %{percentage}% do valor da encomenda."
-      sv: "<a href=\"%{link}\">Här är din affiliatelänk för det här evenemanget.</a> För varje beställning som görs via den här länken får du tillgodohavande till framtida evenemang motsvarande %{percentage}% av beställningens värde."
     create_profile_attending_html:
       en: '<a href="%{url}">Click here to create a profile on Dandelion and connect with others attending the event.</a>'
       de: '<a href="%{url}">Klicken Sie hier, um ein Profil auf Dandelion zu erstellen und sich mit anderen Teilnehmenden der Veranstaltung zu vernetzen.</a>'

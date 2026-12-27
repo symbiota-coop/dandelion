@@ -167,8 +167,8 @@ module OrderNotifications
     )
   end
 
-  # taken: which of :credit and :discount_code the order had used (OrderLatePayments)
-  def notify_buyer_of_declined_payment(taken)
+  # Its discount code had been taken since (OrderLatePayments)
+  def notify_buyer_of_declined_payment
     # The buyer may have deleted their account
     return unless account&.email.present?
 
@@ -177,7 +177,7 @@ module OrderNotifications
       :late_payment_refunded,
       to: account,
       subject: -> { I18n.t('models.refundable.refund_subject', name: event.name) },
-      locals: { event: event, taken: taken, amount: formatted_value, provider: refund_provider, header_image_url: header_image_url },
+      locals: { event: event, amount: formatted_value, provider: refund_provider, header_image_url: header_image_url },
       stream: :tickets,
       microsoft_workaround: true,
       from: from_email,
@@ -186,12 +186,12 @@ module OrderNotifications
   end
 
   # refunded: whether the payment was refunded, or else the order was restored, with the provider's error if it gave one
-  def notify_organisers_of_late_payment(taken, refunded:, error: nil)
+  def notify_organisers_of_late_payment(refunded:, error: nil)
     Mailer.deliver(
       :late_payment,
       to: (event.organisation.admins + event.contacts + Account.and(admin: true)).uniq,
       subject: -> { I18n.t('models.order_notifications.late_payment_subject', name: event.name) },
-      locals: { account: account, event: event, taken: taken, amount: formatted_value, provider: refund_provider, refunded: refunded, error: error }
+      locals: { account: account, event: event, amount: formatted_value, provider: refund_provider, refunded: refunded, error: error }
     )
   end
 

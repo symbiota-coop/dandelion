@@ -7,7 +7,7 @@
 # to the event's questions, and, with Quote, prices for range and pay-what-you-want tickets, the discount code and any
 # donation. Failures raise an OrderBuilder::Error, after destroying any order created.
 #
-# The order's credit, fixed discount and donation are the Quote's, the one the checkout form showed the buyer. Its
+# The order's fixed discount and donation are the Quote's, the one the checkout form showed the buyer. Its
 # tickets are priced as they're created (Ticket, Order), and the order is refused unless they come to the quote's.
 class OrderBuilder
   # utm_source, utm_medium and utm_campaign are short labels; longer ones are cut
@@ -124,7 +124,7 @@ class OrderBuilder
     end
   end
 
-  # Other bookings held the event, its discount code or the buyer's credit for longer than RecordLock waits
+  # Other bookings held the event or its discount code for longer than RecordLock waits
   class Busy < Error
     def status
       503
@@ -213,7 +213,7 @@ class OrderBuilder
   # answers: keyed by question index (Questions.parse), as the checkout form sends them or as booleans and arrays
   # (Questions.answer_pairs)
   # discount_code: the code the buyer applied
-  # signed_in_account: whoever is signed in, if anyone; only they can update their profile or spend their credit
+  # signed_in_account: whoever is signed in, if anyone; only they can update their profile
   # default_dandelion_donation: without a donation_amount, add the smallest donation to Dandelion there can be
   # (Event#default_dandelion_donation)
   def initialize(event:, buyer:, quantities:, payment_method:, prices: {}, signed_in_account: nil, new_account_currency: nil,
@@ -266,13 +266,13 @@ class OrderBuilder
     # After check_duplicate, so its warning and the booking confirmed after it count once
     raise TooManyBookings unless (signed_in_as_buyer? && @account.email_confirmed?) || RecipientLimit.allow?(:guest_booking, @account.email)
     # Checking what's left and taking it aren't one step, so bookings at once take turns from the quote to the order's
-    # discounts: otherwise two could each see the last place, the code's last use or the whole of the buyer's credit,
-    # and each take it. The payment provider is called after, once the order and its tickets hold what they took
+    # discounts: otherwise two could each see the last place or the code's last use, and each take it.
+    # The payment provider is called after, once the order and its tickets hold what they took
     begin
       RecordLock.hold(*booking_locks) do
         # Worked out now, before the order counts as a use of its discount code, and checked again: another booking may
         # have used up the code since check_choices
-        @quote = build_quote(account: @account, credit: signed_in_as_buyer?).validate!.tap(&:total).check_payment_amount!
+        @quote = build_quote(account: @account).validate!.tap(&:total).check_payment_amount!
         create_order
         create_tickets
         apply_donation_and_discounts
@@ -326,8 +326,8 @@ class OrderBuilder
     @chosen_discount_code = build_quote.validate!.discount_code
   end
 
-  def build_quote(account: nil, credit: false)
-    Quote.new(event: @event, quantities: @quantities, prices: @prices, account: account, credit: credit, discount_code: @discount_code,
+  def build_quote(account: nil)
+    Quote.new(event: @event, quantities: @quantities, prices: @prices, account: account, discount_code: @discount_code,
               donation_amount: @donation_amount, payment_method: @payment_method, secret_ticket_type_id: @secret_ticket_type_id,
               default_dandelion_donation: @default_dandelion_donation)
   end
@@ -345,8 +345,8 @@ class OrderBuilder
     account_hash = @buyer.slice(*fields)
 
     # By design, to keep booking free of friction: a guest booking uses the account the email typed in belongs to,
-    # signed in or not, so its monthly donor discount and donor-only ticket types apply without signing in. Credit and
-    # profile changes still need the account signed in (signed_in_as_buyer?)
+    # signed in or not, so its monthly donor discount and donor-only ticket types apply without signing in. Profile
+    # changes still need the account signed in (signed_in_as_buyer?)
     @account = Account.find_by(email: @buyer[:email].downcase.strip)
     @account ||= Account.new(account_hash.merge(skip_confirmation_email: true, default_currency: @new_account_currency, skip_geocoding: true, locale: Account.visitor_locale))
 
@@ -424,12 +424,10 @@ class OrderBuilder
     raise
   end
 
-  # What a booking takes from: the event's places; its discount code's uses, which an organisation's code shares across
-  # its events; and the buyer's credit with the organisation, which they can spend on any of them. Always in this
-  # order, so bookings holding some never wait on each other
+  # What a booking takes from: the event's places, and its discount code's uses, which an organisation's code shares
+  # across its events. Always in this order, so bookings holding one never wait on each other
   def booking_locks
-    organisationship = @event.organisation.organisationships.find_by(account: @account) if signed_in_as_buyer?
-    [@event, @chosen_discount_code, organisationship].compact
+    [@event, @chosen_discount_code].compact
   end
 
   def create_tickets
@@ -487,12 +485,7 @@ class OrderBuilder
   def apply_donation_and_discounts
     check_quote
     @order.donations.create!(event: @event, account: @account, amount: @quote.donation) if @quote.donation
-    discounts = {
-      credit_applied: @quote.credit_applied,
-      credit_exchange_rates: @quote.credit_exchange_rates,
-      fixed_discount_applied: @quote.fixed_discount_applied
-    }.compact
-    @order.set(discounts) if discounts.any?
+    @order.set(fixed_discount_applied: @quote.fixed_discount_applied) if @quote.fixed_discount_applied
     @order.set(original_description: @order.description)
   end
 

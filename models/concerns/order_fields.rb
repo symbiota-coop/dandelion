@@ -14,10 +14,8 @@ module OrderFields
     field :currency, type: String
     field :opt_in_organisation, type: Mongoid::Boolean
     field :opt_in_facilitator, type: Mongoid::Boolean
+    # Set only on older orders, from when buyers could earn and spend credit: their accounts and refunds still need it
     field :credit_applied, type: Float
-    # The rates the credit balance was converted at to work out credit_applied ({ 'EUR_GBP' => 0.8 }), or nil if it was
-    # all in one currency, for checking it again if the payment is late (OrderLatePayments)
-    field :credit_exchange_rates, type: Hash
     field :fixed_discount_applied, type: Float
     field :organisation_revenue_share, type: Float
     field :hear_about, type: String
@@ -57,7 +55,6 @@ module OrderFields
       de_discounted_ticket_revenue: order.discounted_ticket_revenue,
       de_percentage_discount: order.percentage_discount,
       de_percentage_discount_monthly_donor: order.percentage_discount_monthly_donor,
-      de_credit_applied: order.credit_applied,
       de_fixed_discount_applied: order.fixed_discount_applied
     }
 

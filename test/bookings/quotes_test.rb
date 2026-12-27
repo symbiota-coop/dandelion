@@ -23,9 +23,9 @@ class QuotesTest < ActiveSupport::TestCase
     @event.ticket_types[index].id.to_s
   end
 
-  # A quote for the buyer, signed in (so with their credit), paying by card as the checkout form does
+  # A quote for the buyer, paying by card as the checkout form does
   def quote_for(buyer, **args)
-    Quote.new(event: @event, account: buyer, credit: true, payment_method: 'stripe', **args).validate!
+    Quote.new(event: @event, account: buyer, payment_method: 'stripe', **args).validate!
   end
 
   # Books what quote_for quoted through OrderBuilder, signed in as the buyer, and gives the order it made
@@ -41,9 +41,8 @@ class QuotesTest < ActiveSupport::TestCase
     expected.nil? ? assert_nil(actual) : assert_equal(expected, actual)
   end
 
-  def assert_quote(quote, tickets:, total:, credit: nil, fixed_discount: nil, donation: nil)
+  def assert_quote(quote, tickets:, total:, fixed_discount: nil, donation: nil)
     assert_equal tickets, quote.discounted_ticket_revenue.cents.to_f / 100
-    assert_same_value credit, quote.credit_applied
     assert_same_value fixed_discount, quote.fixed_discount_applied
     assert_same_value donation, quote.donation
     assert_in_delta total, quote.total, 0.001
@@ -56,7 +55,6 @@ class QuotesTest < ActiveSupport::TestCase
     assert_equal quote.donation_revenue, order.donation_revenue
     assert_same_value quote.percentage_discount, order.percentage_discount
     assert_same_value quote.percentage_discount_monthly_donor, order.percentage_discount_monthly_donor
-    assert_same_value quote.credit_applied, order.credit_applied
     assert_same_value quote.fixed_discount_applied, order.fixed_discount_applied
     assert_equal quote.currency, order.currency
     assert_in_delta quote.total, order.total, 0.0001
@@ -146,17 +144,13 @@ class QuotesTest < ActiveSupport::TestCase
     assert_equal 0, @event.tickets.count
   end
 
-  test "a fixed discount and credit in another currency are exchanged into the order's" do
+  test "a fixed discount in another currency is exchanged into the order's" do
     create_event(prices: [10], suggested_donation: 0)
     FactoryBot.create(:discount_code, codeable: @event, code: 'EURO', fixed_discount_amount: 5, fixed_discount_currency: 'EUR')
-    # The organisation's credit is in its own currency
-    @organisation.set(currency: 'EUR')
     rates = { %w[EUR GBP] => 0.8, %w[GBP EUR] => 1.25 }
     Money.default_bank.stub(:get_rate, ->(from, to, *) { rates.fetch([from.to_s, to.to_s]) }) do
-      grant_credit(@buyer, amount: 5, currency: 'EUR')
-      assert_equal Money.new(500, 'EUR'), @organisation.organisationships.find_by(account: @buyer).credit_balance
       assert_quoted_and_booked(@buyer, quantities: { ticket_type_id => '1' }, discount_code: 'EURO') do |quote|
-        assert_quote quote, tickets: 10, credit: 4.0, fixed_discount: 4.0, total: 2
+        assert_quote quote, tickets: 10, fixed_discount: 4.0, total: 6
       end
     end
   end
@@ -180,83 +174,43 @@ class QuotesTest < ActiveSupport::TestCase
     assert_quote quote, tickets: 10, total: 10
   end
 
-  test 'credit smaller than the total' do
-    create_event(prices: [10], suggested_donation: 0)
-    grant_credit(@buyer, amount: 4)
-    assert_quoted_and_booked(@buyer, quantities: { ticket_type_id => '1' }) do |quote|
-      assert_quote quote, tickets: 10, credit: 4.0, total: 6
-    end
-  end
-
-  test 'credit larger than the total pays for it' do
-    create_event(prices: [10], suggested_donation: 0)
-    grant_credit(@buyer, amount: 15)
-    assert_quoted_and_booked(@buyer, quantities: { ticket_type_id => '1' }) do |quote|
-      assert_quote quote, tickets: 10, credit: 10.0, total: 0
-    end
-  end
-
-  test 'credit is only for the buyer signed in' do
-    create_event(prices: [10], suggested_donation: 0)
-    grant_credit(@buyer, amount: 4)
-    credit_balance = -> { @organisation.organisationships.find_by(account: @buyer).credit_balance.to_f }
-    starting_balance = credit_balance.call
-    assert starting_balance.positive?
-
-    # Booking with the buyer's email, signed out and then signed in as someone else, uses none of their credit
-    [nil, FactoryBot.create(:account)].each do |signed_in_account|
-      builder = OrderBuilder.new(event: @event, buyer: { name: @buyer.name, email: @buyer.email }, signed_in_account: signed_in_account,
-                                 quantities: { ticket_type_id => '1' }, payment_method: 'stripe')
-      with_stubbed_stripe_session(session_id: "cs_#{SecureRandom.hex(4)}", payment_intent: "pi_#{SecureRandom.hex(4)}") { builder.call }
-      order = builder.order.reload
-      assert_equal @buyer.id, order.account_id
-      assert_nil order.credit_applied
-      assert_equal 10, order.value
-      assert_equal starting_balance, credit_balance.call
-    end
-
-    order = book(@buyer, quantities: { ticket_type_id => '1' })
-    assert_equal 4, order.credit_applied
-    assert_equal 6, order.value
-  end
-
-  test 'credit pays for a donation to the organisation too' do
+  test 'a fixed discount pays for a donation to the organisation too' do
     create_event(prices: [10], suggested_donation: 5)
     refute @event.donations_to_dandelion?
-    grant_credit(@buyer, amount: 12)
-    assert_quoted_and_booked(@buyer, quantities: { ticket_type_id => '1' }, donation_amount: '5') do |quote|
-      assert_quote quote, tickets: 10, donation: 5.0, credit: 12.0, total: 3
+    fixed_discount_code(12)
+    assert_quoted_and_booked(@buyer, quantities: { ticket_type_id => '1' }, donation_amount: '5', discount_code: 'FIXED') do |quote|
+      assert_quote quote, tickets: 10, donation: 5.0, fixed_discount: 12.0, total: 3
       assert_equal 15, quote.subtotal
     end
   end
 
-  test 'credit pays for the tickets, and a donation to Dandelion is added to what it leaves' do
+  test 'a fixed discount pays for the tickets, and a donation to Dandelion is added to what it leaves' do
     create_event(prices: [10])
     donations_to_dandelion!
-    grant_credit(@buyer, amount: 5)
-    assert_quoted_and_booked(@buyer, quantities: { ticket_type_id => '1' }, donation_amount: '2') do |quote|
-      assert_quote quote, tickets: 10, donation: 2.0, credit: 5.0, total: 7
+    fixed_discount_code(5)
+    assert_quoted_and_booked(@buyer, quantities: { ticket_type_id => '1' }, donation_amount: '2', discount_code: 'FIXED') do |quote|
+      assert_quote quote, tickets: 10, donation: 2.0, fixed_discount: 5.0, total: 7
       assert quote.payment_required_without_donation?
     end
   end
 
-  test 'tickets that credit pays for in full on a donations-to-Dandelion event are booked without the donation' do
+  test 'tickets that a fixed discount pays for in full on a donations-to-Dandelion event are booked without the donation' do
     create_event(prices: [10])
     donations_to_dandelion!
-    grant_credit(@buyer, amount: 15)
-    assert_quoted_and_booked(@buyer, quantities: { ticket_type_id => '1' }, donation_amount: '1') do |quote|
-      assert_quote quote, tickets: 10, credit: 10.0, total: 0
+    fixed_discount_code(15)
+    assert_quoted_and_booked(@buyer, quantities: { ticket_type_id => '1' }, donation_amount: '1', discount_code: 'FIXED') do |quote|
+      assert_quote quote, tickets: 10, fixed_discount: 10.0, total: 0
       refute quote.payment_required_without_donation?
     end
   end
 
-  test 'a donation to Dandelion on free tickets is still charged, and credit takes nothing off it' do
+  test 'a donation to Dandelion on free tickets is still charged, and a fixed discount takes nothing off it' do
     create_event(prices: [0, 10])
     donations_to_dandelion!
-    grant_credit(@buyer, amount: 2)
+    fixed_discount_code(2)
     free = @event.ticket_types.find_by(price: 0).id.to_s
-    assert_quoted_and_booked(@buyer, quantities: { free => '1' }, donation_amount: '5') do |quote|
-      assert_quote quote, tickets: 0, credit: 0.0, donation: 5.0, total: 5
+    assert_quoted_and_booked(@buyer, quantities: { free => '1' }, donation_amount: '5', discount_code: 'FIXED') do |quote|
+      assert_quote quote, tickets: 0, fixed_discount: 0.0, donation: 5.0, total: 5
       refute quote.payment_required_without_donation?
     end
   end
@@ -314,24 +268,15 @@ class QuotesTest < ActiveSupport::TestCase
     post "/e/#{@event.slug}/quote", ticketForm: ticket_form
   end
 
-  test "the quote route gives the form's choices' price, with the signed-in buyer's credit" do
+  test "the quote route gives the form's choices' price" do
     create_event(prices: [10], suggested_donation: 5)
     FactoryBot.create(:discount_code, codeable: @event, code: 'HALF', percentage_discount: 50)
-    grant_credit(@buyer, amount: 2)
 
-    post_quote(quantities: { ticket_type_id => '2' }, applied_discount_code: 'HALF', donation_amount: '3')
-    assert_equal 200, last_response.status
-    # Signed out, no credit
-    assert_equal({ 'tickets' => 10.0, 'donation' => 3.0, 'credit_applied' => nil, 'subtotal' => 13.0, 'total' => 13.0, 'payment_required' => true },
-                 JSON.parse(last_response.body).slice('tickets', 'donation', 'credit_applied', 'subtotal', 'total', 'payment_required'))
-
-    sign_in_with_rack(@buyer)
     post_quote(quantities: { ticket_type_id => '2' }, applied_discount_code: 'HALF', donation_amount: '3')
     assert_equal 200, last_response.status
     json = JSON.parse(last_response.body)
-    assert_equal 2.0, json['credit_applied']
-    assert_equal 11.0, json['total']
-    assert_equal 50, json['percentage_discount']
+    assert_equal({ 'tickets' => 10.0, 'percentage_discount' => 50, 'donation' => 3.0, 'subtotal' => 13.0, 'total' => 13.0, 'payment_required' => true },
+                 json.slice('tickets', 'percentage_discount', 'donation', 'subtotal', 'total', 'payment_required'))
 
     # Nothing chosen yet costs nothing
     post_quote({})
@@ -406,13 +351,12 @@ class QuotesTest < ActiveSupport::TestCase
 
   test "the checkout form shows the quote's total as quantities and the donation change" do
     create_event(prices: [10], suggested_donation: 5)
-    grant_credit(@buyer, amount: 4)
-    sign_in(@buyer)
-    visit "/e/#{@event.slug}"
+    fixed_discount_code(4)
+    visit "/e/#{@event.slug}?discount_code=FIXED"
 
     select 2, from: "quantities[#{ticket_type_id}]"
     fill_in 'donation_amount', with: 3
-    quote = Quote.new(event: @event, account: @buyer, credit: true, quantities: { ticket_type_id => '2' }, donation_amount: '3')
+    quote = Quote.new(event: @event, discount_code: 'FIXED', quantities: { ticket_type_id => '2' }, donation_amount: '3')
     assert_equal 19, quote.total
     assert page.has_button? "Pay £#{format('%.2f', quote.total)}"
     assert_equal format('%.2f', quote.subtotal), find_field('totalDisplay', disabled: true).value

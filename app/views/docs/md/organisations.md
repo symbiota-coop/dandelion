@@ -23,7 +23,7 @@ A facilitator becomes an event admin of that event. Adding someone as a facilita
 | | Organisation admin | Event manager | Event admin |
 | --- | --- | --- | --- |
 | Edit organisation settings | Yes | — | — <!-- claim: table-edit-organisation-settings --> |
-| Manage followers, credits and bans | Yes | — | — <!-- claim: table-manage-followers-credits-bans --> |
+| Manage followers and bans | Yes | — | — <!-- claim: table-manage-followers-bans --> |
 | Add or remove organisation admins | Yes | — | — <!-- claim: table-add-remove-organisation-admins --> |
 | Grant event manager | Yes | — | — <!-- claim: table-grant-event-manager --> |
 | Organisation mailer | Yes | — | — <!-- claim: table-organisation-mailer --> |
@@ -108,19 +108,6 @@ If one of a feed's events can't be imported, such as the same event already impo
 On the Payments tab, click **Set up GoCardless** and provide a GoCardless access token, and/or **Set up Patreon** and provide the client ID, client secret and creator's refresh token of a client you create in Patreon's developer portal. People with active subscriptions or pledges will be recognised as monthly donors/members of the organisation, synced each night. <!-- claim: monthly-donors-synced --> Patreon pledges are recorded in the currency each patron pays. <!-- claim: patreon-pledge-currency --> If GoCardless rejects the access token, its donors are left as they were and the GoCardless settings say the sync failed, until a new token is saved. <!-- claim: gocardless-token-rejected --> Nor does a sync that fails partway, such as when GoCardless doesn't answer while looking up a donor, change any donor. <!-- claim: gocardless-sync-failed-partway --> A GoCardless or Patreon sync that stops while recording donors leaves those it hadn't reached as they were. <!-- claim: monthly-donors-sync-stopped --> Someone who starts a GoCardless subscription while a sync is running stays a monthly donor, and admins aren't told their donation ended. <!-- claim: gocardless-subscribed-during-sync --> You can also record a monthly donation by hand on the organisation's members page, once GoCardless or Patreon is set up or the organisation has monthly donors; clear the amount when someone stops donating. <!-- claim: monthly-donation-by-hand -->
 
 You can restrict an event to monthly donors by checking **Only allow people making a monthly donation to the organisation to purchase tickets**. Signed-in monthly donors can then buy tickets; others cannot. <!-- claim: monthly-donors-only-events -->
-
-## Affiliate credits
-
-Enable affiliate credits to reward attendees for referring others to your events.
-
-1. Go to your organisation settings and set 'Order reward %' (e.g. 10%)
-2. Attendees will now receive a personal affiliate link in their order confirmation email <!-- claim: affiliate-link-in-confirmation -->
-3. For each order made via that link, the referrer earns credit equal to the set percentage of the order value. You cannot earn credit on your own orders. <!-- claim: affiliate-credit-percentage -->
-4. Credit is automatically applied at checkout when the referrer purchases tickets to future events <!-- claim: credit-applied-at-checkout -->
-
-**For attendees:** If you have credit, your balance is shown on the organisation page. Click it to see a breakdown of credits earned and used. <!-- claim: credit-balance-shown -->
-
-**For admins:** View and manage credit balances from the Followers page in the organisation dropdown.
 
 ## Activities
 

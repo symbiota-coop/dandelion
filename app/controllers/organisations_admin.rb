@@ -252,21 +252,6 @@ Dandelion::App.controller do
     redirect back
   end
 
-  get '/organisationships/:id/credit_balance' do
-    @organisationship = Organisationship.find(params[:id]) || not_found
-    @organisation = @organisationship.organisation
-    organisation_admins_only! unless current_account && current_account.id == @organisationship.account_id
-    erb :'organisations/credit_balance'
-  end
-
-  post '/organisationships/:id/credit/:plus_or_minus' do
-    @organisationship = Organisationship.find(params[:id]) || not_found
-    @organisation = @organisationship.organisation
-    organisation_admins_only!
-    @organisationship.creditings.create!(account: current_account, amount: (params[:plus_or_minus] == 'plus' ? 1 : -1) * params[:amount].to_i, currency: @organisation.currency)
-    redirect back
-  end
-
   get '/o/:slug/stats' do
     @organisation = organisation_from_params
     organisation_admins_only!

@@ -72,17 +72,8 @@ discount_code_used_up = discount_code_problem == :used_up
 
             <%== currency_input_row(label: t('.total'), field_name: 'totalDisplay', field_id: 'totalDisplay', value: '0.00') %>
 
-            <% if current_account && (organisationship = @event.organisation.organisationships.find_by(account: current_account)) && organisationship.credit_balance > 0 && FIAT_CURRENCIES.include?(@event.currency) %>
-              <% show_balance = true %>
-              <%== currency_input_row(label: t('.credit'), field_name: 'credit', field_id: 'credit', value: format('%.2f', (organisationship.credit_balance.exchange_to(@event.currency).cents.to_f / 100))) %>
-            <% end %>
-
             <% if discount_code && discount_code.fixed_discount %>
-              <% show_balance = true %>
               <%== currency_input_row(label: t('common.discount'), field_name: 'fixed_discount', field_id: 'fixed-discount', value: format('%.2f', (discount_code.fixed_discount.exchange_to(@event.currency).cents.to_f / 100))) %>
-            <% end %>
-
-            <% if show_balance %>
               <%== currency_input_row(label: t('.balance'), field_name: 'balance', field_id: 'balance') %>
             <% end %>
 

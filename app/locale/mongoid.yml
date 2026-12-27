@@ -2076,13 +2076,6 @@ mongoid:
         fr: Mot de passe d'application Bluesky/ATProto
         pt-PT: Palavra-passe de aplicação Bluesky/ATProto
         sv: Bluesky/ATProto-applösenord
-      affiliate_credit_percentage:
-        en: Order reward %
-        de: Bestellprämie in %
-        es: "% de recompensa por pedido"
-        fr: "% de récompense par commande"
-        pt-PT: Recompensa por encomenda %
-        sv: Belöning för beställning, %
       allow_event_submissions:
         en: Allow anyone to submit events for review
         de: Allen erlauben, Veranstaltungen zur Prüfung einzureichen
@@ -3260,19 +3253,6 @@ mongoid:
         fr: Corps
         pt-PT: Texto
         sv: Text
-    crediting:
-      amount:
-        de: Betrag
-        es: Importe
-        fr: Montant
-        pt-PT: Montante
-        sv: Belopp
-      currency:
-        de: Währung
-        es: Moneda
-        fr: Devise
-        pt-PT: Moeda
-        sv: Valuta
     discount_code:
       codeable_type:
         de: Typ des Code-Objekts
@@ -3844,12 +3824,6 @@ mongoid:
         fr: Crédit appliqué
         pt-PT: Crédito aplicado
         sv: Tillämpad tillgodohavande
-      credit_exchange_rates:
-        de: Wechselkurse des Guthabens
-        es: Tipos de cambio del crédito
-        fr: Taux de change du crédit
-        pt-PT: Taxas de câmbio do crédito
-        sv: Växelkurser för tillgodohavandet
       fixed_discount_applied:
         de: Angewandter fester Rabatt
         es: Descuento fijo aplicado

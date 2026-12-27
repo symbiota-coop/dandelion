@@ -24,8 +24,6 @@ module AccountAssociations
     has_many :organisations_as_reward_claimer, class_name: 'Organisation', inverse_of: :reward_claimer, dependent: :nullify
     has_many :organisationships, class_name: 'Organisationship', inverse_of: :account, dependent: :destroy
 
-    has_many :creditings, dependent: :nullify
-
     has_many :activity_applications, class_name: 'ActivityApplication', inverse_of: :account, dependent: :destroy
     has_many :statused_activity_applications, class_name: 'ActivityApplication', inverse_of: :statused_by, dependent: :nullify
 

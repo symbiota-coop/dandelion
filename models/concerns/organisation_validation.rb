@@ -18,7 +18,6 @@ module OrganisationValidation
       Organisation::EMAIL_TEMPLATE_FIELDS.each do |f|
         send("#{f}=", send("#{f}_default")) unless send(f)
       end
-      errors.add(:affiliate_credit_percentage, I18n.t('models.organisation_validation.errors.affiliate_credit_percentage_must_be_between_1_and_100')) if affiliate_credit_percentage && (affiliate_credit_percentage < 1 || affiliate_credit_percentage > 100)
 
       if mailgun_domain
         self.mailgun_domain = mailgun_domain.strip.downcase.sub(%r{\A[a-z]+://}, '').split('/').first

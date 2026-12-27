@@ -653,13 +653,6 @@ js:
       fr: "Le prix n'a pas pu être mis à jour. Vérifiez votre connexion et modifiez vos choix, ou rechargez la page, pour réessayer."
       pt-PT: "Não foi possível atualizar o preço. Verifique a sua ligação e altere as suas escolhas, ou recarregue a página, para tentar novamente."
       sv: "Priset kunde inte uppdateras. Kontrollera din anslutning och ändra dina val, eller ladda om sidan, för att försöka igen."
-    use_credit:
-      en: "Use credit"
-      de: "Guthaben verwenden"
-      es: "Usar crédito"
-      fr: "Utiliser mon crédit"
-      pt-PT: "Usar crédito"
-      sv: "Använd tillgodohavande"
     pay_via_card:
       en: "Pay %{amount} via card"
       de: "%{amount} per Karte bezahlen"

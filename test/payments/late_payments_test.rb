@@ -3,8 +3,8 @@ require_relative '../helpers/bookings_helpers'
 require_relative '../helpers/checkout_webhook_helpers'
 require_relative '../helpers/race_helpers'
 
-# Payments that arrive after their unpaid order was deleted (OrderLatePayments): the order is restored if the credit and
-# discount code it used are still there, and otherwise the payment is refunded, once
+# Payments that arrive after their unpaid order was deleted (OrderLatePayments): the order is restored if the discount
+# code it used is still there, and otherwise the payment is refunded, once
 class LatePaymentsTest < ActiveSupport::TestCase
   include Rack::Test::Methods
   include BookingsHelpers
@@ -71,33 +71,26 @@ class LatePaymentsTest < ActiveSupport::TestCase
     assert_equal 0, @event.tickets.and(order_id: order.id).count
   end
 
-  def credit_balance(buyer = @buyer)
-    @organisation.organisationships.find_by(account: buyer).credit_balance
+  def discount_with_code(code: 'ONCE', maximum_uses: 1)
+    @event.discount_codes.create!(code: code, percentage_discount: 90, maximum_uses: maximum_uses)
+    { applied_discount_code: code }
   end
 
-  def discount_with_code(maximum_uses: 1)
-    @event.discount_codes.create!(code: 'ONCE', percentage_discount: 90, maximum_uses: maximum_uses)
-    { applied_discount_code: 'ONCE' }
-  end
-
-  test 'credit spent on one late payment is not spent again on others, which are refunded once each' do
-    covers 'events/late-payment-restores-order@d8f3c5', 'events/late-payment-refunded@087470'
-    grant_credit(@buyer, amount: 90)
-    orders = %w[tr_1 tr_2 tr_3].map { |id| expired_order(id) }
-    assert_equal [90, 90, 90], orders.map(&:credit_applied)
+  test 'a one-use discount code completes one late payment, and the others are refunded once each' do
+    covers 'events/late-payment-restores-order@5e5765', 'events/late-payment-refunded@bbfef3'
+    ticket_form = discount_with_code
+    orders = %w[tr_1 tr_2 tr_3].map { |id| expired_order(id, ticket_form: ticket_form) }
 
     with_mollie do |refunds|
       assert_empty(recorded_emails { pay('tr_1') })
       assert completed?(orders[0])
-      assert_equal 0, credit_balance
 
       emails = recorded_emails { pay('tr_2') }
       buyers, organisers = emails.partition { |email| email.recipients.include?(@buyer.email) }
       assert_includes buyers.sole.html, 'Your payment of £10'
-      assert_includes buyers.sole.html, 'The credit it used has since been spent'
-      refute_includes buyers.sole.html, 'discount code'
       assert_includes organisers.sole.recipients, @account.email
       assert_includes organisers.sole.html, "So we've refunded the payment via Mollie"
+      emails.each { |email| assert_includes email.html, 'The discount code it used has since been used up' }
 
       pay('tr_3')
       # Mollie sending its webhooks again
@@ -107,29 +100,23 @@ class LatePaymentsTest < ActiveSupport::TestCase
 
     assert completed?(orders[0])
     orders.drop(1).each { |order| assert_declined(order) }
-    assert_equal 0, credit_balance
-  end
-
-  test 'a one-use discount code completes one late payment, and the others are refunded' do
-    covers 'events/late-payment-refunded@087470'
-    ticket_form = discount_with_code
-    orders = %w[tr_1 tr_2].map { |id| expired_order(id, ticket_form: ticket_form) }
-
-    with_mollie do |refunds|
-      pay('tr_1')
-      emails = recorded_emails { pay('tr_2') }
-      assert_equal [['tr_2', '10.00']], listed(refunds)
-      assert_equal 2, emails.size
-      emails.each { |email| assert_includes email.html, 'The discount code it used has since been used up' }
-    end
-
-    assert completed?(orders[0])
-    assert_declined(orders[1])
     assert_equal 1, DiscountCode.find_by(code: 'ONCE').orders.count
   end
 
+  test 'a late payment for an order made when there was credit, which it used, restores it as it was' do
+    order = expired_order('tr_1')
+    order.set(credit_applied: 90, value: 10)
+
+    with_mollie do |refunds|
+      pay('tr_1')
+      assert_empty listed(refunds)
+    end
+    assert completed?(order)
+    assert_equal 10, Order.find(order.id).total
+  end
+
   test 'a late payment whose discount code was deleted is refunded' do
-    covers 'events/late-payment-refunded@087470'
+    covers 'events/late-payment-refunded@bbfef3'
     order = expired_order('tr_1', ticket_form: discount_with_code(maximum_uses: nil))
     DiscountCode.find_by(code: 'ONCE').destroy
 
@@ -141,7 +128,7 @@ class LatePaymentsTest < ActiveSupport::TestCase
   end
 
   test 'a late payment whose discount code still has a use left, or with no discount, restores its order' do
-    covers 'events/late-payment-restores-order@d8f3c5'
+    covers 'events/late-payment-restores-order@5e5765'
     orders = [expired_order('tr_code', ticket_form: discount_with_code), expired_order('tr_full')]
     assert_equal [10, 100], orders.map(&:value)
 
@@ -160,9 +147,9 @@ class LatePaymentsTest < ActiveSupport::TestCase
 
   test 'if the provider refuses the refund, the order is restored and the organisers are told' do
     covers 'events/late-payment-not-refundable@dd76d5'
-    grant_credit(@buyer, amount: 90)
-    expired_order('tr_1')
-    order = expired_order('tr_2')
+    ticket_form = discount_with_code
+    expired_order('tr_1', ticket_form: ticket_form)
+    order = expired_order('tr_2', ticket_form: ticket_form)
 
     with_mollie(refund: ->(_params) { raise Mollie::Exception, 'Not enough balance' }) do |refunds|
       pay('tr_1')
@@ -198,7 +185,7 @@ class LatePaymentsTest < ActiveSupport::TestCase
   end
 
   test 'an instant bank payment is refunded by the payment its webhook names' do
-    covers 'events/late-payment-refunded@087470'
+    covers 'events/late-payment-refunded@bbfef3'
     @organisation.set(gocardless_access_token: 'token', gocardless_endpoint_secret: 'secret')
     code = @event.discount_codes.create!(code: 'ONCE', percentage_discount: 90, maximum_uses: 1)
     order = expire(create_incomplete_order(@event, value: 10, gocardless_payment_request_id: 'PRQ1', discount_code: code))
@@ -218,7 +205,7 @@ class LatePaymentsTest < ActiveSupport::TestCase
   end
 
   test 'a PayPal payment is refunded by its capture' do
-    covers 'events/late-payment-refunded@087470'
+    covers 'events/late-payment-refunded@bbfef3'
     @organisation.set(paypal_client_id: 'id', paypal_secret: 'secret')
     code = @event.discount_codes.create!(code: 'ONCE', percentage_discount: 90, maximum_uses: 1)
     order = expire(create_incomplete_order(@event, value: 10, paypal_order_id: 'PP1', discount_code: code))
@@ -254,11 +241,11 @@ class LatePaymentsTest < ActiveSupport::TestCase
     assert_declined(order)
   end
 
-  test 'late payments at once for the same credit: one is completed and the other refunded' do
+  test 'late payments at once with a one-use discount code: one is completed and the other refunded' do
     5.times do |i|
       buyer = FactoryBot.create(:account)
-      grant_credit(buyer, amount: 90)
-      orders = ["tr_#{i}a", "tr_#{i}b"].map { |id| expired_order(id, buyer: buyer) }
+      ticket_form = discount_with_code(code: "ONCE#{i}")
+      orders = ["tr_#{i}a", "tr_#{i}b"].map { |id| expired_order(id, buyer: buyer, ticket_form: ticket_form) }
 
       with_mollie do |refunds|
         results = race(2) do |index, wait|
@@ -270,7 +257,6 @@ class LatePaymentsTest < ActiveSupport::TestCase
         assert_equal 1, refunds.size
       end
       assert_equal 1, (orders.count { |order| completed?(order) })
-      assert_equal 0, credit_balance(buyer)
     end
   end
 
@@ -309,83 +295,5 @@ class LatePaymentsTest < ActiveSupport::TestCase
       assert_equal 0, refunds.size
     end
     assert completed?(order)
-  end
-
-  # With euros to the pound at this rate, and other rates as they are
-  def with_euros_per_pound(rate, &)
-    get_rate = Money.default_bank.method(:get_rate)
-    rates = { %w[GBP EUR] => rate, %w[EUR GBP] => 1 / rate }
-    Money.default_bank.stub(:get_rate, ->(from, to, *) { rates[[from.to_s, to.to_s]] || get_rate.call(from, to) }, &)
-  end
-
-  def spend_credit(amount, currency: 'GBP')
-    @event.orders.create!(account: @buyer, currency: currency, value: 0, credit_applied: amount, payment_completed: true)
-  end
-
-  test 'a late payment restores its order when rates have moved since, on credit spent earlier in another currency' do
-    covers 'events/late-payment-restores-order@d8f3c5'
-    @organisation.set(currency: 'GBP')
-    grant_credit(@buyer, amount: 100)
-    spend_credit(60, currency: 'EUR')
-    order = with_euros_per_pound(1.2) { expired_order('tr_1') }
-    assert_equal 50, order.credit_applied
-    assert_equal({ 'EUR_GBP' => 1 / 1.2 }, order.credit_exchange_rates)
-
-    with_euros_per_pound(1.15) do
-      assert_equal Money.new(47_83, 'GBP'), credit_balance
-      with_mollie do |refunds|
-        pay('tr_1')
-        assert_empty listed(refunds)
-      end
-    end
-    assert completed?(order)
-  end
-
-  test 'a late payment in another currency is refunded if even a little of its credit has been spent, and otherwise not' do
-    covers 'events/late-payment-restores-order@d8f3c5', 'events/late-payment-refunded@087470'
-    @organisation.set(currency: 'GBP')
-    create_event(prices: [100], suggested_donation: 0, currency: 'EUR')
-    grant_credit(@buyer, amount: 80, currency: 'GBP')
-    orders = with_euros_per_pound(1.2) { %w[tr_1 tr_2].map { |id| expired_order(id) } }
-    assert_equal [96, 96], orders.map(&:credit_applied)
-
-    spent = spend_credit(3)
-    with_euros_per_pound(1.2) do
-      with_mollie do |refunds|
-        pay('tr_1')
-        assert_equal [['tr_1', '4.00']], listed(refunds)
-      end
-    end
-    assert_declined(orders[0])
-
-    spent.destroy
-    with_euros_per_pound(1.1) do
-      with_mollie do |refunds|
-        pay('tr_2')
-        assert_empty listed(refunds)
-      end
-    end
-    assert completed?(orders[1])
-  end
-
-  test 'credit is enough at the rates it was applied at, or at the rates now, and to the penny in one currency' do
-    @organisation.set(currency: 'GBP')
-    grant_credit(@buyer, amount: 90)
-    organisationship = @organisation.organisationships.find_by(account: @buyer)
-    assert organisationship.covers_credit?(Money.new(90_00, 'GBP'))
-    refute organisationship.covers_credit?(Money.new(90_01, 'GBP'))
-
-    applied = Money.new(108_00, 'EUR')
-    rates = { 'GBP_EUR' => 1.2 }
-    with_euros_per_pound(1.15) do
-      refute organisationship.covers_credit?(applied)
-      assert organisationship.covers_credit?(applied, exchange_rates: rates)
-      refute organisationship.covers_credit?(applied + Money.new(1, 'EUR'), exchange_rates: rates)
-    end
-
-    # Some has been spent, but the pounds left are worth more euros now
-    spend_credit(5)
-    with_euros_per_pound(1.2) { refute organisationship.covers_credit?(applied, exchange_rates: rates) }
-    with_euros_per_pound(1.3) { assert organisationship.covers_credit?(applied, exchange_rates: rates) }
   end
 end

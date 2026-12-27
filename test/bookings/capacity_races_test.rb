@@ -2,9 +2,8 @@ require_relative '../test_config'
 require_relative '../helpers/race_helpers'
 
 # Bookings at the same time: each checks what's left before taking it, so without the locks a booking holds
-# (OrderBuilder#booking_locks, RecordLock) two could both see the last place, a discount code's last use or the whole
-# of the buyer's credit, and both take it. Each race runs several times, as one that oversells only does so some of
-# the time
+# (OrderBuilder#booking_locks, RecordLock) two could both see the last place or a discount code's last
+# use, and both take it. Each race runs several times, as one that oversells only does so some of the time
 class BookingsCapacityRacesTest < ActiveSupport::TestCase
   include RaceHelpers
 
@@ -12,11 +11,11 @@ class BookingsCapacityRacesTest < ActiveSupport::TestCase
 
   # A booking as the checkout form makes one, by a buyer signed out, with its own copy of the event as each request
   # has. Waits at the gate once it's ready to book
-  def book_racing(event, buyer, quantities, wait, payment_method: 'rsvp', idempotency_key: nil, signed_in: false, discount_code: nil)
+  def book_racing(event, buyer, quantities, wait, payment_method: 'rsvp', idempotency_key: nil, discount_code: nil)
     builder = OrderBuilder.new(event: Event.find(event.id), buyer: { name: buyer.name, email: buyer.email },
                                quantities: quantities.transform_keys { |ticket_type| ticket_type.id.to_s },
                                payment_method: payment_method, idempotency_key: idempotency_key,
-                               signed_in_account: (Account.find(buyer.id) if signed_in), discount_code: discount_code)
+                               discount_code: discount_code)
     wait.call
     builder.call
   end
@@ -151,24 +150,6 @@ class BookingsCapacityRacesTest < ActiveSupport::TestCase
     book_racing(event, FactoryBot.create(:account), { event.ticket_types.first => 1 }, -> {})
     assert_equal 1, event.tickets.count
     assert_equal 0, RecordLock.collection.count_documents(_id: "Event:#{event.id}")
-  end
-
-  test "a buyer booking two of an organisation's events at once spends their credit once" do
-    ITERATIONS.times do
-      buyer = FactoryBot.create(:account)
-      organisationship = @organisation.organisationships.create!(account: buyer)
-      organisationship.creditings.create!(account: @account, amount: 10, currency: 'GBP')
-      events = Array.new(2) { create_event(prices: [10]) }
-
-      results = with_stripe_sessions do
-        race(2) do |index, wait|
-          book_racing(events[index], buyer, { events[index].ticket_types.first => 1 }, wait, payment_method: 'stripe', signed_in: true)
-        end
-      end
-      assert_empty results.grep(Exception)
-      assert_equal [0, 10], events.map { |event| event.orders.first.credit_applied.to_i }.sort
-      assert_equal 0, organisationship.credit_balance.cents
-    end
   end
 
   test "buyers at once of two events with an organisation's discount code's last use: one gets it" do

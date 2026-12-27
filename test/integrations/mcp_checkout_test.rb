@@ -269,20 +269,20 @@ class McpCheckoutTest < ActiveSupport::TestCase
     assert_equal 1, @event.orders.count
   end
 
-  test 'create_checkout_tool books paid tickets that credit covers, with no payment method agents can use' do
-    covers 'integrations/order-includes-discounts-credit-donation@873ca3'
+  test 'create_checkout_tool books paid tickets that a discount code covers, with no payment method agents can use' do
+    covers 'integrations/order-includes-discounts-donation@60be27'
     create_event(prices: [10], suggested_donation: 0)
     buyer_headers
-    @organisation.organisationships.find_or_create_by(account: @buyer).creditings.create!(account: @account, amount: 10, currency: @event.currency)
+    @event.discount_codes.create!(code: 'COVERED', fixed_discount_amount: 10, fixed_discount_currency: @event.currency)
 
     order = nil
     Dandelion::MCP.stub(:event_agent_payment_methods, []) do
-      _rpc, order = create_checkout(quantities: { @event.ticket_types.first.id.to_s => 1 })
+      _rpc, order = create_checkout(quantities: { @event.ticket_types.first.id.to_s => 1 }, discount_code: 'COVERED')
     end
 
     assert_equal 'complete', order['status']
-    assert_equal 10, Order.find(order['order_id']).credit_applied
-    assert_equal 10, order['discounts']['credit']
+    assert_equal 10, Order.find(order['order_id']).fixed_discount_applied
+    assert_equal({ 'discount_code' => 'COVERED', 'fixed_discount' => 10.0 }, order['discounts'])
   end
 
   test 'create_checkout_tool says to try again when the order it clashed with has already failed' do
@@ -422,7 +422,7 @@ class McpCheckoutTest < ActiveSupport::TestCase
   end
 
   test 'create_checkout_tool adds the donation the buyer chose' do
-    covers 'integrations/requirements-donation@d65d4f', 'integrations/checkout-donation-amount-minimum@dbdbe1', 'integrations/order-includes-discounts-credit-donation@873ca3'
+    covers 'integrations/requirements-donation@d65d4f', 'integrations/checkout-donation-amount-minimum@dbdbe1', 'integrations/order-includes-discounts-donation@60be27'
     create_event(prices: [0], suggested_donation: 10, minimum_donation: 5)
     assert_equal 5, @event.minimum_donation
     requirements = JSON.parse(tool_text(mcp_tool_call('get_event_checkout_requirements_tool', arguments: { slug: @event.slug })))
@@ -565,7 +565,7 @@ class McpCheckoutTest < ActiveSupport::TestCase
   end
 
   test 'create_checkout_tool applies a discount code' do
-    covers 'integrations/requirements-discount-codes-and-terms@332fd9', 'integrations/requirements-secret-ticket-type-and-discount-code@8423d7', 'integrations/order-includes-discounts-credit-donation@873ca3'
+    covers 'integrations/requirements-discount-codes-and-terms@332fd9', 'integrations/requirements-secret-ticket-type-and-discount-code@8423d7', 'integrations/order-includes-discounts-donation@60be27'
     create_event(prices: [10, 20])
     early, late = @event.ticket_types.sort_by(&:price)
     early.set(name: 'Early bird')

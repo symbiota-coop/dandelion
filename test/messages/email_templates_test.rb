@@ -162,7 +162,7 @@ class MessagesEmailTemplatesTest < ActiveSupport::TestCase
   # With every optional part of the ticket email shown
   def ticket_email_organisation
     create_organisation(show_details_table_in_ticket_emails: true, show_sign_in_link_in_ticket_emails: true,
-                        show_ticketholder_link_in_ticket_emails: true, affiliate_credit_percentage: 10,
+                        show_ticketholder_link_in_ticket_emails: true,
                         extra_info_for_ticket_email: '<p>From the organisation</p>')
   end
 
@@ -415,17 +415,17 @@ class MessagesEmailTemplatesTest < ActiveSupport::TestCase
     accountless_order = paid_order
     accountless_order.set(account_id: nil)
     sent do
-      order.notify_organisers_of_late_payment(%i[credit discount_code], refunded: true)
-      order.notify_organisers_of_late_payment(%i[credit], refunded: false)
-      order.notify_organisers_of_late_payment(%i[discount_code], refunded: false, error: StandardError.new('No such charge'))
-      Order.find(accountless_order.id).notify_organisers_of_late_payment(%i[credit], refunded: true)
+      order.notify_organisers_of_late_payment(refunded: true)
+      order.notify_organisers_of_late_payment(refunded: false)
+      order.notify_organisers_of_late_payment(refunded: false, error: StandardError.new('No such charge'))
+      Order.find(accountless_order.id).notify_organisers_of_late_payment(refunded: true)
     end
   end
 
   email 'late_payment_refunded', renders: %i[late_payment_refunded] do
     event_with_admin
     order = paid_order
-    sent { order.notify_buyer_of_declined_payment(%i[credit discount_code]) }
+    sent { order.notify_buyer_of_declined_payment }
   end
 
   email 'refund', renders: %i[refund] do

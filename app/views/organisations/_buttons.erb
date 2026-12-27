@@ -1,15 +1,6 @@
-<% organisationship = @organisation.organisationships.find_by(account: current_account) %>
-
 <div class="d-inline-block mb-1" data-pagelet-url="<%= @organisation.path %>/organisationship?membership_toggle=1">
   <%= partial :'organisations/organisationship', locals: { organisation: @organisation, membership_toggle: true } %>
 </div>
-<% if current_account && organisationship %>
-  <% if organisationship.credit_balance > 0 %>
-    <div class="mb-2">
-      <a class="badge text-bg-primary" href="/organisationships/<%= organisationship.id %>/credit_balance"><%= t('.credit', amount: m(organisationship.credit_balance, @organisation.currency)) %></a>
-    </div>
-  <% end %>
-<% end %>
 <% if @organisation.stripe_client_id %>
   <% if (organisationship = @organisation.organisationships.find_by(:account => current_account, :stripe_connect_json.ne => nil)) %>
     <div class="card my-1">

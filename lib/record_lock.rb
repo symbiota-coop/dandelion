@@ -1,6 +1,6 @@
 # Holds a lock on a record while a block runs, so that a check and the write it allows can't interleave with another
-# request's: two bookings each counting the last ticket and both taking it, say, or two checkouts spending the same
-# credit. Only code that holds the same record's lock waits; nothing else is blocked.
+# request's: two bookings each counting the last ticket and both taking it, say, or two orders taking a discount
+# code's last use. Only code that holds the same record's lock waits; nothing else is blocked.
 #
 # A lock is a document in the locks collection whose _id names the record ("Event:<id>"), so taking one is a single
 # atomic upsert and needs no index of its own. A lock lasts LEASE seconds at most, so one left by a process that died

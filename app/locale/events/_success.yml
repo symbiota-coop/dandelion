@@ -78,20 +78,6 @@ events:
       sv:
         one: "Om du bokade biljetten åt någon annan får du gärna berätta för oss biljettinnehavarens namn och e-postadress, så att personen får veta om viktiga uppdateringar om evenemanget (vi använder inte uppgifterna till något annat):"
         other: "Om du bokade biljetter åt någon annan får du gärna berätta för oss biljettinnehavarnas namn och e-postadresser, så att de får veta om viktiga uppdateringar om evenemanget (vi använder inte uppgifterna till något annat):"
-    affiliate_html:
-      en: <a href="%{link}">Here's your affiliate link for this event.</a> For each order made via this link, you receive credit towards future events equal to %{percentage}% of the order value.
-      de: <a href="%{link}">Hier ist Ihr Partnerlink für diese Veranstaltung.</a> Für jede Bestellung über diesen Link erhalten Sie ein Guthaben für künftige Veranstaltungen in Höhe von %{percentage}% des Bestellwerts.
-      es: <a href="%{link}">Este es tu enlace de afiliado para este evento.</a> Por cada pedido realizado a través de este enlace, recibes un crédito para futuros eventos equivalente al %{percentage}% del valor del pedido.
-      fr: <a href="%{link}">Voici votre lien de parrainage pour cet événement.</a> Pour chaque commande passée via ce lien, vous recevez un crédit pour de futurs événements égal à %{percentage} % de la valeur de la commande.
-      pt-PT: <a href="%{link}">Aqui está a sua ligação de afiliado para este evento.</a> Por cada encomenda feita através desta ligação, recebe crédito para eventos futuros equivalente a %{percentage}% do valor da encomenda.
-      sv: <a href="%{link}">Här är din värvningslänk för det här evenemanget.</a> För varje beställning som görs via länken får du tillgodo till framtida evenemang motsvarande %{percentage}% av beställningens värde.
-    share_your_link:
-      en: Share your link
-      de: Teilen Sie Ihren Link
-      es: Comparte tu enlace
-      fr: Partager votre lien
-      pt-PT: Partilhe a sua ligação
-      sv: Dela din länk
     add_to_calendar:
       en: Add to calendar
       de: Zum Kalender hinzufügen

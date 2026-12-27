@@ -225,7 +225,7 @@ $(function () {
     return currentDonationAmountValue() !== previousValue
   }
 
-  // Tickets and donation before credit and a fixed discount (Total), and what's left to pay (Balance)
+  // Tickets and donation before a fixed discount (Total), and what's left to pay (Balance)
   function showQuote () {
     const p = quote.subtotal
     const b = quote.total
@@ -240,11 +240,8 @@ $(function () {
       return cardMethods.includes($(this).attr('data-payment-method'))
     })
 
-    if (p === 0) {
+    if (!quote.payment_required) {
       $rsvp.show()
-      $paid.hide()
-    } else if (!quote.payment_required) {
-      $rsvp.show().find('span').text(t('purchase.use_credit'))
       $paid.hide()
     } else {
       $firstPaidButton.removeClass('btn-outline-primary').addClass('btn-primary')
@@ -425,7 +422,7 @@ $(function () {
         confirmed_duplicate: confirmed.duplicate ? '1' : '',
         confirmed_email: confirmed.email ? '1' : ''
       }, function (data) {
-        // An order OrderBuilder completed without a payment (credit or a fixed discount paid for the tickets) is
+        // An order OrderBuilder completed without a payment (a fixed discount paid for the tickets) is
         // confirmed, as an RSVP is
         if (data && data.payment_required === false) {
           closePaymentWindow()

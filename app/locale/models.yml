@@ -2174,13 +2174,6 @@ models:
         sv: "måste anges om andra Patreon-uppgifter har angetts"
   organisation_validation:
     errors:
-      affiliate_credit_percentage_must_be_between_1_and_100:
-        en: "must be between 1 and 100"
-        de: "muss zwischen 1 und 100 liegen"
-        es: "debe estar entre 1 y 100"
-        fr: "doit être compris entre 1 et 100"
-        pt-PT: tem de estar entre 1 e 100
-        sv: "måste vara mellan 1 och 100"
       mailgun_domain_must_be_a_domain_like_mg:
         en: "must be a domain like mg.example.com"
         de: "muss eine Domain wie mg.example.com sein"

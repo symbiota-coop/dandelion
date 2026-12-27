@@ -37,7 +37,7 @@ class Order
   has_many :notifications, as: :notifiable, dependent: :destroy
 
   def self.protected_attributes
-    %w[payment_completed completing_at completed_at declined_at token credit_exchange_rates]
+    %w[payment_completed completing_at completed_at declined_at token]
   end
 
   before_validation do
@@ -168,7 +168,7 @@ class Order
     set(restored: true)
   end
 
-  # An admin's choice (the deleted orders list), so its credit and discount code aren't checked
+  # An admin's choice (the deleted orders list), so its discount code isn't checked
   def restore_and_complete
     restore_with_tickets
     complete_and_send_tickets
@@ -198,7 +198,7 @@ class Order
     complete_and_send_tickets
   rescue StandardError => e
     Order.collection.update_one({ _id: id }, { '$unset' => { completing_at: true } })
-    # Other bookings held the event, code or credit too long to check them: raised, so the provider sends its webhook again
+    # Other bookings held the event or code too long to check it: raised, so the provider sends its webhook again
     raise if !restoring || e.is_a?(RecordLock::Busy)
 
     ErrorReporting.capture_exception(e, context: error_context)

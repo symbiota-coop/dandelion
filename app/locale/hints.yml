@@ -773,13 +773,6 @@ hints:
       fr: Une URL iCal par ligne, depuis Luma, Google Calendar, Outlook ou iCloud. Dandelion importe les événements à venir lorsque vous enregistrez et les garde synchronisés.
       pt-PT: Um URL de iCal por linha, do Luma, Google Calendar, Outlook ou iCloud. O Dandelion importa os próximos eventos quando guarda e mantém-nos sincronizados.
       sv: En iCal-webbadress per rad från Luma, Google Calendar, Outlook eller iCloud. Dandelion importerar kommande evenemang när du sparar och håller dem synkade.
-    affiliate_credit_percentage:
-      en: When set, attendees receive a personal affiliate link in the order confirmation email. For each order made via the link, the source receives credit towards future events equal to this % of the order value.
-      de: Wenn festgelegt, erhalten Teilnehmende in der Bestellbestätigung einen persönlichen Partnerlink. Für jede über den Link getätigte Bestellung erhält die Quelle ein Guthaben für künftige Veranstaltungen in Höhe dieses Prozentsatzes des Bestellwerts.
-      es: Si se indica, las personas asistentes reciben un enlace de afiliado personal en el correo de confirmación del pedido. Por cada pedido hecho con el enlace, quien lo ha compartido recibe un crédito para futuros eventos igual a este % del valor del pedido.
-      fr: Lorsque ce champ est renseigné, les participants reçoivent un lien d'affiliation personnel dans l'e-mail de confirmation de commande. Pour chaque commande passée via ce lien, la personne à l'origine reçoit un crédit pour de futurs événements égal à ce % de la valeur de la commande.
-      pt-PT: Quando definida, os participantes recebem uma ligação de afiliado pessoal no email de confirmação da encomenda. Por cada encomenda feita através da ligação, a origem recebe crédito para eventos futuros igual a esta % do valor da encomenda.
-      sv: När detta är angivet får deltagare en personlig affiliatelänk i beställningsbekräftelsen. För varje beställning som görs via länken får källan tillgodohavande till framtida evenemang motsvarande så här många procent av beställningens värde.
     add_a_donation_to:
       en: Text to display beside the 'Add a donation' field
       de: Text, der neben dem Feld „Spende hinzufügen“ angezeigt wird

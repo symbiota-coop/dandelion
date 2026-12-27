@@ -47,12 +47,6 @@
         <%= t('.add_details_html', url: "#{event.url}?order_id=#{order.public_id}") %>
       </p>
     <% end %>
-    <% if event.organisation&.affiliate_credit_percentage && account.persisted? %>
-      <% affiliate_link = "#{event.url}?affiliate_type=Account&affiliate_id=#{account.id}" %>
-      <p>
-        <%= t('.affiliate_html', link: affiliate_link, percentage: event.organisation.affiliate_credit_percentage) %>
-      </p>
-    <% end %>
   <% end %>
   <%# Not for a ticketholder sent their ticket by email (TicketNotifications#send_ticket): they've no account, so no token for the link %>
   <% if event.organisation.show_sign_in_link_in_ticket_emails && !event.evergreen? && account.persisted? %>

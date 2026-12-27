@@ -60,7 +60,6 @@
         <th><%= t('common.local_groups') %></th>
         <th><%= t('.subscribed') %></th>
         <th><%= t('.event_manager') %></th>
-        <th><%= t('.credit_balance') %></th>
         <th><%= t('.following_since') %></th>
         <th><%= t('.notes') %></th>
         <th></th>
@@ -95,9 +94,6 @@
         <div data-pagelet-url="<%= @organisation.path %>/event_manager/<%= organisationship.id %>">
           <%= partial :'organisations/event_manager', locals: { organisationship: organisationship } %>
         </div>
-      </td>
-      <td>
-        <a href="/organisationships/<%= organisationship.id %>/credit_balance"><%= m organisationship.credit_balance, @organisation.currency %></a>
       </td>
       <td>
         <%= organisationship.created_at %>

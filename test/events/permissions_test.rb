@@ -50,7 +50,7 @@ class EventPermissionsTest < ActiveSupport::TestCase
   end
 
   test 'only organisation admins can open the organisation settings, followers, bans, mailer, orders, discount codes, activities, local groups, carousels, tiers and deletion pages' do
-    covers 'organisations/event-manager-creates-and-edits-events@3f0102', 'organisations/table-edit-organisation-settings@169353', 'organisations/table-manage-followers-credits-bans@7b2dbd', 'organisations/table-organisation-mailer@64db60', 'organisations/table-organisation-orders-discount-codes@1ea827', 'organisations/table-activities-local-groups-carousels-tiers@49b568', 'organisations/table-delete-organisation@467e21', 'events/facilitator-no-organisation-access@ec2446'
+    covers 'organisations/event-manager-creates-and-edits-events@3f0102', 'organisations/table-edit-organisation-settings@169353', 'organisations/table-manage-followers-bans@38d97c', 'organisations/table-organisation-mailer@64db60', 'organisations/table-organisation-orders-discount-codes@1ea827', 'organisations/table-activities-local-groups-carousels-tiers@49b568', 'organisations/table-delete-organisation@467e21', 'events/facilitator-no-organisation-access@ec2446'
     covers_route 'GET /o/:slug/carousels'
     create_event
     manager = add_event_manager(@organisation)
@@ -72,12 +72,11 @@ class EventPermissionsTest < ActiveSupport::TestCase
     end
   end
 
-  test 'only organisation admins can add or remove admins, grant event manager, give credit or delete the organisation' do
-    covers 'organisations/table-manage-followers-credits-bans@7b2dbd', 'organisations/table-add-remove-organisation-admins@a0a094', 'organisations/table-grant-event-manager@4e7638', 'organisations/table-delete-organisation@467e21'
+  test 'only organisation admins can add or remove admins, grant event manager or delete the organisation' do
+    covers 'organisations/table-manage-followers-bans@38d97c', 'organisations/table-add-remove-organisation-admins@a0a094', 'organisations/table-grant-event-manager@4e7638', 'organisations/table-delete-organisation@467e21'
     covers_route 'POST /o/:slug/event_manager/:organisationship_id'
     covers_route 'POST /o/:slug/organisationships/admin'
     covers_route 'POST /o/:slug/organisationships/unadmin'
-    covers_route 'POST /organisationships/:id/credit/:plus_or_minus'
     create_event
     manager = add_event_manager(@organisation)
     facilitator = create_facilitator(@event)
@@ -90,19 +89,17 @@ class EventPermissionsTest < ActiveSupport::TestCase
       post "/o/#{@organisation.slug}/organisationships/admin", organisationship: { account_id: follower.id.to_s }
       post "/o/#{@organisation.slug}/organisationships/unadmin", account_id: other_admin.id.to_s
       post "/o/#{@organisation.slug}/event_manager/#{followership.id}", event_manager: '1'
-      post "/organisationships/#{followership.id}/credit/plus", amount: '10'
       post "/o/#{@organisation.slug}/destroy", organisation_name: @organisation.name
     end
     followership.reload
     refute followership.admin
     refute followership.event_manager
-    assert_equal 0, followership.creditings.count
     assert Organisation.admin?(@organisation, other_admin)
     assert Organisation.find(@organisation.id)
   end
 
-  test 'organisation admins can add and remove admins, grant event manager and give credit' do
-    covers 'organisations/table-manage-followers-credits-bans@7b2dbd', 'organisations/table-add-remove-organisation-admins@a0a094', 'organisations/table-grant-event-manager@4e7638'
+  test 'organisation admins can add and remove admins and grant event manager' do
+    covers 'organisations/table-manage-followers-bans@38d97c', 'organisations/table-add-remove-organisation-admins@a0a094', 'organisations/table-grant-event-manager@4e7638'
     covers_route 'GET /o/:slug/event_manager/:organisationship_id'
     covers_route 'GET /o/:slug/organisationships/admins'
     create_organisation
@@ -128,12 +125,6 @@ class EventPermissionsTest < ActiveSupport::TestCase
     # The switch saves as it's flicked, and its box comes back with it on
     assert page.has_css? "#organisationship-event-manager-#{followership.id}[checked]"
     assert followership.reload.event_manager
-
-    visit "/organisationships/#{followership.id}/credit_balance"
-    find('.lead a', match: :first).click
-    find('#plus-credit input').send_keys('10', :enter)
-    assert page.has_css? '.lead .badge', text: '10'
-    assert_equal 1, followership.creditings.count
 
     visit "/o/#{@organisation.slug}"
     within(admins_box) { find('.add-role-toggle').click }

@@ -1,12 +1,5 @@
 organisations:
   _buttons:
-    credit:
-      en: "%{amount} credit"
-      de: "%{amount} Guthaben"
-      es: "%{amount} de crédito"
-      fr: "%{amount} de crédit"
-      pt-PT: "%{amount} de crédito"
-      sv: "%{amount} i tillgodohavande"
     connected_to_account:
       en: "Connected to %{name}'s Stripe account (id: %{id})"
       de: "Verbunden mit dem Stripe-Konto von %{name} (ID: %{id})"

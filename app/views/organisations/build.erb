@@ -196,14 +196,6 @@
         <div role="tabpanel" class="tab-pane" id="tab-everything-else">
           <%= f.color_block :theme_color %>
           <%= partial :quick_theme_colors, locals: { input_name: 'organisation[theme_color]' } %>
-          <div class="mb-3">
-            <label for="organisation_affiliate_credit_percentage"><%= Organisation.human_attribute_name(:affiliate_credit_percentage) %></label>
-            <div class="input-group">
-              <%= f.number_field :affiliate_credit_percentage, class: 'form-control' %>
-              <span class="input-group-text">%</span>
-            </div>
-            <small class="form-text"><%= Organisation.field_hint(:affiliate_credit_percentage, new_record: false) %></small>
-          </div>
           <%= f.wysiwyg_block :event_footer %>
           <%= f.text_block :add_a_donation_to %>
           <%= f.text_block :donation_text %>

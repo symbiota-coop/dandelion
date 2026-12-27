@@ -3,12 +3,7 @@
   <p>
     <%= t('.arrived_late_html', amount: amount, url: event.url, event: event.name) %>
   </p>
-  <% if taken.include?(:credit) %>
-    <p><%= t('.credit_taken') %></p>
-  <% end %>
-  <% if taken.include?(:discount_code) %>
-    <p><%= t('.discount_code_taken') %></p>
-  <% end %>
+  <p><%= t('.discount_code_taken') %></p>
   <p>
     <%= t('.refunded', provider: provider) %>
   </p>

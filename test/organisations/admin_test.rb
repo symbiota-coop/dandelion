@@ -63,7 +63,7 @@ class OrganisationsAdminTest < ActiveSupport::TestCase
 
   test "an admin writes notes on a follower and turns their emails off and on from the followers page" do
     covers_route 'GET /o/:slug/followers'
-    covers 'organisations/table-manage-followers-credits-bans@7b2dbd'
+    covers 'organisations/table-manage-followers-bans@38d97c'
     create_organisation
     follower = add_organisation_member(@organisation)
     organisationship = @organisation.organisationships.find_by(account: follower)
@@ -146,7 +146,7 @@ class OrganisationsAdminTest < ActiveSupport::TestCase
   end
 
   test 'an admin bans email addresses and sets the welcome emails' do
-    covers 'organisations/table-manage-followers-credits-bans@7b2dbd'
+    covers 'organisations/table-manage-followers-bans@38d97c'
     covers_route 'GET /o/:slug/banned_emails'
     covers_route 'GET /o/:slug/emails'
     covers_route 'POST /o/:slug/banned_emails'
@@ -189,7 +189,7 @@ class OrganisationsAdminTest < ActiveSupport::TestCase
   # ═══════════════════════════════════════════════════════════════════════════
 
   test "followers, event managers, others, another organisation's admin and people signed out can't open the admin pages or change anything" do
-    covers 'organisations/table-manage-followers-credits-bans@7b2dbd', 'organisations/table-activities-local-groups-carousels-tiers@49b568', 'organisations/table-delete-organisation@467e21'
+    covers 'organisations/table-manage-followers-bans@38d97c', 'organisations/table-activities-local-groups-carousels-tiers@49b568', 'organisations/table-delete-organisation@467e21'
     covers_route 'GET /o/:slug/stats'
     create_organisation
     organisation_tier = @organisation.organisation_tiers.create!(name: 'Gold', threshold: 50, discount: 10)

@@ -62,45 +62,6 @@ class Organisationship
     end
   end
 
-  has_many :creditings, dependent: :destroy
-
-  def credit_granted(description_hash: false)
-    credits = []
-    creditings.each do |crediting|
-      credits << [Money.new(crediting.amount * 100, crediting.currency), "on #{crediting.created_at} by #{crediting.account.name}"]
-    end
-    account.orders_as_affiliate.complete.and(:event_id.in => organisation.events.pluck(:id), :account_id.ne => account.id).each do |order|
-      credits << [Money.new(order.event.organisation&.affiliate_credit_percentage.to_f / 100 * (order.value || 0) * 100, order.currency), "for #{order.account ? order.account.name : 'deleted account'}'s order to #{order.event.name} at #{order.created_at}"] if order.event.organisation&.affiliate_credit_percentage
-    end
-    list_or_total(credits, description_hash: description_hash)
-  end
-
-  def credit_used(description_hash: false)
-    credits = []
-    account.orders.and(:event_id.in => organisation.events.pluck(:id)).and(:credit_applied.ne => nil).each do |order|
-      credits << [Money.new(order.credit_applied * 100, order.currency), "on #{order.event.name} at #{order.created_at}"]
-    end
-    list_or_total(credits, description_hash: description_hash)
-  end
-
-  def credit_balance
-    credit_granted - credit_used
-  end
-
-  # The balance in currency, converted at the rates bank (a RecordedRatesBank) has recorded
-  def credit_balance_in(currency, bank:)
-    Money.with_bank(bank) { credit_balance.exchange_to(currency) }
-  end
-
-  # Whether the balance is enough for credit applied to an order earlier, at the exchange rates it was applied at
-  # (Order#credit_exchange_rates) or at today's. Rates move, so at today's a balance that was just enough then can be a
-  # little short with nothing spent since, while at the rates then it's short only by what has been spent
-  def covers_credit?(amount, exchange_rates: nil)
-    [exchange_rates, nil].uniq.any? do |rates|
-      credit_balance_in(amount.currency, bank: RecordedRatesBank.new(rates)) >= amount
-    end
-  end
-
   attr_accessor :skip_welcome
 
   def associate_with_relevant_local_groups!
@@ -299,7 +260,6 @@ class Organisationship
     end
 
     set(attrs) if attrs.any?
-    Crediting.and(organisationship_id: victim.id).update_all(organisationship_id: id)
   end
 
   def self.dedupe_duplicates!(account: nil, preferred_ids: [])
@@ -326,19 +286,5 @@ class Organisationship
 
   def self.monthly_donation_methods
     [''] + %w[GoCardless Patreon Other]
-  end
-
-  private
-
-  # Credits ([amount, description] pairs) as [formatted amount, description] pairs, or their total, in the
-  # organisation's currency
-  def list_or_total(credits, description_hash:)
-    if description_hash
-      credits.map { |c| [c[0].exchange_to(organisation.currency).format, c[1]] }
-    else
-      r = Money.new(0, organisation.currency)
-      credits.each { |c| r += c[0] }
-      r
-    end
   end
 end

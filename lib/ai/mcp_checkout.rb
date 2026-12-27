@@ -173,7 +173,7 @@ module Dandelion
     end
 
     # OrderBuilder's errors say what went wrong; this only adds what an agent can do about it. Whether there's anything
-    # to pay is only known once OrderBuilder has applied credit and discounts
+    # to pay is only known once OrderBuilder has applied discounts
     def self.checkout_error_message(error, event:, payment_method: nil, page_url: nil)
       case error
       when OrderBuilder::TicketTypeNotFound
@@ -243,8 +243,7 @@ module Dandelion
           discount_code: order.discount_code&.code,
           percentage_discount: order.percentage_discount,
           membership_percentage_discount: order.percentage_discount_monthly_donor,
-          fixed_discount: order.fixed_discount_applied,
-          credit: order.credit_applied
+          fixed_discount: order.fixed_discount_applied
         }.compact,
         total: order.total,
         currency: order.currency,

@@ -14,13 +14,6 @@ purchase:
       fr: Total
       pt-PT: Total
       sv: Totalt
-    credit:
-      en: Credit
-      de: Guthaben
-      es: Crédito
-      fr: Crédit
-      pt-PT: Crédito
-      sv: Tillgodohavande
     balance:
       en: Balance
       de: Restbetrag

@@ -20,12 +20,6 @@ class OrganisationValidationsTest < ActiveSupport::TestCase
     assert organisation.valid?, "#{attrs.inspect}: #{organisation.errors.full_messages.to_sentence}"
   end
 
-  test 'the order reward is from 1% to 100%' do
-    create_organisation
-    [0, 101, -5].each { |percentage| assert_setting_refused({ affiliate_credit_percentage: percentage }, :affiliate_credit_percentage, 'must be between 1 and 100') }
-    [1, 100, nil].each { |percentage| assert_setting_allowed(affiliate_credit_percentage: percentage) }
-  end
-
   test "the Mailgun domain isn't a sandbox domain" do
     create_organisation
     assert_setting_refused(MAILGUN.merge(mailgun_domain: 'sandbox123abc.mailgun.org'), :mailgun_domain, 'must not be a sandbox domain')
