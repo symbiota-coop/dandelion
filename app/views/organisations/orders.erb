@@ -12,10 +12,10 @@
     <label><%= t('.containing') %></label>
     <%= text_field_tag :q, class: 'form-control typeWatch mx-1', value: params[:q] %>
   </div>
-  <% if (affiliates = @organisation.affiliate_organisations).exists? %>
+  <% if (referrers = @organisation.order_referrers).any? %>
     <div class="form-group">
-      <label><%= t('.via_affiliate') %></label>
-      <%= select_tag :affiliate_id, selected: params[:affiliate_id], options: [''] + affiliates.map { |organisation| [organisation.name, organisation.id] }, class: 'form-select mx-1' %>
+      <label><%= t('.referred_by') %></label>
+      <%= select_tag :ref, selected: params[:ref], options: [''] + referrers.map { |referrer| [referrer.name, Order.ref_to(referrer)] }, class: 'form-select mx-1' %>
     </div>
   <% end %>
   <%= checkbox t('.deleted'), slug: 'deleted' %>

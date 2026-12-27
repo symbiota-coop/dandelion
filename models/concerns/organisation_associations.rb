@@ -35,7 +35,7 @@ module OrganisationAssociations
     has_many :local_groups, dependent: :destroy
     has_many :organisation_tiers, dependent: :destroy
 
-    has_many :orders_as_affiliate, class_name: 'Order', as: :affiliate, dependent: :nullify
+    has_many :orders_as_referrer, class_name: 'Order', as: :referrer, dependent: :nullify
 
     with_options class_name: 'Account', through: :organisationships do
       has_many_through :admins, conditions: { admin: true }
@@ -115,9 +115,10 @@ module OrganisationAssociations
     EventTag.and(:id.in => EventTagship.and(:event_id.in => events.pluck(:id)).pluck(:event_tag_id))
   end
 
-  # The organisations that referred its orders as affiliates
-  def affiliate_organisations
-    Organisation.and(:id.in => orders.and(affiliate_type: 'Organisation').pluck(:affiliate_id))
+  # The people and organisations that referred its orders, by name
+  def order_referrers
+    ids = orders.and(:referrer_id.ne => nil).pluck(:referrer_type, :referrer_id).uniq.group_by(&:first)
+    ids.flat_map { |type, pairs| type.constantize.and(:id.in => pairs.map(&:last)).to_a }.sort_by { |referrer| referrer.name.downcase }
   end
 
   # Its activities and local groups the account given is an admin of

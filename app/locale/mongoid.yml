@@ -3938,12 +3938,12 @@ mongoid:
         fr: Secret OC
         pt-PT: Segredo do Open Collective
         sv: Open Collective-hemlighet
-      affiliate_type:
-        de: Affiliate-Typ
-        es: Tipo de afiliado
-        fr: Type d'affilié
-        pt-PT: Tipo de afiliado
-        sv: Typ av affiliate
+      referrer_type:
+        de: Referrer-Typ
+        es: Tipo de referente
+        fr: Type de référent
+        pt-PT: Tipo de referenciador
+        sv: Typ av referent
     organisation_contribution:
       amount:
         de: Betrag

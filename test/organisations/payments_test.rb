@@ -1,6 +1,6 @@
 require_relative '../test_config'
 
-# An organisation's payment settings, contribution to Dandelion, affiliate links and Stripe Connect
+# An organisation's payment settings, contribution to Dandelion and Stripe Connect
 class OrganisationPaymentsTest < ActiveSupport::TestCase
   include Capybara::DSL
   include Rack::Test::Methods
@@ -156,25 +156,6 @@ class OrganisationPaymentsTest < ActiveSupport::TestCase
 
     assert_equal 400, last_response.status
     assert_nil @organisation.reload.stripe_customer_id
-  end
-
-  test 'an order made via an account’s affiliate link records whose it was, but not the buyer’s own' do
-    create_event(prices: [0])
-    affiliate = FactoryBot.create(:account)
-
-    # The link fills in the booking form's affiliate
-    get "/e/#{@event.slug}?affiliate_type=Account&affiliate_id=#{affiliate.id}"
-    assert_match(/name="affiliate_id"[^>]*value="#{affiliate.id}"|value="#{affiliate.id}"[^>]*name="affiliate_id"/, last_response.body)
-
-    [FactoryBot.create(:account), affiliate].each do |buyer|
-      header 'Accept', 'application/json'
-      post "/e/#{@event.slug}/purchase",
-           ticketForm: { quantities: { @event.ticket_types.first.id.to_s => '1' }, affiliate_type: 'Account', affiliate_id: affiliate.id.to_s },
-           detailsForm: { payment_method: 'rsvp', account: { name: buyer.name, email: buyer.email } }
-      assert_equal 200, last_response.status, last_response.body
-      order = @event.orders.find_by(account: buyer)
-      buyer == affiliate ? assert_nil(order.affiliate_id) : assert_equal(affiliate, order.affiliate)
-    end
   end
 
   # An organisation taking payment through Dandelion's Stripe Connect, so that checkout donations go to Dandelion

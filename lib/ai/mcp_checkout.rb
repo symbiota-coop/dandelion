@@ -1,7 +1,7 @@
 module Dandelion
   module MCP
     # Where the buyer came from, as the event page's query string passes it to the checkout form
-    CHECKOUT_ATTRIBUTION_FIELDS = %w[cohost ref affiliate_type affiliate_id utm_source utm_medium utm_campaign].freeze
+    CHECKOUT_ATTRIBUTION_FIELDS = %w[cohost ref utm_source utm_medium utm_campaign].freeze
 
     # With an API key, books as that account. Without one, books as the buyer given, as the checkout form does for
     # someone signed out: finding the account with their email, or creating one
@@ -65,8 +65,6 @@ module Dandelion
         discount_code: discount_code,
         cohost: attribution['cohost'],
         ref: attribution['ref'],
-        affiliate_type: attribution['affiliate_type'],
-        affiliate_id: attribution['affiliate_id'],
         utm: { source: attribution['utm_source'], medium: attribution['utm_medium'], campaign: attribution['utm_campaign'] },
         opt_in_organisation: opt_ins.include?('opt_in_organisation'),
         opt_in_facilitator: opt_ins.include?('opt_in_facilitator'),
@@ -155,7 +153,7 @@ module Dandelion
       [opt_ins, nil]
     end
 
-    # attribution: the cohost, referrer, affiliate and UTM values from the query string of the event link the buyer followed
+    # attribution: the cohost, referrer and UTM values from the query string of the event link the buyer followed
     def self.checkout_attribution(attribution)
       attribution = attribution.is_a?(Hash) ? attribution.transform_keys(&:to_s) : {}
       attribution.slice(*CHECKOUT_ATTRIBUTION_FIELDS).transform_values { |value| value.to_s.strip }.reject { |_field, value| value.empty? }

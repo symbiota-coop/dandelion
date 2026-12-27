@@ -206,4 +206,17 @@ class OrdersExportsTest < ActiveSupport::TestCase
     rows = CSV.parse(@event.orders.generate_csv(account: nil, event: @event), headers: true)
     assert_equal(['', ''], rows.map { |row| row['email'] })
   end
+
+  test "an organisation's orders can be exported for one referrer, and a referrer who doesn't exist isn't found" do
+    covers_route 'GET /o/:slug/orders'
+    create_orders
+    referrer = FactoryBot.create(:account)
+    @bea_order.set(referrer_type: 'Account', referrer_id: referrer.id)
+    sign_in_with_rack(@account)
+
+    assert_operator csv_rows("/o/#{@organisation.slug}/orders.csv").length, :>, 1
+    assert_equal([@bea.name], csv_rows("/o/#{@organisation.slug}/orders.csv?ref=#{referrer.username}").map { |row| row['name'] })
+    get "/o/#{@organisation.slug}/orders.csv?ref=no_such_username"
+    assert_equal 404, last_response.status
+  end
 end

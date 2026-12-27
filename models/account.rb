@@ -58,6 +58,10 @@ class Account
     true if privacyable.in?(%i[organisations local_groups activities gatherings])
   end
 
+  def path
+    "/u/#{username}"
+  end
+
   def api_hash
     {
       id: id.to_s,

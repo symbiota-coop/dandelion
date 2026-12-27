@@ -21,13 +21,13 @@ organisations:
       fr: contenant le mot
       pt-PT: contendo a palavra
       sv: som innehåller ordet
-    via_affiliate:
-      en: via affiliate
-      de: über Partner
-      es: mediante afiliado
-      fr: via un affilié
-      pt-PT: via afiliado
-      sv: via affiliate
+    referred_by:
+      en: referred by
+      de: empfohlen von
+      es: recomendados por
+      fr: parrainées par
+      pt-PT: referenciadas por
+      sv: värvade av
     deleted:
       en: Deleted
       de: Gelöscht

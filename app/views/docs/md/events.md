@@ -145,7 +145,7 @@ Add `?via=` to the end of your event URL and you will see the result on the Orde
 
 To see who referred each order, give each person a link with `?ref=` and their Dandelion username, e.g. `https://dandelion.events/e123f?ref=nicole` for the person whose profile is `dandelion.events/u/nicole`. Their name is shown beside the orders made through it on the Orders page. <!-- claim: ref-shown-on-orders --> Orders they make for themselves aren't counted. <!-- claim: ref-not-own-orders -->
 
-For an organisation, use `o/` and the last part of its Dandelion address, e.g. `https://dandelion.events/e123f?ref=o/acme` for `dandelion.events/o/acme`. Its name is shown beside the orders in the same way, and you can filter your organisation's Orders page by it. <!-- claim: ref-organisation -->
+For an organisation, use `o/` and the last part of its Dandelion address, e.g. `https://dandelion.events/e123f?ref=o/acme` for `dandelion.events/o/acme`. Its name is shown beside the orders in the same way. <!-- claim: ref-organisation --> You can filter your organisation's Orders page by who referred the orders, whether people or organisations. <!-- claim: ref-filter -->
 
 ## Checking people in
 

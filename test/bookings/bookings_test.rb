@@ -624,7 +624,7 @@ class EventBookingsTest < ActiveSupport::TestCase
     visit "/e/#{@event.slug}?ref=#{referrer.username}"
     click_button 'RSVP'
     assert page.has_content? 'Thanks for booking'
-    assert_equal referrer, @event.orders.find_by(account: buyer).affiliate
+    assert_equal referrer, @event.orders.find_by(account: buyer).referrer
 
     sign_in(@account)
     visit "/e/#{@event.slug}/orders"
@@ -643,26 +643,26 @@ class EventBookingsTest < ActiveSupport::TestCase
       post_purchase(@event, account, ticket_form: { ref: ref })
       assert_equal 200, last_response.status, last_response.body
     end
-    assert_equal referrer, @event.orders.find_by(account: buyer).affiliate
-    assert_nil @event.orders.find_by(account: referrer).affiliate_id
-    assert_nil @event.orders.find_by(account: stranger).affiliate_id
-    assert_nil @event.orders.find_by(account: other_stranger).affiliate_id
+    assert_equal referrer, @event.orders.find_by(account: buyer).referrer
+    assert_nil @event.orders.find_by(account: referrer).referrer_id
+    assert_nil @event.orders.find_by(account: stranger).referrer_id
+    assert_nil @event.orders.find_by(account: other_stranger).referrer_id
   end
 
   test "booking through an organisation's referral link shows its name on the event's Orders page, and the host can filter its orders by it" do
-    covers 'events/ref-organisation@d3d45e'
+    covers 'events/ref-organisation@066ef0', 'events/ref-filter@b77dc6'
     create_event(prices: [0])
     # Not a cohost, and someone has its slug as their username
     referrer = FactoryBot.create(:organisation, name: 'Acme Referrals', slug: 'acme')
-    namesake = FactoryBot.create(:account, username: 'acme')
-    other_order = @event.orders.create!(account: FactoryBot.create(:account, name: 'Olive Other'), currency: 'GBP', payment_completed: true, ref: 'acme')
-    assert_equal namesake, other_order.affiliate
+    namesake = FactoryBot.create(:account, name: 'Nina Namesake', username: 'acme')
+    other_order = @event.orders.create!(account: FactoryBot.create(:account, name: 'Olive Other'), currency: 'GBP', payment_completed: true, referrer: Order.referrer_from('acme'))
+    assert_equal namesake, other_order.referrer
     sign_in(buyer = FactoryBot.create(:account, name: 'Bea Buyer'))
 
     visit "/e/#{@event.slug}?ref=o/acme"
     click_button 'RSVP'
     assert page.has_content? 'Thanks for booking'
-    assert_equal referrer, @event.orders.find_by(account: buyer).affiliate
+    assert_equal referrer, @event.orders.find_by(account: buyer).referrer
 
     sign_in(@account)
     visit "/e/#{@event.slug}/orders"
@@ -670,24 +670,37 @@ class EventBookingsTest < ActiveSupport::TestCase
 
     visit "/o/#{@organisation.slug}/orders"
     assert page.has_content? 'Olive Other'
-    select 'Acme Referrals', from: 'affiliate_id'
+    select 'Acme Referrals', from: 'ref'
     assert page.has_no_content? 'Olive Other'
     assert page.has_content? 'Bea Buyer'
+    select 'Nina Namesake', from: 'ref'
+    assert page.has_no_content? 'Bea Buyer'
+    assert page.has_content? 'Olive Other'
   end
 
-  test "booking through a cohost's link records the cohost, or whoever referred the buyer if the link names them too" do
+  test "booking through a cohost's link records the cohost, unless the link names who referred the buyer" do
     create_event(prices: [0])
     cohost = FactoryBot.create(:organisation)
     @event.cohostships.create!(organisation: cohost)
     referrer = FactoryBot.create(:account)
+
+    { '' => cohost, "&ref=#{referrer.username}" => referrer, '&ref=no_such_username' => cohost }.each do |query, expected|
+      sign_in(buyer = FactoryBot.create(:account))
+      visit "/e/#{@event.slug}?cohost=#{cohost.slug}#{query}"
+      click_button 'RSVP'
+      assert page.has_content? 'Thanks for booking'
+      assert_equal expected, @event.orders.find_by(account: buyer).referrer
+    end
+  end
+
+  test 'a link shared before ref, with affiliate_type and affiliate_id, still records who shared it' do
+    create_event(prices: [0])
+    referrer = FactoryBot.create(:account)
     sign_in(buyer = FactoryBot.create(:account))
 
-    visit "/e/#{@event.slug}?cohost=#{cohost.slug}"
+    visit "/e/#{@event.slug}?affiliate_type=Account&affiliate_id=#{referrer.id}"
     click_button 'RSVP'
     assert page.has_content? 'Thanks for booking'
-    assert_equal cohost, @event.orders.find_by(account: buyer).affiliate
-
-    order = @event.orders.create!(account: FactoryBot.create(:account), currency: 'GBP', cohost: cohost.slug, ref: referrer.username)
-    assert_equal referrer, order.affiliate
+    assert_equal referrer, @event.orders.find_by(account: buyer).referrer
   end
 end

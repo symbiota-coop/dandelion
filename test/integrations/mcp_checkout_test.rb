@@ -640,19 +640,14 @@ class McpCheckoutTest < ActiveSupport::TestCase
     assert_equal 0, @event.orders.count
   end
 
-  test 'create_checkout_tool records the cohost and affiliate the buyer came through' do
-    covers 'integrations/checkout-attribution@43413b'
+  test 'create_checkout_tool records who referred the buyer' do
+    covers 'integrations/checkout-attribution@ff6a3e'
     create_event(prices: [0])
-    affiliate = FactoryBot.create(:account)
+    referrer = FactoryBot.create(:account)
 
-    _rpc, order = create_checkout(quantities: { @event.ticket_types.first.id.to_s => 1 },
-                                  attribution: { affiliate_type: 'Account', affiliate_id: affiliate.id.to_s, utm_source: 'newsletter', unknown: 'ignored' })
+    _rpc, order = create_checkout(quantities: { @event.ticket_types.first.id.to_s => 1 }, attribution: { ref: referrer.username, unknown: 'ignored' })
 
-    record = Order.find(order['order_id'])
-    assert_equal affiliate, record.affiliate
-
-    _rpc, order = create_checkout(quantities: { @event.ticket_types.first.id.to_s => 1 }, confirm_duplicate: true, attribution: { ref: affiliate.username })
-    assert_equal affiliate, Order.find(order['order_id']).affiliate
+    assert_equal referrer, Order.find(order['order_id']).referrer
   end
 
   test 'join_waitlist_tool joins a sold-out ticket type waitlist' do
@@ -757,7 +752,7 @@ class McpCheckoutTest < ActiveSupport::TestCase
   end
 
   test 'create_checkout_tool records the cohost and passes on the UTM fields' do
-    covers 'integrations/checkout-attribution@43413b'
+    covers 'integrations/checkout-attribution@ff6a3e'
     create_event(prices: [10])
     cohost = FactoryBot.create(:organisation, account: FactoryBot.create(:account))
     @event.cohostships.create!(organisation: cohost)
@@ -770,8 +765,8 @@ class McpCheckoutTest < ActiveSupport::TestCase
                                     attribution: { cohost: cohost.slug, utm_source: 'newsletter', utm_medium: 'email', utm_campaign: 'spring' })
     end
 
-    # The cohost is recorded as the order's affiliate, as the checkout form records it
-    assert_equal cohost, Order.find(order['order_id']).affiliate
+    # The cohost is recorded as the order's referrer, as the checkout form records it
+    assert_equal cohost, Order.find(order['order_id']).referrer
     assert_includes session_hash[:success_url], 'utm_source=newsletter&utm_medium=email&utm_campaign=spring'
   end
 

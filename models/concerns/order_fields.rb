@@ -3,8 +3,7 @@ module OrderFields
 
   included do
     # refund_contacts: who Order.refund_destroyed emails if the refund fails, rather than the event's contacts now
-    # cohost and ref: from the event link the buyer followed, a cohost's slug, and who referred them (Order.referrer_from)
-    attr_accessor :prevent_refund, :cohost, :ref, :refund_contacts
+    attr_accessor :prevent_refund, :refund_contacts
 
     field :value, type: Float
     field :original_description, type: String

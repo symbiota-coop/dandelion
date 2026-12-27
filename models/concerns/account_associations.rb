@@ -106,7 +106,7 @@ module AccountAssociations
 
     has_many :orders, class_name: 'Order', inverse_of: :account, dependent: :nullify
     has_many :orders_as_revenue_sharer, class_name: 'Order', inverse_of: :revenue_sharer, dependent: :nullify
-    has_many :orders_as_affiliate, class_name: 'Order', as: :affiliate, dependent: :nullify
+    has_many :orders_as_referrer, class_name: 'Order', as: :referrer, dependent: :nullify
 
     has_many :tickets, dependent: :nullify
     has_many :donations, dependent: :nullify

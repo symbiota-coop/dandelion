@@ -201,22 +201,20 @@
       <% if order.via %>
         <%= order.via %><br>
       <% end %>
-      <% if order.affiliate.is_a?(Account) %>
-        <a href="/u/<%= order.affiliate.username %>"><%= order.affiliate.name %></a><br>
-      <% elsif order.affiliate.is_a?(Organisation) %>
-        <a href="<%= order.affiliate.path %>"><%= order.affiliate.name %></a><br>
+      <% if order.referrer %>
+        <a href="<%= order.referrer.path %>"><%= order.referrer.name %></a><br>
       <% end %>
-      <% referrer = HttpUrl.parse(order.http_referrer); base_host = URI(ENV['BASE_URI']).host %>
-      <% if referrer && !"#{referrer.host}#{referrer.path}".in?(["#{base_host}/events/#{order.event_id}", "#{base_host}#{order.event.path}"]) %>
+      <% http_referrer = HttpUrl.parse(order.http_referrer); base_host = URI(ENV['BASE_URI']).host %>
+      <% if http_referrer && !"#{http_referrer.host}#{http_referrer.path}".in?(["#{base_host}/events/#{order.event_id}", "#{base_host}#{order.event.path}"]) %>
         <a href="<%= order.http_referrer %>">
-          <% if referrer.host == base_host %>
-            <% if (match = referrer.path.match(%r{\A/events/([a-z0-9]+)\Z})) && (event = Event.find(match[1])) %>
+          <% if http_referrer.host == base_host %>
+            <% if (match = http_referrer.path.match(%r{\A/events/([a-z0-9]+)\Z})) && (event = Event.find(match[1])) %>
               <%= event.name %>
             <% else %>
-              <%= referrer.path %>
+              <%= http_referrer.path %>
             <% end %>
           <% else %>
-            <%= referrer.host %><%= referrer.path.truncate(30) %>
+            <%= http_referrer.host %><%= http_referrer.path.truncate(30) %>
           <% end %>
         </a>
         <br>

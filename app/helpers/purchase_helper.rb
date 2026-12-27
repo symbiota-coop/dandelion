@@ -65,7 +65,7 @@ Dandelion::App.helpers do
       confirmed_email: checked.(params[:confirmed_email]),
       utm: %i[source medium campaign].index_with { |field| details_form[:"utm_#{field}"] }
     }.merge(
-      %i[quantities prices donation_amount cohost ref affiliate_type affiliate_id].index_with { |field| ticket_form[field] },
+      %i[quantities prices donation_amount cohost ref].index_with { |field| ticket_form[field] },
       %i[hear_about via http_referrer].index_with { |field| account_data[field] }
     )
   rescue StandardError => e

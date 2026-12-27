@@ -218,7 +218,7 @@ class OrderBuilder
   # (Event#default_dandelion_donation)
   def initialize(event:, buyer:, quantities:, payment_method:, prices: {}, signed_in_account: nil, new_account_currency: nil,
                  secret_ticket_type_id: nil, answers: nil, accepted_terms: false, donation_amount: nil, donation_via_modal: false,
-                 discount_code: nil, cohost: nil, ref: nil, affiliate_type: nil, affiliate_id: nil,
+                 discount_code: nil, cohost: nil, ref: nil,
                  opt_in_organisation: false, opt_in_facilitator: false, hear_about: nil, via: nil, http_referrer: nil,
                  confirmed_duplicate: false, confirmed_email: false, utm: {}, idempotency_key: nil, default_dandelion_donation: false)
     @event = event
@@ -237,8 +237,6 @@ class OrderBuilder
     @discount_code = discount_code
     @cohost = cohost
     @ref = ref
-    @affiliate_type = affiliate_type
-    @affiliate_id = affiliate_id
     # Only the opt-ins and question the event offers
     offered = @event.checkout_opt_ins.map { |opt_in| opt_in[:name] }
     @opt_in_organisation = opt_in_organisation && offered.include?('opt_in_organisation')
@@ -395,6 +393,12 @@ class OrderBuilder
     @quote.ignore_dandelion_donation?
   end
 
+  # Whoever the event link's ref names, or else the cohost whose link it is. Nobody refers themselves
+  def referrer
+    referrer = Order.referrer_from(@ref) || (Order.referrer_from("o/#{@cohost}") if @cohost)
+    referrer unless referrer == @account
+  end
+
   def create_order
     @order = Order.create!(
       event: @event,
@@ -407,10 +411,7 @@ class OrderBuilder
       answers: @answer_pairs,
       application_fee_paid_to_dandelion: !ignore_dandelion_donation? && !@event.revenue_sharer_organisationship && @event.donations_to_dandelion?,
       donation_via_modal: !ignore_dandelion_donation? && @donation_via_modal,
-      cohost: @cohost,
-      ref: @ref,
-      affiliate_type: @affiliate_type,
-      affiliate_id: @affiliate_id,
+      referrer: referrer,
       discount_code_id: @quote.discount_code&.id,
       hear_about: @hear_about,
       via: @via,

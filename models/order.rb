@@ -26,7 +26,7 @@ class Order
   belongs_to_without_parent_validation :event, optional: true
   belongs_to_without_parent_validation :account, class_name: 'Account', inverse_of: :orders, optional: true
   belongs_to_without_parent_validation :revenue_sharer, class_name: 'Account', inverse_of: :orders_as_revenue_sharer, optional: true
-  belongs_to_without_parent_validation :affiliate, polymorphic: true, optional: true
+  belongs_to_without_parent_validation :referrer, polymorphic: true, optional: true
   belongs_to_without_parent_validation :discount_code, optional: true
 
   has_many :stripe_charges
@@ -46,25 +46,6 @@ class Order
     self.percentage_discount = discount_code.percentage_discount if discount_code && discount_code.percentage_discount
     if !percentage_discount && (monthly_donor_discount = event.monthly_donor_discount(account))
       self.percentage_discount_monthly_donor = monthly_donor_discount
-    end
-    if ref && !affiliate_id && (referrer = Order.referrer_from(ref))
-      self.affiliate_type = referrer.class.to_s
-      self.affiliate_id = referrer.id
-    end
-    if cohost && !affiliate_type && !affiliate_id
-      self.affiliate_type = 'Organisation'
-      self.affiliate_id = Organisation.find_by(slug: cohost)&.id
-    end
-    if affiliate_type && %w[Account Organisation].include?(affiliate_type) && affiliate_id
-      resolved = affiliate_type.constantize.find(affiliate_id)
-      self_assigned = resolved.is_a?(Account) && account && resolved.id == account.id
-      if !resolved || self_assigned
-        self.affiliate_id = nil
-        self.affiliate_type = nil
-      end
-    else
-      self.affiliate_id = nil
-      self.affiliate_type = nil
     end
     self.application_fee_amount = application_fee_amount.ceil(2) if application_fee_amount && application_fee_amount.to_s.split('.').last.length >= 3
   end
@@ -94,13 +75,18 @@ class Order
   end
 
   # Who an event link's ref names: a person by username, or an organisation as o/ and its slug, as in its URL. The o/ tells
-  # them apart, as an organisation's slug can also be someone's username
+  # them apart, as an organisation's slug can also be someone's username. Older links name them by id
   def self.referrer_from(ref)
     ref = ref.to_s.strip.downcase
-    ref.start_with?('o/') ? Organisation.find_by(slug: ref.delete_prefix('o/')) : Account.find_by(username: ref)
+    ref.start_with?('o/') ? Organisation.find_by_slug_or_id(slug: ref.delete_prefix('o/')) : Account.find_by_slug_or_id(slug: ref)
   end
 
-  def self.affiliate_types
+  # The ref that names a referrer
+  def self.ref_to(referrer)
+    referrer.is_a?(Organisation) ? "o/#{referrer.slug}" : referrer.username
+  end
+
+  def self.referrer_types
     %w[Account Organisation]
   end
 
@@ -113,6 +99,10 @@ class Order
   # Unpaid orders past their hold, deleted by the hourly errands (tasks/errands.rake) to free their places
   def self.destroy_expired_holds
     incomplete.and(:created_at.lt => UNPAID_HOLD.ago).destroy_all
+  end
+
+  def self.referred_by(referrer)
+    self.and(referrer_type: referrer.class.to_s, referrer_id: referrer.id)
   end
 
   def self.with_answers

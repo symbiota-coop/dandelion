@@ -2,14 +2,13 @@ require File.expand_path("#{File.dirname(__FILE__)}/../test_config.rb")
 
 # What organisation and gathering pages read of their records, from the models rather than their templates
 class OrganisationQueriesTest < ActiveSupport::TestCase
-  test 'affiliates are the organisations that referred its orders' do
+  test 'the people and organisations that referred its orders, each once and by name' do
     create_event
-    affiliate = FactoryBot.create(:organisation)
-    account_affiliate = FactoryBot.create(:account)
-    @event.orders.create!(account: FactoryBot.create(:account), currency: 'GBP', affiliate_type: 'Organisation', affiliate_id: affiliate.id)
-    @event.orders.create!(account: FactoryBot.create(:account), currency: 'GBP', affiliate_type: 'Account', affiliate_id: account_affiliate.id)
+    organisation = FactoryBot.create(:organisation, name: 'Beta')
+    people = %w[alpha Gamma].map { |name| FactoryBot.create(:account, name: name) }
+    [organisation, *people, organisation, nil].each { |referrer| @event.orders.create!(account: FactoryBot.create(:account), currency: 'GBP', referrer: referrer) }
 
-    assert_equal [affiliate], @organisation.affiliate_organisations.to_a
+    assert_equal %w[alpha Beta Gamma], @organisation.order_referrers.map(&:name)
   end
 
   test "the activities and local groups an account admins, and their memberships of the organisation's, by account" do
