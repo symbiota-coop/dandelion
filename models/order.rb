@@ -179,6 +179,9 @@ class Order
     update_destination_payment
     send_tickets
     create_order_notification
+    # Quantity formulas count only paid tickets, and payment_completed! marks them paid without Ticket's callbacks. Last,
+    # so the tickets have been sent whatever happens here
+    event.refresh_sold_out_cache_and_notify_waitlist if event&.ticket_types&.any?(&:quantity_formula)
   end
 
   def complete_or_restore(error_context: {})
@@ -193,9 +196,6 @@ class Order
     return if restoring && !restore_for_late_payment
 
     complete_and_send_tickets
-    # Quantity formulas count only paid tickets, and payment_completed! marks them paid without Ticket's callbacks. Last,
-    # so the tickets have been sent whatever happens here
-    event.refresh_sold_out_cache_and_notify_waitlist if event&.ticket_types&.any?(&:quantity_formula)
   rescue StandardError => e
     Order.collection.update_one({ _id: id }, { '$unset' => { completing_at: true } })
     # Other bookings held the event, code or credit too long to check them: raised, so the provider sends its webhook again

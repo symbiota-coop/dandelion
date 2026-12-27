@@ -73,6 +73,34 @@ class OrdersAdminTest < ActiveSupport::TestCase
     assert_equal 0, queued_jobs(:send_notification, on: 'Order').count
   end
 
+  test 'restoring and completing an order releases the tickets a quantity formula links to it, and emails their waitlist' do
+    covers 'events/formula-counts-confirmed-only@b492ab'
+    create_deleted_incomplete_order
+    @event.set(allow_ticket_type_waitlists: true)
+    @event.ticket_types.first.set(name: 'Leader', quantity: 1)
+    follower = FactoryBot.create(:ticket_type, event: Event.find(@event.id), name: 'Follower', quantity: 10, description: '[=Leader*1]')
+    waiter = FactoryBot.create(:account)
+    TicketTypeWaitship.create!(ticket_type: follower, account: waiter)
+    assert_equal 0, TicketType.find(follower.id).effective_quantity
+    assert_equal true, TicketType.find(follower.id).sold_out_cache
+    assert_equal false, Event.find(@event.id).sold_out_cache
+    Delayed::Job.delete_all
+    sign_in(@account)
+
+    visit "/e/#{@event.slug}/orders?deleted=1"
+    click_button 'Actions'
+    click_link 'Restore and complete'
+    assert page.has_content? 'No orders found'
+
+    # The only Leader ticket is sold, and has released a Follower one
+    assert_equal 0, TicketType.find(@ticket.ticket_type_id).remaining
+    assert_equal 1, TicketType.find(follower.id).effective_quantity
+    assert_equal false, TicketType.find(follower.id).sold_out_cache
+    assert_equal false, Event.find(@event.id).sold_out_cache
+    emails = emails_sent_by_jobs(:send_ticket_type_waitlist_tickets_available).select { |email| email.recipients.any? }
+    assert_equal [[waiter.email]], emails.map(&:recipients)
+  end
+
   test 'the deleted orders list shows when each order was deleted' do
     create_complete_order_with_ticket
     @order.prevent_refund = true
