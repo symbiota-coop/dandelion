@@ -614,4 +614,52 @@ class EventBookingsTest < ActiveSupport::TestCase
     post_purchase(@event, buyer, confirmed_duplicate: true)
     assert_equal 429, last_response.status
   end
+
+  test "booking through someone's referral link shows their name on the Orders page" do
+    covers 'events/ref-shown-on-orders@3c8358'
+    create_event(prices: [0])
+    referrer = FactoryBot.create(:account, name: 'Rita Referrer')
+    sign_in(buyer = FactoryBot.create(:account))
+
+    visit "/e/#{@event.slug}?ref=#{referrer.username}"
+    click_button 'RSVP'
+    assert page.has_content? 'Thanks for booking'
+    assert_equal referrer, @event.orders.find_by(account: buyer).affiliate
+
+    sign_in(@account)
+    visit "/e/#{@event.slug}/orders"
+    assert page.has_link? 'Rita Referrer', href: "/u/#{referrer.username}"
+  end
+
+  test "a referral link records its referrer whatever its case, but not on their own order, nor anyone for an unknown username" do
+    covers 'events/ref-not-own-orders@61b627'
+    create_event(prices: [0])
+    referrer = FactoryBot.create(:account)
+    buyer = FactoryBot.create(:account)
+    stranger = FactoryBot.create(:account)
+
+    { buyer => referrer.username.upcase, referrer => referrer.username, stranger => 'no_such_username' }.each do |account, ref|
+      post_purchase(@event, account, ticket_form: { ref: ref })
+      assert_equal 200, last_response.status, last_response.body
+    end
+    assert_equal referrer, @event.orders.find_by(account: buyer).affiliate
+    assert_nil @event.orders.find_by(account: referrer).affiliate_id
+    assert_nil @event.orders.find_by(account: stranger).affiliate_id
+  end
+
+  test "booking through a cohost's link records the cohost, or whoever referred the buyer if the link names them too" do
+    create_event(prices: [0])
+    cohost = FactoryBot.create(:organisation)
+    @event.cohostships.create!(organisation: cohost)
+    referrer = FactoryBot.create(:account)
+    sign_in(buyer = FactoryBot.create(:account))
+
+    visit "/e/#{@event.slug}?cohost=#{cohost.slug}"
+    click_button 'RSVP'
+    assert page.has_content? 'Thanks for booking'
+    assert_equal cohost, @event.orders.find_by(account: buyer).affiliate
+
+    order = @event.orders.create!(account: FactoryBot.create(:account), currency: 'GBP', cohost: cohost.slug, ref: referrer.username)
+    assert_equal referrer, order.affiliate
+  end
 end

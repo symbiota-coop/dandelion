@@ -47,6 +47,10 @@ class Order
     if !percentage_discount && (monthly_donor_discount = event.monthly_donor_discount(account))
       self.percentage_discount_monthly_donor = monthly_donor_discount
     end
+    if ref && !affiliate_id && (referrer = Account.find_by(username: ref.to_s.strip.downcase))
+      self.affiliate_type = 'Account'
+      self.affiliate_id = referrer.id
+    end
     if cohost && !affiliate_type && !affiliate_id
       self.affiliate_type = 'Organisation'
       self.affiliate_id = Organisation.find_by(slug: cohost)&.id

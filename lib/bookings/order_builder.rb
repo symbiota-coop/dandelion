@@ -218,7 +218,7 @@ class OrderBuilder
   # (Event#default_dandelion_donation)
   def initialize(event:, buyer:, quantities:, payment_method:, prices: {}, signed_in_account: nil, new_account_currency: nil,
                  secret_ticket_type_id: nil, answers: nil, accepted_terms: false, donation_amount: nil, donation_via_modal: false,
-                 discount_code: nil, cohost: nil, affiliate_type: nil, affiliate_id: nil,
+                 discount_code: nil, cohost: nil, ref: nil, affiliate_type: nil, affiliate_id: nil,
                  opt_in_organisation: false, opt_in_facilitator: false, hear_about: nil, via: nil, http_referrer: nil,
                  confirmed_duplicate: false, confirmed_email: false, utm: {}, idempotency_key: nil, default_dandelion_donation: false)
     @event = event
@@ -236,6 +236,7 @@ class OrderBuilder
     @donation_via_modal = donation_via_modal
     @discount_code = discount_code
     @cohost = cohost
+    @ref = ref
     @affiliate_type = affiliate_type
     @affiliate_id = affiliate_id
     # Only the opt-ins and question the event offers
@@ -407,6 +408,7 @@ class OrderBuilder
       application_fee_paid_to_dandelion: !ignore_dandelion_donation? && !@event.revenue_sharer_organisationship && @event.donations_to_dandelion?,
       donation_via_modal: !ignore_dandelion_donation? && @donation_via_modal,
       cohost: @cohost,
+      ref: @ref,
       affiliate_type: @affiliate_type,
       affiliate_id: @affiliate_id,
       discount_code_id: @quote.discount_code&.id,

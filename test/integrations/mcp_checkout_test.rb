@@ -641,7 +641,7 @@ class McpCheckoutTest < ActiveSupport::TestCase
   end
 
   test 'create_checkout_tool records the cohost and affiliate the buyer came through' do
-    covers 'integrations/checkout-attribution@65a63c'
+    covers 'integrations/checkout-attribution@43413b'
     create_event(prices: [0])
     affiliate = FactoryBot.create(:account)
 
@@ -650,6 +650,9 @@ class McpCheckoutTest < ActiveSupport::TestCase
 
     record = Order.find(order['order_id'])
     assert_equal affiliate, record.affiliate
+
+    _rpc, order = create_checkout(quantities: { @event.ticket_types.first.id.to_s => 1 }, confirm_duplicate: true, attribution: { ref: affiliate.username })
+    assert_equal affiliate, Order.find(order['order_id']).affiliate
   end
 
   test 'join_waitlist_tool joins a sold-out ticket type waitlist' do
@@ -754,7 +757,7 @@ class McpCheckoutTest < ActiveSupport::TestCase
   end
 
   test 'create_checkout_tool records the cohost and passes on the UTM fields' do
-    covers 'integrations/checkout-attribution@65a63c'
+    covers 'integrations/checkout-attribution@43413b'
     create_event(prices: [10])
     cohost = FactoryBot.create(:organisation, account: FactoryBot.create(:account))
     @event.cohostships.create!(organisation: cohost)

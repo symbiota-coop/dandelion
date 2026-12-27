@@ -39,6 +39,7 @@ discount_code_used_up = discount_code_problem == :used_up
     <div id="ticket-types" <% if @concise_ticket_form %> style="display: none"<% end %>>
       <% form_tag '' do %>
         <%= hidden_field_tag :cohost, value: params[:cohost] %>
+        <%= hidden_field_tag :ref, value: params[:ref] %>
         <%= hidden_field_tag :affiliate_type, value: params[:affiliate_type] %>
         <%= hidden_field_tag :affiliate_id, value: params[:affiliate_id] %>
         <%= hidden_field_tag :ticket_type_id, value: params[:ticket_type_id] %>
