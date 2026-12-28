@@ -48,8 +48,19 @@ cat > /tmp/issue-body.md << 'ISSUE_EOF'
 ## Suggested fix
 ...
 ISSUE_EOF
-gh issue create --title "🐛 TITLE_PREFIX<brief description>" --body-file /tmp/issue-body.md --label "bug"
+gh issue create --title "🐛 TITLE_PREFIX<brief description>" --body-file /tmp/issue-body.md --label "bug" --label "<P0, P1, P2 or P3>"
 ```
+
+Every issue needs exactly one priority label, for the harm the bug does and how likely it is to happen:
+- **P0** — Happening now or easy for anyone to set off, and severe: an outage, data loss, money taken wrongly
+  or private data exposed at scale. Fix now
+- **P1** — Serious but narrower: money, private data or permissions go wrong in a plausible case, or a main flow
+  (booking, paying, signing in, creating an event) is broken for some people. Fix next
+- **P2** — A real bug limited in reach or harm: it needs unusual steps or a deliberate bad actor, exposes little,
+  breaks only a secondary feature, or has a workaround
+- **P3** — Minor, or only affects development
+
+Judge it by the trigger scenario you can show, not the worst you can imagine. Between two, choose the lower.
 
 The issue body must use Markdown with separate sections:
 - **## Bug** — What the bug is and its impact

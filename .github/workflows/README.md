@@ -12,10 +12,11 @@ This repo's workflow logs are public, so keep emails and query results out of an
 
 - `daily-bug-review-claude.yml`, `-codex.yml` and `-opencode.yml` run Claude, Codex and opencode on the same prompt (`.github/prompts/daily-bug-review.md`), with the steps they share in `.github/actions`
 - Their models are in `config/models.yml`, under `workflows`. opencode takes a list, each with its own effort where it has a choice of them, and runs a review with each
+- Each issue they open is labelled `bug` and with one priority, `P0` (fix now) to `P3` (minor), which the prompt defines. The labels must exist in the repo, as `gh issue create` fails on one that doesn't
 
 ## Slow test files
 
-- Once a week, `slow-test-files.yml` takes each test file's median time over the last 5 successful Ruby runs on master (push events), from the `file-times-*` artifacts the Ruby workflow's test jobs upload (kept a week for it), and opens a `slow-tests` issue titled `Slow test file: <file>` for each over 60 seconds that has none open, asking for it to be split by subject and its slow tests made faster, as AGENTS.md's Tests section says, without weakening any
+- Once a week, `slow-test-files.yml` takes each test file's median time over the last 5 successful Ruby runs on master (push events), from the `file-times-*` artifacts the Ruby workflow's test jobs upload (kept a week for it), and opens a `slow-tests`, `P3` issue titled `Slow test file: <file>` for each over 60 seconds that has none open, asking for it to be split by subject and its slow tests made faster, as AGENTS.md's Tests section says, without weakening any
 - The limit, the number of runs and the fewest times a file needs (3) are in its `env`. It skips files the newest of those runs didn't run, so one that's been split or deleted isn't reported
 - `issue-to-pr.yml` has Claude work on its issues when it finishes (below)
 

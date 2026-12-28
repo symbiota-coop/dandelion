@@ -25,6 +25,8 @@ env:
   # Files with fewer times than this in those runs are skipped
   MIN_TIMES: 3
   LABEL: slow-tests
+  # Slow tests only affect development (the priorities are in .github/prompts/daily-bug-review.md)
+  PRIORITY: P3
   TITLE_PREFIX: 'Slow test file: '
 
 jobs:
@@ -107,5 +109,5 @@ jobs:
               "Don'\''t weaken any test to do it (Tests that can fail): every test must still check what it checked, and the tests that are moved must still cover the same routes and claims. Run the new files to see they pass, and say how long each takes."
             ' <<< "$slow" > "$RUNNER_TEMP/body.md"
             gh api -X POST "repos/$GITHUB_REPOSITORY/issues" -f title="$title" -F body=@"$RUNNER_TEMP/body.md" \
-              -f "labels[]=$LABEL" --jq '"Opened #\(.number) for " + .title'
+              -f "labels[]=$LABEL" -f "labels[]=$PRIORITY" --jq '"Opened #\(.number) for " + .title'
           done
