@@ -6,10 +6,23 @@
 module OrderLatePayments
   extend ActiveSupport::Concern
 
+  # How long an order can be claimed (completing_at) before whatever claimed it must have died: much longer than a
+  # provider takes to answer, or give up on, a refund
+  INTERRUPTED_AFTER = 15.minutes
+
   included do
     # When the order's late payment was turned down. Set before the refund is asked for, and never claimed again
     # (Order#complete_or_restore), so whatever happens then, the payment is refunded once at most
     field :declined_at, type: Time
+  end
+
+  # What became of a payment that arrived for a deleted, unpaid order: it's being processed (restored or refunded), that was
+  # interrupted, or it was refunded. Nil if none has, so an admin can restore the order
+  def late_payment_state
+    return unless deleted? && incomplete?
+    return completing_at < INTERRUPTED_AFTER.ago ? :interrupted : :processing if completing_at
+
+    :refunded if declined_at
   end
 
   # Whether the order was restored, and so should be completed. If not, its payment has been refunded
@@ -22,7 +35,10 @@ module OrderLatePayments
 
     set(declined_at: Time.now)
     refunded, error = refund_late_payment
-    unless refunded
+    if refunded
+      # The claim is over: declined_at without it says the refund went through (late_payment_state)
+      unset(:completing_at)
+    else
       restore_with_tickets
       set(declined_at: nil)
     end

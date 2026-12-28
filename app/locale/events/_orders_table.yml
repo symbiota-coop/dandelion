@@ -161,6 +161,27 @@ events:
       fr: Expirée
       pt-PT: Expirada
       sv: Tiden gick ut
+    late_payment_processing:
+      en: Late payment being processed
+      de: Verspätete Zahlung wird verarbeitet
+      es: Pago tardío en proceso
+      fr: Paiement tardif en cours de traitement
+      pt-PT: Pagamento tardio em processamento
+      sv: Sen betalning behandlas
+    late_payment_interrupted:
+      en: Late payment interrupted
+      de: Verarbeitung der verspäteten Zahlung unterbrochen
+      es: Proceso del pago tardío interrumpido
+      fr: Traitement du paiement tardif interrompu
+      pt-PT: Processamento do pagamento tardio interrompido
+      sv: Behandlingen av sen betalning avbröts
+    late_payment_refunded:
+      en: Late payment refunded
+      de: Verspätete Zahlung erstattet
+      es: Pago tardío reembolsado
+      fr: Paiement tardif remboursé
+      pt-PT: Pagamento tardio reembolsado
+      sv: Sen betalning återbetald
     incomplete:
       en: This person is in the process of completing the order. If they don't complete it soon, the order will be removed.
       de: Diese Person schließt gerade die Bestellung ab. Falls sie sie nicht bald abschließt, wird die Bestellung entfernt.
@@ -189,6 +210,13 @@ events:
       fr: Restaurer et finaliser
       pt-PT: Restaurar e concluir
       sv: Återställ och slutför
+    recover_confirm:
+      en: A payment for this order arrived late, and processing it was interrupted, so it may have been refunded. Check with your payment provider first. Restore and complete the order anyway?
+      de: Eine Zahlung für diese Bestellung ist verspätet eingegangen und ihre Verarbeitung wurde unterbrochen, daher wurde sie möglicherweise erstattet. Prüfen Sie dies zuerst bei Ihrem Zahlungsanbieter. Die Bestellung trotzdem wiederherstellen und abschließen?
+      es: Un pago de este pedido llegó tarde y su proceso se interrumpió, así que es posible que se haya reembolsado. Compruébalo primero con tu proveedor de pagos. ¿Restaurar y completar el pedido de todos modos?
+      fr: Un paiement pour cette commande est arrivé en retard et son traitement a été interrompu, il a donc peut-être été remboursé. Vérifiez d'abord auprès de votre prestataire de paiement. Restaurer et finaliser quand même la commande ?
+      pt-PT: Um pagamento desta encomenda chegou tarde e o seu processamento foi interrompido, pelo que pode ter sido reembolsado. Verifique primeiro junto do seu fornecedor de pagamentos. Restaurar e concluir a encomenda mesmo assim?
+      sv: En betalning för den här beställningen kom in sent och behandlingen av den avbröts, så den kan ha återbetalats. Kontrollera först med din betalningsleverantör. Återställa och slutföra beställningen ändå?
     link_to_confirmation:
       en: Link to order confirmation
       de: Link zur Bestellbestätigung

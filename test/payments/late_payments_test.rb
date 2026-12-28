@@ -310,6 +310,138 @@ class LatePaymentsTest < ActiveSupport::TestCase
     assert_declined(order)
   end
 
+  # Makes an admin's request to restore a deleted order. Whether the page they're sent back to says it was refused
+  def refused?(action, order)
+    post "/e/#{@event.slug}/orders/#{order.id}/#{action}"
+    assert last_response.redirect?, last_response.body
+    header 'Accept', 'text/html' # not JSON, as booking set
+    get "/e/#{@event.slug}/orders"
+    assert last_response.ok?
+    last_response.body.include?('as a payment for it is being processed')
+  end
+
+  def confirmations
+    queued_jobs(:send_tickets, on: Order).count
+  end
+
+  test "an admin can't restore an order while its late payment is being refunded, or once it has been" do
+    covers 'events/restore-not-during-refund@9d3699'
+    covers_route 'POST /e/:slug/orders/:order_id/restore_and_complete'
+    order = expired_order('tr_1', ticket_form: discount_with_code)
+    DiscountCode.find_by(code: 'ONCE').destroy
+    sign_in_with_rack(@account)
+    asked = Queue.new
+    answer = Queue.new
+    pausing = lambda do |_params|
+      asked << true
+      answer.pop
+      api_object(id: 're_1')
+    end
+
+    with_mollie(refund: pausing) do |refunds|
+      webhook = Thread.new { Order.unscoped.find(order.id).complete_or_restore }
+      asked.pop
+      assert_equal :processing, Order.unscoped.find(order.id).late_payment_state
+      %w[restore_and_complete recover_and_complete].each { |action| assert refused?(action, order) }
+      assert_declined(order)
+
+      answer << true
+      webhook.join
+      assert_equal :refunded, Order.unscoped.find(order.id).late_payment_state
+      %w[restore_and_complete recover_and_complete].each { |action| assert refused?(action, order) }
+      assert_equal 1, refunds.size
+    end
+    assert_declined(order)
+    assert_equal 0, confirmations
+  end
+
+  test 'an order an admin has restored is not refunded when its payment arrives, though its discount code is gone' do
+    covers 'events/admin-restores-expired-order@15a86c'
+    order = expired_order('tr_1', ticket_form: discount_with_code)
+    DiscountCode.find_by(code: 'ONCE').destroy
+    sign_in_with_rack(@account)
+
+    refute refused?('restore_and_complete', order)
+    assert completed?(order)
+    with_mollie do |refunds|
+      pay('tr_1')
+      assert_equal 0, refunds.size
+    end
+    assert completed?(order)
+    assert_equal 1, confirmations
+  end
+
+  test 'a payment and two admins restoring its order at once complete it once' do
+    order = expired_order('tr_1')
+    with_mollie do
+      results = race(3) do |index, wait|
+        copy = Order.unscoped.find(order.id)
+        wait.call
+        index.zero? ? copy.complete_or_restore : copy.restore_and_complete
+      end
+      assert_empty results.grep(Exception)
+    end
+    assert completed?(order)
+    assert_equal 1, confirmations
+  end
+
+  test 'an admin can recover an order whose late payment was interrupted 15 minutes ago, being refunded or not' do
+    covers 'events/restore-interrupted-payment@db2b3f'
+    covers_route 'POST /e/:slug/orders/:order_id/recover_and_complete'
+    orders = %w[tr_1 tr_2].map { |id| expired_order(id) }
+    sign_in_with_rack(@account)
+    orders.zip([nil, 14.minutes.ago]).each do |order, declined_at|
+      deleted = Order.unscoped.find(order.id)
+      deleted.set(completing_at: 14.minutes.ago, declined_at: declined_at)
+      assert_equal :processing, deleted.late_payment_state
+      assert refused?('recover_and_complete', order)
+      refute completed?(order)
+
+      deleted.set(completing_at: 16.minutes.ago)
+      assert_equal :interrupted, deleted.late_payment_state
+      assert refused?('restore_and_complete', order)
+      refute completed?(order)
+
+      refute refused?('recover_and_complete', order)
+      assert completed?(order)
+      assert_nil Order.find(order.id).declined_at
+      assert_equal true, Order.find(order.id).tickets.sole.payment_completed
+    end
+    assert_equal 2, confirmations
+  end
+
+  test 'an order whose refund failed, and which then could not be restored, is left for an admin to recover' do
+    order = expired_order('tr_1', ticket_form: discount_with_code)
+    DiscountCode.find_by(code: 'ONCE').destroy
+    late = Order.unscoped.find(order.id)
+
+    with_mollie(refund: ->(_params) { raise Mollie::Exception, 'Not enough balance' }) do |refunds|
+      reported = []
+      ErrorReporting.stub(:capture_exception, ->(e, **) { reported << e.message }) do
+        late.stub(:restore_with_tickets, -> { raise 'boom' }) { late.complete_or_restore }
+      end
+      assert_includes reported, 'boom'
+      assert_equal 1, refunds.size
+    end
+
+    left = Order.unscoped.find(order.id)
+    assert_equal :processing, left.late_payment_state
+    left.set(completing_at: 16.minutes.ago)
+    assert_equal true, left.recover_and_complete
+    assert completed?(order)
+  end
+
+  test 'an admin restoring an order that fails can try again' do
+    order = expired_order('tr_1')
+    failing = Order.unscoped.find(order.id)
+    failing.stub(:restore_with_tickets, -> { raise 'boom' }) do
+      assert_raises(RuntimeError) { failing.restore_and_complete }
+    end
+    refute completed?(order)
+    assert_equal true, Order.unscoped.find(order.id).restore_and_complete
+    assert completed?(order)
+  end
+
   test 'a late payment waits for bookings using its code, and raises for the provider to retry if they take too long' do
     order = expired_order('tr_1', ticket_form: discount_with_code)
     code = DiscountCode.find_by(code: 'ONCE')

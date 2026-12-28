@@ -73,6 +73,32 @@ class OrdersAdminTest < ActiveSupport::TestCase
     assert_equal 0, queued_jobs(:send_notification, on: 'Order').count
   end
 
+  test "the deleted orders list says what became of late payments, and only offers to restore orders that can be" do
+    covers 'events/restore-not-during-refund@9d3699', 'events/restore-interrupted-payment@db2b3f'
+    create_deleted_incomplete_order
+    order = Order.deleted.find(@order.id)
+    sign_in(@account)
+
+    { 'Late payment being processed' => { completing_at: 1.minute.ago, declined_at: 1.minute.ago },
+      'Late payment refunded' => { completing_at: nil, declined_at: 1.hour.ago } }.each do |state, fields|
+      order.set(fields)
+      visit "/e/#{@event.slug}/orders?deleted=1"
+      assert page.has_css? '#orders .badge', text: state
+      assert page.has_no_css? '#orders button', text: 'Actions'
+    end
+
+    order.set(completing_at: 1.hour.ago)
+    visit "/e/#{@event.slug}/orders?deleted=1"
+    assert page.has_css? '#orders .badge', text: 'Late payment interrupted'
+    click_button 'Actions'
+    click_link 'Restore and complete'
+    popover = page.document.find('.popover')
+    assert popover.has_content? 'Check with your payment provider first'
+    popover.click_button 'Restore and complete'
+    assert page.has_content? 'No orders found'
+    assert Order.find(@order.id).payment_completed
+  end
+
   test 'restoring and completing an order releases the tickets a quantity formula links to it, and emails their waitlist' do
     covers 'events/formula-counts-confirmed-only@b492ab'
     create_deleted_incomplete_order
@@ -162,7 +188,7 @@ class OrdersAdminTest < ActiveSupport::TestCase
   end
 
   test "an event admin can't restore another event's order or ticket through their own event" do
-    covers_route 'POST /e/:slug/orders/:order_id/restore_and_complete'
+    covers_route 'POST /e/:slug/orders/:order_id/restore_and_complete', 'POST /e/:slug/orders/:order_id/recover_and_complete'
     covers_route 'POST /e/:slug/tickets/:ticket_id/restore'
     create_complete_order
     facilitator = create_facilitator(@event)
@@ -172,8 +198,10 @@ class OrdersAdminTest < ActiveSupport::TestCase
     sign_in_with_rack(facilitator)
 
     # Their event has no deleted order or ticket with that id
-    post "/e/#{@event.slug}/orders/#{other_order.id}/restore_and_complete"
-    assert_equal 404, last_response.status
+    %w[restore_and_complete recover_and_complete].each do |action|
+      post "/e/#{@event.slug}/orders/#{other_order.id}/#{action}"
+      assert_equal 404, last_response.status
+    end
     post "/e/#{@event.slug}/tickets/#{other_ticket.id}/restore"
     assert_equal 404, last_response.status
 
@@ -182,8 +210,10 @@ class OrdersAdminTest < ActiveSupport::TestCase
     assert_equal 0, queued_ticket_emails
 
     # Nor through the other event, which they don't admin
-    post "/e/#{other_event.slug}/orders/#{other_order.id}/restore_and_complete"
-    assert last_response.redirect?
+    %w[restore_and_complete recover_and_complete].each do |action|
+      post "/e/#{other_event.slug}/orders/#{other_order.id}/#{action}"
+      assert last_response.redirect?
+    end
     post "/e/#{other_event.slug}/tickets/#{other_ticket.id}/restore"
     assert last_response.redirect?
     assert_nil Order.find(other_order.id)

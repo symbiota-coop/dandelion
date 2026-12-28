@@ -180,6 +180,14 @@
       <% if order.incomplete? %>
         <% if order.deleted? %>
           <i data-bs-toggle="tooltip" title="<%= t('.timed_out') %>" class="bi bi-exclamation-triangle-fill"></i>
+          <% case order.late_payment_state %>
+          <% when :processing %>
+            <span class="badge text-bg-secondary"><%= t('.late_payment_processing') %></span>
+          <% when :interrupted %>
+            <span class="badge text-bg-secondary"><%= t('.late_payment_interrupted') %></span>
+          <% when :refunded %>
+            <span class="badge text-bg-secondary"><%= t('.late_payment_refunded') %></span>
+          <% end %>
         <% else %>
           <i data-bs-toggle="tooltip" title="<%= t('.incomplete') %>" class="bi bi-spin bi-arrow-repeat"></i>
         <% end %>
@@ -247,9 +255,15 @@
     <td nowrap>
       <% can_email = !order.event.locked? || event_emailer?(order.event) %>
       <% if order.deleted? %>
-        <%= dropdown_nav [
-        ([t('.restore_and_complete'), "#{order.event.path}/orders/#{order.id}/restore_and_complete", { 'data-method' => 'post' }] if can_email),
-      ].compact, button_text: t('.actions'), container_class: 'btn-group mb-1' %>
+        <% restore = case order.late_payment_state
+                     when nil
+                       [t('.restore_and_complete'), "#{order.event.path}/orders/#{order.id}/restore_and_complete", { 'data-method' => 'post' }]
+                     when :interrupted
+                       [t('.restore_and_complete'), "#{order.event.path}/orders/#{order.id}/recover_and_complete", { 'data-method' => 'post', 'data-confirm' => t('.recover_confirm') }]
+                     end %>
+        <% if can_email && restore %>
+          <%= dropdown_nav [restore], button_text: t('.actions'), container_class: 'btn-group mb-1' %>
+        <% end %>
       <% else %>
         <%= dropdown_nav [
         [t('.link_to_confirmation'), "/orders/#{order.public_id}"],
