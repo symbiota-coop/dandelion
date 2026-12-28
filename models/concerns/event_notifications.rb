@@ -213,10 +213,8 @@ module EventNotifications
     )
   end
 
-  private
-
-  # The date and times _tickets_table shows a reminder's recipient, as %recipient.when_parts_0% and _1: in their zone,
-  # and in their language, which Mailer sends them the email in
+  # The date and times _tickets_table and reminder_standard show a reminder's recipient, as %recipient.when_parts_0%
+  # and _1: in their zone, and in their language, which Mailer sends them the email in
   def reminder_when_parts(account)
     locale = Translation.locale?(account.locale) ? account.locale : I18n.locale
     date, times = I18n.with_locale(locale) { when_details_parts(account.time_zone, with_zone: true) }

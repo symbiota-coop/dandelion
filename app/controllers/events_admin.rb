@@ -117,14 +117,14 @@ Dandelion::App.controller do
     email_html_csp!
 
     tickets_table = EmailHelper.render(:_tickets_table, event: @event, account: current_account)
-    EmailHelper.html(@event.email_template(:reminder), event: @event, tickets_table: tickets_table) do |content|
+    EmailHelper.html(@event.email_template(:reminder), event: @event, tickets_table: tickets_table, include_cancel_rsvp: false) do |content|
       EmailFields.replace_recipient_variables(
         content,
         EmailFields.recipient_variables(
           event: @event,
           account: current_account,
           token: false
-        )
+        ).merge(@event.reminder_when_parts(current_account))
       )
     end
   end

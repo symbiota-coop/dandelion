@@ -77,6 +77,26 @@ class OrganisationEmailApprovalTest < ActiveSupport::TestCase
     end
   end
 
+  test "until it's approved, its event admins can preview the standard reminder" do
+    covers_route 'GET /e/:slug/reminder_email', 'GET /e/:slug/reminder_email_preview'
+    create_unapproved_organisation
+    create_booked_event
+    date, times = @event.when_details_parts(@account.time_zone, with_zone: true)
+
+    sign_in(@account)
+    visit "#{@event.path}/reminder_email"
+    within_frame(find('.email-preview-iframe-container iframe')) do
+      assert page.has_content?('This is a reminder about')
+      assert page.has_link?('View the event')
+      assert page.has_content?(date)
+      assert page.has_content?(times)
+      assert page.has_no_content?('%recipient.')
+      assert page.has_no_content?('our own words')
+      # Its link to cancel is each attendee's own, so a preview has none
+      assert page.has_no_link?('Cancel your RSVP')
+    end
+  end
+
   test "the pages its standard ticket emails link to show its own words, for a ticket without an order too" do
     covers 'organisations/email-approval-standard-emails@df18f4'
     covers_route 'GET /tickets/:id'
