@@ -184,10 +184,6 @@ module EmailHelper
     render_erb(Padrino.root("app/views/emails/#{template_name}.erb"), TemplateContext.new(locals))
   end
 
-  def self.send_to_founder(subject:, body_text: nil, body_html: nil, reply_to: nil)
-    Mailer.deliver(to: ENV['FOUNDER_EMAIL'], subject: subject, html: body_html, text: body_text, **({ reply_to: reply_to } if reply_to))
-  end
-
   def self.html(template_or_first_arg = nil, template: nil, content: nil, layout: :email, **locals, &block)
     # If first arg is a symbol or string, treat it as template name
     template = template_or_first_arg.to_s if template_or_first_arg.is_a?(Symbol) || template_or_first_arg.is_a?(String)

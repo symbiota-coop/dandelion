@@ -15,9 +15,10 @@ Dandelion::App.controller do
     sign_in_required!
     halt 400 unless params[:question]
 
-    EmailHelper.send_to_founder(
+    Mailer.deliver(
+      to: Account.and(admin: true),
       subject: "[Question] #{current_account.name}",
-      body_text: [
+      text: [
         params[:question],
         '',
         "Account: #{ENV['BASE_URI']}/u/#{current_account.username}",

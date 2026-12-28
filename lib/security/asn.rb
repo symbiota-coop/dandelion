@@ -350,9 +350,10 @@ module Asn
   end
 
   def self.notify_asn_blocked(asn, v)
-    EmailHelper.send_to_founder(
+    Mailer.deliver(
+      to: Account.and(admin: true),
       subject: "[ASN blocked] #{asn} (#{v[:bot]}% bot)",
-      body_text: [
+      text: [
         "ASN #{asn} was automatically blocked due to suspicious bot traffic.",
         "It was #{v[:bot]}% bot, over a bar of #{v[:bar]}% at #{v[:ratio]}× its window's threshold.",
         "Review blocks at #{ENV['BASE_URI']}/stats/asns"

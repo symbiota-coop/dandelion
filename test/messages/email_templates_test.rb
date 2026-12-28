@@ -16,7 +16,7 @@ class MessagesEmailTemplatesTest < ActiveSupport::TestCase
     'feedback_summary' => 'no code sends it; only GET /u/:username/feedback_summary_email_preview shows it, rendered below'
   }.freeze
 
-  # The cases: { name => [the templates it renders, the file of the Mailer.deliver or send_to_founder it covers when
+  # The cases: { name => [the templates it renders, the file of the Mailer.deliver it covers when
   # that gives no template, whether it needs an unsubscribe link, its block] }
   def self.cases
     @cases ||= {}
@@ -76,7 +76,7 @@ class MessagesEmailTemplatesTest < ActiveSupport::TestCase
   # Cases whose emails are in English whatever the language, and why
   ENGLISH_ONLY = {
     'Only the founder and site admins read them, like the staff pages' => [
-      'question to the founder', 'feedback to the founder', 'account contribution', 'organisation contribution', 'stripe subscription created',
+      'question to the site admins', 'feedback to the site admins', 'account contribution', 'organisation contribution', 'stripe subscription created',
       'stripe subscription deleted', 'event boost', 'referral reward claim', 'mailgun delivery stats', 'ASN blocked', 'email approval request',
       'site limit reached', 'slow pages'
     ]
@@ -574,7 +574,7 @@ class MessagesEmailTemplatesTest < ActiveSupport::TestCase
     sent { comment.unset(:sent_at) && comment.send_comment_without_delay } # sent once in each language
   end
 
-  # Admins and the founder
+  # Site admins
 
   email 'mailgun delivery stats', source: 'lib/mail/mailgun_delivery_stats.rb' do
     admin
@@ -599,24 +599,21 @@ class MessagesEmailTemplatesTest < ActiveSupport::TestCase
   end
 
   email 'ASN blocked', source: 'lib/security/asn.rb' do
-    with_env('FOUNDER_EMAIL' => 'founder@example.com') do
-      sent { Asn.notify_asn_blocked(12_345, { bot: 90, bar: 50, ratio: 2 }) }
-    end
+    admin
+    sent { Asn.notify_asn_blocked(12_345, { bot: 90, bar: 50, ratio: 2 }) }
   end
 
-  email 'feedback to the founder', source: 'app/app.rb' do
+  email 'feedback to the site admins', source: 'app/app.rb' do
     sign_in_with_rack(attendee)
-    with_env('FOUNDER_EMAIL' => 'founder@example.com') do
-      sent { post '/feedback', feedback: 'Lovely site' }
-    end
+    admin
+    sent { post '/feedback', feedback: 'Lovely site' }
     assert last_response.ok?
   end
 
-  email 'question to the founder', source: 'app/controllers/docs.rb' do
+  email 'question to the site admins', source: 'app/controllers/docs.rb' do
     sign_in_with_rack(attendee)
-    with_env('FOUNDER_EMAIL' => 'founder@example.com') do
-      sent { post '/docs/question', question: 'How do refunds work?' }
-    end
+    admin
+    sent { post '/docs/question', question: 'How do refunds work?' }
     assert last_response.ok?
   end
 
@@ -647,16 +644,14 @@ class MessagesEmailTemplatesTest < ActiveSupport::TestCase
     assert_empty covered & NOT_SENT.keys
   end
 
-  test 'every Mailer.deliver without a template, and every send_to_founder, is sent by a case' do
+  test 'every Mailer.deliver without a template is sent by a case' do
     calls = Dir[Padrino.root('{app,models,lib,tasks,config}/**/*.{rb,rake,erb}')].each_with_object(Hash.new(0)) do |path, counts|
       file = path.delete_prefix("#{Padrino.root}/")
       next if file == 'lib/mail/mailer.rb'
 
       source = File.read(path).gsub(/^\s*#.*$/, '')
-      # A template, given as it is or picked by Event#email_template, isn't counted, and
-      # send_to_founder's own Mailer.deliver is counted at its callers
-      count = file == 'lib/mail/email_helper.rb' ? 0 : source.scan(/Mailer\.deliver\((?!\s*(?::|(?:event\.)?email_template\())/).length
-      count += source.scan(/(?<!def self\.)send_to_founder\(/).length
+      # A template, given as it is or picked by Event#email_template, isn't counted
+      count = source.scan(/Mailer\.deliver\((?!\s*(?::|(?:event\.)?email_template\())/).length
       counts[file] = count if count.positive?
     end
     cases = self.class.cases.values.filter_map { |kase| kase[:source] }.tally

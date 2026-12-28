@@ -444,22 +444,21 @@ class SiteRoutesTest < ActiveSupport::TestCase
   test 'feedback and questions need someone signed in, and something to send' do
     covers_route 'POST /feedback', 'POST /docs/question'
     account = FactoryBot.create(:account)
-    emails = with_env('FOUNDER_EMAIL' => 'founder@example.com') do
-      recorded_emails do
-        post '/feedback', feedback: 'Hello'
-        assert_equal 302, last_response.status
-        post '/docs/question', question: 'Hello?'
-        assert_equal 302, last_response.status
+    admin = FactoryBot.create(:account, admin: true)
+    emails = recorded_emails do
+      post '/feedback', feedback: 'Hello'
+      assert_equal 302, last_response.status
+      post '/docs/question', question: 'Hello?'
+      assert_equal 302, last_response.status
 
-        sign_in_with_rack(account)
-        post '/feedback'
-        assert_equal 400, last_response.status
-        post '/docs/question'
-        assert_equal 400, last_response.status
-      end
+      sign_in_with_rack(account)
+      post '/feedback'
+      assert_equal 400, last_response.status
+      post '/docs/question'
+      assert_equal 400, last_response.status
     end
     # Only signing in's own email
-    assert_empty(emails.select { |email| email.recipients.include?('founder@example.com') })
+    assert_empty(emails.select { |email| email.recipients.include?(admin.email) })
   end
 
   # OpenRouter's transcription, faked: answers with what answer returns (or raises it), and records what it was sent

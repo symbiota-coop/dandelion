@@ -9,7 +9,7 @@ class IntegrationsAsnBlockingTest < ActiveSupport::TestCase
   include Rack::Test::Methods
 
   JSON_HEADERS = { 'Content-Type' => 'application/json' }.freeze
-  CLOUDFLARE_ENV = { 'CLOUDFLARE_ZONE_ID' => 'zone', 'CLOUDFLARE_RULESET_ID' => 'ruleset', 'CLOUDFLARE_ASN_RULE_ID' => 'asnrule', 'FOUNDER_EMAIL' => 'founder@example.com' }.freeze
+  CLOUDFLARE_ENV = { 'CLOUDFLARE_ZONE_ID' => 'zone', 'CLOUDFLARE_RULESET_ID' => 'ruleset', 'CLOUDFLARE_ASN_RULE_ID' => 'asnrule' }.freeze
   RULESET_PATH = '/client/v4/zones/zone/rulesets/ruleset'.freeze
   RULE_PATH = '/client/v4/zones/zone/rulesets/ruleset/rules/asnrule'.freeze
   BASELINE = Asn::BASELINE_ASN.to_s
@@ -164,7 +164,8 @@ class IntegrationsAsnBlockingTest < ActiveSupport::TestCase
     assert_equal([['888']], windows.map { |w| w[:asns].map { |r| r['asn'] } })
   end
 
-  test 'autoblock blocks the surging ASNs over their bot bar in one rule update, and tells the founder' do
+  test 'autoblock blocks the surging ASNs over their bot bar in one rule update, and tells the site admins' do
+    admin = FactoryBot.create(:account, admin: true)
     rows = [row(BASELINE, 1000), row('64500', 6000), row('64501', 6000), row('64502', 6000)]
     details = { '64500' => ['DE', 'Botnet Hosting', 9], '64501' => ['DE', 'Some ISP', 9], '64502' => ['SE', 'Swedish ISP', 9] }
     # At twice the threshold, the bar is 25% in Germany and 37.5% in Sweden
@@ -174,7 +175,7 @@ class IntegrationsAsnBlockingTest < ActiveSupport::TestCase
 
       assert_equal [{ 'expression' => '(ip.src.asnum eq 1) or (ip.src.asnum eq 64500)', 'action' => 'block', 'description' => 'Blocked ASNs' }], calls[:patches]
       assert_equal 1, emails.size
-      assert_equal ['founder@example.com'], emails.first.recipients
+      assert_equal [admin.email], emails.first.recipients
       assert_equal '[ASN blocked] 64500 (30.0% bot)', emails.first.subject_line
     end
   end
