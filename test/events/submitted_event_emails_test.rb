@@ -46,6 +46,11 @@ class SubmittedEventEmailsTest < ActiveSupport::TestCase
       'restore_and_complete' => lambda { |order|
         order.destroy
         post "/e/#{@event.slug}/orders/#{order.id}/restore_and_complete"
+      },
+      'recover_and_complete' => lambda { |order|
+        order.set(payment_completed: false, completing_at: 1.hour.ago)
+        order.destroy
+        post "/e/#{@event.slug}/orders/#{order.id}/recover_and_complete"
       }
     }
   end
@@ -64,14 +69,15 @@ class SubmittedEventEmailsTest < ActiveSupport::TestCase
   test "someone who submitted an event can't have it email anyone until it's approved, and its approvers can" do
     covers 'organisations/submitted-events-email-no-one@9810bf', 'organisations/approvers-can-email-from-submitted-events@74c0e5'
     covers_route 'POST /e/:slug/create_ticket', 'POST /tickets/:id/send_ticket', 'POST /orders/:id/send_tickets', 'POST /e/:slug/resend_feedback_email/:account_id',
-                 'POST /e/:slug/resend_all_feedback_emails', 'POST /e/:slug/orders/:order_id/restore_and_complete', 'POST /orders/:id/transfer'
+                 'POST /e/:slug/resend_all_feedback_emails', 'POST /e/:slug/orders/:order_id/restore_and_complete', 'POST /e/:slug/orders/:order_id/recover_and_complete', 'POST /orders/:id/transfer'
     create_submitted_event
     requests = emailing_requests
 
     sign_in_with_rack(@submitter)
     assert_equal(requests.transform_values { 0 }, emails_queued_by(requests) { assert_redirected_to @event.path })
     assert_nil Account.find_by(email: 'stranger@example.net')
-    assert_equal requests.length, @event.orders.count, 'An order was transferred or restored'
+    # One for each request and @order, less the two the requests deleted to restore
+    assert_equal requests.length + 1 - 2, @event.orders.count, 'An order was transferred or restored'
 
     sign_in_with_rack(@account)
     assert_equal(requests.transform_values { 1 }, emails_queued_by(requests))

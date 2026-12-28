@@ -169,10 +169,22 @@ class Order
     set(restored: true)
   end
 
-  # An admin's choice (the deleted orders list), so its discount code isn't checked
+  # An admin's choice (the deleted orders list), so its discount code isn't checked. An unpaid order is claimed as a
+  # payment arriving for it would claim it, so it isn't restored while that payment is being refunded, or once it has
+  # been. Whether it was restored
   def restore_and_complete
-    restore_with_tickets
-    complete_and_send_tickets
+    return false unless complete? || claim_completion
+
+    restore_and_complete_claimed
+  end
+
+  # An admin's way out of a claim whose process died (late_payment_state is :interrupted), once they've checked that
+  # the payment wasn't refunded. Whether it was restored
+  def recover_and_complete
+    # Taking the claim over renews it, so two admins at once can't both have it
+    return false unless claim_completion(completing_at: { '$lt' => OrderLatePayments::INTERRUPTED_AFTER.ago })
+
+    restore_and_complete_claimed
   end
 
   def complete_and_send_tickets
@@ -187,23 +199,48 @@ class Order
 
   def complete_or_restore(error_context: {})
     # Atomically claim the order so concurrent callers (webhook, return URL, poll) only complete it once.
-    # If the process dies after this claim, completing_at stays set and retries are blocked. We handle that by human intervention.
-    return unless Order.collection.find_one_and_update(
-      { _id: id, payment_completed: { '$ne' => true }, completing_at: nil, declined_at: nil },
-      { '$set' => { completing_at: Time.now } }
-    )
+    # If the process dies after this claim, completing_at stays set and retries are blocked, until an admin recovers the
+    # order (recover_and_complete).
+    return unless claim_completion
 
     restoring = deleted?
     return if restoring && !restore_for_late_payment
 
     complete_and_send_tickets
   rescue StandardError => e
-    Order.collection.update_one({ _id: id }, { '$unset' => { completing_at: true } })
+    release_completion_claim
     # Other bookings held the event or code too long to check it: raised, so the provider sends its webhook again
     raise if !restoring || e.is_a?(RecordLock::Busy)
 
     ErrorReporting.capture_exception(e, context: error_context)
   end
+
+  # Whether this process now has the unpaid order to complete, restore or refund, and no other does
+  def claim_completion(criteria = { completing_at: nil, declined_at: nil })
+    Order.collection.find_one_and_update(
+      { _id: id, payment_completed: { '$ne' => true } }.merge(criteria),
+      { '$set' => { completing_at: Time.now } }
+    ).present?
+  end
+  private :claim_completion
+
+  # After an error, so the order can be tried again. Not once its payment was turned down: it may have been refunded, so
+  # the claim stays for an admin to look into
+  def release_completion_claim
+    Order.collection.update_one({ _id: id, declined_at: nil }, { '$unset' => { completing_at: true } })
+  end
+  private :release_completion_claim
+
+  def restore_and_complete_claimed
+    restore_with_tickets
+    set(declined_at: nil) if declined_at
+    complete_and_send_tickets
+    true
+  rescue StandardError
+    release_completion_claim
+    raise
+  end
+  private :restore_and_complete_claimed
 
   def description_elements(include_donations: true)
     d = []

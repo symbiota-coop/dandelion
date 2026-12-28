@@ -192,7 +192,17 @@ Dandelion::App.controller do
   post '/e/:slug/orders/:order_id/restore_and_complete' do
     @event = event_from_params
     event_emailers_only!
-    (@event.orders.deleted.find(params[:order_id]) || not_found).restore_and_complete
+    order = @event.orders.deleted.find(params[:order_id]) || not_found
+    flash[:error] = t('controllers.orders_admin.not_restored') unless order.restore_and_complete
+    redirect back
+  end
+
+  # For an order whose late payment was interrupted while it was being processed (Order#late_payment_state)
+  post '/e/:slug/orders/:order_id/recover_and_complete' do
+    @event = event_from_params
+    event_emailers_only!
+    order = @event.orders.deleted.find(params[:order_id]) || not_found
+    flash[:error] = t('controllers.orders_admin.not_restored') unless order.recover_and_complete
     redirect back
   end
 

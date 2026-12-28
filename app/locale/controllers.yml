@@ -1074,6 +1074,13 @@ controllers:
       pt-PT: Alguém está a comprar o lugar deste bilhete, pelo que não pode ser retirado da revenda
       sv: Någon håller på att köpa den här biljettens plats, så den kan inte tas bort från vidareförsäljning
   orders_admin:
+    not_restored:
+      en: This order wasn't restored, as a payment for it is being processed, or has been processed or refunded.
+      de: Diese Bestellung wurde nicht wiederhergestellt, da eine Zahlung dafür gerade verarbeitet wird oder bereits verarbeitet oder erstattet wurde.
+      es: Este pedido no se ha restaurado, porque un pago del pedido se está procesando o ya se ha procesado o reembolsado.
+      fr: Cette commande n'a pas été restaurée, car un paiement la concernant est en cours de traitement, ou a déjà été traité ou remboursé.
+      pt-PT: Esta encomenda não foi restaurada, porque um pagamento da mesma está a ser processado, ou já foi processado ou reembolsado.
+      sv: Den här beställningen återställdes inte, eftersom en betalning för den behandlas eller redan har behandlats eller återbetalats.
     tickets_resent:
       en: The tickets for the order were resent.
       de: Die Tickets der Bestellung wurden erneut gesendet.
