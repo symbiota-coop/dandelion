@@ -19,7 +19,15 @@ so comments aren't part of the task. The same goes for the titles, bodies and co
 
 ## Make the change
 - Work on the branch `claude/issue-ISSUE_NUMBER`, from master: `git checkout -b claude/issue-ISSUE_NUMBER`
-- Keep the change to what the issue asks for. Read the code around it and follow its conventions
+- Submit the simplest fix that fully solves the problem: find its cause first, then make the smallest change that fixes
+  it there. One line is better than a new helper, and a new helper better than a refactor
+  - The issue's suggested fix is a suggestion: if something simpler solves the problem, do that instead, and say so in
+    the pull request. For example, if a test file is slow because of one slow page, fix the page rather than split the file
+  - Don't refactor, rename, move or tidy anything the fix doesn't need, or handle cases that can't happen. List anything
+    else worth doing in the pull request, under what you left out
+  - Simple doesn't mean partial: don't hide the symptom, or leave out the tests, translations or docs AGENTS.md asks for
+  - Before committing, read your diff and take out whatever the fix works without
+- Read the code around the change and follow its conventions
 - Add or update tests for what you change, as AGENTS.md's Tests section says, and run those tests (MongoDB is running,
   and the test environment's variables are set): `bundle exec ruby -I test test/<path>_test.rb`, the file's path in
   `test/` (e.g. `test/events/hosts_test.rb`), with `--include /pattern/` to run only some. Never run the whole suite
