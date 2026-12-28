@@ -41,10 +41,14 @@ class OrganisationEmailApprovalTest < ActiveSupport::TestCase
     Stripe::Account.stub(:retrieve, account.merge(attributes.transform_keys(&:to_s)), &)
   end
 
-  def with_gocardless_creditor(status, &)
-    creditor = api_object(id: 'CR123', verification_status: status)
+  def with_gocardless_creditor(status, id: 'CR123', &)
+    creditor = api_object(id: id, verification_status: status)
     client = api_object(creditors: api_object(list: api_object(records: [creditor])))
     GoCardlessPro::Client.stub(:new, client, &)
+  end
+
+  def with_gocardless_down(&)
+    GoCardlessPro::Client.stub(:new, ->(*) { raise Faraday::ConnectionFailed, 'No connection' }, &)
   end
 
   def stripe_connection(account = 'acct_new')
@@ -271,6 +275,64 @@ class OrganisationEmailApprovalTest < ActiveSupport::TestCase
     end
     fresh.set(stripe_connect_json: stripe_connection('acct_other'))
     with_stripe_account { assert fresh.check_email_approval! }
+  end
+
+  test 'blocking one no provider approved stops its GoCardless account approving another, whatever its access token' do
+    # Approved by a site admin, and with a Stripe account too, which is also remembered
+    create_organisation(gocardless_access_token: 'live_one', stripe_connect_json: stripe_connection)
+    assert_nil @organisation.emails_approval_account
+    with_gocardless_creditor('in_review') { @organisation.block_emails! }
+    refute @organisation.reload.emails_approved?
+    assert_equal %w[stripe:acct_new gocardless:CR123], @organisation.emails_blocked_accounts
+    @organisation.set(gocardless_access_token: nil, stripe_connect_json: nil)
+
+    fresh = FactoryBot.create(:organisation, emails_approved_at: nil, gocardless_access_token: 'live_two')
+    with_gocardless_creditor('successful') do
+      Organisation.approve_emails_of_verified
+      refute fresh.reload.emails_approved?
+    end
+    with_gocardless_creditor('successful', id: 'CR456') { Organisation.approve_emails_of_verified }
+    assert fresh.reload.emails_approved?
+    refute @organisation.reload.emails_approved?
+
+    connected = FactoryBot.create(:organisation, emails_approved_at: nil, stripe_connect_json: stripe_connection)
+    with_stripe_account { refute connected.check_email_approval! }
+  end
+
+  test "blocking one blocks the others with its GoCardless access token, now and later, even if GoCardless can't be asked whose it is" do
+    create_organisation(gocardless_access_token: 'live_one')
+    sharing = FactoryBot.create(:organisation, gocardless_access_token: 'live_one')
+    other = FactoryBot.create(:organisation, gocardless_access_token: 'live_two')
+    unconnected = FactoryBot.create(:organisation)
+    with_gocardless_down { @organisation.block_emails! }
+    refute @organisation.reload.emails_approved?
+    refute sharing.reload.emails_approved?
+    assert other.reload.emails_approved?
+    assert unconnected.reload.emails_approved?
+
+    fresh = FactoryBot.create(:organisation, emails_approved_at: nil, gocardless_access_token: 'live_one')
+    with_gocardless_creditor('successful') do
+      refute fresh.check_email_approval!
+      fresh.set(gocardless_access_token: 'live_two')
+      assert fresh.check_email_approval!
+    end
+  end
+
+  test 'blocking one with no payment account blocks no others, and approving it again forgets the accounts it was blocked with' do
+    create_organisation
+    other = FactoryBot.create(:organisation)
+    @organisation.block_emails!
+    refute @organisation.reload.emails_approved?
+    assert other.reload.emails_approved?
+
+    @organisation.set(gocardless_access_token: 'live_one')
+    with_gocardless_creditor('successful') { @organisation.block_emails! }
+    assert_equal ['gocardless:CR123'], @organisation.reload.emails_blocked_accounts
+    @organisation.approve_emails!
+    assert @organisation.reload.emails_approved?
+    assert_nil @organisation.emails_blocked_accounts
+    fresh = FactoryBot.create(:organisation, emails_approved_at: nil, gocardless_access_token: 'live_two')
+    with_gocardless_creditor('successful') { assert fresh.check_email_approval! }
   end
 
   test "someone accepted to an activity isn't sent its own words until its organisation is approved" do

@@ -82,7 +82,7 @@ class Organisation
       feedback_summary feedback_summary_last_refreshed_at feedback_summary_requested_at feedback_summary_failed_at
       calendar_import_last_synced_at calendar_import_last_sync_error calendar_import_feed_calendar_names atproto_did atproto_handle atproto_app_password
       patreon_sync_error gocardless_sync_error
-      emails_approved_at emails_approval_account emails_approval_requested_at emails_blocked
+      emails_approved_at emails_approval_account emails_approval_requested_at emails_blocked emails_blocked_accounts
     ]
   end
 

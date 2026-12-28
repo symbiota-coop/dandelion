@@ -2661,6 +2661,12 @@ mongoid:
         fr: E-mails bloqués
         pt-PT: Emails bloqueados
         sv: E-post blockerad
+      emails_blocked_accounts:
+        de: Konten, mit denen E-Mails gesperrt wurden
+        es: Cuentas con las que se bloquearon los correos
+        fr: Comptes avec lesquels les e-mails ont été bloqués
+        pt-PT: Contas com que os emails foram bloqueados
+        sv: Konton som e-post blockerades med
       referred_at:
         de: Empfohlen am
         es: Referido
