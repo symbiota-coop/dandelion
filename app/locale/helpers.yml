@@ -312,12 +312,12 @@ helpers:
         sv: Avtagande skära
   events_helper:
     tickets_withheld:
-      en: "%{email} has been sent several tickets in the last hour, so we didn't email this one. You can resend it from the Tickets page later."
-      de: "An %{email} wurden in der letzten Stunde mehrere Tickets gesendet, deshalb haben wir dieses nicht per E-Mail verschickt. Sie können es später auf der Ticket-Seite erneut senden."
-      es: "Se han enviado varias entradas a %{email} en la última hora, así que no hemos enviado esta por correo. Puedes reenviarla más tarde desde la página Entradas."
-      fr: "Plusieurs billets ont été envoyés à %{email} au cours de la dernière heure, nous n'avons donc pas envoyé celui-ci par e-mail. Vous pourrez le renvoyer plus tard depuis la page Billets."
-      pt-PT: "Foram enviados vários bilhetes para %{email} na última hora, por isso não enviámos este por email. Pode reenviá-lo mais tarde na página Bilhetes."
-      sv: "%{email} har fått flera biljetter den senaste timmen, så vi mejlade inte den här. Du kan skicka den igen senare från biljettsidan."
+      en: "This person has been sent several tickets in the last hour, so we didn't email this one. You can resend it from the Tickets page later."
+      de: "An diese Person wurden in der letzten Stunde mehrere Tickets gesendet, deshalb haben wir dieses nicht per E-Mail verschickt. Sie können es später auf der Ticket-Seite erneut senden."
+      es: "Se han enviado varias entradas a esta persona en la última hora, así que no hemos enviado esta por correo. Puedes reenviarla más tarde desde la página Entradas."
+      fr: "Plusieurs billets ont été envoyés à cette personne au cours de la dernière heure, nous n'avons donc pas envoyé celui-ci par e-mail. Vous pourrez le renvoyer plus tard depuis la page Billets."
+      pt-PT: "Foram enviados vários bilhetes para esta pessoa na última hora, por isso não enviámos este por email. Pode reenviá-lo mais tarde na página Bilhetes."
+      sv: "Personen har fått flera biljetter den senaste timmen, så vi mejlade inte den här. Du kan skicka den igen senare från biljettsidan."
     columns:
       activity:
         en: Activity

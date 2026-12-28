@@ -128,6 +128,31 @@ class OrdersTicketAdminTest < ActiveSupport::TestCase
     assert_equal @order.id, Ticket.find(@ticket.id).order_id
   end
 
+  test "a facilitator who can't see a ticket's emails isn't shown them when its address has been sent too many tickets" do
+    covers 'organisations/attendee-emails-admins-and-managers-only@10b712'
+    covers_route 'POST /tickets/:id/send_ticket'
+    create_paid_ticket
+    @ticket.update_attributes!(name: 'Ticket Guest', email: "guest-#{SecureRandom.hex(4)}@example.com")
+    facilitator = create_facilitator(@event)
+    refute Ticket.email_viewer?(@ticket, facilitator)
+    use_up_tickets_from_organisers(@ticket.email, left: 1)
+    sign_in(facilitator)
+
+    visit "/e/#{@event.slug}/tickets"
+    click_button 'Actions'
+    click_link 'Resend single ticket'
+    assert page.has_content? 'The ticket was resent.'
+    assert_equal 1, queued_jobs(:send_ticket).count
+
+    click_button 'Actions'
+    click_link 'Resend single ticket'
+    assert page.has_content? "This person has been sent several tickets in the last hour, so we didn't email this one."
+    # The HTML, as has_no_content? would wait for the toast to hide and pass
+    refute_includes page.html, @ticket.email
+    refute_includes page.html, @attendee.email
+    assert_equal 1, queued_jobs(:send_ticket).count
+  end
+
   test "resending a single ticket whose buyer has deleted their account says there is no one to send it to" do
     create_paid_ticket
     assert_nil @ticket.email

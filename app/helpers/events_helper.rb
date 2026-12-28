@@ -1,13 +1,13 @@
 Dandelion::App.helpers do
   # For an event's admins sending someone a ticket: whether it was sent, or its address has had as many as it may for now
-  # (RecipientLimit), with a flash saying so
+  # (RecipientLimit), with a flash saying so, which leaves the address out as not every admin may see it (ticket_email_viewer?)
   def send_ticket_within_limit(ticket)
     email = ticket.email || ticket.account.email
     if RecipientLimit.allow?(:ticket_from_organiser, email)
       ticket.send_ticket
       true
     else
-      flash[:error] = t('helpers.events_helper.tickets_withheld', email: email)
+      flash[:error] = t('helpers.events_helper.tickets_withheld')
       false
     end
   end
