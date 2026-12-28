@@ -177,10 +177,10 @@ Dandelion::App.controller do
 
   get '/stats/files' do
     root_path = Padrino.root.to_s
-    # Dir.glob skips hidden files and directories (like .git). app/assets/javascripts/ext is vendored code, which isn't ours to keep small
+    # Dir.glob skips hidden files and directories (like .git). Installed gems and npm packages, and app/assets/javascripts/ext, aren't ours to keep small
     @files = Dir.glob('**/*.{rb,erb,js}', base: root_path).filter_map do |path|
       file_path = File.join(root_path, path)
-      next if path.start_with?('app/assets/javascripts/ext/') || !File.file?(file_path)
+      next if path.match?(%r{\A(vendor|app/assets/javascripts/ext)/|(\A|/)node_modules/}) || !File.file?(file_path)
 
       { path: path, size: File.size(file_path), modified: File.mtime(file_path) }
     end
