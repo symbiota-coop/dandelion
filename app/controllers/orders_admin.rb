@@ -122,7 +122,7 @@ Dandelion::App.controller do
         @order.send_tickets
         flash[:notice] = t('controllers.orders_admin.tickets_resent')
       else
-        flash[:error] = t('helpers.events_helper.tickets_withheld', email: @order.account.email)
+        flash[:error] = t('helpers.events_helper.tickets_withheld')
       end
     else
       flash[:notice] = t('controllers.orders_admin.order_buyer_deleted')

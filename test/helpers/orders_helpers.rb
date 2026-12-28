@@ -17,6 +17,13 @@ module OrdersHelpers
     )
   end
 
+  # Counts an address as sent all the tickets event admins may have sent to it in an hour, but for how many are left
+  def use_up_tickets_from_organisers(email, left: 0)
+    (RecipientLimit::LIMITS[:ticket_from_organiser][:limit] - left).times do
+      assert RecipientLimit.allow?(:ticket_from_organiser, email)
+    end
+  end
+
   # An order paid with another provider than Stripe, by its payment ids (mollie_payment_id:, paypal_capture_id:...)
   def create_order_paid_with(event, **payment_ids)
     Order.create!(event: event, account: FactoryBot.create(:account), value: 10, payment_completed: true,

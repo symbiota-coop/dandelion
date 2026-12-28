@@ -334,6 +334,29 @@ class OrdersAdminTest < ActiveSupport::TestCase
     assert_equal [[@attendee.email]], emails.map(&:recipients)
   end
 
+  test "a facilitator who can't see a buyer's email isn't shown it when the buyer has been sent too many tickets" do
+    covers 'organisations/attendee-emails-admins-and-managers-only@10b712'
+    covers_route 'POST /orders/:id/send_tickets'
+    create_complete_order_with_ticket
+    facilitator = create_facilitator(@event)
+    refute Order.email_viewer?(@order, facilitator)
+    use_up_tickets_from_organisers(@attendee.email, left: 1)
+    sign_in(facilitator)
+
+    visit "/e/#{@event.slug}/orders"
+    click_button 'Actions'
+    click_link 'Resend order confirmation'
+    assert page.has_content? 'The tickets for the order were resent.'
+    assert_equal 1, queued_ticket_emails
+
+    click_button 'Actions'
+    click_link 'Resend order confirmation'
+    assert page.has_content? "This person has been sent several tickets in the last hour, so we didn't email this one."
+    # The HTML, as has_no_content? would wait for the toast to hide and pass
+    refute_includes page.html, @attendee.email
+    assert_equal 1, queued_ticket_emails
+  end
+
   test 'resending the tickets for an order whose buyer has deleted their account says there is no one to send them to' do
     create_complete_order_with_ticket
     @attendee.destroy
