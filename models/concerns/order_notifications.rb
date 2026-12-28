@@ -185,14 +185,22 @@ module OrderNotifications
     )
   end
 
-  # refunded: whether the payment was refunded, or else the order was restored, with the provider's error if it gave one
+  # refunded: whether the payment was refunded, or else the order was restored, with the provider's error if it gave one.
+  # The event's contacts include people who can't see the buyer's email address (Order.email_viewer?), such as
+  # facilitators, so they get their own email without it
   def notify_organisers_of_late_payment(refunded:, error: nil)
-    Mailer.deliver(
-      :late_payment,
-      to: (event.organisation.admins + event.contacts + Account.and(admin: true)).uniq,
-      subject: -> { I18n.t('models.order_notifications.late_payment_subject', name: event.name) },
-      locals: { account: account, event: event, amount: formatted_value, provider: refund_provider, refunded: refunded, error: error }
-    )
+    recipients = (event.organisation.admins + event.contacts + Account.and(admin: true)).uniq
+    email_viewers, others = recipients.partition { |recipient| Order.email_viewer?(self, recipient) }
+    { true => email_viewers, false => others }.each do |show_email, to|
+      next if to.empty?
+
+      Mailer.deliver(
+        :late_payment,
+        to: to,
+        subject: -> { I18n.t('models.order_notifications.late_payment_subject', name: event.name) },
+        locals: { account: account, show_email: show_email, event: event, amount: formatted_value, provider: refund_provider, refunded: refunded, error: error }
+      )
+    end
   end
 
   def formatted_value

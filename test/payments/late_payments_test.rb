@@ -166,6 +166,40 @@ class LatePaymentsTest < ActiveSupport::TestCase
     assert_equal true, Order.find(order.id).tickets.sole.payment_completed
   end
 
+  test 'the email about a late payment gives the address of the buyer only to those who can see it' do
+    covers 'organisations/attendee-emails-admins-and-managers-only@10b712'
+    @event.set(show_emails: false)
+    facilitator = create_facilitator(@event)
+    site_admin = FactoryBot.create(:account, admin: true)
+    ticket_form = discount_with_code
+    orders = %w[tr_1 tr_2 tr_3 tr_4].map { |id| expired_order(id, ticket_form: ticket_form) }
+    assert_empty(orders.select { |order| Order.unscoped.find(order.id).opt_in_facilitator })
+
+    refuse = ->(_params) { raise Mollie::Exception, 'Not enough balance' }
+    with_mollie { pay('tr_1') }
+    { 'tr_2' => [{}, "So we've refunded the payment via Mollie"],
+      'tr_3' => [{ refund: refuse }, "we've confirmed the order at the discounted price"] }.each do |id, (mollie, outcome)|
+      emails = with_mollie(**mollie) { recorded_emails { pay(id) } }.reject { |email| email.recipients.include?(@buyer.email) }
+      shown, hidden = emails.partition { |email| email.recipients.include?(@account.email) }.map(&:sole)
+
+      assert_equal [@account.email, site_admin.email].sort, shown.recipients.sort
+      assert_includes shown.html, %(<a href="mailto:#{@buyer.email}")
+      assert_equal [facilitator.email], hidden.recipients
+      refute_includes hidden.html, @buyer.email
+      refute_includes hidden.html, 'mailto:'
+      [shown, hidden].each do |email|
+        assert_includes email.html, @buyer.name
+        assert_includes email.html, outcome
+      end
+    end
+
+    # A buyer who agreed to share it with the facilitators
+    Order.unscoped.find(orders.last.id).set(opt_in_facilitator: true)
+    email = with_mollie { recorded_emails { pay('tr_4') } }.reject { |sent| sent.recipients.include?(@buyer.email) }.sole
+    assert_includes email.recipients, facilitator.email
+    assert_includes email.html, %(<a href="mailto:#{@buyer.email}")
+  end
+
   test 'a crypto payment, which cannot be refunded here, restores the order and tells the organisers' do
     covers 'events/late-payment-not-refundable@dd76d5'
     @event.discount_codes.create!(code: 'ONCE', percentage_discount: 90, maximum_uses: 1)
