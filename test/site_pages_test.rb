@@ -55,23 +55,22 @@ class SitePagesTest < ActiveSupport::TestCase
     assert page.has_css?('h1#organisations', text: 'Organisations')
   end
 
-  test 'someone signed in asks us a question from the docs, which emails the founder from them' do
+  test 'someone signed in asks us a question from the docs, which emails the site admins from them' do
     covers_route 'GET /docs/ask', 'POST /docs/question', 'GET /docs/question'
     account = FactoryBot.create(:account, name: 'Quinn Questioner')
     sign_in(account)
-    emails = with_env('FOUNDER_EMAIL' => 'founder@example.com') do
-      recorded_emails do
-        visit '/docs/ask'
-        assert page.has_content?('Get an answer from a human')
-        fill_in 'How can we help?', with: 'How do refunds work?'
-        find('button[aria-label="Send"]').click
-        assert page.has_content?("Thanks for your message. We'll get back to you as soon as possible.")
-      end
+    admin = FactoryBot.create(:account, admin: true)
+    emails = recorded_emails do
+      visit '/docs/ask'
+      assert page.has_content?('Get an answer from a human')
+      fill_in 'How can we help?', with: 'How do refunds work?'
+      find('button[aria-label="Send"]').click
+      assert page.has_content?("Thanks for your message. We'll get back to you as soon as possible.")
     end
 
     assert_equal 1, emails.length
     email = emails.first
-    assert_equal ['founder@example.com'], email.recipients
+    assert_equal [admin.email], email.recipients
     assert_equal '[Question] Quinn Questioner', email.subject_line
     assert_equal account.email, email.reply_to_address
     assert_includes email.text, 'How do refunds work?'
@@ -85,29 +84,28 @@ class SitePagesTest < ActiveSupport::TestCase
     assert page.has_no_field?('How can we help?')
   end
 
-  test 'someone with an organisation sends us feedback from their home page, which emails the founder' do
+  test 'someone with an organisation sends us feedback from their home page, which emails the site admins' do
     covers_route 'POST /feedback', 'GET /feedback'
     create_organisation
     @account.set(name: 'Fern Feedback')
     sign_in(@account)
-    emails = with_env('FOUNDER_EMAIL' => 'founder@example.com') do
-      recorded_emails do
-        visit '/'
-        fill_in 'Give us feedback on Dandelion', with: 'I love the new checkout'
-        find('button[aria-label="Send feedback"]').click
-        assert page.has_content?('Thank you for your feedback!')
-      end
+    admin = FactoryBot.create(:account, admin: true)
+    emails = recorded_emails do
+      visit '/'
+      fill_in 'Give us feedback on Dandelion', with: 'I love the new checkout'
+      find('button[aria-label="Send feedback"]').click
+      assert page.has_content?('Thank you for your feedback!')
     end
 
     assert_equal 1, emails.length
     email = emails.first
-    assert_equal ['founder@example.com'], email.recipients
+    assert_equal [admin.email], email.recipients
     assert_equal '[Feedback] Fern Feedback', email.subject_line
     assert_equal @account.email, email.reply_to_address
     assert_includes email.text, 'I love the new checkout'
   end
 
-  test 'someone records their feedback as a voice note, checks the transcript and sends it to the founder' do
+  test 'someone records their feedback as a voice note, checks the transcript and sends it to the site admins' do
     covers_route 'POST /feedback/transcription', 'POST /feedback'
     create_organisation
     sign_in(@account)
@@ -116,28 +114,27 @@ class SitePagesTest < ActiveSupport::TestCase
       recorded << { size: audio.size, format: format }
       'The new checkout is lovely'
     end
-    emails = with_env('FOUNDER_EMAIL' => 'founder@example.com') do
-      recorded_emails do
-        OpenRouter.stub(:transcribe, transcribe) do
-          visit '/'
-          fake_microphone
-          fill_in 'Give us feedback on Dandelion', with: 'Hello!'
-          find('button[aria-label="Record a voice note"]').click
-          assert page.has_content?('Recording 0:01')
-          # Sending now would replace the form, and the Stop button with it
-          assert page.has_css?('button[aria-label="Send feedback"][disabled]')
-          find('button[aria-label="Stop recording"]').click
-          assert page.has_field?('Give us feedback on Dandelion', with: "Hello!\n\nThe new checkout is lovely")
-          find('button[aria-label="Send feedback"]').click
-          assert page.has_content?('Thank you for your feedback!')
-        end
+    admin = FactoryBot.create(:account, admin: true)
+    emails = recorded_emails do
+      OpenRouter.stub(:transcribe, transcribe) do
+        visit '/'
+        fake_microphone
+        fill_in 'Give us feedback on Dandelion', with: 'Hello!'
+        find('button[aria-label="Record a voice note"]').click
+        assert page.has_content?('Recording 0:01')
+        # Sending now would replace the form, and the Stop button with it
+        assert page.has_css?('button[aria-label="Send feedback"][disabled]')
+        find('button[aria-label="Stop recording"]').click
+        assert page.has_field?('Give us feedback on Dandelion', with: "Hello!\n\nThe new checkout is lovely")
+        find('button[aria-label="Send feedback"]').click
+        assert page.has_content?('Thank you for your feedback!')
       end
     end
 
     assert_equal 1, recorded.length
     assert_equal 'webm', recorded.first[:format]
     assert_operator recorded.first[:size], :>, 0
-    assert_equal ['founder@example.com'], emails.last.recipients
+    assert_equal [admin.email], emails.last.recipients
     assert_match(/Hello!\r?\n\r?\nThe new checkout is lovely/, emails.last.text)
   end
 
@@ -181,29 +178,27 @@ class SitePagesTest < ActiveSupport::TestCase
       recorded << audio.size
       'The new checkout is lovely'
     end
-    emails = with_env('FOUNDER_EMAIL' => 'founder@example.com') do
-      recorded_emails do
-        OpenRouter.stub(:transcribe, transcribe) do
-          visit '/'
-          fake_microphone(hold: true)
-          count_media_recorders
-          fill_in 'Give us feedback on Dandelion', with: 'I love the new checkout'
-          find('button[aria-label="Record a voice note"]').click
-          assert page.has_content?('Waiting for your microphone')
-          assert page.has_css?('button[aria-label="Record a voice note"][disabled]')
-          find('button[aria-label="Send feedback"]:not([disabled])').click
-          assert page.has_content?('Thank you for your feedback!')
+    emails = recorded_emails do
+      OpenRouter.stub(:transcribe, transcribe) do
+        visit '/'
+        fake_microphone(hold: true)
+        count_media_recorders
+        fill_in 'Give us feedback on Dandelion', with: 'I love the new checkout'
+        find('button[aria-label="Record a voice note"]').click
+        assert page.has_content?('Waiting for your microphone')
+        assert page.has_css?('button[aria-label="Record a voice note"][disabled]')
+        find('button[aria-label="Send feedback"]:not([disabled])').click
+        assert page.has_content?('Thank you for your feedback!')
 
-          # They answer the browser's question after all: the microphone is let go, and nothing is recorded
-          assert_equal 1, page.evaluate_script('window.microphoneRequests.length')
-          page.execute_script('window.microphoneRequests.forEach(function (allow) { allow() })')
-          Timeout.timeout(5) do
-            sleep 0.05 until page.evaluate_script(<<~JS) == ['ended']
-              window.microphoneStreams.flatMap(function (stream) { return stream.getTracks() }).map(function (track) { return track.readyState })
-            JS
-          end
-          assert_equal 0, page.evaluate_script('window.mediaRecorders')
+        # They answer the browser's question after all: the microphone is let go, and nothing is recorded
+        assert_equal 1, page.evaluate_script('window.microphoneRequests.length')
+        page.execute_script('window.microphoneRequests.forEach(function (allow) { allow() })')
+        Timeout.timeout(5) do
+          sleep 0.05 until page.evaluate_script(<<~JS) == ['ended']
+            window.microphoneStreams.flatMap(function (stream) { return stream.getTracks() }).map(function (track) { return track.readyState })
+          JS
         end
+        assert_equal 0, page.evaluate_script('window.mediaRecorders')
       end
     end
 
@@ -222,40 +217,40 @@ class SitePagesTest < ActiveSupport::TestCase
       'The new checkout is lovely'
     end
     # Hold the feedback's POST until the microphone has been allowed
-    send_to_founder = EmailHelper.method(:send_to_founder)
+    deliver = Mailer.method(:deliver)
     reached = Queue.new
     release = Queue.new
-    held = lambda do |**args|
-      reached << true
-      release.pop(timeout: 15)
-      send_to_founder.call(**args)
+    held = lambda do |*args, **options|
+      if options[:subject].to_s.start_with?('[Feedback]')
+        reached << true
+        release.pop(timeout: 15)
+      end
+      deliver.call(*args, **options)
     end
-    emails = with_env('FOUNDER_EMAIL' => 'founder@example.com') do
-      recorded_emails do
-        OpenRouter.stub(:transcribe, transcribe) do
-          EmailHelper.stub(:send_to_founder, held) do
-            visit '/'
-            fake_microphone(hold: true)
-            count_media_recorders
-            fill_in 'Give us feedback on Dandelion', with: 'I love the new checkout'
-            find('button[aria-label="Record a voice note"]').click
-            assert page.has_content?('Waiting for your microphone')
-            find('button[aria-label="Send feedback"]:not([disabled])').click
-            assert reached.pop(timeout: 10), 'the feedback never reached the server'
+    emails = recorded_emails do
+      OpenRouter.stub(:transcribe, transcribe) do
+        Mailer.stub(:deliver, held) do
+          visit '/'
+          fake_microphone(hold: true)
+          count_media_recorders
+          fill_in 'Give us feedback on Dandelion', with: 'I love the new checkout'
+          find('button[aria-label="Record a voice note"]').click
+          assert page.has_content?('Waiting for your microphone')
+          find('button[aria-label="Send feedback"]:not([disabled])').click
+          assert reached.pop(timeout: 10), 'the feedback never reached the server'
 
-            # They allow the microphone while the feedback is still on its way: it's let go, and nothing is recorded
-            assert_equal 1, page.evaluate_script('window.microphoneRequests.length')
-            page.execute_script('window.microphoneRequests.forEach(function (allow) { allow() })')
-            Timeout.timeout(5) do
-              sleep 0.05 until page.evaluate_script(<<~JS) == ['ended']
-                window.microphoneStreams.flatMap(function (stream) { return stream.getTracks() }).map(function (track) { return track.readyState })
-              JS
-            end
-            assert_equal 0, page.evaluate_script('window.mediaRecorders')
-
-            release << true
-            assert page.has_content?('Thank you for your feedback!')
+          # They allow the microphone while the feedback is still on its way: it's let go, and nothing is recorded
+          assert_equal 1, page.evaluate_script('window.microphoneRequests.length')
+          page.execute_script('window.microphoneRequests.forEach(function (allow) { allow() })')
+          Timeout.timeout(5) do
+            sleep 0.05 until page.evaluate_script(<<~JS) == ['ended']
+              window.microphoneStreams.flatMap(function (stream) { return stream.getTracks() }).map(function (track) { return track.readyState })
+            JS
           end
+          assert_equal 0, page.evaluate_script('window.mediaRecorders')
+
+          release << true
+          assert page.has_content?('Thank you for your feedback!')
         end
       end
     end

@@ -211,9 +211,10 @@ module Dandelion
       sign_in_required!
       halt 400 unless params[:feedback]
 
-      EmailHelper.send_to_founder(
+      Mailer.deliver(
+        to: Account.and(admin: true),
         subject: "[Feedback] #{current_account.name}",
-        body_text: [
+        text: [
           params[:feedback],
           '',
           "Account: #{ENV['BASE_URI']}/u/#{current_account.username}",
