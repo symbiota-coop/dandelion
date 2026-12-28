@@ -1,8 +1,10 @@
 <div class="main">
   <%== EmailHelper.render(:_greeting) %>
   <p>
-    <% if account %>
+    <% if account && show_email %>
       <%= t('.arrived_late_html', name: account.name, email: account.email, amount: amount, url: event.url, event: event.name) %>
+    <% elsif account %>
+      <%= t('.arrived_late_email_hidden_html', name: account.name, amount: amount, url: event.url, event: event.name) %>
     <% else %>
       <%= t('.arrived_late_no_account_html', amount: amount, url: event.url, event: event.name) %>
     <% end %>

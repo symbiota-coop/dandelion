@@ -7,6 +7,13 @@ emails:
       fr: "%{name} (<a href=\"mailto:%{email}\">%{email}</a>) a payé %{amount} pour <a href=\"%{url}\">%{event}</a> après l'expiration de sa commande."
       pt-PT: "%{name} (<a href=\"mailto:%{email}\">%{email}</a>) pagou %{amount} para <a href=\"%{url}\">%{event}</a> depois de a encomenda ter expirado."
       sv: "%{name} (<a href=\"mailto:%{email}\">%{email}</a>) betalade %{amount} för <a href=\"%{url}\">%{event}</a> efter att beställningen hade gått ut."
+    arrived_late_email_hidden_html:
+      en: "%{name} paid %{amount} for <a href=\"%{url}\">%{event}</a> after their order had expired."
+      de: "%{name} hat %{amount} für <a href=\"%{url}\">%{event}</a> bezahlt, nachdem die Bestellung abgelaufen war."
+      es: "%{name} ha pagado %{amount} para <a href=\"%{url}\">%{event}</a> cuando su pedido ya había caducado."
+      fr: "%{name} a payé %{amount} pour <a href=\"%{url}\">%{event}</a> après l'expiration de sa commande."
+      pt-PT: "%{name} pagou %{amount} para <a href=\"%{url}\">%{event}</a> depois de a encomenda ter expirado."
+      sv: "%{name} betalade %{amount} för <a href=\"%{url}\">%{event}</a> efter att beställningen hade gått ut."
     arrived_late_no_account_html:
       en: "Someone who has since deleted their account paid %{amount} for <a href=\"%{url}\">%{event}</a> after their order had expired."
       de: "Jemand, dessen Konto inzwischen gelöscht wurde, hat %{amount} für <a href=\"%{url}\">%{event}</a> bezahlt, nachdem die Bestellung abgelaufen war."

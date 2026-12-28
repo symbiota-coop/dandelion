@@ -414,6 +414,8 @@ class MessagesEmailTemplatesTest < ActiveSupport::TestCase
     order = paid_order
     accountless_order = paid_order
     accountless_order.set(account_id: nil)
+    # Gets the email without the buyer's address
+    create_facilitator(@event)
     sent do
       order.notify_organisers_of_late_payment(refunded: true)
       order.notify_organisers_of_late_payment(refunded: false)
