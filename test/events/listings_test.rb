@@ -428,6 +428,15 @@ class EventListingsTest < ActiveSupport::TestCase
     assert_equal [], map_event_ids(west: 0, south: 0, east: 1, north: 1)
   end
 
+  test 'the events page is titled Events, in search results and shared links too' do
+    covers_route 'GET /events'
+    get '/events'
+    assert_equal 200, last_response.status
+    page = Nokogiri::HTML(last_response.body)
+    assert_equal 'Events · Dandelion', page.at_css('title').text
+    assert_equal 'Events', page.at_css('meta[property="og:title"]')['content']
+  end
+
   test 'a from or to too long to be a date gives the events listing, not an error' do
     covers_route 'GET /events'
     create_public_feed_events

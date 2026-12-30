@@ -1,7 +1,8 @@
 Rack::Attack.cache.store = RedisCache.store
 
 BOT_USER_AGENT_PATTERNS = %w[bot crawler indexer spider scraper].map { |pattern| ["/#{pattern}", "#{pattern}/", "-#{pattern}", "#{pattern}-"] }.flatten.freeze
-BLOCKED_PATH_PATTERNS = [%r{^/search$}, %r{^/events$}, %r{^/o/[a-z0-9-]+/events$}].freeze
+LISTING_PATH_PATTERNS = [%r{^/events$}, %r{^/o/[a-z0-9-]+/events$}].freeze
+BLOCKED_PATH_PATTERNS = [%r{^/search$}, *LISTING_PATH_PATTERNS].freeze
 THROTTLED_PATH_PATTERNS = BLOCKED_PATH_PATTERNS + [%r{^/events\.ics$}, %r{^/o/[a-z0-9-]+/events\.ics$}].freeze
 BLOCKED_IP_PREFIXES = ENV['BLOCKED_IP_PREFIXES']&.split(',')&.map(&:strip) || []
 
@@ -16,6 +17,9 @@ BLOCKED_IP_RANGE = 'blocked ip range'.freeze
 bot_request = ->(request) { request.user_agent && BOT_USER_AGENT_PATTERNS.any? { |pattern| request.user_agent.downcase.include?(pattern) } }
 blocked_path = ->(request) { BLOCKED_PATH_PATTERNS.any? { |pattern| request.path.match?(pattern) } }
 throttled_path = ->(request) { THROTTLED_PATH_PATTERNS.any? { |pattern| request.path.match?(pattern) } }
+unfiltered_listing = lambda do |request|
+  request.query_string.blank? && LISTING_PATH_PATTERNS.any? { |pattern| request.path.match?(pattern) }
+end
 filtered_listing = lambda do |request|
   request.params['q'] || request.params['search'] || request.params['carousel_ids']
 end
@@ -58,6 +62,9 @@ Rack::Attack.blocklisted_responder = lambda do |request|
   end
 end
 
+# Listings with no filters aren't counted: a search engine rendering one asks for it twice, as the page and then its
+# results (a pagelet's XHR), so a limit of one left Google indexing /events without its events. It's the endless
+# combinations of filters that bots hammer, and ListingConcurrencyLimit caps what listings of any kind can take up
 Rack::Attack.throttle('throttle bots', limit: 1, period: 1.hour) do |request|
-  "#{request.user_agent}:#{request.path}" if throttled_path.call(request) && bot_request.call(request)
+  "#{request.user_agent}:#{request.path}" if throttled_path.call(request) && !unfiltered_listing.call(request) && bot_request.call(request)
 end

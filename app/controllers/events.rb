@@ -28,6 +28,7 @@ Dandelion::App.controller do
         @events = apply_random_or_trending_order(@events, @from)
         partial :'events/events'
       else
+        @title = t('common.events')
         erb :'events/events'
       end
     when :json
