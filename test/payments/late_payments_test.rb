@@ -392,7 +392,7 @@ class LatePaymentsTest < ActiveSupport::TestCase
     sign_in_with_rack(@account)
     orders.zip([nil, 14.minutes.ago]).each do |order, declined_at|
       deleted = Order.unscoped.find(order.id)
-      deleted.set(completing_at: 14.minutes.ago, declined_at: declined_at)
+      deleted.set(completing_at: 14.minutes.ago, declined_at: declined_at, refund_tracked: declined_at.present?)
       assert_equal :processing, deleted.late_payment_state
       assert refused?('recover_and_complete', order)
       refute completed?(order)
@@ -408,6 +408,35 @@ class LatePaymentsTest < ActiveSupport::TestCase
       assert_equal true, Order.find(order.id).tickets.sole.payment_completed
     end
     assert_equal 2, confirmations
+  end
+
+  test "an admin can't recover an order whose late payment was refunded before refunds ended the order's claim" do
+    covers 'events/restore-not-if-maybe-refunded@f81f30'
+    covers_route 'POST /e/:slug/orders/:order_id/recover_and_complete'
+    order = expired_order('tr_1', ticket_form: discount_with_code)
+    DiscountCode.find_by(code: 'ONCE').destroy
+    with_mollie do |refunds|
+      pay('tr_1')
+      assert_equal 1, refunds.size
+    end
+    # As a successful refund left it then
+    declined = Order.unscoped.find(order.id)
+    declined.set(completing_at: 1.hour.ago, declined_at: 1.hour.ago)
+    declined.unset(:refund_tracked)
+    declined_at = Order.unscoped.find(order.id).declined_at
+    sign_in_with_rack(@account)
+
+    assert_equal :maybe_refunded, Order.unscoped.find(order.id).late_payment_state
+    %w[restore_and_complete recover_and_complete].each { |action| assert refused?(action, order) }
+    assert_declined(order)
+    assert_equal declined_at, Order.unscoped.find(order.id).declined_at
+    assert_equal 0, confirmations
+
+    # The same order, were its refund known to have been interrupted
+    Order.unscoped.find(order.id).set(refund_tracked: true)
+    refute refused?('recover_and_complete', order)
+    assert completed?(order)
+    assert_equal 1, confirmations
   end
 
   test 'an order whose refund failed, and which then could not be restored, is left for an admin to recover' do

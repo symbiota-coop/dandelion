@@ -37,7 +37,7 @@ class Order
   has_many :notifications, as: :notifiable, dependent: :destroy
 
   def self.protected_attributes
-    %w[payment_completed completing_at completed_at declined_at token]
+    %w[payment_completed completing_at completed_at declined_at refund_tracked token]
   end
 
   before_validation do
@@ -179,10 +179,13 @@ class Order
   end
 
   # An admin's way out of a claim whose process died (late_payment_state is :interrupted), once they've checked that
-  # the payment wasn't refunded. Whether it was restored
+  # the payment wasn't refunded. Not if it's :maybe_refunded. Whether it was restored
   def recover_and_complete
     # Taking the claim over renews it, so two admins at once can't both have it
-    return false unless claim_completion(completing_at: { '$lt' => OrderLatePayments::INTERRUPTED_AFTER.ago })
+    return false unless claim_completion(
+      completing_at: { '$lt' => OrderLatePayments::INTERRUPTED_AFTER.ago },
+      '$or' => [{ declined_at: nil }, { refund_tracked: true }]
+    )
 
     restore_and_complete_claimed
   end

@@ -74,20 +74,22 @@ class OrdersAdminTest < ActiveSupport::TestCase
   end
 
   test "the deleted orders list says what became of late payments, and only offers to restore orders that can be" do
-    covers 'events/restore-not-during-refund@9d3699', 'events/restore-interrupted-payment@db2b3f'
+    covers 'events/restore-not-during-refund@9d3699', 'events/restore-interrupted-payment@db2b3f',
+           'events/restore-not-if-maybe-refunded@f81f30'
     create_deleted_incomplete_order
     order = Order.deleted.find(@order.id)
     sign_in(@account)
 
     { 'Late payment being processed' => { completing_at: 1.minute.ago, declined_at: 1.minute.ago },
-      'Late payment refunded' => { completing_at: nil, declined_at: 1.hour.ago } }.each do |state, fields|
+      'Late payment refunded' => { completing_at: nil, declined_at: 1.hour.ago },
+      'Late payment may have been refunded' => { completing_at: 1.hour.ago, declined_at: 1.hour.ago } }.each do |state, fields|
       order.set(fields)
       visit "/e/#{@event.slug}/orders?deleted=1"
       assert page.has_css? '#orders .badge', text: state
       assert page.has_no_css? '#orders button', text: 'Actions'
     end
 
-    order.set(completing_at: 1.hour.ago)
+    order.set(refund_tracked: true)
     visit "/e/#{@event.slug}/orders?deleted=1"
     assert page.has_css? '#orders .badge', text: 'Late payment interrupted'
     click_button 'Actions'

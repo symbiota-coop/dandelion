@@ -182,6 +182,13 @@ events:
       fr: Paiement tardif remboursé
       pt-PT: Pagamento tardio reembolsado
       sv: Sen betalning återbetald
+    late_payment_maybe_refunded:
+      en: Late payment may have been refunded
+      de: Verspätete Zahlung möglicherweise erstattet
+      es: Pago tardío posiblemente reembolsado
+      fr: Paiement tardif peut-être remboursé
+      pt-PT: Pagamento tardio possivelmente reembolsado
+      sv: Sen betalning kan ha återbetalats
     incomplete:
       en: This person is in the process of completing the order. If they don't complete it soon, the order will be removed.
       de: Diese Person schließt gerade die Bestellung ab. Falls sie sie nicht bald abschließt, wird die Bestellung entfernt.

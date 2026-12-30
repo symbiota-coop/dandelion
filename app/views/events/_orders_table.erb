@@ -187,6 +187,8 @@
             <span class="badge text-bg-secondary"><%= t('.late_payment_interrupted') %></span>
           <% when :refunded %>
             <span class="badge text-bg-secondary"><%= t('.late_payment_refunded') %></span>
+          <% when :maybe_refunded %>
+            <span class="badge text-bg-secondary"><%= t('.late_payment_maybe_refunded') %></span>
           <% end %>
         <% else %>
           <i data-bs-toggle="tooltip" title="<%= t('.incomplete') %>" class="bi bi-spin bi-arrow-repeat"></i>

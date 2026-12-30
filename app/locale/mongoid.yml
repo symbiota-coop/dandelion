@@ -3890,6 +3890,12 @@ mongoid:
         fr: Refusé le
         pt-PT: Recusada em
         sv: Avvisad
+      refund_tracked:
+        de: Erstattung nachverfolgt
+        es: Reembolso registrado
+        fr: Remboursement suivi
+        pt-PT: Reembolso acompanhado
+        sv: Återbetalning spårad
       completed_at:
         de: Abgeschlossen am
         es: Completado

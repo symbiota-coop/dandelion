@@ -14,15 +14,20 @@ module OrderLatePayments
     # When the order's late payment was turned down. Set before the refund is asked for, and never claimed again
     # (Order#complete_or_restore), so whatever happens then, the payment is refunded once at most
     field :declined_at, type: Time
+    # Set with declined_at, by code that ends the claim (completing_at) once the refund goes through, so a claim that's
+    # still there means it was interrupted. Orders declined before that (December 2026) kept their claim when they were
+    # refunded, and don't have this, so what became of their payment isn't known here
+    field :refund_tracked, type: Mongoid::Boolean
   end
 
   # What became of a payment that arrived for a deleted, unpaid order: it's being processed (restored or refunded), that was
-  # interrupted, or it was refunded. Nil if none has, so an admin can restore the order
+  # interrupted, it was refunded, or it may have been (refund_tracked). Nil if none has, so an admin can restore the order
   def late_payment_state
     return unless deleted? && incomplete?
-    return completing_at < INTERRUPTED_AFTER.ago ? :interrupted : :processing if completing_at
+    return (:refunded if declined_at) unless completing_at
+    return :processing unless completing_at < INTERRUPTED_AFTER.ago
 
-    :refunded if declined_at
+    declined_at && !refund_tracked ? :maybe_refunded : :interrupted
   end
 
   # Whether the order was restored, and so should be completed. If not, its payment has been refunded
@@ -33,7 +38,7 @@ module OrderLatePayments
     end
     return true unless taken
 
-    set(declined_at: Time.now)
+    set(declined_at: Time.now, refund_tracked: true)
     refunded, error = refund_late_payment
     if refunded
       # The claim is over: declined_at without it says the refund went through (late_payment_state)
