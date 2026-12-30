@@ -191,7 +191,7 @@ class OrganisationEmailApprovalTest < ActiveSupport::TestCase
   end
 
   test 'connecting Stripe queues the check' do
-    covers_route 'GET /organisations/stripe_connect'
+    covers_route 'POST /organisations/stripe_connect'
     create_unapproved_organisation(stripe_pk: nil, stripe_sk: nil)
     sign_in_with_rack(@account)
     state = TokenVerifier.generate("stripe_connect_org:#{@organisation.id}:#{@account.id}", expires_in: STRIPE_CONNECT_OAUTH_STATE_EXPIRES_IN, purpose: STRIPE_CONNECT_OAUTH_STATE_PURPOSE)
@@ -199,7 +199,7 @@ class OrganisationEmailApprovalTest < ActiveSupport::TestCase
     json = stripe_connection
     connection.define_singleton_method(:post) { |*| Struct.new(:success?, :body).new(true, json) }
     with_stripe_account do
-      Faraday.stub(:new, ->(*) { connection }) { get '/organisations/stripe_connect', state: state, code: 'ac_code' }
+      Faraday.stub(:new, ->(*) { connection }) { post '/organisations/stripe_connect', state: state, code: 'ac_code' }
       run_jobs(:check_email_approval!)
     end
     assert @organisation.reload.emails_approved?

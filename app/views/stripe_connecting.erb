@@ -1,0 +1,30 @@
+<%# Where people land from Stripe while their account is connected (stripe_connecting_page!). It has no layout, so it shows
+    at once, and so that no analytics see its URL, which holds Stripe's code %>
+<!doctype html>
+<html lang="<%= I18n.locale %>">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title><%= t('.connecting') %></title>
+    <link href="<%= cachebust('/stylesheets/bootstrap5.css') %>" rel="stylesheet">
+    <link href="<%= cachebust('/stylesheets/app.css') %>" rel="stylesheet">
+  </head>
+  <body>
+    <div class="container py-5 text-center">
+      <p class="lead" role="status"><%= t('.connecting') %></p>
+      <p class="text-body-secondary"><%= t('.wait') %></p>
+      <% form_tag request.path, id: 'stripe-connecting' do %>
+        <%= hidden_field_tag :state, value: params[:state] %>
+        <%= hidden_field_tag :code, value: params[:code] %>
+        <noscript><button type="submit" class="btn btn-primary"><%= t('.continue') %></button></noscript>
+      <% end %>
+    </div>
+    <script>
+      // On pageshow, so that it also submits when the browser brings the page back from its cache, and a moment later, so
+      // that the page is drawn first
+      window.addEventListener('pageshow', function () {
+        setTimeout(function () { document.getElementById('stripe-connecting').submit() }, 100)
+      })
+    </script>
+  </body>
+</html>

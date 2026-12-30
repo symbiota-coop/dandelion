@@ -1,0 +1,23 @@
+root:
+  stripe_connecting:
+    connecting:
+      en: Connecting to Stripe…
+      de: Verbindung mit Stripe wird hergestellt…
+      es: Conectando con Stripe…
+      fr: Connexion à Stripe en cours…
+      pt-PT: A ligar ao Stripe…
+      sv: Ansluter till Stripe…
+    wait:
+      en: This can take a few seconds. Please keep this page open.
+      de: Das kann einige Sekunden dauern. Bitte lassen Sie diese Seite geöffnet.
+      es: Puede tardar unos segundos. No cierres esta página.
+      fr: Cela peut prendre quelques secondes. Veuillez garder cette page ouverte.
+      pt-PT: Pode demorar alguns segundos. Mantenha esta página aberta.
+      sv: Det kan ta några sekunder. Håll den här sidan öppen.
+    continue:
+      en: Continue
+      de: Weiter
+      es: Continuar
+      fr: Continuer
+      pt-PT: Continuar
+      sv: Fortsätt

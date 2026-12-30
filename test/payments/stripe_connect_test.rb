@@ -1,11 +1,13 @@
 require_relative '../test_config'
 require_relative '../helpers/checkout_webhook_helpers'
+require_relative '../helpers/stripe_connect_helpers'
 
 # Stripe Connect: the webhook for checkouts on connected accounts, connecting an organisation's (or a person's) Stripe
 # account by OAuth, and disconnecting it
 class PaymentsStripeConnectTest < ActiveSupport::TestCase
   include Rack::Test::Methods
   include CheckoutWebhookHelpers
+  include StripeConnectHelpers
 
   CONNECT_SECRET = 'whsec_connect_test'.freeze
 
@@ -204,33 +206,14 @@ class PaymentsStripeConnectTest < ActiveSupport::TestCase
   end
 
   # Connecting (the OAuth callback). An organisation admin's own state connecting the organisation, and another account's
-  # state being refused, are tested in organisations/payments_test.rb
-
-  def oauth_state(organisation, account, personal: false)
-    prefix = personal ? 'stripe_connect_personal' : 'stripe_connect_org'
-    TokenVerifier.generate("#{prefix}:#{organisation.id}:#{account.id}", expires_in: STRIPE_CONNECT_OAUTH_STATE_EXPIRES_IN, purpose: STRIPE_CONNECT_OAUTH_STATE_PURPOSE)
-  end
-
-  # Stripe's OAuth token endpoint answers with token_json, and the account it names with account_attributes, so no
-  # request reaches Stripe. Returns the codes the block's requests traded
-  def stub_stripe_oauth(token_json: { 'stripe_user_id' => 'acct_new' }.to_json, account_attributes: { 'id' => 'acct_new' }, &)
-    codes = []
-    connection = Object.new
-    connection.define_singleton_method(:post) do |_url, params|
-      codes << params[:code]
-      Struct.new(:success?, :body).new(true, token_json)
-    end
-    Faraday.stub(:new, ->(*) { connection }) do
-      Stripe::Account.stub(:retrieve, account_attributes, &)
-    end
-    codes
-  end
+  # state being refused, are tested in organisations/payments_test.rb, and the page that posts here in
+  # stripe_connecting_test.rb
 
   test 'a personal connection\'s state cannot connect the organisation' do
     create_organisation
     sign_in_with_rack(@account)
 
-    codes = stub_stripe_oauth { get '/organisations/stripe_connect', state: oauth_state(@organisation, @account, personal: true), code: 'ac_code' }
+    codes = stub_stripe_oauth { post '/organisations/stripe_connect', state: oauth_state(@organisation, @account, personal: true), code: 'ac_code' }
 
     assert_equal '/', URI(last_response.location).path
     assert_empty codes
@@ -243,7 +226,7 @@ class PaymentsStripeConnectTest < ActiveSupport::TestCase
     @organisation.organisationships.create!(account: member)
     sign_in_with_rack(member)
 
-    codes = stub_stripe_oauth { get '/organisations/stripe_connect', state: oauth_state(@organisation, member), code: 'ac_code' }
+    codes = stub_stripe_oauth { post '/organisations/stripe_connect', state: oauth_state(@organisation, member), code: 'ac_code' }
 
     assert_equal "/o/#{@organisation.slug}", URI(last_response.location).path
     assert_empty codes
@@ -264,14 +247,14 @@ class PaymentsStripeConnectTest < ActiveSupport::TestCase
   end
 
   test 'a member connects their own Stripe account to an organisation, not the organisation\'s' do
-    covers_route 'GET /o/:slug/stripe_connect'
+    covers_route 'POST /o/:slug/stripe_connect'
     create_organisation
     member = FactoryBot.create(:account)
     sign_in_with_rack(member)
     token_json = { 'stripe_user_id' => 'acct_member', 'access_token' => 'sk_member' }.to_json
 
     codes = stub_stripe_oauth(token_json: token_json, account_attributes: { 'id' => 'acct_member' }) do
-      get "/o/#{@organisation.slug}/stripe_connect", state: oauth_state(@organisation, member, personal: true), code: 'ac_code'
+      post "/o/#{@organisation.slug}/stripe_connect", state: oauth_state(@organisation, member, personal: true), code: 'ac_code'
     end
 
     assert_equal "/o/#{@organisation.slug}", URI(last_response.location).path
@@ -289,7 +272,7 @@ class PaymentsStripeConnectTest < ActiveSupport::TestCase
     sign_in_with_rack(member)
 
     codes = stub_stripe_oauth do
-      get "/o/#{@organisation.slug}/stripe_connect", state: oauth_state(other_organisation, member, personal: true), code: 'ac_code'
+      post "/o/#{@organisation.slug}/stripe_connect", state: oauth_state(other_organisation, member, personal: true), code: 'ac_code'
     end
 
     assert_equal "/o/#{@organisation.slug}", URI(last_response.location).path
@@ -302,10 +285,110 @@ class PaymentsStripeConnectTest < ActiveSupport::TestCase
     create_organisation
     sign_in_with_rack(@account)
 
-    codes = stub_stripe_oauth { get "/o/#{@organisation.slug}/stripe_connect", state: oauth_state(@organisation, @account), code: 'ac_code' }
+    codes = stub_stripe_oauth { post "/o/#{@organisation.slug}/stripe_connect", state: oauth_state(@organisation, @account), code: 'ac_code' }
 
     assert_equal "/o/#{@organisation.slug}", URI(last_response.location).path
     assert_empty codes
     assert_nil @organisation.organisationships.find_by(account: @account).stripe_connect_json
+  end
+
+  # The page submits itself, too soon for a browser test to read it (see stripe_connecting_test.rb)
+  test 'coming back from Stripe shows at once that it is connecting, before Stripe is asked anything' do
+    create_organisation(stripe_pk: nil, stripe_sk: nil)
+    member = FactoryBot.create(:account)
+
+    { @account => ['/organisations/stripe_connect', false], member => ["/o/#{@organisation.slug}/stripe_connect", true] }.each do |account, (path, personal)|
+      sign_in_with_rack(account)
+      codes = stub_stripe_oauth { get path, state: oauth_state(@organisation, account, personal: personal), code: 'ac_code' }
+
+      assert_equal 200, last_response.status
+      assert_includes last_response.body, 'Connecting to Stripe…'
+      assert_empty codes
+    end
+    assert_nil @organisation.reload.stripe_connect_json
+    assert_nil member.organisationships.find_by(organisation: @organisation)
+  end
+
+  test 'a spent code says the organisation is connected if it is, and that the link was used if not' do
+    create_organisation(stripe_pk: nil, stripe_sk: nil)
+    sign_in_with_rack(@account)
+    callback = ->(code) { post '/organisations/stripe_connect', state: oauth_state(@organisation, @account), code: code }
+
+    stub_stripe_oauth(spent: ['ac_spent']) do
+      callback.call('ac_spent')
+      follow_redirect!
+      assert_includes last_response.body, 'has already been used or has expired'
+      assert_nil @organisation.reload.stripe_connect_json
+
+      callback.call('ac_code')
+      follow_redirect!
+      assert_includes last_response.body, 'Connected!'
+      connected = @organisation.reload.stripe_connect_json
+      assert connected
+
+      callback.call('ac_code')
+      follow_redirect!
+      assert_includes last_response.body, 'Connected!'
+      refute_includes last_response.body, 'has already been used or has expired'
+      assert_equal connected, @organisation.reload.stripe_connect_json
+    end
+  end
+
+  test 'a spent code says a member is connected if they are, and that the link was used if not' do
+    create_organisation
+    member = FactoryBot.create(:account)
+    sign_in_with_rack(member)
+    callback = ->(code) { post "/o/#{@organisation.slug}/stripe_connect", state: oauth_state(@organisation, member, personal: true), code: code }
+
+    stub_stripe_oauth(spent: ['ac_spent']) do
+      callback.call('ac_spent')
+      follow_redirect!
+      assert_includes last_response.body, 'has already been used or has expired'
+
+      2.times do
+        callback.call('ac_code')
+        follow_redirect!
+        assert_includes last_response.body, "Connected to #{@organisation.name}!"
+        refute_includes last_response.body, 'has already been used or has expired'
+      end
+    end
+  end
+
+  test 'the page loaded again while Stripe is still answering waits, rather than saying the link was used' do
+    create_organisation(stripe_pk: nil, stripe_sk: nil)
+    member = FactoryBot.create(:account)
+    organisationship = @organisation.organisationships.create!(account: member)
+
+    [@organisation, organisationship].each do |record|
+      helpers = Dandelion::App.new!
+      connect = -> { helpers.connect_stripe_account(record.class.find(record.id), api_key: 'sk_test', code: 'ac_code') }
+      second = nil
+      # Time for the second to trade the code too, if nothing holds it back
+      start_second = lambda do
+        second = Thread.new { connect.call }
+        sleep 0.5
+      end
+      stub_stripe_oauth(on_trade: start_second) do
+        assert_equal :connected, connect.call
+        assert_equal :already_connected, second.value
+      end
+    end
+  end
+
+  test 'a Connect link still works the best part of a day later, after setting up a Stripe account, but not after that' do
+    create_organisation(stripe_pk: nil, stripe_sk: nil)
+    state = oauth_state(@organisation, @account)
+
+    travel 25.hours do
+      sign_in_with_rack(@account)
+      codes = stub_stripe_oauth { post '/organisations/stripe_connect', state: state, code: 'ac_code' }
+      assert_empty codes
+      assert_nil @organisation.reload.stripe_connect_json
+    end
+    travel 23.hours do
+      sign_in_with_rack(@account)
+      stub_stripe_oauth { post '/organisations/stripe_connect', state: state, code: 'ac_code' }
+      assert_equal 'acct_new', @organisation.reload.stripe_user_id
+    end
   end
 end

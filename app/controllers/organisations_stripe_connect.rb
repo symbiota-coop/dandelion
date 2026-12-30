@@ -1,31 +1,34 @@
 Dandelion::App.controller do
-  get '/organisations/stripe_connect' do
-    sign_in_required!
-    unless (@organisation = organisation_from_stripe_connect_oauth_state(params[:state]))
-      flash[:error] = t('controllers.organisations_stripe_connect.security_check_failed')
-      redirect '/'
-    end
-    organisation_admins_only!
-    if params[:error]
-      flash[:error] = params[:error_description] || t('controllers.organisations_stripe_connect.cancelled')
+  # Where Stripe sends people back to: a GET shows the connecting page, which POSTs the code here (stripe_connecting_page!)
+  %w[get post].each do |verb|
+    send(verb, '/organisations/stripe_connect') do
+      sign_in_required!
+      unless (@organisation = organisation_from_stripe_connect_oauth_state(params[:state]))
+        flash[:error] = t('controllers.organisations_stripe_connect.security_check_failed')
+        redirect '/'
+      end
+      organisation_admins_only!
+      if params[:error]
+        flash[:error] = params[:error_description] || t('controllers.organisations_stripe_connect.cancelled')
+        redirect "#{@organisation.path}/edit#tab-payments"
+      end
+      stripe_connecting_page!
+      begin
+        case connect_stripe_account(@organisation, api_key: ENV['STRIPE_SK'], code: params[:code])
+        when :connected
+          @organisation.check_email_approval_later
+          flash[:notice] = t('controllers.organisations_stripe_connect.connected')
+        when :already_connected
+          flash[:notice] = t('controllers.organisations_stripe_connect.connected')
+        else
+          flash[:error] = stripe_connect_link_expired_message
+        end
+      rescue StandardError => e
+        ErrorReporting.capture_exception(e)
+        flash[:error] = t('controllers.organisations_stripe_connect.organisation_error')
+      end
       redirect "#{@organisation.path}/edit#tab-payments"
     end
-    begin
-      stripe_connect_json = stripe_connect_token_exchange(client_secret: ENV['STRIPE_SK'], code: params[:code])
-      if stripe_connect_json
-        stripe_user_id = JSON.parse(stripe_connect_json).fetch('stripe_user_id')
-        stripe_account_json = Stripe::Account.retrieve(stripe_user_id, StripeOpts.call).to_json
-        @organisation.set(stripe_connect_json: stripe_connect_json, stripe_account_json: stripe_account_json)
-        @organisation.check_email_approval_later
-        flash[:notice] = t('controllers.organisations_stripe_connect.connected')
-      else
-        flash[:error] = stripe_connect_link_expired_message
-      end
-    rescue StandardError => e
-      ErrorReporting.capture_exception(e)
-      flash[:error] = t('controllers.organisations_stripe_connect.organisation_error')
-    end
-    redirect "#{@organisation.path}/edit#tab-payments"
   end
 
   post '/organisations/stripe_disconnect' do
@@ -35,33 +38,33 @@ Dandelion::App.controller do
     redirect "#{@organisation.path}/edit#tab-payments"
   end
 
-  get '/o/:slug/stripe_connect' do
-    sign_in_required!
-    @organisation = organisation_from_params
-    unless organisation_from_stripe_connect_oauth_state(params[:state], personal: true) == @organisation
-      flash[:error] = t('controllers.organisations_stripe_connect.security_check_failed')
-      redirect @organisation.path
-    end
-    @organisationship = current_account.organisationships.find_by(organisation: @organisation) || current_account.organisationships.create(organisation: @organisation)
-    if params[:error]
-      flash[:error] = params[:error_description] || t('controllers.organisations_stripe_connect.cancelled')
-      redirect @organisation.path
-    end
-    begin
-      stripe_connect_json = stripe_connect_token_exchange(client_secret: @organisation.stripe_sk, code: params[:code])
-      if stripe_connect_json
-        stripe_user_id = JSON.parse(stripe_connect_json).fetch('stripe_user_id')
-        stripe_account_json = Stripe::Account.retrieve(stripe_user_id, StripeOpts.call(api_key: @organisation.stripe_sk)).to_json
-        @organisationship.set(stripe_connect_json: stripe_connect_json, stripe_account_json: stripe_account_json)
-        flash[:notice] = t('controllers.organisations_stripe_connect.connected_to', organisation: @organisation.name)
-      else
-        flash[:error] = stripe_connect_link_expired_message
+  # The same for a member's own account
+  %w[get post].each do |verb|
+    send(verb, '/o/:slug/stripe_connect') do
+      sign_in_required!
+      @organisation = organisation_from_params
+      unless organisation_from_stripe_connect_oauth_state(params[:state], personal: true) == @organisation
+        flash[:error] = t('controllers.organisations_stripe_connect.security_check_failed')
+        redirect @organisation.path
       end
-    rescue StandardError => e
-      ErrorReporting.capture_exception(e)
-      flash[:error] = t('controllers.organisations_stripe_connect.account_error')
+      if params[:error]
+        flash[:error] = params[:error_description] || t('controllers.organisations_stripe_connect.cancelled')
+        redirect @organisation.path
+      end
+      stripe_connecting_page!
+      @organisationship = current_account.organisationships.find_by(organisation: @organisation) || current_account.organisationships.create(organisation: @organisation)
+      begin
+        if connect_stripe_account(@organisationship, api_key: @organisation.stripe_sk, code: params[:code])
+          flash[:notice] = t('controllers.organisations_stripe_connect.connected_to', organisation: @organisation.name)
+        else
+          flash[:error] = stripe_connect_link_expired_message
+        end
+      rescue StandardError => e
+        ErrorReporting.capture_exception(e)
+        flash[:error] = t('controllers.organisations_stripe_connect.account_error')
+      end
+      redirect @organisation.path
     end
-    redirect @organisation.path
   end
 
   post '/o/:slug/stripe_disconnect' do

@@ -314,7 +314,7 @@ class OrganisationPaymentsTest < ActiveSupport::TestCase
   end
 
   def stripe_connect_callback(state)
-    get '/organisations/stripe_connect', code: 'ac_code', state: state
+    post '/organisations/stripe_connect', code: 'ac_code', state: state
   end
 
   test "an organisation admin's own Connect state connects the Stripe account they authorised" do
@@ -349,7 +349,7 @@ class OrganisationPaymentsTest < ActiveSupport::TestCase
   end
 
   test 'a Connect state minted without an account, before states were bound to one, is refused' do
-    covers_route 'GET /organisations/stripe_connect'
+    covers_route 'POST /organisations/stripe_connect'
     create_organisation(stripe_pk: nil, stripe_sk: nil)
     state = TokenVerifier.generate("stripe_connect_org:#{@organisation.id}", expires_in: 15.minutes, purpose: 'stripe_connect')
     sign_in_with_rack(@account)

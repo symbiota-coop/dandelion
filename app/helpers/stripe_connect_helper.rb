@@ -1,5 +1,6 @@
 STRIPE_CONNECT_OAUTH_STATE_PURPOSE = 'stripe_connect'.freeze
-STRIPE_CONNECT_OAUTH_STATE_EXPIRES_IN = 15.minutes
+# Long enough to set up a Stripe account on the way, which took some organisers about half an hour
+STRIPE_CONNECT_OAUTH_STATE_EXPIRES_IN = 24.hours
 
 Dandelion::App.helpers do
   def stripe_connect_link_expired_message
@@ -9,6 +10,32 @@ Dandelion::App.helpers do
   def stripe_connect_oauth_url(organisation:, client_id:, personal: false)
     state = stripe_connect_oauth_state_for(organisation:, personal:)
     "https://connect.stripe.com/oauth/authorize?response_type=code&client_id=#{CGI.escape(client_id.to_s)}&scope=read_write&state=#{CGI.escape(state)}"
+  end
+
+  # Connecting waits a second or more on Stripe, during which a GET would leave people on Stripe's page, tapping Connect
+  # again. So a GET, once the state and permissions are checked, halts here with a page that says it's connecting and
+  # POSTs the code and state to the same path, and a POST carries on
+  def stripe_connecting_page!
+    return if request.post?
+
+    halt erb(:stripe_connecting, layout: false)
+  end
+
+  # Connects the Stripe account that authorised code to record (an organisation, or a member's organisationship):
+  # :connected, or if the code is spent or expired, :already_connected if the record has an account, as when the page is
+  # loaded twice, or nil if not. The lock makes a second load wait for the first to save the account
+  def connect_stripe_account(record, api_key:, code:)
+    RecordLock.hold(record) do
+      stripe_connect_json = stripe_connect_token_exchange(client_secret: api_key, code: code)
+      if stripe_connect_json
+        stripe_user_id = JSON.parse(stripe_connect_json).fetch('stripe_user_id')
+        stripe_account_json = Stripe::Account.retrieve(stripe_user_id, StripeOpts.call(api_key: api_key)).to_json
+        record.set(stripe_connect_json: stripe_connect_json, stripe_account_json: stripe_account_json)
+        :connected
+      elsif record.reload.stripe_connect_json
+        :already_connected
+      end
+    end
   end
 
   # Trades an OAuth code for the account's Stripe connection JSON. Returns nil when the code is spent or expired: Stripe's
