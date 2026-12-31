@@ -113,8 +113,10 @@ class EventPaymentMethod
   end
 
   # An error's message for the purchase_failed email and the event's locked_error. A GoCardless error's message alone
-  # is just "Validation failed", so it gets the fields it rejected and its request id
+  # is just "Validation failed", so it gets the fields it rejected and its request id. Stripe's permission errors quote
+  # the end of the key used, which can be Dandelion's own, so it's left out
   def self.purchase_error_message(error)
+    return error.message.gsub(/ '[sr]k_(live|test)_[^']*'/, '') if error.is_a?(::Stripe::PermissionError)
     return error.message unless error.is_a?(GoCardlessPro::Error)
 
     message = error.message
@@ -249,7 +251,9 @@ EventPaymentMethod.new('stripe',
                        # Quote refuses orders under the minimum, but an order converted to the account's settlement
                        # currency must meet that currency's minimum too
                        purchase_errors: {
-                         Stripe::InvalidRequestError => ->(e) { EventPaymentMethod.stripe_invalid_request_error(e) }
+                         Stripe::InvalidRequestError => ->(e) { EventPaymentMethod.stripe_invalid_request_error(e) },
+                         # The account disconnected Dandelion in Stripe, or the organisation's own key lacks permissions
+                         Stripe::PermissionError => :lock
                        })
 
 EventPaymentMethod.new('mollie',

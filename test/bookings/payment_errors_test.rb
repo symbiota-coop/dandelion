@@ -107,4 +107,25 @@ class BookingPaymentErrorsTest < ActiveSupport::TestCase
       assert_equal(1, queued_jobs(:delete_atproto, on: Event).count { |job| job.payload_object.object.id == @event.id })
     end
   end
+
+  test 'Stripe saying the organisation revoked Dandelion\'s access locks the event and tells its admins, without quoting our key' do
+    covers 'events/payment-error-locks-event@a6adde'
+    create_stripe_checkout_event
+    @organisation.set(stripe_connect_json: { stripe_user_id: 'acct_gone' }.to_json)
+    error = Stripe::PermissionError.new("The provided key 'sk_live_*****0Labcd' does not have access to account 'acct_gone' (or that account does not exist). Application access may have been revoked.")
+
+    emails = recorded_emails do
+      with_fake_stripe(error: error) { post_purchase(@event, payment_method: 'stripe') }
+    end
+
+    assert_equal 400, last_response.status
+    assert_equal true, @event.reload.locked?
+    assert_equal "The provided key does not have access to account 'acct_gone' (or that account does not exist). Application access may have been revoked.", @event.locked_error
+    assert_equal 'Stripe', @event.locked_error_provider
+    assert_equal 0, @event.orders.count
+    email = emails.find { |e| e.subject_line == "Stripe error on #{@event.name}" }
+    assert email
+    assert_includes email.html, 'acct_gone'
+    refute_includes email.html, '0Labcd'
+  end
 end
