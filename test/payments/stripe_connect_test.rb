@@ -209,6 +209,12 @@ class PaymentsStripeConnectTest < ActiveSupport::TestCase
   # state being refused, are tested in organisations/payments_test.rb, and the page that posts here in
   # stripe_connecting_test.rb
 
+  # Posts code as the connecting page does for the organisation's admin, and follows it back to the settings
+  def connect_organisation(code)
+    post '/organisations/stripe_connect', state: oauth_state(@organisation, @account), code: code
+    follow_redirect!
+  end
+
   test 'a personal connection\'s state cannot connect the organisation' do
     create_organisation
     sign_in_with_rack(@account)
@@ -309,38 +315,35 @@ class PaymentsStripeConnectTest < ActiveSupport::TestCase
     assert_nil member.organisationships.find_by(organisation: @organisation)
   end
 
-  test 'a spent code says the organisation is connected if it is, and that the link was used if not' do
+  test 'an organisation\'s code used again says it is connected without going back to Stripe, and a spent one that it was used' do
     create_organisation(stripe_pk: nil, stripe_sk: nil)
     sign_in_with_rack(@account)
-    callback = ->(code) { post '/organisations/stripe_connect', state: oauth_state(@organisation, @account), code: code }
 
-    stub_stripe_oauth(spent: ['ac_spent']) do
-      callback.call('ac_spent')
-      follow_redirect!
+    codes = stub_stripe_oauth(spent: ['ac_spent']) do
+      connect_organisation('ac_spent')
       assert_includes last_response.body, 'has already been used or has expired'
       assert_nil @organisation.reload.stripe_connect_json
 
-      callback.call('ac_code')
-      follow_redirect!
+      connect_organisation('ac_code')
       assert_includes last_response.body, 'Connected!'
       connected = @organisation.reload.stripe_connect_json
       assert connected
 
-      callback.call('ac_code')
-      follow_redirect!
+      connect_organisation('ac_code')
       assert_includes last_response.body, 'Connected!'
       refute_includes last_response.body, 'has already been used or has expired'
       assert_equal connected, @organisation.reload.stripe_connect_json
     end
+    assert_equal %w[ac_spent ac_code], codes
   end
 
-  test 'a spent code says a member is connected if they are, and that the link was used if not' do
+  test 'a member\'s code used again says they are connected without going back to Stripe, and a spent one that it was used' do
     create_organisation
     member = FactoryBot.create(:account)
     sign_in_with_rack(member)
     callback = ->(code) { post "/o/#{@organisation.slug}/stripe_connect", state: oauth_state(@organisation, member, personal: true), code: code }
 
-    stub_stripe_oauth(spent: ['ac_spent']) do
+    codes = stub_stripe_oauth(spent: ['ac_spent']) do
       callback.call('ac_spent')
       follow_redirect!
       assert_includes last_response.body, 'has already been used or has expired'
@@ -352,27 +355,72 @@ class PaymentsStripeConnectTest < ActiveSupport::TestCase
         refute_includes last_response.body, 'has already been used or has expired'
       end
     end
+    assert_equal %w[ac_spent ac_code], codes
   end
 
-  test 'the page loaded again while Stripe is still answering waits, rather than saying the link was used' do
+  test 'the page loaded again while Stripe is still answering waits, rather than sending the code again or saying the link was used' do
     create_organisation(stripe_pk: nil, stripe_sk: nil)
     member = FactoryBot.create(:account)
     organisationship = @organisation.organisationships.create!(account: member)
 
-    [@organisation, organisationship].each do |record|
+    { 'ac_organisation' => @organisation, 'ac_member' => organisationship }.each do |code, record|
       helpers = Dandelion::App.new!
-      connect = -> { helpers.connect_stripe_account(record.class.find(record.id), api_key: 'sk_test', code: 'ac_code') }
+      connect = -> { helpers.connect_stripe_account(record.class.find(record.id), api_key: 'sk_test', code: code) }
       second = nil
       # Time for the second to trade the code too, if nothing holds it back
       start_second = lambda do
         second = Thread.new { connect.call }
         sleep 0.5
       end
-      stub_stripe_oauth(on_trade: start_second) do
+      codes = stub_stripe_oauth(on_trade: start_second) do
         assert_equal :connected, connect.call
         assert_equal :already_connected, second.value
       end
+      assert_equal [code], codes
     end
+  end
+
+  test 'a code whose first try failed is not sent again, and a fresh one connects the organisation' do
+    create_organisation(stripe_pk: nil, stripe_sk: nil)
+    sign_in_with_rack(@account)
+    tries = 0
+    time_out_once = -> { raise Faraday::TimeoutError if (tries += 1) == 1 }
+
+    codes = stub_stripe_oauth(on_trade: time_out_once) do
+      connect_organisation('ac_code')
+      assert_includes last_response.body, 'There was an error connecting your organisation'
+
+      connect_organisation('ac_code')
+      assert_includes last_response.body, 'has already been used or has expired'
+      refute_includes last_response.body, 'Connected!'
+      assert_nil @organisation.reload.stripe_connect_json
+
+      connect_organisation('ac_fresh')
+      assert_includes last_response.body, 'Connected!'
+    end
+    assert_equal %w[ac_code ac_fresh], codes
+    assert_equal 'acct_new', @organisation.reload.stripe_user_id
+  end
+
+  test 'a code used again after disconnecting asks for a new connection, which a fresh one makes' do
+    create_organisation(stripe_pk: nil, stripe_sk: nil)
+    sign_in_with_rack(@account)
+
+    codes = stub_stripe_oauth do
+      connect_organisation('ac_code')
+      assert_equal 'acct_new', @organisation.reload.stripe_user_id
+      post '/organisations/stripe_disconnect', organisation_id: @organisation.id
+      assert_nil @organisation.reload.stripe_connect_json
+
+      connect_organisation('ac_code')
+      assert_includes last_response.body, 'has already been used or has expired'
+      assert_nil @organisation.reload.stripe_connect_json
+
+      connect_organisation('ac_fresh')
+      assert_includes last_response.body, 'Connected!'
+    end
+    assert_equal %w[ac_code ac_fresh], codes
+    assert_equal 'acct_new', @organisation.reload.stripe_user_id
   end
 
   test 'a Connect link still works the best part of a day later, after setting up a Stripe account, but not after that' do

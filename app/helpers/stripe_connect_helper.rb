@@ -23,23 +23,29 @@ Dandelion::App.helpers do
 
   # Connects the Stripe account that authorised code to record (an organisation, or a member's organisationship):
   # :connected, or if the code is spent or expired, :already_connected if the record has an account, as when the page is
-  # loaded twice, or nil if not. The lock makes a second load wait for the first to save the account
+  # loaded twice, or nil if not. The lock makes a second load wait for the first to save the account. Stripe revokes a
+  # connection whose code it's sent twice, so a code is noted on the record before it's sent, and not sent again whatever
+  # came of it
   def connect_stripe_account(record, api_key:, code:)
+    code_digest = Digest::SHA256.hexdigest(code.to_s)
     RecordLock.hold(record) do
+      next (:already_connected if record.stripe_connect_json) if record.reload.stripe_connect_code_digest == code_digest
+
+      record.set(stripe_connect_code_digest: code_digest)
       stripe_connect_json = stripe_connect_token_exchange(client_secret: api_key, code: code)
       if stripe_connect_json
         stripe_user_id = JSON.parse(stripe_connect_json).fetch('stripe_user_id')
         stripe_account_json = Stripe::Account.retrieve(stripe_user_id, StripeOpts.call(api_key: api_key)).to_json
         record.set(stripe_connect_json: stripe_connect_json, stripe_account_json: stripe_account_json)
         :connected
-      elsif record.reload.stripe_connect_json
+      elsif record.stripe_connect_json
         :already_connected
       end
     end
   end
 
-  # Trades an OAuth code for the account's Stripe connection JSON. Returns nil when the code is spent or expired: Stripe's
-  # codes are single-use, so that's a reload or back button, not a fault. Raises on any other failure
+  # Trades an OAuth code for the account's Stripe connection JSON. Returns nil when the code is spent or expired (Stripe's
+  # codes last a few minutes), which isn't a fault. Raises on any other failure
   def stripe_connect_token_exchange(client_secret:, code:)
     response = Faraday.new(request: { open_timeout: 5, timeout: 20 }) { |f| f.request :url_encoded }.post(
       'https://connect.stripe.com/oauth/token',

@@ -5,6 +5,8 @@ module OrganisationPaymentMethods
     # Stripe: Connect OAuth, API keys, Checkout, and platform contributions
     field :stripe_connect_json, type: String
     field :stripe_account_json, type: String
+    # The last OAuth code sent to Stripe, so it's never sent again (connect_stripe_account)
+    field :stripe_connect_code_digest, type: String
     field :stripe_client_id, type: String
     field :stripe_endpoint_secret, type: String
     field :stripe_pk, type: String

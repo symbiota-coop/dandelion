@@ -2691,6 +2691,12 @@ mongoid:
         fr: JSON du compte Stripe
         pt-PT: JSON da conta Stripe
         sv: Stripe-konto-JSON
+      stripe_connect_code_digest:
+        de: Stripe-Connect-Code-Digest
+        es: Resumen criptográfico del código de Stripe Connect
+        fr: Empreinte du code Stripe Connect
+        pt-PT: Resumo criptográfico do código do Stripe Connect
+        sv: Stripe Connect-kodens kontrollsumma
       card_last4:
         de: Letzte 4 Ziffern der Karte
         es: Últimos 4 dígitos de la tarjeta
@@ -3995,6 +4001,12 @@ mongoid:
         fr: JSON du compte Stripe
         pt-PT: JSON da conta Stripe
         sv: Stripe-konto-JSON
+      stripe_connect_code_digest:
+        de: Stripe-Connect-Code-Digest
+        es: Resumen criptográfico del código de Stripe Connect
+        fr: Empreinte du code Stripe Connect
+        pt-PT: Resumo criptográfico do código do Stripe Connect
+        sv: Stripe Connect-kodens kontrollsumma
       monthly_donation_method:
         de: Methode der monatlichen Spende
         es: Método de donación mensual

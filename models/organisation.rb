@@ -74,7 +74,7 @@ class Organisation
   def self.protected_attributes
     %w[
       paid_up paid_up_fraction unsanitized_ok experimental
-      stripe_connect_json stripe_account_json stripe_customer_id card_last4
+      stripe_connect_json stripe_account_json stripe_connect_code_digest stripe_customer_id card_last4
       contribution_not_required can_set_contribution fixed_contribution_gbp percent_requested
       hide_from_homepage allow_iframes psychedelic allow_purchase_url no_referrer referred_at
       contribution_requested_gbp_cache contribution_paid_gbp_cache
