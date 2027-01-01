@@ -839,6 +839,39 @@ class LintTest < Minitest::Test
     ].each { |template| assert_empty erb_offenses(template).select { |linter, _| linter == 'HeadingContainer' }, template }
   end
 
+  def test_search_well
+    fields = ->(count) { %(  <%= text_field_tag :q %>\n) * count }
+    well = ->(form) { %(<div class="search border rounded mb-3">\n  <div class="search-body">\n#{form}  </div>\n</div>) }
+    four = %(<% form_tag '', method: 'get', class: 'form-inline' do %>\n#{fields.(4)}<% end %>\n)
+    # Its last two fields come after an if and a loop, whose ends aren't the form's
+    nested = <<~ERB
+      <% form_tag '', class: 'submitOnChange searchForm', onsubmit: %{
+        return false
+      } do %>
+        <% if x %><%= text_field_tag :q %><% end %>
+        <% y.each do |z| %><%= select_tag z, class: 'form-select' %><% end %>
+        <%= text_field_tag :from %>
+        <%= text_field_tag :to %>
+      <% end %>
+    ERB
+    html = %(<form class="searchForm"><input type="text"><input name="x"><select class="form-select"></select><textarea></textarea></form>)
+    offenses = ->(template) { erb_offenses(template).select { |linter, _| linter == 'SearchWell' } }
+
+    # The last has a well, but it closes before the form
+    [four, nested, html, "#{well.('')}\n#{four}"].each do |template|
+      assert_equal 1, offenses.(template).size, "SearchWell on #{template}"
+    end
+
+    [
+      well.(four), well.(nested), well.(html),
+      %(<% form_tag '', method: 'get' do %>\n#{fields.(3)}<%= hidden_field_tag :search %><%= submit_tag 'Search' %>\n<%# <%= text_field_tag :old %>\n<% end %>\n#{fields.(2)}),
+      %(<form method="get"><input type="text"><input type="hidden"><input type="submit"><input type="hidden"></form>),
+      # Checkboxes aren't counted
+      %(<% form_tag '', method: 'get' do %>\n#{fields.(3)}<%= checkbox 'Deleted', slug: 'deleted' %><%= check_box_tag :complete %><input type="checkbox"><% end %>),
+      %(<% form_tag '/x' do %>\n#{fields.(5)}<% end %>) # not a search
+    ].each { |template| assert_empty offenses.(template), template }
+  end
+
   def test_cdn_tags
     {
       '<script src="https://cdn.jsdelivr.net/npm/x@1.0.0/x.min.js"></script>' => /cdn_tag/,

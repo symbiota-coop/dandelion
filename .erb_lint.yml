@@ -46,6 +46,9 @@ linters:
   # No heading straight above a .container, which centres what follows out of line with it (.erb_linters/heading_container.rb)
   HeadingContainer:
     enabled: true
+  # Search forms of four fields or more, checkboxes aside, go in a search well (.erb_linters/search_well.rb)
+  SearchWell:
+    enabled: true
   # Replaced by RubocopTags (.erb_linters/rubocop_tags.rb), which also checks the conditions of if, unless and elsif tags
   Rubocop:
     enabled: false

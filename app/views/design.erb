@@ -653,7 +653,7 @@
       </div>
     <% end %>
 
-    <% design_subsection 'Filter forms', 'The search forms above lists and tables: orders, donations, members, applications. Bootstrap 5 dropped <code>.form-inline</code> and <code>.form-group</code>, so app.css keeps them for these: .form-inline lays the form out in a row from 576px, and each .form-group is a label and its field side by side. <code>.searchForm</code> spaces them and caps fields at 12em; <code>.submitOnChange</code> submits when a select, date, checkbox or month field changes.' do %>
+    <% design_subsection 'Filter forms', 'The search forms above lists and tables: orders, donations, members, applications. One of four fields or more, checkboxes aside, goes in a search well, the second here: <code>.search</code> with a border, its labels above its fields, in a row that lines up when it wraps (erb_lint\'s SearchWell checks). A smaller one can be a .form-inline, the first. Bootstrap 5 dropped <code>.form-inline</code> and <code>.form-group</code>, so app.css keeps them for these: .form-inline lays the form out in a row from 576px, and each .form-group is a label and its field side by side. <code>.searchForm</code> spaces them and caps fields at 12em; <code>.submitOnChange</code> submits when a select, date, checkbox or month field changes.' do %>
       <div class="border rounded p-4">
         <form class="searchForm form-inline mb-3" onsubmit="return false">
           <div class="form-group">
@@ -671,8 +671,8 @@
           <%= checkbox 'Deleted', slug: 'dg_deleted' %>
           <input type="submit" class="btn btn-primary" value="Search">
         </form>
-        <div class="search rounded p-3 mb-3">
-          <form class="searchForm" onsubmit="return false">
+        <div class="search border rounded p-3 pb-lg-0 mb-3">
+          <form class="searchForm mb-0 mb-lg-3" onsubmit="return false">
             <div class="row gx-2 align-items-end">
               <div class="form-group col-12 col-sm-auto">
                 <label for="dg-filter-near">near</label>
