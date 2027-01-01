@@ -486,6 +486,14 @@ class EventBookingsTest < ActiveSupport::TestCase
     assert_equal organisations.map(&:id).sort, buyer.organisation_ids_cache.sort
   end
 
+  test 'an email domain thousands of characters long is checked at once, and slips are still found' do
+    took = Benchmark.realtime { refute EmailTypos.mistyped?("a@#{'a' * 20_000}.invalid") }
+    assert_operator took, :<, 1
+
+    %w[gmial.com gmai.com gmaill.com hotmal.co.uk].each { |domain| assert EmailTypos.mistyped?("someone@#{domain}"), domain }
+    refute EmailTypos.mistyped?('someone@gmail.com')
+  end
+
   test 'a mistyped email domain is booked after confirming' do
     create_event(prices: [0])
 

@@ -48,7 +48,9 @@ module EmailTypos
       known_name = known.split('.').first
       next false if known_name == name && countries && ending.match?(COUNTRY_ENDING) && !known[(known_name.length + 1)..].start_with?(ending)
 
-      edit_distance(domain, known) <= allowed
+      # Each keystroke changes the length by one at most, so a domain much longer than the provider's needn't be compared,
+      # which takes seconds for one of thousands of characters
+      (domain.length - known.length).abs <= allowed && edit_distance(domain, known) <= allowed
     end
   end
 
