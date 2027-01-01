@@ -7,7 +7,8 @@ module StripeConnectHelpers
 
   # Stripe's OAuth token endpoint answers with token_json, or says a code was spent once it's been traded (or is one of
   # spent), and the account it names with account_attributes, so no request reaches Stripe. Returns the codes the
-  # block's requests traded. on_trade runs while Stripe is waited on
+  # block's requests traded: Stripe revokes the connection of a code it's sent twice, so none should be there twice.
+  # on_trade runs while Stripe is waited on
   def stub_stripe_oauth(token_json: { 'stripe_user_id' => 'acct_new' }.to_json, account_attributes: { 'id' => 'acct_new' }, spent: [], on_trade: nil, &)
     codes = []
     connection = Object.new

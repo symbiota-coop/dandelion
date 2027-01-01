@@ -10,6 +10,8 @@ class Organisationship
 
   field :stripe_connect_json, type: String
   field :stripe_account_json, type: String
+  # The last OAuth code sent to Stripe, so it's never sent again (connect_stripe_account)
+  field :stripe_connect_code_digest, type: String
   field :monthly_donation_method, type: String
   field :monthly_donation_amount, type: Float
   field :monthly_donation_currency, type: String
@@ -281,7 +283,7 @@ class Organisationship
   end
 
   def self.protected_attributes
-    %w[admin event_manager monthly_donation_revision]
+    %w[admin event_manager monthly_donation_revision stripe_connect_code_digest]
   end
 
   def self.monthly_donation_methods
