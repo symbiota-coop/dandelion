@@ -52,6 +52,12 @@
         function checkIn(code) {
           if (!code)
             return
+          // Only a ticket's token or id goes in the address: a QR code can say anything, and one with ../ in it would post
+          // to another route as whoever is scanning
+          if (!/^([0-9a-f]{24}|[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12})$/i.test(code)) {
+            alert(<%== t('.ticket_not_found').to_json %>)
+            return
+          }
           checkingIn = true
           $.post(<%== "#{@event.path}/check_in/".to_json %> + code, {checked_in: true}, function(accountName) {
             alert(<%== t('.checked_in', name: '%{name}', code: '%{code}').to_json %>.replace('%{name}', function () { return accountName }).replace('%{code}', function () { return code }))

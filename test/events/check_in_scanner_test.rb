@@ -69,4 +69,14 @@ class EventCheckInScannerTest < ActiveSupport::TestCase
     assert_equal('Ticket ID not found ⚠️', accept_alert { visit "/e/#{@event.slug}/check_in" })
     assert_equal false, other.reload.checked_in
   end
+
+  test "a code that leads to another route posts nothing there as the person scanning" do
+    create_complete_order_with_ticket
+    follower = @organisation.organisationships.find_or_create_by!(account: @attendee)
+    sign_in(@account)
+    camera_seeing("../../../o/#{@organisation.slug}/organisationships/admin?organisationship[account_id]=#{@attendee.id}")
+
+    assert_equal('Ticket ID not found ⚠️', accept_alert { visit "/e/#{@event.slug}/check_in" })
+    refute follower.reload.admin
+  end
 end
