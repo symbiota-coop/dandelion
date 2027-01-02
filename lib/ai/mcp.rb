@@ -302,6 +302,9 @@ module Dandelion
       ::MCP::Tool::Response.new([{ type: 'text', text: result.to_json }])
     end
 
+    # The gem drops arguments a tool's call doesn't take, so a misspelt filter would be ignored and the results look
+    # right: tools whose schema says additionalProperties: false refuse them, naming the argument.
+
     # The Search and Get tools for a model in MODEL_CONFIGS, which take their tool names from their constants
     def self.define_search_tool(model_name, config)
       search_tool = Class.new(::MCP::Tool) do
@@ -310,7 +313,7 @@ module Dandelion
         input_schema(properties: {
                        query: { type: 'string', description: 'Search term' },
                        limit: { type: 'integer', description: 'Max results (default 20, max 100)' }
-                     }, required: [:query])
+                     }, required: [:query], additionalProperties: false)
         annotations(read_only_hint: true, destructive_hint: false)
 
         define_singleton_method(:call) do |query:, limit: nil, _server_context: {}|
@@ -352,7 +355,7 @@ module Dandelion
                        from: { type: 'string', description: 'Start date for events (YYYY-MM-DD). Defaults to today.' },
                        to: { type: 'string', description: 'End date for events (YYYY-MM-DD). Optional.' },
                        limit: { type: 'integer', description: 'Max results (default 20, max 100)' }
-                     })
+                     }, additionalProperties: false)
         annotations(read_only_hint: true, destructive_hint: false)
 
         define_singleton_method(:call) do |slug: nil, id: nil, from: nil, to: nil, limit: nil, _server_context: {}|
@@ -457,7 +460,7 @@ module Dandelion
         description 'Get trending Dandelion events.'
         input_schema(properties: {
                        limit: { type: 'integer', description: 'Max results (default 20, max 100)' }
-                     })
+                     }, additionalProperties: false)
         annotations(read_only_hint: true, destructive_hint: false)
 
         define_singleton_method(:call) do |limit: nil, _server_context: {}|
@@ -487,7 +490,7 @@ module Dandelion
         input_schema(properties: {
                        slug: { type: 'string', description: "#{model_name} slug" },
                        id: { type: 'string', description: "#{model_name} ID" }
-                     })
+                     }, additionalProperties: false)
         annotations(read_only_hint: true, destructive_hint: false)
 
         define_singleton_method(:call) do |slug: nil, id: nil, server_context: {}|

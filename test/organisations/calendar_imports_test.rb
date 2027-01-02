@@ -285,7 +285,7 @@ class OrganisationsCalendarImportsTest < ActiveSupport::TestCase
 
   test 'a large feed imports every upcoming event' do
     create_organisation(calendar_import_urls: FEED_URL)
-    vevents = Array.new(60) { |i| vevent(uid: "bulk-#{i}", dtstart: (Time.utc(2027, 1, 1) + i.days).strftime('%Y%m%dT%H%M%SZ'), summary: "Day #{i}", location: 'Online') }
+    vevents = Array.new(60) { |i| vevent(uid: "bulk-#{i}", dtstart: (1.day.from_now.utc + i.days).strftime('%Y%m%dT%H%M%SZ'), summary: "Day #{i}", location: 'Online') }
 
     result = import(@organisation, ical(*vevents))
 

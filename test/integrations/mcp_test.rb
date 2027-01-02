@@ -300,8 +300,21 @@ class McpTest < ActiveSupport::TestCase
       assert_equal false, mcp_tool_call(name, arguments: { slug: record.slug }, headers: headers).dig('result', 'isError'), name
 
       rpc = mcp_tool_call(name, arguments: { slug: record.slug, unknown: 1 }, headers: headers)
-      assert_nil rpc['result'], name
-      assert_equal "Internal error calling tool #{name}", rpc.dig('error', 'data')
+      assert_equal true, rpc.dig('result', 'isError'), name
+      assert_match(/\AInvalid arguments: .*unknown/, tool_text(rpc), name)
+    end
+  end
+
+  test 'search and listing tools fail on arguments they do not take' do
+    create_event
+
+    { 'search_events_tool' => { query: @event.name }, 'get_organisation_upcoming_events_tool' => { slug: @organisation.slug },
+      'get_trending_events_tool' => {} }.each do |name, arguments|
+      assert_equal false, mcp_tool_call(name, arguments: arguments).dig('result', 'isError'), name
+
+      rpc = mcp_tool_call(name, arguments: { **arguments, unknown: 1 })
+      assert_equal true, rpc.dig('result', 'isError'), name
+      assert_match(/\AInvalid arguments: .*unknown/, tool_text(rpc), name)
     end
   end
 
